@@ -38,7 +38,7 @@ mesh:
 
 ### control-url
 
-控制服务地址，自建控制服务时填写，默认为空。
+控制服务地址，默认为空。空时用 Tailscale 的控制服务，自建控制服务时填写。
 须为 `http://` 或 `https://` 开头、只含主机与可选端口的 URL。
 
 ```{.yaml linenums="1"}
@@ -49,7 +49,8 @@ mesh:
 
 ### state-dir
 
-节点状态目录，默认为空。相对主目录解析，须位于主目录的子目录内。
+节点状态目录，默认为空。空时用主目录下的 `tailscale`。
+相对主目录解析，须位于主目录的子目录内。
 
 ```{.yaml linenums="1"}
 mesh:
@@ -73,7 +74,7 @@ mesh:
 
 ### exit-node
 
-出口节点，填节点标识，或 `auto:any` 自动选择。默认为空，空为不用出口节点。
+出口节点，填节点 IP 或名称，或 `auto:any` 自动选择。默认为空，空为不用出口节点。
 
 ```{.yaml linenums="1"}
 mesh:
@@ -104,7 +105,7 @@ mesh:
 
 ### interface-name
 
-节点自身出站绑定的网络接口名，默认为空。
+节点自身出站绑定的网络接口名，默认为空。空时用顶层 `interface-name`。
 
 ```{.yaml linenums="1"}
 mesh:
@@ -114,7 +115,7 @@ mesh:
 
 ### routing-mark
 
-节点自身出站的路由标记，默认值为 `0`。
+节点自身出站的路由标记，默认值为 `0`。`0` 时用顶层 `routing-mark`。
 
 ```{.yaml linenums="1"}
 mesh:

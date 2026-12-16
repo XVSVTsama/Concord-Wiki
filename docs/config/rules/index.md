@@ -233,7 +233,7 @@ rules:
 
 以下名称无需定义即可作规则目标：`DIRECT`、`REJECT`、`REJECT-DROP`、`PASS`、`PASS-RULE`、`COMPATIBLE`、`GLOBAL`，以及 REJECT 变体 `REJECT-NO-DROP`、`REJECT-TINYGIF`、`REJECT-IMG`、`REJECT-DICT`、`REJECT-ARRAY`、`REJECT-200`、`REJECT-VIDEO`。
 
-REJECT 变体按 `REJECT` 拒绝连接，链中保留各自名称。MITM 引擎读到的请求被变体命中时按变体名称回答，如 `REJECT-TINYGIF` 回答一张 GIF、`REJECT-DICT` 回答 `{}`、`REJECT-DROP` 不作回答。
+REJECT 变体按 `REJECT` 拒绝连接，链中保留各自名称。`REJECT-DROP` 不属于上述变体，连接静默挂起 60 秒后才结束，链中同样保留其名称。MITM 引擎读到的请求被命中时，`REJECT` 与 `REJECT-NO-DROP` 回答 404 空响应，`REJECT-TINYGIF` / `REJECT-IMG` 回答一张 GIF，`REJECT-DICT` 回答 `{}`，`REJECT-ARRAY` 回答 `[]`，`REJECT-200` / `REJECT-VIDEO` 回答 200 空响应，`REJECT-DROP` 不作回答。
 
 ## 附加参数
 

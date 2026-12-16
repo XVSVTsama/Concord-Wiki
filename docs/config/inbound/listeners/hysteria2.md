@@ -77,7 +77,7 @@ QUIC 流量混淆，可选 `salamander/gecko`，留空禁用。启用时 `obfs-p
 
 | 类型 | 示例 | 描述 |
 |---|---|---|
-| `file` | `file:///var/www` | 作为文件服务器（目录须在主目录内） |
+| `file` | `file:///home/user/.config/concord/www` | 作为文件服务器（目录须在主目录内） |
 | `http/https` | `http://127.0.0.1:8080` | 作为反向代理，连接按规则出站 |
 
 ### realm-opts

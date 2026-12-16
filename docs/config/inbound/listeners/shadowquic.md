@@ -88,7 +88,7 @@ Brutal 带宽协商。`up` 为服务端上传（客户端下载）速度上限�
 
 ### recv-window-conn / recv-window
 
-流与连接的接收窗口大小，单位字节，`0` 表示使用内部默认值。
+`recv-window-conn` 为流级接收窗口，`recv-window` 为连接级接收窗口，单位字节，`0` 表示使用内部默认值。
 
 ### disable-mtu-discovery
 

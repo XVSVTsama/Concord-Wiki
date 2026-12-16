@@ -290,10 +290,10 @@ stream-up/one 上行是否发送 `Content-Type: application/grpc` 头伪装成 g
 
 存储填充值的键名，含义取决于 `x-padding-placement`：
 
-* URL 中查询参数的名称（如果 placement 为 `queryInHeader`）
-* cookie 的名称
-* HTTP 标头的名称
-* URL 查询参数的名称
+* `queryInHeader`：`x-padding-header` 指定标头（如 `Referer`）的值中，URL 查询参数的名称，如 `Referer: https://example.com/?x_padding=填充值` 中的 `x_padding`
+* `cookie`：cookie 的名称
+* `header`：不使用本项，标头名由 `x-padding-header` 指定
+* `query`：请求 URL 中查询参数的名称
 
 ### xhttp-opts.x-padding-header
 

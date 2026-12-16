@@ -1,7 +1,8 @@
 # MITM
 
-`mitm` 开启 HTTPS 拦截。`hostname` 命中的主机解密 TLS，读取 HTTP 请求与响应，
-依次执行 URL、请求头、请求体、响应头、响应体的重写、Map Local 与 QuickJS 脚本。
+`mitm` 开启 HTTPS 拦截。`hostname` 命中的主机解密 TLS，读取 HTTP 请求与响应。
+请求依次经过请求头重写、URL 重写与 Map Local、请求体 mock、请求体重写与请求脚本；
+响应依次经过响应头重写、响应体重写与响应脚本。
 明文 HTTP 同样处理。未命中的连接原样转发，不解密。
 
 解密需要设备信任 Concord 的 CA。CA 不受信任时 HTTPS 原样转发，只处理明文 HTTP
@@ -76,7 +77,9 @@ mitm:
 
 ### auto-quic-block
 
-拦截命中主机的 QUIC，迫使客户端回退到可解密的 TCP/TLS。默认开启。
+默认开启。TLS 可解密且来源符合 `client-source-address` 时，
+丢弃发往 `hostname` 命中主机与端口的新 UDP 流，不检查载荷是否为 QUIC，
+迫使客户端回退到可解密的 TCP/TLS。无端口的 `hostname` 条目只覆盖 80 与 443 端口。
 
 ```{.yaml linenums="1"}
 mitm:
@@ -254,8 +257,9 @@ http-request-jq|http-response-jq <URL 正则> [头部条件…] <jq 表达式>
 脚本由 QuickJS 执行。每行形式为 `名称 = 参数,参数,…`，参数为 `key=value`：
 
 - ***`type`*** 脚本类型，见下。缺省 `generic`
-- ***`script-path`*** 脚本路径，相对资源目录（主目录下 `mitm/resources/`），
-  或远程 URL（由模块资源机制抓取保存）
+- ***`script-path`*** 脚本路径，相对资源目录（主目录下 `mitm/resources/`）。
+  配置自身行写远程 URL 不抓取，该行不生效；
+  模块行中的远程 URL 由模块资源机制抓取保存（见下文模块）
 - ***`pattern`*** HTTP 类脚本的 URL 正则，必填
 - ***`request-head` / `response-head`*** 头部条件正则。`response-head` 只用于 `http-response`
 - ***`requires-body`*** 脚本需要完整正文

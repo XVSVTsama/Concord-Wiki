@@ -68,11 +68,11 @@ base64 编码的认证令牌；填写后优先于 `auth-str`。
 
 ## up / down
 
-必须，上传/下载带宽，如 `"30 Mbps"`，不写单位时为 Mbps。
+必须，上传/下载带宽，如 `"30 Mbps"`，不写单位时为 Mbps。即使填写 `up-speed`/`down-speed`，对应方向的 `up`/`down` 仍须填写。
 
 ## up-speed / down-speed
 
-填写后覆盖 `up`/`down` 对应方向的带宽，单位为 Mbps。
+填写非零值后覆盖 `up`/`down` 对应方向的带宽，单位为 Mbps；不填或为 `0` 时使用 `up`/`down`。
 
 ## recv-window-conn
 

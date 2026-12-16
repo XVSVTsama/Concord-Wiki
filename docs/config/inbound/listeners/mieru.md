@@ -4,7 +4,7 @@
 listeners:
   - name: mieru-in-1
     type: mieru
-    port: 10818 # 支持端口范围写法，如 200,302 或 401-429
+    port: 10823 # 支持端口范围写法，如 200,302 或 401-429
     listen: 0.0.0.0
     # routing-mark: 0 # 为监听 socket 设置 routing-mark（仅 Linux / Android）
     transport: TCP # TCP / UDP

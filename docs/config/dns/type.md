@@ -67,7 +67,7 @@
 
 ## dhcp
 
-按系统 DNS 解析。
+按系统 DNS 解析，`dhcp://` 后的接口名不绑定接口。
 
 ```{.yaml linenums="1"}
 - dhcp://system

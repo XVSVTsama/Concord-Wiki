@@ -16,6 +16,8 @@ proxy-providers:
       - "concord"
       Authorization:
       - 'token 1231231'
+    dialer-proxy: proxy
+    age-secret-key: AGE-SECRET-KEY-1ZTQLLN0A4U3ZTT3DCZKYN0CGZEZQLWX2DFTXUWMT4ZHR0N2UG6LSW9NT0N
     health-check:
       enable: true
       url: https://www.gstatic.com/generate_204
@@ -129,7 +131,7 @@ proxy-providers:
 
 ### health-check.timeout
 
-健康检查超时时间，单位为毫秒，默认 `5000`。
+健康检查超时时间，单位为毫秒。`0` 或不填写时用宿主的延迟测试超时，宿主未设置时为 `5000`。
 
 ### health-check.lazy
 

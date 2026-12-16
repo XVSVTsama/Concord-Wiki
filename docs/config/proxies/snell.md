@@ -87,7 +87,7 @@ Snell 混淆模式，可选 `http`/`tls`/`shadow-tls`/`jls`（v6 不可用 `http
 
 ### obfs-opts.password
 
-ShadowTLS 密码，仅 `mode: shadow-tls` 时填写
+混淆密码，`mode: shadow-tls` 时为 ShadowTLS 密码，`mode: jls` 时为 JLS 密码（与 `obfs-opts.username` 配合）；仅这两种模式时填写
 
 ### obfs-opts.version
 
