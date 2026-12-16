@@ -1,4 +1,4 @@
-# 通用配置（<span class="concord-new-title">[General]</span>）别名与差异 <span class="concord-new-badge">✦ Concord 新增</span> {#general-aliases}
+# <span class="concord-new-title">通用配置别名与差异</span> <span class="concord-new-badge">✦ Concord 新增</span> {#general-aliases}
 
 `[General]` 的键同 Surge，另有以下别名，别名与所指键含义相同。
 值都是逗号分隔的列表；省略的键对应的配置列表保持不变。

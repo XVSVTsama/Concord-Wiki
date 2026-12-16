@@ -1,4 +1,4 @@
-# <span class="concord-new-title">Правила и наборы правил (rules, rule-providers)</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#rules}
+# <span class="concord-new-title">Правила и наборы правил</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#rules}
 
 Каждая запись `rules` — одна строка правила, синтаксис как в
 `[Rule]` Surge: форма — `тип,нагрузка,политика[,опции…]`,

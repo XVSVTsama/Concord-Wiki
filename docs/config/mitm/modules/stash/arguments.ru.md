@@ -1,4 +1,4 @@
-# <span class="concord-new-title">Параметры переопределения (arguments)</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#arguments}
+# <span class="concord-new-title">Параметры переопределения</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#arguments}
 
 `arguments` — сопоставление имён аргументов с объявлениями;
 значения аргументов выбираются при включении переопределения:
@@ -128,7 +128,7 @@ arguments:
 том же объявлении, обычно вместе с `input`, как у `retries`
 выше.
 
-## Подстановка ${args.<имя>} {#args-fill}
+## <span class="concord-new-field">Подстановка ${args.<имя>}</span> {#args-fill}
 
 Итоговое содержимое на месте ссылки `${args.<имя>}` —
 выбранное значение, а когда значение не выбрано — объявленный

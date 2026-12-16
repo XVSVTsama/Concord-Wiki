@@ -1,4 +1,4 @@
-# <span class="concord-new-title">General settings (`[General]`)</span> <span class="concord-new-badge">✦ New in Concord</span> {#general}
+# <span class="concord-new-title">General settings</span> <span class="concord-new-badge">✦ New in Concord</span> {#general}
 
 This section contains network setting keys such as DNS
 servers, proxy bypass, and TUN routes. Omitting a key leaves

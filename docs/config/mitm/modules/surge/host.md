@@ -1,4 +1,4 @@
-# <span class="concord-new-title">本地 DNS 映射（`[Host]`）</span> <span class="concord-new-badge">✦ Concord 新增</span> {#host}
+# <span class="concord-new-title">本地 DNS 映射</span> <span class="concord-new-badge">✦ Concord 新增</span> {#host}
 
 每行形式为 `域名 = 目标`，域名可带 `*` 通配。
 省略本段时，配置的 `hosts` 与 `dns.nameserver-policy`

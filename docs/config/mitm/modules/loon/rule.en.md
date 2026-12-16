@@ -1,4 +1,4 @@
-# Rules and remote rule sets (<span class="concord-new-title">[Rule]</span> / <span class="concord-new-title">[Remote Rule]</span>) <span class="concord-new-badge">✦ New in Concord</span> {#rule-remote-rule}
+# <span class="concord-new-title">Rules and remote rule sets</span> <span class="concord-new-badge">✦ New in Concord</span> {#rule-remote-rule}
 
 The basic form of `[Rule]` is as in Surge, and its lines sit before
 the configuration's own rules. The two additional Loon forms are:

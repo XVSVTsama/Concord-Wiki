@@ -25,7 +25,7 @@ trusts the CA; plaintext HTTP is not decrypted.
   matching line. `header-rewrite` and `body-rewrite` all run in list
   order, and later lines see what earlier lines changed.
 
-## Common syntax {#通用语法}
+## <span class="concord-new-field">Common syntax</span> {#通用语法}
 
 - Fields are separated by spaces or tabs.
 - A fragment in double quotes is one field and may contain spaces; the
@@ -51,7 +51,7 @@ body regex replacement use these references:
 | `$_` | The whole text being replaced |
 | `$$` | A literal `$` |
 
-## Header conditions {#头部条件}
+## <span class="concord-new-field">Header conditions</span> {#头部条件}
 
 `header-rewrite`, `body-rewrite`, `map-local`, `request-body-mock`, and
 HTTP scripts carry a header condition after the URL regex and before the
@@ -194,7 +194,7 @@ and later lines see the body earlier lines changed. A compressed body
 takes part in matching and rewriting as its decoded text; the rewritten
 body is UTF-8 text and carries no `Content-Encoding`.
 
-### Regex form {#正则形式}
+### <span class="concord-new-field">Regex form</span> {#正则形式}
 
 ```text
 http-response ^https://api\.example\.com/ "vip":false "vip":true "level":0 "level":9
@@ -213,7 +213,7 @@ crossing lines. Every match in the body is replaced, and the replacement
 may reference capture groups. A regex or replacement containing spaces is
 wrapped in double quotes.
 
-### jq form {#jq-形式}
+### <span class="concord-new-field">jq form</span> {#jq-形式}
 
 ```text
 http-request-jq ^https://api\.example\.com/track del(.device_id)

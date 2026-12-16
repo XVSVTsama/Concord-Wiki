@@ -1,4 +1,4 @@
-# <span class="concord-new-title">Расшифровка HTTPS (`[MITM]`)</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#mitm}
+# <span class="concord-new-title">Расшифровка HTTPS</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#mitm}
 
 `hostname` называет HTTPS-хосты для расшифровки. Пропуск
 ключа оставляет соответствующую настройку конфигурации

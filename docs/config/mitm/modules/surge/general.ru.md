@@ -1,4 +1,4 @@
-# <span class="concord-new-title">Общие настройки (`[General]`)</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#general}
+# <span class="concord-new-title">Общие настройки</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#general}
 
 Этот раздел содержит ключи сетевых настроек, такие как
 DNS-серверы, обход прокси и маршруты TUN. Пропуск ключа

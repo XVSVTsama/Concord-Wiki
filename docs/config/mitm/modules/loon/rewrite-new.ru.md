@@ -1,4 +1,4 @@
-# Перезапись (<span class="concord-new-title">[Rewrite]</span>), новый синтаксис <span class="concord-new-badge">✦ Новое в Concord</span> {#rewrite-new}
+# <span class="concord-new-title">Перезапись (новый синтаксис)</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#rewrite-new}
 
 Порядок строки нового стиля — этап, условие, `then`, действия;
 действия соединены через `|` и выполняются в порядке записи:
@@ -12,7 +12,7 @@ response if <условие> then <действие>[ | <действие>…]
 этапе ответа; когда условие выполняется, запускаются действия после
 `then`.
 
-## Условия {#condition}
+## <span class="concord-new-field">Условия</span> {#condition}
 
 Одиночный тест — `${переменная} == <значение>` (равенство) или
 `${переменная} ~= /<регулярное выражение>/[ims]` (совпадение по
@@ -116,7 +116,7 @@ response if ${enabled} == true && ${url} ~= /api/ then response.json.delete("dat
 определяется текущим значением аргумента при чтении модуля и
 комбинируется с остальными тестами через `&&` и `\|\|`.
 
-## Захваты {#capture}
+## <span class="concord-new-field">Захваты</span> {#capture}
 
 `as <имя>` после `~=` захватывает группы регулярного выражения:
 
@@ -137,7 +137,7 @@ request if ${url} ~= /^https:\/\/old\.example\.com(\/.*)$/ as m then url.replace
 - Имя захвата отличается от каждого имени аргумента, а имена захватов
   отличаются друг от друга.
 
-## Действия {#new-actions}
+## <span class="concord-new-field">Действия</span> {#new-actions}
 
 Действия соединены через `|` и выполняются в порядке записи. Действия
 `request.…` применяются к строкам `request`, действия `response.…` —
@@ -373,7 +373,7 @@ response if ${url} ~= /api\/config/ then response.body.mock_file("json", "config
 путь файла, а данные — содержимое этого файла. При маркере base64
 `true` содержимое файла закодировано в base64.
 
-## Строки {#strings}
+## <span class="concord-new-field">Строки</span> {#strings}
 
 | Форма | Смысл |
 |---|---|

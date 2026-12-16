@@ -151,15 +151,14 @@ plugins:
             Loon 插件: Loon Plugins
             Quantumult X 片段: Quantumult X Snippets
             Stash 覆写: Stash Overrides
-            参数声明（#!arguments）: Arguments (#!arguments)
-            通用设置（[General]）: General settings ([General])
-            本地 DNS 映射（[Host]）: Local DNS mapping ([Host])
+            参数声明: Arguments
+            通用设置: General settings
+            本地 DNS 映射: Local DNS mapping
             规则、规则集与 IP 重写: Rules, rule sets and IP Rewrite
             URL、头部与正文重写及本地文件映射: URL, header and body rewrite and Map Local
-            HTTPS 解密（[MITM]）: HTTPS decryption ([MITM])
-            脚本（[Script]）: Scripts ([Script])
-            参数（Argument）: Arguments
-            通用配置（General）别名与差异: General aliases and differences
+            HTTPS 解密: HTTPS decryption
+            参数: Arguments
+            通用配置别名与差异: General aliases and differences
             规则与远程规则集: Rules and remote rule sets
             复写（旧版语法）: Rewrite (legacy syntax)
             复写（新版语法）: Rewrite (new syntax)
@@ -251,15 +250,14 @@ plugins:
             Loon 插件: Плагины Loon
             Quantumult X 片段: Фрагменты Quantumult X
             Stash 覆写: Перезаписи Stash
-            参数声明（#!arguments）: Объявление параметров (#!arguments)
-            通用设置（[General]）: Общие настройки ([General])
-            本地 DNS 映射（[Host]）: Локальное сопоставление DNS ([Host])
+            参数声明: Объявление параметров
+            通用设置: Общие настройки
+            本地 DNS 映射: Локальное сопоставление DNS
             规则、规则集与 IP 重写: Правила, наборы правил и IP Rewrite
             URL、头部与正文重写及本地文件映射: Перезапись URL, заголовков и тела и Map Local
-            HTTPS 解密（[MITM]）: Расшифровка HTTPS ([MITM])
-            脚本（[Script]）: Скрипты ([Script])
-            参数（Argument）: Аргументы
-            通用配置（General）别名与差异: 'General: псевдонимы и отличия'
+            HTTPS 解密: Расшифровка HTTPS
+            参数: Аргументы
+            通用配置别名与差异: 'Общая конфигурация: псевдонимы и отличия'
             规则与远程规则集: Правила и удалённые наборы правил
             复写（旧版语法）: Перезапись (устаревший синтаксис)
             复写（新版语法）: Перезапись (новый синтаксис)
@@ -407,17 +405,17 @@ nav:
         - 模块总览: config/mitm/modules/index.md
         - Surge 模块:
           - Surge 模块: config/mitm/modules/surge/index.md
-          - 参数声明（#!arguments）: config/mitm/modules/surge/arguments.md
-          - 通用设置（[General]）: config/mitm/modules/surge/general.md
-          - 本地 DNS 映射（[Host]）: config/mitm/modules/surge/host.md
+          - 参数声明: config/mitm/modules/surge/arguments.md
+          - 通用设置: config/mitm/modules/surge/general.md
+          - 本地 DNS 映射: config/mitm/modules/surge/host.md
           - 规则、规则集与 IP 重写: config/mitm/modules/surge/rule.md
           - URL、头部与正文重写及本地文件映射: config/mitm/modules/surge/rewrite.md
-          - HTTPS 解密（[MITM]）: config/mitm/modules/surge/mitm.md
-          - 脚本（[Script]）: config/mitm/modules/surge/script.md
+          - HTTPS 解密: config/mitm/modules/surge/mitm.md
+          - 脚本: config/mitm/modules/surge/script.md
         - Loon 插件:
           - Loon 插件: config/mitm/modules/loon/index.md
-          - 参数（Argument）: config/mitm/modules/loon/argument.md
-          - 通用配置（General）别名与差异: config/mitm/modules/loon/general.md
+          - 参数: config/mitm/modules/loon/argument.md
+          - 通用配置别名与差异: config/mitm/modules/loon/general.md
           - 规则与远程规则集: config/mitm/modules/loon/rule.md
           - 复写（旧版语法）: config/mitm/modules/loon/rewrite-legacy.md
           - 复写（新版语法）: config/mitm/modules/loon/rewrite-new.md

@@ -2,7 +2,7 @@
 description: "Модули Surge MITM в Concord (.sgmodule): разделы, ключи и синтаксис правил."
 ---
 
-# <span class="concord-new-title">Модули Surge (.sgmodule)</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#surge}
+# <span class="concord-new-title">Модули Surge</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#surge}
 
 Модуль Surge — текстовый файл с разделами, содержащий правила,
 перезаписи и скрипты. Строки `#!` объявляют имя, аргументы и подобное;

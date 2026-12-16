@@ -1,4 +1,4 @@
-# Правила и удалённые наборы правил (<span class="concord-new-title">[Rule]</span> / <span class="concord-new-title">[Remote Rule]</span>) <span class="concord-new-badge">✦ Новое в Concord</span> {#rule-remote-rule}
+# <span class="concord-new-title">Правила и удалённые наборы правил</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#rule-remote-rule}
 
 Базовая форма `[Rule]` — как в Surge, её строки находятся перед
 собственными правилами конфигурации. Две дополнительные формы Loon

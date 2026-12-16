@@ -1,4 +1,4 @@
-# <span class="concord-new-title">Scripts (`[Script]`)</span> <span class="concord-new-badge">✦ New in Concord</span> {#script}
+# <span class="concord-new-title">Scripts</span> <span class="concord-new-badge">✦ New in Concord</span> {#script}
 
 Each line is `name = parameter,parameter,…`, with the syntax
 of [Scripts](../../script.md). The lines enter the

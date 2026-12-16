@@ -1,4 +1,4 @@
-# <span class="concord-new-title">DNS 服务与 Hosts（dns、hosts）</span> <span class="concord-new-badge">✦ Concord 新增</span> {#dns}
+# <span class="concord-new-title">DNS 服务与 Hosts</span> <span class="concord-new-badge">✦ Concord 新增</span> {#dns}
 
 `dns` 含 DNS 服务器、fake-ip 过滤与域名对应的服务器；
 `hosts` 是与 `dns` 并列的顶层键，见 [`hosts`](#hosts)：

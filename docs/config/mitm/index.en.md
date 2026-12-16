@@ -21,7 +21,7 @@ When the CA is trusted, the example decrypts only `api.example.com`.
 When the CA is not trusted, HTTPS is forwarded as-is and only plaintext
 HTTP is handled (see [`decrypt-tls`](#decrypt-tls)).
 
-## Processing order {#处理顺序}
+## <span class="concord-new-field">Processing order</span> {#处理顺序}
 
 As a request leaves the client, it passes through, in order:
 
@@ -108,7 +108,7 @@ ports matched by `hostname` are dropped, whether or not the payload is
 QUIC; clients then use decryptable TCP/TLS. `hostname` entries without
 a port cover only ports 80 and 443.
 
-## h2 {#h2}
+## <span class="concord-new-field">h2</span> {#h2}
 
 A boolean, `true/false`, default `false`. When on, HTTP/2 is offered to
 clients; it is always offered to servers.

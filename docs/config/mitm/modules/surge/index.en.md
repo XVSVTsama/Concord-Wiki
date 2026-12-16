@@ -2,7 +2,7 @@
 description: "Concord MITM Surge modules (.sgmodule): sections, keys and rule syntax."
 ---
 
-# <span class="concord-new-title">Surge modules (.sgmodule)</span> <span class="concord-new-badge">✦ New in Concord</span> {#surge}
+# <span class="concord-new-title">Surge modules</span> <span class="concord-new-badge">✦ New in Concord</span> {#surge}
 
 A Surge module is a sectioned text file containing rules, rewrites, and
 scripts. `#!` lines declare the name, arguments, and the like; content is

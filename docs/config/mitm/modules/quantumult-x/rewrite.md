@@ -256,7 +256,7 @@ URL 与请求头文本两者都命中时本行才执行。请求头文本第一�
 状态码 200，请求不发往上游；应答的 `Content-Type` 为行中
 写明的值。`map-local` 只执行第一条命中的行。
 
-## 脚本重写 {#rewrite-script}
+## <span class="concord-new-field">脚本重写</span> {#rewrite-script}
 
 脚本类类型的参数首个字段是脚本路径：远程 URL，或相对路径
 （模块附件）。脚本名是路径的文件名部分，路径中的 `?`、`#`

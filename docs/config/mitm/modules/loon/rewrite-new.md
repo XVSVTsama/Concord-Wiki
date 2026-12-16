@@ -1,4 +1,4 @@
-# 复写（<span class="concord-new-title">[Rewrite]</span>）新版语法 <span class="concord-new-badge">✦ Concord 新增</span> {#rewrite-new}
+# <span class="concord-new-title">复写（新版语法）</span> <span class="concord-new-badge">✦ Concord 新增</span> {#rewrite-new}
 
 新式行的顺序为阶段、条件、`then`、动作，动作以 `|` 连接，
 按书写顺序依次执行：
@@ -11,7 +11,7 @@ response if <条件> then <动作>[ | <动作>…]
 `request` 行在请求阶段执行，`response` 行在响应阶段执行；
 条件成立时执行 `then` 之后的动作。
 
-## 条件 {#condition}
+## <span class="concord-new-field">条件</span> {#condition}
 
 单个测试写 `${变量} == <值>`（相等）或 `${变量} ~= /<正则>/[ims]`（正则命中），
 以 `&&`、`\|\|` 与括号组合；`&&` 先于 `\|\|` 组合。
@@ -104,7 +104,7 @@ response if ${enabled} == true && ${url} ~= /api/ then response.json.delete("dat
 `~=` 的值是正则，对参数文本判定。参数测试在模块读取时
 按当前参数值判定，与其余测试以 `&&`、`\|\|` 组合。
 
-## 捕获 {#capture}
+## <span class="concord-new-field">捕获</span> {#capture}
 
 `~=` 之后写 `as <名>`，捕获正则分组：
 
@@ -120,7 +120,7 @@ request if ${url} ~= /^https:\/\/old\.example\.com(\/.*)$/ as m then url.replace
 - 捕获写在单个 URL 正则测试之后。
 - 捕获名不同于参数名，各个捕获名互不相同。
 
-## 动作 {#new-actions}
+## <span class="concord-new-field">动作</span> {#new-actions}
 
 动作以 `|` 连接，按书写顺序依次执行。`request.…`
 动作用于 `request` 行，`response.…` 用于 `response` 行。
@@ -342,7 +342,7 @@ response if ${url} ~= /api\/config/ then response.body.mock_file("json", "config
 内容。base64 标记为 `true` 时，文件内容是 base64
 编码的数据。
 
-## 字符串 {#strings}
+## <span class="concord-new-field">字符串</span> {#strings}
 
 | 写法 | 说明 |
 |---|---|

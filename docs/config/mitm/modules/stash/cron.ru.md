@@ -1,4 +1,4 @@
-# <span class="concord-new-title">Задачи по расписанию и управление скриптами (cron, script-providers)</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#cron}
+# <span class="concord-new-title">Задачи по расписанию и управление скриптами</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#cron}
 
 У `cron` один ключ — `script`, каждая запись — скрипт по
 расписанию; код скрипта даёт верхний уровень

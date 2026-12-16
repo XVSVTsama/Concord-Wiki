@@ -1,4 +1,4 @@
-# <span class="concord-new-title">Локальное сопоставление DNS (`[Host]`)</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#host}
+# <span class="concord-new-title">Локальное сопоставление DNS</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#host}
 
 Каждая строка — `домен = цель`; домен может нести
 подстановочные знаки `*`. Пропуск этого раздела оставляет

@@ -2,7 +2,7 @@
 description: "Concord MITM Stash 覆写（.stoverride）：顶层键、arguments、http、cron、rules、dns 与 hosts 说明。"
 ---
 
-# <span class="concord-new-title">Stash 覆写（.stoverride）</span> <span class="concord-new-badge">✦ Concord 新增</span> {#stash}
+# <span class="concord-new-title">Stash 覆写</span> <span class="concord-new-badge">✦ Concord 新增</span> {#stash}
 
 Stash 覆写是 YAML 文档。同一份 YAML 可含要解密的主机、URL 与
 头部/正文重写、脚本、规则、DNS 与 hosts，并可含 `arguments`
@@ -42,7 +42,7 @@ rules:
 `rules`、`tiles`、`dns`、`hosts` 之一的文件，生效为
 Stash 覆写。
 
-## 顶层键 {#top-level}
+## <span class="concord-new-field">顶层键</span> {#top-level}
 
 | 名称 | 类型 | 默认 | 说明 |
 |---|---|---|---|

@@ -19,7 +19,7 @@ mitm:
 CA 受信任时，上例只解密 `api.example.com`。CA 不受信任时，HTTPS
 原样转发，只处理明文 HTTP（见 [`decrypt-tls`](#decrypt-tls)）。
 
-## 处理顺序 {#处理顺序}
+## <span class="concord-new-field">处理顺序</span> {#处理顺序}
 
 请求从客户端发出时，依次经过：
 
@@ -94,7 +94,7 @@ mitm:
 都会被丢弃，无论载荷是否为 QUIC；客户端改用可解密的 TCP/TLS。
 无端口的 `hostname` 条目只覆盖 80 与 443 端口。
 
-## h2 {#h2}
+## <span class="concord-new-field">h2</span> {#h2}
 
 布尔值，可选 `true/false`，默认 `false`。开启后对客户端提供 HTTP/2；
 对服务器始终提供。

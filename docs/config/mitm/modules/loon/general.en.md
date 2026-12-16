@@ -1,4 +1,4 @@
-# General configuration (<span class="concord-new-title">[General]</span>) aliases and differences <span class="concord-new-badge">✦ New in Concord</span> {#general-aliases}
+# <span class="concord-new-title">General configuration aliases and differences</span> <span class="concord-new-badge">✦ New in Concord</span> {#general-aliases}
 
 The keys in `[General]` are as in Surge, with the aliases below; each
 alias has the same meaning as the key it points to. Values are

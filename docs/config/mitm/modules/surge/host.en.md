@@ -1,4 +1,4 @@
-# <span class="concord-new-title">Local DNS mapping (`[Host]`)</span> <span class="concord-new-badge">✦ New in Concord</span> {#host}
+# <span class="concord-new-title">Local DNS mapping</span> <span class="concord-new-badge">✦ New in Concord</span> {#host}
 
 Each line is `domain = target`; the domain may carry `*`
 wildcards. Omitting this section leaves the configuration's

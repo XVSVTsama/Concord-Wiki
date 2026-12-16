@@ -125,7 +125,7 @@ mitm:
   module-language: zh-Hans
 ```
 
-## Format recognition {#recognition}
+## <span class="concord-new-field">Format recognition</span> {#recognition}
 
 The format is recognized from the content:
 
@@ -139,7 +139,7 @@ The format is recognized from the content:
 Surge sections likewise take effect in Loon plugins, and `[MITM]`
 likewise takes effect in Quantumult X snippets.
 
-## Comments and `#!` keys {#meta}
+## <span class="concord-new-field">Comments and `#!` keys</span> {#meta}
 
 In sectioned text, blank lines produce no entries. Lines starting with
 `#`, `;`, or `//` are comments; lines starting with `#!` are declarations,
@@ -154,7 +154,7 @@ as in the table below and on each format page.
 For the keys in the table, the first non-empty value is the value, and
 `\n` in a value is a newline.
 
-## Requirement expressions {#requirement}
+## <span class="concord-new-field">Requirement expressions</span> {#requirement}
 
 `#!requirement` is a requirement expression. When the condition holds,
 the module is kept; when it does not hold, the whole module is skipped.
@@ -180,7 +180,7 @@ Variable values in comparisons are as follows.
 | `CORE_VERSION` | Takes part in numeric comparisons; the comparison result takes part in deciding whether the module or line is kept |
 | `SYSTEM_VERSION`, `DEVICE_MODEL`, `DEVICE_NAME` | Equality comparisons against non-empty strings do not hold |
 
-### Line requirements {#line-requirement}
+### <span class="concord-new-field">Line requirements</span> {#line-requirement}
 
 A line requirement decides whether that line is kept: kept when the
 condition holds, skipped when it does not.
@@ -191,7 +191,7 @@ condition holds, skipped when it does not.
 | `<line> #!REQUIREMENT <expression>` | End-of-line form; ` //!REQUIREMENT <expression>` is also a form |
 | `<line> #!IOS-ONLY` | Kept on iOS only; `#!MACOS-ONLY` and `#!TVOS-ONLY` likewise, and system markers can also start with `//!` |
 
-## Merge order {#merge-order}
+## <span class="concord-new-field">Merge order</span> {#merge-order}
 
 In the merged result, modules follow `modules` order. The final
 positions of module content relative to the configuration's own content
@@ -214,7 +214,7 @@ are as follows:
 
 If any module turns on `h2`, the merged `h2` is on.
 
-## Remote files {#remote-files}
+## <span class="concord-new-field">Remote files</span> {#remote-files}
 
 Once a remote file referenced by a module (scripts, Map Local files, jq
 files, and the like) is ready, the line referencing it takes effect.

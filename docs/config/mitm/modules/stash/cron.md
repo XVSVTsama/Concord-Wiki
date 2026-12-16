@@ -1,4 +1,4 @@
-# <span class="concord-new-title">定时任务与管理脚本（cron、script-providers）</span> <span class="concord-new-badge">✦ Concord 新增</span> {#cron}
+# <span class="concord-new-title">定时任务与管理脚本</span> <span class="concord-new-badge">✦ Concord 新增</span> {#cron}
 
 `cron` 下只有 `script` 一个键，其每项是一个定时脚本；
 脚本本体由顶层 [`script-providers`](#script-providers) 按名给出：

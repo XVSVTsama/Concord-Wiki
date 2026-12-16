@@ -21,7 +21,7 @@ HTTPS 主机位于 [`hostname`](index.md#hostname)，设备信任 CA；
   `header-rewrite` 与 `body-rewrite` 按列表顺序全部执行，
   后面的行看到前面改过的内容。
 
-## 通用语法 {#通用语法}
+## <span class="concord-new-field">通用语法</span> {#通用语法}
 
 - 字段之间以空格或制表符分隔。
 - 双引号括起的片段是一个字段，可含空格，引号本身去掉。
@@ -44,7 +44,7 @@ URL 替换、头部正则替换、整头替换和正文正则替换使用以下�
 | `$_` | 整个被替换的文本 |
 | `$$` | 字面 `$` |
 
-## 头部条件 {#头部条件}
+## <span class="concord-new-field">头部条件</span> {#头部条件}
 
 `header-rewrite`、`body-rewrite`、`map-local`、`request-body-mock`
 与 HTTP 脚本在 URL 正则后、动作前带头部条件。
@@ -174,7 +174,7 @@ http-response-jq ^https://api\.example\.com/user .vip = true | .level = 9
 后面的行看到前面改过的正文。压缩正文以解码后的文本参与命中判定与改写；
 改写后的正文为 UTF-8 文本，不带 `Content-Encoding`。
 
-### 正则形式 {#正则形式}
+### <span class="concord-new-field">正则形式</span> {#正则形式}
 
 ```text
 http-response ^https://api\.example\.com/ "vip":false "vip":true "level":0 "level":9
@@ -190,7 +190,7 @@ http-request|http-response <URL 正则> [头部条件…] <正文正则> <替换
 `.` 不跨行，`(?s)` 表示跨行。正文内全部命中都换，
 替换可引用捕获组。含空格的正则或替换以双引号括起。
 
-### jq 形式 {#jq-形式}
+### <span class="concord-new-field">jq 形式</span> {#jq-形式}
 
 ```text
 http-request-jq ^https://api\.example\.com/track del(.device_id)

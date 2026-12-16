@@ -1,4 +1,4 @@
-# <span class="concord-new-title">规则与规则集（rules、rule-providers）</span> <span class="concord-new-badge">✦ Concord 新增</span> {#rules}
+# <span class="concord-new-title">规则与规则集</span> <span class="concord-new-badge">✦ Concord 新增</span> {#rules}
 
 `rules` 每项一行规则，语法同 Surge 的 `[Rule]`：
 形式为 `类型,载荷,策略[,选项…]`，排在配置自身规则之前，

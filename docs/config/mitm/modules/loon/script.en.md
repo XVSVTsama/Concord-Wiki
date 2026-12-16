@@ -1,4 +1,4 @@
-# Scripts (<span class="concord-new-title">[Script]</span>), new syntax <span class="concord-new-badge">✦ New in Concord</span> {#script-new}
+# <span class="concord-new-title">Scripts (new syntax)</span> <span class="concord-new-badge">✦ New in Concord</span> {#script-new}
 
 The order of a new-style script line is trigger, `script(…)`, `with`
 options:

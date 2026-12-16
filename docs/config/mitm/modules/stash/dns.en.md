@@ -1,4 +1,4 @@
-# <span class="concord-new-title">DNS service and Hosts (dns, hosts)</span> <span class="concord-new-badge">✦ New in Concord</span> {#dns}
+# <span class="concord-new-title">DNS service and Hosts</span> <span class="concord-new-badge">✦ New in Concord</span> {#dns}
 
 `dns` contains DNS servers, the fake-ip filter, and the server
 for particular domains; `hosts` is a top-level key beside

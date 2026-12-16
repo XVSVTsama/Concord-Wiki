@@ -1,4 +1,4 @@
-# Arguments (<span class="concord-new-title">[Argument]</span>) <span class="concord-new-badge">✦ New in Concord</span> {#argument}
+# <span class="concord-new-title">Arguments</span> <span class="concord-new-badge">✦ New in Concord</span> {#argument}
 
 One line declares one argument; argument values can be changed in the
 module settings:
@@ -12,7 +12,7 @@ control, followed by values and named items, separated by commas.
 A double-quoted value may contain commas; the quotes are not part of
 the value.
 
-## Controls
+## <span class="concord-new-field">Controls</span>
 
 | Control | Values | Default |
 |---|---|---|
@@ -56,7 +56,7 @@ enabled = switch,true,tag=Enable
 is `false`. The argument value is boolean, pairing with
 `type=boolean`, and is boolean without `type` as well.
 
-## Named items
+## <span class="concord-new-field">Named items</span>
 
 Named items follow the values:
 
@@ -108,7 +108,7 @@ decides only the displayed text and does not change the argument
 value; its order relative to `tag` is free, each starting with its
 named-item name.
 
-## Using argument values
+## <span class="concord-new-field">Using argument values</span>
 
 | Form | Where | Meaning |
 |---|---|---|

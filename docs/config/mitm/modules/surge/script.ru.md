@@ -1,4 +1,4 @@
-# <span class="concord-new-title">Скрипты (`[Script]`)</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#script}
+# <span class="concord-new-title">Скрипты</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#script}
 
 Каждая строка — `имя = параметр,параметр,…`, с синтаксисом
 раздела [Скрипты](../../script.md). Строки входят в

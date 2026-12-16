@@ -1,4 +1,4 @@
-# Rewrite (<span class="concord-new-title">[Rewrite]</span>), legacy syntax <span class="concord-new-badge">✦ New in Concord</span> {#rewrite-legacy}
+# <span class="concord-new-title">Rewrite (legacy syntax)</span> <span class="concord-new-badge">✦ New in Concord</span> {#rewrite-legacy}
 
 The order of a legacy line is URL regex, action, values, with fields
 separated by spaces or tabs:
@@ -14,7 +14,7 @@ separated by spaces or tabs:
   separator.
 - Action names are case-insensitive.
 
-## Reject actions
+## <span class="concord-new-field">Reject actions</span>
 
 Reject actions take no values; a match is answered at once and nothing is
 sent upstream:
@@ -110,7 +110,7 @@ nothing is sent upstream.
 `reject-video` takes no values. A match is answered with 200, an
 empty body, and content type `video/mp4`; nothing is sent upstream.
 
-## Rewriting the URL
+## <span class="concord-new-field">Rewriting the URL</span>
 
 | Form | Meaning |
 |---|---|
@@ -168,7 +168,7 @@ An action and a replacement URL follow `url`, in the form and with
 the effect of the `url` form in [Rewrite lines](../../rewrite.md#url-rewrite);
 the whole line is read in that form.
 
-## Header actions
+## <span class="concord-new-field">Header actions</span>
 
 The header actions are `header-add`, `header-del`, `header-replace`, and
 `header-replace-regex`. They may carry a `request-`/`response-` prefix;
@@ -228,7 +228,7 @@ value is regex-replaced, `$1` and the like in the replacement being
 that regex's capture groups. The prefix decides between request and
 response headers; no prefix means request headers.
 
-## Body actions
+## <span class="concord-new-field">Body actions</span>
 
 Body actions may carry a `request-`/`response-` prefix; without one they
 act on the request body. Several pairs or paths on one line act on the
@@ -307,7 +307,7 @@ the request and response body.
 are deleted. The prefix decides between the request and response
 body; no prefix means the request body.
 
-## Mocking a body
+## <span class="concord-new-field">Mocking a body</span>
 
 `mock-request-body` sends the data upstream as the request body;
 `mock-response-body` answers with the data directly. `key=value`

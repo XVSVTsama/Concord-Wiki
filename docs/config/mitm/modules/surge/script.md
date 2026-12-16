@@ -1,4 +1,4 @@
-# <span class="concord-new-title">脚本（`[Script]`）</span> <span class="concord-new-badge">✦ Concord 新增</span> {#script}
+# <span class="concord-new-title">脚本</span> <span class="concord-new-badge">✦ Concord 新增</span> {#script}
 
 每行形式为 `名称 = 参数,参数,…`，语法同[脚本](../../script.md)。
 行进入配置 `mitm.script`，跟在配置自身行之后，

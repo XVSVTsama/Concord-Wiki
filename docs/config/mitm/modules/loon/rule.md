@@ -1,4 +1,4 @@
-# 规则与远程规则集（<span class="concord-new-title">[Rule]</span> / <span class="concord-new-title">[Remote Rule]</span>） <span class="concord-new-badge">✦ Concord 新增</span> {#rule-remote-rule}
+# <span class="concord-new-title">规则与远程规则集</span> <span class="concord-new-badge">✦ Concord 新增</span> {#rule-remote-rule}
 
 `[Rule]` 的基本写法同 Surge，行排在配置自身规则之前。
 Loon 的另外两种写法为：

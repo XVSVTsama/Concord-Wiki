@@ -1,4 +1,4 @@
-# <span class="concord-new-title">通用设置（`[General]`）</span> <span class="concord-new-badge">✦ Concord 新增</span> {#general}
+# <span class="concord-new-title">通用设置</span> <span class="concord-new-badge">✦ Concord 新增</span> {#general}
 
 这一段包含 DNS 服务器、代理绕过、TUN 路由等网络设置键。
 省略的键对应的配置列表保持不变。键名不区分大小写，

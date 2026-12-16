@@ -1,4 +1,4 @@
-# <span class="concord-new-title">Arguments (`#!arguments`)</span> <span class="concord-new-badge">✦ New in Concord</span> {#arguments}
+# <span class="concord-new-title">Arguments</span> <span class="concord-new-badge">✦ New in Concord</span> {#arguments}
 
 `#!arguments` declares arguments; lines refer to an argument as
 `{{{name}}}`.

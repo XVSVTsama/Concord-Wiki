@@ -1,4 +1,4 @@
-# <span class="concord-new-title">Служба DNS и Hosts (dns, hosts)</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#dns}
+# <span class="concord-new-title">Служба DNS и Hosts</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#dns}
 
 `dns` содержит серверы DNS, фильтр fake-ip и сервер для
 отдельных доменов; `hosts` — ключ верхнего уровня рядом с

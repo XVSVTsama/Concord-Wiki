@@ -1,4 +1,4 @@
-# 参数（<span class="concord-new-title">[Argument]</span>） <span class="concord-new-badge">✦ Concord 新增</span> {#argument}
+# <span class="concord-new-title">参数</span> <span class="concord-new-badge">✦ Concord 新增</span> {#argument}
 
 一行声明一个参数，参数值可在模块设置中更改：
 
@@ -9,7 +9,7 @@
 等号左侧是参数名，右侧第一项是控件，其后是值与命名项，
 各项以逗号分隔。双引号括起的值可含逗号，引号不属于值。
 
-## 控件
+## <span class="concord-new-field">控件</span>
 
 | 控件 | 值 | 缺省值 |
 |---|---|---|
@@ -49,7 +49,7 @@ enabled = switch,true,tag=启用
 首个值是缺省值；不给值时缺省为 `false`。参数值是布尔值，
 与 `type=boolean` 搭配，未声明 `type` 时也是布尔值。
 
-## 命名项
+## <span class="concord-new-field">命名项</span>
 
 值之后是命名项：
 
@@ -96,7 +96,7 @@ enabled = switch,true,tag=启用,desc=示例说明
 不改变参数值；与 `tag` 的先后不限，两者各自以命名项
 名称开始。
 
-## 参数值的使用
+## <span class="concord-new-field">参数值的使用</span>
 
 | 写法 | 用在 | 说明 |
 |---|---|---|

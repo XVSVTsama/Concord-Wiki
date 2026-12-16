@@ -112,7 +112,7 @@ mitm:
   module-language: zh-Hans
 ```
 
-## 格式识别 {#recognition}
+## <span class="concord-new-field">格式识别</span> {#recognition}
 
 格式按内容识别：
 
@@ -126,7 +126,7 @@ mitm:
 Surge 的段在 Loon 插件里同样生效，
 `[MITM]` 在 Quantumult X 片段里同样生效。
 
-## 注释与 `#!` 键 {#meta}
+## <span class="concord-new-field">注释与 `#!` 键</span> {#meta}
 
 段式文本中，空行不产生条目。以 `#`、`;`、`//` 开头的行是注释；
 以 `#!` 开头的行是声明，见下表与各格式页。
@@ -139,7 +139,7 @@ Surge 的段在 Loon 插件里同样生效，
 
 表中键以首个非空值为其值，值中的 `\n` 为换行。
 
-## 需求表达式 {#requirement}
+## <span class="concord-new-field">需求表达式</span> {#requirement}
 
 `#!requirement` 是需求表达式。条件成立时模块保留；
 条件不成立时，整个模块被跳过。
@@ -165,7 +165,7 @@ Surge 的段在 Loon 插件里同样生效，
 | `CORE_VERSION` | 参与数值比较，比较结果参与决定模块或行是否保留 |
 | `SYSTEM_VERSION`、`DEVICE_MODEL`、`DEVICE_NAME` | 与非空字符串的相等比较均不成立 |
 
-### 单行需求 {#line-requirement}
+### <span class="concord-new-field">单行需求</span> {#line-requirement}
 
 单行需求决定该行是否保留：条件成立时保留，条件不成立时跳过。
 
@@ -175,7 +175,7 @@ Surge 的段在 Loon 插件里同样生效，
 | `<行> #!REQUIREMENT <表达式>` | 行尾形式，也可写 ` //!REQUIREMENT <表达式>` |
 | `<行> #!IOS-ONLY` | 只在 iOS 保留；`#!MACOS-ONLY`、`#!TVOS-ONLY` 同理，系统标记也可写 `//!` 开头 |
 
-## 合并顺序 {#merge-order}
+## <span class="concord-new-field">合并顺序</span> {#merge-order}
 
 合并结果中，模块之间按 `modules` 的顺序。
 模块内容与配置自身内容的最终位置关系如下：
@@ -195,7 +195,7 @@ Surge 的段在 Loon 插件里同样生效，
 
 任一模块开启 `h2` 时，合并结果的 `h2` 开启。
 
-## 远程文件 {#remote-files}
+## <span class="concord-new-field">远程文件</span> {#remote-files}
 
 模块引用的远程文件（脚本、Map Local 文件、jq 文件等）就绪后，
 引用它的行生效。MITM 关闭时不抓取远程文件。

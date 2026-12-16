@@ -60,7 +60,7 @@ parameter is written several times, the last one wins.
 answers. Unwritten or empty means `generic`, and values are
 case-insensitive.
 
-### http-request {#type-http-request}
+### <span class="concord-new-field">http-request</span> {#type-http-request}
 
 Runs before the request is sent. The first script whose `pattern` and
 header conditions both match runs; the rest do not.
@@ -72,7 +72,7 @@ header conditions both match runs; the rest do not.
   or abort the request.
 - In the script, `$request` is that request.
 
-### http-response {#type-http-response}
+### <span class="concord-new-field">http-response</span> {#type-http-response}
 
 Runs after the response returns, before it reaches the client. The first
 script whose `pattern` and header conditions both match runs.
@@ -84,7 +84,7 @@ script whose `pattern` and header conditions both match runs.
 - The script has both `$request` (the original request, without body)
   and `$response`.
 
-### rule {#type-rule}
+### <span class="concord-new-field">rule</span> {#type-rule}
 
 Runs when referenced by the rule `SCRIPT,<name>,<policy>`, answering
 whether that rule matches.
@@ -97,7 +97,7 @@ whether that rule matches.
 pick = type=rule,script-path=pick.js
 ```
 
-### dns {#type-dns}
+### <span class="concord-new-field">dns</span> {#type-dns}
 
 Runs when a `hosts` entry references the domain as `script:<name>`,
 answering that domain's resolution.
@@ -110,7 +110,7 @@ answering that domain's resolution.
 resolve = type=dns,script-path=resolve.js
 ```
 
-### cron {#type-cron}
+### <span class="concord-new-field">cron</span> {#type-cron}
 
 Runs on schedule according to `cronexp`, in local time. If the device
 slept through several times, it runs once on waking; if the previous run
@@ -119,7 +119,7 @@ has not finished yet, this run is skipped.
 - `$cronexp` is the line's cron expression as written.
 - The `$done` value is shown on a manual run.
 
-### event {#type-event}
+### <span class="concord-new-field">event</span> {#type-event}
 
 Runs when the event named by `event-name` occurs. `$event.name` is the
 event name.
@@ -128,7 +128,7 @@ event name.
 - `engine-started`: the engine started.
 - `profile-reloaded`: the profile was reloaded.
 
-### generic {#type-generic}
+### <span class="concord-new-field">generic</span> {#type-generic}
 
 Runs when run manually by name. `cron` and `event` scripts can also
 be run manually; on a manual run `$trigger` is `"button"`, and an
@@ -330,13 +330,13 @@ takes the script file name as its name for the HTTP, `cron`, and `event`
 types; for `generic`, `rule`, and `dns` it takes the value after the
 type, or the file name when there is no value either.
 
-## Runtime API {#runtime}
+## <span class="concord-new-field">Runtime API</span> {#runtime}
 
 A global variable set in one run does not appear in the next run.
 `$done(...)` gives the result and ends the run. A script may write
 `return` at its top level.
 
-### $request and $response {#request-response}
+### <span class="concord-new-field">$request and $response</span> {#request-response}
 
 An HTTP script's `$request`:
 
@@ -363,7 +363,7 @@ A `rule` script's `$request` is connection information: `hostname`,
 `processPath`, `userAgent`, `url`, and `dnsResult` (with `v4Addresses`
 and `v6Addresses`). Unavailable items are `null`.
 
-### $done {#done}
+### <span class="concord-new-field">$done</span> {#done}
 
 `http-request` answers with an object; whatever is not given stays as it
 was:
@@ -418,7 +418,7 @@ Present in scripts of every type:
 Present in addition, by type: `$request`, `$response`, `$cronexp`,
 `$event`, `$trigger` (manual runs only), `$domain` (`dns` only).
 
-### $httpClient, $persistentStore and $notification {#apis}
+### <span class="concord-new-field">$httpClient, $persistentStore and $notification</span> {#apis}
 
 `$httpClient.get/post/put/delete/head/options/patch(options, callback)`:
 `options` is a URL string, or
@@ -439,7 +439,7 @@ total limit is 8 MiB, the single-value limit 4 MiB.
 notification; `options` may be a URL string, or an object holding `url`,
 `open-url`, or `openUrl`.
 
-### Quantumult X compatibility objects {#quantumult}
+### <span class="concord-new-field">Quantumult X compatibility objects</span> {#quantumult}
 
 When a script contains `$task.fetch`, `$prefs.`, or `$notify(`, and
 none of `$httpClient`, `$persistentStore`, or `$notification`, the
@@ -452,7 +452,7 @@ script also has the Quantumult X forms:
   `$persistentStore`, returning `undefined` when absent.
 - `$notify(title, subtitle, message, options)`: as `$notification.post`.
 
-## Legacy lines {#legacy}
+## <span class="concord-new-field">Legacy lines</span> {#legacy}
 
 A Loon legacy line has this form: the type at the start of the line,
 then that type's value, then comma-separated parameters, with `tag`

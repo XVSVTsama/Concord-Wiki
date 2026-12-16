@@ -304,7 +304,7 @@ that file as the body, status 200, and the request does not go
 upstream; the response `Content-Type` is the value written in
 the line. `map-local` runs only the first matching line.
 
-## Script rewrites {#rewrite-script}
+## <span class="concord-new-field">Script rewrites</span> {#rewrite-script}
 
 The first field of a script type's parameter is the script path:
 a remote URL, or a relative path (a module attachment). The

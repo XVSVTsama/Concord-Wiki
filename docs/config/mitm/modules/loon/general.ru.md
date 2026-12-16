@@ -1,4 +1,4 @@
-# Общая конфигурация (<span class="concord-new-title">[General]</span>): псевдонимы и отличия <span class="concord-new-badge">✦ Новое в Concord</span> {#general-aliases}
+# <span class="concord-new-title">Общая конфигурация: псевдонимы и отличия</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#general-aliases}
 
 Ключи в `[General]` — как в Surge, с псевдонимами ниже; каждый
 псевдоним означает то же, что и ключ, на который он указывает.

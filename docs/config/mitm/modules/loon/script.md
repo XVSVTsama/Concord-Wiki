@@ -1,4 +1,4 @@
-# 脚本（<span class="concord-new-title">[Script]</span>）新版语法 <span class="concord-new-badge">✦ Concord 新增</span> {#script-new}
+# <span class="concord-new-title">脚本（新版语法）</span> <span class="concord-new-badge">✦ Concord 新增</span> {#script-new}
 
 新式脚本行的顺序为触发、`script(…)`、`with` 选项：
 

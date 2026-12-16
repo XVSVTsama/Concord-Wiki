@@ -1,4 +1,4 @@
-# <span class="concord-new-title">Rules and rule sets (rules, rule-providers)</span> <span class="concord-new-badge">✦ New in Concord</span> {#rules}
+# <span class="concord-new-title">Rules and rule sets</span> <span class="concord-new-badge">✦ New in Concord</span> {#rules}
 
 Each `rules` entry is one rule line, with syntax as in Surge's
 `[Rule]`: the form is `type,payload,policy[,options…]`, placed

@@ -2,7 +2,7 @@
 description: "Concord MITM Stash overrides (.stoverride): top-level keys, arguments, http, cron, rules, dns and hosts."
 ---
 
-# <span class="concord-new-title">Stash overrides (.stoverride)</span> <span class="concord-new-badge">✦ New in Concord</span> {#stash}
+# <span class="concord-new-title">Stash overrides</span> <span class="concord-new-badge">✦ New in Concord</span> {#stash}
 
 A Stash override is a YAML document. One YAML document can
 contain hosts to decrypt, URL and header/body rewrites, scripts,
@@ -44,7 +44,7 @@ A file with no section-header lines whose top level contains
 one of `http`, `script-providers`, `cron`, `rules`, `tiles`,
 `dns`, `hosts` takes effect as a Stash override.
 
-## Top-level keys {#top-level}
+## <span class="concord-new-field">Top-level keys</span> {#top-level}
 
 | Name | Type | Default | Notes |
 |---|---|---|---|

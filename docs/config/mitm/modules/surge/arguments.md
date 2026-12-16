@@ -1,4 +1,4 @@
-# <span class="concord-new-title">参数声明（`#!arguments`）</span> <span class="concord-new-badge">✦ Concord 新增</span> {#arguments}
+# <span class="concord-new-title">参数声明</span> <span class="concord-new-badge">✦ Concord 新增</span> {#arguments}
 
 `#!arguments` 声明参数；各行以 `{{{名}}}` 引用参数。
 

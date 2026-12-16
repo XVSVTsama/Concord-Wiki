@@ -1,4 +1,4 @@
-# Rewrite (<span class="concord-new-title">[Rewrite]</span>), new syntax <span class="concord-new-badge">✦ New in Concord</span> {#rewrite-new}
+# <span class="concord-new-title">Rewrite (new syntax)</span> <span class="concord-new-badge">✦ New in Concord</span> {#rewrite-new}
 
 The order of a new-style line is phase, condition, `then`, actions, with
 actions joined by `|` and running in written order:
@@ -11,7 +11,7 @@ response if <condition> then <action>[ | <action>…]
 A `request` line runs in the request phase and a `response` line in the
 response phase; when the condition holds, the actions after `then` run.
 
-## Conditions {#condition}
+## <span class="concord-new-field">Conditions</span> {#condition}
 
 A single test is `${variable} == <value>` (equal) or
 `${variable} ~= /<regex>/[ims]` (regex match), combined with `&&`,
@@ -114,7 +114,7 @@ regex judged against the argument text. An argument test is decided
 by the argument's current value when the module is read, and combines
 with the other tests through `&&` and `\|\|`.
 
-## Captures {#capture}
+## <span class="concord-new-field">Captures</span> {#capture}
 
 `as <name>` after `~=` captures the regex's groups:
 
@@ -134,7 +134,7 @@ URL.
 - A capture name differs from every argument name, and capture names
   differ from each other.
 
-## Actions {#new-actions}
+## <span class="concord-new-field">Actions</span> {#new-actions}
 
 Actions are joined by `|` and run in written order. `request.…`
 actions apply to `request` lines and `response.…` actions to
@@ -369,7 +369,7 @@ The argument order of `request.body.mock_file(…)` and
 argument a file path and the data that file's contents. With the
 base64 marker `true`, the file contents are base64-encoded data.
 
-## Strings {#strings}
+## <span class="concord-new-field">Strings</span> {#strings}
 
 | Form | Meaning |
 |---|---|

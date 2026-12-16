@@ -1,4 +1,4 @@
-# <span class="concord-new-title">HTTP-движок (http)</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#http}
+# <span class="concord-new-title">HTTP-движок</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#http}
 
 Каждый ключ под `http` содержит список, по одной записи в
 элементе:

@@ -1,4 +1,4 @@
-# <span class="concord-new-title">Override parameters (arguments)</span> <span class="concord-new-badge">✦ New in Concord</span> {#arguments}
+# <span class="concord-new-title">Override parameters</span> <span class="concord-new-badge">✦ New in Concord</span> {#arguments}
 
 `arguments` maps argument names to declarations; argument
 values are chosen when the override is enabled:
@@ -126,7 +126,7 @@ inside a string as the number's text. It sits beside `type`
 in the same declaration, commonly with `input`, as in
 `retries` above.
 
-## Filling ${args.<name>} {#args-fill}
+## <span class="concord-new-field">Filling ${args.<name>}</span> {#args-fill}
 
 The final content at an `${args.<name>}` reference is the
 chosen value, or the declared `default` when no value is

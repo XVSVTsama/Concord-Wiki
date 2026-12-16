@@ -1,4 +1,4 @@
-# Скрипты (<span class="concord-new-title">[Script]</span>), новый синтаксис <span class="concord-new-badge">✦ Новое в Concord</span> {#script-new}
+# <span class="concord-new-title">Скрипты (новый синтаксис)</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#script-new}
 
 Порядок строки скрипта нового стиля — триггер, `script(…)`, параметры
 `with`:

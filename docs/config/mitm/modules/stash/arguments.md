@@ -1,4 +1,4 @@
-# <span class="concord-new-title">覆写参数（arguments）</span> <span class="concord-new-badge">✦ Concord 新增</span> {#arguments}
+# <span class="concord-new-title">覆写参数</span> <span class="concord-new-badge">✦ Concord 新增</span> {#arguments}
 
 `arguments` 是参数名到声明的映射，参数值在启用时选定：
 
@@ -115,7 +115,7 @@ arguments:
 数字，串内引用处为数字的文本。它与 `type` 并列写在同一
 声明内，常与 `input` 同用，如上例 `retries`。
 
-## ${args.<名>} 填充 {#args-fill}
+## <span class="concord-new-field">${args.<名>} 填充</span> {#args-fill}
 
 `${args.<名>}` 引用处最终为选定值；未选定时为声明的
 `default`：

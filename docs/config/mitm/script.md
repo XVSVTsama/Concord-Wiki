@@ -54,7 +54,7 @@ daily = type=cron,cronexp="0 9 * * *",script-path=daily.js
 `type` 决定脚本何时运行、拿到什么、以什么回答。
 不写或写空为 `generic`，取值不区分大小写。
 
-### http-request {#type-http-request}
+### <span class="concord-new-field">http-request</span> {#type-http-request}
 
 请求发出前运行。`pattern` 与头部条件都命中的第一条运行，其余不运行。
 
@@ -63,7 +63,7 @@ daily = type=cron,cronexp="0 9 * * *",script-path=daily.js
   也可直接给出响应或中止请求。
 - 脚本中 `$request` 为该请求。
 
-### http-response {#type-http-response}
+### <span class="concord-new-field">http-response</span> {#type-http-response}
 
 响应返回后、交给客户端前运行。`pattern` 与头部条件都命中的第一条运行。
 
@@ -72,7 +72,7 @@ daily = type=cron,cronexp="0 9 * * *",script-path=daily.js
   也可中止响应。
 - 脚本中同时有 `$request`（原请求，无正文）与 `$response`。
 
-### rule {#type-rule}
+### <span class="concord-new-field">rule</span> {#type-rule}
 
 规则 `SCRIPT,<名称>,<策略>` 引用时运行，回答该规则是否命中。
 
@@ -83,7 +83,7 @@ daily = type=cron,cronexp="0 9 * * *",script-path=daily.js
 pick = type=rule,script-path=pick.js
 ```
 
-### dns {#type-dns}
+### <span class="concord-new-field">dns</span> {#type-dns}
 
 `hosts` 条目以 `script:<名称>` 引用该域名时运行，回答该域名的解析。
 
@@ -95,7 +95,7 @@ pick = type=rule,script-path=pick.js
 resolve = type=dns,script-path=resolve.js
 ```
 
-### cron {#type-cron}
+### <span class="concord-new-field">cron</span> {#type-cron}
 
 按 `cronexp` 在本地时间定时运行。设备休眠错过多个时刻时，
 醒来只补跑一次；上一次还没跑完时，本次跳过。
@@ -103,7 +103,7 @@ resolve = type=dns,script-path=resolve.js
 - `$cronexp` 是该行的 cron 表达式原文。
 - `$done` 的值在手动运行时展示。
 
-### event {#type-event}
+### <span class="concord-new-field">event</span> {#type-event}
 
 `event-name` 指定的事件发生时运行。`$event.name` 是事件名。
 
@@ -111,7 +111,7 @@ resolve = type=dns,script-path=resolve.js
 - `engine-started`：引擎启动。
 - `profile-reloaded`：配置重载。
 
-### generic {#type-generic}
+### <span class="concord-new-field">generic</span> {#type-generic}
 
 以名称手动运行时运行。`cron` 与 `event` 脚本也可手动运行；
 手动运行时 `$trigger` 为 `"button"`，
@@ -292,12 +292,12 @@ net = type=event,event-name=network-changed,script-path=net.js
 旧式行不写 `tag` 时，HTTP、`cron`、`event` 类以脚本文件名作名称；
 `generic`、`rule`、`dns` 类以类型后的值作名称，值也没有时用文件名。
 
-## 运行时 API {#runtime}
+## <span class="concord-new-field">运行时 API</span> {#runtime}
 
 一次运行中设置的全局变量在下一次运行中不出现。
 `$done(...)` 给出结果并结束本次运行。脚本顶层可写 `return`。
 
-### $request 与 $response {#request-response}
+### <span class="concord-new-field">$request 与 $response</span> {#request-response}
 
 HTTP 类的 `$request`：
 
@@ -324,7 +324,7 @@ HTTP 类的 `$request`：
 `url`、`dnsResult`（含 `v4Addresses` 与 `v6Addresses`）。
 拿不到的项为 `null`。
 
-### $done {#done}
+### <span class="concord-new-field">$done</span> {#done}
 
 `http-request` 以对象回答，未给的项保持原样：
 
@@ -377,7 +377,7 @@ HTTP 类的 `$request`：
 按类型另外出现：`$request`、`$response`、`$cronexp`、`$event`、
 `$trigger`（仅手动运行）、`$domain`（仅 `dns`）。
 
-### $httpClient、$persistentStore 与 $notification {#apis}
+### <span class="concord-new-field">$httpClient、$persistentStore 与 $notification</span> {#apis}
 
 `$httpClient.get/post/put/delete/head/options/patch(options, callback)`：
 `options` 是 URL 字符串，或
@@ -395,7 +395,7 @@ HTTP 类的 `$request`：
 `$notification.post(title, subtitle, body, options)` 发通知；
 `options` 可给 URL 字符串，或含 `url`、`open-url`、`openUrl` 的对象。
 
-### Quantumult X 兼容对象 {#quantumult}
+### <span class="concord-new-field">Quantumult X 兼容对象</span> {#quantumult}
 
 脚本中写有 `$task.fetch`、`$prefs.` 或 `$notify(`，
 且未写 `$httpClient`、`$persistentStore`、`$notification` 时，
@@ -407,7 +407,7 @@ HTTP 类的 `$request`：
   同 `$persistentStore`，读不到时返回 `undefined`。
 - `$notify(title, subtitle, message, options)`：同 `$notification.post`。
 
-## 旧式行 {#legacy}
+## <span class="concord-new-field">旧式行</span> {#legacy}
 
 Loon 旧式行的形式为：类型写在行首，其后是该类型的值，
 再跟逗号分隔的参数，`tag` 给出名称。参数与命名行相同。

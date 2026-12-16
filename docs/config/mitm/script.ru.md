@@ -58,7 +58,7 @@ daily = type=cron,cronexp="0 9 * * *",script-path=daily.js
 Отсутствие или пустое значение означает `generic`, значения нечувствительны
 к регистру.
 
-### http-request {#type-http-request}
+### <span class="concord-new-field">http-request</span> {#type-http-request}
 
 Выполняется перед отправкой запроса. Выполняется первая строка, у которой
 совпадают и `pattern`, и условия на заголовки, остальные не выполняются.
@@ -69,7 +69,7 @@ daily = type=cron,cronexp="0 9 * * *",script-path=daily.js
   прочитано) тело запроса, а также сразу дать ответ или прервать запрос.
 - В скрипте `$request` — этот запрос.
 
-### http-response {#type-http-response}
+### <span class="concord-new-field">http-response</span> {#type-http-response}
 
 Выполняется после возврата ответа, до передачи клиенту. Выполняется первая
 строка, у которой совпадают и `pattern`, и условия на заголовки.
@@ -80,7 +80,7 @@ daily = type=cron,cronexp="0 9 * * *",script-path=daily.js
   (когда прочитано) тело ответа, а также прервать ответ.
 - В скрипте есть и `$request` (исходный запрос, без тела), и `$response`.
 
-### rule {#type-rule}
+### <span class="concord-new-field">rule</span> {#type-rule}
 
 Выполняется, когда правило `SCRIPT,<имя>,<политика>` ссылается на скрипт,
 и отвечает, совпадает ли это правило.
@@ -92,7 +92,7 @@ daily = type=cron,cronexp="0 9 * * *",script-path=daily.js
 pick = type=rule,script-path=pick.js
 ```
 
-### dns {#type-dns}
+### <span class="concord-new-field">dns</span> {#type-dns}
 
 Выполняется, когда запись `hosts` ссылается на домен как `script:<имя>`,
 и отвечает разрешением этого домена.
@@ -105,7 +105,7 @@ pick = type=rule,script-path=pick.js
 resolve = type=dns,script-path=resolve.js
 ```
 
-### cron {#type-cron}
+### <span class="concord-new-field">cron</span> {#type-cron}
 
 Выполняется по расписанию согласно `cronexp`, по местному времени. Если устройство
 проспало несколько моментов, при пробуждении скрипт выполняется один раз;
@@ -114,7 +114,7 @@ resolve = type=dns,script-path=resolve.js
 - `$cronexp` — выражение cron этой строки как записано.
 - Значение `$done` показывается при ручном запуске.
 
-### event {#type-event}
+### <span class="concord-new-field">event</span> {#type-event}
 
 Выполняется, когда происходит событие, указанное в `event-name`. `$event.name` — имя события.
 
@@ -122,7 +122,7 @@ resolve = type=dns,script-path=resolve.js
 - `engine-started`: движок запустился.
 - `profile-reloaded`: конфигурация перезагружена.
 
-### generic {#type-generic}
+### <span class="concord-new-field">generic</span> {#type-generic}
 
 Выполняется при ручном запуске по имени. Скрипты `cron` и `event` тоже
 можно запускать вручную; при ручном запуске `$trigger` равен `"button"`,
@@ -314,13 +314,13 @@ net = type=event,event-name=network-changed,script-path=net.js
 и `event` берут имя файла скрипта в качестве имени; типы `generic`, `rule`
 и `dns` берут значение после типа, а когда значения тоже нет, используют имя файла.
 
-## API времени выполнения {#runtime}
+## <span class="concord-new-field">API времени выполнения</span> {#runtime}
 
 Глобальная переменная, заданная в одном выполнении, не появляется в
 следующем выполнении. `$done(...)` даёт результат и завершает выполнение.
 В скрипте можно записать `return` на верхнем уровне.
 
-### $request и $response {#request-response}
+### <span class="concord-new-field">$request и $response</span> {#request-response}
 
 `$request` типов HTTP:
 
@@ -347,7 +347,7 @@ net = type=event,event-name=network-changed,script-path=net.js
 `url`, `dnsResult` (с `v4Addresses` и `v6Addresses`).
 Недоступные пункты — `null`.
 
-### $done {#done}
+### <span class="concord-new-field">$done</span> {#done}
 
 `http-request` отвечает объектом, незаданные пункты остаются как были:
 
@@ -400,7 +400,7 @@ net = type=event,event-name=network-changed,script-path=net.js
 Дополнительно по типу есть: `$request`, `$response`, `$cronexp`, `$event`,
 `$trigger` (только ручные запуски), `$domain` (только `dns`).
 
-### $httpClient, $persistentStore и $notification {#apis}
+### <span class="concord-new-field">$httpClient, $persistentStore и $notification</span> {#apis}
 
 `$httpClient.get/post/put/delete/head/options/patch(options, callback)`:
 `options` — строка URL или
@@ -418,7 +418,7 @@ net = type=event,event-name=network-changed,script-path=net.js
 `$notification.post(title, subtitle, body, options)` отправляет уведомление;
 `options` можно дать строкой URL или объектом с `url`, `open-url`, `openUrl`.
 
-### Объекты совместимости Quantumult X {#quantumult}
+### <span class="concord-new-field">Объекты совместимости Quantumult X</span> {#quantumult}
 
 Когда в скрипте записаны `$task.fetch`, `$prefs.` или `$notify(`
 и не записаны `$httpClient`, `$persistentStore`, `$notification`,
@@ -430,7 +430,7 @@ net = type=event,event-name=network-changed,script-path=net.js
   как `$persistentStore`, при отсутствии читается `undefined`.
 - `$notify(title, subtitle, message, options)`: как `$notification.post`.
 
-## Устаревшие строки {#legacy}
+## <span class="concord-new-field">Устаревшие строки</span> {#legacy}
 
 Устаревшая строка Loon имеет такую форму: тип пишется в начале строки, за ним —
 значение этого типа, затем параметры через запятую, а `tag` задаёт имя.

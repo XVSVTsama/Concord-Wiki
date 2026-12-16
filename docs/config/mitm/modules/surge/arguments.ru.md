@@ -1,4 +1,4 @@
-# <span class="concord-new-title">Объявление параметров (`#!arguments`)</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#arguments}
+# <span class="concord-new-title">Объявление параметров</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#arguments}
 
 `#!arguments` объявляет аргументы; строки ссылаются на аргумент
 как `{{{имя}}}`.

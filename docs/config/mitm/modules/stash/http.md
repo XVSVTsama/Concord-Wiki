@@ -1,4 +1,4 @@
-# <span class="concord-new-title">HTTP 引擎（http）</span> <span class="concord-new-badge">✦ Concord 新增</span> {#http}
+# <span class="concord-new-title">HTTP 引擎</span> <span class="concord-new-badge">✦ Concord 新增</span> {#http}
 
 `http` 下各键的值是列表，每项一条。各键如下：
 

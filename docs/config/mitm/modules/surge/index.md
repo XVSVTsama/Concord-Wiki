@@ -2,7 +2,7 @@
 description: "Concord MITM Surge 模块（.sgmodule）：段、键与规则语法说明。"
 ---
 
-# <span class="concord-new-title">Surge 模块（.sgmodule）</span> <span class="concord-new-badge">✦ Concord 新增</span> {#surge}
+# <span class="concord-new-title">Surge 模块</span> <span class="concord-new-badge">✦ Concord 新增</span> {#surge}
 
 Surge 模块是分段文本文件，内容包括规则、重写与脚本。
 `#!` 行声明名称、参数等信息；`[段名]` 之下为逐行内容。例子：

@@ -1,4 +1,4 @@
-# <span class="concord-new-title">HTTP engine (http)</span> <span class="concord-new-badge">✦ New in Concord</span> {#http}
+# <span class="concord-new-title">HTTP engine</span> <span class="concord-new-badge">✦ New in Concord</span> {#http}
 
 Each key under `http` holds a list, one entry per item:
 

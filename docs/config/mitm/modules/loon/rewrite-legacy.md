@@ -1,4 +1,4 @@
-# 复写（<span class="concord-new-title">[Rewrite]</span>）旧版语法 <span class="concord-new-badge">✦ Concord 新增</span> {#rewrite-legacy}
+# <span class="concord-new-title">复写（旧版语法）</span> <span class="concord-new-badge">✦ Concord 新增</span> {#rewrite-legacy}
 
 旧式行的顺序为 URL 正则、动作、值，字段之间以空格或制表符分隔：
 
@@ -11,7 +11,7 @@
 - 正则与动作之间的 `-` 或 `_` 是可选分隔符。
 - 动作名不区分大小写。
 
-## 拒绝类动作
+## <span class="concord-new-field">拒绝类动作</span>
 
 拒绝类动作无值，命中即应答，不再向上游发送：
 
@@ -105,7 +105,7 @@
 `reject-video` 无值。命中时以 200 应答，正文为空，
 内容类型是 `video/mp4`，不向上游发送。
 
-## 改写 URL
+## <span class="concord-new-field">改写 URL</span>
 
 | 写法 | 说明 |
 |---|---|
@@ -160,7 +160,7 @@
 [重写行](../../rewrite.md#url-rewrite)的 `url` 形式，
 整行按该形式读取。
 
-## 头部动作
+## <span class="concord-new-field">头部动作</span>
 
 头部动作为 `header-add`、`header-del`、`header-replace`、
 `header-replace-regex`。可带 `request-`/`response-` 前缀；
@@ -216,7 +216,7 @@
 替换串中的 `$1` 等是该正则的捕获组。前缀决定改
 请求头还是响应头，不带前缀改请求头。
 
-## 正文动作
+## <span class="concord-new-field">正文动作</span>
 
 正文动作可带 `request-`/`response-` 前缀；不带前缀时改请求正文。
 多对、多路径在一行中按书写顺序依次作用于同一正文：
@@ -288,7 +288,7 @@
 路径。前缀决定改请求正文还是响应正文，不带前缀改
 请求正文。
 
-## mock 正文
+## <span class="concord-new-field">mock 正文</span>
 
 `mock-request-body` 把数据作为请求体发往上游，
 `mock-response-body` 直接以数据应答。动作之后是 `键=值` 参数，
