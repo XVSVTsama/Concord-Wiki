@@ -39,7 +39,9 @@ places that list after the profile's `nameserver`.
 `nameserver-policy` has no such marker semantics; its entries
 join the profile's `nameserver-policy`.
 
-## <span class="concord-new-field">nameserver</span> {#nameserver}
+## <span class="concord-new-field">DNS servers (nameserver)</span> {#nameserver}
+
+Type: server list or single value. Omitted: the profile's `dns.nameserver` is unchanged.
 
 ```yaml
 dns:
@@ -48,14 +50,13 @@ dns:
     - https://dns.example.com/dns-query
 ```
 
-- Type: server list or single value.
-- Omitted: the profile's `dns.nameserver` is unchanged.
-
 `nameserver` lands in the profile's `dns.nameserver`; its
 order against the profile's own list is set by the marker on
 the key's line, as above. Order inside the list is as written.
 
-## <span class="concord-new-field">default-nameserver</span> {#default-nameserver}
+## <span class="concord-new-field">Default DNS servers (default-nameserver)</span> {#default-nameserver}
+
+Type: server list or single value. Omitted: the profile's `dns.default-nameserver` is unchanged.
 
 ```yaml
 dns:
@@ -63,15 +64,14 @@ dns:
     - 223.5.5.5
 ```
 
-- Type: server list or single value.
-- Omitted: the profile's `dns.default-nameserver` is unchanged.
-
 `default-nameserver` lands in the profile's
 `dns.default-nameserver`, the default servers used to resolve
 other DNS servers' domain names. Marker and order semantics
 are as for `nameserver`.
 
-## <span class="concord-new-field">fake-ip-filter</span> {#fake-ip-filter}
+## <span class="concord-new-field">Domains exempt from fake-ip (fake-ip-filter)</span> {#fake-ip-filter}
+
+Type: list or single value, each entry a domain pattern. Omitted: the profile's `dns.fake-ip-filter` is unchanged.
 
 ```yaml
 dns:
@@ -79,16 +79,15 @@ dns:
     - "*.example.com"
 ```
 
-- Type: list or single value, each entry a domain pattern.
-- Omitted: the profile's `dns.fake-ip-filter` is unchanged.
-
 `fake-ip-filter` lands in the profile's `dns.fake-ip-filter`:
 matching domains do not go through fake-ip. Marker and order
 semantics are as for `nameserver`; each entry joins the list
 as written, in the form of the profile's `fake-ip-filter`
 entries.
 
-## <span class="concord-new-field">nameserver-policy</span> {#nameserver-policy}
+## <span class="concord-new-field">DNS servers per domain (nameserver-policy)</span> {#nameserver-policy}
+
+Type: mapping, domains to a server or server list. Omitted: no per-domain server entries join.
 
 ```yaml
 dns:
@@ -99,16 +98,13 @@ dns:
       - 10.0.0.54
 ```
 
-- Type: mapping, domains to a server or server list.
-- Omitted: no per-domain server entries join.
-
 Each `nameserver-policy` entry names the resolution servers
 for that domain and lands in the profile's
 `dns.nameserver-policy`; a single value and a one-entry list
 are the same. The `server:` form under [`hosts`](#hosts)
 lands in the same place.
 
-## <span class="concord-new-field">hosts</span> {#hosts}
+## <span class="concord-new-field">Domain resolution mapping (hosts)</span> {#hosts}
 
 `hosts` maps domains to resolution targets, with one target or
 a list of targets as the value:
@@ -122,15 +118,13 @@ hosts:
   internal.example.com: server:1.1.1.1
 ```
 
-- Type: mapping, domains (wildcards such as `*` allowed) to a
-  target or target list.
-- Omitted: the profile's `hosts` is unchanged.
+Type: mapping, domains (wildcards such as `*` allowed) to a target or target list. Omitted: the profile's `hosts` is unchanged.
 
-| Value | Notes |
-|---|---|
-| An IP or alias domain, or a list of them | The domain resolves to these targets, in the profile's `hosts` |
-| `server:<DNS server>` | The domain's `nameserver-policy`; server forms as in `dns` |
-| `script:<script name>` | Resolved by that `dns` script |
+An IP or alias domain, or a list of them: The domain resolves to these targets, in the profile's `hosts`.
+
+`server:<DNS server>`: The domain's `nameserver-policy`; server forms as in `dns`.
+
+`script:<script name>`: Resolved by that `dns` script.
 
 With a list value, list order is target order. `server:` and
 `script:` are prefixes on a single value, not mixed into a

@@ -7,12 +7,12 @@ separated by spaces or tabs:
 <URL regex> [-|_] <action> <values…>
 ```
 
-- Content in double quotes is one field; `\"` in it is a literal quote.
-- Single quotes at the start of a field or after `=` enclose content;
-  elsewhere a single quote is an ordinary character.
-- The `-` or `_` between the regex and the action is an optional
-  separator.
-- Action names are case-insensitive.
+Content in double quotes is one field; `\"` in it is a literal
+quote. Single quotes at the start of a field or after `=` enclose
+content; elsewhere a single quote is an ordinary character.
+
+The `-` or `_` between the regex and the action is an optional
+separator. Action names are case-insensitive.
 
 ## <span class="concord-new-field">Reject actions</span>
 
@@ -28,7 +28,7 @@ sent upstream:
 | `reject-array` | `[]` |
 | `reject-video` | 200 with an empty `video/mp4` body |
 
-### <span class="concord-new-title">reject</span> {#reject}
+### <span class="concord-new-title">Reject request (reject)</span> {#reject}
 
 ```text
 ^https://ads\.example\.com/ reject
@@ -38,7 +38,7 @@ sent upstream:
 request is refused, nothing is sent upstream, and there is no HTTP
 response body.
 
-### <span class="concord-new-title">reject-drop</span> {#reject-drop}
+### <span class="concord-new-title">Reject request (reject-drop)</span> {#reject-drop}
 
 ```text
 ^https://ads\.example\.com/ reject-drop
@@ -47,7 +47,7 @@ response body.
 `reject-drop` takes no values and answers as `reject`: the request
 is refused and nothing is sent upstream.
 
-### <span class="concord-new-title">reject-no-drop</span> {#reject-no-drop}
+### <span class="concord-new-title">Reject request (reject-no-drop)</span> {#reject-no-drop}
 
 ```text
 ^https://ads\.example\.com/ reject-no-drop
@@ -56,7 +56,7 @@ is refused and nothing is sent upstream.
 `reject-no-drop` takes no values and answers as `reject`: the
 request is refused and nothing is sent upstream.
 
-### <span class="concord-new-title">reject-200</span> {#reject-200}
+### <span class="concord-new-title">Respond with an empty 200 (reject-200)</span> {#reject-200}
 
 ```text
 ^https://ads\.example\.com/ reject-200
@@ -65,7 +65,7 @@ request is refused and nothing is sent upstream.
 `reject-200` takes no values. A match is answered with 200 and an
 empty body; nothing is sent upstream.
 
-### <span class="concord-new-title">reject-img</span> {#reject-img}
+### <span class="concord-new-title">Respond with a 1×1 GIF (reject-img)</span> {#reject-img}
 
 ```text
 ^https://ads\.example\.com/.*\.png reject-img
@@ -74,7 +74,7 @@ empty body; nothing is sent upstream.
 `reject-img` takes no values. A match is answered with a 1×1 GIF;
 nothing is sent upstream.
 
-### <span class="concord-new-title">reject-tinygif</span> {#reject-tinygif}
+### <span class="concord-new-title">Respond with a 1×1 GIF (reject-tinygif)</span> {#reject-tinygif}
 
 ```text
 ^https://ads\.example\.com/.*\.png reject-tinygif
@@ -83,7 +83,7 @@ nothing is sent upstream.
 `reject-tinygif` takes no values and answers as `reject-img`: a
 1×1 GIF, with nothing sent upstream.
 
-### <span class="concord-new-title">reject-dict</span> {#reject-dict}
+### <span class="concord-new-title">Respond with an empty object (reject-dict)</span> {#reject-dict}
 
 ```text
 ^https://api\.example\.com/ads reject-dict
@@ -92,7 +92,7 @@ nothing is sent upstream.
 `reject-dict` takes no values. A match is answered with `{}`;
 nothing is sent upstream.
 
-### <span class="concord-new-title">reject-array</span> {#reject-array}
+### <span class="concord-new-title">Respond with an empty array (reject-array)</span> {#reject-array}
 
 ```text
 ^https://api\.example\.com/list reject-array
@@ -101,7 +101,7 @@ nothing is sent upstream.
 `reject-array` takes no values. A match is answered with `[]`;
 nothing is sent upstream.
 
-### <span class="concord-new-title">reject-video</span> {#reject-video}
+### <span class="concord-new-title">Respond with an empty video (reject-video)</span> {#reject-video}
 
 ```text
 ^https://ads\.example\.com/.*\.mp4 reject-video
@@ -112,19 +112,19 @@ empty body, and content type `video/mp4`; nothing is sent upstream.
 
 ## <span class="concord-new-field">Rewriting the URL</span>
 
-| Form | Meaning |
-|---|---|
-| `<regex> 302 <target>`, `<regex> 307 <target>` | Redirect to the target with that status code |
-| `<regex> header <target>` | Rewrite the request URL and send it on |
-| `<regex> <target> 302\|307\|header` | The action after the target; same meaning |
-| `<regex> <target>` | Target only, with the same effect as `header` |
-| `<regex> url …` | The form and effect of the `url` form in [Rewrite lines](../../rewrite.md#url-rewrite) |
+`302` and `307` redirect to the target with that status code,
+`header` rewrites the request URL and sends it on, and `url` has the
+form and effect of the `url` form in
+[Rewrite lines](../../rewrite.md#url-rewrite). The action can also
+follow the target, as in `<regex> <target> 302`, with the same
+meaning; the line remains regex, target, action in three fields. A
+target written alone, with no action, has the same effect as
+`header`.
 
 `$1` and the like in the target string are the URL regex's capture
-groups. The action can also follow the target, the line remaining
-regex, target, action in three fields.
+groups.
 
-### <span class="concord-new-title">302</span> {#status-302}
+### <span class="concord-new-title">Redirect (302)</span> {#status-302}
 
 ```text
 ^https://old\.example\.com/(.*) 302 https://new.example.com/$1
@@ -136,7 +136,7 @@ request is not sent upstream under the original URL. With the action
 after the target the line is `<regex> <target> 302`, with the same
 meaning.
 
-### <span class="concord-new-title">307</span> {#status-307}
+### <span class="concord-new-title">Redirect (307)</span> {#status-307}
 
 ```text
 ^https://old\.example\.com/(.*) 307 https://new.example.com/$1
@@ -146,7 +146,7 @@ The redirect target follows `307`, with the meaning of `302` and
 status code 307. With the action after the target the line is
 `<regex> <target> 307`.
 
-### <span class="concord-new-title">header</span> {#header}
+### <span class="concord-new-title">Rewrite request URL (header)</span> {#header}
 
 ```text
 ^https://old\.example\.com/(.*) header https://new.example.com/$1
@@ -158,7 +158,7 @@ the request is sent on under the new URL. Writing the target alone,
 without an action, has the same effect; with the action after the
 target the line is `<regex> <target> header`.
 
-### <span class="concord-new-title">url</span> {#url}
+### <span class="concord-new-title">URL rewrite form (url)</span> {#url}
 
 ```text
 ^https://old\.example\.com/(.*) url header https://new.example.com/$1
@@ -182,7 +182,7 @@ groups, each acting on the same message head in written order:
 | `header-del` | `<name>` | Delete the header |
 | `header-replace-regex` | `<name> <regex> <replacement>` | Regex-replace within the header value |
 
-### <span class="concord-new-title">header-add</span> {#header-add}
+### <span class="concord-new-title">Add headers (header-add)</span> {#header-add}
 
 ```text
 ^https://api\.example\.com/ header-add X-Env prod X-Trace on
@@ -194,7 +194,7 @@ head; a `request-` prefix acts on request headers, `response-` on
 response headers, and no prefix on request headers. When a header of
 the same name already exists, the new value stands alongside the old.
 
-### <span class="concord-new-title">header-replace</span> {#header-replace}
+### <span class="concord-new-title">Replace header values (header-replace)</span> {#header-replace}
 
 ```text
 ^https://api\.example\.com/ response-header-replace Server concord
@@ -205,7 +205,7 @@ hold several groups. On a match the value of the named header is
 replaced with the given value. The prefix decides between request
 and response headers; no prefix means request headers.
 
-### <span class="concord-new-title">header-del</span> {#header-del}
+### <span class="concord-new-title">Delete headers (header-del)</span> {#header-del}
 
 ```text
 ^https://api\.example\.com/ response-header-del Server
@@ -216,7 +216,7 @@ several names. On a match these headers are deleted. The prefix
 decides between request and response headers; no prefix means
 request headers.
 
-### <span class="concord-new-title">header-replace-regex</span> {#header-replace-regex}
+### <span class="concord-new-title">Regex-replace header values (header-replace-regex)</span> {#header-replace-regex}
 
 ```text
 ^https://api\.example\.com/ response-header-replace-regex Server nginx concord
@@ -247,7 +247,7 @@ is allowed, as in `data.ads[0]` or `$.data.ads`. A value is a JSON value
 (a number, boolean, `null`, object, array, or quoted string); non-JSON
 text is a string value. In a string, `\x20` stands for a space.
 
-### <span class="concord-new-title">body-replace-regex</span> {#body-replace-regex}
+### <span class="concord-new-title">Regex-replace body (body-replace-regex)</span> {#body-replace-regex}
 
 ```text
 ^https://api\.example\.com/ response-body-replace-regex "ad":true "ad":false
@@ -259,7 +259,7 @@ the body in turn, `$1` and the like in a replacement being that
 pair's capture groups. The prefix decides between the request and
 response body; no prefix means the request body.
 
-### <span class="concord-new-title">body-json-jq</span> {#body-json-jq}
+### <span class="concord-new-title">Transform JSON body with jq (body-json-jq)</span> {#body-json-jq}
 
 ```text
 ^https://api\.example\.com/ response-body-json-jq del(.data.ads)
@@ -272,7 +272,7 @@ expression. On a match the expression transforms the JSON body. The
 prefix decides between the request and response body; no prefix
 means the request body.
 
-### <span class="concord-new-title">body-json-add</span> {#body-json-add}
+### <span class="concord-new-title">Write JSON key paths (body-json-add)</span> {#body-json-add}
 
 ```text
 ^https://api\.example\.com/ response-body-json-add data.vip true data.level 3
@@ -284,7 +284,7 @@ even where a path is absent, and an existing value is overwritten by
 the new one. A value is a JSON value; non-JSON text is a string
 value. The prefix decides between the request and response body.
 
-### <span class="concord-new-title">body-json-replace</span> {#body-json-replace}
+### <span class="concord-new-title">Replace existing JSON key paths (body-json-replace)</span> {#body-json-replace}
 
 ```text
 ^https://api\.example\.com/ response-body-json-replace data.vip true
@@ -297,7 +297,7 @@ pair does not write and the rest proceed as usual. A value is a JSON
 value; non-JSON text is a string value. The prefix decides between
 the request and response body.
 
-### <span class="concord-new-title">body-json-del</span> {#body-json-del}
+### <span class="concord-new-title">Delete JSON key paths (body-json-del)</span> {#body-json-del}
 
 ```text
 ^https://api\.example\.com/ response-body-json-del data.ads data.banner
@@ -322,7 +322,7 @@ and a repeated parameter takes the last value:
 | `mock-data-is-base64` | `true` | No |
 | `status-code` | 200–599 | 200 |
 
-### <span class="concord-new-title">mock-request-body</span> {#mock-request-body}
+### <span class="concord-new-title">Mock request body (mock-request-body)</span> {#mock-request-body}
 
 ```text
 ^https://api\.example\.com/submit mock-request-body data-type=json data={"ok":true}
@@ -333,7 +333,7 @@ body given by the parameters is sent upstream as the request body,
 its content type decided by `data-type`. `status-code` takes no
 part in a request mock.
 
-### <span class="concord-new-title">mock-response-body</span> {#mock-response-body}
+### <span class="concord-new-title">Mock response body (mock-response-body)</span> {#mock-response-body}
 
 ```text
 ^https://api\.example\.com/config mock-response-body data-type=json data={"ads":false}
@@ -344,7 +344,7 @@ body given by the parameters is the answer directly and nothing is
 sent upstream; the status code is decided by `status-code` and the
 content type by `data-type`.
 
-### <span class="concord-new-title">data-type</span> {#data-type}
+### <span class="concord-new-title">Body content type (data-type)</span> {#data-type}
 
 ```text
 ^https://api\.example\.com/config mock-response-body data-type=json data={"ads":false}
@@ -358,7 +358,7 @@ corresponding to a `Content-Type`, such as `json` to
 `application/json` and `text` and `plain` to
 `text/plain; charset=utf-8`.
 
-### <span class="concord-new-title">data</span> {#data}
+### <span class="concord-new-title">Body data (data)</span> {#data}
 
 ```text
 ^https://api\.example\.com/config mock-response-body data-type=text data=hello
@@ -369,7 +369,7 @@ is written with the whole field in double quotes, as in
 `data="hello world"`. When `data-path` is given the body is the
 file's contents and `data` takes no part.
 
-### <span class="concord-new-title">data-path</span> {#data-path}
+### <span class="concord-new-title">Body file path (data-path)</span> {#data-path}
 
 ```text
 ^https://api\.example\.com/config mock-response-body data-type=json data-path=config.json
@@ -380,7 +380,7 @@ body is that file's contents, ahead of `data`. Written together with
 `mock-data-is-base64=true`, the file contents are the
 base64-encoded body.
 
-### <span class="concord-new-title">mock-data-is-base64</span> {#mock-data-is-base64}
+### <span class="concord-new-title">Data is base64-encoded (mock-data-is-base64)</span> {#mock-data-is-base64}
 
 ```text
 ^https://api\.example\.com/logo mock-response-body data-type=png data=iVBORw0KGgo= mock-data-is-base64=true
@@ -391,7 +391,7 @@ With `mock-data-is-base64` set to `true`, `data` (or the
 decoded form is the actual body; any other value corresponds to no.
 Omitted, it is no.
 
-### <span class="concord-new-title">status-code</span> {#status-code}
+### <span class="concord-new-title">Response status code (status-code)</span> {#status-code}
 
 ```text
 ^https://api\.example\.com/config mock-response-body status-code=201 data=created

@@ -14,7 +14,7 @@ list unchanged.
 | `[Body Rewrite]` | `mitm.body-rewrite` | All, in order |
 | `[Map Local]` | `mitm.map-local` | The first |
 
-## <span class="concord-new-title">`[URL Rewrite]`</span> {#url-rewrite}
+## <span class="concord-new-field">URL rewrite section ([URL Rewrite])</span> {#url-rewrite}
 
 ```text
 [URL Rewrite]
@@ -32,7 +32,7 @@ only the first matching line runs. After a `header` rewrite,
 `[Map Local]` judges the new URL; a rejection or redirect
 answers directly.
 
-## <span class="concord-new-title">`[Header Rewrite]`</span> {#header-rewrite}
+## <span class="concord-new-field">Header rewrite section ([Header Rewrite])</span> {#header-rewrite}
 
 ```text
 [Header Rewrite]
@@ -50,7 +50,7 @@ seeing the headers earlier lines changed. Request header
 rewrite comes before URL rewrite, and response header
 rewrite before response body rewrite.
 
-## <span class="concord-new-title">`[Body Rewrite]`</span> {#body-rewrite}
+## <span class="concord-new-field">Body rewrite section ([Body Rewrite])</span> {#body-rewrite}
 
 ```text
 [Body Rewrite]
@@ -68,7 +68,7 @@ by a jq expression. The lines enter the configuration's
 lines run in order, later lines seeing the body earlier
 lines changed.
 
-## <span class="concord-new-title">`[Map Local]`</span> {#map-local}
+## <span class="concord-new-field">Local file mapping section ([Map Local])</span> {#map-local}
 
 ```text
 [Map Local]

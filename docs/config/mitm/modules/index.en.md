@@ -43,30 +43,30 @@ One of `path` and `text` is given.
 The format is recognized from the content; see
 [Format recognition](#recognition).
 
-## <span class="concord-new-field">name</span> {#name}
+## <span class="concord-new-field">Module name (name)</span> {#name}
 
 The module name, a string, empty by default, unique among modules.
 
-## <span class="concord-new-field">path</span> {#path}
+## <span class="concord-new-field">Module file path (path)</span> {#path}
 
 The module file path, a string with no default, relative to the `mitm/`
 directory under the home directory.
 
-## <span class="concord-new-field">text</span> {#text}
+## <span class="concord-new-field">Module text (text)</span> {#text}
 
 The module's full text, a string with no default, written directly in the
 configuration; see the example at the top of this page.
 
 An alternative to `path`; if both are given, `text` takes precedence.
 
-## <span class="concord-new-field">enabled</span> {#enabled}
+## <span class="concord-new-field">Whether enabled (enabled)</span> {#enabled}
 
 Whether the module is enabled, a boolean, on by default (`true`).
 
 When off (`false`), the module's content is not merged in, and remote
 files it references are not fetched.
 
-## <span class="concord-new-field">arguments</span> {#arguments}
+## <span class="concord-new-field">Module arguments (arguments)</span> {#arguments}
 
 Argument values handed to the module, a mapping, empty by default. Keys
 are argument names; values are the values given to them.
@@ -86,7 +86,7 @@ mitm:
         on: true
 ```
 
-## <span class="concord-new-field">attachments</span> {#attachments}
+## <span class="concord-new-field">Attachment mapping (attachments)</span> {#attachments}
 
 Mapping from relative paths the module references to files in the resource
 directory, empty by default. Keys are the relative paths as written in the
@@ -98,7 +98,7 @@ sets and the like correspond to actual files through this mapping.
 `http://`/`https://` URL references are covered under
 [Remote files](#remote-files).
 
-## <span class="concord-new-field">module-policy</span> {#module-policy}
+## <span class="concord-new-field">Module policy mapping (module-policy)</span> {#module-policy}
 
 `module-policy` sits under `mitm` and applies to all modules.
 Mapping from module policy names to configuration outbound names, empty by
@@ -115,7 +115,7 @@ mitm:
     Proxy: proxy-group-name
 ```
 
-## <span class="concord-new-field">module-language</span> {#module-language}
+## <span class="concord-new-field">Module language (module-language)</span> {#module-language}
 
 `module-language` sits under `mitm` and applies to all modules.
 A string, empty by default. The `LANGUAGE` variable of requirement

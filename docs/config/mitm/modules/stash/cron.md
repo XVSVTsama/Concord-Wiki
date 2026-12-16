@@ -14,7 +14,9 @@ script-providers:
     url: https://cdn.test/daily.js
 ```
 
-## <span class="concord-new-field">script</span> {#cron-script}
+## <span class="concord-new-field">定时脚本（script）</span> {#cron-script}
+
+类型：列表，每项是一个映射。省略时：无定时脚本。
 
 ```yaml
 cron:
@@ -23,33 +25,30 @@ cron:
       cron: "0 9 * * *"
 ```
 
-- 类型：列表，每项是一个映射。
-- 省略时：无定时脚本。
-
 每项的写法同 [`http.script`](http.md#http-script) 的同名字段，
 触发条件换成 [`cron`](#script-cron) 表达式：`name` 对应
 `script-providers` 中同名项，`timeout`、`argument` 的含义
 与 `http.script` 相同。列表顺序即声明顺序，各项独立计时。
 
-### <span class="concord-new-field">name</span> {#cron-name}
+### <span class="concord-new-field">脚本名（name）</span> {#cron-name}
+
+类型：字符串，必填。
 
 ```yaml
     - name: daily
 ```
 
-- 类型：字符串，必填。
-
 `name` 是脚本名，也是 `script-providers` 的键：该项运行的
 脚本本体取 `script-providers` 中同名项的 `url`、`path`
 或 `payload`，见下。
 
-### <span class="concord-new-field">cron</span> {#script-cron}
+### <span class="concord-new-field">触发表达式（cron）</span> {#script-cron}
+
+类型：字符串，必填。
 
 ```yaml
       cron: "0 9 * * *"
 ```
-
-- 类型：字符串，必填。
 
 `cron` 是触发时刻的 cron 表达式：五段依次为分、时、日、
 月、周，六段时首段为秒；每段可写 `*`、单值、逗号列表、
@@ -58,33 +57,31 @@ cron:
 任一命中即运行，时刻按本地时间。设备休眠错过多个时刻时
 醒来只补跑一次；上一次还没跑完时本次跳过。
 
-### <span class="concord-new-field">timeout</span> {#cron-timeout}
+### <span class="concord-new-field">超时（timeout）</span> {#cron-timeout}
+
+类型：数字（秒），可带小数。省略时：脚本默认超时 `5` 秒。
 
 ```yaml
       timeout: 10
 ```
 
-- 类型：数字（秒），可带小数。
-- 省略时：脚本默认超时 `5` 秒。
-
 `timeout` 是单次运行的超时秒数，上限 `3600` 秒，写得更大
 按 `3600` 秒计。含义与
 [`http.script` 的 `timeout`](http.md#script-timeout) 相同。
 
-### <span class="concord-new-field">argument</span> {#cron-argument}
+### <span class="concord-new-field">脚本参数（argument）</span> {#cron-argument}
+
+类型：字符串。省略时：空。
 
 ```yaml
       argument: "region=HK"
 ```
 
-- 类型：字符串。
-- 省略时：空。
-
 `argument` 是传给脚本的参数，脚本以 `$argument` 读取；
 含 `${args.<名>}` 时先按
 [填充规则](arguments.md#args-fill) 替换。
 
-## <span class="concord-new-field">script-providers</span> {#script-providers}
+## <span class="concord-new-field">脚本提供者（script-providers）</span> {#script-providers}
 
 `script-providers` 按脚本名给出脚本本体。键与
 `http.script`、`cron.script` 的 `name` 对应：
@@ -109,42 +106,39 @@ script-providers:
 同一 `script-providers` 项可被多个 `http.script` 与
 `cron.script` 项以同一 `name` 引用。
 
-### <span class="concord-new-field">url</span> {#url}
+### <span class="concord-new-field">脚本地址（url）</span> {#url}
+
+类型：字符串。省略时：取同项的 `path`，再无则取 `payload`。
 
 ```yaml
   clean:
     url: https://cdn.test/clean.js
 ```
 
-- 类型：字符串。
-- 省略时：取同项的 `path`，再无则取 `payload`。
-
 `url` 是脚本本体的远程地址，位于 `script-providers` 的
 某个脚本名之下。
 
-### <span class="concord-new-field">path</span> {#path}
+### <span class="concord-new-field">脚本路径（path）</span> {#path}
+
+类型：字符串。省略时：取同项的 `payload`（`url` 已给时以 `url` 为准）。
 
 ```yaml
   clean:
     path: clean.js
 ```
 
-- 类型：字符串。
-- 省略时：取同项的 `payload`（`url` 已给时以 `url` 为准）。
-
 `path` 是脚本本体的路径，与 `url`、`payload` 并列在同一
 脚本名之下，三者的优先顺序见上。
 
-### <span class="concord-new-field">payload</span> {#payload}
+### <span class="concord-new-field">脚本全文（payload）</span> {#payload}
+
+类型：字符串。省略时：脚本本体取同项的 `url` 或 `path`。
 
 ```yaml
   daily:
     payload: |
       $done();
 ```
-
-- 类型：字符串。
-- 省略时：脚本本体取同项的 `url` 或 `path`。
 
 `payload` 是脚本全文，直接写在覆写内，常用 YAML 块标量
 （`|`）保留换行。它是三者中优先级最低的一项：

@@ -21,13 +21,12 @@ hostname = %APPEND% {{{host}}}
 clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,script-path=https://cdn.test/clean.js
 ```
 
-- Итоговое содержимое `{{{host}}}` — значение аргумента `host`
-  (по умолчанию `api.example.com`) ([`#!arguments`](arguments.md#arguments)).
-- Список `[General]` с `%APPEND%` встаёт после соответствующего списка
-  конфигурации.
-- Правила `[Rule]` встают перед собственными правилами конфигурации.
-- `[MITM]` просит расшифровывать `api.example.com`; файл скрипта
-  загружается по URL в фоне.
+Итоговое содержимое `{{{host}}}` — значение аргумента `host`
+(по умолчанию `api.example.com`, [`#!arguments`](arguments.md#arguments)).
+Список `[General]` с `%APPEND%` встаёт после соответствующего списка
+конфигурации, правила `[Rule]` встают перед собственными правилами
+конфигурации, `[MITM]` просит расшифровывать `api.example.com`, а файл
+скрипта загружается по URL в фоне.
 
 Разделы включают `[General]`, `[Host]`, `[Rule]`, `[IP Rewrite]`,
 `[URL Rewrite]`, `[Header Rewrite]`, `[Body Rewrite]`, `[Map Local]`,
@@ -58,23 +57,22 @@ clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=tru
 
 ## <span class="concord-new-title">Правила, наборы правил и IP Rewrite</span> {#rule}
 
-- Строки `[Rule]` состоят из типа, нагрузки, политики и параметров;
-  см. [Правила](rule.md#rule).
-- `[Ruleset <имя>]` — встроенный набор правил без политики;
-  см. [Наборы правил](rule.md#ruleset).
-- `[IP Rewrite]` содержит действия `reject` и `drop` для адресов или
-  префиксов; см. [IP Rewrite](rule.md#ip-rewrite).
+Строки `[Rule]` состоят из типа, нагрузки, политики и параметров
+(см. [Правила](rule.md#rule)); `[Ruleset <имя>]` — встроенный набор
+правил без политики (см. [Наборы правил](rule.md#ruleset));
+`[IP Rewrite]` содержит действия `reject` и `drop` для адресов или
+префиксов (см. [IP Rewrite](rule.md#ip-rewrite)).
 
 ## <span class="concord-new-title">Перезапись URL, заголовков и тела и Map Local</span> {#rewrite}
 
-- Строки `[URL Rewrite]` перезаписывают URL, перенаправляют или
-  отклоняют; см. [Перезапись URL](rewrite.md#url-rewrite).
-- Строки `[Header Rewrite]` перезаписывают заголовки запросов и
-  ответов; см. [Перезапись заголовков](rewrite.md#header-rewrite).
-- Строки `[Body Rewrite]` перезаписывают тело запросов и ответов;
-  см. [Перезапись тела](rewrite.md#body-rewrite).
-- Строки `[Map Local]` возвращают фиксированные данные при совпадении
-  URL; см. [Map Local](rewrite.md#map-local).
+Строки `[URL Rewrite]` перезаписывают URL, перенаправляют или
+отклоняют (см. [Перезапись URL](rewrite.md#url-rewrite)); строки
+`[Header Rewrite]` перезаписывают заголовки запросов и ответов
+(см. [Перезапись заголовков](rewrite.md#header-rewrite)); строки
+`[Body Rewrite]` перезаписывают тело запросов и ответов
+(см. [Перезапись тела](rewrite.md#body-rewrite)); строки `[Map Local]`
+возвращают фиксированные данные при совпадении URL
+(см. [Map Local](rewrite.md#map-local)).
 
 ## <span class="concord-new-title">Расшифровка HTTPS</span> {#mitm}
 

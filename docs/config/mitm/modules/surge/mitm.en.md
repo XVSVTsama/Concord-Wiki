@@ -18,7 +18,7 @@ skip-server-cert-verify = true
 | `skip-server-cert-verify` (`true`) | Upstream server certificates are not verified for hosts matched by this module's `hostname` |
 | `client-source-address` (address/CIDR list) | Decrypt only for clients from these sources |
 
-## <span class="concord-new-title">hostname</span> {#hostname}
+## <span class="concord-new-field">Hosts to decrypt (hostname)</span> {#hostname}
 
 ```text
 [MITM]
@@ -32,17 +32,16 @@ A host list with the host syntax of the configuration's
 The entries enter the configuration's `mitm.hostname`, their
 position decided by the marker at the start of the value:
 
-| Marker | Position |
-|---|---|
-| `%INSERT%` | After the configuration `hostname`, before other modules' appended lines |
-| `%APPEND%` or no marker | After the configuration `hostname` and all `%INSERT%` lines |
+`%INSERT%` goes after the configuration `hostname` and before other
+modules' appended lines; `%APPEND%` or no marker goes after the
+configuration `hostname` and all `%INSERT%` lines.
 
 Lines with the same marker keep module order and then line
 order. Omitting the key leaves the configuration's
 `mitm.hostname` unchanged. This key's entries also decide
 the range of hosts `skip-server-cert-verify` applies to.
 
-## <span class="concord-new-title">hostname-disabled</span> {#hostname-disabled}
+## <span class="concord-new-field">Disabled decryption hostname entries (hostname-disabled)</span> {#hostname-disabled}
 
 ```text
 [MITM]
@@ -58,7 +57,7 @@ the final `hostname`, including its `-` exclusion marker and
 port, no longer takes effect. Omitting the key leaves the
 configuration's `mitm.hostname-disabled` unchanged.
 
-## <span class="concord-new-title">h2</span> {#h2}
+## <span class="concord-new-field">HTTP/2 for clients (h2)</span> {#h2}
 
 ```text
 [MITM]
@@ -72,7 +71,7 @@ other value, or with the key omitted, the configuration's
 `mitm.h2` is unchanged. `h2` is independent of `hostname`:
 this key neither adds nor removes hosts to decrypt.
 
-## <span class="concord-new-title">skip-server-cert-verify</span> {#skip-server-cert-verify}
+## <span class="concord-new-field">Skip server certificate verification (skip-server-cert-verify)</span> {#skip-server-cert-verify}
 
 ```text
 [MITM]
@@ -92,7 +91,7 @@ of this key reaches only this module's `hostname` entries;
 it does not change the configuration's
 `mitm.skip-server-cert-verify` itself.
 
-## <span class="concord-new-title">client-source-address</span> {#client-source-address}
+## <span class="concord-new-field">Client source addresses (client-source-address)</span> {#client-source-address}
 
 ```text
 [MITM]

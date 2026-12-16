@@ -21,7 +21,7 @@ network-changed then script("<путь>"[, <аргумент>]) [with <пара�
 
 Условия записываются как в [перезаписи, новый синтаксис](rewrite-new.md#condition).
 
-### <span class="concord-new-title">request</span> {#request}
+### <span class="concord-new-title">Триггер на этапе запроса (request)</span> {#request}
 
 ```text
 request if ${url} ~= /^https:\/\/api\.example\.com\// then script("clean.js")
@@ -33,7 +33,7 @@ request if ${url} ~= /^https:\/\/api\.example\.com\// then script("clean.js")
 Параметры `with` `requires_body` и `binary_body_mode` применяются к
 скриптам этого вида.
 
-### <span class="concord-new-title">response</span> {#response}
+### <span class="concord-new-title">Триггер на этапе ответа (response)</span> {#response}
 
 ```text
 response if ${url} ~= /^https:\/\/api\.example\.com\// && ${response.status} == 200 then script("clean.js")
@@ -46,7 +46,7 @@ response if ${url} ~= /^https:\/\/api\.example\.com\// && ${response.status} == 
 URL. `requires_body` и `binary_body_mode` применяются к скриптам
 этого вида.
 
-### <span class="concord-new-title">cron</span> {#cron}
+### <span class="concord-new-title">Триггер по расписанию (cron)</span> {#cron}
 
 ```text
 cron "0 9 * * *" then script("daily.js")
@@ -58,7 +58,7 @@ cron "0 9 * * *" then script("daily.js")
 `cron ${schedule} then script("daily.js")`. Скрипты этого вида —
 скрипты задач, `timeout` по умолчанию — 300 секунд.
 
-### <span class="concord-new-title">generic</span> {#generic}
+### <span class="concord-new-title">Триггер универсального скрипта (generic)</span> {#generic}
 
 ```text
 generic then script("tool.js")
@@ -68,7 +68,7 @@ generic then script("tool.js")
 интерфейса, а не автоматически по условию или времени. Скрипты этого
 вида — скрипты задач, `timeout` по умолчанию — 300 секунд.
 
-### <span class="concord-new-title">network-changed</span> {#network-changed}
+### <span class="concord-new-title">Триггер при смене сети (network-changed)</span> {#network-changed}
 
 ```text
 network-changed then script("on-network.js")
@@ -78,13 +78,12 @@ network-changed then script("on-network.js")
 вида — скрипты задач, `timeout` по умолчанию — 300 секунд.
 
 Первый аргумент `script(…)` — путь скрипта, второй — аргумент,
-передаваемый скрипту:
+передаваемый скрипту. Путь — фиксированная строка, строка в двойных
+или обратных кавычках, содержимое которой используется буквально.
 
-- Путь — фиксированная строка, строка в двойных или обратных
-  кавычках, содержимое которой используется буквально.
-- Аргумент — строка или `{${имя}, ${имя}}`, где объявленные
-  аргументы соответствуют по именам, а типы сохраняются; аргумент без
-  значения равен `null`. Без аргумента у скрипта нет аргумента.
+Аргумент — строка или `{${имя}, ${имя}}`, где объявленные аргументы
+соответствуют по именам, а типы сохраняются; аргумент без значения
+равен `null`. Без аргумента у скрипта нет аргумента.
 
 За `with` следуют параметры через запятую, каждый записывается
 `параметр=значение`, каждый параметр один раз в строке:
@@ -99,7 +98,7 @@ network-changed then script("on-network.js")
 | `requires_body` | `true`/`false` | `false` |
 | `binary_body_mode` | `true`/`false` | `false` |
 
-### <span class="concord-new-title">enable</span> {#enable}
+### <span class="concord-new-title">Состояние включения (enable)</span> {#enable}
 
 ```text
 cron "0 9 * * *" then script("daily.js") with enable=${enabled}
@@ -112,7 +111,7 @@ cron "0 9 * * *" then script("daily.js") with enable=${enabled}
 находится среди параметров `with`, в любом порядке относительно
 остальных.
 
-### <span class="concord-new-title">debug</span> {#debug}
+### <span class="concord-new-title">Режим отладки (debug)</span> {#debug}
 
 ```text
 generic then script("tool.js") with debug=true
@@ -122,7 +121,7 @@ generic then script("tool.js") with debug=true
 `${имя}`, по умолчанию `false`. Аргумент-переключатель без значения
 считается `false`.
 
-### <span class="concord-new-title">tag</span> {#tag}
+### <span class="concord-new-title">Название скрипта (tag)</span> {#tag}
 
 ```text
 cron "0 9 * * *" then script("daily.js") with tag="Daily"
@@ -132,7 +131,7 @@ cron "0 9 * * *" then script("daily.js") with tag="Daily"
 двойных или обратных кавычках, содержимое которой используется
 буквально. Без него имя — часть пути скрипта с именем файла.
 
-### <span class="concord-new-title">img_url</span> {#img-url}
+### <span class="concord-new-title">URL значка (img_url)</span> {#img-url}
 
 ```text
 generic then script("tool.js") with img_url="icon.png"
@@ -142,7 +141,7 @@ generic then script("tool.js") with img_url="icon.png"
 обратных кавычках, содержимое которой используется буквально, без
 него значения нет.
 
-### <span class="concord-new-title">timeout</span> {#timeout}
+### <span class="concord-new-title">Тайм-аут в секундах (timeout)</span> {#timeout}
 
 ```text
 request if ${url} ~= /api/ then script("clean.js") with timeout=10
@@ -155,7 +154,7 @@ request if ${url} ~= /api/ then script("clean.js") with timeout=10
 `network-changed`). Аргумент без значения сохраняет значение по
 умолчанию.
 
-### <span class="concord-new-title">requires_body</span> {#requires-body}
+### <span class="concord-new-title">Требуется тело (requires_body)</span> {#requires-body}
 
 ```text
 response if ${url} ~= /api/ then script("clean.js") with requires_body=true
@@ -165,7 +164,7 @@ response if ${url} ~= /api/ then script("clean.js") with requires_body=true
 применяется к HTTP-скриптам. `true` означает, что скрипту нужно
 тело, которое передаётся скрипту вместе с запросом или ответом.
 
-### <span class="concord-new-title">binary_body_mode</span> {#binary-body-mode}
+### <span class="concord-new-title">Двоичный режим тела (binary_body_mode)</span> {#binary-body-mode}
 
 ```text
 response if ${url} ~= /api/ then script("clean.js") with requires_body=true, binary_body_mode=true

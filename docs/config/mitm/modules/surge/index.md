@@ -20,11 +20,10 @@ hostname = %APPEND% {{{host}}}
 clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,script-path=https://cdn.test/clean.js
 ```
 
-- `{{{host}}}` 的最终内容为参数 `host` 的值（缺省 `api.example.com`）
-  （[`#!arguments`](arguments.md#arguments)）。
-- `[General]` 的列表以 `%APPEND%` 接在配置对应列表之后。
-- `[Rule]` 的规则排在配置自身规则之前。
-- `[MITM]` 要求解密 `api.example.com`；脚本文件从 URL 在后台抓取。
+`{{{host}}}` 的最终内容为参数 `host` 的值（缺省 `api.example.com`，
+[`#!arguments`](arguments.md#arguments)）。`[General]` 的列表以
+`%APPEND%` 接在配置对应列表之后，`[Rule]` 的规则排在配置自身规则
+之前，`[MITM]` 要求解密 `api.example.com`，脚本文件从 URL 在后台抓取。
 
 段包括 `[General]`、`[Host]`、`[Rule]`、`[IP Rewrite]`、
 `[URL Rewrite]`、`[Header Rewrite]`、`[Body Rewrite]`、`[Map Local]`、
@@ -52,21 +51,19 @@ clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=tru
 
 ## <span class="concord-new-title">规则、规则集与 IP 重写</span> {#rule}
 
-- `[Rule]` 为类型、载荷、策略与选项组成的规则行，见[规则](rule.md#rule)。
-- `[Ruleset <名称>]` 为无策略规则组成的内联集，见[规则集](rule.md#ruleset)。
-- `[IP Rewrite]` 为地址或前缀的 `reject`、`drop` 动作，
-  见[IP 重写](rule.md#ip-rewrite)。
+`[Rule]` 为类型、载荷、策略与选项组成的规则行，见[规则](rule.md#rule)；
+`[Ruleset <名称>]` 为无策略规则组成的内联集，见[规则集](rule.md#ruleset)；
+`[IP Rewrite]` 为地址或前缀的 `reject`、`drop` 动作，
+见[IP 重写](rule.md#ip-rewrite)。
 
 ## <span class="concord-new-title">URL、头部与正文重写及本地文件映射</span> {#rewrite}
 
-- `[URL Rewrite]` 为 URL 改写、重定向与拒绝动作行，
-  见[URL 重写](rewrite.md#url-rewrite)。
-- `[Header Rewrite]` 为请求与响应头部改写行，
-  见[头部重写](rewrite.md#header-rewrite)。
-- `[Body Rewrite]` 为请求与响应正文改写行，
-  见[正文重写](rewrite.md#body-rewrite)。
-- `[Map Local]` 为 URL 命中时返回固定数据的行，
-  见[本地文件映射](rewrite.md#map-local)。
+`[URL Rewrite]` 为 URL 改写、重定向与拒绝动作行，
+见[URL 重写](rewrite.md#url-rewrite)；`[Header Rewrite]` 为请求与响应
+头部改写行，见[头部重写](rewrite.md#header-rewrite)；`[Body Rewrite]`
+为请求与响应正文改写行，见[正文重写](rewrite.md#body-rewrite)；
+`[Map Local]` 为 URL 命中时返回固定数据的行，
+见[本地文件映射](rewrite.md#map-local)。
 
 ## <span class="concord-new-title">HTTPS 解密</span> {#mitm}
 

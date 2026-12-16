@@ -27,23 +27,14 @@ seconds.
 | `tag` | Name | Script file name |
 | `enabled` | `false` / other | Enabled |
 
-## <span class="concord-new-title">`cron`</span> {#cron}
+## <span class="concord-new-title">Scheduled by cron expression (cron)</span> {#cron}
+
+Values: a five- or six-field cron expression at the start of the line, then the script. Five fields are minute, hour, day, month, weekday; with six, the first field is seconds. Fields consist only of letters, digits, and `*?/,-#`, and may be `*`, `?`, a single value, a comma list, an `a-b` range, or a `/step`; months may be written `jan` to `dec`, weekdays `sun` to `sat`, and weekday `0` and `7` are both Sunday. The script contains `.js` or `://`. When omitted: the expression and the script are required; there is no default time.
 
 ```text
 0 9 * * * https://cdn.test/daily.js, tag=Daily
 0 0 9 * * mon-fri https://cdn.test/weekday.js
 ```
-
-- Values: a five- or six-field cron expression at the start of
-  the line, then the script. Five fields are minute, hour, day,
-  month, weekday; with six, the first field is seconds. Fields
-  consist only of letters, digits, and `*?/,-#`, and may be `*`,
-  `?`, a single value, a comma list, an `a-b` range, or a
-  `/step`; months may be written `jan` to `dec`, weekdays `sun`
-  to `sat`, and weekday `0` and `7` are both Sunday. The script
-  contains `.js` or `://`.
-- When omitted: the expression and the script are required;
-  there is no default time.
 
 Lands in the `cron` kind of `mitm.script` and runs on schedule
 in the device's local time; when both day and weekday are
@@ -53,15 +44,13 @@ not finished, this one is skipped. In the script, `$cronexp` is
 this line's cron expression as written. Tasks of this kind can
 also be run manually.
 
-## <span class="concord-new-title">`event-network`</span> {#event-network}
+## <span class="concord-new-title">Triggered by network change (event-network)</span> {#event-network}
+
+Values: the literal `event-network` at the start of the line (case-insensitive), then the script. When omitted: the script is required.
 
 ```text
 event-network https://cdn.test/on-network.js, tag=Network
 ```
-
-- Values: the literal `event-network` at the start of the line
-  (case-insensitive), then the script.
-- When omitted: the script is required.
 
 Lands in the `event` kind of `mitm.script`, with the
 `network-changed` event: it runs when the network changes, and
@@ -69,47 +58,39 @@ Lands in the `event` kind of `mitm.script`, with the
 kind can also be run manually, with `$event.name` then
 `"manually"`.
 
-## <span class="concord-new-title">`event-interaction`</span> {#event-interaction}
+## <span class="concord-new-title">Triggered manually (event-interaction)</span> {#event-interaction}
+
+Values: the literal `event-interaction` at the start of the line (case-insensitive), then the script. When omitted: the script is required.
 
 ```text
 event-interaction https://cdn.test/manual.js, tag=Manual
 ```
-
-- Values: the literal `event-interaction` at the start of the
-  line (case-insensitive), then the script.
-- When omitted: the script is required.
 
 Lands in the `generic` kind of `mitm.script`: it runs when run
 manually by task name, with `$trigger` then `"button"`. The task
 name comes from the `tag` parameter, or the script file name
 when none is given.
 
-## <span class="concord-new-title">`tag`</span> {#tag}
+## <span class="concord-new-title">Task name (tag)</span> {#tag}
+
+Values: the task's display name, the text after `tag=` up to the next comma; the value may contain `=`. Default: the script file name, the file-name part of the script path; anything after `?` or `#` in the path does not count into the name.
 
 ```text
 0 9 * * * https://cdn.test/daily.js, tag=Daily
 ```
-
-- Values: the task's display name, the text after `tag=` up to
-  the next comma; the value may contain `=`.
-- Default: the script file name, the file-name part of the
-  script path; anything after `?` or `#` in the path does not
-  count into the name.
 
 `tag` is the task's name in lists and for manual runs. An empty
 `tag` leaves the name as the script file name; written several
 times, the last non-empty value counts. Parameter names are
 case-insensitive.
 
-## <span class="concord-new-title">`enabled`</span> {#enabled}
+## <span class="concord-new-title">Enabled state (enabled)</span> {#enabled}
+
+Values: `false` (case-insensitive) disables; other values correspond to the enabled state. Default: enabled.
 
 ```text
 0 9 * * * https://cdn.test/daily.js, tag=Daily, enabled=false
 ```
-
-- Values: `false` (case-insensitive) disables; other values
-  correspond to the enabled state.
-- Default: enabled.
 
 With `enabled=false` the line's task is disabled and does not
 enter the run list of `mitm.script`. Parameters are judged in

@@ -8,14 +8,15 @@ DOMAIN-SUFFIX,example.com
 https://cdn.test/rules.txt,Proxy
 ```
 
-- On a line whose third segment is an option or empty, the policy is
-  `DIRECT`. Options follow the payload, in the Surge forms such as
-  `no-resolve`.
-- A whole line written as `<rule-set URL>,<policy>[,options…]`
-  references a remote rule set; the policy defaults to `DIRECT` and
-  options follow the policy.
+On a line whose third segment is an option or empty, the policy is
+`DIRECT`. Options follow the payload, in the Surge forms such as
+`no-resolve`.
 
-### <span class="concord-new-title">update-interval</span> {#update-interval}
+A whole line written as `<rule-set URL>,<policy>[,options…]`
+references a remote rule set; the policy defaults to `DIRECT` and
+options follow the policy.
+
+### <span class="concord-new-title">Update interval (update-interval)</span> {#update-interval}
 
 ```text
 https://cdn.test/rules.txt,Proxy,update-interval=86400
@@ -40,7 +41,7 @@ https://cdn.test/rules.txt,Proxy,tag=Example
 | `tag` | Text, a name | None |
 | `enabled` | `false` | Enabled |
 
-### <span class="concord-new-title">policy</span> {#policy}
+### <span class="concord-new-title">Policy (policy)</span> {#policy}
 
 ```text
 https://cdn.test/rules.txt,policy=Proxy
@@ -54,7 +55,7 @@ the URL; `policy=` can be written in any segment after the URL, and
 written after the positional form it prevails. Rules in the set that
 match use this policy.
 
-### <span class="concord-new-title">tag</span> {#tag}
+### <span class="concord-new-title">Rule set name (tag)</span> {#tag}
 
 ```text
 https://cdn.test/rules.txt,Proxy,tag=Example
@@ -65,7 +66,7 @@ in a comma segment after the URL, with no name when omitted. `tag`
 decides only the name and does not change the rule-set address or
 policy; its order relative to `policy` and `enabled` is free.
 
-### <span class="concord-new-title">enabled</span> {#enabled}
+### <span class="concord-new-title">Enabled state (enabled)</span> {#enabled}
 
 ```text
 https://cdn.test/rules.txt,Proxy,enabled=false

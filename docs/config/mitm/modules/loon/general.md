@@ -14,7 +14,7 @@
 `%INSERT%` 排在之前，`%APPEND%` 排在之后；
 未带标记的列表位于配置对应列表之后。
 
-### <span class="concord-new-title">doh-server</span> {#doh-server}
+### <span class="concord-new-title">DoH 服务器（doh-server）</span> {#doh-server}
 
 ```text
 doh-server = https://dns.example.com/dns-query
@@ -27,7 +27,7 @@ DoH 服务器写法，进入 `dns.nameserver` 时是带 `h3=true`
 的 `https` 条目。标记决定条目在 `dns.nameserver` 中相对
 配置自身条目的位置。
 
-### <span class="concord-new-title">doh3-server</span> {#doh3-server}
+### <span class="concord-new-title">DoH3 服务器（doh3-server）</span> {#doh3-server}
 
 ```text
 doh3-server = h3://dns.example.com/dns-query
@@ -38,7 +38,7 @@ doh3-server = h3://dns.example.com/dns-query
 相同，条目的方案由服务器写法决定；`h3://…` 写法进入
 `dns.nameserver` 时是带 `h3=true` 的 `https` 条目。
 
-### <span class="concord-new-title">doq-server</span> {#doq-server}
+### <span class="concord-new-title">DoQ 服务器（doq-server）</span> {#doq-server}
 
 ```text
 doq-server = quic://dns.example.com
@@ -49,7 +49,7 @@ doq-server = quic://dns.example.com
 相同，条目的方案由服务器写法决定，如 `quic://…` 是
 DNS over QUIC 服务器。
 
-### <span class="concord-new-title">bypass-tun</span> {#bypass-tun}
+### <span class="concord-new-title">不进 TUN 的路由（bypass-tun）</span> {#bypass-tun}
 
 ```text
 bypass-tun = 192.168.0.0/16
@@ -60,7 +60,7 @@ IP 的列表，条目进入 `tun.route-exclude-address`，
 是不进 TUN 的路由。单个 IP 按该主机一条路由计。
 标记决定条目相对配置自身条目的位置，未带标记时排在之后。
 
-### <span class="concord-new-title">include-tun</span> {#include-tun}
+### <span class="concord-new-title">进 TUN 的路由（include-tun）</span> {#include-tun}
 
 ```text
 include-tun = 10.0.0.0/8
@@ -71,7 +71,7 @@ IP 的列表，条目进入 `tun.route-address`，是进 TUN 的
 路由。单个 IP 按该主机一条路由计。条目排在配置对应列表
 之后，不分标记。
 
-### <span class="concord-new-title">real-ip</span> {#real-ip}
+### <span class="concord-new-title">返回真实 IP 的域名（real-ip）</span> {#real-ip}
 
 ```text
 real-ip = *.example.com
@@ -81,7 +81,7 @@ real-ip = *.example.com
 `dns.fake-ip-filter`；命中的域名返回真实 IP。标记决定
 条目相对配置自身条目的位置，未带标记时排在之后。
 
-### <span class="concord-new-title">dns-server</span> {#dns-server}
+### <span class="concord-new-title">明文 DNS 服务器（dns-server）</span> {#dns-server}
 
 ```text
 dns-server = 223.5.5.5, system

@@ -9,14 +9,15 @@ DOMAIN-SUFFIX,example.com
 https://cdn.test/rules.txt,Proxy
 ```
 
-- В строке, где третий сегмент — параметр или пуст, политика —
-  `DIRECT`. Параметры следуют за нагрузкой, в формах Surge, например
-  `no-resolve`.
-- Вся строка в виде `<URL набора правил>,<политика>[,параметры…]`
-  ссылается на удалённый набор правил; политика по умолчанию —
-  `DIRECT`, параметры следуют за политикой.
+В строке, где третий сегмент — параметр или пуст, политика —
+`DIRECT`. Параметры следуют за нагрузкой, в формах Surge, например
+`no-resolve`.
 
-### <span class="concord-new-title">update-interval</span> {#update-interval}
+Вся строка в виде `<URL набора правил>,<политика>[,параметры…]`
+ссылается на удалённый набор правил; политика по умолчанию —
+`DIRECT`, параметры следуют за политикой.
+
+### <span class="concord-new-title">Интервал обновления (update-interval)</span> {#update-interval}
 
 ```text
 https://cdn.test/rules.txt,Proxy,update-interval=86400
@@ -42,7 +43,7 @@ https://cdn.test/rules.txt,Proxy,tag=Пример
 | `tag` | Текст, имя | Нет |
 | `enabled` | `false` | Включено |
 
-### <span class="concord-new-title">policy</span> {#policy}
+### <span class="concord-new-title">Политика (policy)</span> {#policy}
 
 ```text
 https://cdn.test/rules.txt,policy=Proxy
@@ -56,7 +57,7 @@ URL; `policy=` можно записывать в любом сегменте п
 записанный после позиционной формы, он преобладает. Совпадающие
 правила набора используют эту политику.
 
-### <span class="concord-new-title">tag</span> {#tag}
+### <span class="concord-new-title">Название набора правил (tag)</span> {#tag}
 
 ```text
 https://cdn.test/rules.txt,Proxy,tag=Пример
@@ -67,7 +68,7 @@ https://cdn.test/rules.txt,Proxy,tag=Пример
 `tag` определяет только имя и не меняет адрес набора правил или
 политику; порядок относительно `policy` и `enabled` свободен.
 
-### <span class="concord-new-title">enabled</span> {#enabled}
+### <span class="concord-new-title">Состояние включения (enabled)</span> {#enabled}
 
 ```text
 https://cdn.test/rules.txt,Proxy,enabled=false

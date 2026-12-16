@@ -14,29 +14,25 @@ response with an empty JSON object:
 The HTTPS host is in [`hostname`](index.md#hostname), and the device
 trusts the CA; plaintext HTTP is not decrypted.
 
-- The five kinds of rewrites are in the five lists under `mitm`, one line
-  each. A list may contain blank lines and comment lines starting
-  with `#`.
-- A request passes in order through request header rewrite, URL rewrite
-  and Map Local, request body mock, request body rewrite, and request
-  scripts. A response passes in order through response header rewrite,
-  response body rewrite, and response scripts.
-- `url-rewrite`, `map-local`, and `request-body-mock` run only the first
-  matching line. `header-rewrite` and `body-rewrite` all run in list
-  order, and later lines see what earlier lines changed.
+The five kinds of rewrites are in the five lists under `mitm`, one line each. A list may contain blank lines and comment lines starting with `#`.
+
+A request passes in order through request header rewrite, URL rewrite and Map Local, request body mock, request body rewrite, and request scripts. A response passes in order through response header rewrite, response body rewrite, and response scripts.
+
+`url-rewrite`, `map-local`, and `request-body-mock` run only the first matching line. `header-rewrite` and `body-rewrite` all run in list order, and later lines see what earlier lines changed.
 
 ## <span class="concord-new-field">Common syntax</span> {#通用语法}
 
-- Fields are separated by spaces or tabs.
-- A fragment in double quotes is one field and may contain spaces; the
-  quotes themselves are removed.
-- Inside quotes, only `\"` is unescaped to `"`; other backslashes stay as
-  written, and a regex may contain `\d` directly.
-- In the `data="…"` form, the quoted value after `=` may contain spaces
-  and keeps the quotes inside it; JSON is written as `data="{"k":1}"`.
-- A line matches when its URL regex matches any part of the whole URL;
-  `^` limits the match to the start.
-- Regexes are case-sensitive by default. `(?i)` means case-insensitive.
+Fields are separated by spaces or tabs.
+
+A fragment in double quotes is one field and may contain spaces; the quotes themselves are removed.
+
+Inside quotes, only `\"` is unescaped to `"`; other backslashes stay as written, and a regex may contain `\d` directly.
+
+In the `data="…"` form, the quoted value after `=` may contain spaces and keeps the quotes inside it; JSON is written as `data="{"k":1}"`.
+
+A line matches when its URL regex matches any part of the whole URL; `^` limits the match to the start.
+
+Regexes are case-sensitive by default. `(?i)` means case-insensitive.
 
 URL replacement, header regex replacement, whole-head replacement, and
 body regex replacement use these references:
@@ -57,10 +53,9 @@ body regex replacement use these references:
 HTTP scripts carry a header condition after the URL regex and before the
 action. The corresponding `url-rewrite` form is `url-and-header`.
 
-| Condition | Where it appears and what it is judged against |
-|---|---|
-| `request-head <regex>` | Request and response rules may carry it; judged against the request header text |
-| `response-head <regex>` | Response rules may carry it; judged against the response header text |
+***`request-head <regex>`*** Request and response rules may carry it; judged against the request header text.
+
+***`response-head <regex>`*** Response rules may carry it; judged against the response header text.
 
 Both conditions may appear together, and both must match for the rule to
 run; each condition appears at most once. Condition names are
@@ -85,7 +80,7 @@ http-response ^https://api\.example\.com/ request-head "(?i)^X-App-Version: 2\."
 This line adds `X-Seen: yes` to the response when the request carries
 `X-App-Version: 2.x` and the response status is 200.
 
-## <span class="concord-new-field">url-rewrite</span> {#url-rewrite}
+## <span class="concord-new-field">URL rewriting (url-rewrite)</span> {#url-rewrite}
 
 ```text
 ^https://old\.example\.com/(.*)$ https://new.example.com/$1 header
@@ -137,7 +132,7 @@ directly, and Map Local and later stages no longer run.
 ^https://api\.example\.com/ "(?i)^User-Agent: .*OldApp" url-and-header reject-200
 ```
 
-## <span class="concord-new-field">header-rewrite</span> {#header-rewrite}
+## <span class="concord-new-field">Header rewriting (header-rewrite)</span> {#header-rewrite}
 
 The following two lines add `X-Client: concord` to requests and delete
 `X-Powered-By` from responses, respectively:
@@ -175,12 +170,11 @@ http-request ^https://api\.example\.com/legacy header-text-replace "^GET " "POST
 http-response ^https://api\.example\.com/ header-text-replace "^HTTP/1\.1 404" "HTTP/1.1 200"
 ```
 
-- Header actions look headers up by name case-insensitively.
-- After a whole-head replacement, a request's method and path and a
-  response's status code may differ from the original values, the path
-  starts with `/`, and the target host is still the original host.
+Header actions look headers up by name case-insensitively.
 
-## <span class="concord-new-field">body-rewrite</span> {#body-rewrite}
+After a whole-head replacement, a request's method and path and a response's status code may differ from the original values, the path starts with `/`, and the target host is still the original host.
+
+## <span class="concord-new-field">Body rewriting (body-rewrite)</span> {#body-rewrite}
 
 The following line sets `vip` to `true` and `level` to `9` in the
 response JSON:
@@ -231,7 +225,7 @@ such as `empty`, the body stays as it was. The body
 JSON nesting limit is 128 levels, and the whole-stage time limit is
 5 seconds.
 
-## <span class="concord-new-field">map-local</span> {#map-local}
+## <span class="concord-new-field">Local response mapping (map-local)</span> {#map-local}
 
 The following line returns fixed JSON for a config endpoint:
 
@@ -270,10 +264,9 @@ and txt.
 
 `header` has two forms:
 
-- when the value contains a `:`, each `|`-separated part becomes one
-  response header, as in `header="Name: value|Name2: value2"`;
-- when the value contains no `:`, each line of the base64-decoded result
-  becomes one response header, as in `header=<base64>`.
+When the value contains a `:`, each `|`-separated part becomes one response header, as in `header="Name: value|Name2: value2"`.
+
+When the value contains no `:`, each line of the base64-decoded result becomes one response header, as in `header=<base64>`.
 
 The same header name may appear several times, and all of them stay in
 the answer.
@@ -284,7 +277,7 @@ the answer.
 ^https://cdn\.example\.com/app\.js data=app.js header="Content-Type: text/javascript; charset=utf-8"
 ```
 
-## <span class="concord-new-field">request-body-mock</span> {#request-body-mock}
+## <span class="concord-new-field">Request body mocking (request-body-mock)</span> {#request-body-mock}
 
 ```text
 ^https://api\.example\.com/ping data-type=json data="{"ping":1}"
@@ -296,10 +289,6 @@ parameter set does not contain `status-code`. Only the first matching
 line runs; its data is sent upstream as the request body, including for
 requests that originally had no body.
 
-- In the request headers sent upstream, the headers given by `header`
-  replace original request headers of the same name; without a
-  `Content-Type`, the request carries the `data-type` default.
-  `Content-Encoding`, `Transfer-Encoding`, and `Trailer` no longer
-  appear, and the length matches the new body.
-- Subsequent request body rewrites and request scripts see the replaced
-  body.
+In the request headers sent upstream, the headers given by `header` replace original request headers of the same name; without a `Content-Type`, the request carries the `data-type` default. `Content-Encoding`, `Transfer-Encoding`, and `Trailer` no longer appear, and the length matches the new body.
+
+Subsequent request body rewrites and request scripts see the replaced body.

@@ -35,11 +35,11 @@ mitm:
 Поэтому последующие этапы видят то, что уже изменили предыдущие. Виды
 строк см. в разделах [Строки перезаписи](rewrite.md) и [Скрипты](script.md).
 
-## enable {#enable}
+## Включение (enable) {#enable}
 
 Переключатель включения MITM. Логическое значение, допустимы `true/false`, по умолчанию `false`.
 
-## <span class="concord-new-field">hostname</span> {#hostname}
+## <span class="concord-new-field">Имена хостов для расшифровки (hostname)</span> {#hostname}
 
 Список хостов для расшифровки, по умолчанию пуст. HTTPS-хосты, не записанные
 сюда, не расшифровываются.
@@ -53,43 +53,45 @@ mitm:
 
 Пример выше расшифровывает поддомены `example.com`, но исключает `ads.example.com`.
 
-### <span class="concord-new-field">Синтаксис hostname</span> {#hostname-语法}
+### <span class="concord-new-field">Синтаксис записей имён хостов (hostname)</span> {#hostname-语法}
 
 Каждая запись может содержать несколько записей хостов через запятую. Записи
 поддерживают шаблоны с подстановочными знаками (`*`, `?`); записи,
 различающиеся только регистром, эквивалентны:
 
-- префикс `-` означает исключение, например `-ads.example.com`;
-- суффикс `:порт` ограничивает запись этим портом, например `api.example.com:8443`;
-  IPv6-адреса записываются в квадратных скобках;
-- `<ip-address>`, `<ipv4-address>` и `<ipv6-address>` означают серверы,
-  к которым подключаются напрямую по IP-адресу, без имени SNI;
-- `<simple-hostname>` означает имя без точек;
-- перечисленные выше записи-токены не несут порта и также могут исключаться через `-`;
-- завершающая `.` эквивалентна её отсутствию: `api.example.com.` — то же,
-  что `api.example.com`;
-- голый IPv6-адрес (несколько `:`) не ограничивает порт; порт ограничивают
-  квадратные скобки, например `[fd7a::1]:8443`.
+Префикс `-` означает исключение, например `-ads.example.com`.
 
-## <span class="concord-new-field">hostname-disabled</span> {#hostname-disabled}
+Суффикс `:порт` ограничивает запись этим портом, например `api.example.com:8443`; IPv6-адреса записываются в квадратных скобках.
+
+`<ip-address>`, `<ipv4-address>` и `<ipv6-address>` означают серверы, к которым подключаются напрямую по IP-адресу, без имени SNI.
+
+`<simple-hostname>` означает имя без точек.
+
+Перечисленные выше записи-токены не несут порта и также могут исключаться через `-`.
+
+Завершающая `.` эквивалентна её отсутствию: `api.example.com.` — то же, что `api.example.com`.
+
+Голый IPv6-адрес (несколько `:`) не ограничивает порт; порт ограничивают квадратные скобки, например `[fd7a::1]:8443`.
+
+## <span class="concord-new-field">Отключённые имена хостов (hostname-disabled)</span> {#hostname-disabled}
 
 Список, по умолчанию пуст. Записи, полностью совпадающие с записью в
 `hostname`, включая маркер исключения и порт, перестают действовать;
 записи `hostname`, отличающиеся по написанию и лишь покрываемые записью
 отсюда, продолжают действовать.
 
-## skip-server-cert-verify {#skip-server-cert-verify}
+## Пропуск проверки сертификата сервера (skip-server-cert-verify) {#skip-server-cert-verify}
 
 Логическое значение, допустимы `true/false`, по умолчанию `false`. Когда включено,
 сертификаты вышестоящих серверов не проверяются.
 
-## <span class="concord-new-field">skip-server-cert-verify-hostname</span> {#skip-server-cert-verify-hostname}
+## <span class="concord-new-field">Имена хостов без проверки сертификата сервера (skip-server-cert-verify-hostname)</span> {#skip-server-cert-verify-hostname}
 
 Список, по умолчанию пуст. Когда `skip-server-cert-verify` выключен, здесь
 отдельно перечисляются хосты, освобождённые от проверки. Синтаксис тот же,
 что у [`hostname`](#hostname).
 
-## <span class="concord-new-field">client-source-address</span> {#client-source-address}
+## <span class="concord-new-field">Адреса источников клиентов (client-source-address)</span> {#client-source-address}
 
 Список, по умолчанию пуст, что означает всех клиентов. Если заполнить, расшифровка
 выполняется только для клиентов с этих адресов источника или CIDR; каждая запись
@@ -99,7 +101,7 @@ mitm:
 Под TUN источником локальных приложений является адрес TUN. Когда перечислены
 только другие клиенты, локальный трафик расшифровываться не будет.
 
-## <span class="concord-new-field">auto-quic-block</span> {#auto-quic-block}
+## <span class="concord-new-field">Автоматическая блокировка QUIC (auto-quic-block)</span> {#auto-quic-block}
 
 Логическое значение, по умолчанию `true`. Когда TLS можно расшифровать и источник
 удовлетворяет `client-source-address`, все новые UDP-потоки к хостам и портам,
@@ -107,77 +109,77 @@ mitm:
 нагрузка QUIC; клиенты затем используют расшифровываемый TCP/TLS. Записи `hostname`
 без порта покрывают только порты 80 и 443.
 
-## <span class="concord-new-field">h2</span> {#h2}
+## <span class="concord-new-field">HTTP/2 для клиентов (h2)</span> {#h2}
 
 Логическое значение, допустимы `true/false`, по умолчанию `false`. Когда включено,
 клиентам предлагается HTTP/2; серверам он предлагается всегда.
 
-## <span class="concord-new-field">url-rewrite</span> {#url-rewrite}
+## <span class="concord-new-field">Перезапись URL (url-rewrite)</span> {#url-rewrite}
 
 Список, по умолчанию пуст; каждая запись — одна строка правила. Перезапись
 URL, перенаправление и отклонение запросов. Синтаксис см. в разделе
 [Строки перезаписи](rewrite.md#url-rewrite).
 
-## <span class="concord-new-field">header-rewrite</span> {#header-rewrite}
+## <span class="concord-new-field">Перезапись заголовков (header-rewrite)</span> {#header-rewrite}
 
 Список, по умолчанию пуст; каждая запись — одна строка правила. Добавление,
 удаление и изменение заголовков запроса или ответа. Синтаксис см. в разделе
 [Строки перезаписи](rewrite.md#header-rewrite).
 
-## <span class="concord-new-field">body-rewrite</span> {#body-rewrite}
+## <span class="concord-new-field">Перезапись тела (body-rewrite)</span> {#body-rewrite}
 
 Список, по умолчанию пуст; каждая запись — одна строка правила. Перезапись
 тела запроса или ответа регулярным выражением или jq. Синтаксис см. в
 разделе [Строки перезаписи](rewrite.md#body-rewrite).
 
-## <span class="concord-new-field">map-local</span> {#map-local}
+## <span class="concord-new-field">Локальные ответы (map-local)</span> {#map-local}
 
 Список, по умолчанию пуст; каждая запись — одна строка правила. Ответ на
 запрос напрямую локальными данными, без обращения наверх. Синтаксис см. в
 разделе [Строки перезаписи](rewrite.md#map-local).
 
-## <span class="concord-new-field">request-body-mock</span> {#request-body-mock}
+## <span class="concord-new-field">Подмена тела запроса (request-body-mock)</span> {#request-body-mock}
 
 Список, по умолчанию пуст; каждая запись — одна строка правила. Тело запроса
 заменяется локальными данными и затем отправляется наверх. Параметры те же,
 что у `map-local`, но без `status-code`. Синтаксис см. в разделе
 [Строки перезаписи](rewrite.md#request-body-mock).
 
-## <span class="concord-new-field">script</span> {#script}
+## <span class="concord-new-field">Строки скриптов (script)</span> {#script}
 
 Список, по умолчанию пуст; каждая запись — одна строка правила. Строки
 скриптов QuickJS. Синтаксис и API времени выполнения см. в разделе
 [Скрипты](script.md).
 
-## <span class="concord-new-field">modules</span> {#modules}
+## <span class="concord-new-field">Список модулей (modules)</span> {#modules}
 
 Список, по умолчанию пуст: модули для включения. Объявление модулей,
 параметры и сопоставление политик см. в разделе
 [Обзор модулей](modules/index.md); поддерживаются форматы Surge, Loon,
 Quantumult X и Stash.
 
-## <span class="concord-new-field">module-policy</span> {#module-policy}
+## <span class="concord-new-field">Сопоставление политик модулей (module-policy)</span> {#module-policy}
 
 Словарь, по умолчанию пуст. Сопоставляет имена политик, записанные в модулях,
 именам исходящих подключений в конфигурации. Пример см. в разделе
 [Обзор модулей](modules/index.md).
 
-## <span class="concord-new-field">decrypt-tls</span> {#decrypt-tls}
+## <span class="concord-new-field">Расшифровка TLS (decrypt-tls)</span> {#decrypt-tls}
 
 Логическое значение, по умолчанию не задано. Когда выключено, HTTPS
 перенаправляется как есть, а обрабатывается только открытый HTTP.
 Хост-приложение записывает это поле по состоянию доверия к CA.
 
-## <span class="concord-new-field">ca-fingerprint</span> {#ca-fingerprint}
+## <span class="concord-new-field">Отпечаток CA (ca-fingerprint)</span> {#ca-fingerprint}
 
 Строка, по умолчанию пуста. Записывает отпечаток CA, проверенного хостом; TLS
 расшифровывается только этим CA. Это поле записывает хост-приложение.
 
-## <span class="concord-new-field">module-language</span> {#module-language}
+## <span class="concord-new-field">Язык модулей (module-language)</span> {#module-language}
 
 Строка, по умолчанию пуста. Требования модулей оцениваются на этом языке, например `zh-Hans`.
 
-## <span class="concord-new-field">limits</span> {#limits}
+## <span class="concord-new-field">Ограничения ресурсов (limits)</span> {#limits}
 
 Словарь, по умолчанию пуст; его поля — лимиты ресурсов MITM.
 Положительные поля в нём перекрывают значения по умолчанию; ноль или отрицательные

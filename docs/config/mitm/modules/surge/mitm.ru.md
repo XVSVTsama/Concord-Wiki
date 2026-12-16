@@ -18,7 +18,7 @@ skip-server-cert-verify = true
 | `skip-server-cert-verify` (`true`) | Сертификаты вышестоящих серверов для хостов, совпадающих с `hostname` этого модуля, не проверяются |
 | `client-source-address` (список адресов/CIDR) | Расшифровывать только для клиентов из этих источников |
 
-## <span class="concord-new-title">hostname</span> {#hostname}
+## <span class="concord-new-field">Хосты для расшифровки (hostname)</span> {#hostname}
 
 ```text
 [MITM]
@@ -32,10 +32,9 @@ hostname = %INSERT% api.example.com
 входят в `mitm.hostname` конфигурации, их позицию определяет
 маркер в начале значения:
 
-| Маркер | Позиция |
-|---|---|
-| `%INSERT%` | После `hostname` конфигурации, перед добавленными строками других модулей |
-| `%APPEND%` или без маркера | После `hostname` конфигурации и всех строк `%INSERT%` |
+`%INSERT%` встаёт после `hostname` конфигурации, перед добавленными
+строками других модулей; `%APPEND%` или без маркера — после `hostname`
+конфигурации и всех строк `%INSERT%`.
 
 Строки с одним маркером сохраняют порядок модулей и затем
 порядок строк. Пропуск ключа оставляет `mitm.hostname`
@@ -43,7 +42,7 @@ hostname = %INSERT% api.example.com
 круг хостов, для которых действует
 `skip-server-cert-verify`.
 
-## <span class="concord-new-title">hostname-disabled</span> {#hostname-disabled}
+## <span class="concord-new-field">Отключённые записи хостов расшифровки (hostname-disabled)</span> {#hostname-disabled}
 
 ```text
 [MITM]
@@ -59,7 +58,7 @@ hostname-disabled = ads.example.com
 порт, больше не действует. Пропуск ключа оставляет
 `mitm.hostname-disabled` конфигурации неизменным.
 
-## <span class="concord-new-title">h2</span> {#h2}
+## <span class="concord-new-field">HTTP/2 для клиентов (h2)</span> {#h2}
 
 ```text
 [MITM]
@@ -73,7 +72,7 @@ h2 = true
 неизменен. `h2` независим от `hostname`: этот ключ не
 добавляет и не убирает хосты для расшифровки.
 
-## <span class="concord-new-title">skip-server-cert-verify</span> {#skip-server-cert-verify}
+## <span class="concord-new-field">Пропуск проверки сертификата сервера (skip-server-cert-verify)</span> {#skip-server-cert-verify}
 
 ```text
 [MITM]
@@ -92,7 +91,7 @@ skip-server-cert-verify = true
 ключа достигает только записей `hostname` этого модуля; он не
 меняет сам `mitm.skip-server-cert-verify` конфигурации.
 
-## <span class="concord-new-title">client-source-address</span> {#client-source-address}
+## <span class="concord-new-field">Исходные адреса клиентов (client-source-address)</span> {#client-source-address}
 
 ```text
 [MITM]

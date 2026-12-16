@@ -15,7 +15,7 @@
 | `[Body Rewrite]` | `mitm.body-rewrite` | Все, по порядку |
 | `[Map Local]` | `mitm.map-local` | Первая |
 
-## <span class="concord-new-title">`[URL Rewrite]`</span> {#url-rewrite}
+## <span class="concord-new-field">Секция перезаписи URL ([URL Rewrite])</span> {#url-rewrite}
 
 ```text
 [URL Rewrite]
@@ -33,7 +33,7 @@
 оценивает новый URL; отклонение или перенаправление отвечает
 напрямую.
 
-## <span class="concord-new-title">`[Header Rewrite]`</span> {#header-rewrite}
+## <span class="concord-new-field">Секция перезаписи заголовков ([Header Rewrite])</span> {#header-rewrite}
 
 ```text
 [Header Rewrite]
@@ -52,7 +52,7 @@ http-response ^https://api\.example\.com/ header-del X-Powered-By
 перезаписью URL, а перезапись заголовков ответа — перед
 перезаписью тела ответа.
 
-## <span class="concord-new-title">`[Body Rewrite]`</span> {#body-rewrite}
+## <span class="concord-new-field">Секция перезаписи тела ([Body Rewrite])</span> {#body-rewrite}
 
 ```text
 [Body Rewrite]
@@ -70,7 +70,7 @@ http-request ^https://api\.example\.com/login "password":"[^"]*" "password":""
 строки выполняются по порядку, поздние строки видят тело,
 изменённое ранними.
 
-## <span class="concord-new-title">`[Map Local]`</span> {#map-local}
+## <span class="concord-new-field">Секция локального сопоставления файлов ([Map Local])</span> {#map-local}
 
 ```text
 [Map Local]

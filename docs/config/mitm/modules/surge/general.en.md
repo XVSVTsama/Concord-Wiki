@@ -27,11 +27,8 @@ Except for `force-http-engine-hosts` and
 decides where the module list sits in the corresponding
 configuration list:
 
-| Marker | Position |
-|---|---|
-| `%INSERT%` | Before the corresponding configuration list |
-| `%APPEND%` | After the corresponding configuration list |
-| No marker | Replaces the corresponding configuration list |
+`%INSERT%` goes before the corresponding configuration list,
+`%APPEND%` after it, and no marker replaces it.
 
 For a key written on multiple lines, a later `%INSERT%`
 line's entries go before earlier entries and a later
@@ -49,7 +46,7 @@ the same forms:
 | `system`, `syslib` | System DNS |
 | `udp://…`, `tcp://…`, `tls://…`, `https://…`, `http://…`, `quic://…`, `system://…`, `dhcp://…`, `rcode://…` | A URL with that scheme |
 
-## <span class="concord-new-title">force-http-engine-hosts</span> {#force-http-engine-hosts}
+## <span class="concord-new-field">Hosts forced through the HTTP engine (force-http-engine-hosts)</span> {#force-http-engine-hosts}
 
 ```text
 [General]
@@ -66,7 +63,7 @@ HTTP engine on its account. A leading `%INSERT%` or
 `%APPEND%` does not change the position; entries accumulate
 in line order, and entries from multiple lines are all kept.
 
-## <span class="concord-new-title">dns-server</span> {#dns-server}
+## <span class="concord-new-field">Plain DNS servers (dns-server)</span> {#dns-server}
 
 ```text
 [General]
@@ -87,7 +84,7 @@ and this key's plaintext IP and `system` entries land in
 relative to the configuration's `dns.default-nameserver`;
 entries in URL form do not enter that list.
 
-## <span class="concord-new-title">encrypted-dns-server</span> {#encrypted-dns-server}
+## <span class="concord-new-field">Encrypted DNS servers (encrypted-dns-server)</span> {#encrypted-dns-server}
 
 ```text
 [General]
@@ -104,7 +101,7 @@ marker replacing it. Omitting the key leaves
 the plaintext IP and `system` entries of `dns-server` land
 in `dns.default-nameserver`.
 
-## <span class="concord-new-title">skip-proxy</span> {#skip-proxy}
+## <span class="concord-new-field">Proxy bypass list (skip-proxy)</span> {#skip-proxy}
 
 ```text
 [General]
@@ -119,7 +116,7 @@ unchanged. This key and `always-real-ip` are independent
 lists: this one decides which domains bypass the proxy,
 `always-real-ip` which domains return real IPs.
 
-## <span class="concord-new-title">tun-excluded-routes</span> {#tun-excluded-routes}
+## <span class="concord-new-field">Routes excluded from TUN (tun-excluded-routes)</span> {#tun-excluded-routes}
 
 ```text
 [General]
@@ -135,7 +132,7 @@ marker they replace it. Omitting the key leaves
 `tun-included-routes`, the two keys' entries enter their own
 configuration lists.
 
-## <span class="concord-new-title">tun-included-routes</span> {#tun-included-routes}
+## <span class="concord-new-field">Routes included in TUN (tun-included-routes)</span> {#tun-included-routes}
 
 ```text
 [General]
@@ -149,7 +146,7 @@ the configuration's `tun.route-address`; a leading
 entries from multiple lines accumulate in line order.
 Omitting the key leaves `tun.route-address` unchanged.
 
-## <span class="concord-new-title">always-real-ip</span> {#always-real-ip}
+## <span class="concord-new-field">Domains returning real IPs (always-real-ip)</span> {#always-real-ip}
 
 ```text
 [General]

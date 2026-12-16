@@ -12,7 +12,7 @@
 | `[Body Rewrite]` | `mitm.body-rewrite` | 全部，按顺序 |
 | `[Map Local]` | `mitm.map-local` | 第一条 |
 
-## <span class="concord-new-title">`[URL Rewrite]`</span> {#url-rewrite}
+## <span class="concord-new-field">URL 重写段（[URL Rewrite]）</span> {#url-rewrite}
 
 ```text
 [URL Rewrite]
@@ -28,7 +28,7 @@
 `header` 改写后的新 URL 再由 `[Map Local]`
 判定命中，拒绝与重定向直接应答。
 
-## <span class="concord-new-title">`[Header Rewrite]`</span> {#header-rewrite}
+## <span class="concord-new-field">头部重写段（[Header Rewrite]）</span> {#header-rewrite}
 
 ```text
 [Header Rewrite]
@@ -44,7 +44,7 @@ http-response ^https://api\.example\.com/ header-del X-Powered-By
 改过的头部。请求头重写在 URL 重写之前，
 响应头重写在响应正文重写之前。
 
-## <span class="concord-new-title">`[Body Rewrite]`</span> {#body-rewrite}
+## <span class="concord-new-field">正文重写段（[Body Rewrite]）</span> {#body-rewrite}
 
 ```text
 [Body Rewrite]
@@ -60,7 +60,7 @@ http-request ^https://api\.example\.com/login "password":"[^"]*" "password":""
 命中的行全部按顺序执行，后面的行看到前面
 改过的正文。
 
-## <span class="concord-new-title">`[Map Local]`</span> {#map-local}
+## <span class="concord-new-field">本地文件映射段（[Map Local]）</span> {#map-local}
 
 ```text
 [Map Local]
