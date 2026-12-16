@@ -248,6 +248,8 @@
       { full: 'concord-net/FlClash', name: 'FlClash', kind: L.app, cls: 'ph-app' },
       { full: 'concord-net/concord', name: 'Concord', kind: L.core, cls: 'ph-core' }
     ];
+    var FALLBACK = { 'concord-net/FlClash': { stars: 69884, forks: 4677 },
+                     'concord-net/concord': { stars: 214, forks: 31 } };
     var CACHE_KEY = 'concord-repo-stats';
     var CACHE_MS = 60 * 60 * 1000;
     function fmt(n) {
@@ -298,11 +300,12 @@
     var cached = null;
     try { cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null'); } catch (e) {}
     if (cached && Date.now() - cached.t < CACHE_MS) { render(cached.data); return; }
-    render(cached ? cached.data : {});
+    render(cached ? cached.data : FALLBACK);
     Promise.all(REPOS.map(function (r) {
       return fetch('https://api.github.com/repos/' + r.full, { headers: { 'Accept': 'application/vnd.github+json' } })
         .then(function (resp) { if (!resp.ok) throw new Error(resp.status); return resp.json(); })
-        .then(function (d) { return [r.full, { stars: d.stargazers_count, forks: d.forks_count }]; });
+        .then(function (d) { return [r.full, { stars: d.stargazers_count, forks: d.forks_count }]; })
+        .catch(function () { return [r.full, (cached && cached.data[r.full]) || FALLBACK[r.full]]; });
     })).then(function (pairs) {
       var stats = {};
       pairs.forEach(function (p) { stats[p[0]] = p[1]; });
