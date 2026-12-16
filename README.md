@@ -6,7 +6,7 @@ This site is based on the mihomo configuration documentation from [MetaCubeX/Met
 
 A documentation site for [Concord](https://github.com/concord-net/concord), objectively describing the configuration fields and behaviour of the Concord core.
 
-- Site: https://xvsvtsama.github.io/Concord-Wiki/ (Simplified Chinese), https://xvsvtsama.github.io/Concord-Wiki/en/ (English), https://xvsvtsama.github.io/Concord-Wiki/ru/ (Russian)
+- Site: https://concord-wiki.xvsvt.dynv6.net/ (Simplified Chinese), https://concord-wiki.xvsvt.dynv6.net/en/ (English), https://concord-wiki.xvsvt.dynv6.net/ru/ (Russian)
 - Community: FlClash Telegram [channel](https://t.me/FlClash) and [group](https://t.me/+G-veVtwBOl4wODc1) (the FlClash community, not official Concord channels)
 - Scope: Getting started (installation, running and services, clients and dashboards, FAQ), Handbook (configuration syntax, complete example), configuration documentation (general, DNS, inbound, outbound proxies, proxy providers, proxy groups, rules, rule providers, MITM, Mesh, NTP, etc.) and the control API, in Simplified Chinese, English and Russian (Chinese by default, English under `/en/`, Russian under `/ru/`).
 

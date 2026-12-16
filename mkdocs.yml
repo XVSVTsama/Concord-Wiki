@@ -2,7 +2,7 @@
 # Theme based on Material for MkDocs; palette and styles are this site's own (see overrides/main.html).
 
 site_name: Concord 非官方文档
-site_url: https://xvsvtsama.github.io/Concord-Wiki/
+site_url: https://concord-wiki.xvsvt.dynv6.net/
 repo_name: XVSVTsama/Concord-Wiki
 repo_url: https://github.com/XVSVTsama/Concord-Wiki
 edit_uri: "https://github.com/XVSVTsama/Concord-Wiki/blob/main/docs/"
