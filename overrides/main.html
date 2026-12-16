@@ -91,6 +91,11 @@
       border-radius: 0.5rem;
       border-left-width: 0.25rem;
     }
+    /* Tables: day scheme keeps the original plain style below; night
+       scheme (slate) gets glass. Material wraps every Markdown table in
+       .md-typeset__scrollwrap > .md-typeset__table > table, so the glass
+       panel maps to the scrollwrap; the inner wrap is frameless and only
+       carries horizontal scrolling, so there is no nested panel. */
     .md-typeset table:not([class]) {
       border-radius: 0.5rem;
       overflow: hidden;
@@ -98,6 +103,193 @@
     .md-typeset table:not([class]) th {
       background: var(--concord-teal-dark);
       color: #f0fdfa;
+    }
+    /* Night glass: true transparency — semi-transparent base over a
+       backdrop blur, so the page background shows through frosted.
+       Alpha hierarchy: header row relatively opaque, body rows fully
+       transparent, panel base in between. Text, link and code colours
+       are pinned light inside the panel. Low-performance devices fall
+       back to the original plain table unless effects are forced. */
+    [data-md-color-scheme="slate"] .md-typeset .md-typeset__scrollwrap {
+      position: relative;
+      isolation: isolate;
+      max-width: 1000px;
+      margin: 1em auto;
+      overflow: hidden;
+      border-radius: 25px;
+      color: #e6fff5;
+      background:
+        radial-gradient(ellipse at 0% 0%, rgba(90,255,190,.22), transparent 45%),
+        radial-gradient(ellipse at 100% 100%, rgba(0,220,145,.20), transparent 45%),
+        linear-gradient(135deg,
+          rgba(22,77,62,.38), rgba(11,48,44,.30) 48%, rgba(16,61,50,.38));
+      border: 1px solid rgba(145,255,215,.75);
+      box-shadow:
+        0 0 8px rgba(70,255,190,.55),
+        0 0 25px rgba(0,230,150,.25),
+        0 12px 35px rgba(0,0,0,.20),
+        inset 0 2px 3px rgba(255,255,255,.40),
+        inset 0 -3px 10px rgba(0,255,170,.18);
+      backdrop-filter: blur(14px) saturate(160%);
+      -webkit-backdrop-filter: blur(14px) saturate(160%);
+    }
+    [data-md-color-scheme="slate"] .md-typeset .admonition .md-typeset__scrollwrap,
+    [data-md-color-scheme="slate"] .md-typeset details .md-typeset__scrollwrap {
+      margin: 1em auto;
+    }
+    /* Top glass reflection */
+    [data-md-color-scheme="slate"] .md-typeset .md-typeset__scrollwrap::before {
+      content: "";
+      position: absolute;
+      inset: 1px;
+      border-radius: inherit;
+      pointer-events: none;
+      z-index: -1;
+      background: linear-gradient(125deg,
+        rgba(255,255,255,.18), transparent 22%, transparent 65%,
+        rgba(120,255,210,.12));
+    }
+    /* Diagonal refraction band */
+    [data-md-color-scheme="slate"] .md-typeset .md-typeset__scrollwrap::after {
+      content: "";
+      position: absolute;
+      top: -60%;
+      right: 8%;
+      width: 25%;
+      height: 220%;
+      transform: rotate(35deg);
+      pointer-events: none;
+      z-index: -1;
+      background: linear-gradient(90deg, transparent,
+        rgba(255,255,255,.06), rgba(160,255,225,.15),
+        rgba(255,255,255,.04), transparent);
+    }
+    [data-md-color-scheme="slate"] .md-typeset .md-typeset__table {
+      position: relative;
+      display: block;
+      padding: 0;
+      margin: 0;
+      overflow-x: auto;
+    }
+    [data-md-color-scheme="slate"] .md-typeset .admonition .md-typeset__table,
+    [data-md-color-scheme="slate"] .md-typeset details .md-typeset__table {
+      padding: 0;
+    }
+    [data-md-color-scheme="slate"] .md-typeset table:not([class]) {
+      background: transparent;
+      border: none;
+      border-radius: 0;
+    }
+    [data-md-color-scheme="slate"] .md-typeset table:not([class]) thead {
+      background:
+        linear-gradient(110deg,
+          rgba(110,255,210,.50), rgba(30,170,125,.32)),
+        linear-gradient(rgba(16,92,72,.72), rgba(16,92,72,.72));
+    }
+    [data-md-color-scheme="slate"] .md-typeset table:not([class]) th {
+      background: transparent;
+    }
+    [data-md-color-scheme="slate"] .md-typeset table:not([class]) tbody tr {
+      background: transparent;
+      transition: background .25s;
+    }
+    [data-md-color-scheme="slate"] .md-typeset table:not([class]) tbody tr:hover {
+      background: rgba(100,255,190,.12);
+      box-shadow: none;
+    }
+    [data-md-color-scheme="slate"] .md-typeset table:not([class]) td {
+      border-top: none;
+      border-bottom: 1px solid rgba(150,255,220,.13);
+    }
+    [data-md-color-scheme="slate"] .md-typeset table:not([class])
+      tbody tr:last-child td {
+      border-bottom: none;
+    }
+    [data-md-color-scheme="slate"] .md-typeset table:not([class]) a {
+      color: #5eead4;
+    }
+    [data-md-color-scheme="slate"] .md-typeset table:not([class]) code {
+      background: rgba(0,0,0,.28);
+      color: #ccfbf1;
+    }
+    /* Downgrade target is the original pre-glass table, not opaque
+       glass: plain Material table, teal header, no panel at all. */
+    .proj-lowperf:not(.fx-force) [data-md-color-scheme="slate"]
+      .md-typeset .md-typeset__scrollwrap {
+      margin: 1em -0.8rem;
+      overflow-x: auto;
+      overflow-y: hidden;
+      border: none;
+      border-radius: 0;
+      color: inherit;
+      background: none;
+      box-shadow: none;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+    .proj-lowperf:not(.fx-force) [data-md-color-scheme="slate"]
+      .md-typeset .md-typeset__scrollwrap::before,
+    .proj-lowperf:not(.fx-force) [data-md-color-scheme="slate"]
+      .md-typeset .md-typeset__scrollwrap::after {
+      content: none;
+    }
+    .proj-lowperf:not(.fx-force) [data-md-color-scheme="slate"]
+      .md-typeset .md-typeset__table {
+      padding: 0 0.8rem;
+      margin-bottom: 0.5em;
+      overflow: visible;
+    }
+    .proj-lowperf:not(.fx-force) [data-md-color-scheme="slate"]
+      .md-typeset .admonition .md-typeset__scrollwrap,
+    .proj-lowperf:not(.fx-force) [data-md-color-scheme="slate"]
+      .md-typeset details .md-typeset__scrollwrap {
+      margin: 1em -0.6rem;
+    }
+    .proj-lowperf:not(.fx-force) [data-md-color-scheme="slate"]
+      .md-typeset .admonition .md-typeset__table,
+    .proj-lowperf:not(.fx-force) [data-md-color-scheme="slate"]
+      .md-typeset details .md-typeset__table {
+      padding: 0 0.6rem;
+    }
+    .proj-lowperf:not(.fx-force) [data-md-color-scheme="slate"]
+      .md-typeset table:not([class]) {
+      background: var(--md-default-bg-color);
+      border: 0.05rem solid var(--md-typeset-table-color);
+      border-radius: 0.5rem;
+      overflow: hidden;
+    }
+    .proj-lowperf:not(.fx-force) [data-md-color-scheme="slate"]
+      .md-typeset table:not([class]) thead {
+      background: none;
+    }
+    .proj-lowperf:not(.fx-force) [data-md-color-scheme="slate"]
+      .md-typeset table:not([class]) th {
+      background: var(--concord-teal-dark);
+      color: #f0fdfa;
+    }
+    .proj-lowperf:not(.fx-force) [data-md-color-scheme="slate"]
+      .md-typeset table:not([class]) tbody tr {
+      background: none;
+    }
+    .proj-lowperf:not(.fx-force) [data-md-color-scheme="slate"]
+      .md-typeset table:not([class]) tbody tr:hover {
+      background: var(--md-typeset-table-color--light);
+      box-shadow: 0 0.05rem 0 var(--md-default-bg-color) inset;
+    }
+    .proj-lowperf:not(.fx-force) [data-md-color-scheme="slate"]
+      .md-typeset table:not([class]) td {
+      border-top: 0.05rem solid var(--md-typeset-table-color);
+      border-bottom: none;
+    }
+    .proj-lowperf:not(.fx-force) [data-md-color-scheme="slate"]
+      .md-typeset table:not([class]) code {
+      background: var(--md-code-bg-color);
+      color: var(--md-code-fg-color);
+    }
+    @media screen and (max-width: 44.9375em) {
+      [data-md-color-scheme="slate"] .md-typeset .md-typeset__scrollwrap {
+        border-radius: 20px;
+      }
     }
     .md-search__form {
       border-radius: 1rem;
@@ -436,10 +628,12 @@
     };
   })();
   (function () {
-    /* Badge sheen/glow and project hero cards are CSS-only effects hooked
-       on html.fx-force; registered here so the effect list stays explicit. */
+    /* Badge sheen/glow, project hero cards and night glass tables are
+       CSS-only effects hooked on html.fx-force; registered here so the
+       effect list stays explicit. */
     ConcordFX.register('badge-sheen', function () {});
     ConcordFX.register('project-hero', function () {});
+    ConcordFX.register('glass-table', function () {});
 
     var lang = (document.documentElement.lang || 'zh').slice(0, 2);
     var label = {
