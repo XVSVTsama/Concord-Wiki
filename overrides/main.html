@@ -14,6 +14,20 @@
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="{{ og_title }}">
   {% if og_desc %}<meta name="twitter:description" content="{{ og_desc }}">{% endif %}
+  <script>
+  /* Visual-effects force switch, applied before first paint.
+     State lives on <html>: class "fx-force" + data-fx="force" when the user
+     forces full effects, data-fx="auto" otherwise (automatic performance
+     downgrade applies). Any effect can hook the switch from CSS via
+     "html.fx-force ..." selectors, or from JS via ConcordFX.register()
+     (see the registry in the scripts block). */
+  (function () {
+    var forced = false;
+    try { forced = localStorage.getItem('concord-fx-force') === '1'; } catch (e) {}
+    document.documentElement.classList.toggle('fx-force', forced);
+    document.documentElement.dataset.fx = forced ? 'force' : 'auto';
+  })();
+  </script>
 {% endblock %}
 
 {% block styles %}
@@ -182,16 +196,62 @@
       }
     }
     /* Performance downgrade (same .proj-lowperf detection as the project
-       cards): static glass only — no sheen sweep, smaller glow */
-    .proj-lowperf [data-md-color-scheme="slate"] .concord-new-badge {
+       cards): static glass only — no sheen sweep, smaller glow.
+       The header effects switch (html.fx-force) overrides the downgrade. */
+    .proj-lowperf:not(.fx-force) [data-md-color-scheme="slate"] .concord-new-badge {
       box-shadow:
         0 0 6px rgba(184,112,255,.45),
         inset 0 1px 3px rgba(255,255,255,.30),
         inset 0 -2px 5px rgba(160,100,255,.50);
     }
-    .proj-lowperf [data-md-color-scheme="slate"] .concord-new-badge::after {
+    .proj-lowperf:not(.fx-force) [data-md-color-scheme="slate"] .concord-new-badge::after {
       animation: none;
       opacity: 0;
+    }
+    /* Forced effects also win over prefers-reduced-motion for the badge */
+    .fx-force [data-md-color-scheme="slate"] .concord-new-badge::after {
+      animation: concord-badge-sheen 4.5s ease-in-out infinite;
+    }
+    /* Light scheme has no sheen by default; forcing effects adds the same
+       sweep so the switch has a visible result in both schemes */
+    .fx-force [data-md-color-scheme="default"] .concord-new-badge {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+    }
+    .fx-force [data-md-color-scheme="default"] .concord-new-badge::after {
+      content: "";
+      position: absolute;
+      top: -30%;
+      left: -55%;
+      width: 45%;
+      height: 160%;
+      transform: translateX(0) skewX(-43deg);
+      background: linear-gradient(90deg,
+        rgba(147,51,234,0),
+        rgba(168,85,247,.25),
+        rgba(216,180,254,.55),
+        rgba(168,85,247,.25),
+        rgba(147,51,234,0));
+      pointer-events: none;
+      z-index: -1;
+      animation: concord-badge-sheen 4.5s ease-in-out infinite;
+    }
+    /* Header effects switch: same box as the palette toggle, dimmed with a
+       slash while off, full opacity while forced */
+    .fx-toggle { position: relative; }
+    .fx-toggle[aria-pressed="false"] { opacity: .55; }
+    .fx-toggle[aria-pressed="false"]::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 1.15rem;
+      height: 2px;
+      border-radius: 1px;
+      background: currentColor;
+      transform: translate(-50%, -50%) rotate(-45deg);
+      pointer-events: none;
     }
     .concord-new-title, .concord-new-field {
       color: #7e22ce;
@@ -243,16 +303,16 @@
       .proj-hero .ph-go{display:inline}
     }
     /* Low performance / data saver / reduced motion: force the data-strip form */
-    .proj-lowperf .proj-hero{display:flex!important;flex-wrap:wrap;gap:.5rem 1.6rem;align-items:center;
+    .proj-lowperf:not(.fx-force) .proj-hero{display:flex!important;flex-wrap:wrap;gap:.5rem 1.6rem;align-items:center;
       border-top:1px solid var(--md-default-fg-color--lightest);
       border-bottom:1px solid var(--md-default-fg-color--lightest);
       padding:.7rem 0;margin:.8rem 0 1.2rem}
-    .proj-lowperf .proj-hero a{background:none!important;box-shadow:none!important;color:inherit!important;
+    .proj-lowperf:not(.fx-force) .proj-hero a{background:none!important;box-shadow:none!important;color:inherit!important;
       border-radius:0;padding:0}
-    .proj-lowperf .proj-hero .ph-sep{display:inline}
-    .proj-lowperf .proj-hero .ph-head{display:inline;font-size:.92rem;letter-spacing:0;text-transform:none;opacity:1}
-    .proj-lowperf .proj-hero .ph-stars{display:inline;font-size:.92rem;font-weight:700}
-    .proj-lowperf .proj-hero .ph-go{display:none}
+    .proj-lowperf:not(.fx-force) .proj-hero .ph-sep{display:inline}
+    .proj-lowperf:not(.fx-force) .proj-hero .ph-head{display:inline;font-size:.92rem;letter-spacing:0;text-transform:none;opacity:1}
+    .proj-lowperf:not(.fx-force) .proj-hero .ph-stars{display:inline;font-size:.92rem;font-weight:700}
+    .proj-lowperf:not(.fx-force) .proj-hero .ph-go{display:none}
     .proj-hero.ph-wrapped a{flex:1 1 100%}
     .md-banner__inner{position:relative;padding-right:2.2rem}
     .announce-close{position:absolute;right:.4rem;top:50%;transform:translateY(-50%);
@@ -298,6 +358,78 @@
 
 {% block scripts %}
   {{ super() }}
+  <script>
+  /* Visual-effects force switch (header button next to the palette toggle).
+     One shared state for every decorative effect on the site:
+       - off (default): automatic performance downgrade applies
+         (.proj-lowperf detection below, prefers-reduced-motion, ...)
+       - on: full effects are forced, downgrade rules are bypassed
+     State: html.fx-force class + html[data-fx="force"|"auto"], persisted in
+     localStorage "concord-fx-force". The initial state is applied in
+     extrahead before first paint; this script owns toggling afterwards.
+
+     Extending: a CSS-only effect just scopes its full form under
+     "html.fx-force ..." and its downgraded form under
+     ".proj-lowperf:not(.fx-force) ..." (see the badge sheen and the
+     project hero cards). A JS effect registers a callback:
+       ConcordFX.register('name', function (forced) { ... });
+     The callback runs once on registration and on every toggle. */
+  window.ConcordFX = (function () {
+    var KEY = 'concord-fx-force';
+    var effects = {};
+    function forced() { return document.documentElement.classList.contains('fx-force'); }
+    function apply() {
+      var on = forced();
+      document.documentElement.dataset.fx = on ? 'force' : 'auto';
+      Object.keys(effects).forEach(function (name) {
+        try { effects[name](on); } catch (e) {}
+      });
+      var btn = document.querySelector('.fx-toggle');
+      if (btn) btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    return {
+      forced: forced,
+      register: function (name, fn) {
+        effects[name] = fn;
+        try { fn(forced()); } catch (e) {}
+      },
+      set: function (on) {
+        document.documentElement.classList.toggle('fx-force', !!on);
+        try { localStorage.setItem(KEY, on ? '1' : '0'); } catch (e) {}
+        apply();
+      },
+      toggle: function () { this.set(!forced()); }
+    };
+  })();
+  (function () {
+    /* Badge sheen/glow and project hero cards are CSS-only effects hooked
+       on html.fx-force; registered here so the effect list stays explicit. */
+    ConcordFX.register('badge-sheen', function () {});
+    ConcordFX.register('project-hero', function () {});
+
+    var lang = (document.documentElement.lang || 'zh').slice(0, 2);
+    var label = {
+      zh: '强制开启视觉效果',
+      en: 'Force visual effects',
+      ru: 'Принудительно включить визуальные эффекты'
+    }[lang] || 'Force visual effects';
+    var palette = document.querySelector('.md-header__option');
+    if (!palette) return;
+    var wrap = document.createElement('div');
+    wrap.className = 'md-header__option';
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'md-header__button md-icon fx-toggle';
+    btn.title = label;
+    btn.setAttribute('aria-label', label);
+    btn.setAttribute('aria-pressed', ConcordFX.forced() ? 'true' : 'false');
+    btn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">' +
+      '<path d="M10.6 9.6 9 15 7.4 9.6 2 8l5.4-1.6L9 1l1.6 5.4L16 8zm6.4 4.6 4-2.2-2.2 4 2.2 4-4-2.2-4 2.2 2.2-4-2.2-4zM10 16l-1.7 3 1.7 3-3-1.7L4 22l1.7-3L4 16l3 1.7z"/></svg>';
+    btn.addEventListener('click', function () { ConcordFX.toggle(); });
+    wrap.appendChild(btn);
+    palette.after(wrap);
+  })();
+  </script>
   <script>
   (function () {
     var box = document.getElementById('concord-downloads');
