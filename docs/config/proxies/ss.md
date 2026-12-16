@@ -23,14 +23,23 @@ proxies:
 
 ## cipher
 
-必须，加密方法，支持以下方法：
+必须，加密方法，方法：
 
-| 类别 | 方法 |
-|---|---|
-| AES AEAD | `aes-128-gcm`、`aes-256-gcm`、`aes-128-ccm`、`aes-256-ccm`、`aes-128-gcm-siv`、`aes-256-gcm-siv` |
-| ChaCha AEAD | `chacha20-ietf-poly1305`、`xchacha20-ietf-poly1305` |
-| 2022 Blake3 | `2022-blake3-aes-128-gcm`、`2022-blake3-aes-256-gcm`、`2022-blake3-chacha20-poly1305`、`2022-blake3-chacha8-poly1305` |
-| 流密码 | `aes-128-ctr`、`aes-192-ctr`、`aes-256-ctr`、`aes-128-cfb`、`aes-192-cfb`、`aes-256-cfb`、`chacha20-ietf`、`rc4-md5`、`none` |
+### AES AEAD
+
+`aes-128-gcm`、`aes-256-gcm`、`aes-128-ccm`、`aes-256-ccm`、`aes-128-gcm-siv`、`aes-256-gcm-siv`
+
+### ChaCha AEAD
+
+`chacha20-ietf-poly1305`、`xchacha20-ietf-poly1305`
+
+### 2022 Blake3
+
+`2022-blake3-aes-128-gcm`、`2022-blake3-aes-256-gcm`、`2022-blake3-chacha20-poly1305`、`2022-blake3-chacha8-poly1305`
+
+### 流密码
+
+`aes-128-ctr`、`aes-192-ctr`、`aes-256-ctr`、`aes-128-cfb`、`aes-192-cfb`、`aes-256-cfb`、`chacha20-ietf`、`rc4-md5`、`none`
 
 ## password
 
@@ -48,13 +57,11 @@ UDP over TCP 协议版本，可选 `1`/`2`，默认 `1`。
 
 `shadow-tls`、`jls` 插件握手使用的客户端 TLS 指纹，取值见 [TLS 配置](./tls.md#client-fingerprint)。
 
-## 插件
-
-### plugin
+## plugin
 
 插件，可选 `obfs`/`v2ray-plugin`/`gost-plugin`/`shadow-tls`/`jls`，不填则无插件。
 
-### plugin-opts
+## plugin-opts
 
 插件设置，随 `plugin` 而定。`ech-opts` 的字段见 [TLS 配置](./tls.md#ech-opts)。
 

@@ -30,9 +30,6 @@ proxies:
 
 [通用字段](./index.md)
 
-!!! tip
-    ShadowQUIC 强制启用 JLS，无需单独配置 [`jls-opts`](./tls.md#jls-opts)。
-
 ## username
 
 必须，认证用户名。

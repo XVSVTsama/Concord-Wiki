@@ -21,7 +21,23 @@ clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=tru
 
 ## <span class="concord-new-title">Разделы</span>
 
-Разделы: `[General]`, `[Host]`, `[Rule]`, `[IP Rewrite]`, `[URL Rewrite]`, `[Header Rewrite]`, `[Body Rewrite]`, `[Map Local]`, `[MITM]`, `[Script]`, `[Ruleset <имя>]`; ключи-псевдонимы других форматов в том же разделе действуют как ключи этого раздела, а разделы Loon `[Rewrite]`, `[Argument]`, `[Remote Rule]`, `[Plugin]` и Quantumult X `[rewrite_local]` и подобные также действуют (см. [Плагины Loon](../loon/index.md), [Фрагменты Quantumult X](../quantumult-x/index.md)); ключи отображения, выражения требований и итоговый порядок позиций разделов — в [Модулях](../index.md).
+- `[General]`
+- `[Host]`
+- `[Rule]`
+- `[IP Rewrite]`
+- `[URL Rewrite]`
+- `[Header Rewrite]`
+- `[Body Rewrite]`
+- `[Map Local]`
+- `[MITM]`
+- `[Script]`
+- `[Ruleset <имя>]`
+
+Ключи-псевдонимы других форматов в том же разделе действуют как ключи этого раздела.
+
+Разделы Loon `[Rewrite]`, `[Argument]`, `[Remote Rule]`, `[Plugin]` и Quantumult X `[rewrite_local]` и подобные также действуют (см. [Плагины Loon](../loon/index.md), [Фрагменты Quantumult X](../quantumult-x/index.md)).
+
+Ключи отображения, выражения требований и итоговый порядок позиций разделов — в [Модулях](../index.md).
 
 ## <span class="concord-new-title">Объявление параметров</span> {#arguments}
 

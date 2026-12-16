@@ -82,21 +82,21 @@ proxies:
 
 ## ca
 
-必须，内联 CA 证书 PEM 内容，可从 `.ovpn` 文件的 `<ca>` 标签中复制。
+必须，内联 CA 证书 PEM 内容。
 
 服务端证书仅以 `ca` 校验，不校验主机名，不发送 SNI。
 
 ## cert
 
-内联客户端证书 PEM 内容，可从 `.ovpn` 文件的 `<cert>` 标签中复制。
+内联客户端证书 PEM 内容。
 
 ## key
 
-内联客户端私钥 PEM 内容，可从 `.ovpn` 文件的 `<key>` 标签中复制。
+内联客户端私钥 PEM 内容。
 
 ## tls-auth
 
-从 `.ovpn` 文件的 `<tls-auth>` 标签中复制。与 `tls-crypt`、`tls-crypt-v2` 互斥。
+与 `tls-crypt`、`tls-crypt-v2` 互斥。
 
 ## key-direction
 
@@ -104,11 +104,11 @@ proxies:
 
 ## tls-crypt
 
-TLS 加密密钥。从 `.ovpn` 文件的 `<tls-crypt>` 标签中复制，不需要保留标签。与 `tls-auth`、`tls-crypt-v2` 互斥。
+与 `tls-auth`、`tls-crypt-v2` 互斥。
 
 ## tls-crypt-v2
 
-从 `.ovpn` 文件的 `<tls-crypt-v2>` 标签中复制客户端密钥，不需要保留标签。与 `tls-auth`、`tls-crypt` 互斥。
+与 `tls-auth`、`tls-crypt` 互斥。
 
 ## ping
 
@@ -126,7 +126,7 @@ TLS 加密密钥。从 `.ovpn` 文件的 `<tls-crypt>` 标签中复制，不需�
 
 旧 data key 在 rekey 后保留的秒数，默认 `3600` 秒。
 
-显式设为 `0` 表示立即过期，应与服务端 `--tran-window` 对齐。
+显式设为 `0` 表示立即过期。
 
 ## handshake-timeout
 
@@ -134,7 +134,7 @@ TLS 加密密钥。从 `.ovpn` 文件的 `<tls-crypt>` 标签中复制，不需�
 
 ## dev
 
-虚拟网卡类型，默认 `tun`（仅此取值）。
+虚拟网卡类型，默认 `tun`。
 
 ## cipher
 
@@ -186,4 +186,4 @@ IP 协议栈配置。
 
 远程解析使用的 DNS 服务器（字符串数组），`remote-dns-resolve: true` 时生效。
 
-仅接受普通 UDP/TCP 服务器：裸 IP、IP:端口或 `udp://`/`tcp://` 地址。
+接受普通 UDP/TCP 服务器：裸 IP、IP:端口或 `udp://`/`tcp://` 地址。

@@ -16,7 +16,7 @@ listeners:
 
 ## name
 
-入站名称，必填，不可重复。可用于匹配[入站规则](../../rules/index.md#in-name)的 `IN-NAME`。
+入站名称，必填，不可重复。可用于匹配[入站规则](../../rules/inbound-process.md#in-name)的 `IN-NAME`。
 入站类型和用户可分别用 `IN-TYPE`、`IN-USER` 匹配。
 
 ## type
@@ -29,7 +29,7 @@ listeners:
 
 ## port
 
-监听端口。支持单个端口和端口范围写法，如 `200,302`、`401-429`，多个端口各打开一个监听。
+监听端口。支持单个端口和端口范围，如 `200,302`、`401-429`，多个端口各打开一个监听。
 不填写或填 `0` 时由系统选择端口。
 
 ## routing-mark
@@ -39,17 +39,14 @@ listeners:
 ## rule
 
 使用[子规则](../../sub-rule.md)作为该入站的匹配规则。为空时使用 [`rules`](../../rules/index.md)。
-子规则名称不存在时会出错。
 
 ## proxy
 
 将该入站流量直接交由指定的[出站代理](../../proxies/index.md)或[策略组](../../proxy-groups/index.md)处理。
 为空时按 `rules`（或 `rule` 指定的子规则）匹配。
 
-!!! warning ""
-    当 `proxy` 不为空时，这里的 `proxy` 名称必须合法，否则会出错。
 
-## TLS 字段 {#tls}
+## TLS {#tls}
 
 VMess、VLESS、Trojan、AnyTLS、Hysteria2、Hysteria2 Realm、TUIC 可配置 TLS：
 
@@ -64,22 +61,41 @@ ech-key: | # ECH 密钥，PEM 文本或主目录内的路径
   -----END ECH KEYS-----
 ```
 
-* `certificate` 与 `private-key` 同时填写才启用 TLS。
-  路径须在主目录内，文件变化时自动重载。
-* `client-auth-type` 与 `client-auth-cert` 为 mTLS 配置。
-  `client-auth-cert` 不为空且 `client-auth-type` 为空、`none` 或无法识别时，按 `require-and-verify` 处理（要求并验证客户端证书）。
-* `ech-key` 适用于 VMess、VLESS、Trojan、AnyTLS、Hysteria2 Realm。
-  启用时须同时填写 `certificate` 和 `private-key`，证书需覆盖 ECH 配置中的 `public_name`。密钥使用 X25519 HPKE KEM。
-* Hysteria2 和 TUIC 始终使用 TLS；未填写 `certificate` 和 `private-key` 时自动生成自签证书，跨重载保留。
+### certificate / private-key
+
+`certificate` 与 `private-key` 同时填写才启用 TLS。
+路径须在主目录内，文件变化时自动重载。
+
+### client-auth-type / client-auth-cert
+
+`client-auth-type` 与 `client-auth-cert` 为 mTLS 配置。
+`client-auth-cert` 不为空且 `client-auth-type` 为空、`none` 或无法识别时，按 `require-and-verify` 处理（要求并验证客户端证书）。
+
+### ech-key
+
+`ech-key` 适用于 VMess、VLESS、Trojan、AnyTLS、Hysteria2 Realm。
+启用时须同时填写 `certificate` 和 `private-key`，证书需覆盖 ECH 配置中的 `public_name`。密钥使用 X25519 HPKE KEM。
+
+### Hysteria2 / TUIC
+
+Hysteria2 和 TUIC 始终使用 TLS；未填写 `certificate` 和 `private-key` 时自动生成自签证书，跨重载保留。
 
 ## 安全封装 {#security}
 
 以下封装与普通 TLS 互斥，同一 Listener 只能启用一种：
 
-* `reality-config`：适用于 VMess、VLESS、Trojan，字段见各协议页示例。
-* `shadow-tls`：适用于 Shadowsocks、Snell、VMess、VLESS、Trojan、AnyTLS，支持 v1 / v2 / v3。
-* `jls-config`：适用于 Shadowsocks、Snell、VMess、VLESS、Trojan、AnyTLS。
-  未通过 JLS 认证的连接回落到 `dest`。
+### reality-config
+
+适用于 VMess、VLESS、Trojan，字段见各协议页示例。
+
+### shadow-tls
+
+适用于 Shadowsocks、Snell、VMess、VLESS、Trojan、AnyTLS，支持 v1 / v2 / v3。
+
+### jls-config
+
+适用于 Shadowsocks、Snell、VMess、VLESS、Trojan、AnyTLS。
+未通过 JLS 认证的连接回落到 `dest`。
 
 ```{.yaml linenums="1"}
 shadow-tls:
@@ -109,14 +125,23 @@ jls-config:
   # rate-limit: 0 # 回落转发限速，单位 bit/s，0 表示不限速
 ```
 
-`shadow-tls` 的 `wildcard-sni: all` 会让任何人借该入站转发到任意主机的 443 端口，建议使用 `authed`。
+`shadow-tls` 的 `wildcard-sni: all` 会让任何人借该入站转发到任意主机的 443 端口。
 
-## 传输层字段 {#carriers}
+## 传输层 {#carriers}
+
 
 VMess、VLESS、Trojan 可配置传输层：
 
-* `ws-path`：不为空时开启 WebSocket，值为路径。
-* `grpc-service-name`：不为空时开启 gRPC，值为服务名。
+
+
+### ws-path
+
+不为空时开启 WebSocket，值为路径。
+
+### grpc-service-name
+
+不为空时开启 gRPC，值为服务名。
+
 
 VLESS 还可配置 `xhttp-config`，见 [VLESS](./vless.md)。
 

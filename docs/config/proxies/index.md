@@ -38,32 +38,101 @@ proxies:
 
 ## 节点类型 {#节点类型}
 
-| `type` | 说明 |
-|---|---|
-| `direct` | [直连](./direct.md) |
-| `reject` | 拒绝连接，见[预置出站](./built-in.md) |
-| `dns` | [DNS 出站](./dns.md) |
-| `rematch` | [重新匹配规则](./rematch.md) |
-| `ss` | [Shadowsocks](./ss.md) |
-| `ssr` | [ShadowsocksR](./ssr.md) |
-| `vmess` | [VMess](./vmess.md) |
-| `vless` | [VLESS](./vless.md) |
-| `trojan` | [Trojan](./trojan.md) |
-| `anytls` | [AnyTLS](./anytls.md) |
-| `snell` | [Snell](./snell.md) |
-| `mieru` | [mieru](./mieru.md) |
-| `hysteria` | [Hysteria](./hysteria.md) |
-| `hysteria2` | [Hysteria2](./hysteria2.md) |
-| `tuic` | [TUIC](./tuic.md) |
-| `shadowquic` | [ShadowQUIC](./shadowquic.md) |
-| `wireguard` | [WireGuard](./wg.md) |
-| `masque` | [MASQUE](./masque.md) |
-| `openvpn` | [OpenVPN](./openvpn.md) |
-| `ssh` | [SSH](./ssh.md) |
-| `socks5` | [SOCKS5](./socks.md) |
-| `http` | [HTTP](./http.md) |
-| `naive` | [NaiveProxy](./naive.md) |
-| `gost-relay` | [Gost relay](./gost-relay.md) |
+### `direct`
+
+[直连](./direct.md)
+
+### `reject`
+
+拒绝连接，见[预置出站](./built-in.md)
+
+### `dns`
+
+[DNS 出站](./dns.md)
+
+### `rematch`
+
+[重新匹配规则](./rematch.md)
+
+### `ss`
+
+[Shadowsocks](./ss.md)
+
+### `ssr`
+
+[ShadowsocksR](./ssr.md)
+
+### `vmess`
+
+[VMess](./vmess.md)
+
+### `vless`
+
+[VLESS](./vless.md)
+
+### `trojan`
+
+[Trojan](./trojan.md)
+
+### `anytls`
+
+[AnyTLS](./anytls.md)
+
+### `snell`
+
+[Snell](./snell.md)
+
+### `mieru`
+
+[mieru](./mieru.md)
+
+### `hysteria`
+
+[Hysteria](./hysteria.md)
+
+### `hysteria2`
+
+[Hysteria2](./hysteria2.md)
+
+### `tuic`
+
+[TUIC](./tuic.md)
+
+### `shadowquic`
+
+[ShadowQUIC](./shadowquic.md)
+
+### `wireguard`
+
+[WireGuard](./wg.md)
+
+### `masque`
+
+[MASQUE](./masque.md)
+
+### `openvpn`
+
+[OpenVPN](./openvpn.md)
+
+### `ssh`
+
+[SSH](./ssh.md)
+
+### `socks5`
+
+[SOCKS5](./socks.md)
+
+### `http`
+
+[HTTP](./http.md)
+
+### `naive`
+
+[NaiveProxy](./naive.md)
+
+### `gost-relay`
+
+[Gost relay](./gost-relay.md)
 
 TLS 相关字段见 [TLS 配置](./tls.md)，`network` 传输层字段见[传输层配置](./transport.md)。
 
@@ -73,7 +142,7 @@ TLS 相关字段见 [TLS 配置](./tls.md)，`network` 传输层字段见[传输
 
 ## type
 
-必须，代理节点类型，取值见上表。
+必须，代理节点类型，取值见上。
 
 ## server
 
@@ -104,7 +173,7 @@ TLS 相关字段见 [TLS 配置](./tls.md)，`network` 传输层字段见[传输
 
 `direct`、`hysteria`、`hysteria2`、`tuic`、`shadowquic`、`openvpn` 的 UDP 默认开启，无需填写。
 
-`http`、`ssh` 仅支持 TCP。
+
 
 ## interface-name
 
@@ -116,7 +185,7 @@ TLS 相关字段见 [TLS 配置](./tls.md)，`network` 传输层字段见[传输
 
 ## tfo
 
-启用 TCP Fast Open，仅对 TCP 连接生效，默认关闭。Windows 上填写后无效果。
+启用 TCP Fast Open，仅对 TCP 连接生效，默认关闭。
 
 ## mptcp
 
@@ -158,7 +227,7 @@ sing-mux 多路复用，仅限使用 TCP 传输的协议。
 
 ### smux.statistic
 
-将底层连接显示在面板中，方便打断底层连接，默认关闭。
+将底层连接显示在面板中，默认关闭。
 
 ### smux.only-tcp
 

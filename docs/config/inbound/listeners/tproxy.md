@@ -1,7 +1,7 @@
 # TProxy
 
 TProxy 透明代理入站，可代理 TCP 与 UDP 流量。
-适用于 Linux 和 Android。需要配合系统防火墙和策略路由将流量导入该端口。
+适用于 Linux 和 Android。
 
 ```{.yaml linenums="1"}
 listeners:

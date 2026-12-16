@@ -68,7 +68,7 @@ Domain wildcards are used: `*.example.com` matches one level of subdomain, `+.ex
 
 ## skip-domain
 
-List of domains to skip sniffing for, written the same way as `force-domain`; if the sniffed result matches, the result is not used.
+List of domains to skip sniffing for; if the sniffed result matches, the result is not used.
 
 ## skip-src-address
 
@@ -76,4 +76,4 @@ List of source IP ranges to skip sniffing for. Each entry is an IP, a CIDR, or `
 
 ## skip-dst-address
 
-List of destination IP ranges to skip sniffing for, written the same way as `skip-src-address`.
+List of destination IP ranges to skip sniffing for.

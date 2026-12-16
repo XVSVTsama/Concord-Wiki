@@ -4,7 +4,7 @@ Concord itself is a core. On desktop and mobile, dashboards connect to it, or ap
 
 ## Dashboards
 
-The configuration's `external-controller` and `secret` provide the Clash REST API, and dashboards such as metacubexd, zashboard, and yacd can connect the same way they connect to other Clash cores. For the fields, see [General settings](../config/general.md); for the interface description, see [API](../api.md).
+The configuration's `external-controller` and `secret` provide the Clash REST API, and dashboards such as metacubexd, zashboard, and yacd can connect the same way they connect to other Clash cores. For the fields, see [General settings](../config/general.md); for the interface description, see [Clash REST API](../api/clash-rest.md).
 
 ## Embedding applications
 
@@ -13,4 +13,4 @@ An application can embed Concord in two ways and drive it through the JSON-RPC 2
 - Desktop: run Concord as a subprocess;
 - Android: load `libconcord.so`.
 
-FlClash is built this way. For the JSON-RPC interface description, see [API](../api.md).
+FlClash is built this way. For the JSON-RPC interface description, see [JSON-RPC 2.0 API](../api/json-rpc.md).

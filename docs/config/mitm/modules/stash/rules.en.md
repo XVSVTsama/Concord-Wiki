@@ -10,6 +10,6 @@ rules:
 
 Rules sit before the profile's own rules and match in list order; among policies, `DIRECT` is direct, `REJECT` and the like refuse, and the rest are outbound names from the profile.
 
-## <span class="concord-new-title">`RULE-SET,<name>,<policy>`</span> {#rule-set}
+## <span class="concord-new-title">`RULE-SET,extra,DIRECT`</span> {#rule-set}
 
 The payload is a rule-set name declared in [`rule-providers`](rule-providers.md#rule-providers); the policy decides the outbound for connections matching that set.

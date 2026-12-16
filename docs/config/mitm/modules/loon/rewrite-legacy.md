@@ -4,19 +4,19 @@
 <URL 正则> [-|_] <动作> <值…>
 ```
 
-### <span class="concord-new-title">"hello world"</span> {#double-quotes}
+## <span class="concord-new-title">"hello world"</span> {#double-quotes}
 
 ```text
 ^https://api\.example\.com/config mock-response-body data="hello world"
 ```
 
-### <span class="concord-new-title">'hello world'</span> {#single-quotes}
+## <span class="concord-new-title">'hello world'</span> {#single-quotes}
 
 ```text
 ^https://api\.example\.com/config mock-response-body data='hello world'
 ```
 
-### <span class="concord-new-title">- / _</span> {#separator}
+## <span class="concord-new-title">- / _</span> {#separator}
 
 ```text
 ^https://api\.example\.com/ - reject
@@ -25,11 +25,9 @@
 
 动作名不区分大小写。
 
-## <span class="concord-new-field">拒绝类动作</span>
-
 命中即应答，不再向上游发送。
 
-### <span class="concord-new-title">reject</span> {#reject}
+## <span class="concord-new-title">reject</span> {#reject}
 
 ```text
 ^https://ads\.example\.com/ reject
@@ -37,7 +35,7 @@
 
 拒绝请求，也不产生 HTTP 应答正文。
 
-### <span class="concord-new-title">reject-drop</span> {#reject-drop}
+## <span class="concord-new-title">reject-drop</span> {#reject-drop}
 
 ```text
 ^https://ads\.example\.com/ reject-drop
@@ -45,7 +43,7 @@
 
 应答同 `reject`。
 
-### <span class="concord-new-title">reject-no-drop</span> {#reject-no-drop}
+## <span class="concord-new-title">reject-no-drop</span> {#reject-no-drop}
 
 ```text
 ^https://ads\.example\.com/ reject-no-drop
@@ -53,7 +51,7 @@
 
 应答同 `reject`。
 
-### <span class="concord-new-title">reject-200</span> {#reject-200}
+## <span class="concord-new-title">reject-200</span> {#reject-200}
 
 ```text
 ^https://ads\.example\.com/ reject-200
@@ -61,7 +59,7 @@
 
 以 200 与空正文应答。
 
-### <span class="concord-new-title">reject-img</span> {#reject-img}
+## <span class="concord-new-title">reject-img</span> {#reject-img}
 
 ```text
 ^https://ads\.example\.com/.*\.png reject-img
@@ -69,7 +67,7 @@
 
 以 1×1 GIF 应答。
 
-### <span class="concord-new-title">reject-tinygif</span> {#reject-tinygif}
+## <span class="concord-new-title">reject-tinygif</span> {#reject-tinygif}
 
 ```text
 ^https://ads\.example\.com/.*\.png reject-tinygif
@@ -77,7 +75,7 @@
 
 应答同 `reject-img`。
 
-### <span class="concord-new-title">reject-dict</span> {#reject-dict}
+## <span class="concord-new-title">reject-dict</span> {#reject-dict}
 
 ```text
 ^https://api\.example\.com/ads reject-dict
@@ -85,7 +83,7 @@
 
 以 `{}` 应答。
 
-### <span class="concord-new-title">reject-array</span> {#reject-array}
+## <span class="concord-new-title">reject-array</span> {#reject-array}
 
 ```text
 ^https://api\.example\.com/list reject-array
@@ -93,7 +91,7 @@
 
 以 `[]` 应答。
 
-### <span class="concord-new-title">reject-video</span> {#reject-video}
+## <span class="concord-new-title">reject-video</span> {#reject-video}
 
 ```text
 ^https://ads\.example\.com/.*\.mp4 reject-video
@@ -101,11 +99,9 @@
 
 以 200 应答，正文为空，内容类型是 `video/mp4`。
 
-## <span class="concord-new-field">改写 URL</span>
-
 目标串中的 `$1` 等是 URL 正则的捕获组。
 
-### <span class="concord-new-title">^https://old\.example\.com/(.*) https://new.example.com/$1 302</span> {#action-after-target}
+## <span class="concord-new-title">^https://old\.example\.com/(.*) https://new.example.com/$1 302</span> {#action-after-target}
 
 ```text
 ^https://old\.example\.com/(.*) https://new.example.com/$1 302
@@ -113,7 +109,7 @@
 
 动作可写在目标之后。
 
-### <span class="concord-new-title">^https://old\.example\.com/(.*) https://new.example.com/$1</span> {#target-only}
+## <span class="concord-new-title">^https://old\.example\.com/(.*) https://new.example.com/$1</span> {#target-only}
 
 ```text
 ^https://old\.example\.com/(.*) https://new.example.com/$1
@@ -121,7 +117,7 @@
 
 只写目标，效果同 `header`。
 
-### <span class="concord-new-title">302</span> {#status-302}
+## <span class="concord-new-title">302</span> {#status-302}
 
 ```text
 ^https://old\.example\.com/(.*) 302 https://new.example.com/$1
@@ -130,7 +126,7 @@
 
 命中时以 302 应答，`Location` 是目标串，请求不按原 URL 向上游发送。
 
-### <span class="concord-new-title">307</span> {#status-307}
+## <span class="concord-new-title">307</span> {#status-307}
 
 ```text
 ^https://old\.example\.com/(.*) 307 https://new.example.com/$1
@@ -138,7 +134,7 @@
 
 含义同 `302`，状态码是 307。
 
-### <span class="concord-new-title">header</span> {#header}
+## <span class="concord-new-title">header</span> {#header}
 
 ```text
 ^https://old\.example\.com/(.*) header https://new.example.com/$1
@@ -148,7 +144,7 @@
 
 命中时请求 URL 改为目标串，请求按新 URL 继续发送；动作可写在目标之后，只写目标、不写动作时效果相同。
 
-### <span class="concord-new-title">url</span> {#url}
+## <span class="concord-new-title">url</span> {#url}
 
 ```text
 ^https://old\.example\.com/(.*) url header https://new.example.com/$1
@@ -156,29 +152,27 @@
 
 写法与效果同[重写行](../../url-rewrite.md#url-rewrite)的 `url` 形式。
 
-## <span class="concord-new-field">头部动作</span>
-
 `request-` 前缀改请求头，`response-` 前缀改响应头，无前缀改请求头；每组按其写法顺序依次作用于同一消息头。
 
-### <span class="concord-new-title">request-</span> {#request-prefix}
+## <span class="concord-new-title">request-</span> {#request-prefix}
 
 ```text
 ^https://api\.example\.com/ request-header-add X-Env prod
 ```
 
-### <span class="concord-new-title">response-</span> {#response-prefix}
+## <span class="concord-new-title">response-</span> {#response-prefix}
 
 ```text
 ^https://api\.example\.com/ response-header-add X-Env prod
 ```
 
-### <span class="concord-new-title">无前缀</span> {#no-prefix}
+## <span class="concord-new-title">无前缀</span> {#no-prefix}
 
 ```text
 ^https://api\.example\.com/ header-add X-Env prod
 ```
 
-### <span class="concord-new-title">header-add</span> {#header-add}
+## <span class="concord-new-title">header-add</span> {#header-add}
 
 ```text
 ^https://api\.example\.com/ header-add X-Env prod X-Trace on
@@ -186,7 +180,7 @@
 
 命中时向消息头添加这些头部，同名头部已存在时新值与原值并存。
 
-### <span class="concord-new-title">header-replace</span> {#header-replace}
+## <span class="concord-new-title">header-replace</span> {#header-replace}
 
 ```text
 ^https://api\.example\.com/ response-header-replace Server concord
@@ -194,7 +188,7 @@
 
 命中时该名头部的值替换为给出的值。
 
-### <span class="concord-new-title">header-del</span> {#header-del}
+## <span class="concord-new-title">header-del</span> {#header-del}
 
 ```text
 ^https://api\.example\.com/ response-header-del Server
@@ -202,7 +196,7 @@
 
 命中时删除这些头部。
 
-### <span class="concord-new-title">header-replace-regex</span> {#header-replace-regex}
+## <span class="concord-new-title">header-replace-regex</span> {#header-replace-regex}
 
 ```text
 ^https://api\.example\.com/ response-header-replace-regex Server nginx concord
@@ -210,29 +204,27 @@
 
 命中时对该名头部的值做正则替换，替换串中的 `$1` 等是该正则的捕获组。
 
-## <span class="concord-new-field">正文动作</span>
-
 正文动作多对、多路径在一行中按书写顺序依次作用于同一正文。
 
-### <span class="concord-new-title">request-</span> {#request-body-prefix}
+## <span class="concord-new-title">request-</span> {#request-body-prefix}
 
 ```text
 ^https://api\.example\.com/ request-body-json-del data.ads
 ```
 
-### <span class="concord-new-title">response-</span> {#response-body-prefix}
+## <span class="concord-new-title">response-</span> {#response-body-prefix}
 
 ```text
 ^https://api\.example\.com/ response-body-json-del data.ads
 ```
 
-### <span class="concord-new-title">无前缀</span> {#no-body-prefix}
+## <span class="concord-new-title">无前缀</span> {#no-body-prefix}
 
 ```text
 ^https://api\.example\.com/ body-json-del data.ads
 ```
 
-### <span class="concord-new-title">data.ads[0]</span> {#key-path}
+## <span class="concord-new-title">data.ads[0]</span> {#key-path}
 
 ```text
 ^https://api\.example\.com/ response-body-json-add data.ads[0] true $.data.level 3
@@ -243,7 +235,7 @@
 
 值是 JSON 值（数字、布尔、`null`、对象、数组、引号字符串），非 JSON 文本是字符串值；字符串中的 `\x20` 表示空格。
 
-### <span class="concord-new-title">body-replace-regex</span> {#body-replace-regex}
+## <span class="concord-new-title">body-replace-regex</span> {#body-replace-regex}
 
 ```text
 ^https://api\.example\.com/ response-body-replace-regex "ad":true "ad":false
@@ -251,7 +243,7 @@
 
 命中时对正文依次做每对正则替换，替换串中的 `$1` 等是该对正则的捕获组。
 
-### <span class="concord-new-title">body-json-jq</span> {#body-json-jq}
+## <span class="concord-new-title">body-json-jq</span> {#body-json-jq}
 
 ```text
 ^https://api\.example\.com/ response-body-json-jq del(.data.ads)
@@ -259,7 +251,7 @@
 
 命中时以该表达式变换 JSON 正文。
 
-### <span class="concord-new-title">body-json-add</span> {#body-json-add}
+## <span class="concord-new-title">body-json-add</span> {#body-json-add}
 
 ```text
 ^https://api\.example\.com/ response-body-json-add data.vip true data.level 3
@@ -267,7 +259,7 @@
 
 命中时把值写入各键路径，路径不存在也写入，已有值被新值覆盖。
 
-### <span class="concord-new-title">body-json-replace</span> {#body-json-replace}
+## <span class="concord-new-title">body-json-replace</span> {#body-json-replace}
 
 ```text
 ^https://api\.example\.com/ response-body-json-replace data.vip true
@@ -275,7 +267,7 @@
 
 命中时把值写入各键路径；路径不存在或当前值为 `null` 时该对不写入，其余对照常。
 
-### <span class="concord-new-title">body-json-del</span> {#body-json-del}
+## <span class="concord-new-title">body-json-del</span> {#body-json-del}
 
 ```text
 ^https://api\.example\.com/ response-body-json-del data.ads data.banner
@@ -283,11 +275,9 @@
 
 命中时删除这些路径。
 
-## <span class="concord-new-field">mock 正文</span>
-
 `mock-request-body` 把数据作为请求体发往上游，`mock-response-body` 直接以数据应答；参数名不区分大小写，重复时后者生效。
 
-### <span class="concord-new-title">mock-request-body</span> {#mock-request-body}
+## <span class="concord-new-title">mock-request-body</span> {#mock-request-body}
 
 ```text
 ^https://api\.example\.com/submit mock-request-body data-type=json data={"ok":true}
@@ -295,7 +285,7 @@
 
 命中时参数给出的正文作为请求体发往上游，内容类型由 `data-type` 决定。
 
-### <span class="concord-new-title">mock-response-body</span> {#mock-response-body}
+## <span class="concord-new-title">mock-response-body</span> {#mock-response-body}
 
 ```text
 ^https://api\.example\.com/config mock-response-body data-type=json data={"ads":false}
@@ -303,15 +293,19 @@
 
 命中时直接以参数给出的正文应答，不向上游发送；状态码由 `status-code` 决定，内容类型由 `data-type` 决定。
 
-### <span class="concord-new-title">data-type</span> {#data-type}
+## <span class="concord-new-title">data-type</span> {#data-type}
 
 ```text
 ^https://api\.example\.com/config mock-response-body data-type=json data={"ads":false}
 ```
 
-`data-type` 是正文的内容类型，不区分大小写，缺省 `text`；可选值 `json`、`text`、`text/event-stream`、`css`、`html`、`javascript`、`plain`、`png`、`gif`、`jpeg`、`tiff`、`svg`、`mp4`、`form-data` 各对应一种 `Content-Type`，如 `json` 对应 `application/json`，`text` 与 `plain` 对应 `text/plain; charset=utf-8`。
+`data-type` 是正文的内容类型，不区分大小写，缺省 `text`。
 
-### <span class="concord-new-title">data</span> {#data}
+可选值：`json`、`text`、`text/event-stream`、`css`、`html`、`javascript`、`plain`、`png`、`gif`、`jpeg`、`tiff`、`svg`、`mp4`、`form-data`。
+
+每个可选值对应一种 `Content-Type`：`json` 对应 `application/json`，`text` 与 `plain` 对应 `text/plain; charset=utf-8`。
+
+## <span class="concord-new-title">data</span> {#data}
 
 ```text
 ^https://api\.example\.com/config mock-response-body data-type=text data=hello
@@ -320,7 +314,7 @@
 
 `data` 是正文数据，缺省为空。
 
-### <span class="concord-new-title">data-path</span> {#data-path}
+## <span class="concord-new-title">data-path</span> {#data-path}
 
 ```text
 ^https://api\.example\.com/config mock-response-body data-type=json data-path=config.json
@@ -329,7 +323,7 @@
 
 `data-path` 是文件路径，缺省无；给出时正文是该文件的内容，优先于 `data`，与 `mock-data-is-base64=true` 同写时文件内容是 base64 编码的正文。
 
-### <span class="concord-new-title">mock-data-is-base64</span> {#mock-data-is-base64}
+## <span class="concord-new-title">mock-data-is-base64</span> {#mock-data-is-base64}
 
 ```text
 ^https://api\.example\.com/logo mock-response-body data-type=png data=iVBORw0KGgo= mock-data-is-base64=true
@@ -337,7 +331,7 @@
 
 `mock-data-is-base64` 取 `true` 时，`data`（或 `data-path` 的文件内容）是 base64 编码的正文，解码后是实际正文；其他值与否对应，省略时为否。
 
-### <span class="concord-new-title">status-code</span> {#status-code}
+## <span class="concord-new-title">status-code</span> {#status-code}
 
 ```text
 ^https://api\.example\.com/config mock-response-body status-code=201 data=created

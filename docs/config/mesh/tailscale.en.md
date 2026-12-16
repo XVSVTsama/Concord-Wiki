@@ -26,7 +26,6 @@ The node runs in a separate Tailscale library (`libconcord_tsnet.so` / `libconco
 It is loaded only while `mesh.tailscale` is running. If the library is missing, startup records a failure,
 and dialing through `TAILSCALE` fails with the reason stated.
 
-
 ## enable
 
 Join the tailnet. Disabled by default.
@@ -134,13 +133,12 @@ mesh:
     routing-mark: 0
 ```
 
-If a field's type or value does not meet the requirements, configuration loading fails — for example, `control-url` missing the `http://`/`https://` prefix, or
-`dialer-proxy` set to `TAILSCALE`. Fields that are written are validated even with `enable: false`.
-
 ## Routing and names
 
 With `enable: true`, the built-in outbound `TAILSCALE` is reserved. It does not count toward `include-all`, but does count toward `GLOBAL`.
 User proxies and proxy groups cannot take this name. Rules can also point traffic directly at `TAILSCALE`.
+
+### MagicDNS
 
 The following targets are taken over by the tailnet before the mode (`rule`/`global`/`direct`) and the rules:
 
@@ -161,7 +159,7 @@ the `TAILSCALE` outbound refuses connections to these two addresses.
 
 When there is no `auth-key` and no saved login, after logout, or when the key has expired,
 the node requests a login URL from the control service. Dialing waits in the meantime. On timeout (no URL obtained within 30 seconds)
-or after a URL is obtained, dialing fails, recorded as a warning log. There is no automatic retry after a failure;
+or after a URL is obtained, dialing fails. There is no automatic retry after a failure;
 the host can call `mesh.login` to request a new URL (without the configured `auth-key`).
 
 After logout (`mesh.logout`), or after a login URL successfully joins the network, that `auth-key` is no longer sent.
@@ -175,8 +173,20 @@ peer nodes, and traffic counters via `mesh.status` and `mesh.watch`, and control
 
 ## Runtime behavior
 
-- When the configuration is reloaded and the `mesh.tailscale` settings are unchanged, the running node is kept and does not log in again;
-- When the device network changes or TUN comes up, the node keeps its login and address and reopens its UDP socket on the new network;
-- All of the node's own traffic is sent through `dialer-proxy`; if the UDP association drops, it is rebuilt with backoff.
-  UDP packets larger than 4096 bytes on that path are discarded;
-- Node connections run on Concord's own IP stack and answer pings from other nodes.
+
+### reload
+
+When the configuration is reloaded and the `mesh.tailscale` settings are unchanged, the running node is kept and does not log in again
+
+### network
+
+When the device network changes or TUN comes up, the node keeps its login and address and reopens its UDP socket on the new network
+
+### dialer-proxy
+
+All of the node's own traffic is sent through `dialer-proxy`; if the UDP association drops, it is rebuilt with backoff.
+UDP packets larger than 4096 bytes on that path are discarded;
+
+### ping
+
+Node connections run on Concord's own IP stack and answer pings from other nodes.

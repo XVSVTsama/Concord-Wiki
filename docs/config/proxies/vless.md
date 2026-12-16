@@ -44,7 +44,7 @@ proxies:
 ```
 
 !!! note
-    `xtls-rprx-vision` 流控与 Xray-core 的 `xtls-*-udp443` 等效，如需拦截 443 端口的 UDP 流量，请使用逻辑规则：`AND,((NETWORK,UDP),(DST-PORT,443)),REJECT`
+    `xtls-rprx-vision` 流控与 Xray-core 的 `xtls-*-udp443` 等效
 
 [通用字段](./index.md)
 
@@ -78,7 +78,6 @@ vless encryption 客户端配置：
 
 （native/xorpub 的 XTLS Vision 可以 Splice。`1rtt` 只使用 1-RTT 完整握手；`0rtt` 在服务端发的 ticket 秒数不为零且未过期时复用 ticket 做 0-RTT，否则仍走 1-RTT 完整握手）
 
-`/` 表示只能选一个，其后 base64 至少一个、无限串联，由服务端生成，替换时需去掉括号。
 
 Padding 可选，仅作用于 1-RTT 完整握手，0-RTT 复用时不发送，用于消除握手的长度特征。双端默认值均为 "100-111-1111.75-0-111.50-0-3333"：
 

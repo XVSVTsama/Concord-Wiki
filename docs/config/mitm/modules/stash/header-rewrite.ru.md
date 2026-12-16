@@ -10,7 +10,7 @@ http:
     - ^https://api\.example\.com/ response-replace-regex Server nginx concord
 ```
 
-## <span class="concord-new-title">`<регулярное выражение URL> <этап>-<действие> <заголовок> [значение]`</span> {#header-rewrite-form}
+## <span class="concord-new-title">`^https://api\.example\.com/ request-add X-Client stash`</span> {#header-rewrite-form}
 
 Этап — `request` или `response`; все совпавшие элементы выполняются по порядку списка, последующие видят изменения заголовков от предыдущих, имена заголовков сопоставляются без учёта регистра.
 

@@ -30,9 +30,6 @@ proxies:
 
 [Common fields](./index.md)
 
-!!! tip
-    ShadowQUIC always enables JLS; no separate [`jls-opts`](./tls.md#jls-opts) configuration is needed.
-
 ## username
 
 Required. Authentication username.

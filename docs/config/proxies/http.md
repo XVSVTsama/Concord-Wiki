@@ -1,6 +1,5 @@
 # HTTP
 
-仅支持 TCP。
 
 ```{.yaml linenums="1"}
 proxies:

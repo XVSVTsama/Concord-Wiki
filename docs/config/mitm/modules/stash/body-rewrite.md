@@ -10,7 +10,7 @@ http:
     - ^https://api\.example\.com/ response-replace-regex "ad":true "ad":false
 ```
 
-## <span class="concord-new-title">`<URL 正则> <阶段>-<动作> …`</span> {#body-rewrite-form}
+## <span class="concord-new-title">`^https://api\.example\.com/ response-jq del(.ads)`</span> {#body-rewrite-form}
 
 阶段写 `request` 或 `response`；命中的项全部按列表顺序执行，后面的项看到前面改过的正文。
 

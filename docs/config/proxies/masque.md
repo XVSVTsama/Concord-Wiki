@@ -65,10 +65,6 @@ proxies:
   # handshake-timeout: 30
 ```
 
-## 获取 masque 配置
-
-使用 [usque](https://github.com/Diniboy1123/usque) 工具生成。
-
 [通用字段](./index.md)
 
 ## private-key
@@ -78,9 +74,6 @@ proxies:
 ## public-key
 
 必须，base64 编码的 ECDSA 公钥（服务器端公钥）。
-
-!!! note
-    注意去掉 PEM 格式中的头尾标识符，如 `-----BEGIN PUBLIC KEY-----` ， `-----END PUBLIC KEY-----` 和 PEM 格式中的换行符 `\n`。
 
 ## ip
 
@@ -114,7 +107,7 @@ IP 协议栈配置。
 
 远程解析使用的 DNS 服务器（字符串数组），`remote-dns-resolve: true` 时生效。
 
-仅接受字面 UDP/TCP 服务器地址。`h3-l4proxy` 模式须为 `tcp://` 地址。
+接受字面 UDP/TCP 服务器地址。`h3-l4proxy` 模式须为 `tcp://` 地址。
 
 ## congestion-controller
 
@@ -125,7 +118,7 @@ QUIC 拥塞控制算法，可选值 `cubic`/`new_reno`/`bbr`/`bbr_meta_v1`/`bbr_
 可选值 `quic`（CONNECT-IP over HTTP/3）/`h2`（CONNECT-IP over HTTP/2 capsule）/`h3-l4proxy`（仅 TCP 的 L4 代理），默认 `quic`。
 
 !!! note
-    `h3-l4proxy` 模式仅支持 TCP；其余模式的 UDP 需同时设置通用字段 `udp: true`。
+    其余模式的 UDP 需同时设置通用字段 `udp: true`。
 
 ## handshake-timeout
 

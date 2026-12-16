@@ -14,7 +14,7 @@ proxies:
 
 ## target-rematch-name
 
-Переопределяет rematch-name в исходных метаданных, который можно сопоставлять правилом [REMATCH-NAME](../rules/index.md#rematch-name). Задание пустой строки очищает существующий rematch-name.
+Переопределяет rematch-name в исходных метаданных, который можно сопоставлять правилом [REMATCH-NAME](../rules/inbound-process.md#rematch-name). Задание пустой строки очищает существующий rematch-name.
 
 ## target-sub-rule
 
@@ -45,9 +45,6 @@ rules:
 
 Когда запрос впервые совпадает с `DOMAIN-SUFFIX,netflix.com,mark-streaming`, `mark-streaming` записывает `rematch-name: streaming` и повторно входит в сопоставление правил. При повторном сопоставлении первым совпадает `REMATCH-NAME,streaming,Streaming`.
 
-!!! note
-    Правило `REMATCH-NAME` следует размещать перед правилом, запускающим rematch, чтобы при повторном сопоставлении снова не совпасть с тем же исходящим rematch и не образовать цикл.
-
 ### Переход к подправилу
 
 ```{.yaml linenums="1"}
@@ -73,4 +70,4 @@ sub-rules:
     - MATCH,DIRECT
 ```
 
-После совпадения запроса с `use-ai-rules` сопоставление продолжается с использованием подправила `ai-rules`. В подправиле рекомендуется задать запасной вариант `MATCH`.
+После совпадения запроса с `use-ai-rules` сопоставление продолжается с использованием подправила `ai-rules`.

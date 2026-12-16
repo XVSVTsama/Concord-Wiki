@@ -14,7 +14,7 @@ No `server`/`port` is needed. At least one of `target-rematch-name` and `target-
 
 ## target-rematch-name
 
-Overrides the rematch-name in the original metadata, which can be matched with the [REMATCH-NAME](../rules/index.md#rematch-name) rule. Setting an empty string clears the existing rematch-name.
+Overrides the rematch-name in the original metadata, which can be matched with the [REMATCH-NAME](../rules/inbound-process.md#rematch-name) rule. Setting an empty string clears the existing rematch-name.
 
 ## target-sub-rule
 
@@ -45,9 +45,6 @@ rules:
 
 When a request first matches `DOMAIN-SUFFIX,netflix.com,mark-streaming`, `mark-streaming` writes `rematch-name: streaming` and re-enters rule matching. On re-matching, `REMATCH-NAME,streaming,Streaming` is matched first.
 
-!!! note
-    The `REMATCH-NAME` rule should be placed before the rule that triggers the rematch, to avoid matching the same rematch outbound again on re-matching and forming a loop.
-
 ### Jump to a sub-rule
 
 ```{.yaml linenums="1"}
@@ -73,4 +70,4 @@ sub-rules:
     - MATCH,DIRECT
 ```
 
-After a request matches `use-ai-rules`, matching continues using the `ai-rules` sub-rule. Setting a `MATCH` fallback in the sub-rule is recommended.
+After a request matches `use-ai-rules`, matching continues using the `ai-rules` sub-rule.

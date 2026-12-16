@@ -65,10 +65,6 @@ proxies:
   # handshake-timeout: 30
 ```
 
-## Получение конфигурации masque
-
-Сгенерируйте её инструментом [usque](https://github.com/Diniboy1123/usque).
-
 [Общие поля](./index.md)
 
 ## private-key
@@ -78,9 +74,6 @@ proxies:
 ## public-key
 
 Обязательное поле. Открытый ключ ECDSA в кодировке base64 (открытый ключ сервера).
-
-!!! note
-    Уберите маркеры начала и конца PEM, такие как `-----BEGIN PUBLIC KEY-----` и `-----END PUBLIC KEY-----`, а также переводы строк PEM `\n`.
 
 ## ip
 
@@ -125,7 +118,7 @@ MTU туннеля. По умолчанию: `1280`. Диапазон 40–65535
 `quic` (CONNECT-IP поверх HTTP/3), `h2` (CONNECT-IP поверх капсул HTTP/2) или `h3-l4proxy` (L4-прокси только для TCP). По умолчанию: `quic`.
 
 !!! note
-    Режим `h3-l4proxy` поддерживает только TCP; для UDP в остальных режимах также требуется общее поле `udp: true`.
+    для UDP в остальных режимах также требуется общее поле `udp: true`.
 
 ## handshake-timeout
 

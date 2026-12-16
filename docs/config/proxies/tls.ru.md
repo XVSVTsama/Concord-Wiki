@@ -44,17 +44,11 @@ proxies:
 
 ## sni / servername
 
-Индикация имени сервера (SNI). `vmess` и `vless` используют `servername`; `trojan`, `anytls`, `hysteria`, `hysteria2`, `tuic`, `http`, `gost-relay` и `naive` используют `sni`. `socks5` это поле не использует.
+Индикация имени сервера (SNI). `vmess` и `vless` используют `servername`; `trojan`, `anytls`, `hysteria`, `hysteria2`, `tuic`, `http`, `gost-relay` и `naive` используют `sni`.
 
 Если пусто, используется адрес `server`. У `masque` и `shadowquic` для `sni` есть свои значения по умолчанию; см. страницы протоколов.
 
 ## fingerprint
-
-Отпечаток SHA256 сертификата сервера; проверка закрепляется за этим сертификатом. Его можно получить следующей командой:
-
-```bash
-openssl x509 -noout -fingerprint -sha256 -inform pem -in yourcert.pem
-```
 
 !!! warning
 
@@ -66,7 +60,7 @@ openssl x509 -noout -fingerprint -sha256 -inform pem -in yourcert.pem
 
 Список согласования протокола прикладного уровня (массив строк), в порядке предпочтения.
 
-Если обе стороны поддерживают ALPN, из списка выбирается один протокол; при отсутствии общего протокола соединение завершается ошибкой. Узлы `http`, `socks5`, `gost-relay` и `naive` это поле не используют.
+Если обе стороны поддерживают ALPN, из списка выбирается один протокол; при отсутствии общего протокола соединение завершается ошибкой.
 
 См. [Application-Layer Protocol Negotiation](https://en.wikipedia.org/wiki/Application-Layer_Protocol_Negotiation)
 
@@ -80,11 +74,11 @@ openssl x509 -noout -fingerprint -sha256 -inform pem -in yourcert.pem
 
 ## certificate
 
-Клиентский сертификат: текст PEM или путь к файлу сертификата. При совместном заполнении с `private-key` включается mTLS. `naive` это поле не поддерживает.
+Клиентский сертификат: текст PEM или путь к файлу сертификата. При совместном заполнении с `private-key` включается mTLS.
 
 ## private-key
 
-Клиентский закрытый ключ: текст PEM или путь к файлу закрытого ключа. При совместном заполнении с `certificate` включается mTLS. `naive` это поле не поддерживает.
+Клиентский закрытый ключ: текст PEM или путь к файлу закрытого ключа. При совместном заполнении с `certificate` включается mTLS.
 
 ## client-fingerprint
 
@@ -94,7 +88,7 @@ openssl x509 -noout -fingerprint -sha256 -inform pem -in yourcert.pem
 
 Старые имена `chrome_psk`, `chrome_psk_shuffle`, `chrome_padding_psk_shuffle`, `chrome_pq` и `chrome_pq_psk` обрабатываются как `chrome`, а `randomized` — как `random`.
 
-Применимо к `vmess`, `vless`, `trojan`, `anytls`, `hysteria`, `hysteria2`, `tuic` и `gost-relay`, а также к рукопожатию плагинов `shadow-tls`/`jls` у `ss` и `snell`. Узлы `http`, `socks5` и `naive` это поле не используют (`naive` всегда использует отпечаток Chrome).
+Применимо к `vmess`, `vless`, `trojan`, `anytls`, `hysteria`, `hysteria2`, `tuic` и `gost-relay`, а также к рукопожатию плагинов `shadow-tls`/`jls` у `ss` и `snell`. `naive` всегда использует отпечаток Chrome.
 
 ## reality-opts
 

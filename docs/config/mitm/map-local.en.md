@@ -11,8 +11,6 @@ description: "Concord MITM rewrite line map-local: answer a matching URL with fi
 
 Only the first matching line runs, and the request does not go upstream.
 
-## <span class="concord-new-field">Parameter form</span> {#map-local-parameter-form}
-
 Parameters may be in any order, and parameter names are case-insensitive.
 
 ## <span class="concord-new-field">Same parameter several times</span> {#map-local-duplicate-parameter}
@@ -65,7 +63,11 @@ A base64-encoded body, decoded before answering. Default `Content-Type`: `applic
 ^https://cdn\.example\.com/app\.js data=app.js
 ```
 
-A file name in the resource directory (`mitm/resources/` under the home directory). Default `Content-Type`: Depends on the extension; other extensions give `application/octet-stream`. The extension-based default `Content-Type` for `file` covers these extensions: `avif`, `css`, `gif`, `htm`, `html`, `jpeg`, `jpg`, `js`, `mjs`, `json`, `pdf`, `png`, `svg`, `wasm`, `webp`, `xml`, `txt`
+A file name in the resource directory (`mitm/resources/` under the home directory).
+
+The default `Content-Type` depends on the extension; other extensions give `application/octet-stream`.
+
+The extension-based default `Content-Type` for `file` covers these extensions: `avif`, `css`, `gif`, `htm`, `html`, `jpeg`, `jpg`, `js`, `mjs`, `json`, `pdf`, `png`, `svg`, `wasm`, `webp`, `xml`, `txt`
 
 ## <span class="concord-new-field">data</span> {#data}
 

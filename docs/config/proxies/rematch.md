@@ -14,7 +14,7 @@ proxies:
 
 ## target-rematch-name
 
-覆盖原始 metadata 中的 rematch-name，可使用 [REMATCH-NAME](../rules/index.md#rematch-name) 规则匹配。填写空字符串会清除已有的 rematch-name。
+覆盖原始 metadata 中的 rematch-name，可使用 [REMATCH-NAME](../rules/inbound-process.md#rematch-name) 规则匹配。填写空字符串会清除已有的 rematch-name。
 
 ## target-sub-rule
 
@@ -43,10 +43,6 @@ rules:
   - MATCH,DIRECT
 ```
 
-当请求首次匹配 `DOMAIN-SUFFIX,netflix.com,mark-streaming` 时，`mark-streaming` 会写入 `rematch-name: streaming` 并重新进入规则匹配。重新匹配时会优先命中 `REMATCH-NAME,streaming,Streaming`。
-
-!!! note
-    `REMATCH-NAME` 规则应放在触发 rematch 的规则之前，避免重新匹配时再次命中同一个 rematch 出站形成循环。
 
 ### 跳转到子规则
 
@@ -73,4 +69,4 @@ sub-rules:
     - MATCH,DIRECT
 ```
 
-请求匹配到 `use-ai-rules` 后，使用 `ai-rules` 子规则继续匹配。子规则中建议设置 `MATCH` 兜底。
+请求匹配到 `use-ai-rules` 后，使用 `ai-rules` 子规则继续匹配。

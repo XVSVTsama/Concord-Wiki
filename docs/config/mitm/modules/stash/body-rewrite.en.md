@@ -10,7 +10,7 @@ http:
     - ^https://api\.example\.com/ response-replace-regex "ad":true "ad":false
 ```
 
-## <span class="concord-new-title">`<URL regex> <stage>-<action> …`</span> {#body-rewrite-form}
+## <span class="concord-new-title">`^https://api\.example\.com/ response-jq del(.ads)`</span> {#body-rewrite-form}
 
 The stage is `request` or `response`; all matching items run in list order, later items seeing earlier body changes.
 

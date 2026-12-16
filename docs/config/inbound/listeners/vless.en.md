@@ -117,4 +117,4 @@ Transport fields; see [Common Fields](./index.md#carriers).
 
 ### allow-insecure
 
-Allow serving without TLS or another security wrapper; default `false`. Only for setups where a front proxy such as nginx or Caddy terminates TLS.
+Allow serving without TLS or another security wrapper; default `false`.

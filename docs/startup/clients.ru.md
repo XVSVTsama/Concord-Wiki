@@ -4,7 +4,7 @@ Concord сам по себе — ядро. На рабочем столе и м�
 
 ## Панели управления
 
-Параметры конфигурации `external-controller` и `secret` предоставляют Clash REST API, и панели управления metacubexd, zashboard, yacd и др. могут подключаться так же, как к другим ядрам Clash. Поля см. в разделе [Общие настройки](../config/general.md), описание интерфейса — в [API](../api.md).
+Параметры конфигурации `external-controller` и `secret` предоставляют Clash REST API, и панели управления metacubexd, zashboard, yacd и др. могут подключаться так же, как к другим ядрам Clash. Поля см. в разделе [Общие настройки](../config/general.md), описание интерфейса — в [Clash REST API](../api/clash-rest.md).
 
 ## Встраивающие приложения
 
@@ -13,4 +13,4 @@ Concord сам по себе — ядро. На рабочем столе и м�
 - Рабочий стол: запускать Concord как подпроцесс;
 - Android: загружать `libconcord.so`.
 
-Именно так построен FlClash. Описание интерфейса JSON-RPC см. в [API](../api.md).
+Именно так построен FlClash. Описание интерфейса JSON-RPC см. в [JSON-RPC 2.0 API](../api/json-rpc.md).

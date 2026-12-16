@@ -55,7 +55,7 @@ See [Common Fields](./index.md#tls) for the TLS fields. When `certificate` and `
 ### users
 
 Users and their authentication passwords, in `username: password` format.
-The username takes no part in authentication; it is only used for [inbound rule](../../rules/index.md#in-user) matching.
+The username takes no part in authentication; it is only used for [inbound rule](../../rules/inbound-process.md#in-user) matching.
 
 ### up / down
 
@@ -77,15 +77,24 @@ QUIC traffic obfuscation; one of `salamander`/`gecko`, empty disables.
 
 Masquerade as HTTP/3 traffic. Unauthenticated requests are handled this way; when empty, 404 is always returned.
 
-| Type | Example | Description |
-|---|---|---|
-| `file` | `file:///home/user/.config/concord/www` | Serve as a file server (the directory must be inside the home directory) |
-| `http/https` | `http://127.0.0.1:8080` | Act as a reverse proxy; connections go out according to the rules |
+#### `file`
+
+``file:///home/user/.config/concord/www``
+
+Serve as a file server (the directory must be inside the home directory)
+
+#### `http/https`
+
+``http://127.0.0.1:8080``
+
+Act as a reverse proxy; connections go out according to the rules
 
 ### realm-opts
 
 NAT traversal settings, used together with [Hysteria2 Realm](./hysteria2-realm.md).
 Enabled with `enable: true`; `server-url`, `realm-id` and at least one `stun-servers` entry are required.
+#### realm-opts.token / proxy
+
 `token` is the Realm service token; `proxy` names the outbound used to connect to `server-url`.
 The remaining fields are TLS settings for `server-url`.
 

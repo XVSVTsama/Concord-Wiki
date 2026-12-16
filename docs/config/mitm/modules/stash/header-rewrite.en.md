@@ -10,7 +10,7 @@ http:
     - ^https://api\.example\.com/ response-replace-regex Server nginx concord
 ```
 
-## <span class="concord-new-title">`<URL regex> <stage>-<action> <header> [value]`</span> {#header-rewrite-form}
+## <span class="concord-new-title">`^https://api\.example\.com/ request-add X-Client stash`</span> {#header-rewrite-form}
 
 The stage is `request` or `response`; all matching items run in list order, later items seeing earlier header changes, and header names match case-insensitively.
 

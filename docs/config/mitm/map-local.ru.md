@@ -11,8 +11,6 @@ description: "Строка перезаписи map-local MITM в Concord: от�
 
 Выполняется только первая совпавшая строка, запрос наверх не отправляется.
 
-## <span class="concord-new-field">Форма параметра</span> {#map-local-parameter-form}
-
 Параметры могут идти в любом порядке, имена параметров нечувствительны к регистру.
 
 ## <span class="concord-new-field">Один параметр несколько раз</span> {#map-local-duplicate-parameter}
@@ -65,7 +63,11 @@ description: "Строка перезаписи map-local MITM в Concord: от�
 ^https://cdn\.example\.com/app\.js data=app.js
 ```
 
-Имя файла в каталоге ресурсов (`mitm/resources/` под домашним каталогом). `Content-Type` по умолчанию: Зависит от расширения, при других расширениях — `application/octet-stream`. `Content-Type` по умолчанию, определяемый по расширению для `file`, покрывает эти расширения: `avif`, `css`, `gif`, `htm`, `html`, `jpeg`, `jpg`, `js`, `mjs`, `json`, `pdf`, `png`, `svg`, `wasm`, `webp`, `xml`, `txt`
+Имя файла в каталоге ресурсов (`mitm/resources/` под домашним каталогом).
+
+`Content-Type` по умолчанию зависит от расширения, при других расширениях — `application/octet-stream`.
+
+`Content-Type` по умолчанию, определяемый по расширению для `file`, покрывает эти расширения: `avif`, `css`, `gif`, `htm`, `html`, `jpeg`, `jpg`, `js`, `mjs`, `json`, `pdf`, `png`, `svg`, `wasm`, `webp`, `xml`, `txt`
 
 ## <span class="concord-new-field">data</span> {#data}
 

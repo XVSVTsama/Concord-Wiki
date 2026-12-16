@@ -8,7 +8,7 @@ generic then script("<путь>"[, <аргумент>]) [with <параметр�
 network-changed then script("<путь>"[, <аргумент>]) [with <параметры…>]
 ```
 
-Условия записываются как в [перезаписи, новый синтаксис](rewrite-new.md#condition).
+Условия записываются как в [перезаписи, новый синтаксис](rewrite-new.md).
 
 ### <span class="concord-new-title">request</span> {#request}
 
@@ -77,7 +77,7 @@ cron "0 9 * * *" then script("daily.js")
 
 Объявленные аргументы соответствуют по имени и сохраняют тип, а аргумент без значения — `null`; при пропущенном аргументе у скрипта нет аргумента.
 
-### <span class="concord-new-title">enable</span> {#enable}
+### enable {#enable}
 
 ```text
 cron "0 9 * * *" then script("daily.js") with enable=${enabled}, tag="Daily"

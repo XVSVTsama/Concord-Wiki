@@ -82,7 +82,7 @@ net3 = type=event,event-name=profile-reloaded,script-path=net.js
 
 Имя события, по которому запускается скрипт `event` (`network-changed` — изменение сети, `engine-started` — запуск движка, `profile-reloaded` — перезагрузка конфигурации), определяет только событие запуска скриптов `event`, другие типы им не запускаются.
 
-## <span class="concord-new-title">enable</span> {#enable}
+## enable {#enable}
 
 ```text
 clean = type=http-response,pattern=^https://api\.example\.com/,enable=false,script-path=clean.js

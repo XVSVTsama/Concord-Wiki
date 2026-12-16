@@ -26,4 +26,4 @@ Network types to listen on, required; a list of `tcp` and `udp`.
 
 Forwarding target address, required, in `host:port` format.
 
-The top-level `tunnels` is an alternative way to write port forwarding; see [Tunnel](../../tunnels.md).
+The top-level `tunnels` is port forwarding; see [Tunnel](../../tunnels.md).

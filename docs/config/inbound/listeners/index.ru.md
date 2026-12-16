@@ -16,7 +16,7 @@ listeners:
 
 ## name
 
-Имя входящего подключения, обязательно и должно быть уникальным. Его можно сопоставлять через `IN-NAME` во [входящих правилах](../../rules/index.md#in-name).
+Имя входящего подключения, обязательно и должно быть уникальным. Его можно сопоставлять через `IN-NAME` во [входящих правилах](../../rules/inbound-process.md#in-name).
 Тип и пользователя входящего подключения можно сопоставлять через `IN-TYPE` и `IN-USER` соответственно.
 
 ## type
@@ -39,17 +39,14 @@ listeners:
 ## rule
 
 Использовать [подправило](../../sub-rule.md) как правила сопоставления этого входящего подключения. Если пусто, используется [`rules`](../../rules/index.md).
-Если имя подправила не существует, возникает ошибка.
 
 ## proxy
 
 Передавать трафик этого входящего подключения напрямую указанному [исходящему прокси](../../proxies/index.md) или [группе прокси](../../proxy-groups/index.md).
 Если пусто, сопоставление идёт по `rules` (или по подправилу, указанному в `rule`).
 
-!!! warning ""
-    Если `proxy` не пусто, имя `proxy` здесь должно быть допустимым, иначе возникает ошибка.
 
-## Поля TLS {#tls}
+## TLS {#tls}
 
 Для VMess, VLESS, Trojan, AnyTLS, Hysteria2, Hysteria2 Realm и TUIC можно настроить TLS: 
 
@@ -64,22 +61,41 @@ ech-key: | # ключ ECH, PEM-текст или путь внутри дома�
   -----END ECH KEYS-----
 ```
 
-* TLS включается, только если указаны и `certificate`, и `private-key`.
-  Пути должны находиться внутри домашнего каталога; при изменении файлов они перезагружаются автоматически.
-* `client-auth-type` и `client-auth-cert` — настройки mTLS.
-  Если `client-auth-cert` не пуст, а `client-auth-type` пуст, равен `none` или не распознаётся, он обрабатывается как `require-and-verify` (требовать и проверять клиентский сертификат).
-* `ech-key` применим к VMess, VLESS, Trojan, AnyTLS и Hysteria2 Realm.
-  Для включения нужны и `certificate`, и `private-key`, а сертификат должен покрывать `public_name` из конфигурации ECH. Ключ использует X25519 HPKE KEM.
-* Hysteria2 и TUIC всегда используют TLS; если `certificate` и `private-key` не указаны, самоподписанный сертификат генерируется автоматически и сохраняется при перезагрузках.
+### certificate / private-key
+
+TLS включается, только если указаны и `certificate`, и `private-key`.
+Пути должны находиться внутри домашнего каталога; при изменении файлов они перезагружаются автоматически.
+
+### client-auth-type / client-auth-cert
+
+`client-auth-type` и `client-auth-cert` — настройки mTLS.
+Если `client-auth-cert` не пуст, а `client-auth-type` пуст, равен `none` или не распознаётся, он обрабатывается как `require-and-verify` (требовать и проверять клиентский сертификат).
+
+### ech-key
+
+`ech-key` применим к VMess, VLESS, Trojan, AnyTLS и Hysteria2 Realm.
+Для включения нужны и `certificate`, и `private-key`, а сертификат должен покрывать `public_name` из конфигурации ECH. Ключ использует X25519 HPKE KEM.
+
+### Hysteria2 / TUIC
+
+Hysteria2 и TUIC всегда используют TLS; если `certificate` и `private-key` не указаны, самоподписанный сертификат генерируется автоматически и сохраняется при перезагрузках.
 
 ## Защитные обёртки {#security}
 
 Следующие обёртки взаимоисключающи с обычным TLS; в одном Listener можно включить только одну: 
 
-* `reality-config`: применим к VMess, VLESS и Trojan; поля см. в примерах на страницах протоколов.
-* `shadow-tls`: применим к Shadowsocks, Snell, VMess, VLESS, Trojan и AnyTLS; поддерживает v1 / v2 / v3.
-* `jls-config`: применим к Shadowsocks, Snell, VMess, VLESS, Trojan и AnyTLS.
-  Соединения, не прошедшие аутентификацию JLS, откатываются на `dest`.
+### reality-config
+
+применим к VMess, VLESS и Trojan; поля см. в примерах на страницах протоколов.
+
+### shadow-tls
+
+применим к Shadowsocks, Snell, VMess, VLESS, Trojan и AnyTLS; поддерживает v1 / v2 / v3.
+
+### jls-config
+
+применим к Shadowsocks, Snell, VMess, VLESS, Trojan и AnyTLS.
+Соединения, не прошедшие аутентификацию JLS, откатываются на `dest`.
 
 ```{.yaml linenums="1"}
 shadow-tls:
@@ -109,14 +125,23 @@ jls-config:
   # rate-limit: 0 # ограничение скорости резервной пересылки в бит/с, 0 — без ограничения
 ```
 
-`wildcard-sni: all` в `shadow-tls` позволяет любому пересылать через это входящее подключение на порт 443 любого хоста; рекомендуется `authed`.
+`wildcard-sni: all` в `shadow-tls` позволяет любому пересылать через это входящее подключение на порт 443 любого хоста.
 
-## Поля транспорта {#carriers}
+## Транспорт {#carriers}
+
 
 Для VMess, VLESS и Trojan можно настроить транспорт: 
 
-* `ws-path`: непустое значение включает WebSocket; значение — путь.
-* `grpc-service-name`: непустое значение включает gRPC; значение — имя службы.
+
+
+### ws-path
+
+непустое значение включает WebSocket; значение — путь.
+
+### grpc-service-name
+
+непустое значение включает gRPC; значение — имя службы.
+
 
 Для VLESS также можно настроить `xhttp-config`; см. [VLESS](./vless.md).
 

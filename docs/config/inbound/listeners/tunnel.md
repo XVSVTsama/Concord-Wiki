@@ -26,4 +26,4 @@ listeners:
 
 转发目标地址，必填，格式为 `主机:端口`。
 
-顶层 `tunnels` 是另一种端口转发写法，参阅 [Tunnel](../../tunnels.md)。
+顶层 `tunnels` 是端口转发，参阅 [Tunnel](../../tunnels.md)。

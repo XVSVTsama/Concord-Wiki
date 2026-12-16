@@ -44,17 +44,11 @@ Enables TLS. Disabled by default.
 
 ## sni / servername
 
-Server Name Indication (SNI). `vmess` and `vless` use `servername`; `trojan`, `anytls`, `hysteria`, `hysteria2`, `tuic`, `http`, `gost-relay`, and `naive` use `sni`. `socks5` does not use this field.
+Server Name Indication (SNI). `vmess` and `vless` use `servername`; `trojan`, `anytls`, `hysteria`, `hysteria2`, `tuic`, `http`, `gost-relay`, and `naive` use `sni`.
 
 When empty, the `server` address is used. `masque` and `shadowquic` have their own defaults for `sni`; see their protocol pages.
 
 ## fingerprint
-
-The SHA256 fingerprint of the server certificate, pinning verification to that certificate. It can be obtained with the following command:
-
-```bash
-openssl x509 -noout -fingerprint -sha256 -inform pem -in yourcert.pem
-```
 
 !!! warning
 
@@ -66,7 +60,7 @@ openssl x509 -noout -fingerprint -sha256 -inform pem -in yourcert.pem
 
 The Application-Layer Protocol Negotiation list (an array of strings), in order of preference.
 
-When both sides support ALPN, one protocol is selected from the list; if there is no common protocol, the connection fails. `http`, `socks5`, `gost-relay`, and `naive` nodes do not use this field.
+When both sides support ALPN, one protocol is selected from the list; if there is no common protocol, the connection fails.
 
 See [Application-Layer Protocol Negotiation](https://en.wikipedia.org/wiki/Application-Layer_Protocol_Negotiation)
 
@@ -80,11 +74,11 @@ Changes only the target of the certificate DNSName verification; it does not cha
 
 ## certificate
 
-The client certificate, as PEM text or a certificate file path. When set together with `private-key`, mTLS is enabled. `naive` does not support this field.
+The client certificate, as PEM text or a certificate file path. When set together with `private-key`, mTLS is enabled.
 
 ## private-key
 
-The client private key, as PEM text or a private-key file path. When set together with `certificate`, mTLS is enabled. `naive` does not support this field.
+The client private key, as PEM text or a private-key file path. When set together with `certificate`, mTLS is enabled.
 
 ## client-fingerprint
 
@@ -94,7 +88,7 @@ Possible values: `chrome`/`firefox`/`safari`/`ios`/`android`/`edge`/`360`/`qq`/`
 
 The legacy names `chrome_psk`, `chrome_psk_shuffle`, `chrome_padding_psk_shuffle`, `chrome_pq`, and `chrome_pq_psk` are treated as `chrome`, and `randomized` is treated as `random`.
 
-Applies to `vmess`, `vless`, `trojan`, `anytls`, `hysteria`, `hysteria2`, `tuic`, and `gost-relay`, as well as the `shadow-tls`/`jls` plugin handshake of `ss` and `snell`. `http`, `socks5`, and `naive` nodes do not use this field (`naive` always uses the Chrome fingerprint).
+Applies to `vmess`, `vless`, `trojan`, `anytls`, `hysteria`, `hysteria2`, `tuic`, and `gost-relay`, as well as the `shadow-tls`/`jls` plugin handshake of `ss` and `snell`. `naive` always uses the Chrome fingerprint.
 
 ## reality-opts
 

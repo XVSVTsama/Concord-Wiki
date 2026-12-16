@@ -25,12 +25,21 @@ proxies:
 
 Обязательно. Метод шифрования; поддерживаются следующие методы:
 
-| Категория | Методы |
-|---|---|
-| AES AEAD | `aes-128-gcm`, `aes-256-gcm`, `aes-128-ccm`, `aes-256-ccm`, `aes-128-gcm-siv`, `aes-256-gcm-siv` |
-| ChaCha AEAD | `chacha20-ietf-poly1305`, `xchacha20-ietf-poly1305` |
-| 2022 Blake3 | `2022-blake3-aes-128-gcm`, `2022-blake3-aes-256-gcm`, `2022-blake3-chacha20-poly1305`, `2022-blake3-chacha8-poly1305` |
-| Потоковые шифры | `aes-128-ctr`, `aes-192-ctr`, `aes-256-ctr`, `aes-128-cfb`, `aes-192-cfb`, `aes-256-cfb`, `chacha20-ietf`, `rc4-md5`, `none` |
+### AES AEAD
+
+`aes-128-gcm`, `aes-256-gcm`, `aes-128-ccm`, `aes-256-ccm`, `aes-128-gcm-siv`, `aes-256-gcm-siv`
+
+### ChaCha AEAD
+
+`chacha20-ietf-poly1305`, `xchacha20-ietf-poly1305`
+
+### 2022 Blake3
+
+`2022-blake3-aes-128-gcm`, `2022-blake3-aes-256-gcm`, `2022-blake3-chacha20-poly1305`, `2022-blake3-chacha8-poly1305`
+
+### Потоковые шифры
+
+`aes-128-ctr`, `aes-192-ctr`, `aes-256-ctr`, `aes-128-cfb`, `aes-192-cfb`, `aes-256-cfb`, `chacha20-ietf`, `rc4-md5`, `none`
 
 ## password
 
@@ -48,13 +57,11 @@ proxies:
 
 Клиентский отпечаток TLS, используемый в рукопожатиях плагинов `shadow-tls` и `jls`; значения см. в разделе [Конфигурация TLS](./tls.md#client-fingerprint).
 
-## Плагины
-
-### plugin
+## plugin
 
 Плагин. Возможные значения: `obfs`/`v2ray-plugin`/`gost-plugin`/`shadow-tls`/`jls`. Если не задан, плагин не используется.
 
-### plugin-opts
+## plugin-opts
 
 Настройки плагина, зависят от `plugin`. Поля `ech-opts` см. в разделе [Конфигурация TLS](./tls.md#ech-opts).
 

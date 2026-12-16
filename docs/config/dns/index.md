@@ -64,7 +64,7 @@ dns:
   fallback-lazy-query: false
 ```
 
-各服务器列表的写法见 [DNS 类型](./type.md)，解析顺序见 [解析流程](./diagram.md)。
+服务器列表见 [DNS 类型](./type.md)，解析顺序见 [解析流程](./diagram.md)。
 
 ## enable
 
@@ -150,7 +150,7 @@ dns:
 
 ## fake-ip-ttl
 
-配置 fake-ip 查询返回的 TTL（秒），默认 `1`，小于 1 时按 1 处理，非必要情况下请勿修改。
+配置 fake-ip 查询返回的 TTL（秒），默认 `1`，小于 1 时按 1 处理。
 
 ## use-hosts
 
@@ -217,7 +217,7 @@ dns:
 
 ## fallback
 
-后备域名解析服务器，一般情况下使用境外 DNS，保证结果可信。仅对 A/AAAA/CNAME 查询生效，判定方式见 `fallback-filter`。
+后备域名解析服务器，仅对 A/AAAA/CNAME 查询生效，判定方式见 `fallback-filter`。
 
 ## fallback-filter
 
@@ -229,7 +229,7 @@ dns:
 
 ### geoip
 
-是否启用 geoip 判断，默认关闭。启用时须同时填写 `geoip-code`，否则该项筛选跳过。
+是否启用 geoip 判断，默认关闭。启用时须同时填写 `geoip-code`。
 
 ### geoip-code
 
@@ -257,7 +257,7 @@ dns:
 
 此部分可用于发向公网地址的 DNS 服务器，使用 `#` 附加，使用 `&` 连接不同的参数。
 
-除了指定代理/接口、`ecs` 与 `name-cert-verify`，其余项的值均为 bool（`true`/`false`），只有 `true` 生效。未识别的参数会被忽略。
+除了指定代理/接口、`ecs` 与 `name-cert-verify`，其余项的值均为 bool（`true`/`false`），只有 `true` 生效。
 
 ### 示例
 
@@ -275,11 +275,9 @@ dns:
 
 `#RULES` 为遵守路由规则进行连接，等同于对该服务器启用 [respect-rules](#respect-rules)。
 
-如需经过代理查询，应配置 `proxy-server-nameserver`，以防出现鸡蛋问题。
-
 ### h3
 
-强制 HTTP/3，仅适用于 `https://` 服务器。填写后强制启用 HTTP/3 建立 DOH 连接，使用前需确保 DOH 服务器支持 HTTP/3。
+强制 HTTP/3，仅适用于 `https://` 服务器。填写后强制启用 HTTP/3 建立 DOH 连接。
 
 ### skip-cert-verify
 

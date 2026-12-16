@@ -44,14 +44,23 @@ listeners:
 
 加密方法，必填。可用值：
 
-* AEAD 2022：`2022-blake3-aes-128-gcm`、`2022-blake3-aes-256-gcm`、`2022-blake3-chacha20-poly1305`、`2022-blake3-chacha8-poly1305`
-* AEAD：`aes-128-gcm`、`aes-256-gcm`、`aes-128-ccm`、`aes-256-ccm`、`aes-128-gcm-siv`、`aes-256-gcm-siv`、`chacha20-ietf-poly1305`、`xchacha20-ietf-poly1305`
-* 流加密：`aes-128-ctr`、`aes-192-ctr`、`aes-256-ctr`、`aes-128-cfb`、`aes-192-cfb`、`aes-256-cfb`、`rc4-md5`、`chacha20-ietf`
-* `none`
+#### AEAD 2022
+
+`2022-blake3-aes-128-gcm`、`2022-blake3-aes-256-gcm`、`2022-blake3-chacha20-poly1305`、`2022-blake3-chacha8-poly1305`
+
+#### AEAD
+
+`aes-128-gcm`、`aes-256-gcm`、`aes-128-ccm`、`aes-256-ccm`、`aes-128-gcm-siv`、`aes-256-gcm-siv`、`chacha20-ietf-poly1305`、`xchacha20-ietf-poly1305`
+
+#### 流加密
+
+`aes-128-ctr`、`aes-192-ctr`、`aes-256-ctr`、`aes-128-cfb`、`aes-192-cfb`、`aes-256-cfb`、`rc4-md5`、`chacha20-ietf`
+
+#### `none`
 
 ### password
 
-密码。AEAD 2022 方法的密码为对应长度密钥的 base64 编码，可用 `openssl rand --base64 <字节数>` 生成。
+密码。AEAD 2022 方法的密码为对应长度密钥的 base64 编码。
 `2022-blake3-aes-128-gcm` 为 16 字节，其余 AEAD 2022 方法为 32 字节。其他方法为任意字符串。
 
 ### udp
@@ -65,7 +74,7 @@ listeners:
 
 * `2022-blake3-aes-*`：上方 `password` 为服务端 PSK，此处为用户 PSK，客户端密码填写 `服务端PSK:用户PSK`。
 * AEAD 加密：上方 `password` 需留空，客户端密码直接填写此处的密码。
-  AEAD 数据包不含用户标识，服务端需逐个尝试所有用户的密码。用户较多时请使用 `2022-blake3-aes-*`。
+  AEAD 数据包不含用户标识，服务端需逐个尝试所有用户的密码。
 
 ### simple-obfs
 

@@ -51,10 +51,21 @@ The matched username can be used in `IN-USER` rules.
 
 The QUIC masquerade upstream that connections failing JLS authentication are forwarded to; `addr` is required.
 
-* `addr`: masquerade upstream address, in `host:port` format.
-* `sni`: masquerade target SNI; derived from the host name in `addr` when empty.
-* `proxy`: outbound used to connect to the masquerade upstream; when empty, connections go out according to the rules.
-* `rate-limit`: forwarding rate limit in bit/s; `0` means unlimited.
+#### jls-upstream.addr
+
+masquerade upstream address, in `host:port` format.
+
+#### jls-upstream.sni
+
+masquerade target SNI; derived from the host name in `addr` when empty.
+
+#### jls-upstream.proxy
+
+outbound used to connect to the masquerade upstream; when empty, connections go out according to the rules.
+
+#### jls-upstream.rate-limit
+
+forwarding rate limit in bit/s; `0` means unlimited.
 
 ### alpn
 

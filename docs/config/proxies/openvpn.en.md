@@ -126,7 +126,7 @@ peer-info key-value pairs passed through to the server, appended after the built
 
 Number of seconds the old data key is kept after rekeying. Default: `3600` seconds.
 
-Explicitly setting `0` means it expires immediately; this should be aligned with the server's `--tran-window`.
+Explicitly setting `0` means it expires immediately.
 
 ## handshake-timeout
 

@@ -33,7 +33,7 @@ hostname = api.example.org:8443
 
 ### <span class="concord-new-title">Host list</span> {#hostname-list}
 
-Entry syntax is as in the profile's [`hostname`](../../index.md#hostname).
+Entry syntax is as in the profile's [`hostname`](../../hostname.md#hostname).
 
 ### <span class="concord-new-title">`*` and `?` wildcards</span> {#hostname-wildcard}
 
@@ -50,13 +50,13 @@ hostname = *.example.com, -ads.example.com
 
 A `-` prefix excludes the entry.
 
-### <span class="concord-new-title">`:port` suffix</span> {#hostname-port}
+### <span class="concord-new-title">`api.example.org:8443`</span> {#hostname-port}
 
 ```text
 hostname = api.example.org:8443
 ```
 
-A `:port` suffix limits the entry to that port.
+Only port 8443 of `api.example.org` is decrypted.
 
 ### <span class="concord-new-title">Default</span> {#hostname-default}
 
@@ -201,7 +201,7 @@ With `true` it lands in `mitm.h2`, and HTTP/2 is offered to clients; HTTP/2 is a
 
 This key only decides whether the snippet turns it on; it does not turn off an `h2` the profile already has on.
 
-## <span class="concord-new-title">`skip-server-cert-verify`</span> {#skip-server-cert-verify}
+## `skip-server-cert-verify` {#skip-server-cert-verify}
 
 ```text
 [mitm]

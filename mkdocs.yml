@@ -110,8 +110,21 @@ plugins:
             客户端与面板: Clients & Dashboards
             常见问题: FAQ
             手册: Handbook
-            配置语法: Configuration Syntax
             完整示例: Complete Example
+            命令行: Command Line
+            旧式行: Legacy Lines
+            $request 与 $response: $request and $response
+            全局对象: Global Objects
+            Quantumult X 兼容对象: Quantumult X Compatibility Objects
+            格式识别: Format Recognition
+            '注释与 #! 键': 'Comments and #! Keys'
+            合并顺序: Merge Order
+            出站: Outbound
+            Geo 数据: Geo Data
+            内存看门狗: Memory Watchdog
+            域名与 IP 规则: Domain and IP Rules
+            入站与进程规则: Inbound and Process Rules
+            HTTP 与逻辑规则: HTTP and Logic Rules
             配置: Configuration
             全局配置: General Settings
             DNS配置: DNS Settings
@@ -172,9 +185,9 @@ plugins:
             段与裸行: Sections and bare lines
             MitM 段: MitM section
             MitM 解密键: MitM keys
-            filter 过滤规则: Filter rules
-            rewrite 重写: Rewrites
-            task 任务: Tasks
+            过滤规则: Filter rules
+            重写: Rewrites
+            任务: Tasks
             覆写参数: Override parameters
             定时任务: Scheduled tasks
             管理脚本: Script management
@@ -216,8 +229,21 @@ plugins:
             客户端与面板: Клиенты и панели
             常见问题: Частые вопросы
             手册: Руководство
-            配置语法: Синтаксис конфигурации
             完整示例: Полный пример
+            命令行: Командная строка
+            旧式行: Устаревшие строки
+            $request 与 $response: $request и $response
+            全局对象: Глобальные объекты
+            Quantumult X 兼容对象: Объекты совместимости Quantumult X
+            格式识别: Распознавание формата
+            '注释与 #! 键': 'Комментарии и ключи #!'
+            合并顺序: Порядок объединения
+            出站: Исходящие
+            Geo 数据: Данные Geo
+            内存看门狗: Сторожевой таймер памяти
+            域名与 IP 规则: Правила доменов и IP
+            入站与进程规则: Правила входящих и процессов
+            HTTP 与逻辑规则: Правила HTTP и логики
             配置: Конфигурация
             全局配置: Общие настройки
             DNS配置: Настройки DNS
@@ -263,11 +289,11 @@ plugins:
             本地 DNS 映射: Локальное сопоставление DNS
             规则: Правила
             规则集: Наборы правил
-            IP 重写: IP Rewrite
+            IP 重写: Перезапись IP
             URL 重写: Перезапись URL
             头部重写: Перезапись заголовков
             正文重写: Перезапись тела
-            本地文件映射: Map Local
+            本地文件映射: Локальное сопоставление файлов
             HTTPS 解密: Расшифровка HTTPS
             参数: Аргументы
             通用配置别名与差异: 'Общая конфигурация: псевдонимы и отличия'
@@ -278,9 +304,9 @@ plugins:
             段与裸行: Разделы и голые строки
             MitM 段: Раздел MitM
             MitM 解密键: Ключи MitM
-            filter 过滤规则: Правила filter
-            rewrite 重写: Перезаписи rewrite
-            task 任务: Задачи task
+            过滤规则: Правила фильтрации
+            重写: Перезаписи
+            任务: Задачи
             覆写参数: Параметры переопределения
             定时任务: Задачи по расписанию
             管理脚本: Управление скриптами
@@ -330,11 +356,16 @@ nav:
     - 客户端与面板: startup/clients.md
     - 常见问题: startup/faq.md
   - 手册:
-    - 配置语法: handbook/syntax.md
     - 完整示例: handbook/example.md
   - 配置:
     - config/index.md
     - 全局配置: config/general.md
+    - external-controller: config/general/external-controller.md
+    - profile: config/general/profile.md
+    - 出站: config/general/outbound.md
+    - TLS: config/general/tls.md
+    - Geo 数据: config/general/geo.md
+    - 内存看门狗: config/general/memory-watchdog.md
     - DNS:
       - DNS配置: config/dns/index.md
       - DNS类型: config/dns/type.md
@@ -369,6 +400,7 @@ nav:
       - 通用字段: config/proxies/index.md
       - TLS配置: config/proxies/tls.md
       - 传输层配置: config/proxies/transport.md
+      - xhttp: config/proxies/transport/xhttp.md
       - dialer-proxy: config/proxies/dialer-proxy.md
       - 内置代理策略: config/proxies/built-in.md
       - DIRECT: config/proxies/direct.md
@@ -406,6 +438,9 @@ nav:
       - 负载均衡: config/proxy-groups/load-balance.md
       - Smart: config/proxy-groups/smart.md
     - 路由规则: config/rules/index.md
+    - 域名与 IP 规则: config/rules/domain-ip.md
+    - 入站与进程规则: config/rules/inbound-process.md
+    - HTTP 与逻辑规则: config/rules/http-logic.md
     - 规则集合:
       - 规则集合: config/rule-providers/index.md
       - 规则集合内容: config/rule-providers/content.md
@@ -413,6 +448,9 @@ nav:
     - 流量隧道: config/tunnels.md
     - MITM:
       - MITM 配置: config/mitm/index.md
+      - hostname: config/mitm/hostname.md
+      - modules: config/mitm/module-keys.md
+      - limits: config/mitm/limits.md
       - 重写行: config/mitm/rewrite.md
       - url-rewrite: config/mitm/url-rewrite.md
       - header-rewrite: config/mitm/header-rewrite.md
@@ -420,9 +458,23 @@ nav:
       - map-local: config/mitm/map-local.md
       - request-body-mock: config/mitm/request-body-mock.md
       - 脚本: config/mitm/script.md
+      - type: config/mitm/script-type.md
+      - script-path / timeout / argument: config/mitm/script-argument.md
+      - pattern / request-head / response-head: config/mitm/script-pattern.md
+      - requires-body / binary-body-mode / full-header-mode / max-size: config/mitm/script-body.md
+      - cronexp / event-name / tag: config/mitm/script-cron-event.md
+      - 旧式行: config/mitm/script-legacy.md
       - 运行时 API: config/mitm/runtime.md
+      - $request 与 $response: config/mitm/runtime-request-response.md
+      - $done: config/mitm/runtime-done.md
+      - 全局对象: config/mitm/runtime-globals.md
+      - Quantumult X 兼容对象: config/mitm/runtime-quantumult-x.md
       - 模块:
         - 模块总览: config/mitm/modules/index.md
+        - 格式识别: config/mitm/modules/recognition.md
+        - '注释与 #! 键': config/mitm/modules/meta.md
+        - "#!requirement": config/mitm/modules/requirement.md
+        - 合并顺序: config/mitm/modules/merge-order.md
         - Surge 模块:
           - Surge 模块: config/mitm/modules/surge/index.md
           - 参数声明: config/mitm/modules/surge/arguments.md
@@ -454,9 +506,16 @@ nav:
           - "[task_local]": config/mitm/modules/quantumult-x/task-local.md
           - MitM 段: config/mitm/modules/quantumult-x/mitm-section.md
           - MitM 解密键: config/mitm/modules/quantumult-x/mitm.md
-          - filter 过滤规则: config/mitm/modules/quantumult-x/filter.md
-          - rewrite 重写: config/mitm/modules/quantumult-x/rewrite.md
-          - task 任务: config/mitm/modules/quantumult-x/task.md
+          - 过滤规则: config/mitm/modules/quantumult-x/filter.md
+          - 重写: config/mitm/modules/quantumult-x/rewrite.md
+          - url / url-and-header: config/mitm/modules/quantumult-x/rewrite-url.md
+          - reject: config/mitm/modules/quantumult-x/rewrite-reject.md
+          - 302 / 307: config/mitm/modules/quantumult-x/rewrite-redirect.md
+          - request-header / response-header: config/mitm/modules/quantumult-x/rewrite-header.md
+          - request-body / response-body: config/mitm/modules/quantumult-x/rewrite-body.md
+          - echo-response: config/mitm/modules/quantumult-x/rewrite-echo-response.md
+          - script-*: config/mitm/modules/quantumult-x/rewrite-script.md
+          - 任务: config/mitm/modules/quantumult-x/task.md
         - Stash 覆写:
           - Stash 覆写: config/mitm/modules/stash/index.md
           - 覆写参数: config/mitm/modules/stash/arguments.md
@@ -478,4 +537,8 @@ nav:
       - Tailscale: config/mesh/tailscale.md
     - NTP: config/ntp/index.md
     - 实验性配置: config/experimental.md
-  - API: api.md
+  - API:
+    - API: api/index.md
+    - JSON-RPC 2.0 API: api/json-rpc.md
+    - Clash REST API: api/clash-rest.md
+    - 命令行: api/cli.md

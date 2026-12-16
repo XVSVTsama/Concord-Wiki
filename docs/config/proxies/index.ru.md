@@ -38,32 +38,101 @@ proxies:
 
 ## Типы узлов {#节点类型}
 
-| `type` | Описание |
-|---|---|
-| `direct` | [Прямое соединение](./direct.md) |
-| `reject` | Отклонение соединения, см. [Встроенные исходящие](./built-in.md) |
-| `dns` | [Исходящий DNS](./dns.md) |
-| `rematch` | [Повторное сопоставление правил](./rematch.md) |
-| `ss` | [Shadowsocks](./ss.md) |
-| `ssr` | [ShadowsocksR](./ssr.md) |
-| `vmess` | [VMess](./vmess.md) |
-| `vless` | [VLESS](./vless.md) |
-| `trojan` | [Trojan](./trojan.md) |
-| `anytls` | [AnyTLS](./anytls.md) |
-| `snell` | [Snell](./snell.md) |
-| `mieru` | [mieru](./mieru.md) |
-| `hysteria` | [Hysteria](./hysteria.md) |
-| `hysteria2` | [Hysteria2](./hysteria2.md) |
-| `tuic` | [TUIC](./tuic.md) |
-| `shadowquic` | [ShadowQUIC](./shadowquic.md) |
-| `wireguard` | [WireGuard](./wg.md) |
-| `masque` | [MASQUE](./masque.md) |
-| `openvpn` | [OpenVPN](./openvpn.md) |
-| `ssh` | [SSH](./ssh.md) |
-| `socks5` | [SOCKS5](./socks.md) |
-| `http` | [HTTP](./http.md) |
-| `naive` | [NaiveProxy](./naive.md) |
-| `gost-relay` | [Gost relay](./gost-relay.md) |
+### `direct`
+
+[Прямое соединение](./direct.md)
+
+### `reject`
+
+Отклонение соединения, см. [Встроенные исходящие](./built-in.md)
+
+### `dns`
+
+[Исходящий DNS](./dns.md)
+
+### `rematch`
+
+[Повторное сопоставление правил](./rematch.md)
+
+### `ss`
+
+[Shadowsocks](./ss.md)
+
+### `ssr`
+
+[ShadowsocksR](./ssr.md)
+
+### `vmess`
+
+[VMess](./vmess.md)
+
+### `vless`
+
+[VLESS](./vless.md)
+
+### `trojan`
+
+[Trojan](./trojan.md)
+
+### `anytls`
+
+[AnyTLS](./anytls.md)
+
+### `snell`
+
+[Snell](./snell.md)
+
+### `mieru`
+
+[mieru](./mieru.md)
+
+### `hysteria`
+
+[Hysteria](./hysteria.md)
+
+### `hysteria2`
+
+[Hysteria2](./hysteria2.md)
+
+### `tuic`
+
+[TUIC](./tuic.md)
+
+### `shadowquic`
+
+[ShadowQUIC](./shadowquic.md)
+
+### `wireguard`
+
+[WireGuard](./wg.md)
+
+### `masque`
+
+[MASQUE](./masque.md)
+
+### `openvpn`
+
+[OpenVPN](./openvpn.md)
+
+### `ssh`
+
+[SSH](./ssh.md)
+
+### `socks5`
+
+[SOCKS5](./socks.md)
+
+### `http`
+
+[HTTP](./http.md)
+
+### `naive`
+
+[NaiveProxy](./naive.md)
+
+### `gost-relay`
+
+[Gost relay](./gost-relay.md)
 
 Поля, связанные с TLS, см. в разделе [Конфигурация TLS](./tls.md), поля транспортного уровня `network` — в разделе [Конфигурация транспортного уровня](./transport.md).
 
@@ -116,7 +185,7 @@ proxies:
 
 ## tfo
 
-Включает TCP Fast Open. Действует только для TCP-соединений, по умолчанию отключено. В Windows заполнение поля не даёт эффекта.
+Включает TCP Fast Open. Действует только для TCP-соединений, по умолчанию отключено.
 
 ## mptcp
 

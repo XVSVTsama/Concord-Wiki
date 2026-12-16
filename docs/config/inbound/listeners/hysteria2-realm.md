@@ -46,7 +46,7 @@ Realm 总数上限，默认 `65536`，`0` 表示不限。
 ### trusted-proxy-header
 
 读取真实客户端 IP 的请求头，如 `X-Forwarded-For`。留空时使用连接来源 IP。
-仅在服务位于可信反向代理之后时填写。
+
 
 ### realm-name-pattern
 

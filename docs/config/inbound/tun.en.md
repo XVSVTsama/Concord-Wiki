@@ -51,7 +51,7 @@ When enabled, on desktop platforms TUN also becomes the system DNS resolver.
 
 ## auto-detect-interface
 
-Automatically select the egress interface; default `true`. On devices with multiple egress interfaces connected at once, specifying the egress interface manually is recommended.
+Automatically select the egress interface; default `true`.
 
 ## strict-route
 
@@ -77,7 +77,7 @@ A protocol prefix can be included, such as `tcp://any:53`. The prefix does not c
 
 ## route-address
 
-When `auto-route` is enabled, route custom subnets instead of the default route. A CIDR list; usually no configuration is needed.
+When `auto-route` is enabled, route custom subnets instead of the default route. A CIDR list.
 
 ## route-exclude-address
 

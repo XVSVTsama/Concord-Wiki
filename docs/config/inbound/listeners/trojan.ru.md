@@ -79,6 +79,8 @@ listeners:
 ### ss-option
 
 Обернуть Trojan дополнительным слоем Shadowsocks. Включается через `enabled: true`; `password` обязателен.
+#### ss-option.method
+
 `method` — одно из `aes-128-gcm`, `aes-256-gcm`, `aes-128-ccm`, `aes-256-ccm`, `chacha20-ietf-poly1305`, `xchacha20-ietf-poly1305` и т. д.; также принимаются имена вида `AEAD_AES_128_GCM`. Пустое значение означает `aes-128-gcm`.
 
 ### ws-path / grpc-service-name
@@ -87,4 +89,4 @@ listeners:
 
 ### allow-insecure
 
-Разрешить обслуживание без TLS или другой защитной обёртки; по умолчанию `false`. Только для случаев, когда TLS терминирует фронтенд-прокси, например nginx или Caddy.
+Разрешить обслуживание без TLS или другой защитной обёртки; по умолчанию `false`.

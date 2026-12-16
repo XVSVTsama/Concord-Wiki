@@ -10,7 +10,7 @@ http:
     - ^https://api\.example\.com/ response-replace-regex Server nginx concord
 ```
 
-## <span class="concord-new-title">`<URL 正则> <阶段>-<动作> <头名> [值]`</span> {#header-rewrite-form}
+## <span class="concord-new-title">`^https://api\.example\.com/ request-add X-Client stash`</span> {#header-rewrite-form}
 
 阶段写 `request` 或 `response`；命中的项全部按列表顺序执行，后面的项看到前面改过的头部，头名匹配不区分大小写。
 

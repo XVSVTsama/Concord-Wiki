@@ -57,4 +57,4 @@ TLS 字段见[通用字段](./index.md#tls)。
 
 ### allow-insecure
 
-允许在没有 TLS 或其他安全封装时提供服务，默认 `false`。仅用于有 nginx、Caddy 等前置代理终结 TLS 的情况。
+允许在没有 TLS 或其他安全封装时提供服务，默认 `false`。

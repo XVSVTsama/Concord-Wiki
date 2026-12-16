@@ -51,9 +51,6 @@ proxy-groups:
 
 必须，代理组的名字。不可与已有节点或其他代理组重名，也不可为 `DIRECT`、`REJECT` 等内置名称。`GLOBAL` 除外，见[预置代理组](built-in.md)。
 
-!!! note
-    如有特殊符号，应当使用引号将其包裹。
-
 ## type
 
 必须，代理组的类型，可选 `select` / `url-test` / `fallback` / `load-balance` / `smart`。
@@ -62,11 +59,11 @@ proxy-groups:
 
 成员列表，可引入[出站代理](../proxies/index.md)、[内置出站](../proxies/built-in.md)（如 `DIRECT`、`REJECT`）或其他代理组。
 
-代理组之间不可循环引用。填写不存在的名称时配置加载失败。
+代理组之间不可循环引用。
 
 ## use
 
-引入[代理集合](../proxy-providers/index.md)的名称列表，集合节点按集合内顺序成为成员。只能填写集合名称，填代理组名称或不存在的集合时配置加载失败。
+引入[代理集合](../proxy-providers/index.md)的名称列表，集合节点按集合内顺序成为成员。只能填写集合名称。
 
 `proxies` 与 `use` 至少填写一项，`include-all` 系列引入的成员也计入。
 
@@ -94,7 +91,7 @@ proxy-groups:
 
 ## empty-fallback
 
-组内没有成员时的回退出站，默认为 `COMPATIBLE`。只能填写节点或内置出站名称，不能填写代理组，也不能填写 `GLOBAL`。填写不存在的名称时配置加载失败。
+组内没有成员时的回退出站，默认为 `COMPATIBLE`。只能填写节点或内置出站名称，不能填写代理组，也不能填写 `GLOBAL`。
 
 ## timeout
 
@@ -116,15 +113,9 @@ proxy-groups:
 
 等价于同时开启 `include-all-proxies` 与 `include-all-providers`。
 
-!!! info ""
-    引入不包含代理组，可在 [proxies](#proxies) 中引入其他代理组。
-
 ## include-all-proxies
 
 引入所有[出站代理](../proxies/index.md)，默认 `false`，顺序按名称排序。
-
-!!! info ""
-    引入不包含代理组，可在 [proxies](#proxies) 中引入其他代理组。
 
 ## include-all-providers
 
@@ -132,30 +123,23 @@ proxy-groups:
 
 ## filter
 
-筛选名称满足关键词或[正则表达式](https://github.com/ziishaned/learn-regex/blob/master/translations/README-cn.md)的成员。仅作用于 `use` 引入的集合成员与 `include-all-proxies` 引入的节点。
+筛选名称满足关键词或正则表达式的成员。仅作用于 `use` 引入的集合成员与 `include-all-proxies` 引入的节点。
 
 可用 `` ` `` 分隔多个正则。成员按分段顺序分组排列，同一成员只出现一次。
 
 ## exclude-filter
 
-排除名称满足关键词或正则表达式的成员，写法同 `filter`，可用 `` ` `` 分隔多个正则，作用于全部成员。
+排除名称满足关键词或正则表达式的成员，可用 `` ` `` 分隔多个正则，作用于全部成员。
 
 ## exclude-type
 
-按成员类型排除，不支持正则表达式，以 `|` 分隔多个类型，作用于全部成员。
+按成员类型排除，以 `|` 分隔多个类型，作用于全部成员。
 
 比较成员的类型显示名，不区分大小写。如 `Shadowsocks`、`Vmess`、`Http`、`Socks5`。代理组为 `Selector`、`URLTest`、`Fallback`、`LoadBalance`、`Smart`。
-支持类型请参阅源码中的[类型显示名定义](https://github.com/concord-net/concord/blob/62ba5f98e7de41dc517dc0166fa4b15f241a26c4/crates/common/src/outbound.rs#L53-L85)。
 
 ## expected-status
 
 健康检查时期望的 HTTP 响应状态码。只有响应状态码与期望一致时才认为成员可用。默认为 `*`，表示对响应状态不做要求。
-
-### 写法
-
-可使用 `/` 或 `,` 匹配多个状态码，使用 `-` 匹配状态范围，可混合书写。
-
-#### 示例
 
 匹配 200 和 302 状态码
 
@@ -177,8 +161,8 @@ expected-status: 200/302/400-503
 
 ## hidden
 
-在 API 返回中标记 `hidden` 状态，隐藏该代理组的展示，默认 `false`。需要使用 API 的前端适配。
+在 API 返回中标记 `hidden` 状态，隐藏该代理组的展示，默认 `false`。
 
 ## icon
 
-在 API 返回中附带 `icon` 字符串，在该代理组处显示。需要使用 API 的前端适配。
+在 API 返回中附带 `icon` 字符串，在该代理组处显示。

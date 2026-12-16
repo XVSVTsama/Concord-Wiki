@@ -19,7 +19,7 @@ proxies:
 
 ## cipher
 
-必须，加密方法，支持流密码：`none`、`dummy`、`rc4-md5`、`aes-128-ctr`、`aes-192-ctr`、`aes-256-ctr`、`aes-128-cfb`、`aes-192-cfb`、`aes-256-cfb`、`chacha20`、`chacha20-ietf`、`xchacha20`。
+必须，加密方法，流密码：`none`、`dummy`、`rc4-md5`、`aes-128-ctr`、`aes-192-ctr`、`aes-256-ctr`、`aes-128-cfb`、`aes-192-cfb`、`aes-256-cfb`、`chacha20`、`chacha20-ietf`、`xchacha20`。
 
 ## password
 

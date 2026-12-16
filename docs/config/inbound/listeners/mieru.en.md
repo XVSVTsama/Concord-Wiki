@@ -24,7 +24,7 @@ listeners:
 
 Transport, required; one of `TCP`/`UDP`.
 
-`port` is required and supports port-range notation.
+`port` is required.
 
 ### users
 

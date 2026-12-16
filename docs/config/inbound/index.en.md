@@ -40,23 +40,53 @@ listeners:
 See [Listener Common Fields](./listeners/index.md).
 
 !!! warning
-    `listen: 0.0.0.0` listens on all network interfaces. Inbounds without TLS, such as HTTP, SOCKS and Mixed, should not be exposed directly to the public internet.
+    `listen: 0.0.0.0` listens on all network interfaces.
 
 ## Listener Types {#listener-types}
 
-| Purpose | Types |
-|---|---|
-| Application proxy | [HTTP](./listeners/http.md), [SOCKS](./listeners/socks.md), [Mixed](./listeners/mixed.md) |
-| Transparent proxy | [Redirect](./listeners/redirect.md), [TProxy](./listeners/tproxy.md) |
-| Port forwarding | [Tunnel](./listeners/tunnel.md) |
-| Encrypted proxy server | [Shadowsocks](./listeners/ss.md), [VMess](./listeners/vmess.md), [VLESS](./listeners/vless.md), [Trojan](./listeners/trojan.md), [AnyTLS](./listeners/anytls.md), [Snell](./listeners/snell.md), [Mieru](./listeners/mieru.md) |
-| QUIC / UDP server | [TUIC v4](./listeners/tuic-v4.md), [TUIC v5](./listeners/tuic-v5.md), [Hysteria2](./listeners/hysteria2.md), [Hysteria2 Realm](./listeners/hysteria2-realm.md), [ShadowQUIC](./listeners/shadowquic.md) |
+### [HTTP](./listeners/http.md)
 
-The top-level `tunnels` is an alternative way to write port forwarding; see [Tunnel](../tunnels.md).
+### [SOCKS](./listeners/socks.md)
+
+### [Mixed](./listeners/mixed.md)
+
+### [Redirect](./listeners/redirect.md)
+
+### [TProxy](./listeners/tproxy.md)
+
+### [Tunnel](./listeners/tunnel.md)
+
+### [Shadowsocks](./listeners/ss.md)
+
+### [VMess](./listeners/vmess.md)
+
+### [VLESS](./listeners/vless.md)
+
+### [Trojan](./listeners/trojan.md)
+
+### [AnyTLS](./listeners/anytls.md)
+
+### [Snell](./listeners/snell.md)
+
+### [Mieru](./listeners/mieru.md)
+
+### [TUIC v4](./listeners/tuic-v4.md)
+
+### [TUIC v5](./listeners/tuic-v5.md)
+
+### [Hysteria2](./listeners/hysteria2.md)
+
+### [Hysteria2 Realm](./listeners/hysteria2-realm.md)
+
+### [ShadowQUIC](./listeners/shadowquic.md)
+
+The top-level `tunnels` is port forwarding; see [Tunnel](../tunnels.md).
 
 ## Shortcuts {#shortcuts}
 
 `ss-config`, `vmess-config` and `tuic-server` quickly create the corresponding inbounds; incoming traffic is handled by the configured `mode`, as with other inbounds.
+
+### ss-config / vmess-config
 
 `ss-config` and `vmess-config` use the format `scheme://user:key@listen-address:port`. Multiple listen addresses can be given, separated by commas.
 
@@ -84,11 +114,10 @@ tuic-server:
     - h3
   max-udp-relay-packet-size: 1500
 ```
+### tuic-server
+
 
 `tuic-server` additionally has `enable` and `listen`; the remaining fields are the same as [TUIC v4](./listeners/tuic-v4.md) / [TUIC v5](./listeners/tuic-v5.md).
-However, it has no `client-auth-type`, `client-auth-cert`, `bbr-profile` or `mux-option`.
 
 It does not open when `enable` is `false` or omitted.
 
-!!! note
-    Shortcuts suit simple setups. Use `listeners` when more protocol options or separate routing are needed.

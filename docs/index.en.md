@@ -2,7 +2,7 @@
 hide:
   - navigation
   - toc
-description: "Unofficial documentation for the Concord core: installation, configuration syntax and a complete configuration reference covering inbound, outbound, proxy groups, DNS, rules, MITM, Mesh and API."
+description: "Unofficial documentation for the Concord core: installation and a complete configuration reference covering inbound, outbound, proxy groups, DNS, rules, MITM, Mesh and API."
 ---
 
 # Concord Unofficial Documentation
@@ -14,7 +14,7 @@ description: "Unofficial documentation for the Concord core: installation, confi
 
 ## How to read this site {#how-to-read}
 
-This site is based on the mihomo configuration documentation from [Meta-Docs](https://github.com/MetaCubeX/Meta-Docs), rewritten after checking it against the Concord source code, with Concord's own content added. Pages or sections with a <span class="concord-new-badge">✦ New in Concord</span> badge and a purple title are major content newly added in Concord relative to mihomo (such as MITM, the JSON-RPC API, and the memory watchdog); those with a <span class="concord-new-badge">✦ Concord Architecture</span> badge cover concepts that exist in mihomo but were architecturally reworked in Concord (such as Mesh); those with a <span class="concord-new-badge">✦ Introduced in Concord</span> badge cover existing concepts, protocols, or policy names introduced into Concord that mihomo does not have (such as the NaiveProxy protocol, the smart proxy group, and the REJECT variants); small new fields and behaviour changes are not marked. A purple field title means the field is unique to Concord, or its semantics (including architectural semantic changes) and actual behaviour differ enough from the corresponding mihomo field; a field with the same semantics as a common field takes that common field's colour — purple if the common field is purple, the global colour otherwise.
+This site is based on the mihomo configuration documentation from [Meta-Docs](https://github.com/MetaCubeX/Meta-Docs), rewritten after checking it against the Concord source code, with Concord's own content added. Pages or sections with a <span class="concord-new-badge">✦ New in Concord</span> badge and a purple title are major content newly added in Concord relative to mihomo (such as MITM, the JSON-RPC API, and the memory watchdog); those with a <span class="concord-new-badge">✦ Concord Architecture</span> badge cover concepts that exist in mihomo but were architecturally reworked in Concord (such as Mesh); those with a <span class="concord-new-badge">✦ Introduced in Concord</span> badge cover existing concepts, protocols, or policy names introduced into Concord that mihomo does not have (such as the NaiveProxy protocol, the smart proxy group, and the REJECT variants); badges mark major content only. A purple title (including titles on Architecture and Introduced pages) means the field is unique to Concord, or its semantics (including architectural semantic changes) and actual behaviour differ enough from the corresponding mihomo field; a field with the same semantics as a common field takes that common field's colour — purple if the common field is purple, the global colour otherwise.
 
 Concord is a proxy core written in Rust.
 
@@ -34,7 +34,7 @@ It reads Clash-format configuration files (profiles) and connects outbound throu
 - **Built-in TUN**: A native Rust userspace TCP/IP stack supporting CUBIC, Reno, and BBR. Supports macOS, Linux, Windows, and Android.
 
     There are also mixed, HTTP, SOCKS, redirect, and TProxy listeners. See [Inbound](config/inbound/index.md).
-- **Control and embedding API**: JSON-RPC 2.0 (including live streaming), and the Clash REST API used by dashboards such as metacubexd, zashboard, and yacd. See [API](api.md).
+- **Control and embedding API**: JSON-RPC 2.0 (including live streaming), and the Clash REST API used by dashboards such as metacubexd, zashboard, and yacd. See [API](api/index.md).
 
 For performance figures and methodology, see the official [performance documentation](https://github.com/concord-net/concord/blob/main/docs/performance.md).
 
@@ -117,7 +117,7 @@ A `level` of `warning` means the item changes behaviour; `info` means other noti
 
     ---
 
-    Field descriptions for general settings, DNS, inbound, outbound proxies, proxy groups, and routing rules; the handbook covers configuration syntax and a complete example.
+    Field descriptions for general settings, DNS, inbound, outbound proxies, proxy groups, and routing rules; the handbook covers a complete example.
 
     [:octicons-arrow-right-24: View configuration](config/index.md) · [Complete example](handbook/example.md)
 
@@ -143,7 +143,7 @@ A `level` of `warning` means the item changes behaviour; `info` means other noti
 
     JSON-RPC 2.0 and the Clash REST API, driving configuration, connections, traffic, and logs.
 
-    [:octicons-arrow-right-24: View API](api.md)
+    [:octicons-arrow-right-24: View API](api/index.md)
 
 -   :material-book-open-variant:{ .lg .middle } __How to read this site__
 

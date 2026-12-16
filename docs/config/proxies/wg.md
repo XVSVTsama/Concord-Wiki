@@ -1,8 +1,8 @@
 # WireGuard
 
-## 简化写法
+## peer
 
-只有一个 peer 时，可以使用简化写法。
+
 
 ```{.yaml linenums="1"}
 proxies:
@@ -27,7 +27,7 @@ proxies:
   # dns: [ 1.1.1.1, 8.8.8.8 ] # 仅在remote-dns-resolve为true时生效
   # 如果存在则开启AmneziaWG功能
   # amnezia-wg-option:
-  #   version: 2                                        # 3 为 v3，其余为旧版
+  #   version: 2
   #   jc: 5                                             # AmneziaWG v1.0+
   #   jmin: 500                                         # AmneziaWG v1.0+
   #   jmax: 501                                         # AmneziaWG v1.0+
@@ -48,15 +48,12 @@ proxies:
   #   j2: <c><b 0xf6ab><t><wt 1000>                     # 仅 AmneziaWG v1.5 支持（v2+ 已移除）
   #   j3: <t><b 0xf6ab><c><r 10>                        # 仅 AmneziaWG v1.5 支持（v2+ 已移除）
   #   itime: 60                                         # 仅 AmneziaWG v1.5 支持（v2+ 已移除）
-  #   header-protection-key: >-                         # AmneziaWG v3+
-  #     MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=
-  #   random-trailers: true                             # AmneziaWG v3.1+，仅作用于握手消息
 
 ```
 
-## 完整写法
+## peers
 
-完整写法可指定多个 peer。
+
 
 多个 peer 时，每个 peer 必须填写 `allowed-ips` 并做区分。此时顶层 `server`、`port`、`public-key`、`pre-shared-key` 不再生效。
 
@@ -97,8 +94,6 @@ proxies:
 
 base64 编码的 WireGuard 客户端私钥。
 
-可以使用 `wg genkey | tee privatekey | wg pubkey > publickey` 命令生成一对可用的公私钥文件。
-
 ### public-key
 
 base64 编码的 WireGuard 服务端公钥。
@@ -137,8 +132,7 @@ MTU，默认 `1408`。取值范围 1280–65495，超出时钳制到边界。
 
 ### amnezia-wg-option
 
-填写后启用 AmneziaWG 混淆，字段见上方示例注释：`version`、`jc`/`jmin`/`jmax`、`s1`–`s4`、`h1`–`h4`、`i1`–`i5`、`j1`–`j3`、`itime`、`header-protection-key` 等。
-
+填写后启用 AmneziaWG 混淆，字段见上方示例注释：`version`、`jc`/`jmin`/`jmax`、`s1`–`s4`、`h1`–`h4`、`i1`–`i5`、`j1`–`j3`、`itime` 等。
 
 ### remote-dns-resolve
 
@@ -148,42 +142,5 @@ MTU，默认 `1408`。取值范围 1280–65495，超出时钳制到边界。
 
 远程解析使用的 DNS 服务器（字符串数组），`remote-dns-resolve: true` 时生效。
 
-仅接受普通 UDP/TCP 服务器：裸 IP、IP:端口或 `udp://`/`tcp://` 地址。
+接受普通 UDP/TCP 服务器：裸 IP、IP:端口或 `udp://`/`tcp://` 地址。
 
-## 从 WireGuard 标准配置文件翻译
-
-假设有如下 WireGuard 标准配置文件：
-
-```ini
-[Interface]
-Address = <本机组网IP>
-ListenPort = <本地监听端口>
-PrivateKey = <本机私钥>
-DNS = <使用的DNS>
-MTU = <预设MTU>
-
-[Peer]
-AllowedIPs = <转发IP段>
-Endpoint = <远端地址>:<远端端口>
-PublicKey = <远端公钥>
-```
-
-对应的节点配置为：
-
-```{.yaml linenums="1"}
-- name: "wg"
-  type: wireguard
-  ip: <本机组网IP，IPv4往这里填>
-  ipv6: <本机组网IP，IPv6往这里填>  # 没有v6地址直接删除
-  private-key: <本机私钥>
-  peers:
-    - server: <远端地址>
-      port: <远端端口>
-      public-key: <远端公钥>
-      allowed-ips: ['0.0.0.0/0']     # 分流由规则处理
-      # reserved: [1, 2, 3]        # 如果需要自己填
-  udp: true
-  mtu: <预设MTU>               # 按需设置，不用直接删除
-  remote-dns-resolve: true    # 按需设置，不用直接删除
-  dns: <使用的DNS>             # 按需设置，不用直接删除
-```

@@ -25,13 +25,13 @@ description: "Строка перезаписи url-rewrite MITM в Concord: з�
 
 URL замены заменяет только совпавшую часть, несовпавший текст до и после сохраняется. Могут использоваться ссылки на группы захвата.
 
-## <span class="concord-new-field">Действия с URL замены</span> {#url-rewrite-with-replacement}
+## <span class="concord-new-field">`header` / `302` / `307`</span> {#url-rewrite-with-replacement}
 
 `header`, `302`, `307` URL замены обязателен и не равен `_`.
 
-## <span class="concord-new-field">Действия отклонения</span> {#url-rewrite-reject-actions}
+## <span class="concord-new-field">`reject` / `reject-200` / `reject-img` / `reject-tinygif` / `reject-dict` / `reject-array`</span> {#url-rewrite-reject-actions}
 
-Действия отклонения не несут URL замены.
+Эти действия не несут URL замены.
 
 ## <span class="concord-new-field">После header</span> {#after-header-action}
 

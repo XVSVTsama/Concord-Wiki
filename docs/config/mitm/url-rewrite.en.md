@@ -25,13 +25,13 @@ Only the first matching line runs. Action names are lowercase only. The default 
 
 The replacement URL replaces only the matched part; the unmatched text before and after is kept. Capture group references may be used.
 
-## <span class="concord-new-field">Actions with a replacement URL</span> {#url-rewrite-with-replacement}
+## <span class="concord-new-field">`header` / `302` / `307`</span> {#url-rewrite-with-replacement}
 
 `header`, `302`, `307`. The replacement URL is required and is not `_`.
 
-## <span class="concord-new-field">Reject actions</span> {#url-rewrite-reject-actions}
+## <span class="concord-new-field">`reject` / `reject-200` / `reject-img` / `reject-tinygif` / `reject-dict` / `reject-array`</span> {#url-rewrite-reject-actions}
 
-Reject actions carry no replacement URL.
+These actions carry no replacement URL.
 
 ## <span class="concord-new-field">After header</span> {#after-header-action}
 

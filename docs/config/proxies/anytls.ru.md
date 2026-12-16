@@ -39,9 +39,6 @@ proxies:
 
 [Поля TLS](./tls.md)
 
-!!! tip
-    Чтобы скрыть SNI, сочетайте с [ECH](./tls.md#ech-opts) или используйте вместе с [ShadowTLS](./tls.md#shadow-tls-opts) либо [JLS](./tls.md#jls-opts).
-
 ## password
 
 Обязательно. Пароль AnyTLS.

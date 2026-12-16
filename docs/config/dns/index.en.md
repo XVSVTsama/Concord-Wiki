@@ -64,7 +64,7 @@ dns:
   fallback-lazy-query: false
 ```
 
-For how to write each server list, see [DNS types](./type.md); for the resolution order, see [resolution flow](./diagram.md).
+For each server list, see [DNS types](./type.md); for the resolution order, see [resolution flow](./diagram.md).
 
 ## enable
 
@@ -150,7 +150,7 @@ dns:
 
 ## fake-ip-ttl
 
-Sets the TTL (in seconds) returned for fake-ip queries. Default `1`; values below 1 are treated as 1. Do not change it unless necessary.
+Sets the TTL (in seconds) returned for fake-ip queries. Default `1`; values below 1 are treated as 1.
 
 ## use-hosts
 
@@ -229,7 +229,7 @@ By default `geoip: false`, `geoip-code` is empty, and `geosite`/`ipcidr`/`domain
 
 ### geoip
 
-Whether to enable the geoip check. Disabled by default. When enabled, `geoip-code` must also be given, otherwise this filter is skipped.
+Whether to enable the geoip check. Disabled by default. When enabled, `geoip-code` must also be given.
 
 ### geoip-code
 
@@ -257,7 +257,7 @@ Default `false`: `nameserver` and `fallback` are queried concurrently, then chos
 
 This applies to DNS servers reached at public addresses. Parameters are appended with `#` and joined with `&`.
 
-Apart from specifying a proxy/interface, `ecs`, and `name-cert-verify`, all other values are bool (`true`/`false`), and only `true` takes effect. Unrecognized parameters are ignored.
+Apart from specifying a proxy/interface, `ecs`, and `name-cert-verify`, all other values are bool (`true`/`false`), and only `true` takes effect.
 
 ### Example
 
@@ -274,8 +274,6 @@ Here `proxy` is an outbound name; this DNS server is connected to through that o
 An existing outbound (proxy or proxy group) is used first; if no outbound has that name, the connection is made through the named interface.
 
 `#RULES` connects following the routing rules, equivalent to enabling [respect-rules](#respect-rules) for that server.
-
-To query through a proxy, configure `proxy-server-nameserver`, to avoid a chicken-and-egg problem.
 
 ### h3
 

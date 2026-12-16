@@ -30,11 +30,9 @@ rules:
   - DOMAIN-SUFFIX,ads.example.com,REJECT
 ```
 
-## <span class="concord-new-title">生效形态</span> {#effective-form}
-
 无段头行的文件，顶层含有 `http`、`script-providers`、`cron`、`rules`、`tiles`、`dns`、`hosts` 之一时，生效为 Stash 覆写。
 
-## <span class="concord-new-field">顶层键</span> {#top-level}
+## <span class="concord-new-field">`arguments` / `http` / `cron` / `rule-providers` / `script-providers` / `dns` / `hosts` / `rules`</span> {#top-level}
 
 ```yaml
 arguments:

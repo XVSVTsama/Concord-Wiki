@@ -4,7 +4,7 @@ Concord 本身是内核。桌面与移动端通过面板连接它，或由应用
 
 ## 面板
 
-配置的 `external-controller` 与 `secret` 提供 Clash REST API，metacubexd、zashboard、yacd 等面板可按连接其他 Clash 内核的方式连接。字段见[全局配置](../config/general.md)，接口说明见 [API](../api.md)。
+配置的 `external-controller` 与 `secret` 提供 Clash REST API，metacubexd、zashboard、yacd 等面板可按连接其他 Clash 内核的方式连接。字段见[全局配置](../config/general.md)，接口说明见 [Clash REST API](../api/clash-rest.md)。
 
 ## 嵌入应用
 
@@ -13,4 +13,4 @@ Concord 本身是内核。桌面与移动端通过面板连接它，或由应用
 - 桌面端：把 Concord 作为子进程运行；
 - Android：加载 `libconcord.so`。
 
-FlClash 即以此方式构建。JSON-RPC 接口说明见 [API](../api.md)。
+FlClash 即以此方式构建。JSON-RPC 接口说明见 [JSON-RPC 2.0 API](../api/json-rpc.md)。

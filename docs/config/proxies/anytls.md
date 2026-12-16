@@ -39,9 +39,6 @@ proxies:
 
 [TLS 字段](./tls.md)
 
-!!! tip
-    隐藏 SNI 可配合 [ECH](./tls.md#ech-opts)，或与 [ShadowTLS](./tls.md#shadow-tls-opts)、[JLS](./tls.md#jls-opts) 组合使用。
-
 ## password
 
 必须，AnyTLS 密码。

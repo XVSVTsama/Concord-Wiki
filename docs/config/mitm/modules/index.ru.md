@@ -24,9 +24,7 @@ mitm:
 
 `mitm.modules` перечисляет модули. Concord читает модули форматов Surge, Loon, Quantumult X и Stash. Даётся одно из `path` и `text`.
 
-## <span class="concord-new-title">Четыре формата</span> {#formats}
-
-### <span class="concord-new-field">Surge</span> {#format-surge}
+## <span class="concord-new-field">Surge</span> {#format-surge}
 
 ```text
 #!name=example
@@ -36,7 +34,7 @@ hostname = %APPEND% *.example.com
 
 `.sgmodule`, текст с разделами, `#!arguments` объявляет аргументы. [Модули Surge](surge/index.md)
 
-### <span class="concord-new-field">Loon</span> {#format-loon}
+## <span class="concord-new-field">Loon</span> {#format-loon}
 
 ```text
 [Rewrite]
@@ -44,7 +42,7 @@ hostname = %APPEND% *.example.com
 
 Плагин: разделы Surge плюс `[Rewrite]`, `[Argument]` и строки нового стиля. [Плагины Loon](loon/index.md)
 
-### <span class="concord-new-field">Quantumult X</span> {#format-quantumult-x}
+## <span class="concord-new-field">Quantumult X</span> {#format-quantumult-x}
 
 ```text
 [rewrite_local]
@@ -52,13 +50,13 @@ hostname = %APPEND% *.example.com
 
 Фрагмент: голые строки и разделы вида `[rewrite_local]`. [Фрагменты Quantumult X](quantumult-x/index.md)
 
-### <span class="concord-new-field">Stash</span> {#format-stash}
+## <span class="concord-new-field">Stash</span> {#format-stash}
 
 ```text
 http:
 ```
 
-`.stoverride`, YAML-переопределение. [Переопределения Stash](stash/index.md). Формат распознаётся по содержимому, см. [Распознавание формата](#recognition).
+`.stoverride`, YAML-переопределение. [Переопределения Stash](stash/index.md). Формат распознаётся по содержимому, см. [Распознавание формата](recognition.md#recognition).
 
 ## <span class="concord-new-field">name</span> {#name}
 
@@ -145,7 +143,7 @@ modules:
 
 ### <span class="concord-new-field">Ссылки URL</span> {#attachments-url-references}
 
-Ссылки URL `http://`/`https://` см. в [Удалённые файлы](#remote-files).
+Ссылки URL `http://`/`https://` см. в [Удалённые файлы](merge-order.md#remote-files-ready).
 
 ## <span class="concord-new-field">module-policy</span> {#module-policy}
 
@@ -176,317 +174,9 @@ mitm:
   module-language: zh-Hans
 ```
 
-`module-language` пишется под `mitm` и действует на все модули. Строка, по умолчанию пусто. Переменная `LANGUAGE` выражений требования принимает это значение; см. [Выражения требования](#requirement).
-
-## <span class="concord-new-field">Распознавание формата</span> {#recognition}
-
-### <span class="concord-new-field">Stash</span> {#recognition-stash}
-
-Нет строки вида `[…]`, читается как YAML, а верхний уровень содержит один из этих ключей: `http`, `script-providers`, `cron`, `rules`, `tiles`, `dns`, `hosts`
-
-### <span class="concord-new-field">Loon</span> {#recognition-loon}
-
-Присутствует один из этих разделов: `[Rewrite]`, `[Argument]`, `[Remote Rule]`, `[Plugin]`
-
-### <span class="concord-new-field">Quantumult X</span> {#recognition-quantumult-x}
-
-Присутствует один из этих разделов: `[rewrite_local]`, `[filter_local]`, `[task_local]`, `[rewrite_remote]`, `[filter_remote]`, `[server_remote]`. Или распознаваемая голая строка Quantumult X перед первым разделом.
-
-### <span class="concord-new-field">Surge</span> {#recognition-surge}
-
-Значение по умолчанию для остального текста с разделами.
-
-### <span class="concord-new-field">Разделы между форматами</span> {#recognition-cross-format}
-
-Разделы Surge также действуют в плагинах Loon. `[MITM]` также действует во фрагментах Quantumult X.
-
-## <span class="concord-new-field">Комментарии и ключи `#!`</span> {#meta}
-
-### <span class="concord-new-field">Строки комментариев</span> {#meta-comments}
-
-```text
-# …
-
-; …
-// …
-```
-
-### <span class="concord-new-field">Строки объявлений #!</span> {#meta-declarations}
-
-### <span class="concord-new-field">#!name=example</span> {#meta-name}
-
-Имя модуля.
-
-### <span class="concord-new-field">#!desc=example</span> {#meta-desc}
-
-Описание.
-
-### <span class="concord-new-field">#!author=example</span> {#meta-author}
-
-Автор.
-
-### <span class="concord-new-field">#!icon=https://example.com/icon.png</span> {#meta-icon}
-
-Значок.
-
-### <span class="concord-new-field">#!homepage=https://example.com/</span> {#meta-homepage}
-
-Домашняя страница.
-
-### <span class="concord-new-field">#!category=example</span> {#meta-category}
-
-Категория.
-
-### <span class="concord-new-field">#!arguments-desc=example</span> {#meta-arguments-desc}
-
-Описание аргументов.
-
-### <span class="concord-new-field">#!system=iOS</span> {#meta-system}
-
-Целевые системы
-
-### <span class="concord-new-field">#!tag=example</span> {#meta-tag}
-
-Категория Loon; категория, когда `#!category` не дан
-
-### <span class="concord-new-field">Значения ключей</span> {#meta-values}
-
-Для этих ключей первое непустое значение является значением. `\n` в значении — перевод строки.
-
-## <span class="concord-new-field">Выражения требования</span> {#requirement}
-
-```text
-#!requirement=SYSTEM == 'iOS' && CORE_VERSION >= 20
-```
-
-### <span class="concord-new-field">Условие выполняется</span> {#requirement-true}
-
-Когда условие выполняется, модуль сохраняется.
-
-### <span class="concord-new-field">Условие не выполняется</span> {#requirement-false}
-
-Когда условие не выполняется, весь модуль пропускается.
-
-### <span class="concord-new-field">&&</span> {#requirement-op-0}
-
-```text
-SYSTEM == 'iOS' && CORE_VERSION >= 20
-```
-
-### <span class="concord-new-field">AND</span> {#requirement-op-1}
-
-```text
-SYSTEM == 'iOS' AND CORE_VERSION >= 20
-```
-
-### <span class="concord-new-field">||</span> {#requirement-op-2}
-
-```text
-SYSTEM == 'iOS' || SYSTEM == 'macOS'
-```
-
-### <span class="concord-new-field">OR</span> {#requirement-op-3}
-
-```text
-SYSTEM == 'iOS' OR SYSTEM == 'macOS'
-```
-
-### <span class="concord-new-field">!</span> {#requirement-op-4}
-
-```text
-!(SYSTEM == 'iOS')
-```
-
-### <span class="concord-new-field">NOT</span> {#requirement-op-5}
-
-```text
-NOT (SYSTEM == 'iOS')
-```
-
-### <span class="concord-new-field">()</span> {#requirement-op-6}
-
-```text
-(SYSTEM == 'iOS')
-```
-
-### <span class="concord-new-field">=</span> {#requirement-op-7}
-
-```text
-SYSTEM = 'iOS'
-```
-
-### <span class="concord-new-field">==</span> {#requirement-op-8}
-
-```text
-SYSTEM == 'iOS'
-```
-
-### <span class="concord-new-field">!=</span> {#requirement-op-9}
-
-```text
-SYSTEM != 'iOS'
-```
-
-### <span class="concord-new-field">&lt;&gt;</span> {#requirement-op-10}
-
-```text
-SYSTEM <> 'iOS'
-```
-
-### <span class="concord-new-field">&gt;</span> {#requirement-op-11}
-
-```text
-CORE_VERSION > 20
-```
-
-### <span class="concord-new-field">&lt;</span> {#requirement-op-12}
-
-```text
-CORE_VERSION < 20
-```
-
-### <span class="concord-new-field">&gt;=</span> {#requirement-op-13}
-
-```text
-CORE_VERSION >= 20
-```
-
-### <span class="concord-new-field">=&gt;</span> {#requirement-op-14}
-
-```text
-CORE_VERSION => 20
-```
-
-### <span class="concord-new-field">&lt;=</span> {#requirement-op-15}
-
-```text
-CORE_VERSION <= 20
-```
-
-### <span class="concord-new-field">=&lt;</span> {#requirement-op-16}
-
-```text
-CORE_VERSION =< 20
-```
-
-### <span class="concord-new-field">BEGINSWITH</span> {#requirement-op-17}
-
-```text
-LANGUAGE BEGINSWITH 'zh'
-```
-
-### <span class="concord-new-field">CONTAINS</span> {#requirement-op-18}
-
-```text
-LANGUAGE CONTAINS 'Hans'
-```
-
-### <span class="concord-new-field">ENDSWITH</span> {#requirement-op-19}
-
-```text
-LANGUAGE ENDSWITH 'Hans'
-```
-
-### <span class="concord-new-field">LIKE</span> {#requirement-op-20}
-
-```text
-LANGUAGE LIKE 'zh*'
-```
-
-`*` и `?` — подстановочные знаки.
-
-### <span class="concord-new-field">MATCHES</span> {#requirement-op-21}
-
-```text
-LANGUAGE MATCHES 'zh.*'
-```
-
-Регулярное выражение, совпадение всей строки.
-
-### <span class="concord-new-field">SYSTEM</span> {#system}
-
-```text
-SYSTEM == 'iOS'
-```
-
-В этих системах это соответствующее имя системы: macOS, iOS, tvOS В других системах сравнения на равенство с этими тремя именами систем никогда не выполняются.
-
-### <span class="concord-new-field">LANGUAGE</span> {#language}
-
-```text
-LANGUAGE == 'zh-Hans'
-```
-
-Значение `module-language`
-
-### <span class="concord-new-field">CORE_VERSION</span> {#core-version}
-
-```text
-CORE_VERSION >= 20
-```
-
-Участвует в числовых сравнениях; результат сравнения участвует в решении, сохраняется ли модуль или строка
-
-### <span class="concord-new-field">SYSTEM_VERSION</span> {#system-version}
-
-```text
-SYSTEM_VERSION == '17'
-```
-
-Сравнения на равенство с непустыми строками не выполняются
-
-### <span class="concord-new-field">DEVICE_MODEL</span> {#device-model}
-
-```text
-DEVICE_MODEL == 'example'
-```
-
-### <span class="concord-new-field">DEVICE_NAME</span> {#device-name}
-
-```text
-DEVICE_NAME == 'example'
-```
-
-### <span class="concord-new-field">Требования строки</span> {#line-requirement}
-
-Требование строки решает, сохраняется ли эта строка: сохраняется, когда условие выполняется, и пропускается, когда не выполняется.
-
-#### <span class="concord-new-field">#!REQUIREMENT SYSTEM == 'iOS' hostname = %APPEND% *.example.com</span> {#line-requirement-0}
-
-```text
-#!REQUIREMENT SYSTEM == 'iOS' hostname = %APPEND% *.example.com
-```
-
-#### <span class="concord-new-field">hostname = %APPEND% *.example.com #!REQUIREMENT SYSTEM == 'iOS'</span> {#line-requirement-1}
-
-```text
-hostname = %APPEND% *.example.com #!REQUIREMENT SYSTEM == 'iOS'
-```
-
-` //!REQUIREMENT SYSTEM == 'iOS'` — также форма
-
-#### <span class="concord-new-field">hostname = %APPEND% *.example.com #!IOS-ONLY</span> {#line-requirement-2}
-
-```text
-hostname = %APPEND% *.example.com #!IOS-ONLY
-hostname = %APPEND% *.example.com #!MACOS-ONLY
-hostname = %APPEND% *.example.com #!TVOS-ONLY
-```
-
-Сохраняется только на iOS; `#!MACOS-ONLY` и `#!TVOS-ONLY` аналогично, а системные маркеры могут также начинаться с `//!`
-
-## <span class="concord-new-field">Порядок слияния</span> {#merge-order}
-
-В объединённом результате модули следуют порядку `modules`. Правила модулей стоят перед собственными правилами конфигурации; наборы правил модулей в объединённом результате — провайдеры правил. Строки `%INSERT%` у `hostname` стоят после `hostname` конфигурации, перед добавленными строками других модулей. Строки `%APPEND%` и без маркера у `hostname` стоят после `hostname` конфигурации и всех строк `%INSERT%`. `hostname-disabled`, `client-source-address` и хосты, освобождённые от проверки, стоят после соответствующих списков конфигурации. Строки перезаписи, Map Local и строки скриптов стоят после собственных строк конфигурации. Записи `nameserver-policy` и `hosts` перекрывают записи конфигурации для того же домена; между модулями поздние перекрывают ранние. Списки DNS (`nameserver` и подобное) стоят перед списком конфигурации, после него или заменяют его; см. страницы форматов. Если какой-либо модуль включает `h2`, объединённый `h2` включён.
-
-## <span class="concord-new-field">Удалённые файлы</span> {#remote-files}
-
-скрипты, файлы Map Local, файлы jq
-
-### <span class="concord-new-field">Когда готов</span> {#remote-files-ready}
-
-Когда удалённый файл готов, ссылающаяся на него строка действует.
-
-### <span class="concord-new-field">Когда MITM выключен</span> {#remote-files-mitm-off}
-
-Когда MITM выключен, удалённые файлы не загружаются.
+`module-language` пишется под `mitm` и действует на все модули. Строка, по умолчанию пусто. Переменная `LANGUAGE` выражений требования принимает это значение; см. [Выражения требования](requirement.md#requirement).
+
+- [`.sgmodule` / `[Rewrite]` / `[rewrite_local]` / `.stoverride`](recognition.md)
+- [`#!name` / `#!desc` / `#!author` / `#!icon` / `#!homepage` / `#!category` / `#!arguments-desc` / `#!system` / `#!tag`](meta.md)
+- [`#!requirement`](requirement.md)
+- [`modules`](merge-order.md)

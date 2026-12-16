@@ -12,7 +12,7 @@ dns:
 
 Каждый ключ по умолчанию пуст.
 
-## <span class="concord-new-title">Формы серверов</span> {#server-forms}
+## <span class="concord-new-title">`1.1.1.1` / `system` / `tls://dns.example.com`</span> {#server-forms}
 
 Формы серверов — как в `[General]` Surge:
 
@@ -38,7 +38,7 @@ dns:
 
 `system` / `syslib` считаются как `system://`, адрес с `h3://` — как адрес `https` с `#h3=true`.
 
-## <span class="concord-new-title">Порядок списков</span> {#list-order}
+## <span class="concord-new-title">`#!append` / `#!replace`</span> {#list-order}
 
 Для трёх ключей-списков (`nameserver`, `default-nameserver`, `fake-ip-filter`) порядок относительно соответствующего списка профиля задаёт завершающий комментарий-маркер в строке ключа, порядок внутри списка — как записано:
 

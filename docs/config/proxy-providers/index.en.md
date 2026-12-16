@@ -59,7 +59,6 @@ proxy-providers:
 
 Required. The key name under `proxy-providers`, such as `provider1`. It must not be duplicated and must not be `default`.
 
-If it has the same name as a [proxy group](../proxy-groups/index.md#name) that has `proxies` members, configuration loading fails.
 
 ## type
 
@@ -77,7 +76,7 @@ Required when `type: http`. The download URL.
 
 Required when `type: file`: the file path. Optional when `type: http`: the cache path for the downloaded content; when omitted, `proxies/<MD5 of the URL>` under the home directory is used.
 
-The path must be inside the home directory (specified by the `-d` startup flag) and must not pass through a symbolic link. A path outside it makes configuration loading fail, identifying the provider and the path.
+The path must be inside the home directory (specified by the `-d` startup flag) and must not pass through a symbolic link.
 
 ## interval
 
@@ -103,9 +102,7 @@ Sets [dialer-proxy](../proxies/index.md#dialer-proxy) for every node in the prov
 
 The decryption private key to provide when the content is age-encrypted. The encrypted content is in the ASCII armor format of [age-encryption.org/v1](https://age-encryption.org/v1).
 
-The private key is an x25519 `AGE-SECRET-KEY-1...`; post-quantum private keys `AGE-SECRET-KEY-PQ-1...` are not supported. An incorrectly formatted private key makes configuration loading fail.
-
-The core does not send the public key to the server on its own; when needed, set `X-Age-Public-Key` in `header` yourself, or pass it to the content provider by other means.
+The private key is an x25519 `AGE-SECRET-KEY-1...`.
 
 ## health-check
 
@@ -117,7 +114,7 @@ Whether to enable it. The default is `false`. When disabled, no periodic testing
 
 ### health-check.url
 
-The health check URL, set when enabled. When omitted, no periodic testing is performed. One of the following URLs is recommended:
+The health check URL, set when enabled. When omitted, no periodic testing is performed.
 
 === "Cloudflare"
     ```{.yaml linenums="1"}
@@ -163,35 +160,63 @@ Performs regular expression replacement on node names, applied in order. Both `p
 
 Replacement is performed before `additional-prefix` / `additional-suffix` are added.
 
-### Other override options
+### override.tfo
 
-The following fields are written directly into every node and have the same meaning as the node fields of the same name:
+See [tfo](../proxies/index.md#tfo).
 
-* [tfo](../proxies/index.md#tfo)
-* [mptcp](../proxies/index.md#mptcp)
-* [udp](../proxies/index.md#udp)
-* [udp-over-tcp](../proxies/ss.md#udp-over-tcp) (Shadowsocks)
-* [up / down](../proxies/hysteria2.md#updown) (Hysteria / Hysteria2)
-* [skip-cert-verify](../proxies/tls.md#skip-cert-verify)
-* [name-cert-verify](../proxies/tls.md#name-cert-verify)
-* [dialer-proxy](../proxies/index.md#dialer-proxy)
-* [interface-name](../proxies/index.md#interface-name)
-* [routing-mark](../proxies/index.md#routing-mark)
-* [ip-version](../proxies/index.md#ip-version)
+### override.mptcp
+
+See [mptcp](../proxies/index.md#mptcp).
+
+### override.udp
+
+See [udp](../proxies/index.md#udp).
+
+### override.udp-over-tcp
+
+See [udp-over-tcp](../proxies/ss.md#udp-over-tcp) (Shadowsocks).
+
+### override.up/down
+
+See [up / down](../proxies/hysteria2.md#updown) (Hysteria / Hysteria2).
+
+### override.skip-cert-verify
+
+See [skip-cert-verify](../proxies/tls.md#skip-cert-verify).
+
+### override.name-cert-verify
+
+See [name-cert-verify](../proxies/tls.md#name-cert-verify).
+
+### override.dialer-proxy
+
+See [dialer-proxy](../proxies/index.md#dialer-proxy).
+
+### override.interface-name
+
+See [interface-name](../proxies/index.md#interface-name).
+
+### override.routing-mark
+
+See [routing-mark](../proxies/index.md#routing-mark).
+
+### override.ip-version
+
+See [ip-version](../proxies/index.md#ip-version).
 
 ## filter
 
-Selects nodes whose names match a keyword or [regular expression](https://github.com/ziishaned/learn-regex/blob/master/translations/README-cn.md). Multiple regular expressions can be separated with `` ` ``.
+Selects nodes whose names match a keyword or regular expression. Multiple regular expressions can be separated with `` ` ``.
 
-Nodes are output grouped in segment order, and each node appears only once. If no nodes remain after filtering, loading the provider fails.
+Nodes are output grouped in segment order, and each node appears only once.
 
 ## exclude-filter
 
-Excludes nodes whose names match a keyword or regular expression, written the same way as `filter`; multiple regular expressions can be separated with `` ` ``.
+Excludes nodes whose names match a keyword or regular expression; multiple regular expressions can be separated with `` ` ``.
 
 ## exclude-type
 
-Excludes nodes by type. Regular expressions are not supported; separate multiple types with `|`. The comparison uses the `type` value in the configuration file (such as `ss` and `vmess`), case-insensitively.
+Excludes nodes by type. separate multiple types with `|`. The comparison uses the `type` value in the configuration file (such as `ss` and `vmess`), case-insensitively.
 
 ## payload
 

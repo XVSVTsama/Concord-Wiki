@@ -16,7 +16,7 @@ listeners:
 
 ## name
 
-Inbound name, required and must be unique. It can be matched by `IN-NAME` in [inbound rules](../../rules/index.md#in-name).
+Inbound name, required and must be unique. It can be matched by `IN-NAME` in [inbound rules](../../rules/inbound-process.md#in-name).
 The inbound type and user can be matched with `IN-TYPE` and `IN-USER` respectively.
 
 ## type
@@ -39,17 +39,14 @@ Set routing-mark on the listening socket; Linux and Android only, default `0` (n
 ## rule
 
 Use a [sub-rule](../../sub-rule.md) as this inbound's matching rules. When empty, [`rules`](../../rules/index.md) is used.
-An error occurs if the sub-rule name does not exist.
 
 ## proxy
 
 Hand this inbound's traffic directly to the named [outbound proxy](../../proxies/index.md) or [proxy group](../../proxy-groups/index.md).
 When empty, matching follows `rules` (or the sub-rule named by `rule`).
 
-!!! warning ""
-    When `proxy` is non-empty, the `proxy` name here must be valid, otherwise an error occurs.
 
-## TLS Fields {#tls}
+## TLS {#tls}
 
 VMess, VLESS, Trojan, AnyTLS, Hysteria2, Hysteria2 Realm and TUIC can be configured with TLS: 
 
@@ -64,22 +61,41 @@ ech-key: | # ECH key, PEM text or a path inside the home directory
   -----END ECH KEYS-----
 ```
 
-* TLS is enabled only when both `certificate` and `private-key` are set.
-  Paths must be inside the home directory; files are reloaded automatically when they change.
-* `client-auth-type` and `client-auth-cert` are the mTLS settings.
-  When `client-auth-cert` is non-empty and `client-auth-type` is empty, `none` or unrecognized, it is treated as `require-and-verify` (require and verify the client certificate).
-* `ech-key` applies to VMess, VLESS, Trojan, AnyTLS and Hysteria2 Realm.
-  Enabling it requires both `certificate` and `private-key`, and the certificate must cover the `public_name` in the ECH configuration. The key uses the X25519 HPKE KEM.
-* Hysteria2 and TUIC always use TLS; when `certificate` and `private-key` are omitted, a self-signed certificate is generated automatically and kept across reloads.
+### certificate / private-key
+
+TLS is enabled only when both `certificate` and `private-key` are set.
+Paths must be inside the home directory; files are reloaded automatically when they change.
+
+### client-auth-type / client-auth-cert
+
+`client-auth-type` and `client-auth-cert` are the mTLS settings.
+When `client-auth-cert` is non-empty and `client-auth-type` is empty, `none` or unrecognized, it is treated as `require-and-verify` (require and verify the client certificate).
+
+### ech-key
+
+`ech-key` applies to VMess, VLESS, Trojan, AnyTLS and Hysteria2 Realm.
+Enabling it requires both `certificate` and `private-key`, and the certificate must cover the `public_name` in the ECH configuration. The key uses the X25519 HPKE KEM.
+
+### Hysteria2 / TUIC
+
+Hysteria2 and TUIC always use TLS; when `certificate` and `private-key` are omitted, a self-signed certificate is generated automatically and kept across reloads.
 
 ## Security Wrappers {#security}
 
 The following wrappers are mutually exclusive with plain TLS; a Listener can enable only one of them: 
 
-* `reality-config`: applies to VMess, VLESS and Trojan; see the examples on each protocol page for its fields.
-* `shadow-tls`: applies to Shadowsocks, Snell, VMess, VLESS, Trojan and AnyTLS; supports v1 / v2 / v3.
-* `jls-config`: applies to Shadowsocks, Snell, VMess, VLESS, Trojan and AnyTLS.
-  Connections that fail JLS authentication fall back to `dest`.
+### reality-config
+
+applies to VMess, VLESS and Trojan; see the examples on each protocol page for its fields.
+
+### shadow-tls
+
+applies to Shadowsocks, Snell, VMess, VLESS, Trojan and AnyTLS; supports v1 / v2 / v3.
+
+### jls-config
+
+applies to Shadowsocks, Snell, VMess, VLESS, Trojan and AnyTLS.
+Connections that fail JLS authentication fall back to `dest`.
 
 ```{.yaml linenums="1"}
 shadow-tls:
@@ -109,14 +125,23 @@ jls-config:
   # rate-limit: 0 # fallback forwarding rate limit in bit/s, 0 means unlimited
 ```
 
-`wildcard-sni: all` in `shadow-tls` lets anyone forward through this inbound to port 443 of any host; `authed` is recommended.
+`wildcard-sni: all` in `shadow-tls` lets anyone forward through this inbound to port 443 of any host.
 
-## Transport Fields {#carriers}
+## Transport {#carriers}
+
 
 VMess, VLESS and Trojan can be configured with a transport: 
 
-* `ws-path`: non-empty enables WebSocket; the value is the path.
-* `grpc-service-name`: non-empty enables gRPC; the value is the service name.
+
+
+### ws-path
+
+non-empty enables WebSocket; the value is the path.
+
+### grpc-service-name
+
+non-empty enables gRPC; the value is the service name.
+
 
 VLESS can also be configured with `xhttp-config`; see [VLESS](./vless.md).
 

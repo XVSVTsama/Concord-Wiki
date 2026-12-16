@@ -42,7 +42,7 @@ sniffer:
 
 ## sniff
 
-需要嗅探的协议设置，仅支持 `HTTP`/`TLS`/`QUIC`（大小写不敏感）。
+需要嗅探的协议设置，取值 `HTTP`/`TLS`/`QUIC`（大小写不敏感）。
 
 - `ports`：端口列表，支持单端口与端口范围（如 `8080-8880`），不填写或为空时使用协议默认端口（HTTP 为 80，TLS/QUIC 为 443）
 - `override-destination`：覆盖全局 `override-destination` 设置，不填写时继承全局值
@@ -68,7 +68,7 @@ sniffer:
 
 ## skip-domain
 
-跳过嗅探的域名列表，写法同 `force-domain`；嗅探结果命中时不采用该结果。
+跳过嗅探的域名列表；嗅探结果命中时不采用该结果。
 
 ## skip-src-address
 
@@ -76,4 +76,4 @@ sniffer:
 
 ## skip-dst-address
 
-跳过嗅探的目标 IP 段列表，写法同 `skip-src-address`。
+跳过嗅探的目标 IP 段列表。

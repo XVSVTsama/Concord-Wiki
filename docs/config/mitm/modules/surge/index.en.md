@@ -21,7 +21,23 @@ clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=tru
 
 ## <span class="concord-new-title">Sections</span>
 
-Sections: `[General]`, `[Host]`, `[Rule]`, `[IP Rewrite]`, `[URL Rewrite]`, `[Header Rewrite]`, `[Body Rewrite]`, `[Map Local]`, `[MITM]`, `[Script]`, `[Ruleset <name>]`; alias keys of other formats in the same section take effect like this section's keys, and Loon's `[Rewrite]`, `[Argument]`, `[Remote Rule]`, `[Plugin]` and Quantumult X's `[rewrite_local]` and similar sections likewise take effect (see [Loon plugins](../loon/index.md), [Quantumult X snippets](../quantumult-x/index.md)); display keys, requirement expressions and the final position order of the sections are in [Modules](../index.md).
+- `[General]`
+- `[Host]`
+- `[Rule]`
+- `[IP Rewrite]`
+- `[URL Rewrite]`
+- `[Header Rewrite]`
+- `[Body Rewrite]`
+- `[Map Local]`
+- `[MITM]`
+- `[Script]`
+- `[Ruleset <name>]`
+
+Alias keys of other formats in the same section take effect like this section's keys.
+
+Loon's `[Rewrite]`, `[Argument]`, `[Remote Rule]`, `[Plugin]` and Quantumult X's `[rewrite_local]` and similar sections likewise take effect (see [Loon plugins](../loon/index.md), [Quantumult X snippets](../quantumult-x/index.md)).
+
+Display keys, requirement expressions and the final position order of the sections are in [Modules](../index.md).
 
 ## <span class="concord-new-title">Arguments</span> {#arguments}
 

@@ -8,7 +8,7 @@ generic then script("<路径>"[, <参数>]) [with <选项…>]
 network-changed then script("<路径>"[, <参数>]) [with <选项…>]
 ```
 
-条件写法同[复写新版语法](rewrite-new.md#condition)。
+条件写法同[复写新版语法](rewrite-new.md)。
 
 ### <span class="concord-new-title">request</span> {#request}
 
@@ -77,7 +77,7 @@ cron "0 9 * * *" then script("daily.js")
 
 已声明参数按名对应、类型保留，无值的参数为 `null`；省略参数时脚本没有参数。
 
-### <span class="concord-new-title">enable</span> {#enable}
+### enable {#enable}
 
 ```text
 cron "0 9 * * *" then script("daily.js") with enable=${enabled}, tag="Daily"

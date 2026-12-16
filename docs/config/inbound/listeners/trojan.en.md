@@ -79,6 +79,8 @@ User list, required.Each entry has `username` and `password`.The matched usernam
 ### ss-option
 
 Wrap an extra Shadowsocks layer around Trojan. Enabled with `enabled: true`; `password` is required.
+#### ss-option.method
+
 `method` is one of `aes-128-gcm`, `aes-256-gcm`, `aes-128-ccm`, `aes-256-ccm`, `chacha20-ietf-poly1305`, `xchacha20-ietf-poly1305`, etc.; names in the `AEAD_AES_128_GCM` form are also accepted. Empty means `aes-128-gcm`.
 
 ### ws-path / grpc-service-name
@@ -87,4 +89,4 @@ Transport fields; see [Common Fields](./index.md#carriers).
 
 ### allow-insecure
 
-Allow serving without TLS or another security wrapper; default `false`. Only for setups where a front proxy such as nginx or Caddy terminates TLS.
+Allow serving without TLS or another security wrapper; default `false`.

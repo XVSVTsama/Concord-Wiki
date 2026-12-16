@@ -6,9 +6,7 @@
 名 = 控件[,值…][,type=string|number|boolean][,tag=<标签>][,desc=<说明>]
 ```
 
-## <span class="concord-new-field">控件</span>
-
-### <span class="concord-new-title">input</span> {#input}
+## <span class="concord-new-title">input</span> {#input}
 
 ```text
 host = input,api.example.com,tag=接口域名
@@ -19,7 +17,7 @@ host = input,"a,b"
 
 值是任意文本，首个值是缺省值，不给值时缺省为空、参数在未填值时没有值；未声明 `type` 时参数值是字符串，`type=number` 时是数字。
 
-### <span class="concord-new-title">select</span> {#select}
+## <span class="concord-new-title">select</span> {#select}
 
 ```text
 level = select,1,2,3,type=number,tag=等级
@@ -27,7 +25,7 @@ level = select,1,2,3,type=number,tag=等级
 
 至少一个选项，首个选项是缺省值，参数值是选中的选项；未声明 `type` 时选项是字符串，`type=number` 时每个选项都是数字、参数值也是数字。
 
-### <span class="concord-new-title">switch</span> {#switch}
+## <span class="concord-new-title">switch</span> {#switch}
 
 ```text
 enabled = switch,true,tag=启用
@@ -37,9 +35,7 @@ enabled = switch,true,type=boolean
 
 值只取 `true` 与 `false`，首个值是缺省值，不给值时缺省为 `false`；参数值是布尔值，与 `type=boolean` 搭配，未声明 `type` 时也是布尔值。
 
-## <span class="concord-new-field">命名项</span>
-
-### <span class="concord-new-title">type</span> {#type}
+## <span class="concord-new-title">type</span> {#type}
 
 ```text
 host = input,api.example.com,type=string
@@ -47,9 +43,17 @@ level = select,1,2,3,type=number
 enabled = switch,true,type=boolean
 ```
 
-名称与取值不区分大小写，取 `string`、`number`、`boolean`；`string` 与 `number` 同 `input`、`select` 搭配，`boolean` 同 `switch` 搭配，省略时按控件 `input`、`select` 为 `string`、`switch` 为 `boolean`；`type=number` 时声明的值都是数字，参数值以数字形式进入新式行与脚本参数对象，文本替换处仍是该值的文本。
+名称与取值不区分大小写，取 `string`、`number`、`boolean`。
 
-### <span class="concord-new-title">tag</span> {#tag}
+`string` 与 `number` 同 `input`、`select` 搭配，`boolean` 同 `switch` 搭配。
+
+省略时按控件：`input`、`select` 为 `string`，`switch` 为 `boolean`。
+
+`type=number` 时声明的值都是数字。
+
+参数值以数字形式进入新式行与脚本参数对象，文本替换处仍是该值的文本。
+
+## <span class="concord-new-title">tag</span> {#tag}
 
 ```text
 host = input,api.example.com,tag=接口域名
@@ -58,7 +62,7 @@ host = input,api.example.com,tag=接口,域名
 
 `tag` 是设置界面显示的标签，值是文本，省略时无标签。
 
-### <span class="concord-new-title">desc</span> {#desc}
+## <span class="concord-new-title">desc</span> {#desc}
 
 ```text
 enabled = switch,true,tag=启用,desc=示例说明
@@ -68,9 +72,7 @@ enabled = switch,true,desc=示例,说明
 
 `desc` 是设置界面显示的说明，值是文本，省略时无说明，与 `tag` 的先后不限。
 
-## <span class="concord-new-field">参数值的使用</span>
-
-### <span class="concord-new-title">{host}</span> {#brace-name}
+## <span class="concord-new-title">{host}</span> {#brace-name}
 
 ```text
 ^https://api\.example\.com/ header-add X-Host {host}
@@ -78,7 +80,7 @@ enabled = switch,true,desc=示例,说明
 
 旧式行与 Surge 段的行中，`{名}` 所在位置是参数的文本值，数字与布尔参数也是其文本写法；该替换在整行按其语法读取之前完成。
 
-### <span class="concord-new-title">${host}</span> {#dollar-brace-name}
+## <span class="concord-new-title">${host}</span> {#dollar-brace-name}
 
 ```text
 ^https://api\.example\.com/ header-add X-Host ${host}
@@ -87,7 +89,7 @@ response if ${enabled} == true then response.header.set("X-Host", "${host}")
 
 旧式行与 Surge 段的行中，`${名}` 是参数的文本值，替换在整行按其语法读取之前完成；新式行中条件里的 `${名}` 是声明类型的值（`switch` 为布尔、`type=number` 为数字、其余为字符串），双引号串里的 `${名}` 是该值的文本，反引号串中不作替换。
 
-### <span class="concord-new-title">{{{host}}}</span> {#triple-brace-name}
+## <span class="concord-new-title">{{{host}}}</span> {#triple-brace-name}
 
 ```text
 ^https://api\.example\.com/ header-add X-Host {{{host}}}
@@ -95,7 +97,7 @@ response if ${enabled} == true then response.header.set("X-Host", "${host}")
 
 `{{{名}}}` 同 Surge，用在旧式行与 Surge 段的行中，所在位置是参数的文本值。
 
-### <span class="concord-new-title">{${host}, ${enabled}}</span> {#script-argument-object}
+## <span class="concord-new-title">{${host}, ${enabled}}</span> {#script-argument-object}
 
 ```text
 cron "0 9 * * *" then script("daily.js", {${host}, ${enabled}})
@@ -103,7 +105,7 @@ cron "0 9 * * *" then script("daily.js", {${host}, ${enabled}})
 
 键是参数名，值保留声明类型，见[新式脚本](script.md#script-new)；`input`/`select` 没有缺省值且未填值时参数没有值，脚本参数对象中记为 `null`，`enable`、`timeout` 选项中无值参数的生效值见[新式脚本](script.md#script-new)的对应选项。
 
-### <span class="concord-new-title">argument=[{host},{enabled}]</span> {#argument-list}
+## <span class="concord-new-title">argument=[{host},{enabled}]</span> {#argument-list}
 
 ```text
 argument=[{host},{enabled}]
@@ -111,7 +113,7 @@ argument=[{host},{enabled}]
 
 参数按名对应，类型保留。
 
-### <span class="concord-new-title">argument={host,enabled}</span> {#argument-set}
+## <span class="concord-new-title">argument={host,enabled}</span> {#argument-set}
 
 ```text
 argument={host,enabled}

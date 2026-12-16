@@ -24,7 +24,7 @@ listeners:
 
 传输方式，必填，可选值 `TCP`/`UDP`。
 
-`port` 必填，支持端口范围写法。
+`port` 必填。
 
 ### users
 

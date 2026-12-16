@@ -10,7 +10,7 @@
 
 `global` 模式下，全部连接经 `GLOBAL` 选中的成员出站。面板也常用 `GLOBAL` 内的代理组顺序排序展示。
 
-也可在配置文件中自定义 `GLOBAL`，此时以自定义定义为准。建议写全当前配置的全部代理组（`GLOBAL` 本身除外），以免面板排序缺项。
+也可在配置文件中自定义 `GLOBAL`，此时以自定义定义为准。
 
 ## 内置出站
 
@@ -18,4 +18,4 @@
 
 `DIRECT`、`REJECT`、`REJECT-DROP`、`PASS`、`PASS-RULE`、`COMPATIBLE`，以及 REJECT 变体 `REJECT-NO-DROP`、`REJECT-TINYGIF`、`REJECT-IMG`、`REJECT-DICT`、`REJECT-ARRAY`、`REJECT-200`、`REJECT-VIDEO`。
 
-启用 `mesh.tailscale` 时还有 `TAILSCALE`。未启用时该名称不存在。
+启用 `mesh.tailscale` 时还有 `TAILSCALE`。

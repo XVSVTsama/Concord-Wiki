@@ -79,6 +79,8 @@ TLS 字段见[通用字段](./index.md#tls)。
 ### ss-option
 
 在 Trojan 之外再套一层 Shadowsocks。`enabled: true` 时开启，`password` 必填。
+#### ss-option.method
+
 `method` 可选值 `aes-128-gcm`、`aes-256-gcm`、`aes-128-ccm`、`aes-256-ccm`、`chacha20-ietf-poly1305`、`xchacha20-ietf-poly1305` 等，也可写 `AEAD_AES_128_GCM` 形式的名称。留空为 `aes-128-gcm`。
 
 ### ws-path / grpc-service-name
@@ -87,4 +89,4 @@ TLS 字段见[通用字段](./index.md#tls)。
 
 ### allow-insecure
 
-允许在没有 TLS 或其他安全封装时提供服务，默认 `false`。仅用于有 nginx、Caddy 等前置代理终结 TLS 的情况。
+允许在没有 TLS 或其他安全封装时提供服务，默认 `false`。

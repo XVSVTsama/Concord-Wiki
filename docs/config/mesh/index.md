@@ -9,9 +9,11 @@ description: "Concord Mesh：声明本机加入的组网网络，目前支持 Ta
 
 目前只有一种组网类型：
 
-| 类型 | 说明 | 页面 |
-|---|---|---|
-| `mesh.tailscale` | 以节点身份加入 Tailscale tailnet 或自建控制服务 | [Tailscale](tailscale.md) |
+## mesh.tailscale
+
+以节点身份加入 Tailscale tailnet 或自建控制服务
+
+[Tailscale](tailscale.md)
 
 ```{.yaml linenums="1"}
 mesh:

@@ -1,6 +1,6 @@
 # WireGuard
 
-## Simplified form
+## peer
 
 With only one peer, the simplified form can be used.
 
@@ -27,7 +27,7 @@ proxies:
   # dns: [ 1.1.1.1, 8.8.8.8 ] # effective only when remote-dns-resolve is true
   # enables AmneziaWG when present
   # amnezia-wg-option:
-  #   version: 2                                        # 3 means v3, anything else is the legacy version
+  #   version: 2
   #   jc: 5                                             # AmneziaWG v1.0+
   #   jmin: 500                                         # AmneziaWG v1.0+
   #   jmax: 501                                         # AmneziaWG v1.0+
@@ -48,13 +48,10 @@ proxies:
   #   j2: <c><b 0xf6ab><t><wt 1000>                     # AmneziaWG v1.5 only (removed in v2+)
   #   j3: <t><b 0xf6ab><c><r 10>                        # AmneziaWG v1.5 only (removed in v2+)
   #   itime: 60                                         # AmneziaWG v1.5 only (removed in v2+)
-  #   header-protection-key: >-                         # AmneziaWG v3+
-  #     MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=
-  #   random-trailers: true                             # AmneziaWG v3.1+, applies to handshake messages only
 
 ```
 
-## Full form
+## peers
 
 The full form can specify multiple peers.
 
@@ -97,8 +94,6 @@ IPv6 address used by this host on the WireGuard network.
 
 Base64-encoded WireGuard client private key.
 
-A usable public/private key pair can be generated with the command `wg genkey | tee privatekey | wg pubkey > publickey`.
-
 ### public-key
 
 Base64-encoded WireGuard server public key.
@@ -137,8 +132,7 @@ Periodically re-resolves the peer's `server` domain and updates the endpoint add
 
 ### amnezia-wg-option
 
-Setting this enables AmneziaWG obfuscation. For the fields, see the comments in the example above: `version`, `jc`/`jmin`/`jmax`, `s1`–`s4`, `h1`–`h4`, `i1`–`i5`, `j1`–`j3`, `itime`, `header-protection-key`, etc.
-
+Setting this enables AmneziaWG obfuscation. For the fields, see the comments in the example above: `version`, `jc`/`jmin`/`jmax`, `s1`–`s4`, `h1`–`h4`, `i1`–`i5`, `j1`–`j3`, `itime`, etc.
 
 ### remote-dns-resolve
 
@@ -150,40 +144,3 @@ DNS servers used for remote resolution (array of strings); effective when `remot
 
 Only plain UDP/TCP servers are accepted: a bare IP, IP:port, or a `udp://`/`tcp://` address.
 
-## Translating from a standard WireGuard configuration file
-
-Suppose there is a standard WireGuard configuration file like this:
-
-```ini
-[Interface]
-Address = <local-tunnel-IP>
-ListenPort = <local-listen-port>
-PrivateKey = <local-private-key>
-DNS = <DNS-to-use>
-MTU = <preset-MTU>
-
-[Peer]
-AllowedIPs = <forwarded-IP-ranges>
-Endpoint = <remote-address>:<remote-port>
-PublicKey = <remote-public-key>
-```
-
-The corresponding node configuration is:
-
-```{.yaml linenums="1"}
-- name: "wg"
-  type: wireguard
-  ip: <local-tunnel-IPv4>
-  ipv6: <local-tunnel-IPv6>  # delete if there is no IPv6 address
-  private-key: <local-private-key>
-  peers:
-    - server: <remote-address>
-      port: <remote-port>
-      public-key: <remote-public-key>
-      allowed-ips: ['0.0.0.0/0']     # split routing is handled by rules
-      # reserved: [1, 2, 3]        # fill in if needed
-  udp: true
-  mtu: <preset-MTU>               # set as needed; delete if unused
-  remote-dns-resolve: true    # set as needed; delete if unused
-  dns: <DNS-to-use>             # set as needed; delete if unused
-```

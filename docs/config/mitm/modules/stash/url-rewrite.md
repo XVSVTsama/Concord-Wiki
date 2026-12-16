@@ -10,7 +10,7 @@ http:
     - ^https://old\.example\.com/(.*)$ https://new.example.com/$1 header
 ```
 
-## <span class="concord-new-title">`<URL 正则> [<替换>] <类型>`</span> {#url-rewrite-form}
+## <span class="concord-new-title">`^http://example\.com/ https://example.com/ 302`</span> {#url-rewrite-form}
 
 三段都以空格分隔、本身不含空格；正则对完整 URL 做搜索匹配，只执行第一条命中的项，替换只换命中的那一段（未命中的前后部分保留）且可引用捕获组。
 

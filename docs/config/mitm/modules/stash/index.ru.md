@@ -30,11 +30,9 @@ rules:
   - DOMAIN-SUFFIX,ads.example.com,REJECT
 ```
 
-## <span class="concord-new-title">Форма вступления в силу</span> {#effective-form}
-
 Файл без строк заголовков разделов вступает в силу как переопределение Stash, когда его верхний уровень содержит один из `http`, `script-providers`, `cron`, `rules`, `tiles`, `dns`, `hosts`.
 
-## <span class="concord-new-field">Ключи верхнего уровня</span> {#top-level}
+## <span class="concord-new-field">`arguments` / `http` / `cron` / `rule-providers` / `script-providers` / `dns` / `hosts` / `rules`</span> {#top-level}
 
 ```yaml
 arguments:

@@ -2,7 +2,7 @@
 
 `sub-rules` defines named rule lists that can be referenced from the main rules with `SUB-RULE`.
 
-Keys are sub-rule names; values are lists of rule strings. The rule syntax is the same as in the main rules; see [routing rules](rules/index.md).
+Keys are sub-rule names; values are lists of rule strings. Правила те же, что и в основных правилах; see [routing rules](rules/index.md).
 
 ```{.yaml linenums="1"}
 sub-rules:
@@ -25,7 +25,7 @@ In the main rules, write `SUB-RULE,(condition),sub-rule-name`.
 
 When a connection satisfies the condition in parentheses, matching proceeds through the corresponding sub-rule list in order. The matched rule decides the outbound.
 
-Multiple conditions can be combined inside the parentheses, with the same syntax as logic rules.
+Multiple conditions can be combined inside the parentheses.
 
 A sub-rule can itself reference other sub-rules with `SUB-RULE`. Sub-rules must not reference each other cyclically; a cyclic reference causes an error when the configuration is loaded.
 

@@ -12,7 +12,7 @@ dns:
 
 Every key defaults to empty.
 
-## <span class="concord-new-title">Server forms</span> {#server-forms}
+## <span class="concord-new-title">`1.1.1.1` / `system` / `tls://dns.example.com`</span> {#server-forms}
 
 Server forms follow Surge `[General]`:
 
@@ -38,7 +38,7 @@ dns:
 
 `system` / `syslib` count as `system://`, and an `h3://` address counts as an `https` address with `#h3=true`.
 
-## <span class="concord-new-title">List order</span> {#list-order}
+## <span class="concord-new-title">`#!append` / `#!replace`</span> {#list-order}
 
 For the three list keys (`nameserver`, `default-nameserver`, `fake-ip-filter`), order against the profile's corresponding list is decided by a trailing comment marker on the key line, and order within the list is the written order:
 

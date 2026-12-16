@@ -1,7 +1,7 @@
 # Redirect
 
 Redirect transparent proxy inbound; proxies TCP traffic only.
-Works on Linux, Android and macOS. The system firewall must redirect traffic to this port; the original destination address is obtained by querying the system.
+Works on Linux, Android and macOS. the original destination address is obtained by querying the system.
 
 ```{.yaml linenums="1"}
 listeners:

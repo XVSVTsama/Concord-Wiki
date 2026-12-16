@@ -44,17 +44,13 @@ proxies:
 
 ## sni / servername
 
-服务器名称指示（SNI）。`vmess`、`vless` 使用 `servername`；`trojan`、`anytls`、`hysteria`、`hysteria2`、`tuic`、`http`、`gost-relay`、`naive` 使用 `sni`。`socks5` 不使用此字段。
+服务器名称指示（SNI）。`vmess`、`vless` 使用 `servername`；`trojan`、`anytls`、`hysteria`、`hysteria2`、`tuic`、`http`、`gost-relay`、`naive` 使用 `sni`。
 
 为空时使用 `server` 的地址。`masque`、`shadowquic` 的 `sni` 另有默认，见协议页。
 
 ## fingerprint
 
-服务端证书的 SHA256 指纹，固定校验服务端证书。可通过以下命令获取：
-
-```bash
-openssl x509 -noout -fingerprint -sha256 -inform pem -in yourcert.pem
-```
+服务端证书的 SHA256 指纹，固定校验服务端证书。
 
 !!! warning
 
@@ -66,9 +62,7 @@ openssl x509 -noout -fingerprint -sha256 -inform pem -in yourcert.pem
 
 应用层协议协商列表（字符串数组），按优先顺序排列。
 
-双方都支持 ALPN 时从列表中选定一个，无共同协议则连接失败。`http`、`socks5`、`gost-relay`、`naive` 节点不使用此字段。
-
-参阅 [Application-Layer Protocol Negotiation](https://en.wikipedia.org/wiki/Application-Layer_Protocol_Negotiation)
+双方都支持 ALPN 时从列表中选定一个，无共同协议则连接失败。
 
 ## skip-cert-verify
 
@@ -80,11 +74,11 @@ openssl x509 -noout -fingerprint -sha256 -inform pem -in yourcert.pem
 
 ## certificate
 
-客户端证书，PEM 文本或证书文件路径。与 `private-key` 同时填写时启用 mTLS。`naive` 不支持此字段。
+客户端证书，PEM 文本或证书文件路径。与 `private-key` 同时填写时启用 mTLS。
 
 ## private-key
 
-客户端私钥，PEM 文本或私钥文件路径。与 `certificate` 同时填写时启用 mTLS。`naive` 不支持此字段。
+客户端私钥，PEM 文本或私钥文件路径。与 `certificate` 同时填写时启用 mTLS。
 
 ## client-fingerprint
 
@@ -94,11 +88,7 @@ openssl x509 -noout -fingerprint -sha256 -inform pem -in yourcert.pem
 
 旧名称 `chrome_psk`、`chrome_psk_shuffle`、`chrome_padding_psk_shuffle`、`chrome_pq`、`chrome_pq_psk` 按 `chrome` 处理，`randomized` 按 `random` 处理。
 
-适用于 `vmess`、`vless`、`trojan`、`anytls`、`hysteria`、`hysteria2`、`tuic`、`gost-relay`，以及 `ss`、`snell` 的 `shadow-tls`/`jls` 插件握手。`http`、`socks5`、`naive` 节点不使用此字段（`naive` 固定使用 Chrome 指纹）。
-
-## reality-opts
-
-REALITY 配置。填写且 `public-key` 非空时启用 REALITY。适用于 `vmess`、`vless`、`trojan`；不能与 `ws`/`httpupgrade` 传输组合。
+适用于 `vmess`、`vless`、`trojan`、`anytls`、`hysteria`、`hysteria2`、`tuic`、`gost-relay`，以及 `ss`、`snell` 的 `shadow-tls`/`jls` 插件握手。`naive` 固定使用 Chrome 指纹。
 
 ### reality-opts.public-key
 

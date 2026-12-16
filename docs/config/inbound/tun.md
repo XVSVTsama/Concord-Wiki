@@ -51,7 +51,7 @@ TUN 网卡名称，默认由系统分配。macOS 只能使用 `utun` 加数字�
 
 ## auto-detect-interface
 
-自动选择流量出口接口，默认 `true`。多出口网卡同时连接的设备建议手动指定出口网卡。
+自动选择流量出口接口，默认 `true`。
 
 ## strict-route
 
@@ -77,7 +77,7 @@ DNS 劫持列表，默认 `[0.0.0.0:53]`。
 
 ## route-address
 
-启用 `auto-route` 时路由自定义网段而非默认路由。CIDR 列表，一般无需配置。
+启用 `auto-route` 时路由自定义网段而非默认路由。CIDR 列表。
 
 ## route-exclude-address
 

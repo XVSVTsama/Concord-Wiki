@@ -13,7 +13,6 @@ tunnels:
   proxy: proxy
 ```
 
-Each tunnel can be written in a single-line or a multi-line form. The two are equivalent.
 
 ## Single-line form
 
@@ -22,7 +21,6 @@ tunnels:
 - tcp/udp,127.0.0.1:6553,8.8.8.8:53,proxy
 ```
 
-The single-line order corresponds to `network`/`address`/`target`/`proxy` in the multi-line form. `proxy` may be omitted:
 
 ```{.yaml linenums="1"}
 tunnels:
@@ -45,7 +43,6 @@ The network types to listen on.
 
 Allowed values: `tcp/udp`; both may be given.
 
-In the single-line form they are joined with `/`, as in `tcp/udp`. In the multi-line form this is a list of strings.
 
 ### address
 

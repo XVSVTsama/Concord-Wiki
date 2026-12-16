@@ -1,5 +1,5 @@
 ---
-description: "Concord MITM 重写行：列表与执行、通用语法与头部条件。"
+description: "Concord MITM 重写行：url-rewrite、header-rewrite、body-rewrite、map-local、request-body-mock、$1 与 request-head/response-head。"
 ---
 
 # <span class="concord-new-title">重写行</span> <span class="concord-new-badge">✦ Concord 新增</span> {#rewrite}
@@ -8,15 +8,13 @@ description: "Concord MITM 重写行：列表与执行、通用语法与头部�
 ^https://ads\.example\.com/ reject-dict
 ```
 
-HTTPS 主机位于 [`hostname`](index.md#hostname)，设备信任 CA。明文 HTTP 不解密。
+HTTPS 主机位于 [`hostname`](hostname.md#hostname)，设备信任 CA。明文 HTTP 不解密。
 
-## <span class="concord-new-field">列表与执行</span> {#lists-and-execution}
-
-### <span class="concord-new-field">五个列表</span> {#five-lists}
+## <span class="concord-new-field">五个列表</span> {#five-lists}
 
 `url-rewrite`、`header-rewrite`、`body-rewrite`、`map-local`、`request-body-mock`
 
-### <span class="concord-new-field">空行与注释行</span> {#blank-and-comment-lines}
+## <span class="concord-new-field">空行与注释行</span> {#blank-and-comment-lines}
 
 ```text
 # comment
@@ -35,8 +33,6 @@ HTTPS 主机位于 [`hostname`](index.md#hostname)，设备信任 CA。明文 HT
 
 `header-rewrite`、`body-rewrite`。以上两类按列表顺序全部执行。后面的行看到前面改过的内容。
 
-## <span class="concord-new-field">通用语法</span> {#通用语法}
-
 ```text
 ^https://api\.example\.com/v1/ https://api.example.com/v2/ 307
 http-response ^https://api\.example\.com/ "a b" "c d"
@@ -47,7 +43,7 @@ http-request ^https://api\.example\.com/\d+ header-add X-Id "a\"b"
 
 URL 正则命中完整 URL 中的任一段时，该行即命中；`^` 将命中位置限定在开头。正则默认区分大小写。`(?i)` 表示不区分大小写。
 
-### <span class="concord-new-field">$1</span> {#ref-1}
+## <span class="concord-new-field">$1</span> {#ref-1}
 
 ```text
 ^https://old\.example\.com/(.*)$ https://new.example.com/$1 header
@@ -55,7 +51,7 @@ URL 正则命中完整 URL 中的任一段时，该行即命中；`^` 将命中�
 
 第 1 个捕获组；组未参与匹配时为空。
 
-### <span class="concord-new-field">$2</span> {#ref-2}
+## <span class="concord-new-field">$2</span> {#ref-2}
 
 ```text
 ^https://old\.example\.com/([^/]+)/(.*)$ https://new.example.com/$2 header
@@ -63,7 +59,7 @@ URL 正则命中完整 URL 中的任一段时，该行即命中；`^` 将命中�
 
 第 2 个捕获组；组未参与匹配时为空。
 
-### <span class="concord-new-field">${host}</span> {#ref-name}
+## <span class="concord-new-field">${host}</span> {#ref-name}
 
 ```text
 ^https://(?<host>[^.]+)\.example\.com/ https://example.com/${host} header
@@ -71,7 +67,7 @@ URL 正则命中完整 URL 中的任一段时，该行即命中；`^` 将命中�
 
 命名捕获组 `(?<host>…)` 的内容
 
-### <span class="concord-new-field">$&</span> {#ref-amp}
+## <span class="concord-new-field">$&</span> {#ref-amp}
 
 ```text
 ^https://api\.example\.com/.*$ https://new.example.com/$& header
@@ -79,7 +75,7 @@ URL 正则命中完整 URL 中的任一段时，该行即命中；`^` 将命中�
 
 整个命中文本。
 
-### <span class="concord-new-field">$0</span> {#ref-0}
+## <span class="concord-new-field">$0</span> {#ref-0}
 
 ```text
 ^https://api\.example\.com/.*$ https://new.example.com/$0 header
@@ -87,7 +83,7 @@ URL 正则命中完整 URL 中的任一段时，该行即命中；`^` 将命中�
 
 整个命中文本。
 
-### <span class="concord-new-field">$`</span> {#ref-backtick}
+## <span class="concord-new-field">$`</span> {#ref-backtick}
 
 ```text
 ^https://api\.example\.com/.*$ https://new.example.com/$` header
@@ -95,7 +91,7 @@ URL 正则命中完整 URL 中的任一段时，该行即命中；`^` 将命中�
 
 命中之前的文本
 
-### <span class="concord-new-field">$'</span> {#ref-quote}
+## <span class="concord-new-field">$'</span> {#ref-quote}
 
 ```text
 ^https://api\.example\.com/.*$ https://new.example.com/$' header
@@ -103,7 +99,7 @@ URL 正则命中完整 URL 中的任一段时，该行即命中；`^` 将命中�
 
 命中之后的文本
 
-### <span class="concord-new-field">$_</span> {#ref-underscore}
+## <span class="concord-new-field">$_</span> {#ref-underscore}
 
 ```text
 ^https://api\.example\.com/.*$ https://new.example.com/$_ header
@@ -111,7 +107,7 @@ URL 正则命中完整 URL 中的任一段时，该行即命中；`^` 将命中�
 
 整个被替换的文本
 
-### <span class="concord-new-field">$$</span> {#ref-dollar}
+## <span class="concord-new-field">$$</span> {#ref-dollar}
 
 ```text
 ^https://api\.example\.com/ https://new.example.com/$$ header
@@ -119,11 +115,9 @@ URL 正则命中完整 URL 中的任一段时，该行即命中；`^` 将命中�
 
 字面 `$`
 
-## <span class="concord-new-field">头部条件</span> {#头部条件}
-
 `header-rewrite`、`body-rewrite`、`map-local`、`request-body-mock`、HTTP 脚本`url-rewrite` 的对应形式为 `url-and-header`。
 
-### <span class="concord-new-field">request-head</span> {#request-head}
+## <span class="concord-new-field">request-head</span> {#request-head}
 
 ```text
 http-request ^https://api\.example\.com/ request-head "(?i)^X-App-Version: 2\." header-add X-Seen yes
@@ -131,7 +125,7 @@ http-request ^https://api\.example\.com/ request-head "(?i)^X-App-Version: 2\." 
 
 请求类与响应类规则均可带；按请求头文本判定。
 
-### <span class="concord-new-field">response-head</span> {#response-head}
+## <span class="concord-new-field">response-head</span> {#response-head}
 
 ```text
 http-response ^https://api\.example\.com/ response-head "^HTTP/1\.1 200" header-add X-Seen yes
@@ -139,7 +133,7 @@ http-response ^https://api\.example\.com/ response-head "^HTTP/1\.1 200" header-
 
 响应类规则可带；按响应头文本判定。
 
-### <span class="concord-new-field">两个条件同时出现</span> {#both-head-conditions}
+## <span class="concord-new-field">两个条件同时出现</span> {#both-head-conditions}
 
 ```text
 http-response ^https://api\.example\.com/ request-head "(?i)^X-App-Version: 2\." response-head "^HTTP/1\.1 200" header-add X-Seen yes
@@ -147,7 +141,7 @@ http-response ^https://api\.example\.com/ request-head "(?i)^X-App-Version: 2\."
 
 两个条件可同时出现，两者都命中时执行。每种条件至多出现一次，条件名不区分大小写。
 
-### <span class="concord-new-field">头部文本</span> {#head-text}
+## <span class="concord-new-field">头部文本</span> {#head-text}
 
 ```text
 GET /api/list?page=1 HTTP/1.1
@@ -158,7 +152,7 @@ Content-Type: application/json
 
 行尾 CRLF，末尾一个空行。
 
-#### <span class="concord-new-field">请求行</span> {#head-text-request-line}
+### <span class="concord-new-field">请求行</span> {#head-text-request-line}
 
 ```text
 GET /api/list?page=1 HTTP/1.1
@@ -167,13 +161,13 @@ Host: api.example.com
 
 请求行只含方法、路径与版本，不含主机。主机在紧随其后的 `Host:` 行。
 
-#### <span class="concord-new-field">状态行</span> {#head-text-status-line}
+### <span class="concord-new-field">状态行</span> {#head-text-status-line}
 
 ```text
 HTTP/1.1 404 Not Found
 ```
 
-#### <span class="concord-new-field">头部名形式</span> {#head-text-header-names}
+### <span class="concord-new-field">头部名形式</span> {#head-text-header-names}
 
 ```text
 Content-Type: application/json
@@ -181,6 +175,6 @@ Content-Type: application/json
 
 头部名呈首字母大写形式。
 
-### <span class="concord-new-field">判定时刻</span> {#head-condition-timing}
+## <span class="concord-new-field">判定时刻</span> {#head-condition-timing}
 
 同一阶段内，各行的头部条件均按该阶段开始时的头部判定。该阶段内先执行的重写不改变后续行头部条件所依据的头部。

@@ -10,7 +10,7 @@ http:
     - ^https://old\.example\.com/(.*)$ https://new.example.com/$1 header
 ```
 
-## <span class="concord-new-title">`<регулярное выражение URL> [<замена>] <тип>`</span> {#url-rewrite-form}
+## <span class="concord-new-title">`^http://example\.com/ https://example.com/ 302`</span> {#url-rewrite-form}
 
 Три части разделяются пробелами и сами пробелов не содержат; регулярное выражение ищет совпадение по полному URL, выполняется только первый совпавший элемент, а замена заменяет только совпавший участок (несовпавшие начало и конец сохраняются) и может ссылаться на группы захвата.
 

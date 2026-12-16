@@ -6,7 +6,13 @@
 concord run -c config.yaml
 ```
 
-`run` loads the configuration and opens the listeners declared in it: `mixed-port`, `port`, `socks-port`, `redir-port`, `tproxy-port`, `tun`, `listeners`, `tunnels`, `ss-config`, `vmess-config`. Logs are written to standard error according to `log-level`. Ctrl-C or SIGTERM stops it. `-f` is equivalent to `-c`.
+`run` loads the configuration and opens the listeners declared in it: `mixed-port`, `port`, `socks-port`, `redir-port`, `tproxy-port`, `tun`, `listeners`, `tunnels`, `ss-config`, `vmess-config`.
+
+Logs are written to standard error according to `log-level`.
+
+Ctrl-C or SIGTERM stops it. `-f` is equivalent to `-c`.
+
+### Options
 
 | Option | Description |
 |---|---|
@@ -17,6 +23,8 @@ concord run -c config.yaml
 | `--memory-safety-margin <bytes>` | Safety margin for the watchdog, in bytes |
 | `--memory-report-only` | Watchdog reports only, without closing connections |
 | `-h`, `--help` | Show options |
+
+### `tun`
 
 TUN requires the permission the platform demands to create a device and modify routes.
 
@@ -44,7 +52,25 @@ rules:
   - MATCH,DIRECT
 ```
 
-`listen` listens on all addresses by default, and `allow-lan` does not narrow the listen range of a named listener. `certificate`, `private-key`, and `ech-key` accept inline PEM or a path inside the home directory; files are watched and reloaded automatically when they change, and paths that leave the home directory or go through a symbolic link are rejected. In rules, `IN-NAME` matches a connection's listener and `IN-USER` matches its user; a listener's `proxy` or `rule` sends its connections to the specified node or sub-rule. If binding a port fails, it is logged and retried on the next reload, while the other ports keep serving. Ports below 1024 require platform permission, on Linux `CAP_NET_BIND_SERVICE`. For the server types and fields, see [Inbound](../config/inbound/index.md).
+### `listen` and `allow-lan`
+
+`listen` listens on all addresses by default, and `allow-lan` does not narrow the listen range of a named listener.
+
+### `certificate`, `private-key`, `ech-key`
+
+The three accept inline PEM or a path inside the home directory; files are watched and reloaded automatically when they change, and paths that leave the home directory or go through a symbolic link are rejected.
+
+### `IN-NAME`, `IN-USER`, `proxy`, `rule`
+
+In rules, `IN-NAME` matches a connection's listener and `IN-USER` matches its user; a listener's `proxy` or `rule` sends its connections to the specified node or sub-rule.
+
+### Port binding
+
+If binding a port fails, it is logged and retried on the next reload, while the other ports keep serving.
+
+Ports below 1024 require platform permission, on Linux `CAP_NET_BIND_SERVICE`.
+
+For the server types and fields, see [Inbound](../config/inbound/index.md).
 
 ## Validate the configuration
 
@@ -54,19 +80,27 @@ Validate only, without running; warnings are output as JSON:
 concord -t -c config.yaml
 ```
 
-The output looks like `{"warnings": [{"level", "code", "path", "message"}]}`. A `level` of `warning` means the item changes behaviour; `info` means other notices. If the configuration cannot be loaded, it outputs `{"error": "..."}` and exits with status code 1. Add `--android` to validate the way the Android build loads it.
+The output looks like `{"warnings": [{"level", "code", "path", "message"}]}`.
 
-Nodes that cannot be built or are unsupported are set aside individually with a structured warning, and the rest of the configuration loads as usual; warnings can be viewed with this command.
+A `level` of `warning` means the item changes behaviour; `info` means other notices.
+
+If the configuration cannot be loaded, it outputs `{"error": "..."}` and exits with status code 1.
+
+`--android` validates the way the Android build loads it.
+
+Nodes that cannot be built or are unsupported are set aside individually with a structured warning, and the rest of the configuration loads as usual.
 
 ## Reload
 
-On macOS and Linux, SIGHUP re-reads the configuration. If the new configuration fails validation, the previous configuration continues to be used and the error is logged.
+On macOS and Linux, SIGHUP re-reads the configuration.
+
+If the new configuration fails validation, the previous configuration continues to be used and the error is logged.
 
 ## Home directory
 
 The home directory (`-d`, default `~/.config/concord`) holds:
 
-- `config.yaml`: the working copy of the configuration, replaced on every start and reload by the file specified with `-c`. Edit the `-c` file itself, not the working copy;
+- `config.yaml`: the working copy of the configuration, replaced on every start and reload by the file specified with `-c`;
 - proxy provider and rule provider caches;
 - Geo data.
 

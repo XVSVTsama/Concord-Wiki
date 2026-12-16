@@ -10,7 +10,7 @@ http:
     - ^https://old\.example\.com/(.*)$ https://new.example.com/$1 header
 ```
 
-## <span class="concord-new-title">`<URL regex> [<replacement>] <type>`</span> {#url-rewrite-form}
+## <span class="concord-new-title">`^http://example\.com/ https://example.com/ 302`</span> {#url-rewrite-form}
 
 The three parts are space-separated and contain no spaces themselves; the regex search-matches the full URL, only the first matching item runs, and the replacement replaces only the matched span (the unmatched head and tail stay) and may reference capture groups.
 

@@ -40,23 +40,53 @@ listeners:
 См. [Общие поля Listener](./listeners/index.md).
 
 !!! warning
-    `listen: 0.0.0.0` прослушивает все сетевые интерфейсы. Входящие подключения без TLS, такие как HTTP, SOCKS и Mixed, не следует открывать напрямую в публичную сеть.
+    `listen: 0.0.0.0` прослушивает все сетевые интерфейсы.
 
 ## Типы Listener {#listener-types}
 
-| Назначение | Типы |
-|---|---|
-| Прикладной прокси | [HTTP](./listeners/http.md), [SOCKS](./listeners/socks.md), [Mixed](./listeners/mixed.md) |
-| Прозрачный прокси | [Redirect](./listeners/redirect.md), [TProxy](./listeners/tproxy.md) |
-| Проброс портов | [Tunnel](./listeners/tunnel.md) |
-| Серверная сторона зашифрованного прокси | [Shadowsocks](./listeners/ss.md), [VMess](./listeners/vmess.md), [VLESS](./listeners/vless.md), [Trojan](./listeners/trojan.md), [AnyTLS](./listeners/anytls.md), [Snell](./listeners/snell.md), [Mieru](./listeners/mieru.md) |
-| Серверная сторона QUIC / UDP | [TUIC v4](./listeners/tuic-v4.md), [TUIC v5](./listeners/tuic-v5.md), [Hysteria2](./listeners/hysteria2.md), [Hysteria2 Realm](./listeners/hysteria2-realm.md), [ShadowQUIC](./listeners/shadowquic.md) |
+### [HTTP](./listeners/http.md)
 
-Верхнеуровневый `tunnels` — альтернативная запись проброса портов; см. [Tunnel](../tunnels.md).
+### [SOCKS](./listeners/socks.md)
+
+### [Mixed](./listeners/mixed.md)
+
+### [Redirect](./listeners/redirect.md)
+
+### [TProxy](./listeners/tproxy.md)
+
+### [Tunnel](./listeners/tunnel.md)
+
+### [Shadowsocks](./listeners/ss.md)
+
+### [VMess](./listeners/vmess.md)
+
+### [VLESS](./listeners/vless.md)
+
+### [Trojan](./listeners/trojan.md)
+
+### [AnyTLS](./listeners/anytls.md)
+
+### [Snell](./listeners/snell.md)
+
+### [Mieru](./listeners/mieru.md)
+
+### [TUIC v4](./listeners/tuic-v4.md)
+
+### [TUIC v5](./listeners/tuic-v5.md)
+
+### [Hysteria2](./listeners/hysteria2.md)
+
+### [Hysteria2 Realm](./listeners/hysteria2-realm.md)
+
+### [ShadowQUIC](./listeners/shadowquic.md)
+
+Верхнеуровневый `tunnels` — проброс портов; см. [Tunnel](../tunnels.md).
 
 ## Быстрые варианты {#shortcuts}
 
 `ss-config`, `vmess-config` и `tuic-server` быстро создают соответствующие входящие подключения; входящий трафик обрабатывается согласно настроенному `mode`, как и для других входящих подключений.
+
+### ss-config / vmess-config
 
 `ss-config` и `vmess-config` используют формат `scheme://пользователь:ключ@адрес-прослушивания:порт`. Можно указать несколько адресов прослушивания через запятую.
 
@@ -84,11 +114,10 @@ tuic-server:
     - h3
   max-udp-relay-packet-size: 1500
 ```
+### tuic-server
+
 
 У `tuic-server` дополнительно есть `enable` и `listen`; остальные поля такие же, как в [TUIC v4](./listeners/tuic-v4.md) / [TUIC v5](./listeners/tuic-v5.md).
-Однако у него нет `client-auth-type`, `client-auth-cert`, `bbr-profile` и `mux-option`.
 
 Не открывается, если `enable` равен `false` или не указан.
 
-!!! note
-    Быстрые варианты подходят для простых сценариев. Используйте `listeners`, когда нужны дополнительные параметры протокола или отдельная маршрутизация.

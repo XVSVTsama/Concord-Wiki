@@ -9,4 +9,14 @@
 ^https://cdn\.example\.com/lib\.js data=https://cdn.test/lib.js
 ```
 
-Parameters: `data-type`, `data`, `status-code`, `header`; an omitted `data-type` means `file` and an omitted `status-code` means 200, and for file data a URL `data` takes its content from that URL fetched in the background while a relative-path `data` is the corresponding file in `attachments`; lines enter the configuration `mitm.map-local` after the configuration's own lines (modules in module order, lines in line order, the list unchanged when this section is omitted), only the first matching line runs, and the request is not sent upstream.
+Parameters: `data-type`, `data`, `status-code`, `header`.
+
+An omitted `data-type` means `file`; an omitted `status-code` means 200.
+
+For file data, a URL `data` takes its content from that URL fetched in the background; a relative-path `data` is the corresponding file in `attachments`.
+
+Lines enter the configuration `mitm.map-local` after the configuration's own lines.
+
+Modules in module order, lines in line order; the list is unchanged when this section is omitted.
+
+Only the first matching line runs, and the request is not sent upstream.

@@ -10,7 +10,7 @@
 
 In `global` mode, all connections go out through the member selected in `GLOBAL`. Dashboards also commonly use the order of proxy groups within `GLOBAL` to sort their display.
 
-`GLOBAL` can also be defined manually in the configuration file, in which case the manual definition takes precedence. It is recommended to list all proxy groups in the current configuration (except `GLOBAL` itself) so that dashboard sorting has no missing entries.
+`GLOBAL` can also be defined manually in the configuration file, in which case the manual definition takes precedence.
 
 ## Built-in Outbounds
 

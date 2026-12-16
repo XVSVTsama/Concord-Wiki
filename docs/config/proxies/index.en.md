@@ -38,32 +38,101 @@ proxies:
 
 ## Node Types {#节点类型}
 
-| `type` | Description |
-|---|---|
-| `direct` | [Direct connection](./direct.md) |
-| `reject` | Reject the connection; see [Built-in Outbounds](./built-in.md) |
-| `dns` | [DNS outbound](./dns.md) |
-| `rematch` | [Re-match rules](./rematch.md) |
-| `ss` | [Shadowsocks](./ss.md) |
-| `ssr` | [ShadowsocksR](./ssr.md) |
-| `vmess` | [VMess](./vmess.md) |
-| `vless` | [VLESS](./vless.md) |
-| `trojan` | [Trojan](./trojan.md) |
-| `anytls` | [AnyTLS](./anytls.md) |
-| `snell` | [Snell](./snell.md) |
-| `mieru` | [mieru](./mieru.md) |
-| `hysteria` | [Hysteria](./hysteria.md) |
-| `hysteria2` | [Hysteria2](./hysteria2.md) |
-| `tuic` | [TUIC](./tuic.md) |
-| `shadowquic` | [ShadowQUIC](./shadowquic.md) |
-| `wireguard` | [WireGuard](./wg.md) |
-| `masque` | [MASQUE](./masque.md) |
-| `openvpn` | [OpenVPN](./openvpn.md) |
-| `ssh` | [SSH](./ssh.md) |
-| `socks5` | [SOCKS5](./socks.md) |
-| `http` | [HTTP](./http.md) |
-| `naive` | [NaiveProxy](./naive.md) |
-| `gost-relay` | [Gost relay](./gost-relay.md) |
+### `direct`
+
+[Direct connection](./direct.md)
+
+### `reject`
+
+Reject the connection; see [Built-in Outbounds](./built-in.md)
+
+### `dns`
+
+[DNS outbound](./dns.md)
+
+### `rematch`
+
+[Re-match rules](./rematch.md)
+
+### `ss`
+
+[Shadowsocks](./ss.md)
+
+### `ssr`
+
+[ShadowsocksR](./ssr.md)
+
+### `vmess`
+
+[VMess](./vmess.md)
+
+### `vless`
+
+[VLESS](./vless.md)
+
+### `trojan`
+
+[Trojan](./trojan.md)
+
+### `anytls`
+
+[AnyTLS](./anytls.md)
+
+### `snell`
+
+[Snell](./snell.md)
+
+### `mieru`
+
+[mieru](./mieru.md)
+
+### `hysteria`
+
+[Hysteria](./hysteria.md)
+
+### `hysteria2`
+
+[Hysteria2](./hysteria2.md)
+
+### `tuic`
+
+[TUIC](./tuic.md)
+
+### `shadowquic`
+
+[ShadowQUIC](./shadowquic.md)
+
+### `wireguard`
+
+[WireGuard](./wg.md)
+
+### `masque`
+
+[MASQUE](./masque.md)
+
+### `openvpn`
+
+[OpenVPN](./openvpn.md)
+
+### `ssh`
+
+[SSH](./ssh.md)
+
+### `socks5`
+
+[SOCKS5](./socks.md)
+
+### `http`
+
+[HTTP](./http.md)
+
+### `naive`
+
+[NaiveProxy](./naive.md)
+
+### `gost-relay`
+
+[Gost relay](./gost-relay.md)
 
 For TLS-related fields, see [TLS Configuration](./tls.md); for the `network` transport layer fields, see [Transport Layer Configuration](./transport.md).
 
@@ -73,7 +142,7 @@ Required. The proxy name; it must be unique.
 
 ## type
 
-Required. The proxy node type; see the table above for the values.
+Required. The proxy node type; see above for the values.
 
 ## server
 
@@ -104,7 +173,7 @@ Whether UDP is allowed through the proxy. Disabled by default.
 
 UDP is enabled by default for `direct`, `hysteria`, `hysteria2`, `tuic`, `shadowquic`, and `openvpn`, so there is no need to set it.
 
-`http` and `ssh` support TCP only.
+
 
 ## interface-name
 
@@ -116,7 +185,7 @@ The routing mark attached when the node initiates a connection.
 
 ## tfo
 
-Enables TCP Fast Open. Applies to TCP connections only; disabled by default. Setting it has no effect on Windows.
+Enables TCP Fast Open. Applies to TCP connections only; disabled by default.
 
 ## mptcp
 

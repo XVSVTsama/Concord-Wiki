@@ -235,7 +235,7 @@ proxy-providers:
 # ===== Proxy groups (common fields; type-specific fields are on each group page) =====
 proxy-groups:
   - name: Proxy           # Name, required
-    type: select        # select/url-test/fallback/load-balance/smart/relay
+    type: select        # select/url-test/fallback/load-balance/smart
     proxies: [Auto, node1, DIRECT] # Members: nodes, groups, built-in outbounds
     use: [subscription]          # Include all nodes from a provider
     # use-position: 0   # Insertion position for use members
@@ -361,6 +361,6 @@ mesh:
 
 ## Notes
 
-- Replace placeholder values (`example.com`, the subscription URL, username and password, secrets) with your own; single quotes are recommended for password and secret values, see [Configuration syntax](syntax.md#strings).
+- Replace placeholder values (`example.com`, the subscription URL, username and password, secrets) with your own.
 - Sections you do not need can simply be deleted whole; adjust the groups and rules that referenced them accordingly. For field details see the pages under [Configuration](../config/index.md).
-- When validating, check each `warning` one by one, see [Configuration syntax](syntax.md#validation); if something goes wrong, check the [FAQ](../startup/faq.md) first.
+- See the [FAQ](../startup/faq.md).

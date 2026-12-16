@@ -235,7 +235,7 @@ proxy-providers:
 # ===== 策略组（通用字段，各类型专属见各组页）=====
 proxy-groups:
   - name: 代理           # 名称，必填
-    type: select        # select/url-test/fallback/load-balance/smart/relay
+    type: select        # select/url-test/fallback/load-balance/smart
     proxies: [自动, 节点1, DIRECT] # 成员：节点、组、预置出站
     use: [订阅]          # 引入集合的全部节点
     # use-position: 0   # use 成员插入位置
@@ -361,6 +361,6 @@ mesh:
 
 ## 说明
 
-- 占位值（`example.com`、订阅地址、用户名密码、密钥）换成自己的；密码与密钥类值建议加单引号，见[配置语法](syntax.md#strings)。
+- 占位值（`example.com`、订阅地址、用户名密码、密钥）换成自己的。
 - 不需要的段整段删除即可，删除后引用它的组与规则一并调整。字段细节见[配置](../config/index.md)各页。
-- 校验时逐条确认 `warning`，见[配置语法](syntax.md#validation)；出问题先查[常见问题](../startup/faq.md)。
+- 常见问题见[常见问题](../startup/faq.md)。

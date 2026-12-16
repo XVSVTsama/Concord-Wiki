@@ -2,7 +2,7 @@
 hide:
   - navigation
   - toc
-description: "Concord 内核非官方文档：安装、配置语法与完整配置参考，涵盖入站、出站、代理组、DNS、规则、MITM、Mesh 与 API。"
+description: "Concord 内核非官方文档：安装与完整配置参考，涵盖入站、出站、代理组、DNS、规则、MITM、Mesh 与 API。"
 ---
 
 # Concord 非官方文档
@@ -14,7 +14,7 @@ description: "Concord 内核非官方文档：安装、配置语法与完整配�
 
 ## 如何阅读本站 {#how-to-read}
 
-本站以 [Meta-Docs](https://github.com/MetaCubeX/Meta-Docs) 的 mihomo 配置文档为基础，经 Concord 源码核对改写，并加入 Concord 自有内容。带 <span class="concord-new-badge">✦ Concord 新增</span> 徽章、标题为紫色的页面或章节，是 Concord 相对 mihomo 全新增加的重要内容（如 MITM、JSON-RPC API、内存看门狗）；带 <span class="concord-new-badge">✦ Concord 架构</span> 徽章的，是 mihomo 有对应概念、但 Concord 架构性重做的内容（如 Mesh）；带 <span class="concord-new-badge">✦ Concord 引入</span> 徽章的，是既有概念、协议或策略名被 Concord 引入、mihomo 没有的内容（如 NaiveProxy 协议、smart 代理组、REJECT 变体）；小的新增字段与行为变动不标记。紫色的字段标题表示该字段为 Concord 独有，或其语义（含架构性语义变化）、实际行为与 mihomo 对应字段有足够差异；与某个通用字段语义相同的字段，颜色随该通用字段——通用字段为紫色时同样标紫，为全局色时保持全局色。
+本站以 [Meta-Docs](https://github.com/MetaCubeX/Meta-Docs) 的 mihomo 配置文档为基础，经 Concord 源码核对改写，并加入 Concord 自有内容。带 <span class="concord-new-badge">✦ Concord 新增</span> 徽章、标题为紫色的页面或章节，是 Concord 相对 mihomo 全新增加的重要内容（如 MITM、JSON-RPC API、内存看门狗）；带 <span class="concord-new-badge">✦ Concord 架构</span> 徽章的，是 mihomo 有对应概念、但 Concord 架构性重做的内容（如 Mesh）；带 <span class="concord-new-badge">✦ Concord 引入</span> 徽章的，是既有概念、协议或策略名被 Concord 引入、mihomo 没有的内容（如 NaiveProxy 协议、smart 代理组、REJECT 变体）；徽章只标大项。紫色标题（含架构、引入类页面的标题）表示该字段为 Concord 独有，或其语义（含架构性语义变化）、实际行为与 mihomo 对应字段有足够差异；与某个通用字段语义相同的字段，颜色随该通用字段——通用字段为紫色时同样标紫，为全局色时保持全局色。
 
 Concord 是用 Rust 编写的代理内核。
 
@@ -34,7 +34,7 @@ Concord 是用 Rust 编写的代理内核。
 - **内置 TUN**：原生 Rust 用户态 TCP/IP 栈，支持 CUBIC、Reno、BBR。支持 macOS、Linux、Windows 与 Android。
 
     另有 mixed、HTTP、SOCKS、redirect 与 TProxy 监听。详见 [入站](config/inbound/index.md)。
-- **控制与嵌入 API**：JSON-RPC 2.0（含实时流），以及供 metacubexd、zashboard、yacd 等面板使用的 Clash REST API。详见 [API](api.md)。
+- **控制与嵌入 API**：JSON-RPC 2.0（含实时流），以及供 metacubexd、zashboard、yacd 等面板使用的 Clash REST API。详见 [API](api/index.md)。
 
 性能数据与测法见官方 [performance 文档](https://github.com/concord-net/concord/blob/main/docs/performance.md)。
 
@@ -117,7 +117,7 @@ concord -t -c config.yaml
 
     ---
 
-    全局、DNS、入站、出站代理、代理组与路由规则的字段说明；手册含配置语法与完整示例。
+    全局、DNS、入站、出站代理、代理组与路由规则的字段说明；手册含完整示例。
 
     [:octicons-arrow-right-24: 查看配置](config/index.md) · [完整示例](handbook/example.md)
 
@@ -143,7 +143,7 @@ concord -t -c config.yaml
 
     JSON-RPC 2.0 与 Clash REST API，驱动配置、连接、流量与日志。
 
-    [:octicons-arrow-right-24: 查看 API](api.md)
+    [:octicons-arrow-right-24: 查看 API](api/index.md)
 
 -   :material-book-open-variant:{ .lg .middle } __如何阅读本站__
 

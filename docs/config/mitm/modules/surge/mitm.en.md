@@ -16,7 +16,7 @@ hostname = %INSERT% api.example.com
 hostname = %APPEND% cdn?.example.com, api.example.com:8443
 ```
 
-A host list (host syntax as in the configuration's `hostname`, [MITM](../../index.md#hostname-语法)), entries entering the configuration `mitm.hostname` at the position their leading marker decides, lines with the same marker ordered by module and line order, this key's entries also deciding the host scope of `skip-server-cert-verify`.
+A host list (host syntax as in the configuration's `hostname`, [MITM](../../hostname.md#hostname-语法)), entries entering the configuration `mitm.hostname` at the position their leading marker decides, lines with the same marker ordered by module and line order, this key's entries also deciding the host scope of `skip-server-cert-verify`.
 
 ### <span class="concord-new-title">%INSERT%</span> {#insert}
 
@@ -53,14 +53,20 @@ h2 = true
 
 A value of `true` (case-insensitive, the same result whichever module writes `h2 = true`) turns on `mitm.h2` in the merged result and offers HTTP/2 to clients, any other value or omission leaving the configuration `mitm.h2` unchanged; it is independent of `hostname` and neither adds nor removes hosts to decrypt.
 
-## <span class="concord-new-title">skip-server-cert-verify</span> {#skip-server-cert-verify}
+## skip-server-cert-verify {#skip-server-cert-verify}
 
 ```text
 hostname = %APPEND% *.example.com, -ads.example.com
 skip-server-cert-verify = true
 ```
 
-With a value of `true` (case-insensitive), hosts matched by this module's [`hostname`](#hostname) entries other than exclusion entries and `*` entries skip upstream server certificate verification, those hosts entering the configuration `mitm.skip-server-cert-verify-hostname` after the corresponding configuration list; any other value or omission adds no such hosts, the scope covers only this module's `hostname` entries, and the configuration `mitm.skip-server-cert-verify` itself is unchanged.
+With a value of `true` (case-insensitive), hosts matched by this module's [`hostname`](#hostname) entries other than exclusion entries and `*` entries skip upstream server certificate verification.
+
+Those hosts enter the configuration `mitm.skip-server-cert-verify-hostname` after the corresponding configuration list.
+
+Any other value or omission adds no such hosts.
+
+The scope covers only this module's `hostname` entries, and the configuration `mitm.skip-server-cert-verify` itself is unchanged.
 
 ## <span class="concord-new-title">client-source-address</span> {#client-source-address}
 

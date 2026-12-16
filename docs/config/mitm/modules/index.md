@@ -24,9 +24,7 @@ mitm:
 
 `mitm.modules` 列出模块。Concord 读取 Surge、Loon、Quantumult X 与 Stash 四种格式的模块。`path` 与 `text` 二选一。
 
-## <span class="concord-new-title">四种格式</span> {#formats}
-
-### <span class="concord-new-field">Surge</span> {#format-surge}
+## <span class="concord-new-field">Surge</span> {#format-surge}
 
 ```text
 #!name=example
@@ -36,7 +34,7 @@ hostname = %APPEND% *.example.com
 
 `.sgmodule`，段式文本，`#!arguments` 声明参数。[Surge 模块](surge/index.md)
 
-### <span class="concord-new-field">Loon</span> {#format-loon}
+## <span class="concord-new-field">Loon</span> {#format-loon}
 
 ```text
 [Rewrite]
@@ -44,7 +42,7 @@ hostname = %APPEND% *.example.com
 
 插件：Surge 段之外还有 `[Rewrite]`、`[Argument]` 与新式行。[Loon 插件](loon/index.md)
 
-### <span class="concord-new-field">Quantumult X</span> {#format-quantumult-x}
+## <span class="concord-new-field">Quantumult X</span> {#format-quantumult-x}
 
 ```text
 [rewrite_local]
@@ -52,13 +50,13 @@ hostname = %APPEND% *.example.com
 
 片段：裸行与 `[rewrite_local]` 等段。[Quantumult X 片段](quantumult-x/index.md)
 
-### <span class="concord-new-field">Stash</span> {#format-stash}
+## <span class="concord-new-field">Stash</span> {#format-stash}
 
 ```text
 http:
 ```
 
-`.stoverride`，YAML 覆写。[Stash 覆写](stash/index.md)。格式按内容识别，见[格式识别](#recognition)。
+`.stoverride`，YAML 覆写。[Stash 覆写](stash/index.md)。格式按内容识别，见[格式识别](recognition.md#recognition)。
 
 ## <span class="concord-new-field">name</span> {#name}
 
@@ -145,7 +143,7 @@ modules:
 
 ### <span class="concord-new-field">URL 引用</span> {#attachments-url-references}
 
-`http://`/`https://` URL 引用见[远程文件](#remote-files)。
+`http://`/`https://` URL 引用见[远程文件](merge-order.md#remote-files-ready)。
 
 ## <span class="concord-new-field">module-policy</span> {#module-policy}
 
@@ -176,317 +174,9 @@ mitm:
   module-language: zh-Hans
 ```
 
-`module-language` 写在 `mitm` 下，对全部模块起作用。字符串，默认为空。需求表达式的 `LANGUAGE` 变量取此值，见[需求表达式](#requirement)。
-
-## <span class="concord-new-field">格式识别</span> {#recognition}
-
-### <span class="concord-new-field">Stash</span> {#recognition-stash}
-
-没有形如 `[…]` 的行、能按 YAML 读，且顶层含以下任一键：`http`、`script-providers`、`cron`、`rules`、`tiles`、`dns`、`hosts`
-
-### <span class="concord-new-field">Loon</span> {#recognition-loon}
-
-出现以下任一段：`[Rewrite]`、`[Argument]`、`[Remote Rule]`、`[Plugin]`
-
-### <span class="concord-new-field">Quantumult X</span> {#recognition-quantumult-x}
-
-出现以下任一段：`[rewrite_local]`、`[filter_local]`、`[task_local]`、`[rewrite_remote]`、`[filter_remote]`、`[server_remote]`。或第一个段之前有可识别的 Quantumult X 裸行。
-
-### <span class="concord-new-field">Surge</span> {#recognition-surge}
-
-其余段式文本的缺省。
-
-### <span class="concord-new-field">跨格式的段</span> {#recognition-cross-format}
-
-Surge 的段在 Loon 插件里同样生效。`[MITM]` 在 Quantumult X 片段里同样生效。
-
-## <span class="concord-new-field">注释与 `#!` 键</span> {#meta}
-
-### <span class="concord-new-field">注释行</span> {#meta-comments}
-
-```text
-# …
-
-; …
-// …
-```
-
-### <span class="concord-new-field">#! 声明行</span> {#meta-declarations}
-
-### <span class="concord-new-field">#!name=example</span> {#meta-name}
-
-模块名。
-
-### <span class="concord-new-field">#!desc=example</span> {#meta-desc}
-
-说明。
-
-### <span class="concord-new-field">#!author=example</span> {#meta-author}
-
-作者。
-
-### <span class="concord-new-field">#!icon=https://example.com/icon.png</span> {#meta-icon}
-
-图标。
-
-### <span class="concord-new-field">#!homepage=https://example.com/</span> {#meta-homepage}
-
-主页。
-
-### <span class="concord-new-field">#!category=example</span> {#meta-category}
-
-分类。
-
-### <span class="concord-new-field">#!arguments-desc=example</span> {#meta-arguments-desc}
-
-参数说明。
-
-### <span class="concord-new-field">#!system=iOS</span> {#meta-system}
-
-适用系统
-
-### <span class="concord-new-field">#!tag=example</span> {#meta-tag}
-
-Loon 的分类，`#!category` 未给时作分类
-
-### <span class="concord-new-field">键的值</span> {#meta-values}
-
-这些键以首个非空值为其值。值中的 `\n` 为换行。
-
-## <span class="concord-new-field">需求表达式</span> {#requirement}
-
-```text
-#!requirement=SYSTEM == 'iOS' && CORE_VERSION >= 20
-```
-
-### <span class="concord-new-field">条件成立</span> {#requirement-true}
-
-条件成立时模块保留。
-
-### <span class="concord-new-field">条件不成立</span> {#requirement-false}
-
-条件不成立时，整个模块被跳过。
-
-### <span class="concord-new-field">&&</span> {#requirement-op-0}
-
-```text
-SYSTEM == 'iOS' && CORE_VERSION >= 20
-```
-
-### <span class="concord-new-field">AND</span> {#requirement-op-1}
-
-```text
-SYSTEM == 'iOS' AND CORE_VERSION >= 20
-```
-
-### <span class="concord-new-field">||</span> {#requirement-op-2}
-
-```text
-SYSTEM == 'iOS' || SYSTEM == 'macOS'
-```
-
-### <span class="concord-new-field">OR</span> {#requirement-op-3}
-
-```text
-SYSTEM == 'iOS' OR SYSTEM == 'macOS'
-```
-
-### <span class="concord-new-field">!</span> {#requirement-op-4}
-
-```text
-!(SYSTEM == 'iOS')
-```
-
-### <span class="concord-new-field">NOT</span> {#requirement-op-5}
-
-```text
-NOT (SYSTEM == 'iOS')
-```
-
-### <span class="concord-new-field">()</span> {#requirement-op-6}
-
-```text
-(SYSTEM == 'iOS')
-```
-
-### <span class="concord-new-field">=</span> {#requirement-op-7}
-
-```text
-SYSTEM = 'iOS'
-```
-
-### <span class="concord-new-field">==</span> {#requirement-op-8}
-
-```text
-SYSTEM == 'iOS'
-```
-
-### <span class="concord-new-field">!=</span> {#requirement-op-9}
-
-```text
-SYSTEM != 'iOS'
-```
-
-### <span class="concord-new-field">&lt;&gt;</span> {#requirement-op-10}
-
-```text
-SYSTEM <> 'iOS'
-```
-
-### <span class="concord-new-field">&gt;</span> {#requirement-op-11}
-
-```text
-CORE_VERSION > 20
-```
-
-### <span class="concord-new-field">&lt;</span> {#requirement-op-12}
-
-```text
-CORE_VERSION < 20
-```
-
-### <span class="concord-new-field">&gt;=</span> {#requirement-op-13}
-
-```text
-CORE_VERSION >= 20
-```
-
-### <span class="concord-new-field">=&gt;</span> {#requirement-op-14}
-
-```text
-CORE_VERSION => 20
-```
-
-### <span class="concord-new-field">&lt;=</span> {#requirement-op-15}
-
-```text
-CORE_VERSION <= 20
-```
-
-### <span class="concord-new-field">=&lt;</span> {#requirement-op-16}
-
-```text
-CORE_VERSION =< 20
-```
-
-### <span class="concord-new-field">BEGINSWITH</span> {#requirement-op-17}
-
-```text
-LANGUAGE BEGINSWITH 'zh'
-```
-
-### <span class="concord-new-field">CONTAINS</span> {#requirement-op-18}
-
-```text
-LANGUAGE CONTAINS 'Hans'
-```
-
-### <span class="concord-new-field">ENDSWITH</span> {#requirement-op-19}
-
-```text
-LANGUAGE ENDSWITH 'Hans'
-```
-
-### <span class="concord-new-field">LIKE</span> {#requirement-op-20}
-
-```text
-LANGUAGE LIKE 'zh*'
-```
-
-`*`、`?` 为通配。
-
-### <span class="concord-new-field">MATCHES</span> {#requirement-op-21}
-
-```text
-LANGUAGE MATCHES 'zh.*'
-```
-
-正则，整串匹配。
-
-### <span class="concord-new-field">SYSTEM</span> {#system}
-
-```text
-SYSTEM == 'iOS'
-```
-
-在以下系统上为相应系统名：macOS、iOS、tvOS其他系统上与这三个系统名的相等比较均不成立。
-
-### <span class="concord-new-field">LANGUAGE</span> {#language}
-
-```text
-LANGUAGE == 'zh-Hans'
-```
-
-`module-language` 的值
-
-### <span class="concord-new-field">CORE_VERSION</span> {#core-version}
-
-```text
-CORE_VERSION >= 20
-```
-
-参与数值比较，比较结果参与决定模块或行是否保留
-
-### <span class="concord-new-field">SYSTEM_VERSION</span> {#system-version}
-
-```text
-SYSTEM_VERSION == '17'
-```
-
-与非空字符串的相等比较均不成立
-
-### <span class="concord-new-field">DEVICE_MODEL</span> {#device-model}
-
-```text
-DEVICE_MODEL == 'example'
-```
-
-### <span class="concord-new-field">DEVICE_NAME</span> {#device-name}
-
-```text
-DEVICE_NAME == 'example'
-```
-
-### <span class="concord-new-field">单行需求</span> {#line-requirement}
-
-单行需求决定该行是否保留：条件成立时保留，条件不成立时跳过。
-
-#### <span class="concord-new-field">#!REQUIREMENT SYSTEM == 'iOS' hostname = %APPEND% *.example.com</span> {#line-requirement-0}
-
-```text
-#!REQUIREMENT SYSTEM == 'iOS' hostname = %APPEND% *.example.com
-```
-
-#### <span class="concord-new-field">hostname = %APPEND% *.example.com #!REQUIREMENT SYSTEM == 'iOS'</span> {#line-requirement-1}
-
-```text
-hostname = %APPEND% *.example.com #!REQUIREMENT SYSTEM == 'iOS'
-```
-
-也可写 ` //!REQUIREMENT SYSTEM == 'iOS'`
-
-#### <span class="concord-new-field">hostname = %APPEND% *.example.com #!IOS-ONLY</span> {#line-requirement-2}
-
-```text
-hostname = %APPEND% *.example.com #!IOS-ONLY
-hostname = %APPEND% *.example.com #!MACOS-ONLY
-hostname = %APPEND% *.example.com #!TVOS-ONLY
-```
-
-只在 iOS 保留；`#!MACOS-ONLY`、`#!TVOS-ONLY` 同理，系统标记也可写 `//!` 开头
-
-## <span class="concord-new-field">合并顺序</span> {#merge-order}
-
-合并结果中，模块之间按 `modules` 的顺序。模块规则排在配置自身规则之前；模块的规则集在合并结果中为规则提供者。`hostname` 的 `%INSERT%` 行跟在配置 `hostname` 之后、其他模块的追加行之前。`hostname` 的 `%APPEND%` 行与不带标记的行跟在配置 `hostname`与全部 `%INSERT%` 行之后。`hostname-disabled`、`client-source-address`、免校验主机跟在配置对应列表之后。重写行、Map Local、脚本行跟在配置自身行之后。`nameserver-policy`、`hosts` 条目同域名覆盖配置条目，模块间后者覆盖前者。DNS 列表（`nameserver` 等）排在配置列表之前、之后，或替换它，见各格式页。任一模块开启 `h2` 时，合并结果的 `h2` 开启。
-
-## <span class="concord-new-field">远程文件</span> {#remote-files}
-
-脚本、Map Local 文件、jq 文件
-
-### <span class="concord-new-field">就绪后</span> {#remote-files-ready}
-
-远程文件就绪后，引用它的行生效。
-
-### <span class="concord-new-field">MITM 关闭时</span> {#remote-files-mitm-off}
-
-MITM 关闭时不抓取远程文件。
+`module-language` 写在 `mitm` 下，对全部模块起作用。字符串，默认为空。需求表达式的 `LANGUAGE` 变量取此值，见[需求表达式](requirement.md#requirement)。
+
+- [`.sgmodule` / `[Rewrite]` / `[rewrite_local]` / `.stoverride`](recognition.md)
+- [`#!name` / `#!desc` / `#!author` / `#!icon` / `#!homepage` / `#!category` / `#!arguments-desc` / `#!system` / `#!tag`](meta.md)
+- [`#!requirement`](requirement.md)
+- [`modules`](merge-order.md)

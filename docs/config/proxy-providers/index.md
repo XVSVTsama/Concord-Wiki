@@ -59,7 +59,6 @@ proxy-providers:
 
 必须，`proxy-providers` 下的键名，如 `provider1`。不可重复，不可为 `default`。
 
-与带 `proxies` 成员的[代理组](../proxy-groups/index.md#name)同名时，配置加载失败。
 
 ## type
 
@@ -77,7 +76,7 @@ proxy-providers:
 
 `type: file` 时必须，文件路径。`type: http` 时可选，为下载内容的缓存路径，不填写时使用主目录下 `proxies/<url 的 MD5>`。
 
-路径须在主目录（启动参数 `-d` 指定）之内，不能经过符号链接。超出时配置加载失败，并指出集合与路径。
+路径须在主目录（启动参数 `-d` 指定）之内，不能经过符号链接。
 
 ## interval
 
@@ -103,9 +102,7 @@ proxy-providers:
 
 内容为 age 加密时填写解密私钥。加密内容为 [age-encryption.org/v1](https://age-encryption.org/v1) 的 ASCII armor 格式。
 
-私钥为 x25519 类型的 `AGE-SECRET-KEY-1...`，不支持后量子私钥 `AGE-SECRET-KEY-PQ-1...`。私钥格式不正确时配置加载失败。
-
-核心不会主动把公钥发送给服务器，需要时自行在 `header` 中设置 `X-Age-Public-Key`，或通过其他方式交给内容提供方。
+私钥为 x25519 类型的 `AGE-SECRET-KEY-1...`。
 
 ## health-check
 
@@ -117,7 +114,7 @@ proxy-providers:
 
 ### health-check.url
 
-健康检查地址，启用时填写。不填写时不进行定时测试。推荐使用以下地址之一：
+健康检查地址，启用时填写。不填写时不进行定时测试。
 
 === "Cloudflare"
     ```{.yaml linenums="1"}
@@ -163,35 +160,63 @@ proxy-providers:
 
 替换在添加 `additional-prefix` / `additional-suffix` 之前进行。
 
-### override.其余配置项
+### override.tfo
 
-以下字段直接写入每个节点，含义与节点同名字段相同：
+含义见 [tfo](../proxies/index.md#tfo)。
 
-* [tfo](../proxies/index.md#tfo)
-* [mptcp](../proxies/index.md#mptcp)
-* [udp](../proxies/index.md#udp)
-* [udp-over-tcp](../proxies/ss.md#udp-over-tcp)（Shadowsocks）
-* [up / down](../proxies/hysteria2.md#updown)（Hysteria / Hysteria2）
-* [skip-cert-verify](../proxies/tls.md#skip-cert-verify)
-* [name-cert-verify](../proxies/tls.md#name-cert-verify)
-* [dialer-proxy](../proxies/index.md#dialer-proxy)
-* [interface-name](../proxies/index.md#interface-name)
-* [routing-mark](../proxies/index.md#routing-mark)
-* [ip-version](../proxies/index.md#ip-version)
+### override.mptcp
+
+含义见 [mptcp](../proxies/index.md#mptcp)。
+
+### override.udp
+
+含义见 [udp](../proxies/index.md#udp)。
+
+### override.udp-over-tcp
+
+含义见 [udp-over-tcp](../proxies/ss.md#udp-over-tcp)（Shadowsocks）。
+
+### override.up/down
+
+含义见 [up / down](../proxies/hysteria2.md#updown)（Hysteria / Hysteria2）。
+
+### override.skip-cert-verify
+
+含义见 [skip-cert-verify](../proxies/tls.md#skip-cert-verify)。
+
+### override.name-cert-verify
+
+含义见 [name-cert-verify](../proxies/tls.md#name-cert-verify)。
+
+### override.dialer-proxy
+
+含义见 [dialer-proxy](../proxies/index.md#dialer-proxy)。
+
+### override.interface-name
+
+含义见 [interface-name](../proxies/index.md#interface-name)。
+
+### override.routing-mark
+
+含义见 [routing-mark](../proxies/index.md#routing-mark)。
+
+### override.ip-version
+
+含义见 [ip-version](../proxies/index.md#ip-version)。
 
 ## filter
 
-筛选名称满足关键词或[正则表达式](https://github.com/ziishaned/learn-regex/blob/master/translations/README-cn.md)的节点。可用 `` ` `` 分隔多个正则。
+筛选名称满足关键词或正则表达式的节点。可用 `` ` `` 分隔多个正则。
 
-节点按分段顺序分组输出，同一节点只出现一次。筛选后无节点剩余时集合加载失败。
+节点按分段顺序分组输出，同一节点只出现一次。
 
 ## exclude-filter
 
-排除名称满足关键词或正则表达式的节点，写法同 `filter`，可用 `` ` `` 分隔多个正则。
+排除名称满足关键词或正则表达式的节点，可用 `` ` `` 分隔多个正则。
 
 ## exclude-type
 
-按节点类型排除，不支持正则表达式，以 `|` 分隔多个类型。比较配置文件中的 `type` 值（如 `ss`、`vmess`），不区分大小写。
+按节点类型排除，以 `|` 分隔多个类型。比较配置文件中的 `type` 值（如 `ss`、`vmess`），不区分大小写。
 
 ## payload
 

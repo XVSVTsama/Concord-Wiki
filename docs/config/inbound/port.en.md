@@ -15,6 +15,8 @@ tproxy-port: 7894 # TProxy transparent proxy port, proxies TCP and UDP
 
 ## Listen Address and Access Control
 
+## allow-lan
+
 `allow-lan` defaults to `false`; the ports listen only on `127.0.0.1`.
 When set to `true`, they listen according to `bind-address`.
 
@@ -34,7 +36,7 @@ Both are CIDR lists. With `allow-lan: true`, they restrict which source addresse
 
 `allow-lan` applies only to the top-level ports; the listen address of [Listeners](./listeners/index.md) is determined by each one's `listen`.
 
-## User Authentication {#authentication}
+## authentication {#authentication}
 
 `authentication` is the global user authentication for the top-level ports: a list of `username:password`, empty by default (no authentication).
 `skip-auth-prefixes` is a list of source CIDRs exempt from authentication.

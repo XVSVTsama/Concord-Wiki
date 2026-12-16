@@ -21,7 +21,23 @@ clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=tru
 
 ## <span class="concord-new-title">段</span>
 
-段：`[General]`、`[Host]`、`[Rule]`、`[IP Rewrite]`、`[URL Rewrite]`、`[Header Rewrite]`、`[Body Rewrite]`、`[Map Local]`、`[MITM]`、`[Script]`、`[Ruleset <名称>]`；同段的其他格式别名键与本段键同样生效，Loon 的 `[Rewrite]`、`[Argument]`、`[Remote Rule]`、`[Plugin]` 与 Quantumult X 的 `[rewrite_local]` 等段内容同样生效（见 [Loon 插件](../loon/index.md)、[Quantumult X 片段](../quantumult-x/index.md)）；展示键、需求表达式与各段的最终位置顺序见[模块总览](../index.md)。
+- `[General]`
+- `[Host]`
+- `[Rule]`
+- `[IP Rewrite]`
+- `[URL Rewrite]`
+- `[Header Rewrite]`
+- `[Body Rewrite]`
+- `[Map Local]`
+- `[MITM]`
+- `[Script]`
+- `[Ruleset <名称>]`
+
+同段的其他格式别名键与本段键同样生效。
+
+Loon 的 `[Rewrite]`、`[Argument]`、`[Remote Rule]`、`[Plugin]` 与 Quantumult X 的 `[rewrite_local]` 等段内容同样生效（见 [Loon 插件](../loon/index.md)、[Quantumult X 片段](../quantumult-x/index.md)）。
+
+展示键、需求表达式与各段的最终位置顺序见[模块总览](../index.md)。
 
 ## <span class="concord-new-title">参数声明</span> {#arguments}
 

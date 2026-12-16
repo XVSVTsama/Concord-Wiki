@@ -10,6 +10,6 @@ rules:
 
 Правила стоят перед собственными правилами профиля и сопоставляются по порядку списка; среди политик `DIRECT` — напрямую, `REJECT` и подобные — отказ, остальные — имена исходящих из профиля.
 
-## <span class="concord-new-title">`RULE-SET,<имя>,<политика>`</span> {#rule-set}
+## <span class="concord-new-title">`RULE-SET,extra,DIRECT`</span> {#rule-set}
 
 Нагрузка — имя набора правил из [`rule-providers`](rule-providers.md#rule-providers); политика задаёт исходящий для соединений, совпавших с этим набором.

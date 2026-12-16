@@ -73,38 +73,108 @@ rules:
 - MATCH,DIRECT
 ```
 
-启动前可用 `concord -t -c config.yaml` 校验。带订阅、smart 组与注释开关的整份配置见[完整示例](../handbook/example.md)，语法要点见[配置语法](../handbook/syntax.md)。
+启动前可用 `concord -t -c config.yaml` 校验。带订阅、smart 组与注释开关的整份配置见[完整示例](../handbook/example.md)。
 
 无法构建的节点会被搁置，并列在输出的 JSON 警告中。其余部分照常加载。
 
 ## 顶层结构
 
-| 字段 | 说明 | 章节 |
-|---|---|---|
-| `mixed-port`、`port`、`socks-port`、`redir-port`、`tproxy-port` | 代理入站端口，`0` 表示关闭 | [入站](inbound/index.md) |
-| `allow-lan`、`bind-address`、`lan-allowed-ips`、`lan-disallowed-ips`、`authentication`、`skip-auth-prefixes` | 局域网访问与入站认证 | [全局配置](general.md) |
-| `mode`、`log-level`、`ipv6`、`find-process-mode` | 运行模式、日志与进程匹配 | [全局配置](general.md) |
-| `unified-delay`、`tcp-concurrent`、`keep-alive-idle`、`keep-alive-interval`、`disable-keep-alive` | 延迟测速、TCP 并发与 Keep Alive | [全局配置](general.md) |
-| `interface-name`、`routing-mark`、`global-ua` | 出站接口、路由标记与下载 UA | [全局配置](general.md) |
-| `external-controller`、`secret`、`external-controller-cors` | Clash REST API 监听与访问控制 | [全局配置](general.md)、[API](../api.md) |
-| `dns`、`hosts` | DNS 解析与静态主机映射 | [DNS](dns/index.md)、[hosts](dns/hosts.md) |
-| `tun` | TUN 入站 | [Tun](inbound/tun.md) |
-| `sniffer` | 域名嗅探 | [域名嗅探](sniff/index.md) |
-| `listeners`、`ss-config`、`vmess-config`、`tuic-server` | 协议服务端入站 | [入站](inbound/index.md) |
-| `tunnels` | 流量转发隧道 | [流量隧道](tunnels.md) |
-| `proxies` | 出站节点 | [出站代理](proxies/index.md) |
-| `proxy-providers` | 代理集合 | [代理集合](proxy-providers/index.md) |
-| `proxy-groups` | 策略组 | [代理组](proxy-groups/index.md) |
-| `rules`、`sub-rules` | 路由规则与子规则 | [路由规则](rules/index.md)、[子规则](sub-rule.md) |
-| `rule-providers` | 规则集合 | [规则集合](rule-providers/index.md) |
-| `geox-url`、`geo-auto-update`、`geo-update-interval` | Geo 数据下载与更新 | [全局配置](general.md) |
-| `profile` | 策略组选择与 fake-ip 映射的持久化 | [全局配置](general.md) |
-| `tls` | 自定义 CA 证书 | [全局配置](general.md) |
-| `mitm` | HTTPS 拦截与模块 | [MITM](mitm/index.md) |
-| `mesh` | Tailscale 组网 | [Mesh](mesh/index.md) |
-| `ntp` | NTP 时间同步 | [NTP](ntp/index.md) |
-| `experimental` | 实验性选项 | [实验性配置](experimental.md) |
-| `memory-watchdog`、`memory-limit`、`memory-safety-margin`、`memory-report-only` | 进程内存看门狗 | [全局配置](general.md) |
+### `mixed-port`、`port`、`socks-port`、`redir-port`、`tproxy-port`
+
+代理入站端口，`0` 表示关闭。[入站](inbound/index.md)
+
+### `allow-lan`、`bind-address`、`lan-allowed-ips`、`lan-disallowed-ips`、`authentication`、`skip-auth-prefixes`
+
+局域网访问与入站认证。[全局配置](general.md)
+
+### `mode`、`log-level`、`ipv6`、`find-process-mode`
+
+运行模式、日志与进程匹配。[全局配置](general.md)
+
+### `unified-delay`、`tcp-concurrent`、`keep-alive-idle`、`keep-alive-interval`、`disable-keep-alive`
+
+延迟测速、TCP 并发与 Keep Alive。[全局配置](general.md)
+
+### `interface-name`、`routing-mark`、`global-ua`
+
+出站接口、路由标记与下载 UA。[全局配置](general.md)
+
+### `external-controller`、`secret`、`external-controller-cors`
+
+Clash REST API 监听与访问控制。[全局配置](general.md)、[API](../api/clash-rest.md)
+
+### `dns`、`hosts`
+
+DNS 解析与静态主机映射。[DNS](dns/index.md)、[hosts](dns/hosts.md)
+
+### `tun`
+
+TUN 入站。[Tun](inbound/tun.md)
+
+### `sniffer`
+
+域名嗅探。[域名嗅探](sniff/index.md)
+
+### `listeners`、`ss-config`、`vmess-config`、`tuic-server`
+
+协议服务端入站。[入站](inbound/index.md)
+
+### `tunnels`
+
+流量转发隧道。[流量隧道](tunnels.md)
+
+### `proxies`
+
+出站节点。[出站代理](proxies/index.md)
+
+### `proxy-providers`
+
+代理集合。[代理集合](proxy-providers/index.md)
+
+### `proxy-groups`
+
+策略组。[代理组](proxy-groups/index.md)
+
+### `rules`、`sub-rules`
+
+路由规则与子规则。[路由规则](rules/index.md)、[子规则](sub-rule.md)
+
+### `rule-providers`
+
+规则集合。[规则集合](rule-providers/index.md)
+
+### `geox-url`、`geo-auto-update`、`geo-update-interval`
+
+Geo 数据下载与更新。[全局配置](general.md)
+
+### `profile`
+
+策略组选择与 fake-ip 映射的持久化。[全局配置](general.md)
+
+### `tls`
+
+自定义 CA 证书。[全局配置](general.md)
+
+### `mitm`
+
+HTTPS 拦截与模块。[MITM](mitm/index.md)
+
+### `mesh`
+
+Tailscale 组网。[Mesh](mesh/index.md)
+
+### `ntp`
+
+NTP 时间同步。[NTP](ntp/index.md)
+
+### `experimental`
+
+实验性选项。[实验性配置](experimental.md)
+
+### `memory-watchdog`、`memory-limit`、`memory-safety-margin`、`memory-report-only`
+
+进程内存看门狗。[全局配置](general.md)
+
 
 [general]: ./general.md
 [inbound]: ./inbound/index.md

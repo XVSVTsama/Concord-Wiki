@@ -55,7 +55,7 @@ TLS 字段见[通用字段](./index.md#tls)。未填写 `certificate` 和 `priva
 ### users
 
 用户及认证密码，格式为 `用户名: 密码`。
-用户名不参与认证，仅用于[入站规则](../../rules/index.md#in-user)匹配。
+用户名不参与认证，仅用于[入站规则](../../rules/inbound-process.md#in-user)匹配。
 
 ### up / down
 
@@ -77,21 +77,30 @@ QUIC 流量混淆，可选值 `salamander`/`gecko`，留空禁用。
 
 伪装 HTTP/3 流量。非认证请求按此处理，留空时始终返回 404。
 
-| 类型 | 示例 | 描述 |
-|---|---|---|
-| `file` | `file:///home/user/.config/concord/www` | 作为文件服务器（目录须在主目录内） |
-| `http/https` | `http://127.0.0.1:8080` | 作为反向代理，连接按规则出站 |
+#### `file`
+
+``file:///home/user/.config/concord/www``
+
+作为文件服务器（目录须在主目录内）
+
+#### `http/https`
+
+``http://127.0.0.1:8080``
+
+作为反向代理，连接按规则出站
 
 ### realm-opts
 
 NAT 打洞配置，配合 [Hysteria2 Realm](./hysteria2-realm.md) 使用。
 `enable: true` 时开启，`server-url`、`realm-id` 和至少一个 `stun-servers` 必填。
+#### realm-opts.token / proxy
+
 `token` 为 Realm 服务令牌，`proxy` 指定连接 `server-url` 的出站。
 其余字段为针对 `server-url` 的 TLS 配置。
 
 ### alpn
 
-TLS 应用层协议协商列表，默认 `h3`。客户端需写入列表中的一个，否则认证失败。
+TLS 应用层协议协商列表，默认 `h3`。客户端需写入列表中的一个。
 
 ### udp-mtu
 

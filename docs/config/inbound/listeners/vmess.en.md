@@ -70,7 +70,7 @@ See [Common Fields](./index.md#tls) for the TLS fields.
 User list, required.Each entry has `username`, `uuid` and an optional `alterId` (default `0`).
 The matched username can be used in `IN-USER` rules.
 
-The server side verifies requests the AEAD way; the client's `alterId` should be `0`.
+The server side verifies requests the AEAD way.
 
 ### ws-path / grpc-service-name
 

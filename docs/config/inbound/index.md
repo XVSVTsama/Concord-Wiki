@@ -15,7 +15,7 @@ Android 上，配置中的 1–1023 特权端口会被跳过。
 
 ### 代理端口
 
-顶层的 `port`、`socks-port`、`mixed-port`、`redir-port` 和 `tproxy-port` 适合只需要一组固定代理端口的配置。
+顶层的 `port`、`socks-port`、`mixed-port`、`redir-port` 和 `tproxy-port` 
 参阅[代理端口](./port.md)。
 
 ### TUN
@@ -40,23 +40,53 @@ listeners:
 参阅 [Listener 通用字段](./listeners/index.md)。
 
 !!! warning
-    `listen: 0.0.0.0` 会监听所有网络接口。未启用 TLS 的 HTTP、SOCKS、Mixed 等入站不应直接暴露到公网。
+    `listen: 0.0.0.0` 会监听所有网络接口。
 
 ## Listener 类型 {#listener-types}
 
-| 用途 | 类型 |
-|---|---|
-| 应用代理 | [HTTP](./listeners/http.md)、[SOCKS](./listeners/socks.md)、[Mixed](./listeners/mixed.md) |
-| 透明代理 | [Redirect](./listeners/redirect.md)、[TProxy](./listeners/tproxy.md) |
-| 端口转发 | [Tunnel](./listeners/tunnel.md) |
-| 加密代理服务端 | [Shadowsocks](./listeners/ss.md)、[VMess](./listeners/vmess.md)、[VLESS](./listeners/vless.md)、[Trojan](./listeners/trojan.md)、[AnyTLS](./listeners/anytls.md)、[Snell](./listeners/snell.md)、[Mieru](./listeners/mieru.md) |
-| QUIC / UDP 服务端 | [TUIC v4](./listeners/tuic-v4.md)、[TUIC v5](./listeners/tuic-v5.md)、[Hysteria2](./listeners/hysteria2.md)、[Hysteria2 Realm](./listeners/hysteria2-realm.md)、[ShadowQUIC](./listeners/shadowquic.md) |
+### [HTTP](./listeners/http.md)
 
-顶层 `tunnels` 是另一种端口转发写法，参阅 [Tunnel](../tunnels.md)。
+### [SOCKS](./listeners/socks.md)
+
+### [Mixed](./listeners/mixed.md)
+
+### [Redirect](./listeners/redirect.md)
+
+### [TProxy](./listeners/tproxy.md)
+
+### [Tunnel](./listeners/tunnel.md)
+
+### [Shadowsocks](./listeners/ss.md)
+
+### [VMess](./listeners/vmess.md)
+
+### [VLESS](./listeners/vless.md)
+
+### [Trojan](./listeners/trojan.md)
+
+### [AnyTLS](./listeners/anytls.md)
+
+### [Snell](./listeners/snell.md)
+
+### [Mieru](./listeners/mieru.md)
+
+### [TUIC v4](./listeners/tuic-v4.md)
+
+### [TUIC v5](./listeners/tuic-v5.md)
+
+### [Hysteria2](./listeners/hysteria2.md)
+
+### [Hysteria2 Realm](./listeners/hysteria2-realm.md)
+
+### [ShadowQUIC](./listeners/shadowquic.md)
+
+顶层 `tunnels` 是端口转发，参阅 [Tunnel](../tunnels.md)。
 
 ## 快捷入口 {#shortcuts}
 
 `ss-config`、`vmess-config` 和 `tuic-server` 可用于快速创建对应入站，传入流量与其他入站一样按照配置的 `mode` 处理。
+
+### ss-config / vmess-config
 
 `ss-config` 和 `vmess-config` 的格式为 `scheme://用户:密钥@监听地址:端口`。监听地址可写多个，以逗号分隔。
 
@@ -84,11 +114,10 @@ tuic-server:
     - h3
   max-udp-relay-packet-size: 1500
 ```
+### tuic-server
+
 
 `tuic-server` 另有 `enable` 和 `listen`，其余字段同 [TUIC v4](./listeners/tuic-v4.md) / [TUIC v5](./listeners/tuic-v5.md)。
-但它没有 `client-auth-type`、`client-auth-cert`、`bbr-profile` 和 `mux-option`。
 
 `enable` 为 `false` 或未填写时不打开。
 
-!!! note
-    快捷入口适合简单场景。需要更多协议选项或独立路由时，使用 `listeners`。

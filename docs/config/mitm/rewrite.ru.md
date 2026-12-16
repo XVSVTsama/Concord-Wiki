@@ -1,5 +1,5 @@
 ---
-description: "Строки перезаписи MITM в Concord: списки и выполнение, общий синтаксис и условия по заголовкам."
+description: "Строки перезаписи MITM в Concord: url-rewrite, header-rewrite, body-rewrite, map-local, request-body-mock, $1 и request-head/response-head."
 ---
 
 # <span class="concord-new-title">Строки перезаписи</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#rewrite}
@@ -8,15 +8,13 @@ description: "Строки перезаписи MITM в Concord: списки и
 ^https://ads\.example\.com/ reject-dict
 ```
 
-Хост HTTPS находится в [`hostname`](index.md#hostname), устройство доверяет CA. Открытый HTTP не расшифровывается.
+Хост HTTPS находится в [`hostname`](hostname.md#hostname), устройство доверяет CA. Открытый HTTP не расшифровывается.
 
-## <span class="concord-new-field">Списки и выполнение</span> {#lists-and-execution}
-
-### <span class="concord-new-field">Пять списков</span> {#five-lists}
+## <span class="concord-new-field">Пять списков</span> {#five-lists}
 
 `url-rewrite`, `header-rewrite`, `body-rewrite`, `map-local`, `request-body-mock`
 
-### <span class="concord-new-field">Пустые строки и комментарии</span> {#blank-and-comment-lines}
+## <span class="concord-new-field">Пустые строки и комментарии</span> {#blank-and-comment-lines}
 
 ```text
 # comment
@@ -35,8 +33,6 @@ description: "Строки перезаписи MITM в Concord: списки и
 
 `header-rewrite`, `body-rewrite`. Два вида выше выполняют все строки в порядке списка. Последующие строки видят то, что изменили предыдущие.
 
-## <span class="concord-new-field">Общий синтаксис</span> {#通用语法}
-
 ```text
 ^https://api\.example\.com/v1/ https://api.example.com/v2/ 307
 http-response ^https://api\.example\.com/ "a b" "c d"
@@ -47,7 +43,7 @@ http-request ^https://api\.example\.com/\d+ header-add X-Id "a\"b"
 
 Строка совпадает, когда её регулярное выражение URL совпадает с любой частью всего URL; `^` ограничивает совпадение началом. Регулярные выражения по умолчанию чувствительны к регистру. `(?i)` означает нечувствительность к регистру.
 
-### <span class="concord-new-field">$1</span> {#ref-1}
+## <span class="concord-new-field">$1</span> {#ref-1}
 
 ```text
 ^https://old\.example\.com/(.*)$ https://new.example.com/$1 header
@@ -55,7 +51,7 @@ http-request ^https://api\.example\.com/\d+ header-add X-Id "a\"b"
 
 Группа захвата 1; пусто, если группа не участвовала в совпадении.
 
-### <span class="concord-new-field">$2</span> {#ref-2}
+## <span class="concord-new-field">$2</span> {#ref-2}
 
 ```text
 ^https://old\.example\.com/([^/]+)/(.*)$ https://new.example.com/$2 header
@@ -63,7 +59,7 @@ http-request ^https://api\.example\.com/\d+ header-add X-Id "a\"b"
 
 Группа захвата 2; пусто, если группа не участвовала в совпадении.
 
-### <span class="concord-new-field">${host}</span> {#ref-name}
+## <span class="concord-new-field">${host}</span> {#ref-name}
 
 ```text
 ^https://(?<host>[^.]+)\.example\.com/ https://example.com/${host} header
@@ -71,7 +67,7 @@ http-request ^https://api\.example\.com/\d+ header-add X-Id "a\"b"
 
 Содержимое именованной группы захвата `(?<host>…)`
 
-### <span class="concord-new-field">$&</span> {#ref-amp}
+## <span class="concord-new-field">$&</span> {#ref-amp}
 
 ```text
 ^https://api\.example\.com/.*$ https://new.example.com/$& header
@@ -79,7 +75,7 @@ http-request ^https://api\.example\.com/\d+ header-add X-Id "a\"b"
 
 Весь совпавший текст.
 
-### <span class="concord-new-field">$0</span> {#ref-0}
+## <span class="concord-new-field">$0</span> {#ref-0}
 
 ```text
 ^https://api\.example\.com/.*$ https://new.example.com/$0 header
@@ -87,7 +83,7 @@ http-request ^https://api\.example\.com/\d+ header-add X-Id "a\"b"
 
 Весь совпавший текст.
 
-### <span class="concord-new-field">$`</span> {#ref-backtick}
+## <span class="concord-new-field">$`</span> {#ref-backtick}
 
 ```text
 ^https://api\.example\.com/.*$ https://new.example.com/$` header
@@ -95,7 +91,7 @@ http-request ^https://api\.example\.com/\d+ header-add X-Id "a\"b"
 
 Текст перед совпадением
 
-### <span class="concord-new-field">$'</span> {#ref-quote}
+## <span class="concord-new-field">$'</span> {#ref-quote}
 
 ```text
 ^https://api\.example\.com/.*$ https://new.example.com/$' header
@@ -103,7 +99,7 @@ http-request ^https://api\.example\.com/\d+ header-add X-Id "a\"b"
 
 Текст после совпадения
 
-### <span class="concord-new-field">$_</span> {#ref-underscore}
+## <span class="concord-new-field">$_</span> {#ref-underscore}
 
 ```text
 ^https://api\.example\.com/.*$ https://new.example.com/$_ header
@@ -111,7 +107,7 @@ http-request ^https://api\.example\.com/\d+ header-add X-Id "a\"b"
 
 Весь заменяемый текст
 
-### <span class="concord-new-field">$$</span> {#ref-dollar}
+## <span class="concord-new-field">$$</span> {#ref-dollar}
 
 ```text
 ^https://api\.example\.com/ https://new.example.com/$$ header
@@ -119,11 +115,9 @@ http-request ^https://api\.example\.com/\d+ header-add X-Id "a\"b"
 
 Буквальный `$`
 
-## <span class="concord-new-field">Условия по заголовкам</span> {#头部条件}
-
 `header-rewrite`, `body-rewrite`, `map-local`, `request-body-mock`, HTTP-скрипты Соответствующая форма в `url-rewrite` — `url-and-header`.
 
-### <span class="concord-new-field">request-head</span> {#request-head}
+## <span class="concord-new-field">request-head</span> {#request-head}
 
 ```text
 http-request ^https://api\.example\.com/ request-head "(?i)^X-App-Version: 2\." header-add X-Seen yes
@@ -131,7 +125,7 @@ http-request ^https://api\.example\.com/ request-head "(?i)^X-App-Version: 2\." 
 
 Могут нести правила запроса и ответа; проверяется по тексту заголовков запроса.
 
-### <span class="concord-new-field">response-head</span> {#response-head}
+## <span class="concord-new-field">response-head</span> {#response-head}
 
 ```text
 http-response ^https://api\.example\.com/ response-head "^HTTP/1\.1 200" header-add X-Seen yes
@@ -139,7 +133,7 @@ http-response ^https://api\.example\.com/ response-head "^HTTP/1\.1 200" header-
 
 Могут нести правила ответа; проверяется по тексту заголовков ответа.
 
-### <span class="concord-new-field">Оба условия вместе</span> {#both-head-conditions}
+## <span class="concord-new-field">Оба условия вместе</span> {#both-head-conditions}
 
 ```text
 http-response ^https://api\.example\.com/ request-head "(?i)^X-App-Version: 2\." response-head "^HTTP/1\.1 200" header-add X-Seen yes
@@ -147,7 +141,7 @@ http-response ^https://api\.example\.com/ request-head "(?i)^X-App-Version: 2\."
 
 Оба условия могут появляться вместе, и строка выполняется, когда совпадают оба. Каждый вид появляется не более одного раза, имена условий нечувствительны к регистру.
 
-### <span class="concord-new-field">Текст заголовков</span> {#head-text}
+## <span class="concord-new-field">Текст заголовков</span> {#head-text}
 
 ```text
 GET /api/list?page=1 HTTP/1.1
@@ -158,7 +152,7 @@ Content-Type: application/json
 
 Строки оканчиваются CRLF, а пустая строка завершает текст.
 
-#### <span class="concord-new-field">Строка запроса</span> {#head-text-request-line}
+### <span class="concord-new-field">Строка запроса</span> {#head-text-request-line}
 
 ```text
 GET /api/list?page=1 HTTP/1.1
@@ -167,13 +161,13 @@ Host: api.example.com
 
 Строка запроса содержит только метод, путь и версию, без хоста. Хост находится в строке `Host:` сразу после неё.
 
-#### <span class="concord-new-field">Строка статуса</span> {#head-text-status-line}
+### <span class="concord-new-field">Строка статуса</span> {#head-text-status-line}
 
 ```text
 HTTP/1.1 404 Not Found
 ```
 
-#### <span class="concord-new-field">Форма имён заголовков</span> {#head-text-header-names}
+### <span class="concord-new-field">Форма имён заголовков</span> {#head-text-header-names}
 
 ```text
 Content-Type: application/json
@@ -181,6 +175,6 @@ Content-Type: application/json
 
 Имена заголовков имеют форму с заглавной буквы.
 
-### <span class="concord-new-field">Момент проверки</span> {#head-condition-timing}
+## <span class="concord-new-field">Момент проверки</span> {#head-condition-timing}
 
 В пределах этапа условия по заголовкам каждой строки проверяются по заголовкам в начале этапа. Перезаписи, выполненные раньше в этапе, не меняют заголовки, по которым проверяются последующие строки.

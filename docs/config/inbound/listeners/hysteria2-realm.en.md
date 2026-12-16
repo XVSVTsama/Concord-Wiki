@@ -46,7 +46,7 @@ Maximum number of Realms a single client IP can register; default `4`, `0` means
 ### trusted-proxy-header
 
 Request header to read the real client IP from, such as `X-Forwarded-For`. When empty, the connection's source IP is used.
-Fill this in only when the service sits behind a trusted reverse proxy.
+
 
 ### realm-name-pattern
 

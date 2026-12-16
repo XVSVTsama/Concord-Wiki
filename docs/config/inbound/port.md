@@ -11,9 +11,11 @@ tproxy-port: 7894 # TProxy 透明代理端口，代理 TCP 与 UDP
 ```
 
 !!! note
-    Redirect 适用于 Linux、Android 和 macOS；TProxy 适用于 Linux 和 Android。透明代理需要配合系统防火墙或路由规则将流量导入对应端口。
+    Redirect 适用于 Linux、Android 和 macOS；TProxy 适用于 Linux 和 Android。
 
 ## 监听地址与访问控制
+
+## allow-lan
 
 `allow-lan` 默认 `false`，端口只监听 `127.0.0.1`。
 设为 `true` 后按 `bind-address` 监听。
@@ -34,7 +36,7 @@ lan-disallowed-ips: []
 
 `allow-lan` 只作用于顶层端口；[Listeners](./listeners/index.md) 的监听地址由各自的 `listen` 决定。
 
-## 用户验证 {#authentication}
+## authentication {#authentication}
 
 `authentication` 是顶层端口的全局用户验证，为 `用户名:密码` 列表，默认空（不验证）。
 `skip-auth-prefixes` 是免验证的来源 CIDR 列表。

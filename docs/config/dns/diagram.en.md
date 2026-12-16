@@ -33,9 +33,6 @@ dns:
 
 ## Flow
 
-!!! note ""
-    This section covers only how the DNS module processes queries
-
 DNS queries come from the `dns.listen` listener or TUN DNS hijacking and are handled according to `enhanced-mode`.
 
 Internal domain resolution happens when a connection needs to resolve a domain. Direct exits use `direct-nameserver`, proxy node domains use `proxy-server-nameserver`, and when these are not configured, the main resolution group (`nameserver-policy`, `nameserver`, `fallback`) is used, as for other domains.
@@ -72,10 +69,30 @@ flowchart TD
   Check -- no --> Answer
 ```
 
-- When a `hosts` value is an alias domain, the alias target is queried instead and a CNAME record is included in the answer; internal domain resolution likewise checks `hosts` first
-- In fake-ip mode, A/AAAA queries are answered with an allocated fake-ip; with no corresponding address pool (such as an A query when only `fake-ip-range6` is configured), an empty resolution is returned. SVCB/HTTPS queries return an empty resolution; other types continue to the upstream query. Domains filtered by `fake-ip-filter` are queried for real IPs
-- `redir-host` mode returns real IPs and records the IP-to-domain mapping; `normal` mode does not record it
-- When either the top-level `ipv6` or `dns.ipv6` is `false`, upstream AAAA queries return an empty resolution; a hosts match is still answered from hosts
-- Servers within the same resolution group are queried concurrently, and the first usable result is taken. A/AAAA/CNAME results are cached by TTL
-- With `fallback` configured, A/AAAA/CNAME queries choose between the `nameserver` and `fallback` results according to `fallback-filter`; `fallback-lazy-query` decides whether both are queried concurrently or `fallback` is queried only when needed. Other types use only `nameserver` (or the matched policy servers)
-- The DNS servers' own domains are resolved by `default-nameserver`
+### hosts
+
+When a `hosts` value is an alias domain, the alias target is queried instead and a CNAME record is included in the answer; internal domain resolution likewise checks `hosts` first
+
+### fake-ip
+
+In fake-ip mode, A/AAAA queries are answered with an allocated fake-ip; with no corresponding address pool (such as an A query when only `fake-ip-range6` is configured), an empty resolution is returned. SVCB/HTTPS queries return an empty resolution; other types continue to the upstream query. Domains filtered by `fake-ip-filter` are queried for real IPs
+
+### redir-host / normal
+
+`redir-host` mode returns real IPs and records the IP-to-domain mapping; `normal` mode does not record it
+
+### ipv6
+
+When either the top-level `ipv6` or `dns.ipv6` is `false`, upstream AAAA queries return an empty resolution; a hosts match is still answered from hosts
+
+### nameserver
+
+Servers within the same resolution group are queried concurrently, and the first usable result is taken. A/AAAA/CNAME results are cached by TTL
+
+### fallback
+
+With `fallback` configured, A/AAAA/CNAME queries choose between the `nameserver` and `fallback` results according to `fallback-filter`; `fallback-lazy-query` decides whether both are queried concurrently or `fallback` is queried only when needed. Other types use only `nameserver` (or the matched policy servers)
+
+### default-nameserver
+
+The DNS servers' own domains are resolved by `default-nameserver`

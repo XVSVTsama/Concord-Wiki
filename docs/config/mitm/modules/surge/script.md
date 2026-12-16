@@ -82,7 +82,7 @@ net3 = type=event,event-name=profile-reloaded,script-path=net.js
 
 `event` 类脚本运行的事件名（`network-changed` 网络变化、`engine-started` 引擎启动、`profile-reloaded` 配置重载），只决定 `event` 类脚本的触发事件，其他类型不以它触发。
 
-## <span class="concord-new-title">enable</span> {#enable}
+## enable {#enable}
 
 ```text
 clean = type=http-response,pattern=^https://api\.example\.com/,enable=false,script-path=clean.js

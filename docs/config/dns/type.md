@@ -1,6 +1,6 @@
-# 支持的类型
+# DNS 类型
 
-`nameserver`、`fallback`、`default-nameserver`、`proxy-server-nameserver`、`direct-nameserver` 及各 policy 的值均可使用以下写法，地址后可用 `#` 附加参数，见[附加参数](./index.md#additional-params)。
+`nameserver`、`fallback`、`default-nameserver`、`proxy-server-nameserver`、`direct-nameserver` 及各 policy 的值均可使用以下类型，地址后可用 `#` 附加参数，见[附加参数](./index.md#additional-params)。
 
 ## UDP
 
@@ -89,12 +89,3 @@
 - rcode://not_implemented    # 未实现
 - rcode://refused            # 查询被拒绝
 ```
-
-## tailscale / easytier
-
-```{.yaml linenums="1"}
-- ts://tailscale
-- et://easytier
-```
-
-本内核不支持经 Tailscale/EasyTier 节点查询 DNS，`ts://`、`tailscale://`、`et://`、`easytier://` 条目会被跳过并给出警告。列表中只有这类条目时，查询直接返回 REFUSED；`nameserver` 只有这类条目时，`fallback` 也会被丢弃。

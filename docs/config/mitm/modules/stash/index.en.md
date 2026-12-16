@@ -30,11 +30,9 @@ rules:
   - DOMAIN-SUFFIX,ads.example.com,REJECT
 ```
 
-## <span class="concord-new-title">Effective form</span> {#effective-form}
-
 A file without section-header lines takes effect as a Stash override when its top level contains one of `http`, `script-providers`, `cron`, `rules`, `tiles`, `dns`, `hosts`.
 
-## <span class="concord-new-field">Top-level keys</span> {#top-level}
+## <span class="concord-new-field">`arguments` / `http` / `cron` / `rule-providers` / `script-providers` / `dns` / `hosts` / `rules`</span> {#top-level}
 
 ```yaml
 arguments:

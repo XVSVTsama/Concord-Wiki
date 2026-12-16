@@ -1,6 +1,6 @@
-# Supported types
+# DNS Types
 
-The values of `nameserver`, `fallback`, `default-nameserver`, `proxy-server-nameserver`, `direct-nameserver`, and each policy can all use the forms below. Parameters can be appended after the address with `#`; see [additional parameters](./index.md#additional-params).
+The values of `nameserver`, `fallback`, `default-nameserver`, `proxy-server-nameserver`, `direct-nameserver`, and each policy can all use the types below. Parameters can be appended after the address with `#`; see [additional parameters](./index.md#additional-params).
 
 ## UDP
 
@@ -89,12 +89,3 @@ Returns the specified response code directly, without issuing a query. If a list
 - rcode://not_implemented    # not implemented
 - rcode://refused            # query refused
 ```
-
-## tailscale / easytier
-
-```{.yaml linenums="1"}
-- ts://tailscale
-- et://easytier
-```
-
-This kernel does not support querying DNS through Tailscale/EasyTier nodes; `ts://`, `tailscale://`, `et://`, and `easytier://` entries are skipped with a warning. If a list contains only such entries, queries return REFUSED directly; if `nameserver` contains only such entries, `fallback` is discarded as well.

@@ -12,7 +12,7 @@ dns:
 
 各键默认为空。
 
-## <span class="concord-new-title">服务器写法</span> {#server-forms}
+## <span class="concord-new-title">`1.1.1.1` / `system` / `tls://dns.example.com`</span> {#server-forms}
 
 服务器写法同 Surge 的 `[General]`：
 
@@ -38,7 +38,7 @@ dns:
 
 `system` / `syslib` 按 `system://` 计，`h3://` 开头的地址按带 `#h3=true` 的 `https` 地址计。
 
-## <span class="concord-new-title">列表顺序</span> {#list-order}
+## <span class="concord-new-title">`#!append` / `#!replace`</span> {#list-order}
 
 三个列表键（`nameserver`、`default-nameserver`、`fake-ip-filter`）与配置对应列表的前后顺序由键行尾注释标记决定，列表内顺序即写出的顺序：
 

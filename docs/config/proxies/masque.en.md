@@ -65,10 +65,6 @@ proxies:
   # handshake-timeout: 30
 ```
 
-## Obtaining a masque configuration
-
-Generate one with the [usque](https://github.com/Diniboy1123/usque) tool.
-
 [Common fields](./index.md)
 
 ## private-key
@@ -78,9 +74,6 @@ Required. Base64-encoded ECDSA private key.
 ## public-key
 
 Required. Base64-encoded ECDSA public key (the server's public key).
-
-!!! note
-    Remove the PEM header/footer markers, such as `-----BEGIN PUBLIC KEY-----` and `-----END PUBLIC KEY-----`, and the PEM line breaks `\n`.
 
 ## ip
 
@@ -125,7 +118,7 @@ QUIC congestion control algorithm: `cubic`, `new_reno`, `bbr`, `bbr_meta_v1`, or
 `quic` (CONNECT-IP over HTTP/3), `h2` (CONNECT-IP over HTTP/2 capsule), or `h3-l4proxy` (TCP-only L4 proxy). Default: `quic`.
 
 !!! note
-    `h3-l4proxy` mode supports TCP only; UDP in the other modes also requires the common field `udp: true`.
+    UDP in the other modes also requires the common field `udp: true`.
 
 ## handshake-timeout
 

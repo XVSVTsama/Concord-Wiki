@@ -16,7 +16,7 @@ hostname = %INSERT% api.example.com
 hostname = %APPEND% cdn?.example.com, api.example.com:8443
 ```
 
-主机列表（主机语法同配置的 `hostname`，[MITM](../../index.md#hostname-语法)），条目进入配置 `mitm.hostname`、位置由值首标记决定，同标记的行按模块顺序与行序排列，本键条目同时决定 `skip-server-cert-verify` 适用的主机范围。
+主机列表（主机语法同配置的 `hostname`，[MITM](../../hostname.md#hostname-语法)），条目进入配置 `mitm.hostname`、位置由值首标记决定，同标记的行按模块顺序与行序排列，本键条目同时决定 `skip-server-cert-verify` 适用的主机范围。
 
 ### <span class="concord-new-title">%INSERT%</span> {#insert}
 
@@ -53,14 +53,20 @@ h2 = true
 
 值为 `true`（不区分大小写，任一模块写 `h2 = true` 结果相同）时合并结果的 `mitm.h2` 开启、对客户端提供 HTTP/2，值为其他内容或省略时配置 `mitm.h2` 保持不变；与 `hostname` 相互独立，不增删要求解密的主机。
 
-## <span class="concord-new-title">skip-server-cert-verify</span> {#skip-server-cert-verify}
+## skip-server-cert-verify {#skip-server-cert-verify}
 
 ```text
 hostname = %APPEND% *.example.com, -ads.example.com
 skip-server-cert-verify = true
 ```
 
-值为 `true`（不区分大小写）时，本模块 [`hostname`](#hostname) 中排除条目与 `*` 条目之外的条目命中的主机不校验上游服务器证书，这些主机进入配置 `mitm.skip-server-cert-verify-hostname`、跟在配置对应列表之后；值为其他内容或省略时不新增免校验主机，范围只及本模块 `hostname` 的条目，不改变配置 `mitm.skip-server-cert-verify` 本身。
+值为 `true`（不区分大小写）时，本模块 [`hostname`](#hostname) 中排除条目与 `*` 条目之外的条目命中的主机不校验上游服务器证书。
+
+这些主机进入配置 `mitm.skip-server-cert-verify-hostname`，跟在配置对应列表之后。
+
+值为其他内容或省略时，不新增免校验主机。
+
+范围只及本模块 `hostname` 的条目，不改变配置 `mitm.skip-server-cert-verify` 本身。
 
 ## <span class="concord-new-title">client-source-address</span> {#client-source-address}
 

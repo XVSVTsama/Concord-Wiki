@@ -7,7 +7,17 @@ skip-proxy = %INSERT% localhost, *.local
 DNS-SERVER = 223.5.5.5, system
 ```
 
-Network setting keys such as DNS servers, proxy bypass and TUN routes; key names are case-insensitive and an omitted key leaves the corresponding configuration list unchanged; the marker at the start of the value decides the module list's position in the corresponding configuration list (`%INSERT%` before, `%APPEND%` after, no marker replaces, except `force-http-engine-hosts` and `tun-included-routes`), and for repeated lines of one key a later `%INSERT%` line's entries come before earlier ones, a later `%APPEND%` line's after, and a later unmarked line becomes the final list.
+Network setting keys such as DNS servers, proxy bypass and TUN routes.
+
+Key names are case-insensitive.
+
+An omitted key leaves the corresponding configuration list unchanged.
+
+The marker at the start of the value decides the module list's position in the corresponding configuration list: `%INSERT%` before, `%APPEND%` after, no marker replaces.
+
+Exceptions: `force-http-engine-hosts`, `tun-included-routes`.
+
+For repeated lines of one key, a later `%INSERT%` line's entries come before earlier ones, a later `%APPEND%` line's after, and a later unmarked line becomes the final list.
 
 ## <span class="concord-new-title">%INSERT%</span> {#insert}
 
@@ -32,7 +42,7 @@ force-http-engine-hosts = *.example.com, -ads.example.com
 force-http-engine-hosts = %APPEND% cdn?.example.com, api.example.com:8080
 ```
 
-A host list (host syntax as in the configuration's `hostname`, [MITM](../../index.md#hostname-语法), a separate list from `[MITM]` `hostname`); matching plain HTTP goes through the HTTP engine and TLS is not decrypted, the leading marker does not change the position, entries accumulate in line order, and when omitted no host goes through the HTTP engine on this account.
+A host list (host syntax as in the configuration's `hostname`, [MITM](../../hostname.md#hostname-语法), a separate list from `[MITM]` `hostname`); matching plain HTTP goes through the HTTP engine and TLS is not decrypted, the leading marker does not change the position, entries accumulate in line order, and when omitted no host goes through the HTTP engine on this account.
 
 ## <span class="concord-new-title">dns-server</span> {#dns-server}
 
@@ -44,7 +54,15 @@ dns-server = system, syslib
 dns-server = udp://…, tcp://…, tls://…, https://…, http://…, quic://…, system://…, dhcp://…, rcode://…
 ```
 
-A list of DNS servers (`system` and `syslib` are the system DNS, the rest are URLs of the corresponding scheme); given alone, entries go into the configuration `dns.nameserver` by their leading marker, and given together with `encrypted-dns-server`, `dns.nameserver` holds the latter's servers while this key's plain-IP and `system` entries go into `dns.default-nameserver` by their marker and URL entries do not enter that list, both lists unchanged when omitted.
+A list of DNS servers: `system` and `syslib` are the system DNS, the rest are URLs of the corresponding scheme.
+
+Given alone, entries go into the configuration `dns.nameserver` by their leading marker.
+
+Given together with `encrypted-dns-server`, `dns.nameserver` holds the latter's servers.
+
+This key's plain-IP and `system` entries go into `dns.default-nameserver` by their marker; URL entries do not enter that list.
+
+Both lists are unchanged when omitted.
 
 ## <span class="concord-new-title">encrypted-dns-server</span> {#encrypted-dns-server}
 

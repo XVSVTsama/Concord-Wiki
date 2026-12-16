@@ -10,7 +10,7 @@ http:
     - ^https://api\.example\.com/ response-replace-regex "ad":true "ad":false
 ```
 
-## <span class="concord-new-title">`<регулярное выражение URL> <этап>-<действие> …`</span> {#body-rewrite-form}
+## <span class="concord-new-title">`^https://api\.example\.com/ response-jq del(.ads)`</span> {#body-rewrite-form}
 
 Этап — `request` или `response`; все совпавшие элементы выполняются по порядку списка, последующие видят изменения тела от предыдущих.
 

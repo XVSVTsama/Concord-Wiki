@@ -1,7 +1,7 @@
 # TProxy
 
 TProxy transparent proxy inbound; can proxy TCP and UDP traffic.
-Works on Linux and Android. The system firewall and policy routing must direct traffic into this port.
+Works on Linux and Android.
 
 ```{.yaml linenums="1"}
 listeners:

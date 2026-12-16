@@ -51,10 +51,21 @@ listeners:
 
 未通过 JLS 认证的连接转发到的 QUIC 伪装上游，`addr` 必填。
 
-* `addr`：伪装上游地址，格式为 `主机:端口`。
-* `sni`：伪装目标 SNI，留空时从 `addr` 的主机名推导。
-* `proxy`：连接伪装上游时使用的出站，为空时按规则出站。
-* `rate-limit`：转发限速，单位 bit/s，`0` 表示不限速。
+#### jls-upstream.addr
+
+伪装上游地址，格式为 `主机:端口`。
+
+#### jls-upstream.sni
+
+伪装目标 SNI，留空时从 `addr` 的主机名推导。
+
+#### jls-upstream.proxy
+
+连接伪装上游时使用的出站，为空时按规则出站。
+
+#### jls-upstream.rate-limit
+
+转发限速，单位 bit/s，`0` 表示不限速。
 
 ### alpn
 
@@ -62,7 +73,7 @@ listeners:
 
 ### quic-versions
 
-QUIC 版本列表，填写 `v1`，也可填写 `[v1, v2]`（只服务 v1）。
+QUIC 版本列表，填写 `v1`，也可填写 `[v1, v2]`。
 
 ### congestion-controller
 

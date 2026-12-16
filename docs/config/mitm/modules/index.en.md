@@ -24,9 +24,7 @@ mitm:
 
 `mitm.modules` lists modules. Concord reads modules in the Surge, Loon, Quantumult X and Stash formats. One of `path` and `text` is given.
 
-## <span class="concord-new-title">Four formats</span> {#formats}
-
-### <span class="concord-new-field">Surge</span> {#format-surge}
+## <span class="concord-new-field">Surge</span> {#format-surge}
 
 ```text
 #!name=example
@@ -36,7 +34,7 @@ hostname = %APPEND% *.example.com
 
 `.sgmodule`, sectioned text, `#!arguments` declares arguments. [Surge modules](surge/index.md)
 
-### <span class="concord-new-field">Loon</span> {#format-loon}
+## <span class="concord-new-field">Loon</span> {#format-loon}
 
 ```text
 [Rewrite]
@@ -44,7 +42,7 @@ hostname = %APPEND% *.example.com
 
 Plugin: Surge sections plus `[Rewrite]`, `[Argument]` and new-style lines. [Loon plugins](loon/index.md)
 
-### <span class="concord-new-field">Quantumult X</span> {#format-quantumult-x}
+## <span class="concord-new-field">Quantumult X</span> {#format-quantumult-x}
 
 ```text
 [rewrite_local]
@@ -52,13 +50,13 @@ Plugin: Surge sections plus `[Rewrite]`, `[Argument]` and new-style lines. [Loon
 
 Snippet: bare lines and sections such as `[rewrite_local]`. [Quantumult X snippets](quantumult-x/index.md)
 
-### <span class="concord-new-field">Stash</span> {#format-stash}
+## <span class="concord-new-field">Stash</span> {#format-stash}
 
 ```text
 http:
 ```
 
-`.stoverride`, YAML override. [Stash overrides](stash/index.md). The format is recognized from the content; see [Format recognition](#recognition).
+`.stoverride`, YAML override. [Stash overrides](stash/index.md). The format is recognized from the content; see [Format recognition](recognition.md#recognition).
 
 ## <span class="concord-new-field">name</span> {#name}
 
@@ -145,7 +143,7 @@ scripts, Map Local files, jq files, rule sets Relative path references such as t
 
 ### <span class="concord-new-field">URL references</span> {#attachments-url-references}
 
-For `http://`/`https://` URL references, see [Remote files](#remote-files).
+For `http://`/`https://` URL references, see [Remote files](merge-order.md#remote-files-ready).
 
 ## <span class="concord-new-field">module-policy</span> {#module-policy}
 
@@ -176,317 +174,9 @@ mitm:
   module-language: zh-Hans
 ```
 
-`module-language` sits under `mitm` and applies to all modules. A string, empty by default. The `LANGUAGE` variable of requirement expressions takes this value; see [Requirement expressions](#requirement).
-
-## <span class="concord-new-field">Format recognition</span> {#recognition}
-
-### <span class="concord-new-field">Stash</span> {#recognition-stash}
-
-No line of the form `[…]`, readable as YAML, and the top level holds one of these keys: `http`, `script-providers`, `cron`, `rules`, `tiles`, `dns`, `hosts`
-
-### <span class="concord-new-field">Loon</span> {#recognition-loon}
-
-One of these sections appears: `[Rewrite]`, `[Argument]`, `[Remote Rule]`, `[Plugin]`
-
-### <span class="concord-new-field">Quantumult X</span> {#recognition-quantumult-x}
-
-One of these sections appears: `[rewrite_local]`, `[filter_local]`, `[task_local]`, `[rewrite_remote]`, `[filter_remote]`, `[server_remote]`. Or a recognizable Quantumult X bare line appears before the first section.
-
-### <span class="concord-new-field">Surge</span> {#recognition-surge}
-
-The default for other sectioned text.
-
-### <span class="concord-new-field">Sections across formats</span> {#recognition-cross-format}
-
-Surge sections also take effect in Loon plugins. `[MITM]` also takes effect in Quantumult X snippets.
-
-## <span class="concord-new-field">Comments and `#!` keys</span> {#meta}
-
-### <span class="concord-new-field">Comment lines</span> {#meta-comments}
-
-```text
-# …
-
-; …
-// …
-```
-
-### <span class="concord-new-field">#! declaration lines</span> {#meta-declarations}
-
-### <span class="concord-new-field">#!name=example</span> {#meta-name}
-
-Module name.
-
-### <span class="concord-new-field">#!desc=example</span> {#meta-desc}
-
-Description.
-
-### <span class="concord-new-field">#!author=example</span> {#meta-author}
-
-Author.
-
-### <span class="concord-new-field">#!icon=https://example.com/icon.png</span> {#meta-icon}
-
-Icon.
-
-### <span class="concord-new-field">#!homepage=https://example.com/</span> {#meta-homepage}
-
-Homepage.
-
-### <span class="concord-new-field">#!category=example</span> {#meta-category}
-
-Category.
-
-### <span class="concord-new-field">#!arguments-desc=example</span> {#meta-arguments-desc}
-
-Argument description.
-
-### <span class="concord-new-field">#!system=iOS</span> {#meta-system}
-
-Target systems
-
-### <span class="concord-new-field">#!tag=example</span> {#meta-tag}
-
-Loon's category; the category when `#!category` is not given
-
-### <span class="concord-new-field">Key values</span> {#meta-values}
-
-For these keys, the first non-empty value is the value. `\n` in a value is a line break.
-
-## <span class="concord-new-field">Requirement expressions</span> {#requirement}
-
-```text
-#!requirement=SYSTEM == 'iOS' && CORE_VERSION >= 20
-```
-
-### <span class="concord-new-field">Condition holds</span> {#requirement-true}
-
-When the condition holds, the module is kept.
-
-### <span class="concord-new-field">Condition does not hold</span> {#requirement-false}
-
-When the condition does not hold, the whole module is skipped.
-
-### <span class="concord-new-field">&&</span> {#requirement-op-0}
-
-```text
-SYSTEM == 'iOS' && CORE_VERSION >= 20
-```
-
-### <span class="concord-new-field">AND</span> {#requirement-op-1}
-
-```text
-SYSTEM == 'iOS' AND CORE_VERSION >= 20
-```
-
-### <span class="concord-new-field">||</span> {#requirement-op-2}
-
-```text
-SYSTEM == 'iOS' || SYSTEM == 'macOS'
-```
-
-### <span class="concord-new-field">OR</span> {#requirement-op-3}
-
-```text
-SYSTEM == 'iOS' OR SYSTEM == 'macOS'
-```
-
-### <span class="concord-new-field">!</span> {#requirement-op-4}
-
-```text
-!(SYSTEM == 'iOS')
-```
-
-### <span class="concord-new-field">NOT</span> {#requirement-op-5}
-
-```text
-NOT (SYSTEM == 'iOS')
-```
-
-### <span class="concord-new-field">()</span> {#requirement-op-6}
-
-```text
-(SYSTEM == 'iOS')
-```
-
-### <span class="concord-new-field">=</span> {#requirement-op-7}
-
-```text
-SYSTEM = 'iOS'
-```
-
-### <span class="concord-new-field">==</span> {#requirement-op-8}
-
-```text
-SYSTEM == 'iOS'
-```
-
-### <span class="concord-new-field">!=</span> {#requirement-op-9}
-
-```text
-SYSTEM != 'iOS'
-```
-
-### <span class="concord-new-field">&lt;&gt;</span> {#requirement-op-10}
-
-```text
-SYSTEM <> 'iOS'
-```
-
-### <span class="concord-new-field">&gt;</span> {#requirement-op-11}
-
-```text
-CORE_VERSION > 20
-```
-
-### <span class="concord-new-field">&lt;</span> {#requirement-op-12}
-
-```text
-CORE_VERSION < 20
-```
-
-### <span class="concord-new-field">&gt;=</span> {#requirement-op-13}
-
-```text
-CORE_VERSION >= 20
-```
-
-### <span class="concord-new-field">=&gt;</span> {#requirement-op-14}
-
-```text
-CORE_VERSION => 20
-```
-
-### <span class="concord-new-field">&lt;=</span> {#requirement-op-15}
-
-```text
-CORE_VERSION <= 20
-```
-
-### <span class="concord-new-field">=&lt;</span> {#requirement-op-16}
-
-```text
-CORE_VERSION =< 20
-```
-
-### <span class="concord-new-field">BEGINSWITH</span> {#requirement-op-17}
-
-```text
-LANGUAGE BEGINSWITH 'zh'
-```
-
-### <span class="concord-new-field">CONTAINS</span> {#requirement-op-18}
-
-```text
-LANGUAGE CONTAINS 'Hans'
-```
-
-### <span class="concord-new-field">ENDSWITH</span> {#requirement-op-19}
-
-```text
-LANGUAGE ENDSWITH 'Hans'
-```
-
-### <span class="concord-new-field">LIKE</span> {#requirement-op-20}
-
-```text
-LANGUAGE LIKE 'zh*'
-```
-
-`*` and `?` are wildcards.
-
-### <span class="concord-new-field">MATCHES</span> {#requirement-op-21}
-
-```text
-LANGUAGE MATCHES 'zh.*'
-```
-
-A regular expression, matching the whole string.
-
-### <span class="concord-new-field">SYSTEM</span> {#system}
-
-```text
-SYSTEM == 'iOS'
-```
-
-On these systems it is the corresponding system name: macOS, iOS, tvOS On other systems, equality comparisons against these three system names never hold.
-
-### <span class="concord-new-field">LANGUAGE</span> {#language}
-
-```text
-LANGUAGE == 'zh-Hans'
-```
-
-The value of `module-language`
-
-### <span class="concord-new-field">CORE_VERSION</span> {#core-version}
-
-```text
-CORE_VERSION >= 20
-```
-
-Takes part in numeric comparisons; the comparison result takes part in deciding whether the module or line is kept
-
-### <span class="concord-new-field">SYSTEM_VERSION</span> {#system-version}
-
-```text
-SYSTEM_VERSION == '17'
-```
-
-Equality comparisons against non-empty strings do not hold
-
-### <span class="concord-new-field">DEVICE_MODEL</span> {#device-model}
-
-```text
-DEVICE_MODEL == 'example'
-```
-
-### <span class="concord-new-field">DEVICE_NAME</span> {#device-name}
-
-```text
-DEVICE_NAME == 'example'
-```
-
-### <span class="concord-new-field">Line requirements</span> {#line-requirement}
-
-A line requirement decides whether that line is kept: kept when the condition holds, skipped when it does not.
-
-#### <span class="concord-new-field">#!REQUIREMENT SYSTEM == 'iOS' hostname = %APPEND% *.example.com</span> {#line-requirement-0}
-
-```text
-#!REQUIREMENT SYSTEM == 'iOS' hostname = %APPEND% *.example.com
-```
-
-#### <span class="concord-new-field">hostname = %APPEND% *.example.com #!REQUIREMENT SYSTEM == 'iOS'</span> {#line-requirement-1}
-
-```text
-hostname = %APPEND% *.example.com #!REQUIREMENT SYSTEM == 'iOS'
-```
-
-` //!REQUIREMENT SYSTEM == 'iOS'` is also a form
-
-#### <span class="concord-new-field">hostname = %APPEND% *.example.com #!IOS-ONLY</span> {#line-requirement-2}
-
-```text
-hostname = %APPEND% *.example.com #!IOS-ONLY
-hostname = %APPEND% *.example.com #!MACOS-ONLY
-hostname = %APPEND% *.example.com #!TVOS-ONLY
-```
-
-Kept on iOS only; `#!MACOS-ONLY` and `#!TVOS-ONLY` likewise, and system markers can also start with `//!`
-
-## <span class="concord-new-field">Merge order</span> {#merge-order}
-
-In the merged result, modules follow `modules` order. Module rules come before the configuration's own rules; module rule sets are rule providers in the merged result. `%INSERT%` lines of `hostname` come after the configuration `hostname`, before other modules' appended lines. `%APPEND%` and unmarked lines of `hostname` come after the configuration `hostname` and all `%INSERT%` lines. `hostname-disabled`, `client-source-address`, and verification-exempt hosts come after the corresponding configuration lists. Rewrite lines, Map Local, and script lines come after the configuration's own lines. `nameserver-policy` and `hosts` entries override configuration entries for the same domain; among modules, later ones override earlier ones. DNS lists (`nameserver` and the like) come before or after the configuration list, or replace it; see each format page. If any module turns on `h2`, the merged `h2` is on.
-
-## <span class="concord-new-field">Remote files</span> {#remote-files}
-
-scripts, Map Local files, jq files
-
-### <span class="concord-new-field">Once ready</span> {#remote-files-ready}
-
-Once a remote file is ready, the line referencing it takes effect.
-
-### <span class="concord-new-field">When MITM is off</span> {#remote-files-mitm-off}
-
-When MITM is off, remote files are not fetched.
+`module-language` sits under `mitm` and applies to all modules. A string, empty by default. The `LANGUAGE` variable of requirement expressions takes this value; see [Requirement expressions](requirement.md#requirement).
+
+- [`.sgmodule` / `[Rewrite]` / `[rewrite_local]` / `.stoverride`](recognition.md)
+- [`#!name` / `#!desc` / `#!author` / `#!icon` / `#!homepage` / `#!category` / `#!arguments-desc` / `#!system` / `#!tag`](meta.md)
+- [`#!requirement`](requirement.md)
+- [`modules`](merge-order.md)

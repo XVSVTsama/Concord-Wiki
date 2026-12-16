@@ -11,8 +11,6 @@ description: "Concord MITM 重写行 map-local：以固定数据响应匹配的 
 
 只执行第一条命中的行，请求不发往上游。
 
-## <span class="concord-new-field">参数形式</span> {#map-local-parameter-form}
-
 参数顺序任意，参数名不区分大小写。
 
 ## <span class="concord-new-field">同一参数出现多次</span> {#map-local-duplicate-parameter}
@@ -65,7 +63,11 @@ base64 编码的正文，解码后应答。缺省 `Content-Type`：`application/
 ^https://cdn\.example\.com/app\.js data=app.js
 ```
 
-资源目录（主目录下 `mitm/resources/`）中的文件名。缺省 `Content-Type`：随扩展名而定，其他扩展名为 `application/octet-stream`。按扩展名确定的缺省 `Content-Type` 覆盖以下扩展名：`avif`、`css`、`gif`、`htm`、`html`、`jpeg`、`jpg`、`js`、`mjs`、`json`、`pdf`、`png`、`svg`、`wasm`、`webp`、`xml`、`txt`
+资源目录（主目录下 `mitm/resources/`）中的文件名。
+
+缺省 `Content-Type` 随扩展名而定，其他扩展名为 `application/octet-stream`。
+
+按扩展名确定的缺省 `Content-Type` 覆盖以下扩展名：`avif`、`css`、`gif`、`htm`、`html`、`jpeg`、`jpg`、`js`、`mjs`、`json`、`pdf`、`png`、`svg`、`wasm`、`webp`、`xml`、`txt`
 
 ## <span class="concord-new-field">data</span> {#data}
 

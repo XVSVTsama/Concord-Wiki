@@ -33,7 +33,7 @@ hostname = api.example.org:8443
 
 ### <span class="concord-new-title">Список хостов</span> {#hostname-list}
 
-Синтаксис записей — как в [`hostname`](../../index.md#hostname) профиля.
+Синтаксис записей — как в [`hostname`](../../hostname.md#hostname) профиля.
 
 ### <span class="concord-new-title">Подстановки `*` и `?`</span> {#hostname-wildcard}
 
@@ -50,13 +50,13 @@ hostname = *.example.com, -ads.example.com
 
 Префикс `-` исключает запись.
 
-### <span class="concord-new-title">Суффикс `:порт`</span> {#hostname-port}
+### <span class="concord-new-title">`api.example.org:8443`</span> {#hostname-port}
 
 ```text
 hostname = api.example.org:8443
 ```
 
-Суффикс `:порт` ограничивает запись этим портом.
+Расшифровывается только порт 8443 у `api.example.org`.
 
 ### <span class="concord-new-title">По умолчанию</span> {#hostname-default}
 
@@ -201,7 +201,7 @@ h2 = true
 
 Этот ключ решает только, включает ли фрагмент; уже включённый в профиле `h2` он не выключает.
 
-## <span class="concord-new-title">`skip-server-cert-verify`</span> {#skip-server-cert-verify}
+## `skip-server-cert-verify` {#skip-server-cert-verify}
 
 ```text
 [mitm]

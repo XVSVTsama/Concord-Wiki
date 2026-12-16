@@ -13,7 +13,7 @@ proxies:
   # reuse: false # v4/5/6 only
   # mode: default # v6 only, default / unshaped / unsafe-raw, must match the server
   # obfs-opts:
-  #   mode: http # http/tls/shadow-tls/jls（v6 不可用 http/tls）
+  #   mode: http # http/tls/shadow-tls/jls
   #   host: bing.com
 
 - name: "snell-shadow-tls"
@@ -84,7 +84,7 @@ Snell 混淆设置。
 
 ### obfs-opts.mode
 
-Snell 混淆模式，可选值 `http`/`tls`/`shadow-tls`/`jls`，不填则无混淆。v6 不可用 `http`/`tls`。
+Snell 混淆模式，可选值 `http`/`tls`/`shadow-tls`/`jls`，不填则无混淆。
 
 ### obfs-opts.host
 

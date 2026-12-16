@@ -10,9 +10,11 @@ description: "Mesh в Concord: объявление mesh-сетей, к кото
 
 Сейчас есть один тип mesh-сети:
 
-| Тип | Описание | Страница |
-|---|---|---|
-| `mesh.tailscale` | Подключение к tailnet Tailscale или собственному управляющему сервису в качестве узла | [Tailscale](tailscale.md) |
+## mesh.tailscale
+
+Подключение к tailnet Tailscale или собственному управляющему сервису в качестве узла
+
+[Tailscale](tailscale.md)
 
 ```{.yaml linenums="1"}
 mesh:

@@ -1,6 +1,6 @@
-# Поддерживаемые типы
+# Типы DNS
 
-Значения `nameserver`, `fallback`, `default-nameserver`, `proxy-server-nameserver`, `direct-nameserver` и каждой политики могут использовать формы ниже. После адреса через `#` можно добавлять параметры; см. [дополнительные параметры](./index.md#additional-params).
+Значения `nameserver`, `fallback`, `default-nameserver`, `proxy-server-nameserver`, `direct-nameserver` и каждой политики могут использовать типы ниже. После адреса через `#` можно добавлять параметры; см. [дополнительные параметры](./index.md#additional-params).
 
 ## UDP
 
@@ -89,12 +89,3 @@
 - rcode://not_implemented    # не реализовано
 - rcode://refused            # запрос отклонён
 ```
-
-## tailscale / easytier
-
-```{.yaml linenums="1"}
-- ts://tailscale
-- et://easytier
-```
-
-Это ядро не поддерживает запросы DNS через узлы Tailscale/EasyTier; записи `ts://`, `tailscale://`, `et://` и `easytier://` пропускаются с предупреждением. Если список содержит только такие записи, запросы сразу возвращают REFUSED; если только такие записи содержит `nameserver`, `fallback` также отбрасывается.

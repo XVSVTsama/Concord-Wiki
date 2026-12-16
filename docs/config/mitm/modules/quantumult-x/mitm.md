@@ -33,7 +33,7 @@ hostname = api.example.org:8443
 
 ### <span class="concord-new-title">主机列表</span> {#hostname-list}
 
-条目语法同配置的 [`hostname`](../../index.md#hostname)。
+条目语法同配置的 [`hostname`](../../hostname.md#hostname)。
 
 ### <span class="concord-new-title">`*`、`?` 通配</span> {#hostname-wildcard}
 
@@ -50,13 +50,13 @@ hostname = *.example.com, -ads.example.com
 
 `-` 前缀排除该条目。
 
-### <span class="concord-new-title">`:端口` 后缀</span> {#hostname-port}
+### <span class="concord-new-title">`api.example.org:8443`</span> {#hostname-port}
 
 ```text
 hostname = api.example.org:8443
 ```
 
-`:端口` 后缀限定端口。
+只解密 `api.example.org` 的 8443 端口。
 
 ### <span class="concord-new-title">默认</span> {#hostname-default}
 
@@ -201,7 +201,7 @@ h2 = true
 
 本键只决定本片段是否开启，不关闭配置中已经开启的 `h2`。
 
-## <span class="concord-new-title">`skip-server-cert-verify`</span> {#skip-server-cert-verify}
+## `skip-server-cert-verify` {#skip-server-cert-verify}
 
 ```text
 [mitm]

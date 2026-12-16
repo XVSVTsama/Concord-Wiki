@@ -31,7 +31,12 @@ While the current member's score is within the best score plus the tolerance, no
 
 Adjusts priority by member name. It consists of `pattern:factor` pairs separated by `;`, for example `'^East$:1.5; (?i)jp:0.5'`.
 
-* `pattern` is matched against the member name: as a regular expression if it compiles as one, otherwise as a substring. If the name contains `:`, write it as `\:` in `pattern`.
-* Members are matched against the rules in order, and the first matching rule takes effect; when no rule matches, the factor is `1`.
-* `factor` is a positive number; the member's latency is divided by `factor` before scoring. A `factor` greater than `1` gives the member higher priority, and a `factor` below `1` gives it lower priority.
-* Malformed pairs (missing `:`, a `factor` that is not a positive number, and so on) are skipped, and the remaining pairs take effect as usual.
+### pattern
+
+`pattern` is matched against the member name: as a regular expression if it compiles as one, otherwise as a substring. If the name contains `:`, write it as `\:` in `pattern`.
+
+Members are matched against the rules in order, and the first matching rule takes effect; when no rule matches, the factor is `1`.
+
+### factor
+
+`factor` is a positive number; the member's latency is divided by `factor` before scoring. A `factor` greater than `1` gives the member higher priority, and a `factor` below `1` gives it lower priority.

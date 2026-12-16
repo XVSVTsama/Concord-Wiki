@@ -10,9 +10,11 @@ and routing rule evaluation.
 
 There is currently one mesh type:
 
-| Type | Description | Page |
-|---|---|---|
-| `mesh.tailscale` | Join a Tailscale tailnet or a self-hosted control service as a node | [Tailscale](tailscale.md) |
+## mesh.tailscale
+
+Join a Tailscale tailnet or a self-hosted control service as a node
+
+[Tailscale](tailscale.md)
 
 ```{.yaml linenums="1"}
 mesh:

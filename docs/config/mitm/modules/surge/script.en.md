@@ -82,7 +82,7 @@ net3 = type=event,event-name=profile-reloaded,script-path=net.js
 
 The event name on which an `event` script runs (`network-changed` for a network change, `engine-started` for engine start, `profile-reloaded` for a configuration reload), deciding only the trigger event of `event` scripts, other types not being triggered by it.
 
-## <span class="concord-new-title">enable</span> {#enable}
+## enable {#enable}
 
 ```text
 clean = type=http-response,pattern=^https://api\.example\.com/,enable=false,script-path=clean.js

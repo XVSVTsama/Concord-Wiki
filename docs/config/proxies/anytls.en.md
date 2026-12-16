@@ -39,9 +39,6 @@ proxies:
 
 [TLS Fields](./tls.md)
 
-!!! tip
-    To hide the SNI, combine with [ECH](./tls.md#ech-opts), or use it together with [ShadowTLS](./tls.md#shadow-tls-opts) or [JLS](./tls.md#jls-opts).
-
 ## password
 
 Required. The AnyTLS password.

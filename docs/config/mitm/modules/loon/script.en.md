@@ -8,7 +8,7 @@ generic then script("<path>"[, <argument>]) [with <options…>]
 network-changed then script("<path>"[, <argument>]) [with <options…>]
 ```
 
-Conditions are written as in [Rewrite, new syntax](rewrite-new.md#condition).
+Conditions are written as in [Rewrite, new syntax](rewrite-new.md).
 
 ### <span class="concord-new-title">request</span> {#request}
 
@@ -77,7 +77,7 @@ cron "0 9 * * *" then script("daily.js")
 
 Declared arguments correspond by name and keep their type, and a valueless argument is `null`; with the argument omitted the script has no argument.
 
-### <span class="concord-new-title">enable</span> {#enable}
+### enable {#enable}
 
 ```text
 cron "0 9 * * *" then script("daily.js") with enable=${enabled}, tag="Daily"

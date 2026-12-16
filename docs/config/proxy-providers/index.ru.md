@@ -59,7 +59,6 @@ proxy-providers:
 
 Обязательно. Имя ключа под `proxy-providers`, например `provider1`. Не должно повторяться и не должно быть `default`.
 
-При совпадении имени с [группой прокси](../proxy-groups/index.md#name), у которой есть участники в `proxies`, загрузка конфигурации завершается ошибкой.
 
 ## type
 
@@ -77,7 +76,7 @@ proxy-providers:
 
 Обязательно при `type: file` — путь к файлу. При `type: http` необязательно — путь кэша скачанного содержимого; если не указан, используется `proxies/<MD5 от URL>` в домашнем каталоге.
 
-Путь должен находиться внутри домашнего каталога (указывается параметром запуска `-d`) и не должен проходить через символическую ссылку. Выход за пределы приводит к ошибке загрузки конфигурации с указанием провайдера и пути.
+Путь должен находиться внутри домашнего каталога (указывается параметром запуска `-d`) и не должен проходить через символическую ссылку.
 
 ## interval
 
@@ -103,9 +102,7 @@ proxy-providers:
 
 Приватный ключ расшифровки, указываемый, если содержимое зашифровано age. Зашифрованное содержимое имеет формат ASCII armor [age-encryption.org/v1](https://age-encryption.org/v1).
 
-Приватный ключ — x25519 типа `AGE-SECRET-KEY-1...`, постквантовые приватные ключи `AGE-SECRET-KEY-PQ-1...` не поддерживаются. Неправильный формат приватного ключа приводит к ошибке загрузки конфигурации.
-
-Ядро не отправляет публичный ключ на сервер само; при необходимости задайте `X-Age-Public-Key` в `header` самостоятельно или передайте его поставщику содержимого другим способом.
+Приватный ключ — x25519 типа `AGE-SECRET-KEY-1...`.
 
 ## health-check
 
@@ -117,7 +114,7 @@ proxy-providers:
 
 ### health-check.url
 
-Адрес проверки здоровья, заполняется при включении. Если не указан, периодические проверки не выполняются. Рекомендуется один из следующих адресов:
+Адрес проверки здоровья, заполняется при включении. Если не указан, периодические проверки не выполняются.
 
 === "Cloudflare"
     ```{.yaml linenums="1"}
@@ -163,27 +160,55 @@ proxy-providers:
 
 Замена выполняется до добавления `additional-prefix` / `additional-suffix`.
 
-### Остальные параметры override
+### override.tfo
 
-Следующие поля записываются прямо в каждый узел и имеют то же значение, что и одноимённые поля узла:
+См. [tfo](../proxies/index.md#tfo).
 
-* [tfo](../proxies/index.md#tfo)
-* [mptcp](../proxies/index.md#mptcp)
-* [udp](../proxies/index.md#udp)
-* [udp-over-tcp](../proxies/ss.md#udp-over-tcp) (Shadowsocks)
-* [up / down](../proxies/hysteria2.md#updown) (Hysteria / Hysteria2)
-* [skip-cert-verify](../proxies/tls.md#skip-cert-verify)
-* [name-cert-verify](../proxies/tls.md#name-cert-verify)
-* [dialer-proxy](../proxies/index.md#dialer-proxy)
-* [interface-name](../proxies/index.md#interface-name)
-* [routing-mark](../proxies/index.md#routing-mark)
-* [ip-version](../proxies/index.md#ip-version)
+### override.mptcp
+
+См. [mptcp](../proxies/index.md#mptcp).
+
+### override.udp
+
+См. [udp](../proxies/index.md#udp).
+
+### override.udp-over-tcp
+
+См. [udp-over-tcp](../proxies/ss.md#udp-over-tcp) (Shadowsocks).
+
+### override.up/down
+
+См. [up / down](../proxies/hysteria2.md#updown) (Hysteria / Hysteria2).
+
+### override.skip-cert-verify
+
+См. [skip-cert-verify](../proxies/tls.md#skip-cert-verify).
+
+### override.name-cert-verify
+
+См. [name-cert-verify](../proxies/tls.md#name-cert-verify).
+
+### override.dialer-proxy
+
+См. [dialer-proxy](../proxies/index.md#dialer-proxy).
+
+### override.interface-name
+
+См. [interface-name](../proxies/index.md#interface-name).
+
+### override.routing-mark
+
+См. [routing-mark](../proxies/index.md#routing-mark).
+
+### override.ip-version
+
+См. [ip-version](../proxies/index.md#ip-version).
 
 ## filter
 
-Отбирает узлы, чьё имя соответствует ключевому слову или [регулярному выражению](https://github.com/ziishaned/learn-regex/blob/master/translations/README-cn.md). Несколько регулярных выражений можно разделять символом `` ` ``.
+Отбирает узлы, чьё имя соответствует ключевому слову или регулярному выражению. Несколько регулярных выражений можно разделять символом `` ` ``.
 
-Узлы выводятся сгруппированными в порядке сегментов, каждый узел встречается только один раз. Если после фильтрации узлов не осталось, загрузка провайдера завершается ошибкой.
+Узлы выводятся сгруппированными в порядке сегментов, каждый узел встречается только один раз.
 
 ## exclude-filter
 
@@ -191,7 +216,7 @@ proxy-providers:
 
 ## exclude-type
 
-Исключает узлы по типу, регулярные выражения не поддерживаются, несколько типов разделяются символом `|`. Сравнивается значение `type` из файла конфигурации (например, `ss`, `vmess`) без учёта регистра.
+Исключает узлы по типу, несколько типов разделяются символом `|`. Сравнивается значение `type` из файла конфигурации (например, `ss`, `vmess`) без учёта регистра.
 
 ## payload
 
