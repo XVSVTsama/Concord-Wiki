@@ -4,9 +4,9 @@ description: "Concord MITM Stash 覆写（.stoverride）：顶层键、arguments
 
 # <span class="concord-new-title">Stash 覆写（.stoverride）</span> <span class="concord-new-badge">✦ Concord 新增</span> {#stash}
 
-Stash 覆写是一份 YAML。没有段头行、且顶层含 `http`、
-`script-providers`、`cron`、`rules`、`tiles`、`dns`、`hosts`
-之一时，按 Stash 覆写读；否则不按本页读。
+Stash 覆写是 YAML 文档。同一份 YAML 可含要解密的主机、URL 与
+头部/正文重写、脚本、规则、DNS 与 hosts，并可含 `arguments`
+参数声明；参数值在启用时选定。
 
 ```yaml
 name: Example
@@ -32,48 +32,32 @@ rules:
   - DOMAIN-SUFFIX,ads.example.com,REJECT
 ```
 
+上例含 `select` 参数 `region`（`default` 为 `HK`）、`mitm`
+主机 `*.example.com`、`url-rewrite` 的 `reject`、挂在 API
+响应上的 `clean` 脚本与一条 `REJECT` 规则。`clean` 的
+`require-body` 为 `true`，脚本本体由
+`script-providers.clean.url` 给出。
+
+无段头行、顶层含有 `http`、`script-providers`、`cron`、
+`rules`、`tiles`、`dns`、`hosts` 之一的文件，生效为
+Stash 覆写。
+
 ## 顶层键 {#top-level}
 
 | 名称 | 类型 | 默认 | 说明 |
 |---|---|---|---|
-| `name` | 字符串 | 空 | 展示名 |
-| `desc` | 字符串 | 空 | 展示说明 |
-| `icon` | 字符串 | 空 | 展示图标 |
-| `category` | 字符串 | 空 | 展示分类 |
-| `author` | 字符串 | 空 | 展示作者 |
-| `homepage` | 字符串 | 空 | 展示主页 |
-| `openUrl`、`manual`、`date`、`version` | — | — | 不保存 |
-| `arguments-version` | — | — | 无效果 |
-| `arguments` | 映射 | 空 | 参数声明，见下节 |
-| `http` | 映射 | 空 | 主机、重写、mock 与脚本，见 `http` 节 |
-| `cron` | 映射 | 空 | 定时脚本，见 `cron` 节 |
-| `rules` | 列表 | 空 | 规则行，见 `rules` 节 |
-| `rule-providers` | 映射 | 空 | 规则集声明，见 `rule-providers` 节 |
-| `script-providers` | 映射 | 空 | 脚本来源，见 `script-providers` 节 |
-| `dns` | 映射 | 空 | DNS 列表，见 `dns` 节 |
-| `hosts` | 映射 | 空 | 域名解析，见 `hosts` 节 |
-| `proxies`、`proxy-groups`、`proxy-providers` | — | — | 不生效：节点不由覆写改 |
-| `tiles` | — | — | 不生效 |
-| 未列出的顶层键 | — | — | 不生效 |
-
-展示键的值去掉首尾空白后保存，空值不保存；
-展示键里不填 `${args.<名>}` 引用。
+| `arguments` | 映射 | 空 | 参数声明，见 [`arguments`](#arguments) |
+| `http` | 映射 | 空 | 主机、重写、mock 与脚本，见 [`http`](#http) |
+| `cron` | 映射 | 空 | 定时脚本，见 [`cron`](#cron) |
+| `rules` | 列表 | 空 | 规则行，见 [`rules`](#rules) |
+| `rule-providers` | 映射 | 空 | 规则集声明，见 [`rule-providers`](#rule-providers) |
+| `script-providers` | 映射 | 空 | 脚本来源，见 [`script-providers`](#script-providers) |
+| `dns` | 映射 | 空 | DNS 列表，见 [`dns`](#dns) |
+| `hosts` | 映射 | 空 | 域名解析，见 [`hosts`](#hosts) |
 
 ## arguments {#arguments}
 
-`arguments` 是参数名到声明的映射。声明不是映射的参数跳过。
-
-| 名称 | 取值 | 默认 | 说明 |
-|---|---|---|---|
-| `type` | `input` / `select` / `switch` | `input` | 控件形态；写其他值或不写都按 `input` 读 |
-| `title` | 字符串 | 空 | 展示名 |
-| `description` | 字符串 | 空 | 展示说明 |
-| `default` | 任意标量 | 空；`switch` 为 `false` | 用户未给值时的缺省值 |
-| `options` | 列表 | 空 | `select` 的选项；每项写 `{value, label}` 或直接写值，只取 `value`，`label` 不保存 |
-| `value-type` | `integer` | — | 写 `integer` 时参数按数字读 |
-
-选项全为整数时，参数也按数字读。`switch` 无 `default` 时缺省 `false`；
-`input`、`select` 无 `default` 时缺省为空。
+`arguments` 是参数名到声明的映射，参数值在启用时选定：
 
 ```yaml
 arguments:
@@ -93,24 +77,48 @@ arguments:
     type: switch
 ```
 
+上例含 `select`、`input` 与 `switch` 三种 `type`。
+
+| 名称 | 取值 | 默认 | 说明 |
+|---|---|---|---|
+| `type` | `input` / `select` / `switch` | `input` | 控件形态 |
+| `title` | 字符串 | 空 | 标题 |
+| `description` | 字符串 | 空 | 说明 |
+| `default` | 任意标量 | 空；`switch` 为 `false` | 未给值时的缺省值 |
+| `options` | 列表 | 空 | `select` 的选项 |
+| `value-type` | `integer` | — | 写 `integer` 时参数值为数字 |
+
+- `options` 每项写成 `{value, label}` 或直接写值；
+  `{value, label}` 中的 `value` 为选项值。
+- 选项全为整数时，参数值为数字。
+
 ### ${args.<名>} 填充 {#args-fill}
 
-除展示键外，所有值中的 `${args.<名>}` 在读前填入用户给的值
-或声明的缺省值。映射的键不填；`arguments` 声明里写引用不生效。
+`${args.<名>}` 引用处最终为选定值；未选定时为声明的
+`default`：
+
+```yaml
+http:
+  script:
+    - match: ^https://api\.example\.com/
+      name: clean
+      type: response
+      timeout: "${args.retries}"
+      argument: "region=${args.region}"
+```
 
 | 写法 | 说明 |
 |---|---|
-| 整串只有一个引用，如 `timeout: "${args.retries}"` | 保留参数类型：`switch` 填布尔，数字参数填数字，其余填字符串 |
-| 串内引用，如 `https://${args.region}.example.com/` | 按文本填入 |
-| `${args.<名>\|json}` | 填该值的 JSON 写法 |
-| `$${args.<名>}` | 字面文本，不填充 |
-| 未声明的引用 | 原样保留 |
+| 整串只有一个引用，如 `timeout: "${args.retries}"` | 最终值保留参数类型：`switch` 为布尔，数字参数为数字，其余为字符串 |
+| 串内引用，如 `https://${args.region}.example.com/` | 该处为值的文本 |
+| `${args.<名>\|json}` | 该处为该值的 JSON 写法 |
+| `$${args.<名>}` | 最终为字面文本 |
+| 未声明的引用 | 最终仍为该引用文本 |
 
 ## YAML 锚点与合并键 {#yaml-anchors}
 
-锚点（`&名`）、别名（`*名`）与合并键（`<<`）按 YAML 展开后再读。
-合并键的值是映射或映射列表；同名键以显式写的为准，
-列表合并时靠前的映射优先。
+别名（`*名`）处最终为锚点（`&名`）处的内容；合并键
+（`<<`）把被合并映射的键带入当前映射：
 
 ```yaml
 http:
@@ -123,18 +131,24 @@ http:
       name: clean-copy
 ```
 
-引用未定义的锚点、显式键重复、或合并键的值不是映射时，
-整份文档不按 Stash 覆写读。
+上例第二项最终为 `name: clean-copy`、`type: response` 与
+锚点项的 `match`。合并键的值是映射或映射列表；最终同名键
+取显式写的值，值为映射列表时取靠前映射的值。
 
 ## http {#http}
 
-`http` 下各键的值是列表，每项一条。值不是列表的键不生效；
-其中 `ca`、`ca-passphrase` 由宿主管理不读。
-未列出的列表键，每项都不生效。
+`http` 下各键的值是列表，每项一条。
 
 ### mitm {#http-mitm}
 
-每项一个要解密的主机。
+每项写一个要解密的主机。不写端口时按 443：
+
+```yaml
+http:
+  mitm:
+    - "*.example.com"
+    - "api.example.org:8443"
+```
 
 | 写法 | 说明 |
 |---|---|
@@ -144,28 +158,19 @@ http:
 
 ### force-http-engine {#http-force-http-engine}
 
-每项一个主机，同 Surge `[General]` 的 `force-http-engine-hosts`：
-命中的明文 HTTP 过 HTTP 引擎，TLS 不解密。
+每项写一个主机，写法同 Surge `[General]` 的
+`force-http-engine-hosts`。命中的明文 HTTP 过 HTTP 引擎，
+TLS 不解密：
 
 ```yaml
 http:
-  mitm:
-    - "*.example.com"
-    - "api.example.org:8443"
   force-http-engine:
     - "plain.example.net"
 ```
 
 ### url-rewrite {#http-url-rewrite}
 
-别名 `rewrite` 同效。每项 `<URL 正则> [<替换>] <类型>`，
-三段都以空格分隔、不含空格。
-
-| 类型 | 替换 | 说明 |
-|---|---|---|
-| `reject`、`reject-200`、`reject-img`、`reject-dict`、`reject-array` | 可省，或写 `-` | 直接拒绝应答，五种应答形态不同；写了替换也丢弃 |
-| `302`、`307` | 必填 | 重定向到替换给的目标 |
-| `transparent`、`header` | 必填 | 以替换改写 URL 后转发 |
+别名 `rewrite` 与 `url-rewrite` 相同：
 
 ```yaml
 http:
@@ -174,19 +179,16 @@ http:
     - ^http://example\.com/ https://example.com/ 302
 ```
 
-未列出的类型整项不生效。
+每项写成 `<URL 正则> [<替换>] <类型>`，
+三段都以空格分隔、本身不含空格。
+
+| 类型 | 替换 | 说明 |
+|---|---|---|
+| `reject`、`reject-200`、`reject-img`、`reject-dict`、`reject-array` | 可省，或写 `-` | 直接拒绝应答，五种应答形态不同 |
+| `302`、`307` | 必填 | 重定向到替换给的目标 |
+| `transparent`、`header` | 必填 | 以替换改写 URL 后转发 |
 
 ### header-rewrite {#http-header-rewrite}
-
-每项 `<URL 正则> <阶段>-<动作> <头名> [值]`。
-阶段写 `request` 或 `response`。
-
-| 动作 | 值 | 说明 |
-|---|---|---|
-| `add` | 行尾余下文本，可含空格 | 加一个头 |
-| `del` | 不写 | 删该头 |
-| `replace` | 行尾余下文本，可含空格 | 换该头的值 |
-| `replace-regex` | `<正则> <替换>` | 对该头的值做正则替换；替换可含空格 |
 
 ```yaml
 http:
@@ -196,9 +198,28 @@ http:
     - ^https://api\.example\.com/ response-replace-regex Server nginx concord
 ```
 
+每项写成 `<URL 正则> <阶段>-<动作> <头名> [值]`，
+阶段写 `request` 或 `response`。
+
+| 动作 | 值 | 说明 |
+|---|---|---|
+| `add` | 行尾余下文本，可含空格 | 加一个头 |
+| `del` | 不写 | 删该头 |
+| `replace` | 行尾余下文本，可含空格 | 换该头的值 |
+| `replace-regex` | `<正则> <替换>` | 对该头的值做正则替换；替换可含空格 |
+
 ### body-rewrite {#http-body-rewrite}
 
-每项 `<URL 正则> <阶段>-<动作> …`，阶段写 `request` 或 `response`。
+```yaml
+http:
+  body-rewrite:
+    - ^https://api\.example\.com/ response-jq del(.ads)
+    - ^https://api\.example\.com/ response-json-del data.ads
+    - ^https://api\.example\.com/ response-replace-regex "ad":true "ad":false
+```
+
+每项写成 `<URL 正则> <阶段>-<动作> …`，
+阶段写 `request` 或 `response`。
 
 | 动作 | 参数 | 说明 |
 |---|---|---|
@@ -209,29 +230,12 @@ http:
 | `json-del` | 键路径 | 只删既非 `null` 也非 `false` 的路径 |
 
 键路径同 Loon：`data.ads[0].id`，可带 `$` 或 `$.` 前缀。
-`json-add`、`json-replace` 的值按 JSON 读，读不成 JSON 时按字符串。
-
-```yaml
-http:
-  body-rewrite:
-    - ^https://api\.example\.com/ response-jq del(.ads)
-    - ^https://api\.example\.com/ response-json-del data.ads
-    - ^https://api\.example\.com/ response-replace-regex "ad":true "ad":false
-```
+`json-add`、`json-replace` 写入的值：写成 JSON 时为该
+JSON 值，不是 JSON 时为该字符串。
 
 ### mock {#http-mock}
 
-每项是映射，以本地数据直接应答。
-
-| 名称 | 类型 | 默认 | 说明 |
-|---|---|---|---|
-| `match` | URL 正则 | 必填 | 命中的请求；不写整项不生效 |
-| `text` | 字符串 | 空 | 应答正文；缺省 `Content-Type` 为 `text/plain; charset=utf-8` |
-| `base64` | 字符串 | — | 应答正文的 base64；与 `text` 都给时取 `base64`，缺省 `Content-Type` 为 `application/octet-stream`；解码失败整项不生效 |
-| `status-code` | 整数 | `200` | 应答状态码；写不出合法状态码整项不生效 |
-| `headers` | 映射 | 空 | 头名到值或值列表；同名覆盖缺省 `Content-Type` |
-
-`text` 与 `base64` 都不写时，正文为空。
+每项是一个映射：
 
 ```yaml
 http:
@@ -242,21 +246,23 @@ http:
         Content-Type: application/json
 ```
 
-### script {#http-script}
-
-每项是映射。脚本本体按 `name` 到 `script-providers` 里找，
-找不到整项不生效。
-
 | 名称 | 类型 | 默认 | 说明 |
 |---|---|---|---|
-| `name` | 字符串 | 必填 | 脚本名，也是 `script-providers` 的键 |
-| `type` | `request` / `response` | 必填 | 阶段；写其他值整项不生效 |
-| `match` | URL 正则 | 必填 | 命中的请求；不写整项不生效 |
-| `require-body` | 布尔 | `false` | 写 `true` 时等完整正文 |
-| `binary-mode` | 布尔 | `false` | 写 `true` 时正文按二进制交给脚本 |
-| `max-size` | 整数 | `0` | 正文大小上限；写不出整数按 `0` |
-| `timeout` | 数字（秒） | 不设 | 脚本超时；非正数不读 |
-| `argument` | 字符串 | 空 | 传给脚本的参数 |
+| `match` | URL 正则 | 必填 | 命中的请求 |
+| `text` | 字符串 | 空 | 应答正文 |
+| `base64` | 字符串 | — | 应答正文的 base64 |
+| `status-code` | 整数 | `200` | 应答状态码 |
+| `headers` | 映射 | 空 | 头名到值或值列表 |
+
+- `text` 的缺省 `Content-Type` 为 `text/plain; charset=utf-8`；
+  `base64` 的缺省 `Content-Type` 为 `application/octet-stream`。
+  两者都给时正文为 `base64` 的内容；都不写时正文为空。
+- `headers` 里有 `Content-Type` 时，最终 `Content-Type` 为其值。
+
+### script {#http-script}
+
+每项是一个映射，`name` 对应
+[`script-providers`](#script-providers) 中同名项的脚本本体：
 
 ```yaml
 http:
@@ -268,16 +274,21 @@ http:
       timeout: 10
 ```
 
+| 名称 | 类型 | 默认 | 说明 |
+|---|---|---|---|
+| `name` | 字符串 | 必填 | 脚本名，也是 `script-providers` 的键 |
+| `type` | `request` / `response` | 必填 | 阶段 |
+| `match` | URL 正则 | 必填 | 命中的请求 |
+| `require-body` | 布尔 | `false` | 写 `true` 时等完整正文 |
+| `binary-mode` | 布尔 | `false` | 写 `true` 时正文按二进制交给脚本 |
+| `max-size` | 整数 | `0` | 正文大小上限 |
+| `timeout` | 数字（秒） | 不设 | 脚本超时 |
+| `argument` | 字符串 | 空 | 传给脚本的参数 |
+
 ## cron {#cron}
 
-`cron` 只读 `script` 列表，其余键不生效；`script` 不是列表时不生效。
-每项同 `http.script`，差别只有三处：
-
-| 名称 | 说明 |
-|---|---|
-| `cron` | cron 表达式，必填；不写整项不生效 |
-| `type` | 不读 |
-| `match` | 不读 |
+`cron.script` 每项的写法同 [`http.script`](#http-script)，
+触发条件为 cron 表达式：
 
 ```yaml
 cron:
@@ -289,21 +300,35 @@ script-providers:
     url: https://cdn.test/daily.js
 ```
 
+| 名称 | 说明 |
+|---|---|
+| `cron` | cron 表达式，必填 |
+
 ## script-providers {#script-providers}
 
-按脚本名给来源，键与 `http.script`、`cron.script` 的 `name` 对应。
+`script-providers` 按脚本名给出脚本本体。键与
+`http.script`、`cron.script` 的 `name` 对应：
+
+```yaml
+script-providers:
+  clean:
+    url: https://cdn.test/clean.js
+```
 
 | 名称 | 类型 | 默认 | 说明 |
 |---|---|---|---|
 | `url` | 字符串 | — | 脚本 URL |
-| `path` | 字符串 | — | 脚本路径；与 `url` 都给时取 `url` |
-| `payload` | 字符串 | — | 脚本全文；只在 `url`、`path` 都不给时读 |
-| `interval` 等未列出的键 | — | — | 不读 |
+| `path` | 字符串 | — | 脚本路径 |
+| `payload` | 字符串 | — | 脚本全文 |
+
+三者都给时最终生效的是 `url` 的脚本；不给 `url` 时为
+`path` 的脚本；`url`、`path` 都不给时为 `payload`。
 
 ## rules {#rules}
 
-每项一行规则，语法同 Surge 的 `[Rule]`。
-引用 `rule-providers` 声明的规则集写 `RULE-SET,<名>,<策略>`。
+`rules` 每项一行规则，语法同 Surge 的 `[Rule]`。
+引用 `rule-providers` 声明的规则集时，写
+`RULE-SET,<名>,<策略>`：
 
 ```yaml
 rules:
@@ -313,24 +338,8 @@ rules:
 
 ## rule-providers {#rule-providers}
 
-按名声明规则集。声明读不懂时整个规则集不生效。
-
-| 名称 | 取值 | 默认 | 说明 |
-|---|---|---|---|
-| `behavior` | `domain` / `ipcidr` / `classical` | 必填 | 规则集内容形态；写其他值不生效 |
-| `format` | `yaml` / `text` / `mrs` | `yaml` | 内容格式；`classical` 不可配 `mrs` |
-| `type` | `inline` / `http` | `http` | 来源；`file` 与其他类型不生效 |
-| `payload` | 列表 | — | `type: inline` 时的内容，见下 |
-| `url` | 字符串 | — | `type: http` 或省略 `type` 时必填 |
-| `interval` | 整数（秒） | — | 更新间隔 |
-
-`type: inline` 时 `payload` 每项的读法随 `behavior`：
-
-| `behavior` | 每项 |
-|---|---|
-| `domain` | 一个域名 |
-| `ipcidr` | 一个 CIDR；一项写错整个规则集不生效 |
-| `classical` | 一条无策略规则 |
+`rule-providers` 按名声明规则集，供 [`rules`](#rules) 引用。
+规则集内容或内联写，或由 URL 给出：
 
 ```yaml
 rule-providers:
@@ -347,23 +356,26 @@ rule-providers:
     interval: 86400
 ```
 
+| 名称 | 取值 | 默认 | 说明 |
+|---|---|---|---|
+| `behavior` | `domain` / `ipcidr` / `classical` | 必填 | 规则集内容形态 |
+| `format` | `yaml` / `text` / `mrs` | `yaml` | 内容格式 |
+| `type` | `inline` / `http` | `http` | 来源 |
+| `payload` | 列表 | — | `type: inline` 时的内容，见下 |
+| `url` | 字符串 | — | `type: http` 或省略 `type` 时必填 |
+| `interval` | 整数（秒） | — | 更新间隔 |
+
+`type: inline` 时，`payload` 每项随 `behavior` 为：
+
+| `behavior` | 每项 |
+|---|---|
+| `domain` | 一个域名 |
+| `ipcidr` | 一个 CIDR |
+| `classical` | 一条无策略规则 |
+
 ## dns {#dns}
 
-| 名称 | 类型 | 默认 | 说明 |
-|---|---|---|---|
-| `nameserver` | 服务器列表或单值 | 空 | DNS 服务器 |
-| `default-nameserver` | 服务器列表或单值 | 空 | 默认 DNS 服务器 |
-| `fake-ip-filter` | 列表或单值 | 空 | fake-ip 过滤列表 |
-| `nameserver-policy` | 映射 | 空 | 域名到服务器或服务器列表 |
-| 未列出的键 | — | — | 不生效 |
-
-服务器写法同 Surge 的 `[General]`：IP（可带端口，IPv6 用方括号）、
-`system` / `syslib`，或 `udp`、`tcp`、`tls`、`https`、`http`、
-`quic`、`system`、`dhcp`、`rcode` 方案的 URL。
-一项读不懂，整个键不生效。
-
-三个列表键默认排在配置对应列表之前。键行尾注释写 `#!append`
-排在其后，写 `#!replace` 替换配置对应列表：
+`dns` 含 DNS 服务器、fake-ip 过滤与域名对应的服务器：
 
 ```yaml
 dns:
@@ -375,15 +387,26 @@ dns:
     example.com: 8.8.8.8
 ```
 
+| 名称 | 类型 | 默认 | 说明 |
+|---|---|---|---|
+| `nameserver` | 服务器列表或单值 | 空 | DNS 服务器 |
+| `default-nameserver` | 服务器列表或单值 | 空 | 默认 DNS 服务器 |
+| `fake-ip-filter` | 列表或单值 | 空 | fake-ip 过滤列表 |
+| `nameserver-policy` | 映射 | 空 | 域名到服务器或服务器列表 |
+
+服务器写法同 Surge 的 `[General]`：IP（可带端口，IPv6 用方括号）、
+`system` / `syslib`，或 `udp`、`tcp`、`tls`、`https`、`http`、
+`quic`、`system`、`dhcp`、`rcode` 方案的 URL。
+
+三个列表键（`nameserver`、`default-nameserver`、`fake-ip-filter`）
+的最终顺序：默认本列表在前、配置对应列表在后；键行尾注释
+标记 `#!append` 时配置对应列表在前、本列表在后；
+`#!replace` 时最终只有本列表。上例的 `nameserver` 排在
+配置的 `nameserver` 之后。
+
 ## hosts {#hosts}
 
-域名到解析目标的映射。值写单个目标或目标列表。
-
-| 值 | 说明 |
-|---|---|
-| IP 或别名域名，可写列表 | 该域名解析到这些目标 |
-| `server:<DNS 服务器>` | 该域名的 `nameserver-policy`，服务器写法同 `dns` |
-| `script:<脚本名>` | 由该 `dns` 脚本解析 |
+`hosts` 是域名到解析目标的映射，值写单个目标或目标列表：
 
 ```yaml
 hosts:
@@ -394,4 +417,8 @@ hosts:
   internal.example.com: server:1.1.1.1
 ```
 
-目标读不懂的条目不生效，其余条目照常读。
+| 值 | 说明 |
+|---|---|
+| IP 或别名域名，可写列表 | 该域名解析到这些目标 |
+| `server:<DNS 服务器>` | 该域名的 `nameserver-policy`，服务器写法同 `dns` |
+| `script:<脚本名>` | 由该 `dns` 脚本解析 |

@@ -4,17 +4,9 @@ description: "Concord MITM Surge modules (.sgmodule): sections, keys and rule sy
 
 # <span class="concord-new-title">Surge modules (.sgmodule)</span> <span class="concord-new-badge">✦ New in Concord</span> {#surge}
 
-A Surge module is sectioned text: `#!` lines declare the name, arguments,
-and the like, and under each `[section]` rules, rewrites, and scripts are
-written line by line. The following sections are read: `[General]`,
-`[Host]`, `[Rule]`, `[IP Rewrite]`, `[URL Rewrite]`, `[Header Rewrite]`,
-`[Body Rewrite]`, `[Map Local]`, `[MITM]`, `[Script]`,
-`[Ruleset <name>]`.
-
-Other formats' alias keys in the same section are also read by section,
-regardless of the recognition result; see [Loon plugins](loon.md) and
-[Quantumult X snippets](quantumult-x.md). For display keys, requirement
-expressions, and merge order, see [Modules](index.md).
+A Surge module is a sectioned text file containing rules, rewrites, and
+scripts. `#!` lines declare the name, arguments, and the like; content is
+written line by line under each `[section]`. Example:
 
 ```text
 #!name=Example
@@ -29,36 +21,58 @@ hostname = %APPEND% {{{host}}}
 clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,script-path=https://cdn.test/clean.js
 ```
 
+- The final content of `{{{host}}}` is the value of the `host`
+  argument (default `api.example.com`) ([`#!arguments`](#arguments)).
+- The `[General]` list uses `%APPEND%` to follow the corresponding
+  configuration list.
+- The `[Rule]` rules go before the configuration's own rules.
+- `[MITM]` asks to decrypt `api.example.com`; the script file is fetched
+  from its URL in the background.
+
+Sections include `[General]`, `[Host]`, `[Rule]`, `[IP Rewrite]`,
+`[URL Rewrite]`, `[Header Rewrite]`, `[Body Rewrite]`, `[Map Local]`,
+`[MITM]`, `[Script]`, and `[Ruleset <name>]`.
+Other formats' alias keys in the same section take effect just as
+this section's own keys do
+([Loon plugins](loon.md), [Quantumult X snippets](quantumult-x.md)).
+`[Rewrite]`, `[Argument]`, `[Remote Rule]`, and `[Plugin]` are Loon
+sections, and `[rewrite_local]` and its kin are Quantumult X sections;
+the content of these sections likewise takes effect.
+Display keys, requirement expressions, and the final position order
+of the sections: [Modules](index.md).
+
 ## `#!arguments` {#arguments}
 
-Declares module arguments: `#!arguments=name:default,…`, comma-separated.
+`#!arguments` declares arguments; lines refer to an argument as
+`{{{name}}}`.
+
+```text
+#!arguments=host:api.example.com,on:true,note:"a, b"
+[Rule]
+DOMAIN-SUFFIX,{{{host}}},Proxy
+```
+
+The form is `#!arguments=name:default,…`, comma-separated:
 
 | Form | Notes |
 |---|---|
-| `name` | No default; the default is the empty string |
-| `name:default` | Text argument; the default is what follows the first colon |
+| `name` | The default content is the empty string |
+| `name:default` | Text argument; the default content is what follows the first colon |
 | `name:true`, `name:false` | Switch argument |
-| `name:"a, b"` | A quoted default may contain commas; the quotes are taken off |
+| `name:"a, b"` | The default may contain commas; the final content has no outer quotes |
 
-`{{{name}}}` in lines is replaced before the line is read with the value
-given in the configuration's `arguments`, or the default when none is given.
-Undeclared placeholders are kept as-is. A line may precede its declaration, and multiple `#!arguments` lines add up.
+The final content of `{{{name}}}` in each line is the value given in
+the configuration's `arguments`, or the default when none is given.
+An undeclared placeholder remains `{{{name}}}` verbatim in the final
+line. A referring line may precede its declaration, and the
+arguments declared on multiple `#!arguments` lines take effect
+together.
 
 ## `[General]` {#general}
 
-Network settings. Only the seven keys below are read; other keys do not
-take effect. Values are comma-separated lists; omitting a key leaves the
-corresponding configuration list unchanged.
-
-| Name | Type/values | Default | Notes |
-|---|---|---|---|
-| `force-http-engine-hosts` | host list | unchanged if omitted | Matched plaintext HTTP goes through the HTTP engine; TLS is not decrypted |
-| `dns-server` | DNS server list | unchanged if omitted | Plaintext DNS servers |
-| `encrypted-dns-server` | DNS server list | unchanged if omitted | Encrypted DNS servers |
-| `skip-proxy` | domain list | unchanged if omitted | Proxy bypass list |
-| `tun-excluded-routes` | CIDR list | unchanged if omitted | Routes kept out of the TUN |
-| `tun-included-routes` | CIDR list | unchanged if omitted | Routes put into the TUN |
-| `always-real-ip` | domain list | unchanged if omitted | Fake-ip filter list; matched domains return real IPs |
+This section contains network setting keys such as DNS servers, proxy
+bypass, and TUN routes. Omitting a key leaves the corresponding
+configuration list unchanged.
 
 ```text
 [General]
@@ -67,10 +81,20 @@ skip-proxy = %INSERT% localhost, *.local
 dns-server = 223.5.5.5, system
 ```
 
-### List markers
+The keys are as follows; values are comma-separated lists:
 
-A marker at the start of the value decides how the module list combines
-with the corresponding configuration list:
+| Key (value type) | Notes |
+|---|---|
+| `force-http-engine-hosts` (host list) | Matched plaintext HTTP goes through the HTTP engine; TLS is not decrypted |
+| `dns-server` (DNS server list) | Plaintext DNS servers |
+| `encrypted-dns-server` (DNS server list) | Encrypted DNS servers |
+| `skip-proxy` (domain list) | Proxy bypass list |
+| `tun-excluded-routes` (CIDR list) | Routes kept out of the TUN |
+| `tun-included-routes` (CIDR list) | Routes put into the TUN |
+| `always-real-ip` (domain list) | Fake-ip filter list; matched domains return real IPs |
+
+The marker at the start of the value and the position of the module list
+relative to the corresponding configuration list:
 
 | Marker | Position |
 |---|---|
@@ -78,19 +102,17 @@ with the corresponding configuration list:
 | `%APPEND%` | After the corresponding configuration list |
 | No marker | Replaces the corresponding configuration list |
 
-Two exceptions: `force-http-engine-hosts` and `tun-included-routes` ignore
-markers and always append. When another key is written on multiple lines, they
-merge in line order: a later `%INSERT%` goes before earlier entries, and a
-later unmarked line replaces everything before it.
+`force-http-engine-hosts` and `tun-included-routes` entries always
+follow the corresponding configuration list, regardless of marker.
+For other keys written on multiple lines, a later `%INSERT%` line's
+entries go before earlier entries, and with a later unmarked line
+the final list is that line's entries.
 
 Host syntax in `force-http-engine-hosts` is as in `[MITM]`'s `hostname`.
-`tun-excluded-routes` and `tun-included-routes` are written as CIDRs or
-single IPs (read as /32, /128); if one entry cannot be understood, the whole
-line does not take effect.
+`tun-excluded-routes` and `tun-included-routes` are written as CIDRs
+or single IPs.
 
-### DNS server forms
-
-Each entry of `dns-server` and `encrypted-dns-server` is written as:
+Each entry of `dns-server` and `encrypted-dns-server` has these forms:
 
 | Form | Notes |
 |---|---|
@@ -99,18 +121,25 @@ Each entry of `dns-server` and `encrypted-dns-server` is written as:
 | `system`, `syslib` | System DNS |
 | `udp://…`, `tcp://…`, `tls://…`, `https://…`, `http://…`, `quic://…`, `system://…`, `dhcp://…`, `rcode://…` | A URL with that scheme |
 
-If one entry cannot be understood, the whole line does not take effect.
 Where the two keys land:
 
-- when both are given, `encrypted-dns-server` becomes `dns.nameserver` and
-  `dns-server` becomes `dns.default-nameserver`; entries of `dns-server`
-  that are not plaintext IPs or `system` then do not count;
-- when only one is given, it becomes `dns.nameserver`.
+- when both are given, the final `dns.nameserver` holds the
+  `encrypted-dns-server` servers, and the `dns-server` entries in
+  `dns.default-nameserver` are plaintext IPs and `system`;
+- when only one is given, the final `dns.nameserver` holds that
+  key's servers.
 
 ## `[Host]` {#host}
 
-Domain mappings, one `domain = target` per line. The domain may carry `*`
-wildcards.
+Each line is `domain = target`; the domain may carry `*` wildcards.
+
+```text
+[Host]
+api.example.com = 1.2.3.4
+*.cdn.example.com = server:https://dns.example.com/dns-query
+```
+
+Target forms:
 
 | Target form | Notes |
 |---|---|
@@ -119,20 +148,13 @@ wildcards.
 | `server:<DNS server>` | That domain's `nameserver-policy`; server forms as in `[General]` |
 | `script:<script-name>` | Resolved by that `dns` script |
 
-```text
-[Host]
-api.example.com = 1.2.3.4
-*.cdn.example.com = server:https://dns.example.com/dns-query
-```
-
-For the same domain, later lines override earlier ones, and module entries
-override configuration entries for the same domain. A line whose target
-cannot be understood does not take effect.
+For the same domain, the final entry is the later line's; where the
+configuration has the same domain, the final entry is the module's.
 
 ## `[Rule]` {#rule}
 
-Routing rules, one `type,payload,policy[,options…]` per line, placed
-before the configuration's own rules.
+Each line is `type,payload,policy[,options…]`, placed before the
+configuration's own rules.
 
 ```text
 [Rule]
@@ -141,35 +163,42 @@ IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
 DEST-PORT,>=8000,Proxy
 ```
 
-`//`, `#`, and `;` comments after a space at the end of the line are
-ignored. A payload in double quotes may contain commas. Types and options
-are case-insensitive.
+`//`, `#`, and `;` after a space at the end of the line are comments.
+A payload in double quotes may contain commas. Types and options are
+case-insensitive.
 
-### Types
+Types are `DOMAIN`, `DOMAIN-SUFFIX`, `DOMAIN-KEYWORD`,
+`DOMAIN-WILDCARD`, `DOMAIN-REGEX`, `IP-CIDR`, `IP-CIDR6`, `SRC-IP`,
+`SRC-IP-CIDR`, `DEST-PORT`, `DST-PORT`, `SRC-PORT`, `IN-PORT`,
+`PROCESS-NAME`, `PROCESS-PATH`, `GEOIP`, `IP-ASN`, `GEOSITE`,
+`NETWORK`, `PROTOCOL`, `URL-REGEX`, `USER-AGENT`, `SCRIPT`, `RULE-SET`,
+`DOMAIN-SET`, `AND`, `OR`, and `NOT`.
 
-| Kind | Types | Payload |
-|---|---|---|
-| Domain | `DOMAIN`, `DOMAIN-SUFFIX`, `DOMAIN-KEYWORD`, `DOMAIN-WILDCARD`, `DOMAIN-REGEX` | Domain, suffix, keyword, wildcard pattern, or regex |
-| IP | `IP-CIDR`, `IP-CIDR6`, `SRC-IP`, `SRC-IP-CIDR` | Address or CIDR; the prefix length may be omitted |
-| Port | `DEST-PORT`, `DST-PORT`, `SRC-PORT`, `IN-PORT` | See below |
-| Process | `PROCESS-NAME`, `PROCESS-PATH` | Process name or path |
-| Geo | `GEOIP`, `IP-ASN`, `GEOSITE` | Country code, ASN number, geosite name |
-| Network | `NETWORK`, `PROTOCOL` | `TCP` or `UDP` |
-| HTTP | `URL-REGEX`, `USER-AGENT` | URL regex, User-Agent pattern |
-| Script | `SCRIPT` | A `rule` script name |
-| Rule set | `RULE-SET`, `DOMAIN-SET` | See "Rule set payloads" |
-| Logic | `AND`, `OR`, `NOT` | See below |
+The payload depends on the type:
+
+- `DOMAIN`, `DOMAIN-SUFFIX`, `DOMAIN-KEYWORD`, `DOMAIN-WILDCARD`, and
+  `DOMAIN-REGEX` take a domain, suffix, keyword, wildcard pattern, or
+  regex, in that order.
+- `IP-CIDR`, `IP-CIDR6`, `SRC-IP`, and `SRC-IP-CIDR` take an address
+  or CIDR; the prefix length may be omitted.
+- `PROCESS-NAME` and `PROCESS-PATH` take a process name or path;
+  `GEOIP`, `IP-ASN`, and `GEOSITE` take a country code, ASN number,
+  or geosite name.
+- `NETWORK` and `PROTOCOL` take `TCP` or `UDP`; `URL-REGEX` and
+  `USER-AGENT` take a URL regex or a User-Agent pattern.
+- `SCRIPT` takes a `rule` script name; rule set and logic payloads are
+  as follows.
 
 Ports are written as a single value (`443`), a range (`80-90`), several
-values (`80/443`), or a comparison (`>=8000`, `>8000`, `<=8000`, `<8000`;
-`=>` and `=<` mean the same).
+values (`80/443`), or a comparison (`>=8000`, `>8000`, `<=8000`,
+`<8000`; `=>` and `=<` mean the same).
 
 Logic rules parenthesize sub-rules:
-`AND,((type,payload),(type,payload)),policy`; `NOT` takes only one
-sub-rule. `PROTOCOL` with `QUIC` is read only inside logic rules, as UDP;
-at the top level it does not take effect.
+`AND,((type,payload),(type,payload)),policy`; `NOT` takes one sub-rule.
+Inside logic rules, `PROTOCOL,QUIC` matches the same traffic as
+`PROTOCOL,UDP`.
 
-### Policies
+Policies:
 
 | Policy | Notes |
 |---|---|
@@ -179,51 +208,42 @@ at the top level it does not take effect.
 | `REJECT-TINYGIF`, `REJECT-IMG` | Reject; MITM HTTP requests are answered with a tiny GIF |
 | `REJECT-DICT`, `REJECT-ARRAY` | Reject; MITM HTTP requests are answered with `{}` or `[]` |
 | `REJECT-200`, `REJECT-VIDEO` | Reject; MITM HTTP requests are answered with an empty 200 response |
-| Any other name | Mapped through `module-policy` to a configuration outbound; unmapped, taken as an outbound of the same name |
+| Any other name | The final outbound is the configuration outbound given for it in `module-policy`; with no such entry, the outbound of the same name |
 
-With no policy written, the rule reads as `DIRECT`, and options may follow
-the payload directly. Rules that find no outbound are omitted.
+With no policy written, the final policy is `DIRECT`, and options
+may follow the payload directly.
 
-### Options
+Options follow the policy:
 
 | Option | Notes |
 |---|---|
-| `no-resolve` | IP rules do not trigger DNS resolution; effective only for `IP-CIDR`, `IP-CIDR6`, `GEOIP`, `IP-ASN`, and rule sets |
+| `no-resolve` | Matching does not trigger DNS resolution |
 | `extended-matching` | The domain also matches the SNI and Host header |
-| `pre-matching` | Accepted, no effect |
-| `requires-resolve` | Only for `SCRIPT` rules; the script can read the resolved address |
-| `update-interval=<seconds>` | Only for URL rule sets; see below |
+| `requires-resolve` | The script can read the resolved address |
+| `update-interval=<seconds>` | Update interval for URL rule sets |
 
-Other options are ignored.
+`no-resolve` applies to `IP-CIDR`, `IP-CIDR6`, `GEOIP`, `IP-ASN`, and
+rule sets; `requires-resolve` applies to `SCRIPT` rules;
+`update-interval=<seconds>` applies to URL rule sets.
 
-### Rule set payloads
-
-The payload of `RULE-SET` is a rule set; `DOMAIN-SET` is the same, but the
-file is one domain per line:
+`RULE-SET` payload forms are as follows; a `DOMAIN-SET` file is one
+domain per line:
 
 | Payload form | Notes |
 |---|---|
-| URL | Remote rule set. May carry the `update-interval=<seconds>` option; a negative number reads as 0, meaning no updates; omitted, the host default applies |
+| URL | Remote rule set |
 | `LAN`, `SYSTEM` | Built-in sets |
-| The name of a `[Ruleset <name>]` section | Inline set declared in this module, matched verbatim |
+| The name of a `[Ruleset <name>]` section | Inline set declared in this module |
 | Relative path | A file given by `attachments` |
 
-Otherwise the line does not take effect. A URL written at the start of the
-line is also read as a rule set, with the policy after it. Module rule sets
-become rule providers.
-
-### Types that do not take effect
-
-- `FINAL`, `MATCH`: module rules go before the configuration's rules, and
-  the fallback is the configuration's to decide;
-- `CELLULAR-RADIO`, `CELLULAR-CARRIER`, `SUBNET`, `DEVICE-NAME`,
-  `MAC-ADDRESS`, `HOSTNAME-TYPE`: these depend on the device itself;
-- unlisted types.
+A URL rule set may carry the `update-interval=<seconds>` option:
+a negative number means no updates; omitted, the update interval is
+the host default. A line starting with a URL is likewise a rule-set
+rule, with the policy after the URL.
 
 ## `[Ruleset <name>]` {#ruleset}
 
-An inline rule set. Each line is one policy-less rule, with the same types
-as `[Rule]`, referenced from `[Rule]` as `RULE-SET,<name>,<policy>`.
+Each line is one policy-less rule, with the same types as `[Rule]`.
 
 ```text
 [Ruleset Mine]
@@ -233,26 +253,29 @@ IP-CIDR,10.0.0.0/8,no-resolve
 RULE-SET,Mine,REJECT
 ```
 
-`no-resolve` is kept. `RULE-SET` and `DOMAIN-SET` inside the section do not
-take effect, and neither do `FINAL`, `MATCH`, or the device types. When
-sections of one name appear in several modules, their lines merge into one
-set.
+The reference form is `RULE-SET,<name>,<policy>`, and `no-resolve`
+on rules in the set still takes effect. When sections of one name
+appear in several modules, the final result is one set containing
+the lines from each module.
 
 ## `[IP Rewrite]` {#ip-rewrite}
 
-Reject by destination address, one `address[/prefix] = action` per line:
+Each line is `address[/prefix] = action`; the prefix length may be
+omitted.
+
+```text
+[IP Rewrite]
+10.0.0.0/8 = reject
+```
 
 | Action | Notes |
 |---|---|
 | `reject` | Reject |
 | `drop` | Silent drop |
 
-`reflect` and other actions do not take effect. The prefix length may be
-omitted.
-
 ## `[URL Rewrite]` {#url-rewrite}
 
-URL rewrite lines, with the syntax of `url-rewrite` in
+The syntax is that of `url-rewrite` in
 [Rewrite lines](../rewrite.md#url-rewrite).
 
 ```text
@@ -260,13 +283,10 @@ URL rewrite lines, with the syntax of `url-rewrite` in
 ^https://ads\.example\.com/ _ reject
 ```
 
-Lines whose replacement contains `{{{GATEWAY_ADDRESS}}}` do not take
-effect.
-
 ## `[Header Rewrite]` {#header-rewrite}
 
-Request/response header rewrite lines, with the syntax of `header-rewrite`
-in [Rewrite lines](../rewrite.md#header-rewrite).
+The syntax is that of `header-rewrite` in
+[Rewrite lines](../rewrite.md#header-rewrite).
 
 ```text
 [Header Rewrite]
@@ -275,7 +295,7 @@ http-request ^https://api\.example\.com/ header-add X-Client concord
 
 ## `[Body Rewrite]` {#body-rewrite}
 
-Request/response body rewrite lines, with the syntax of `body-rewrite` in
+The syntax is that of `body-rewrite` in
 [Rewrite lines](../rewrite.md#body-rewrite).
 
 ```text
@@ -285,7 +305,7 @@ http-response-jq ^https://api\.example\.com/ .data |= map(select(.ad != true))
 
 ## `[Map Local]` {#map-local}
 
-Answer directly with local data, with the syntax of `map-local` in
+The syntax is that of `map-local` in
 [Rewrite lines](../rewrite.md#map-local).
 
 ```text
@@ -293,22 +313,14 @@ Answer directly with local data, with the syntax of `map-local` in
 ^https://api\.example\.com/ping data-type=json data={"ok":true}
 ```
 
-When the data is a file, data written as a URL is fetched in the background,
-and data written as a relative path goes through the `attachments` mapping;
-lines with no mapping do not take effect.
+When the data is a file, its content comes from the URL (fetched
+in the background) or from the file a relative path corresponds to
+in `attachments`.
 
 ## `[MITM]` {#mitm}
 
-HTTPS decryption settings. Only the five keys below are read; other keys do
-not take effect.
-
-| Name | Type/values | Default | Notes |
-|---|---|---|---|
-| `hostname` | host list | unchanged if omitted | Hosts this module asks to decrypt |
-| `hostname-disabled` | host list | unchanged if omitted | Entries taken out of the merged `hostname` |
-| `h2` | `true` | current state unchanged | Offer HTTP/2 to clients |
-| `skip-server-cert-verify` | `true` | current state unchanged | Do not verify upstream server certificates for hosts matched by this module's `hostname` |
-| `client-source-address` | address/CIDR list | unchanged if omitted | Decrypt only for clients from these sources |
+`hostname` names the HTTPS hosts to decrypt. Omitting a key leaves the
+corresponding configuration setting unchanged.
 
 ```text
 [MITM]
@@ -316,58 +328,57 @@ hostname = %APPEND% *.example.com, -ads.example.com
 skip-server-cert-verify = true
 ```
 
-Host syntax in `hostname` is as in the configuration's `hostname`; see
-[MITM](../index.md). Position follows the marker:
+The keys are as follows:
+
+| Key (value type) | Notes |
+|---|---|
+| `hostname` (host list) | Hosts this module asks to decrypt |
+| `hostname-disabled` (host list) | These entries are absent from the final `hostname` |
+| `h2` (`true`) | Offer HTTP/2 to clients |
+| `skip-server-cert-verify` (`true`) | Upstream server certificates are not verified for hosts matched by this module's `hostname` |
+| `client-source-address` (address/CIDR list) | Decrypt only for clients from these sources |
+
+Host syntax in `hostname` is as in the configuration's `hostname`
+([MITM](../index.md)). The marker and the position of `hostname` in
+the final list:
 
 | Marker | Position |
 |---|---|
 | `%INSERT%` | After the configuration `hostname`, before other modules' appended lines |
 | `%APPEND%` or no marker | After the configuration `hostname` and all `%INSERT%` lines |
 
-Markers on `hostname-disabled` and `client-source-address` do not affect
-position; both follow the corresponding configuration lists. An empty
-`client-source-address` value does not count.
+`hostname-disabled` and `client-source-address` follow the
+corresponding configuration lists regardless of marker.
 
-`h2` and `skip-server-cert-verify` recognize only `true`
-(case-insensitive); other values do not change the current state and do not
-turn off what the configuration or an earlier module turned on.
-`skip-server-cert-verify` exempts from verification only hosts matched by
-this module's `hostname`: exclusion entries do not count, `*` entries do not
-count, and other entries apply as usual.
-
-The CA is managed by the host; these keys are not read: `ca-p12`,
-`ca-passphrase`, `ca-keystore-name`, `keystore`, `p12`, `passphrase`.
+The value of `h2` and `skip-server-cert-verify` is `true`
+(case-insensitive). `skip-server-cert-verify` applies to hosts matched
+by entries of this module's `hostname` other than exclusion entries
+and `*` entries.
 
 ## `[Script]` {#script}
 
-Script lines, with the syntax of [Scripts](../script.md).
+The syntax is that of [Scripts](../script.md).
+
+```text
+[Script]
+clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,script-path=https://cdn.test/clean.js
+```
+
+Types:
 
 | Type | Notes |
 |---|---|
 | `http-request`, `http-response` | Before the request is sent or after the response returns, when `pattern` matches |
 | `cron` | Runs on the `cronexp` schedule |
-| `event` | When an event happens; see below |
+| `event` | Runs when an event happens |
 | `generic` | Run manually by the host |
 | `rule` | Answers whether it matches when referenced by a `SCRIPT` rule |
 | `dns` | Answers resolution when referenced by `[Host]`'s `script:` |
 
-`event` recognizes only `network-changed`, `engine-started`, and
-`profile-reloaded`; other events do not take effect. Lines with
-`enable=false` or `enabled=false` do not take effect.
+`event` values are `network-changed`, `engine-started`, and
+`profile-reloaded`. With `enable=false` or `enabled=false`, the
+script does not run.
 
-A `script-path` written as a URL is fetched in the background; written as a
-relative path it goes through the `attachments` mapping, and lines with no
-mapping do not take effect.
-
-## Sections that are not read {#not-read}
-
-| Section | Notes |
-|---|---|
-| `[Proxy]`, `[Proxy Group]`, `[proxy-groups]`, `[proxies]` | A module may not change proxies or proxy groups |
-| `[Panel]`, `[Ponte]`, `[DHCP]`, `[SSID Setting]`, `[MTProto]`, `[Snell Server]`, `[Replica]`, `[Tiles]`, `[Keystore]`, `[WireGuard]`, `[WireGuard <name>]`, `[Tailscale <name>]` | App-specific features |
-| Unlisted sections | Do not take effect |
-
-`[Rewrite]`, `[Argument]`, `[Remote Rule]`, and `[Plugin]` are Loon
-sections, and `[rewrite_local]` and its kin are Quantumult X sections; they
-are read by section and make the file be recognized as that format. See each
-format page.
+A `script-path` written as a URL is fetched in the background;
+written as a relative path, the script file is the corresponding
+file in `attachments`.

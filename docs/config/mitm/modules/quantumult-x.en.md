@@ -4,9 +4,8 @@ description: "Concord MITM Quantumult X snippets: sections and bare lines, MITM 
 
 # <span class="concord-new-title">Quantumult X snippets</span> <span class="concord-new-badge">✦ New in Concord</span> {#quantumult-x}
 
-A Quantumult X snippet is read line by line. Each line is recognized by
-its form as one of four kinds — MITM key, filter rule, rewrite, or task —
-not divided by the section it sits in.
+A Quantumult X snippet contains four line forms: decrypt hosts,
+filter rules, rewrites, and scheduled tasks:
 
 ```text
 hostname = *.example.com
@@ -15,37 +14,49 @@ host-suffix, ads.example.com, reject
 0 9 * * * https://cdn.test/daily.js, tag=Daily
 ```
 
+- The first line is an **MITM key**: a host to decrypt.
+- The second line is a **rewrite**: it replaces the ad endpoint's
+  response with an empty JSON object.
+- The third line is a **filter rule**: it rejects this domain suffix.
+- The fourth line is a **task**: it runs a script every day at 9.
+
+The effect of each of the four line forms does not change with the
+section it sits in: a filter-rule line inside `[rewrite_local]`
+still filters.
+
 ## Sections and bare lines {#sections}
 
 Section names are case-insensitive.
 
-| Section | How read | Notes |
-|---|---|---|
-| `[rewrite_local]`, `[filter_local]`, `[task_local]` | Each line by its form | The three sections do not divide the work: a filter rule may sit in `[rewrite_local]`, and so on. MITM key lines inside them do not take effect |
-| Bare lines before the first section | Each line by its form | All four forms are recognized; MITM keys only the six below. Lines outside sections after the first section are not read |
-| `[mitm]` | `key = value` per line | As Surge's `[MITM]`; keys in the next section |
-| `[rewrite_remote]`, `[filter_remote]`, `[server_remote]` | Not read | Remote files are the host's business; the lines do not take effect |
-| `[server_local]`, `[policy]` | Not read | Servers and policies are not changed by a snippet |
-| `[http_backend]` | Not read | Does not take effect |
+| Position | Effect of the lines |
+|---|---|
+| `[rewrite_local]`, `[filter_local]`, `[task_local]` | Each line has the effect of its form |
+| Bare lines before the first section | Each of the four forms has its own effect |
+| `[mitm]` | MITM keys in `key = value` form have their effect |
 
-Other sections are read as in [Surge modules](surge.md);
-unlisted sections do not take effect.
-Unrecognizable lines inside a section do not take effect;
-the rest are read as usual.
+- In the three `_local` sections, a filter-rule line in
+  `[rewrite_local]` still filters, and likewise for the other
+  forms. MITM key lines sit as bare lines or in the `[mitm]`
+  section.
+- Among bare lines before the first section, each of the four
+  forms has its own effect; the MITM keys among them are in the
+  next section.
+- `[mitm]` has the same effect as Surge's `[MITM]`; its keys are
+  in the next section.
+
+Other sections have the same effect as in
+[Surge modules](surge.md).
 
 ## MITM keys {#mitm-keys}
 
-Bare lines recognize only six keys; the `[mitm]` section reads a few
-more, in the second table. Key names are case-insensitive.
+Key names are case-insensitive. The bare-line MITM keys are below;
+`hostname` also takes effect inside the `[mitm]` section:
 
-| Name | Values | Default | Notes |
-|---|---|---|---|
-| `hostname` | Comma-separated host list | Empty | Hosts to decrypt. Read both as a bare line and inside `[mitm]` |
-| `skip_validating_cert` | `true` / other | Verify | With `true`, exempts from verification only hosts matched by this snippet's `hostname`; `*` entries do not count. Other values do not take effect |
-| `skip_src_ip` | Comma-separated IP list | Empty | Each entry is read as an excluded `client-source-address`: clients from these sources are not decrypted |
-| `skip_dst_ip` | — | — | Does not take effect |
-| `p12` | — | — | The CA is managed by the host; not read |
-| `passphrase` | — | — | The CA is managed by the host; not read |
+| Key | Values | Default |
+|---|---|---|
+| `hostname` | Comma-separated host list | Empty |
+| `skip_validating_cert` | `true` / other | Verify |
+| `skip_src_ip` | Comma-separated IP list | Empty |
 
 ```text
 hostname = *.example.com, api.example.org
@@ -53,25 +64,44 @@ skip_validating_cert = true
 skip_src_ip = 192.168.1.10
 ```
 
-Keys read only inside the `[mitm]` section; as bare lines they do
-not take effect:
+- `hostname` lists the hosts to decrypt.
+- With `skip_validating_cert = true`, only hosts matched by this
+  snippet's `hostname` are exempt from verification, and `*` entries
+  do not count; any other value keeps verification on.
+- Clients from the sources listed in `skip_src_ip` are not
+  decrypted.
 
-| Name | Values | Default | Notes |
-|---|---|---|---|
-| `hostname-disabled` | Comma-separated host list | Empty | Entries removed from the merged `hostname` |
-| `h2` | `true` / other | Off | With `true`, offers HTTP/2 to clients |
-| `skip-server-cert-verify` | `true` / other | Verify | Same effect as `skip_validating_cert` |
-| `client-source-address` | Comma-separated source list | Empty (all) | Decrypts only for clients from these sources; a `-` prefix excludes |
-| `ca-p12`, `ca-passphrase`, `ca-keystore-name`, `keystore` | — | — | The CA is managed by the host; not read |
+The keys below sit inside the `[mitm]` section:
 
-Unlisted keys inside `[mitm]` do not take effect.
+| Key | Values | Default |
+|---|---|---|
+| `hostname-disabled` | Comma-separated host list | Empty |
+| `h2` | `true` / other | Off |
+| `skip-server-cert-verify` | `true` / other | Verify |
+| `client-source-address` | Comma-separated source list | Empty (all) |
+
+- The merged `hostname` does not contain the entries in
+  `hostname-disabled`.
+- With `h2 = true`, HTTP/2 is offered to clients.
+- `skip-server-cert-verify` has the same effect as
+  `skip_validating_cert`.
+- `client-source-address` decrypts only for clients from these
+  sources; a `-` prefix excludes.
 
 ## Filter rules {#filter}
 
-One per line: `<type>,<payload>,<policy>[,options…]`.
+A filter rule decides which policy a connection takes, by domain,
+IP, and similar conditions. One per line:
+
+```text
+host-suffix, ads.example.com, reject
+ip-cidr, 203.0.113.0/24, proxy, no-resolve
+```
+
+The full form is `<type>,<payload>,<policy>[,options…]`.
 Types are case-insensitive; the policy is required.
 
-| Type | Surge type | Payload |
+| Type | Matches as Surge | Payload |
 |---|---|---|
 | `host` | `DOMAIN` | Domain |
 | `host-suffix` | `DOMAIN-SUFFIX` | Domain suffix |
@@ -82,24 +112,16 @@ Types are case-insensitive; the policy is required.
 | `geoip` | `GEOIP` | Country code |
 | `ip-asn` | `IP-ASN` | ASN |
 | `user-agent` | `USER-AGENT` | User-Agent match string |
-| `final` | — | Does not take effect: module rules go before the profile's, whose own rules carry the fallback |
 
-The policy `proxy` is read as `PROXY`; other policies and options are
-as in Surge's `[Rule]` (such as `reject`, `direct`, and names mapped
-through `module-policy`).
-
-These options pick an interface, which Concord's rules do not read;
-they are discarded and the rule still takes effect:
-`force-cellular`, `multi-interface`, `multi-interface-balance`,
-`via-interface` (the `=<value>` form is discarded the same way).
-
-```text
-host-suffix, ads.example.com, reject
-ip-cidr, 203.0.113.0/24, proxy, no-resolve
-```
+- Module rules go before the profile's rules.
+- The policy `proxy` has the same effect as `PROXY`; other
+  policies and options are as in Surge's `[Rule]` (such as
+  `reject`, `direct`, and names mapped through
+  `module-policy`).
 
 ## Rewrites {#rewrite}
 
+A rewrite changes a request or response whose URL matches.
 Two line forms:
 
 ```text
@@ -111,21 +133,9 @@ Two line forms:
 the second regex; the header regex may contain spaces, the URL regex
 does not. Types are case-insensitive.
 
-| Type | Parameters | Notes |
-|---|---|---|
-| `reject`, `reject-200`, `reject-img`, `reject-dict`, `reject-array` | None | Answers with a rejection, in five shapes. With parameters the whole line does not take effect |
-| `302`, `307` | One target | Redirects to the target. The target contains no spaces; a missing or extra target voids the line |
-| `request-header`, `response-header` | `<regex> <type> <replacement>` | Regex-replaces in the request / response header text |
-| `request-body`, `response-body` | `<regex> <type> <replacement>` | Regex-replaces in the request / response body |
-| `jsonjq-request-body`, `jsonjq-response-body` | jq expression | Runs jq on the request / response body; the expression is required and may be quoted |
-| `echo-response` | `<Content-Type>[\r\n<name>: <value>…] echo-response <file>` | Answers directly with that file as the body, status 200 |
-
-For the four `request-header`-style types, the type is written again
-between the regex and the replacement; both values may contain spaces.
-`echo-response` is the same: the type is written again between the
-response headers and the file; the first header segment is the
-Content-Type, and each following segment, separated by a literal
-`\r\n`, is `<name>: <value>`.
+The lines below reject, redirect, change a response body, change a
+response body with jq, and answer directly with a local file, in
+that order:
 
 ```text
 ^https://ads\.example\.com/ url reject-dict
@@ -135,10 +145,42 @@ Content-Type, and each following segment, separated by a literal
 ^https://api\.example\.com/ping url text/plain\r\nX-From: snippet echo-response ping.txt
 ```
 
+| Type | Parameters |
+|---|---|
+| `reject`, `reject-200`, `reject-img`, `reject-dict`, `reject-array` | None |
+| `302`, `307` | One target |
+| `request-header`, `response-header` | `<regex> <type> <replacement>` |
+| `request-body`, `response-body` | `<regex> <type> <replacement>` |
+| `jsonjq-request-body`, `jsonjq-response-body` | jq expression |
+| `echo-response` | `<Content-Type>[\r\n<name>: <value>…] echo-response <file>` |
+
+- The five `reject` kinds answer with a rejection, in five shapes.
+- `302` and `307` redirect to the target, which contains no spaces.
+- `request-header` and `response-header` regex-replace in the
+  request / response header text; `request-body` and
+  `response-body` regex-replace in the request / response body.
+- `jsonjq-request-body` and `jsonjq-response-body` run jq on the
+  request / response body; the expression is required and may be
+  quoted.
+- `echo-response` answers directly with that file as the body,
+  status 200.
+
+In the line form of the four `request-header`-style types, the
+type appears again between the regex and the replacement; both
+the regex and the replacement may contain spaces. In the
+`echo-response` line form, the type appears again between the
+response headers and the file; the first header segment is the
+Content-Type, and each following segment, separated by a literal
+`\r\n`, is `<name>: <value>`.
+
 ### Script rewrites {#rewrite-script}
 
-The parameter is the script path; only the first field is taken and
-anything after it is ignored. The script name is the path's file name.
+The first field of the parameter is the script path; the script
+name is the file-name part of the path.
+
+```text
+^https://api\.example\.com/ url script-response-body https://cdn.test/clean.js
+```
 
 | Type | Phase | Waits for the full body |
 |---|---|---|
@@ -149,18 +191,13 @@ anything after it is ignored. The script name is the path's file name.
 | `script-echo-response` | Request | No |
 | `script-analyze-echo-response` | Request | Yes |
 
-The two `echo` kinds are read as request scripts that produce
-the response.
-
-```text
-^https://api\.example\.com/ url script-response-body https://cdn.test/clean.js
-```
-
-Unlisted rewrite types void the whole line.
+The two `echo` kinds run in the request phase, and the script
+produces the response.
 
 ## Tasks {#task}
 
-Three line forms:
+A task runs a script on a schedule, when the network changes, or
+manually. Three line forms:
 
 ```text
 <cron expression> <script>[,parameters…]
@@ -168,26 +205,30 @@ event-network <script>[,parameters…]
 event-interaction <script>[,parameters…]
 ```
 
-| Form | Notes |
+```text
+0 9 * * * https://cdn.test/daily.js, tag=Daily
+event-network https://cdn.test/on-network.js, tag=Network
+```
+
+| Form | When it runs |
 |---|---|
-| cron | The cron expression has five or six fields, and the script must contain `.js` or `://` to be recognized as a task; fields consist only of letters, digits, and `*?/,-#` |
-| `event-network` | Runs when the network changes |
-| `event-interaction` | Runs manually |
-| Other `event-…` | Do not take effect |
+| cron | On the cron schedule |
+| `event-network` | When the network changes |
+| `event-interaction` | Manually |
+
+A cron task line has a five- or six-field expression whose fields
+consist only of letters, digits, and `*?/,-#`; the script contains
+`.js` or `://`.
 
 Parameters after the script are comma-separated `name=value` pairs:
 
-| Name | Values | Default | Notes |
-|---|---|---|---|
-| `tag` | Name | Script file name | The task's display name |
-| `enabled` | `false` / other | Enabled | `enabled=false` voids the whole line |
-| `require-devices` | Anything | — | Its presence voids the whole line |
-| `img-url` | URL | — | Ignored |
-| Unlisted parameters | — | — | Ignored |
+| Parameter | Values | Default |
+|---|---|---|
+| `tag` | Name | Script file name |
+| `enabled` | `false` / other | Enabled |
 
-Task timeouts are 60 seconds.
+- `tag` is the task's display name.
+- With `enabled` set to `false`, the task is disabled; other
+  values correspond to the enabled state.
 
-```text
-0 9 * * * https://cdn.test/daily.js, tag=Daily, img-url=https://cdn.test/daily.png
-event-network https://cdn.test/on-network.js, tag=Network
-```
+A task's run timeout is 60 seconds.

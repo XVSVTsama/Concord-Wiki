@@ -4,11 +4,11 @@ description: "Concord MITM: HTTPS interception and decryption, rewrite lines, Ma
 
 # <span class="concord-new-title">MITM</span> <span class="concord-new-badge">✦ New in Concord</span> {#mitm}
 
-MITM lets you inspect and modify HTTP requests and responses. HTTPS hosts
+MITM inspects and modifies HTTP requests and responses. HTTPS hosts
 written into `hostname` are decrypted, and plaintext HTTP is handled too;
 other connections are forwarded as-is, without decryption.
 
-Start with the smallest configuration:
+Example `mitm` section:
 
 ```{.yaml linenums="1"}
 mitm:
@@ -17,28 +17,9 @@ mitm:
     - "api.example.com"
 ```
 
-This decrypts only `api.example.com`, provided your device already trusts
-Concord's CA. If the CA is not trusted yet, HTTPS is forwarded as-is and
-only plaintext HTTP is handled (see [`decrypt-tls`](#decrypt-tls)).
-A generated CA is valid for 10 years; the leaf certificate issued for each
-host is valid for 45 days, takes effect 1 hour early, and is reissued
-after 15 days.
-
-## First, pick what you want to do
-
-- **Change a URL, reject a request, or redirect**: use
-  [`url-rewrite`](rewrite.md#url-rewrite).
-- **Add, remove, or change request or response headers**: use
-  [`header-rewrite`](rewrite.md#header-rewrite).
-- **Change a request or response body, including JSON**: use
-  [`body-rewrite`](rewrite.md#body-rewrite).
-- **Answer with local data without going upstream**: use
-  [`map-local`](rewrite.md#map-local); to replace only the request body
-  sent upstream, use [`request-body-mock`](rewrite.md#request-body-mock).
-- **Handle complex logic in JavaScript**: see [Scripts](script.md).
-- **Use ready-made modules directly**: see the
-  [module overview](modules/index.md); Surge, Loon, Quantumult X, and
-  Stash formats are supported.
+When the CA is trusted, the example decrypts only `api.example.com`.
+When the CA is not trusted, HTTPS is forwarded as-is and only plaintext
+HTTP is handled (see [`decrypt-tls`](#decrypt-tls)).
 
 ## Processing order {#处理顺序}
 
@@ -51,17 +32,14 @@ Before a response reaches the client, it passes through, in order:
 
 **Response header rewrite → response body rewrite → response scripts**
 
-Later steps therefore see what earlier steps already changed. For how each
-kind selects and runs its lines, see [Rewrite lines](rewrite.md) and
-[Scripts](script.md).
+Later steps therefore see what earlier steps already changed. For each
+kind of line, see [Rewrite lines](rewrite.md) and [Scripts](script.md).
 
-## Common fields
-
-### enable {#enable}
+## enable {#enable}
 
 The switch that turns MITM on. A boolean, `true/false`, default `false`.
 
-### <span class="concord-new-field">hostname</span> {#hostname}
+## <span class="concord-new-field">hostname</span> {#hostname}
 
 The list of hosts to decrypt, empty by default. HTTPS hosts not written
 here are not decrypted.
@@ -76,10 +54,10 @@ mitm:
 This example decrypts subdomains of `example.com`, but excludes
 `ads.example.com`.
 
-#### <span class="concord-new-field">hostname syntax</span> {#hostname-语法}
+### <span class="concord-new-field">hostname syntax</span> {#hostname-语法}
 
 Each item can hold several comma-separated host entries. Entries support
-wildcard patterns (`*`, `?`) and are case-insensitive:
+wildcard patterns (`*`, `?`); entries differing only in case are equivalent:
 
 - a `-` prefix means exclusion, as in `-ads.example.com`;
 - a `:port` suffix restricts the entry to that port, as in
@@ -89,131 +67,120 @@ wildcard patterns (`*`, `?`) and are case-insensitive:
 - `<simple-hostname>` means a name without dots;
 - the token entries above carry no port and can likewise be excluded
   with `-`;
-- a trailing `.` is ignored, so `api.example.com.` is the same as
-  `api.example.com`;
-- a bare IPv6 address (several `:`) does not restrict the port; use
-  square brackets to restrict it, as in `[fd7a::1]:8443`.
+- a trailing `.` is equivalent to no trailing `.`, so `api.example.com.`
+  is the same as `api.example.com`;
+- a bare IPv6 address (several `:`) does not restrict the port; square
+  brackets restrict it, as in `[fd7a::1]:8443`.
 
-## Adjust as needed
+## <span class="concord-new-field">hostname-disabled</span> {#hostname-disabled}
 
-You only need to change the fields below when you run into the matching
-situation.
+A list, empty by default. Entries identical to an entry in `hostname`,
+including the exclusion marker and port, no longer take effect;
+`hostname` entries that differ in writing and are only covered by an
+entry here still take effect.
 
-### <span class="concord-new-field">hostname-disabled</span> {#hostname-disabled}
-
-A list, empty by default. It takes the named entries out of the merged
-`hostname`, matched verbatim, counting the exclusion marker and port as
-well. Entries covered only by it are unaffected.
-
-### skip-server-cert-verify {#skip-server-cert-verify}
+## skip-server-cert-verify {#skip-server-cert-verify}
 
 A boolean, `true/false`, default `false`. When on, upstream server
-certificates are not verified. Usually keep it off; you only need it when
-the upstream certificate itself cannot pass verification and you know for
-certain that the target is trustworthy.
+certificates are not verified.
 
-### <span class="concord-new-field">skip-server-cert-verify-hostname</span> {#skip-server-cert-verify-hostname}
+## <span class="concord-new-field">skip-server-cert-verify-hostname</span> {#skip-server-cert-verify-hostname}
 
 A list, empty by default. When `skip-server-cert-verify` is off, this
 lists hosts individually exempted from verification. Same syntax as
 [`hostname`](#hostname).
 
-### <span class="concord-new-field">client-source-address</span> {#client-source-address}
+## <span class="concord-new-field">client-source-address</span> {#client-source-address}
 
 A list, empty by default, meaning all clients. Once filled in, only
 clients from these source addresses or CIDRs are decrypted for; each item
 can also hold several comma-separated addresses or CIDRs, and a `-`
 prefix means exclusion.
 
-Under TUN, local applications' source is the TUN address. If you list
-only other clients, local traffic is not decrypted.
+Under TUN, local applications' source is the TUN address. When only
+other clients are listed, local traffic is not decrypted.
 
-### <span class="concord-new-field">auto-quic-block</span> {#auto-quic-block}
+## <span class="concord-new-field">auto-quic-block</span> {#auto-quic-block}
 
 A boolean, default `true`. When TLS can be decrypted and the source
-satisfies `client-source-address`, it drops new UDP flows to the hosts
-and ports matched by `hostname`, without checking whether the payload is
-QUIC, forcing clients to fall back to decryptable TCP/TLS. `hostname`
-entries without a port cover only ports 80 and 443.
+satisfies `client-source-address`, all new UDP flows to the hosts and
+ports matched by `hostname` are dropped, whether or not the payload is
+QUIC; clients then use decryptable TCP/TLS. `hostname` entries without
+a port cover only ports 80 and 443.
 
-### h2 {#h2}
+## h2 {#h2}
 
 A boolean, `true/false`, default `false`. When on, HTTP/2 is offered to
 clients; it is always offered to servers.
 
-## Rewrites, scripts, and modules
+## <span class="concord-new-field">url-rewrite</span> {#url-rewrite}
 
-These lists are empty by default, and each item is one rule line. Blank
-lines and lines starting with `#` are ignored.
-
-### <span class="concord-new-field">url-rewrite</span> {#url-rewrite}
-
-Rewrite URLs, redirect, or reject requests. For the syntax, see
+A list, empty by default; each item is one rule line. URL rewriting,
+redirection, and request rejection. For the syntax, see
 [Rewrite lines](rewrite.md#url-rewrite).
 
-### <span class="concord-new-field">header-rewrite</span> {#header-rewrite}
+## <span class="concord-new-field">header-rewrite</span> {#header-rewrite}
 
-Add, remove, or change request or response headers. For the syntax, see
+A list, empty by default; each item is one rule line. Addition, removal,
+and modification of request or response headers. For the syntax, see
 [Rewrite lines](rewrite.md#header-rewrite).
 
-### <span class="concord-new-field">body-rewrite</span> {#body-rewrite}
+## <span class="concord-new-field">body-rewrite</span> {#body-rewrite}
 
-Rewrite request or response bodies with regexes or jq. For the syntax,
-see [Rewrite lines](rewrite.md#body-rewrite).
+A list, empty by default; each item is one rule line. Request or
+response body rewriting with regexes or jq. For the syntax, see
+[Rewrite lines](rewrite.md#body-rewrite).
 
-### <span class="concord-new-field">map-local</span> {#map-local}
+## <span class="concord-new-field">map-local</span> {#map-local}
 
-Answer requests directly with local data, without going upstream. For the
+A list, empty by default; each item is one rule line. Requests are
+answered directly with local data, without going upstream. For the
 syntax, see [Rewrite lines](rewrite.md#map-local).
 
-### <span class="concord-new-field">request-body-mock</span> {#request-body-mock}
+## <span class="concord-new-field">request-body-mock</span> {#request-body-mock}
 
-Replace the request body with local data, then send it upstream. Same
-parameters as `map-local`, but without `status-code`. For the syntax, see
+A list, empty by default; each item is one rule line. The request body
+is replaced with local data, then sent upstream. Same parameters as
+`map-local`, but without `status-code`. For the syntax, see
 [Rewrite lines](rewrite.md#request-body-mock).
 
-### <span class="concord-new-field">script</span> {#script}
+## <span class="concord-new-field">script</span> {#script}
 
-QuickJS script lines. For the syntax and runtime API, see
-[Scripts](script.md).
+A list, empty by default; each item is one rule line. QuickJS script
+lines. For the syntax and runtime API, see [Scripts](script.md).
 
-### <span class="concord-new-field">modules</span> {#modules}
+## <span class="concord-new-field">modules</span> {#modules}
 
-The list of modules to enable. For how to declare modules, parameters,
-and policy mapping, see the [module overview](modules/index.md).
+A list, empty by default: the modules to enable. For module declaration,
+parameters, and policy mapping, see the [module overview](modules/index.md);
+Surge, Loon, Quantumult X, and Stash formats are supported.
 
-### <span class="concord-new-field">module-policy</span> {#module-policy}
+## <span class="concord-new-field">module-policy</span> {#module-policy}
 
 A mapping, empty by default. It maps policy names written in modules to
-outbound names in your configuration. See the example in the
+outbound names in the configuration. See the example in the
 [module overview](modules/index.md).
 
-## Usually not written by hand
-
-The fields below are mainly filled in by the client, or used only when
-adjusting resource limits. If you just want MITM working, you can skip
-them for now.
-
-### <span class="concord-new-field">decrypt-tls</span> {#decrypt-tls}
+## <span class="concord-new-field">decrypt-tls</span> {#decrypt-tls}
 
 A boolean, unset by default. When off, HTTPS is forwarded as-is and only
-plaintext HTTP is handled. Usually written by the host application
-according to the CA trust state; you do not need to manage it.
+plaintext HTTP is handled. The host application writes this field
+according to the CA trust state.
 
-### <span class="concord-new-field">ca-fingerprint</span> {#ca-fingerprint}
+## <span class="concord-new-field">ca-fingerprint</span> {#ca-fingerprint}
 
 A string, empty by default. It records the CA fingerprint the host has
-verified; TLS is decrypted only with this CA. Usually written by the host
-application; you do not need to manage it.
+verified; TLS is decrypted only with this CA. The host application
+writes this field.
 
-### <span class="concord-new-field">module-language</span> {#module-language}
+## <span class="concord-new-field">module-language</span> {#module-language}
 
-A string, empty by default. The language read by module requirement
-evaluation, such as `zh-Hans`.
+A string, empty by default. Module requirements are evaluated in this
+language, such as `zh-Hans`.
 
-### <span class="concord-new-field">limits</span> {#limits}
+## <span class="concord-new-field">limits</span> {#limits}
 
-A mapping, empty by default, for adjusting MITM's resource limits.
+A mapping, empty by default; its fields are MITM resource limits.
 Positive fields in it override the defaults; zero or negative values keep
 the defaults. The defaults are the same on all platforms.
 
@@ -227,29 +194,29 @@ mitm:
 
 | Field | Default | Description |
 |---|---|---|
-| `script-concurrency` | `4` | Engine-level script concurrency, shared by HTTP, task, and hook scripts |
-| `max-body-size` | `10 MiB` | Body processing limit (bytes); oversized responses pass through as-is, except when a module line carries its own `max-size` |
-| `body-buffer` | `80 MiB` | Shared buffer pool for request/response bodies |
-| `script-memory` | `480 MiB` | Total QuickJS heap; the per-slot limit is this divided by `script-concurrency` |
+| `script-concurrency` | `4` | Upper limit of scripts running at once, counted across HTTP, task, and hook scripts |
+| `max-body-size` | `10 MiB` | Body processing limit (bytes) |
+| `body-buffer` | `80 MiB` | Combined buffer limit for request and response bodies |
+| `script-memory` | `480 MiB` | Total script memory limit; the limit per concurrent script is this divided by `script-concurrency` |
 | `capture-entries` | `2000` | Upper limit of retained HTTP capture records |
 | `capture-bytes` | `64 MiB` | Upper limit of captured body bytes |
-| `certificate-cache` | `1024` | LRU capacity of forged leaf certificates |
-| `max-sessions` | `0` (unlimited) | Upper limit of concurrent decrypted TLS sessions; connections over the limit are forwarded as-is |
+| `certificate-cache` | `1024` | Upper limit of cached leaf certificates |
+| `max-sessions` | `0` (unlimited) | Upper limit of concurrent decrypted TLS sessions |
 
-When `body-buffer` is unwritten, it is taken as
+When `body-buffer` is unwritten, its limit is
 `2 × script-concurrency × max-body-size`, and not less than
-`max-body-size`. When `script-memory` is unwritten, it is taken as
+`max-body-size`. When `script-memory` is unwritten, its limit is
 `12 × script-concurrency × max-body-size`.
 
-There are also a few fixed script limits: `$persistentStore` totals
+Scripts also have the following fixed limits: `$persistentStore` totals
 8 MiB, with a single value at most 4 MiB; `console.log` keeps at most
 200 lines for manual runs; `$httpClient` follows at most 20 redirects,
 and `timeout` defaults to 5 seconds, counted in seconds below 300 and in
 milliseconds at 300 and above.
 
-## Combined example
-
-Put the common pieces together and it looks roughly like this:
+An example containing `enable`, `hostname`, `skip-server-cert-verify`,
+`h2`, `url-rewrite`, `header-rewrite`, `body-rewrite`, `map-local`, and
+`script`:
 
 ```{.yaml linenums="1"}
 mitm:
@@ -270,14 +237,3 @@ mitm:
   script:
     - 'clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,script-path=clean.js'
 ```
-
-## What happens when something is written wrong
-
-When one rule line is written wrong, that line is skipped and the others
-continue. The load report points out the line number and reason with a
-`mitm_line` warning.
-
-A wrongly written entry in `hostname` skips only that entry; the rest
-continue. `client-source-address` keeps the entries before the erroneous
-one and does not read those after it. If the whole `mitm` section cannot
-be read, MITM is disabled.
