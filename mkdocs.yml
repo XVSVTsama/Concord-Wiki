@@ -82,6 +82,14 @@ plugins:
           name: English
           build: true
           site_name: Concord Unofficial Documentation
+          theme:
+            palette:
+              - toggle:
+                  name: Switch to light mode
+              - toggle:
+                  name: Switch to dark mode
+              - toggle:
+                  name: Follow system appearance
           copyright: 'Third-party unofficial documentation, not affiliated with the concord-net/concord project · Configuration documentation rewritten from <a href="https://github.com/MetaCubeX/Meta-Docs">MetaCubeX/Meta-Docs</a>, rights reserved to its original authors · Homepage adapted from <a href="https://github.com/concord-net/concord">concord-net/concord</a> under <a href="https://github.com/XVSVTsama/Concord-Wiki/blob/main/LICENSE">GPL-3.0-or-later</a> · Original and rewritten contributions &copy; 2026 Concord-Wiki contributors, under GPL-3.0-or-later'
           extra:
             generator: false
@@ -142,6 +150,14 @@ plugins:
           name: Русский
           build: true
           site_name: Неофициальная документация Concord
+          theme:
+            palette:
+              - toggle:
+                  name: Переключить на светлую тему
+              - toggle:
+                  name: Переключить на тёмную тему
+              - toggle:
+                  name: Следовать системной теме
           copyright: 'Сторонняя неофициальная документация, не связанная с проектом concord-net/concord · Документация конфигурации переработана из <a href="https://github.com/MetaCubeX/Meta-Docs">MetaCubeX/Meta-Docs</a>, права принадлежат её авторам · Главная страница адаптирована из <a href="https://github.com/concord-net/concord">concord-net/concord</a> по лицензии <a href="https://github.com/XVSVTsama/Concord-Wiki/blob/main/LICENSE">GPL-3.0-or-later</a> · Оригинальные и переработанные материалы &copy; 2026 Concord-Wiki contributors, по лицензии GPL-3.0-or-later'
           extra:
             generator: false
