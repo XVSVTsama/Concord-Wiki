@@ -91,8 +91,9 @@
       border-radius: 0.5rem;
       border-left-width: 0.25rem;
     }
-    /* Tables: day scheme keeps the original plain style below; night
-       scheme (slate) gets glass. Material wraps every Markdown table in
+    /* Tables: both schemes get glass (day frosted, night dark); the
+       plain style below is the low-performance downgrade target.
+       Material wraps every Markdown table in
        .md-typeset__scrollwrap > .md-typeset__table > table, so the glass
        panel maps to the scrollwrap; the inner wrap is frameless and only
        carries horizontal scrolling, so there is no nested panel. */
@@ -212,9 +213,157 @@
       background: rgba(0,0,0,.28);
       color: #ccfbf1;
     }
+
+    /* Day glass: frosted transparency (white base around .38, blur
+       24px) fused with Frutiger Aero texture (specular dome, bevelled
+       edges, gel header, glass code pills; design reference:
+       biagio-scaglia/frutiger-js, MIT). The page background carries
+       fixed teal orbs so the frosted panel has something to blur:
+       orbs stay sharp outside the glass and frost inside it. Header
+       row relatively opaque, body rows near-transparent. */
+    body[data-md-color-scheme="default"] {
+      background-color: #fbfefe;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(94,190,180,.50) 0 80px, rgba(94,190,180,.28) 100px, transparent 122px),
+        radial-gradient(circle at 90% 20%, rgba(125,200,225,.48) 0 62px, rgba(125,200,225,.26) 80px, transparent 100px),
+        radial-gradient(circle at 74% 82%, rgba(80,185,175,.50) 0 100px, rgba(80,185,175,.28) 124px, transparent 150px),
+        radial-gradient(circle at 6% 76%, rgba(140,220,180,.46) 0 52px, rgba(140,220,180,.24) 68px, transparent 86px),
+        radial-gradient(circle at 48% 42%, rgba(160,225,215,.36) 0 66px, rgba(160,225,215,.18) 84px, transparent 104px),
+        radial-gradient(circle at 97% 94%, rgba(110,215,205,.42) 0 46px, transparent 78px);
+      background-attachment: fixed;
+    }
+    body[data-md-color-scheme="default"] .md-nav__title,
+    body[data-md-color-scheme="default"] .md-sidebar__scrollwrap,
+    body[data-md-color-scheme="default"]
+      .md-nav--lifted > .md-nav__list > .md-nav__item--active > .md-nav__link {
+      background: transparent;
+      box-shadow: none;
+    }
+    [data-md-color-scheme="default"] .md-typeset .md-typeset__scrollwrap {
+      position: relative;
+      isolation: isolate;
+      max-width: 1000px;
+      margin: 1em auto;
+      overflow: hidden;
+      border-radius: 25px;
+      background:
+        radial-gradient(ellipse 90% 55% at 50% -18%, rgba(255,255,255,.90), rgba(255,255,255,0) 62%),
+        radial-gradient(ellipse at 0% 0%, rgba(94,234,212,.34), transparent 48%),
+        radial-gradient(ellipse at 100% 100%, rgba(125,211,252,.30), transparent 48%),
+        radial-gradient(ellipse at 85% 0%, rgba(134,239,172,.24), transparent 42%),
+        linear-gradient(155deg, rgba(255,255,255,.52) 0%,
+          rgba(235,250,245,.38) 45%, rgba(224,242,254,.34) 80%,
+          rgba(220,252,231,.40) 100%);
+      border: 1px solid rgba(255,255,255,.85);
+      box-shadow:
+        0 8px 32px rgba(55,105,95,.13),
+        0 2px 8px rgba(55,105,95,.08),
+        0 0 18px rgba(45,212,191,.18),
+        inset 0 2px 2px rgba(255,255,255,.95),
+        inset 0 -10px 18px rgba(20,184,166,.14),
+        inset 10px 0 18px rgba(255,255,255,.38),
+        inset -10px 0 18px rgba(56,189,248,.10),
+        inset 0 0 0 1px rgba(153,246,228,.35);
+      backdrop-filter: blur(24px) saturate(165%);
+      -webkit-backdrop-filter: blur(24px) saturate(165%);
+    }
+    [data-md-color-scheme="default"] .md-typeset .admonition .md-typeset__scrollwrap,
+    [data-md-color-scheme="default"] .md-typeset details .md-typeset__scrollwrap {
+      margin: 1em auto;
+    }
+    [data-md-color-scheme="default"] .md-typeset .md-typeset__scrollwrap::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      z-index: -1;
+      background:
+        radial-gradient(ellipse 75% 42% at 50% -12%, rgba(255,255,255,.80), rgba(255,255,255,0) 65%),
+        linear-gradient(135deg, rgba(255,255,255,.75), transparent 28%,
+          transparent 72%, rgba(180,240,220,.22));
+    }
+    [data-md-color-scheme="default"] .md-typeset .md-typeset__scrollwrap::after {
+      content: "";
+      position: absolute;
+      top: -70%;
+      right: 12%;
+      width: 23%;
+      height: 230%;
+      transform: rotate(35deg);
+      pointer-events: none;
+      z-index: -1;
+      background: linear-gradient(90deg, transparent,
+        rgba(255,255,255,.32), rgba(190,255,235,.24),
+        rgba(153,246,228,.16), transparent);
+    }
+    [data-md-color-scheme="default"] .md-typeset .md-typeset__table {
+      position: relative;
+      display: block;
+      padding: 0;
+      margin: 0;
+      overflow-x: auto;
+      background: rgba(255,255,255,.20);
+      box-shadow: inset 0 1px 3px rgba(255,255,255,.8);
+    }
+    [data-md-color-scheme="default"] .md-typeset .admonition .md-typeset__table,
+    [data-md-color-scheme="default"] .md-typeset details .md-typeset__table {
+      padding: 0;
+    }
+    [data-md-color-scheme="default"] .md-typeset table:not([class]) {
+      background: transparent;
+      border: none;
+      border-radius: 0;
+    }
+    [data-md-color-scheme="default"] .md-typeset table:not([class]) thead {
+      background: linear-gradient(180deg,
+        rgba(255,255,255,.82) 0%, rgba(240,253,250,.66) 38%,
+        rgba(204,251,241,.58) 52%, rgba(153,246,228,.50) 78%,
+        rgba(94,234,212,.44) 100%);
+      box-shadow:
+        inset 0 2px 2px rgba(255,255,255,.95),
+        inset 0 -1px 0 rgba(255,255,255,.55),
+        inset 0 -2px 0 rgba(13,148,136,.42),
+        0 2px 6px rgba(13,148,136,.12);
+    }
+    [data-md-color-scheme="default"] .md-typeset table:not([class]) th {
+      background: transparent;
+      color: #2f5d52;
+      border-bottom: none;
+      text-shadow: 0 1px 0 rgba(255,255,255,.85);
+    }
+    [data-md-color-scheme="default"] .md-typeset table:not([class]) tbody tr {
+      background: linear-gradient(180deg, rgba(255,255,255,.22), rgba(255,255,255,.10) 55%);
+      transition: background .25s;
+    }
+    [data-md-color-scheme="default"] .md-typeset table:not([class])
+      tbody tr:nth-child(even) {
+      background: linear-gradient(180deg, rgba(255,255,255,.30), rgba(235,250,245,.26));
+    }
+    [data-md-color-scheme="default"] .md-typeset table:not([class]) tbody tr:hover {
+      background: linear-gradient(180deg, rgba(255,255,255,.72), rgba(210,250,235,.52));
+      box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(45,212,191,.28);
+    }
+    [data-md-color-scheme="default"] .md-typeset table:not([class]) td {
+      border-top: none;
+      border-bottom: 1px solid rgba(130,180,165,.20);
+    }
+    [data-md-color-scheme="default"] .md-typeset table:not([class])
+      tbody tr:last-child td {
+      border-bottom: none;
+    }
+    [data-md-color-scheme="default"] .md-typeset table:not([class]) code {
+      background: linear-gradient(180deg, rgba(255,255,255,.78), rgba(235,250,245,.60));
+      border: 1px solid rgba(255,255,255,.85);
+      box-shadow:
+        inset 0 1px 0 #fff,
+        0 1px 3px rgba(55,105,95,.12),
+        inset 0 0 0 1px rgba(153,246,228,.40);
+      color: #115e59;
+    }
     /* Downgrade target is the original pre-glass table, not opaque
        glass: plain Material table, teal header, no panel at all. */
-    .proj-lowperf:not(.fx-force) [data-md-color-scheme="slate"]
+    .proj-lowperf:not(.fx-force) [data-md-color-scheme]
       .md-typeset .md-typeset__scrollwrap {
       margin: 1em -0.8rem;
       overflow-x: auto;
@@ -227,68 +376,87 @@
       backdrop-filter: none;
       -webkit-backdrop-filter: none;
     }
-    .proj-lowperf:not(.fx-force) [data-md-color-scheme="slate"]
+    .proj-lowperf:not(.fx-force) [data-md-color-scheme]
       .md-typeset .md-typeset__scrollwrap::before,
-    .proj-lowperf:not(.fx-force) [data-md-color-scheme="slate"]
+    .proj-lowperf:not(.fx-force) [data-md-color-scheme]
       .md-typeset .md-typeset__scrollwrap::after {
       content: none;
     }
-    .proj-lowperf:not(.fx-force) [data-md-color-scheme="slate"]
+    .proj-lowperf:not(.fx-force) [data-md-color-scheme]
       .md-typeset .md-typeset__table {
       padding: 0 0.8rem;
       margin-bottom: 0.5em;
       overflow: visible;
     }
-    .proj-lowperf:not(.fx-force) [data-md-color-scheme="slate"]
+    .proj-lowperf:not(.fx-force) [data-md-color-scheme]
       .md-typeset .admonition .md-typeset__scrollwrap,
-    .proj-lowperf:not(.fx-force) [data-md-color-scheme="slate"]
+    .proj-lowperf:not(.fx-force) [data-md-color-scheme]
       .md-typeset details .md-typeset__scrollwrap {
       margin: 1em -0.6rem;
     }
-    .proj-lowperf:not(.fx-force) [data-md-color-scheme="slate"]
+    .proj-lowperf:not(.fx-force) [data-md-color-scheme]
       .md-typeset .admonition .md-typeset__table,
-    .proj-lowperf:not(.fx-force) [data-md-color-scheme="slate"]
+    .proj-lowperf:not(.fx-force) [data-md-color-scheme]
       .md-typeset details .md-typeset__table {
       padding: 0 0.6rem;
     }
-    .proj-lowperf:not(.fx-force) [data-md-color-scheme="slate"]
+    .proj-lowperf:not(.fx-force) [data-md-color-scheme]
       .md-typeset table:not([class]) {
       background: var(--md-default-bg-color);
       border: 0.05rem solid var(--md-typeset-table-color);
       border-radius: 0.5rem;
       overflow: hidden;
     }
-    .proj-lowperf:not(.fx-force) [data-md-color-scheme="slate"]
+    .proj-lowperf:not(.fx-force) [data-md-color-scheme]
       .md-typeset table:not([class]) thead {
       background: none;
     }
-    .proj-lowperf:not(.fx-force) [data-md-color-scheme="slate"]
+    .proj-lowperf:not(.fx-force) [data-md-color-scheme]
       .md-typeset table:not([class]) th {
       background: var(--concord-teal-dark);
       color: #f0fdfa;
     }
-    .proj-lowperf:not(.fx-force) [data-md-color-scheme="slate"]
+    .proj-lowperf:not(.fx-force) [data-md-color-scheme]
       .md-typeset table:not([class]) tbody tr {
       background: none;
     }
-    .proj-lowperf:not(.fx-force) [data-md-color-scheme="slate"]
+    .proj-lowperf:not(.fx-force) [data-md-color-scheme]
       .md-typeset table:not([class]) tbody tr:hover {
       background: var(--md-typeset-table-color--light);
       box-shadow: 0 0.05rem 0 var(--md-default-bg-color) inset;
     }
-    .proj-lowperf:not(.fx-force) [data-md-color-scheme="slate"]
+    .proj-lowperf:not(.fx-force) [data-md-color-scheme]
       .md-typeset table:not([class]) td {
       border-top: 0.05rem solid var(--md-typeset-table-color);
       border-bottom: none;
     }
-    .proj-lowperf:not(.fx-force) [data-md-color-scheme="slate"]
+    .proj-lowperf:not(.fx-force) [data-md-color-scheme]
       .md-typeset table:not([class]) code {
       background: var(--md-code-bg-color);
+      border: none;
+      box-shadow: none;
       color: var(--md-code-fg-color);
     }
-    @media screen and (max-width: 44.9375em) {
+        .proj-lowperf:not(.fx-force) body[data-md-color-scheme="default"] {
+      background-image: none;
+      background-color: var(--md-default-bg-color);
+    }
+    .proj-lowperf:not(.fx-force) [data-md-color-scheme="default"]
+      .md-typeset .md-typeset__table {
+      background: none;
+      box-shadow: none;
+    }
+    .proj-lowperf:not(.fx-force) [data-md-color-scheme="default"]
+      .md-typeset table:not([class]) th {
+      border-bottom: none;
+      text-shadow: none;
+    }
+@media screen and (max-width: 44.9375em) {
       [data-md-color-scheme="slate"] .md-typeset .md-typeset__scrollwrap {
         border-radius: 20px;
+      }
+      [data-md-color-scheme="default"] .md-typeset .md-typeset__scrollwrap {
+        border-radius: 21px;
       }
     }
     .md-search__form {
