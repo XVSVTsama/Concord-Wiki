@@ -16,15 +16,6 @@ Concord is a proxy core written in Rust. It reads Clash-format configuration.
 
 This site records its configuration fields and behaviour.
 
-## How to read this site {#how-to-read}
-
-<span class="concord-new-badge">✦ New in Concord</span>: entirely new relative to mihomo.
-
-<span class="concord-new-badge">✦ Concord Architecture</span>: an architectural rework of a corresponding concept.
-
-<span class="concord-new-badge">✦ Introduced in Concord</span>: an existing concept that mihomo does not have.
-
-Purple titles: unique to Concord, or different enough in semantics or behaviour.
 
 <div class="grid cards" markdown>
 
@@ -60,12 +51,5 @@ Purple titles: unique to Concord, or different enough in semantics or behaviour.
 
     [:octicons-arrow-right-24: View API](api/index.md)
 
--   :material-book-open-variant:{ .lg .middle } __How to read this site__
-
-    ---
-
-    The new, architecture and introduced markers.
-
-    [:octicons-arrow-right-24: Read the explanation](#how-to-read)
 
 </div>

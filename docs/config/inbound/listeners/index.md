@@ -125,7 +125,7 @@ jls-config:
   # rate-limit: 0 # 回落转发限速，单位 bit/s，0 表示不限速
 ```
 
-`shadow-tls` 的 `wildcard-sni: all` 会让任何人借该入站转发到任意主机的 443 端口。
+`shadow-tls` 的 `wildcard-sni: all` 会让任何人借该入站转发到任意主机的 443 端口，应使用 `authed`（上游 compatibility.md 的提示）。
 
 ## 传输层 {#carriers}
 
@@ -162,10 +162,3 @@ mux-option:
 
 `brutal` 仅 Linux 和 Android 可用，需要内核加载 tcp-brutal 模块。
 
-## 不支持的选项
-
-以下选项填了会使整个 Listener 不服务。该 Listener 被跳过并给出警告，其余配置照常加载：
-
-* `http`、`socks`、`mixed` 填写 `certificate` 与 `private-key` 启用 TLS，或填写 `reality-config`。
-* `tuic`、`hysteria2` 填写 `ech-key`。顶层 `tuic-server` 同样。
-* 启用 `res-tls`、`tlsmirror-config`、`mkcp-config`、`mekya-config`、`kcp-tun`。

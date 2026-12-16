@@ -16,15 +16,6 @@ Concord — прокси-ядро на Rust. Оно читает конфигу�
 
 Этот сайт описывает его поля конфигурации и поведение.
 
-## Как читать этот сайт {#how-to-read}
-
-<span class="concord-new-badge">✦ Новое в Concord</span>: полностью новое по сравнению с mihomo.
-
-<span class="concord-new-badge">✦ Архитектура Concord</span>: архитектурная переработка соответствующего понятия.
-
-<span class="concord-new-badge">✦ Введено в Concord</span>: существующее понятие, которого нет в mihomo.
-
-Фиолетовые заголовки: уникально для Concord либо достаточно отличается по семантике или поведению.
 
 <div class="grid cards" markdown>
 
@@ -60,12 +51,5 @@ Concord — прокси-ядро на Rust. Оно читает конфигу�
 
     [:octicons-arrow-right-24: Смотреть API](api/index.md)
 
--   :material-book-open-variant:{ .lg .middle } __Как читать этот сайт__
-
-    ---
-
-    Отметки нового, архитектуры и введённого.
-
-    [:octicons-arrow-right-24: Читать пояснение](#how-to-read)
 
 </div>

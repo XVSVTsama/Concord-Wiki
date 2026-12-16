@@ -72,8 +72,7 @@ rules:
 
 Rules are matched from top to bottom; earlier rules take priority.
 
-!!! warning ""
-    If a request is UDP and the matched outbound does not support UDP, matching continues downward.
+If a request is UDP and the matched outbound does not support UDP, matching continues downward.
 
 
 - [Domain and IP Rules](./domain-ip.md)

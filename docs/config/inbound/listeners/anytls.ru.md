@@ -41,8 +41,7 @@ listeners:
 Поля TLS см. в [общих полях](./index.md#tls).
 `shadow-tls` и `jls-config` взаимоисключающи с обычным TLS; включить можно только одно. Полный список полей см. в [общих полях](./index.md#security).
 
-!!! warning ""
-    Если `allow-insecure` не равен `true`, должно быть указано хотя бы одно из: `certificate` с `private-key`, `shadow-tls` или `jls-config`.
+Если `allow-insecure` не равен `true`, должно быть указано хотя бы одно из: `certificate` с `private-key`, `shadow-tls` или `jls-config`.
 
 ## Настройки протокола
 

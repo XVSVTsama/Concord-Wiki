@@ -85,7 +85,7 @@ DNS 查询。
 
 可实时修改：`mode`、`log-level`、`ipv6`、`allow-lan`、`bind-address`、`lan-allowed-ips`、`lan-disallowed-ips`、`mixed-port`、`tcp-concurrent`、`find-process-mode`。
 
-独立运行时还可修改 `tun` 的 `enable`、`device`、`auto-route`（`tun.stack` 忽略）。
+独立运行时还可修改 `tun` 的 `enable`、`device`、`auto-route`。
 
 不可这样修改：`port`、`socks-port`、`redir-port`、`tproxy-port`、`tuic-server`、`ss-config`、`vmess-config`、`tcptun-config`、`udptun-config`、`skip-auth-prefixes`、`interface-name`、`sniffing`。请求中出现时整单以 400 拒绝，并指出设置名。
 
@@ -99,6 +99,3 @@ DNS 查询。
 
 新配置安装后替换工作副本 `config.yaml`，该文件写不了时不安装。
 
-## `/restart`、`/upgrade`、`/debug`、`/storage`、`/ui`
-
-以上路径不提供服务，回答 501。

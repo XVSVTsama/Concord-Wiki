@@ -73,7 +73,7 @@ rules:
 - MATCH,DIRECT
 ```
 
-Before starting, validate with `concord -t -c config.yaml`. For a complete configuration with subscriptions, a smart group, and commented switches, see the [complete example](../handbook/example.md).
+Before starting, validate with `concord -t -c config.yaml` (as the upstream README suggests). For a complete configuration with subscriptions, a smart group, and commented switches, see the [complete example](../handbook/example.md).
 
 Nodes that cannot be built are set aside and listed in the JSON warnings in the output. The rest loads as usual.
 

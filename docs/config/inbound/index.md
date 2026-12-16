@@ -39,8 +39,7 @@ listeners:
 
 参阅 [Listener 通用字段](./listeners/index.md)。
 
-!!! warning
-    `listen: 0.0.0.0` 会监听所有网络接口。
+`listen: 0.0.0.0` 会监听所有网络接口。
 
 ## Listener 类型 {#listener-types}
 

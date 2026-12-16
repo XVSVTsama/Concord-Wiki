@@ -71,9 +71,8 @@ Matching connections (UDP and TCP) are handed to the internal [DNS](../dns/index
 Each entry is `address:port`; `any:53` means port 53 on any address.
 A protocol prefix can be included, such as `tcp://any:53`. The prefix does not change the hijack scope; both UDP and TCP are hijacked.
 
-!!! warning ""
-    * On macOS / Windows, DNS requests sent to the LAN cannot be hijacked automatically
-    * On Android, DNS requests cannot be hijacked automatically if Private DNS is enabled
+* On macOS / Windows, DNS requests sent to the LAN cannot be hijacked automatically
+* On Android, DNS requests cannot be hijacked automatically if Private DNS is enabled
 
 ## route-address
 

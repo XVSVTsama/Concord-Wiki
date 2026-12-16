@@ -39,8 +39,7 @@ listeners:
 
 См. [Общие поля Listener](./listeners/index.md).
 
-!!! warning
-    `listen: 0.0.0.0` прослушивает все сетевые интерфейсы.
+`listen: 0.0.0.0` прослушивает все сетевые интерфейсы.
 
 ## Типы Listener {#listener-types}
 

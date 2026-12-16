@@ -70,8 +70,7 @@ TLS 字段见[通用字段](./index.md#tls)。未填写 `certificate` 和 `priva
 QUIC 流量混淆，可选值 `salamander`/`gecko`，留空禁用。
 启用时 `obfs-password` 必填。`gecko` 还可设置 `obfs-min-packet-size` 和 `obfs-max-packet-size`。
 
-!!! warning ""
-    启用混淆将使服务器与标准的 QUIC 连接不兼容，失去 HTTP/3 伪装的能力。
+启用混淆将使服务器与标准的 QUIC 连接不兼容，失去 HTTP/3 伪装的能力。
 
 ### masquerade
 

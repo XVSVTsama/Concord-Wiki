@@ -277,7 +277,7 @@ An existing outbound (proxy or proxy group) is used first; if no outbound has th
 
 ### h3
 
-Forces HTTP/3; applies only to `https://` servers. When given, the DoH connection is forced to HTTP/3; make sure the DoH server supports HTTP/3 before using it.
+Forces HTTP/3; applies only to `https://` servers. When given, the DoH connection is forced to HTTP/3.
 
 ### skip-cert-verify
 

@@ -50,11 +50,9 @@ When empty, the `server` address is used. `masque` and `shadowquic` have their o
 
 ## fingerprint
 
-!!! warning
-
-    * When the fingerprint of a leaf certificate (the certificate containing the SNI name) is given, only whether the certificate sent by the server matches that fingerprint is verified
-    * When the fingerprint of an intermediate or root certificate is given, whether the server certificate chain is issued by that certificate and satisfies the SNI/servername requirement is verified
-    * This is the fingerprint of the full certificate, not the HPKP certificate public-key fingerprint
+* When the fingerprint of a leaf certificate (the certificate containing the SNI name) is given, only whether the certificate sent by the server matches that fingerprint is verified
+* When the fingerprint of an intermediate or root certificate is given, whether the server certificate chain is issued by that certificate and satisfies the SNI/servername requirement is verified
+* This is the fingerprint of the full certificate, not the HPKP certificate public-key fingerprint
 
 ## alpn
 

@@ -85,7 +85,7 @@ DNS-запрос.
 
 Может изменять на лету: `mode`, `log-level`, `ipv6`, `allow-lan`, `bind-address`, `lan-allowed-ips`, `lan-disallowed-ips`, `mixed-port`, `tcp-concurrent`, `find-process-mode`.
 
-При автономном запуске можно также изменять `enable`, `device` и `auto-route` у `tun` (`tun.stack` игнорируется).
+При автономном запуске можно также изменять `enable`, `device` и `auto-route` у `tun`.
 
 Так изменить нельзя: `port`, `socks-port`, `redir-port`, `tproxy-port`, `tuic-server`, `ss-config`, `vmess-config`, `tcptun-config`, `udptun-config`, `skip-auth-prefixes`, `interface-name` и `sniffing`. Если они встречаются в запросе, весь запрос отклоняется с кодом 400 с указанием имени настройки.
 
@@ -99,6 +99,3 @@ DNS-запрос.
 
 После установки новая конфигурация заменяет рабочую копию `config.yaml`; если этот файл нельзя записать, она не устанавливается.
 
-## `/restart`, `/upgrade`, `/debug`, `/storage`, `/ui`
-
-Перечисленные пути не обслуживаются и отвечают 501.

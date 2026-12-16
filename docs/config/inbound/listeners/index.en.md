@@ -125,7 +125,7 @@ jls-config:
   # rate-limit: 0 # fallback forwarding rate limit in bit/s, 0 means unlimited
 ```
 
-`wildcard-sni: all` in `shadow-tls` lets anyone forward through this inbound to port 443 of any host.
+`wildcard-sni: all` in `shadow-tls` lets anyone forward through this inbound to port 443 of any host; `authed` is the one to use (as upstream compatibility.md notes).
 
 ## Transport {#carriers}
 
@@ -162,10 +162,3 @@ sing-mux connections are accepted even without `mux-option`. With `padding: true
 
 `brutal` is available only on Linux and Android and requires the kernel to load the tcp-brutal module.
 
-## Unsupported Options
-
-Setting any of the following options makes the whole Listener not serve. That Listener is skipped with a warning, and the rest of the configuration loads as usual: 
-
-* `http`, `socks` or `mixed` with `certificate` and `private-key` enabling TLS, or with `reality-config`.
-* `tuic` or `hysteria2` with `ech-key`. The same applies to the top-level `tuic-server`.
-* Enabling `res-tls`, `tlsmirror-config`, `mkcp-config`, `mekya-config` or `kcp-tun`.

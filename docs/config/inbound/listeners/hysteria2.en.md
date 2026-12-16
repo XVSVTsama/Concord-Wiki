@@ -70,8 +70,7 @@ When enabled, ignore the bandwidth set by the client and use the conventional co
 QUIC traffic obfuscation; one of `salamander`/`gecko`, empty disables.
 `obfs-password` is required when enabled. `gecko` can also set `obfs-min-packet-size` and `obfs-max-packet-size`.
 
-!!! warning ""
-    Enabling obfuscation makes the server incompatible with standard QUIC connections and loses the ability to masquerade as HTTP/3.
+Enabling obfuscation makes the server incompatible with standard QUIC connections and loses the ability to masquerade as HTTP/3.
 
 ### masquerade
 

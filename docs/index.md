@@ -16,15 +16,6 @@ Concord 是 Rust 编写的代理内核，读取 Clash 格式配置。
 
 本站记录其配置字段与行为。
 
-## 如何阅读本站 {#how-to-read}
-
-<span class="concord-new-badge">✦ Concord 新增</span>：相对 mihomo 全新增加。
-
-<span class="concord-new-badge">✦ Concord 架构</span>：对应概念的架构性重做。
-
-<span class="concord-new-badge">✦ Concord 引入</span>：mihomo 没有的既有概念。
-
-紫色标题：Concord 独有，或语义、行为差异足够大。
 
 <div class="grid cards" markdown>
 
@@ -60,12 +51,5 @@ Concord 是 Rust 编写的代理内核，读取 Clash 格式配置。
 
     [:octicons-arrow-right-24: 查看 API](api/index.md)
 
--   :material-book-open-variant:{ .lg .middle } __如何阅读本站__
-
-    ---
-
-    新增、架构与引入三类标记。
-
-    [:octicons-arrow-right-24: 阅读说明](#how-to-read)
 
 </div>

@@ -37,7 +37,6 @@ Default port 853.
 ## DNS over HTTPS
 
 Default port 443. The path is written as in the URL; with no path, `/` is requested.
-If the address carries a username and password (such as `https://user:pass@host/dns-query`), the username and password are not sent.
 
 ```{.yaml linenums="1"}
 - https://doh.pub/dns-query

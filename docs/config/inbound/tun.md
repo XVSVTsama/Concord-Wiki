@@ -71,9 +71,8 @@ DNS 劫持列表，默认 `[0.0.0.0:53]`。
 每项为 `地址:端口`，`any:53` 表示任意地址的 53 端口。
 可带协议前缀，如 `tcp://any:53`。前缀不改变劫持范围，UDP 与 TCP 都会被劫持。
 
-!!! warning ""
-    * 在 macOS / Windows 无法自动劫持发往局域网的 DNS 请求
-    * 在 Android 如开启私人 DNS 则无法自动劫持 DNS 请求
+* 在 macOS / Windows 无法自动劫持发往局域网的 DNS 请求
+* 在 Android 如开启私人 DNS 则无法自动劫持 DNS 请求
 
 ## route-address
 

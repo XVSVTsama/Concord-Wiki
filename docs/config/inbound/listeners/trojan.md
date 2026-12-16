@@ -67,8 +67,7 @@ listeners:
 TLS 字段见[通用字段](./index.md#tls)。
 `reality-config`、`shadow-tls`、`jls-config` 与普通 TLS 互斥，只能启用一种，完整字段见[通用字段](./index.md#security)。
 
-!!! warning ""
-    `allow-insecure` 不为 `true` 时，至少需要填写 `certificate` 和 `private-key`、`shadow-tls`、`jls-config`、`reality-config`、`ss-option` 中的一项。
+`allow-insecure` 不为 `true` 时，至少需要填写 `certificate` 和 `private-key`、`shadow-tls`、`jls-config`、`reality-config`、`ss-option` 中的一项。
 
 ## 协议配置
 

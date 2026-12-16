@@ -6,7 +6,7 @@ description: "A complete Concord configuration example: an annotated catalogue o
 
 An annotated configuration covering the full field catalogue: every section — top level, DNS, TUN, inbounds, outbounds, proxy groups, providers, rules, sniffing, MITM, Mesh and more — is given field by field, with comments stating purpose, values and defaults. Protocol-specific node fields and inbound-type-specific fields are on their own pages; the example shows the common fields plus one sample node.
 
-Usage: copy the whole block and save it as `config.yaml`, replace placeholder values such as `example.com` and `127.0.0.1` with your own, delete whole sections you do not need, and pick one of each pair of mutually exclusive fields as the comments indicate. The parts enabled by default are self-consistent; MITM and Mesh are given in full but disabled by default. Validate before running:
+Usage: copy the whole block and save it as `config.yaml`, replace placeholder values such as `example.com` and `127.0.0.1` with your own, delete whole sections you do not need, and pick one of each pair of mutually exclusive fields as the comments indicate. The parts enabled by default are self-consistent; MITM and Mesh are given in full but disabled by default.
 
 ```sh
 concord -t -c config.yaml

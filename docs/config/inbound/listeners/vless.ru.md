@@ -85,8 +85,7 @@ listeners:
 Поля TLS см. в [общих полях](./index.md#tls).
 `reality-config`, `shadow-tls` и `jls-config` взаимоисключающи с обычным TLS; включить можно только одно. Полный список полей см. в [общих полях](./index.md#security).
 
-!!! warning ""
-    Если `allow-insecure` не равен `true`, должно быть указано хотя бы одно из: `certificate` с `private-key`, `shadow-tls`, `jls-config`, `reality-config` или `decryption`.
+Если `allow-insecure` не равен `true`, должно быть указано хотя бы одно из: `certificate` с `private-key`, `shadow-tls`, `jls-config`, `reality-config` или `decryption`.
 
 ## Настройки протокола
 

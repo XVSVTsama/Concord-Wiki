@@ -12,7 +12,6 @@ listeners:
     users:
       - username: 1
         uuid: 9d0cb9d0-964f-4ef6-897d-6c6b3ccf9e68
-        alterId: 0
     # ws-path: "/" # non-empty enables the WebSocket transport
     # grpc-service-name: "GunService" # non-empty enables the gRPC transport
     certificate:./server.crt # certificate PEM text, or a certificate path inside the home directory
@@ -67,7 +66,7 @@ See [Common Fields](./index.md#tls) for the TLS fields.
 
 ### users
 
-User list, required.Each entry has `username`, `uuid` and an optional `alterId` (default `0`).
+User list, required.Each entry has `username`, `uuid`.
 The matched username can be used in `IN-USER` rules.
 
 The server side verifies requests the AEAD way.

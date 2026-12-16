@@ -39,8 +39,7 @@ listeners:
 
 See [Listener Common Fields](./listeners/index.md).
 
-!!! warning
-    `listen: 0.0.0.0` listens on all network interfaces.
+`listen: 0.0.0.0` listens on all network interfaces.
 
 ## Listener Types {#listener-types}
 

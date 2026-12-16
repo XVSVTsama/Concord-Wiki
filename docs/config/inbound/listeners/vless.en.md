@@ -85,8 +85,7 @@ listeners:
 See [Common Fields](./index.md#tls) for the TLS fields.
 `reality-config`, `shadow-tls` and `jls-config` are mutually exclusive with plain TLS; only one can be enabled. See [Common Fields](./index.md#security) for the full fields.
 
-!!! warning ""
-    When `allow-insecure` is not `true`, at least one of `certificate` with `private-key`, `shadow-tls`, `jls-config`, `reality-config` or `decryption` must be set.
+When `allow-insecure` is not `true`, at least one of `certificate` with `private-key`, `shadow-tls`, `jls-config`, `reality-config` or `decryption` must be set.
 
 ## Protocol Settings
 

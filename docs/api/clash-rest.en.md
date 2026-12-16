@@ -85,7 +85,7 @@ DNS query.
 
 Can modify live: `mode`, `log-level`, `ipv6`, `allow-lan`, `bind-address`, `lan-allowed-ips`, `lan-disallowed-ips`, `mixed-port`, `tcp-concurrent`, `find-process-mode`.
 
-When running standalone it can also modify `tun`'s `enable`, `device`, and `auto-route` (`tun.stack` is ignored).
+When running standalone it can also modify `tun`'s `enable`, `device`, and `auto-route`.
 
 Cannot be changed this way: `port`, `socks-port`, `redir-port`, `tproxy-port`, `tuic-server`, `ss-config`, `vmess-config`, `tcptun-config`, `udptun-config`, `skip-auth-prefixes`, `interface-name`, and `sniffing`. If they appear in a request, the whole request is rejected with 400, naming the setting.
 
@@ -99,6 +99,3 @@ When embedded in a host this is rejected, and the host reloads the configuration
 
 After a new configuration is installed it replaces the working copy `config.yaml`; if that file cannot be written, it is not installed.
 
-## `/restart`, `/upgrade`, `/debug`, `/storage`, `/ui`
-
-The paths above are not served and reply 501.
