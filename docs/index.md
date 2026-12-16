@@ -1,5 +1,8 @@
 # Concord 文档
 
+!!! warning "非官方声明"
+    本站为**第三方非官方文档**，与 [concord-net/concord](https://github.com/concord-net/concord) 官方项目无隶属关系，未经其背书。内容由第三方整理，可能滞后或有误；字段与行为请以官方仓库与源码为准。
+
 Concord 是用 Rust 编写的代理内核。它读取 Clash 格式的配置文件（profile），按路由规则把连接经代理组送往出站协议，既可独立运行，也可由应用程序嵌入并通过控制 API 驱动。
 
 ## 主要能力

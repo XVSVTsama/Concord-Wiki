@@ -2,7 +2,7 @@ site_name: Concord 文档
 site_url: https://xvsvtsama.github.io/Concord-Wiki/
 repo_url: https://github.com/XVSVTsama/Concord-Wiki
 repo_name: XVSVTsama/Concord-Wiki
-copyright: Copyright &copy; 2026 Concord-Wiki contributors
+copyright: Copyright &copy; 2026 Concord-Wiki contributors · 本站为第三方非官方文档，与 concord-net/concord 官方项目无隶属关系
 edit_uri: "https://github.com/XVSVTsama/Concord-Wiki/blob/main/docs/"
 extra:
   generator: false
@@ -14,6 +14,7 @@ extra:
 
 theme:
   name: material
+  custom_dir: overrides
   language: zh
   features:
     - search.highlight
