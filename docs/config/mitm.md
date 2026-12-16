@@ -176,8 +176,8 @@ mitm:
 
 行内以空格分字段，双引号括起的片段是一个字段。URL 模式与各正则均为正则表达式。
 
-请求依次经过请求头重写、URL 重写与 Map Local、请求体 mock、请求体重写、请求脚本，
-每步匹配上一步留下的 URL 与请求头。响应依次经过响应头重写、响应体重写、响应脚本。
+请求依次经过请求头重写、URL 重写与 Map Local、请求体 mock、请求体重写、请求脚本。
+响应依次经过响应头重写、响应体重写、响应脚本。
 
 `header-rewrite`、`body-rewrite`、`map-local` 与 HTTP 脚本可在 URL 后带头部条件
 `request-head <正则>`，响应类规则还可带 `response-head <正则>`。

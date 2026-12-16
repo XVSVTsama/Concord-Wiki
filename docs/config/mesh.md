@@ -39,7 +39,7 @@ mesh:
 ### control-url
 
 控制服务地址，默认为空。空时用 Tailscale 的控制服务，自建控制服务时填写。
-须为 `http://` 或 `https://` 开头、只含主机与可选端口的 URL。
+须为 `http://` 或 `https://` 开头的 URL，校验只看协议、主机与端口。
 
 ```{.yaml linenums="1"}
 mesh:

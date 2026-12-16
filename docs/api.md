@@ -35,7 +35,7 @@ Android 端经 `libconcord.so` 的 C ABI 交换同样的消息。
 ### 调用、流与取消
 
 方法分三类。普通调用（unary）一条请求一条回复。
-流（stream）先回一份快照，其后以通知推送事件批次。
+流（stream）先回订阅号与可选的快照，其后以通知推送事件批次。
 参数含 `sub`（订阅号）、`seq`（序号）、`data`（事件数组）。
 丢弃事件时带 `dropped` 计数，需要重新同步时带 `resync: true`。
 RPC 类（rpc）由 RPC 层自身应答，只有 `core.hello` 一个。
