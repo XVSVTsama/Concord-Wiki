@@ -363,4 +363,3 @@ mesh:
 
 - Replace placeholder values (`example.com`, the subscription URL, username and password, secrets) with your own.
 - Sections you do not need can simply be deleted whole; adjust the groups and rules that referenced them accordingly. For field details see the pages under [Configuration](../config/index.md).
-- See the [FAQ](../startup/faq.md).
