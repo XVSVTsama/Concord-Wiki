@@ -100,6 +100,7 @@ concord -t -c config.yaml
 
 ## 文档导航
 
+- 入门：[安装](startup/install.md)、[运行与服务](startup/run.md)、[客户端与面板](startup/clients.md)、[常见问题](startup/faq.md)
 - [配置](config/index.md)：配置文件结构总览与最小示例
 - [全局配置](config/general.md)：顶层标量字段、外部控制、Geo 数据与内存看门狗
 - [DNS](config/dns/index.md)、[域名嗅探](config/sniff/index.md)：解析与嗅探配置
@@ -111,4 +112,4 @@ concord -t -c config.yaml
 
 源码与发布：[concord-net/concord](https://github.com/concord-net/concord)。
 
-本页译改自 concord-net/concord 的 `README.md`（提交 `62ba5f98e7de41dc517dc0166fa4b15f241a26c4`），2026-12-16 翻译改写，依 [GPL-3.0-or-later](https://github.com/XVSVTsama/Concord-Wiki/blob/main/LICENSE) 发布。配置文档整理改写自 [MetaCubeX/Meta-Docs](https://github.com/MetaCubeX/Meta-Docs)，其权利归原作者所有。
+本页与入门区译改自 concord-net/concord 的 `README.md` 与 `docs/usage.md`（提交 `62ba5f98e7de41dc517dc0166fa4b15f241a26c4`），2026-12-16 翻译改写，依 [GPL-3.0-or-later](https://github.com/XVSVTsama/Concord-Wiki/blob/main/LICENSE) 发布。配置文档整理改写自 [MetaCubeX/Meta-Docs](https://github.com/MetaCubeX/Meta-Docs)，其权利归原作者所有。

@@ -98,6 +98,11 @@ markdown_extensions:
 
 nav:
   - 简介: index.md
+  - 入门:
+    - 安装: startup/install.md
+    - 运行与服务: startup/run.md
+    - 客户端与面板: startup/clients.md
+    - 常见问题: startup/faq.md
   - 配置:
     - config/index.md
     - 全局配置: config/general.md
