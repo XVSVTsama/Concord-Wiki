@@ -107,4 +107,4 @@ concord -t -c config.yaml
 
 源码与发布：[concord-net/concord](https://github.com/concord-net/concord)。
 
-本页译改自 concord-net/concord 的 `README.md`（提交 `62ba5f98e7de41dc517dc0166fa4b15f241a26c4`），2026-12-16 翻译改写，依 [GPL-3.0-or-later](https://github.com/concord-net/concord/blob/main/LICENSE) 发布。配置文档整理改写自 [MetaCubeX/Meta-Docs](https://github.com/MetaCubeX/Meta-Docs)，其权利归原作者所有。
+本页译改自 concord-net/concord 的 `README.md`（提交 `62ba5f98e7de41dc517dc0166fa4b15f241a26c4`），2026-12-16 翻译改写，依 [GPL-3.0-or-later](https://github.com/XVSVTsama/Concord-Wiki/blob/main/LICENSE) 发布。配置文档整理改写自 [MetaCubeX/Meta-Docs](https://github.com/MetaCubeX/Meta-Docs)，其权利归原作者所有。
