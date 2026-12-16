@@ -25,4 +25,4 @@ listeners:
 
 ### users
 
-用户验证列表，每项含 `username` 和 `password`。不填写时遵循全局[用户验证](../port.md#authentication)设置；填写后以此处为准；填写 `users: []` 表示该入站不验证。匹配到的用户名可用于 `IN-USER` 规则。
+用户验证列表，每项含 `username` 和 `password`。不填写时遵循全局[用户验证](../port.md#authentication)；填写后以此处为准，`users: []` 表示不验证。匹配到的用户名可用于 `IN-USER` 规则。

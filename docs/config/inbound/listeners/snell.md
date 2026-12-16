@@ -44,11 +44,11 @@ listeners:
 
 ### version
 
-协议版本，可选 `1` 到 `6`，默认 `4`。支持 TCP 连接复用。
+协议版本，可选 `1`–`6`，默认 `4`，支持 TCP 连接复用。
 
 ### mode
 
-仅 v6 可用，可选 `default`、`unshaped`、`unsafe-raw`，需与客户端一致。
+仅 v6 可用，可选 `default/unshaped/unsafe-raw`，需与客户端一致。
 
 ### udp
 
@@ -56,4 +56,4 @@ listeners:
 
 ### obfs-opts
 
-v1–v5 的混淆选项，`mode` 可选 `http`、`tls`，`host` 为混淆使用的主机名。
+v1–v5 混淆选项，`mode` 可选 `http/tls`，`host` 为混淆使用的主机名。

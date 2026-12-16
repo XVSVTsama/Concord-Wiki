@@ -1,6 +1,6 @@
 # 路由规则
 
-规则写在 `rules` 列表中，每条的格式为 `类型,条件,目标[,附加参数]`，目标为节点、代理组或内置策略名。类型名不区分大小写。`MATCH` 没有条件，格式为 `MATCH,目标`。
+规则写在 `rules` 列表中，每条格式为 `类型,条件,目标[,附加参数]`，目标为节点、代理组或内置策略名，类型名不区分大小写。`MATCH` 无条件，格式为 `MATCH,目标`。
 
 ```{.yaml linenums="1"}
 rules:
@@ -64,7 +64,7 @@ rules:
 
 ## 优先级
 
-规则按照从上到下的顺序匹配，列表顶部的规则优先级高于其底下的规则。
+规则按从上到下的顺序匹配，靠前的优先。
 
 !!! warning ""
     如请求为 UDP，而命中的出站不支持 UDP，则会继续向下匹配。
@@ -97,7 +97,7 @@ rules:
 
 ### IP-CIDR & IP-CIDR6
 
-匹配目标 IP 地址范围。`IP-CIDR` 和 `IP-CIDR6` 效果相同，`IP-CIDR6` 只是一个别名；两者都接受 IPv4 与 IPv6 网段。
+匹配目标 IP 地址范围。`IP-CIDR6` 只是 `IP-CIDR` 的别名，两者都接受 IPv4 与 IPv6 网段。
 
 ### IP-SUFFIX
 
@@ -105,11 +105,11 @@ rules:
 
 ### IP-ASN
 
-匹配目标 IP 所属 ASN，依据 `ASN.mmdb`。该文件尚未加载时，此类规则不匹配。
+匹配目标 IP 所属 ASN，依据 `ASN.mmdb`，该文件尚未加载时不匹配。
 
 ### GEOIP
 
-匹配目标 IP 所属国家代码，依据 mmdb 数据。代码前加 `!` 表示取反，如 `GEOIP,!CN,PROXY`；`GEOIP,LAN,DIRECT` 匹配局域网地址。
+匹配目标 IP 所属国家代码，依据 mmdb 数据。代码前加 `!` 取反，如 `GEOIP,!CN,PROXY`；`LAN` 匹配局域网地址。
 
 ### SRC-GEOIP
 
@@ -117,7 +117,7 @@ rules:
 
 ### SRC-IP-ASN
 
-匹配来源 IP 所属 ASN，依据 `ASN.mmdb`。该文件尚未加载时，此类规则不匹配。
+匹配来源 IP 所属 ASN，依据 `ASN.mmdb`，该文件尚未加载时不匹配。
 
 ### SRC-IP-CIDR
 
@@ -129,7 +129,7 @@ rules:
 
 ### DST-PORT
 
-匹配请求目标端口。端口条件可以是单个端口、`起始-结束` 范围，或以 `/` 分隔的多个端口与范围，如 `80/443`、`1000-2000`。
+匹配请求目标端口，可为单个端口、`起始-结束` 范围，或以 `/` 分隔的多个端口与范围，如 `80/443`、`1000-2000`。
 
 ### SRC-PORT
 
@@ -141,19 +141,19 @@ rules:
 
 ### IN-TYPE
 
-匹配[入站类型](../inbound/listeners/index.md#type)，可用 `/` 分隔多个类型。取值包括 `HTTP`、`HTTPS`、`SOCKS`、`SOCKS4`、`SOCKS5`、`SHADOWSOCKS`、`SNELL`、`VMESS`、`VLESS`、`REDIR`、`TPROXY`、`TROJAN`、`TUNNEL`、`TUN`、`TUIC`、`HYSTERIA2`、`ANYTLS`、`MIERU`、`SUDOKU`、`TRUSTTUNNEL`、`SHADOWQUIC`、`INNER`。
+匹配[入站类型](../inbound/listeners/index.md#type)，可用 `/` 分隔多个类型，可选值 `HTTP`、`HTTPS`、`SOCKS`、`SOCKS4`、`SOCKS5`、`SHADOWSOCKS`、`SNELL`、`VMESS`、`VLESS`、`REDIR`、`TPROXY`、`TROJAN`、`TUNNEL`、`TUN`、`TUIC`、`HYSTERIA2`、`ANYTLS`、`MIERU`、`SUDOKU`、`TRUSTTUNNEL`、`SHADOWQUIC`、`INNER`。
 
 ### IN-USER
 
-匹配[入站](../inbound/listeners/index.md)用户名，支持使用 `/` 分隔多个用户名。
+匹配[入站](../inbound/listeners/index.md)用户名，可用 `/` 分隔多个。
 
 ### IN-NAME
 
-匹配[入站名称](../inbound/listeners/index.md#name)，支持使用 `/` 分隔多个名称。
+匹配[入站名称](../inbound/listeners/index.md#name)，可用 `/` 分隔多个。
 
 ### REMATCH-NAME
 
-匹配 [`rematch`](../proxies/rematch.md) 出站写入的名称，区分大小写，支持使用 `/` 分隔多个名称。
+匹配 [`rematch`](../proxies/rematch.md) 出站写入的名称，区分大小写，可用 `/` 分隔多个。
 
 ### PROCESS-PATH
 
@@ -173,7 +173,7 @@ rules:
 
 ### PROCESS-NAME-WILDCARD
 
-使用进程名称通配符匹配，仅支持 `*` 和 `?` 通配符，在 Android 平台可以匹配包名：`*` 匹配零个或多个字符，`?` 匹配一个字符。
+使用进程名称通配符匹配，在 Android 平台可以匹配包名。仅支持 `*` 和 `?` 通配符：`*` 匹配零个或多个字符，`?` 匹配一个字符。
 
 ### PROCESS-NAME-REGEX
 
@@ -181,7 +181,7 @@ rules:
 
 ### UID
 
-匹配 Linux USER ID。可以是单个 ID、`起始-结束` 范围，或以 `/` 分隔的多个 ID 与范围，如 `1000-1999`。
+匹配 Linux USER ID，可为单个 ID、`起始-结束` 范围，或以 `/` 分隔的多个 ID 与范围，如 `1000-1999`。
 
 ### NETWORK
 
@@ -189,25 +189,25 @@ rules:
 
 ### DSCP
 
-匹配 DSCP 标记，取值为 0–63，可以是单个值、`起始-结束` 范围，或以 `/` 分隔的多个值与范围。DSCP 只在 TProxy UDP 入站时读到。
+匹配 DSCP 标记，取值 0–63，可为单个值、`起始-结束` 范围，或以 `/` 分隔的多个值与范围。DSCP 只在 TProxy UDP 入站时读到。
 
 ### URL-REGEX
 
-对 HTTP 请求的完整 URL 做正则表达式匹配，在 URL 中任意位置找到匹配即命中。条件中包含逗号时，用双引号把整个条件括起来，如 `URL-REGEX,"^https://a\.com/(x|y),?z",REJECT`。
+对 HTTP 请求的完整 URL 做正则匹配，任意位置命中即匹配。条件含逗号时用双引号括起整个条件，如 `URL-REGEX,"^https://a\.com/(x|y),?z",REJECT`。
 
-此规则依据 MITM 引擎读到的请求判断。请求尚未被读到时该规则处于未定状态：它不命中，继续匹配其后的规则；套在 `NOT` 内的未定结果也不会变成命中。
+依据 MITM 引擎读到的请求判断；请求尚未读到时为未定状态，不命中并继续向下匹配，套在 `NOT` 内也不会变成命中。
 
 ### USER-AGENT
 
-对 HTTP 请求的 `User-Agent` 头做通配符匹配，仅支持 `*` 和 `?` 通配符，区分大小写。条件中包含逗号时，用双引号把整个条件括起来。
+对 HTTP 请求的 `User-Agent` 头做通配符匹配，仅支持 `*` 和 `?`，区分大小写。条件含逗号时用双引号括起整个条件。
 
-与 `URL-REGEX` 相同，请求尚未被 MITM 引擎读到时该规则处于未定状态，不命中并继续向下匹配，`NOT` 也不会把未定变成命中。经 HTTP 代理 `CONNECT` 建立的连接，在请求被读到之前按 `CONNECT` 请求的 `User-Agent` 判断。
+请求尚未被 MITM 引擎读到时同 `URL-REGEX` 为未定状态。经 HTTP 代理 `CONNECT` 建立的连接，在请求读到前按 `CONNECT` 请求的 `User-Agent` 判断。
 
 ### SCRIPT
 
-`SCRIPT,脚本名,目标`：由名为该名称的 `rule` 脚本决定是否命中。脚本在 `mitm.script` 中声明，或由模块的 `[Script]` 以 `<name> = type=rule,script-path=…` 声明；脚本读取 `$request`，以 `$done({matched})` 回答。同一连接（或 MITM 引擎逐个路由的每个请求）内，同一脚本最多运行一次。
+`SCRIPT,脚本名,目标`，由同名 `rule` 脚本决定是否命中。脚本在 `mitm.script` 中声明，或由模块的 `[Script]` 以 `<name> = type=rule,script-path=…` 声明；读取 `$request`，以 `$done({matched})` 回答。同一连接（或 MITM 引擎逐个路由的每个请求）内，同一脚本最多运行一次。
 
-脚本只在 `mitm` 启用时运行。名称没有对应声明的脚本时，该规则加载时给出警告且永不命中；脚本缺失、抛错、超时或没有回答布尔值时同样不命中。附加参数 `requires-resolve` 表示先解析主机名，并把得到的全部地址作为 `dnsResult` 传给脚本。
+脚本只在 `mitm` 启用时运行。无对应声明时加载给出警告且永不命中；脚本缺失、抛错、超时或未回答布尔值时同样不命中。附加参数 `requires-resolve` 表示先解析主机名，并把全部地址作为 `dnsResult` 传给脚本。
 
 ### RULE-SET
 
@@ -217,9 +217,9 @@ rules:
 
 `LOGIC_TYPE,((payload1),(payload2)),Proxy`
 
-*payload1*、*payload2* 为规则类型和其他 payload，如：`DOMAIN,google.com`。逻辑规则可以嵌套，`NOT` 内只能有一条规则；`MATCH` 与 `SUB-RULE` 不能出现在逻辑规则内。逻辑规则内的子规则可以带 `no-resolve`、`src` 附加参数，如 `AND,((IP-CIDR,10.0.0.0/8,no-resolve),(NETWORK,TCP)),DIRECT`。
+*payload1*、*payload2* 为规则类型和其他 payload，如 `DOMAIN,google.com`。逻辑规则可嵌套，`NOT` 内只能有一条；`MATCH` 与 `SUB-RULE` 不能出现在逻辑规则内。子规则可带 `no-resolve`、`src` 附加参数，如 `AND,((IP-CIDR,10.0.0.0/8,no-resolve),(NETWORK,TCP)),DIRECT`。
 
-逻辑规则，需要**注意括号**的使用。
+需要**注意括号**的使用。
 
 ### SUB-RULE
 
@@ -231,9 +231,9 @@ rules:
 
 ## 内置策略
 
-以下名称无需定义即可作为规则目标：`DIRECT`、`REJECT`、`REJECT-DROP`、`PASS`、`PASS-RULE`、`COMPATIBLE`、`GLOBAL`，以及 REJECT 变体 `REJECT-NO-DROP`、`REJECT-TINYGIF`、`REJECT-IMG`、`REJECT-DICT`、`REJECT-ARRAY`、`REJECT-200`、`REJECT-VIDEO`。
+以下名称无需定义即可作规则目标：`DIRECT`、`REJECT`、`REJECT-DROP`、`PASS`、`PASS-RULE`、`COMPATIBLE`、`GLOBAL`，以及 REJECT 变体 `REJECT-NO-DROP`、`REJECT-TINYGIF`、`REJECT-IMG`、`REJECT-DICT`、`REJECT-ARRAY`、`REJECT-200`、`REJECT-VIDEO`。
 
-REJECT 变体按 `REJECT` 拒绝连接，并在连接的链中保留各自的名称。MITM 引擎读到的请求被某个变体命中时，按变体名称回答：如 `REJECT-TINYGIF` 回答一张 GIF，`REJECT-DICT` 回答 `{}`，`REJECT-DROP` 不作回答。
+REJECT 变体按 `REJECT` 拒绝连接，链中保留各自名称。MITM 引擎读到的请求被变体命中时按变体名称回答，如 `REJECT-TINYGIF` 回答一张 GIF、`REJECT-DICT` 回答 `{}`、`REJECT-DROP` 不作回答。
 
 ## 附加参数
 
@@ -243,9 +243,9 @@ REJECT 变体按 `REJECT` 拒绝连接，并在连接的链中保留各自的名
 
 仅支持关于目标 IP 的规则（如 `IP-CIDR`、`GEOIP`、`IP-ASN`、`RULE-SET`）。
 
-域名开始匹配关于目标 IP 的规则时，Concord 将触发 DNS 解析来检查域名的目标 IP 是否匹配规则，可以选择 `no-resolve` 选项以跳过 DNS 解析。
+匹配目标 IP 类规则时将触发 DNS 解析，检查域名目标 IP 是否匹配；`no-resolve` 跳过解析。
 
-如在更早的匹配中触发了 DNS 解析，则依旧会匹配到添加了 `no-resolve` 选项的目标 IP 类规则。
+更早的匹配已触发解析时，仍会匹配带 `no-resolve` 的目标 IP 类规则。
 
 ### src
 
@@ -257,7 +257,7 @@ REJECT 变体按 `REJECT` 拒绝连接，并在连接的链中保留各自的名
 
 仅用于 `DOMAIN`、`DOMAIN-SUFFIX`、`DOMAIN-KEYWORD`、`DOMAIN-WILDCARD` 规则。
 
-除连接的目标域名外，同时匹配连接拨号所用的名称、从流量中嗅探到的名称（SNI 需要开启嗅探），以及 MITM 引擎逐个路由的请求的 `Host` 头，任一命中即匹配。
+除目标域名外，同时匹配拨号所用名称、嗅探到的名称（SNI 需开启嗅探），以及 MITM 引擎逐个路由的请求的 `Host` 头，任一命中即匹配。
 
 ### requires-resolve
 

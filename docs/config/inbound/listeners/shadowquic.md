@@ -64,11 +64,11 @@ QUIC 版本列表，填写 `v1`。
 
 ### congestion-controller
 
-拥塞控制算法，可选 `cubic`、`new_reno`、`bbr`，默认 `cubic`。
+拥塞控制算法，可选 `cubic/new_reno/bbr`，默认 `cubic`。
 
 ### up / down
 
-Brutal 带宽协商配置。`up` 为服务端上传（客户端下载）速度上限，`down` 为服务端下载（客户端上传）速度。裸数字单位为 Mbps，也可写 `100 Mbps` 等形式。
+Brutal 带宽协商。`up` 为服务端上传（客户端下载）速度上限，`down` 为服务端下载（客户端上传）速度。裸数字单位为 Mbps，也可写 `100 Mbps` 等。
 
 ### ignore-client-bandwidth
 
@@ -76,7 +76,7 @@ Brutal 带宽协商配置。`up` 为服务端上传（客户端下载）速度�
 
 ### cwnd / bbr-profile
 
-`cwnd` 为 BBR 初始拥塞窗口（包数），`0` 表示使用默认值 `32`。`bbr-profile` 可选 `standard`、`conservative`、`aggressive`，默认 `standard`。
+`cwnd` 为 BBR 初始拥塞窗口（包数），`0` 表示使用默认值 `32`。`bbr-profile` 可选 `standard/conservative/aggressive`，默认 `standard`。
 
 ### max-idle-time
 
@@ -92,4 +92,4 @@ Brutal 带宽协商配置。`up` 为服务端上传（客户端下载）速度�
 
 ### disable-mtu-discovery
 
-是否禁用路径 MTU 发现，默认 `false`。
+禁用路径 MTU 发现，默认 `false`。

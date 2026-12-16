@@ -1,6 +1,6 @@
 # 配置
 
-Concord 的配置文件是 YAML 格式的 Clash profile。顶层字段分为全局标量（端口、模式、日志等）与若干配置段（`dns`、`tun`、`proxies`、`rules` 等）。本页给出结构总览与最小示例，各字段的细节见对应章节。
+配置文件为 YAML 格式的 Clash profile，顶层字段分为全局标量（端口、模式、日志等）与配置段（`dns`、`tun`、`proxies`、`rules` 等）。
 
 <div class="grid cards" markdown>
 
@@ -42,24 +42,24 @@ external-controller: 127.0.0.1:9090
 secret: ""
 
 proxies:
-  - name: example
-    type: socks5
-    server: 127.0.0.1
-    port: 1080
+- name: example
+  type: socks5
+  server: 127.0.0.1
+  port: 1080
 
 proxy-groups:
-  - name: PROXY
-    type: select
-    proxies:
-      - example
-      - DIRECT
+- name: PROXY
+  type: select
+  proxies:
+  - example
+  - DIRECT
 
 rules:
-  - DOMAIN-SUFFIX,example.com,PROXY
-  - MATCH,DIRECT
+- DOMAIN-SUFFIX,example.com,PROXY
+- MATCH,DIRECT
 ```
 
-启动前可用 `concord -t -c config.yaml` 校验：无法构建的节点会被搁置并在输出的 JSON 警告中列出，其余部分照常加载。
+启动前可用 `concord -t -c config.yaml` 校验。无法构建的节点会被搁置并列在输出的 JSON 警告中，其余部分照常加载。
 
 ## 顶层结构
 

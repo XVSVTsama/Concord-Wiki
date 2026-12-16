@@ -1,6 +1,6 @@
 # Hysteria2 Realm
 
-Hysteria2 Realm 的会合（rendezvous）服务：供 Hysteria2 入站和出站的 `realm-opts` 中 `server-url` 指向，经 HTTP/1.1 提供服务。配置了 TLS 时为 HTTPS，否则为明文 HTTP。
+Hysteria2 Realm 会合（rendezvous）服务，供 Hysteria2 入站和出站 `realm-opts` 的 `server-url` 指向，经 HTTP/1.1 提供服务；配置 TLS 时为 HTTPS，否则为明文 HTTP。
 
 ```{.yaml linenums="1"}
 listeners:
@@ -44,7 +44,7 @@ Realm 总数上限，默认 `65536`，`0` 表示不限。
 
 ### trusted-proxy-header
 
-读取真实客户端 IP 的请求头名称，如 `X-Forwarded-For`，留空时使用连接来源 IP。仅在服务位于可信反向代理之后时填写。
+读取真实客户端 IP 的请求头，如 `X-Forwarded-For`；留空时使用连接来源 IP。仅在服务位于可信反向代理之后时填写。
 
 ### realm-name-pattern
 

@@ -1,6 +1,6 @@
 # Hysteria
 
-基于 QUIC，始终承载 UDP。TLS 始终启用。
+基于 QUIC，UDP 默认开启。TLS 强制启用。
 
 ```{.yaml linenums="1"}
 proxies:
@@ -44,48 +44,48 @@ proxies:
 
 ## hop-interval
 
-整数，单位为秒，默认 `30`。端口跳跃间隔。
+端口跳跃间隔，默认 `30` 秒。
 
 ## auth-str
 
-字符串。认证字符串。
+认证字符串。
 
 ## auth
 
-字符串。base64 编码的认证令牌；填写后优先于 `auth-str`。
+base64 编码的认证令牌；填写后优先于 `auth-str`。
 
 ## obfs
 
-字符串。混淆密钥；`protocol: udp` 时启用 XPlus 混淆，`wechat-video` 时作为其密钥。
+混淆密钥；`protocol: udp` 时启用 XPlus 混淆，`wechat-video` 时作为其密钥。
 
 ## protocol
 
-字符串，默认 `udp`。可选 `udp`/`wechat-video`。
+可选 `udp`/`wechat-video`，默认 `udp`。
 
 ## obfs-protocol
 
-字符串。与 `protocol` 同义，填写时优先于 `protocol`。
+与 `protocol` 同义，填写时优先于 `protocol`。
 
 ## up / down
 
-必须，字符串。上传/下载带宽，如 `"30 Mbps"`，不写单位默认为 Mbps。
+必须，上传/下载带宽，如 `"30 Mbps"`，不写单位时为 Mbps。
 
 ## up-speed / down-speed
 
-整数，单位为 Mbps。填写后覆盖 `up`/`down` 对应方向的带宽。
+填写后覆盖 `up`/`down` 对应方向的带宽，单位为 Mbps。
 
 ## recv-window-conn
 
-整数，单位为字节。单条流的接收窗口，`0` 或不填时使用默认值。
+单条流的接收窗口，`0` 或不填时使用默认值，单位为字节。
 
 ## recv-window
 
-整数，单位为字节。连接级接收窗口，`0` 或不填时使用默认值。
+连接级接收窗口，`0` 或不填时使用默认值，单位为字节。
 
 ## disable-mtu-discovery
 
-布尔，默认 `false`。禁用路径 MTU 发现。
+禁用路径 MTU 发现，默认关闭。
 
 ## fast-open
 
-布尔，默认 `false`。启用 Fast Open，降低连接建立延迟。
+启用 Fast Open，降低连接建立延迟，默认关闭。

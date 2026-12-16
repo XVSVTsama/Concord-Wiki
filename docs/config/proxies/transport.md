@@ -1,6 +1,6 @@
 # 传输层配置
 
-`vmess`、`vless`、`trojan` 节点的 `network` 字段选择传输层，可选 `tcp`（默认）/`ws`/`httpupgrade`/`http`/`h2`/`grpc`/`xhttp`；`trojan` 的 `http`/`h2` 按 `tcp` 处理。对应选项分别填在 `ws-opts`（`ws` 与 `httpupgrade` 共用）、`http-opts`、`h2-opts`、`grpc-opts`、`xhttp-opts` 中。
+`vmess`、`vless`、`trojan` 的 `network` 选择传输层，可选 `tcp`（默认）/`ws`/`httpupgrade`/`http`/`h2`/`grpc`/`xhttp`，`trojan` 的 `http`/`h2` 按 `tcp` 处理。选项分别填在 `ws-opts`（`ws` 与 `httpupgrade` 共用）、`http-opts`、`h2-opts`、`grpc-opts`、`xhttp-opts` 中。
 
 === "http"
     ```{.yaml linenums="1"}
@@ -165,15 +165,15 @@
 
 ### http-opts.method
 
-字符串，默认 `GET`。HTTP 请求方法
+HTTP 请求方法，默认 `GET`
 
 ### http-opts.path
 
-字符串数组。HTTP 请求路径列表，随机选用
+HTTP 请求路径列表（字符串数组），随机选用
 
 ### http-opts.headers
 
-映射。HTTP 请求头，值为字符串数组
+HTTP 请求头，值为字符串数组
 
 !!! note
     `h2` 传输层不做多路复用，需要多路复用时可使用 `grpc` 传输层或 sing-mux（见[通用字段](./index.md#smux)）。`h2` 传输层要求启用 TLS。
@@ -184,11 +184,11 @@
 
 ### h2-opts.host
 
-字符串数组。主机域名列表；设置后客户端随机选择，服务端校验
+主机域名列表（字符串数组）；设置后客户端随机选择，服务端校验
 
 ### h2-opts.path
 
-字符串，默认 `/`。HTTP 请求路径
+HTTP 请求路径，默认 `/`
 
 ## grpc-opts
 
@@ -196,15 +196,15 @@
 
 ### grpc-opts.grpc-service-name
 
-字符串。gRPC 服务名称
+gRPC 服务名称
 
 ### grpc-opts.grpc-user-agent
 
-字符串。gRPC User-Agent
+gRPC User-Agent
 
 ### grpc-opts.ping-interval
 
-整数，单位为秒，默认 `0`（关闭）。gRPC 心跳包间隔
+gRPC 心跳包间隔，默认 `0` 秒（关闭）
 
 ### grpc-opts.max-connections
 
@@ -230,34 +230,33 @@
 
 ### ws-opts.path
 
-字符串。请求路径。
+请求路径。
 
 ### ws-opts.headers
 
-映射。请求头，键为头名、值为字符串；`Host` 头决定握手主机名。
+请求头，键为头名、值为字符串；`Host` 头决定握手主机名。
 
 ### ws-opts.max-early-data
 
-整数，默认 `0`。Early Data 首包长度阈值；大于 `0` 时首包数据经 `early-data-header-name` 指定的头（或路径查询参数）携带。
+Early Data 首包长度阈值，默认 `0`。大于 `0` 时，首包数据经 `early-data-header-name` 指定的头（或路径查询参数）携带。
 
 ### ws-opts.early-data-header-name
 
-字符串。携带 Early Data 的请求头名；为空时使用路径查询参数。
+携带 Early Data 的请求头名；为空时使用路径查询参数。
 
 ### ws-opts.v2ray-http-upgrade
 
-布尔，默认 `false`。使用 HTTP Upgrade 握手而非 WebSocket 升级
+使用 HTTP Upgrade 握手而非 WebSocket 升级，默认关闭
 
 ### ws-opts.v2ray-http-upgrade-fast-open
 
-布尔，默认 `false`。启用 HTTP Upgrade 的 fast open，握手完成前先行发送数据
+启用 HTTP Upgrade 的 fast open，握手完成前先行发送数据，默认关闭
 
 ## xhttp-opts
 
 `xhttp` 传输层设置，仅传输层为 `xhttp` 时生效
 
-默认使用 HTTP/2；设置 `alpn: [h3]` 改走 HTTP/3，设置 `alpn: [http/1.1]` 改走 HTTP/1.1。
-
+默认走 HTTP/2，`alpn: [h3]` 时改走 HTTP/3，`alpn: [http/1.1]` 时改走 HTTP/1.1。
 
 ### xhttp-opts.path
 
@@ -269,7 +268,7 @@
 
 ### xhttp-opts.mode
 
-字符串，默认 `auto`。模式，可选 `auto`/`stream-one`/`stream-up`/`packet-up`
+模式，可选 `auto`/`stream-one`/`stream-up`/`packet-up`，默认 `auto`
 
 ### xhttp-opts.headers
 
@@ -277,19 +276,19 @@
 
 ### xhttp-opts.no-grpc-header
 
-设置 stream-up/one 上行是否发送`Content-Type: application/grpc`头伪装成 gRPC
+stream-up/one 上行是否发送 `Content-Type: application/grpc` 头伪装成 gRPC
 
 ### xhttp-opts.x-padding-bytes
 
-客户端发的 request header 均默认包含 `Referer: ...?x_padding=XXX...` ，默认长度为 100-1000，每次请求随机，服务端默认会检查它是否在服务端允许的范围内
+客户端请求头默认包含 `Referer: ...?x_padding=XXX...`，填充长度默认 100-1000，每次请求随机，服务端会检查是否在允许范围内
 
 ### xhttp-opts.x-padding-obfs-mode
 
-启用填充混淆。为向后兼容，默认为 false
+启用填充混淆，默认 `false`（为向后兼容）
 
 ### xhttp-opts.x-padding-key
 
-用于存储填充值的键名。其含义取决于 `x-padding-placement`：
+存储填充值的键名，含义取决于 `x-padding-placement`：
 
 * URL 中查询参数的名称（如果 placement 为 `queryInHeader`）
 * cookie 的名称
@@ -298,111 +297,111 @@
 
 ### xhttp-opts.x-padding-header
 
-HTTP 标头的名称。仅当 `x-padding-placement` 为 `header` 或 `queryInHeader` 时才相关
+HTTP 标头名称，仅 `x-padding-placement` 为 `header` 或 `queryInHeader` 时相关
 
 ### xhttp-opts.x-padding-placement
 
-定义填充值的放置位置。可选值：`queryInHeader`、`cookie`、`header`、`query`。仅当 `x-padding-obfs-mode` 为 true 时才有效
+填充值的放置位置，可选值 `queryInHeader`/`cookie`/`header`/`query`，仅 `x-padding-obfs-mode` 为 `true` 时有效
 
 ### xhttp-opts.x-padding-method
 
-定义填充值的生成方式
+填充值的生成方式
 
-* `repeat-x`：默认方法（一个包含 X 个字符的长序列）
+* `repeat-x`：默认，X 个字符的长序列
 * `tokenish`：生成一个随机的 Base62 标记
 
 ### xhttp-opts.uplink-http-method
 
-更改用于上行数据传输的 HTTP 方法。使用任何支持请求体（例如 `PUT`、`PATCH`）且 CDN 允许的方法
+上行数据传输的 HTTP 方法，可用任何支持请求体（如 `PUT`、`PATCH`）且 CDN 允许的方法
 
 ### xhttp-opts.session-placement
 
-会话 ID 的放置位置。选项：`path`, `query`, `cookie`, `header`
+会话 ID 的放置位置，可选 `path`/`query`/`cookie`/`header`
 
 ### xhttp-opts.session-key
 
-会话 ID 的键名（如果放置位置为`path`，则不适用）
+会话 ID 的键名，放置位置为 `path` 时不适用
 
 ### xhttp-opts.session-table
 
-生成会话 ID 时使用的字符表。可选值：`""`、`uuid`、`ALPHABET`、`Alphabet`、`BASE36`、`Base62`、`HEX`、`alphabet`、`base36`、`hex`、`number`
+生成会话 ID 的字符表，可选值 `""`/`uuid`/`ALPHABET`/`Alphabet`/`BASE36`/`Base62`/`HEX`/`alphabet`/`base36`/`hex`/`number`
 
 ### xhttp-opts.session-length
 
-会话 ID 长度范围。起始值不可为 `0`，总的 id 空间必须大于 21 亿，仅当 `session-table` 不为空或为 `uuid` 时生效
+会话 ID 长度范围，起始值不可为 `0`，总 ID 空间必须大于 21 亿，仅 `session-table` 不为空或为 `uuid` 时生效
 
 ### xhttp-opts.seq-placement
 
-序列号的放置位置。选项：`path`、`query`、`cookie`、`header`。如果`session-placement`设置为`path`，则`seq-placement`也必须设置为`path`
+序列号的放置位置，可选 `path`/`query`/`cookie`/`header`。`session-placement` 为 `path` 时，`seq-placement` 也必须为 `path`
 
 ### xhttp-opts.seq-key
 
-序列号的键名（如果放置位置为`path`，则不适用）
+序列号的键名，放置位置为 `path` 时不适用
 
 ### xhttp-opts.uplink-data-placement
 
-将拆分后的上行链路数据片段放置位置（仅适用于`packet-up`模式）。选项：`cookie` 或 `header`
+拆分后的上行数据片段的放置位置，仅 `packet-up` 模式，可选 `cookie`/`header`
 
 ### xhttp-opts.uplink-data-key
 
-用于传递数据片段的键的基本名称。客户端会自动将数据分割成多个数据块，服务器会将它们重新组装起来
+传递数据片段的键的基本名称，客户端自动分割数据块，服务端重新组装
 
 ### xhttp-opts.uplink-chunk-size
 
-每个上行链路数据块的最大大小（以字节为单位）（仅当 `uplink-data-placement` 不是 `body` 时适用）
+每个上行数据块的最大大小，单位为字节，仅 `uplink-data-placement` 不是 `body` 时适用
 
-最小值：64 字节
+最小 64 字节。
 
 推荐值：
 
-* 对于`cookie`放置：3072 字节（默认 3KB）
-* 对于`header`放置：4096 字节（默认 4KB）
+* `cookie` 放置：3072 字节（默认 3KB）
+* `header` 放置：4096 字节（默认 4KB）
 
-如果未指定，则会根据 `uplink-data-placement` 自动选择合适的默认值
+未指定时按 `uplink-data-placement` 自动选择默认值
 
 ### xhttp-opts.sc-max-each-post-bytes
 
-客户端每个 POST 最多携带多少数据，默认值 1000000 即 1MB，该值应小于 CDN 等 HTTP 中间盒所允许的最大值，服务端也会拒绝大于该值的 POST
+客户端每个 POST 最多携带的数据量，默认 1000000（1MB）。应小于 CDN 等 HTTP 中间盒允许的最大值，服务端也会拒绝大于该值的 POST
 
 ### xhttp-opts.sc-min-posts-interval-ms
 
-基于单个代理请求，客户端发起 POST 请求的最小间隔，默认值 30 毫秒
+单个代理请求下，客户端发起 POST 的最小间隔，默认 30 毫秒
 
 ### xhttp-opts.reuse-settings
 
-链接复用设置（即 XMUX）
+连接复用设置（XMUX）
 
-此项没有默认值，不填写则不开启链接复用，每次打开一个新的底层连接
+无默认值，不填写则不开启连接复用，每次打开新的底层连接
 
 ### xhttp-opts.reuse-settings.max-concurrency
 
-每条底层连接中最多同时存在多少代理请求，连接中的代理请求数量达到该值后会建立新的连接，以容纳更多的代理请求
+每条底层连接中最多同时存在的代理请求数，达到该值后建立新连接
 
 ### xhttp-opts.reuse-settings.max-connections
 
-最多同时存在多少条连接，连接数达到该值前每个新的代理请求都会开启一条新的连接，此后会开始复用已有的连接
+最多同时存在的连接数。达到该值前，每个新代理请求都开启新连接，此后复用已有连接
 
-该值与 max-concurrency 冲突，只能二选一
+与 `max-concurrency` 冲突，二选一
 
 ### xhttp-opts.reuse-settings.c-max-reuse-times
 
-一条连接最多被复用几次，复用该次数后将不会被分配新的代理请求，将在内部最后一条代理请求关闭后断开
+一条连接最多被复用的次数。达到后不再分配新代理请求，内部最后一条代理请求关闭后断开
 
 ### xhttp-opts.reuse-settings.h-max-request-times
 
-一条连接最多累计承载多少次，该项计数不严谨，且 Golang 的 GET 请求有自动重试，故不建议填写
+一条连接最多累计使用多少次请求，该项计数不严谨，且 Golang 的 GET 请求有自动重试，故不建议填写
 
 ### xhttp-opts.reuse-settings.h-max-reusable-secs
 
-TCP/QUIC 连接持续该时间后将不会被分配新的 HTTP 请求，将在内部最后一个 HTTP 请求关闭后断开
+TCP/QUIC 连接持续该时间后不再分配新 HTTP 请求，内部最后一个 HTTP 请求关闭后断开
 
 ### xhttp-opts.reuse-settings.h-keep-alive-period
 
-H2/H3 连接空闲时客户端发送保活包的间隔秒数，默认 `0`（使用协议默认间隔）。它是 XMUX 里唯一不允许填范围、且允许填负数（填 `-1` 关闭空闲保活包）的项，建议留 `0`。
+H2/H3 连接空闲时发送保活包的间隔秒数，默认 `0`（协议默认间隔）。XMUX 中唯一不允许填范围、允许填负数的项，填 `-1` 关闭空闲保活包，建议留 `0`。
 
 ### xhttp-opts.download-settings
 
-上下行分离设置，映射。下行连接使用独立的服务器与 TLS 配置，未填写的项沿用上行参数。
+上下行分离设置，下行连接使用独立的服务器与 TLS 配置，未填写的项沿用上行参数。
 
 可覆盖的项：`path`、`host`、`headers`、`reuse-settings`、`server`、`port`、`tls`、`alpn`、`servername`、`client-fingerprint`、`skip-cert-verify`、`name-cert-verify`、`fingerprint`、`certificate`、`private-key`、`ech-opts`、`reality-opts`、`shadow-tls-opts`、`jls-opts`，含义与节点同名字段相同（见 [TLS 配置](./tls.md)）。`shadow-tls-opts` 填写空映射可单独关闭下行的 ShadowTLS。
 

@@ -1,6 +1,6 @@
 # 通用字段
 
-`proxies` 为出站代理节点数组。每个节点以 `name` 标识、以 `type` 选择协议，其余字段见各协议页；本页字段适用于所有节点（个别协议另有说明时以协议页为准）。
+`proxies` 为代理节点数组，本页字段适用于所有节点，个别协议另有说明时以协议页为准。各协议字段见对应协议页。
 
 ```{.yaml linenums="1"}
 proxies:
@@ -65,25 +65,25 @@ TLS 相关字段见 [TLS 配置](./tls.md)，`network` 传输层字段见[传输
 
 ## name
 
-必须，字符串。代理名称，不可重复。
+必须，代理名称，不可重复。
 
 ## type
 
-必须，字符串。代理节点类型，取值见上表。
+必须，代理节点类型，取值见上表。
 
 ## server
 
-字符串。代理节点服务器（域名或 IP）。除 `direct`、`reject`、`dns`、`rematch` 外，各协议均须填写；`wireguard` 使用 `peers` 写法时改在每个 peer 中填写。
+代理节点服务器（域名或 IP）。除 `direct`、`reject`、`dns`、`rematch` 外，各协议均须填写；`wireguard` 使用 `peers` 写法时改在每个 peer 中填写。
 
 ## port
 
-整数。代理节点端口。除 `direct`、`reject`、`dns`、`rematch` 外，各协议均须填写；`hysteria`、`hysteria2` 可改用 `ports` 端口跳跃范围，`mieru` 可改用 `port-range`，`wireguard` 使用 `peers` 写法时改在每个 peer 中填写。
+代理节点端口。除 `direct`、`reject`、`dns`、`rematch` 外，各协议均须填写；`hysteria`、`hysteria2` 可改用 `ports` 端口跳跃范围，`mieru` 可改用 `port-range`，`wireguard` 使用 `peers` 写法时改在每个 peer 中填写。
 
 ## ip-version
 
-字符串，默认 `dual`。出站使用的 IP 版本；节点为域名服务器时，影响解析服务器地址所用的 IP 版本。
+出站使用的 IP 版本，节点服务器为域名时影响解析其地址所用的 IP 版本，默认 `dual`。
 
-可选：`dual`/`ipv4`/`ipv6`/`ipv4-prefer`/`ipv6-prefer`。
+可选值 `dual`/`ipv4`/`ipv6`/`ipv4-prefer`/`ipv6-prefer`。
 
 * `ipv4`：仅使用 IPv4
 * `ipv6`：仅使用 IPv6
@@ -92,74 +92,74 @@ TLS 相关字段见 [TLS 配置](./tls.md)，`network` 传输层字段见[传输
 
 ## udp
 
-布尔，默认 `false`。是否允许 UDP 通过该节点。
+是否允许 UDP 通过代理，默认关闭。
 
-`direct`、`hysteria`、`hysteria2`、`tuic`、`shadowquic`、`openvpn` 始终承载 UDP，无需填写。`http`、`ssh` 仅承载 TCP。
+`direct`、`hysteria`、`hysteria2`、`tuic`、`shadowquic`、`openvpn` UDP 默认开启，无需填写。`http`、`ssh` 仅支持 TCP。
 
 ## interface-name
 
-字符串。指定节点绑定的出站接口，从此接口发起连接。
+指定节点绑定的出站接口，从此接口发起连接。
 
 ## routing-mark
 
-整数。节点发起连接时附加的路由标记。
+节点发起连接时附加的路由标记。
 
 ## tfo
 
-布尔，默认 `false`。启用 TCP Fast Open，仅对 TCP 连接生效。Windows 上填写后无效果。
+启用 TCP Fast Open，仅对 TCP 连接生效，默认关闭。Windows 上填写后无效果。
 
 ## mptcp
 
-布尔，默认 `false`。启用 Multipath TCP，仅对 TCP 连接生效。
+启用 Multipath TCP，仅对 TCP 连接生效，默认关闭。
 
 ## dialer-proxy
 
-字符串。指定当前节点通过另一个出站建立网络连接，值为[策略组](../proxy-groups/index.md)或出站代理的 `name`。用法见 [dialer-proxy](./dialer-proxy.md)。
+指定当前节点通过 `dialer-proxy` 建立网络连接，值为[策略组](../proxy-groups/index.md)或出站代理的 `name`，用法见 [dialer-proxy](./dialer-proxy.md)。
 
 ## smux
 
-sing-mux 多路复用，映射。仅对使用 TCP 传输的协议生效。
+sing-mux 多路复用，仅对使用 TCP 传输的协议生效。
 
 ### smux.enabled
 
-布尔，默认 `false`。是否启用多路复用。
+启用多路复用，默认关闭。
 
 ### smux.protocol
 
-字符串，默认 `h2mux`。多路复用协议，可选 `smux`/`yamux`/`h2mux`。
+多路复用协议，可选 `smux`/`yamux`/`h2mux`，默认 `h2mux`。
 
 ### smux.max-connections
 
-整数。最大底层连接数量。与 `max-streams` 冲突，二选一。
+最大底层连接数量。与 `max-streams` 冲突，二选一。
 
 ### smux.min-streams
 
-整数。打开新连接之前，单条连接中的最小多路复用流数量。与 `max-streams` 冲突。
+打开新连接之前，连接中的最小多路复用流数量，与 `max-streams` 冲突。
 
 ### smux.max-streams
 
-整数。打开新连接之前，单条连接中的最大多路复用流数量。与 `max-connections`、`min-streams` 冲突。
+打开新连接之前，连接中的最大多路复用流数量，与 `max-connections`、`min-streams` 冲突。
 
 ### smux.statistic
 
-布尔，默认 `false`。是否将底层连接显示在面板中，以便打断底层连接。
+将底层连接显示在面板中，以便打断底层连接，默认关闭。
 
 ### smux.only-tcp
 
-布尔，默认 `false`。为 `true` 时多路复用只作用于 TCP，UDP 走节点自身的 UDP 传输。
+多路复用只作用于 TCP，UDP 走节点自身的 UDP 传输，默认关闭。
 
 ### smux.padding
 
-布尔，默认 `false`。启用填充。
+启用填充，默认关闭。
 
 ### smux.brutal-opts
 
-TCP Brutal 设置，映射。
+TCP Brutal 设置。
 
 #### smux.brutal-opts.enabled
 
-布尔，默认 `false`。启用 TCP Brutal 拥塞控制协商，服务端据此控制发送速率。
+启用 TCP Brutal 拥塞控制协商，服务端据此控制发送速率，默认关闭。
 
 #### smux.brutal-opts.up/down
 
-上传和下载带宽，默认单位为 Mbps。
+上传和下载带宽，默认以 Mbps 为单位。

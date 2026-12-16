@@ -1,6 +1,6 @@
 # 支持的类型
 
-`nameserver`、`fallback`、`default-nameserver`、`proxy-server-nameserver`、`direct-nameserver` 及各 policy 的值均可使用以下写法。地址后可用 `#` 附加参数，见 [附加参数](./index.md#additional-params)。
+`nameserver`、`fallback`、`default-nameserver`、`proxy-server-nameserver`、`direct-nameserver` 及各 policy 的值均可使用以下写法，地址后可用 `#` 附加参数，见[附加参数](./index.md#additional-params)。
 
 ## UDP
 
@@ -42,7 +42,7 @@
 
 ## DNS over HTTP
 
-明文 HTTP 查询，默认端口 80，路径按 URL 书写。
+明文 HTTP，默认端口 80，路径按 URL 书写。
 
 ```{.yaml linenums="1"}
 - http://dns.example.com/dns-query
@@ -76,7 +76,7 @@
 
 ## rcode
 
-不发出查询，直接返回指定的响应码。
+直接返回指定的响应码，不发出查询。
 
 ```{.yaml linenums="1"}
 - rcode://success            # 无错误

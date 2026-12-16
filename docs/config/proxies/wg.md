@@ -64,9 +64,9 @@ proxies:
 
 ## 完整写法
 
-完整写法可以指定多个 peer。
+完整写法可指定多个 peer。
 
-如果使用多个 peer，每一个 peer 必须填写 `allowed-ips` 并做区分；此时顶层的 `server`、`port`、`public-key`、`pre-shared-key` 不再生效（顶层 `reserved` 作为未填写 peer 的默认值），`private-key` 仍在顶层指定。
+多个 peer 时，每个 peer 必须填写 `allowed-ips` 并做区分。此时顶层 `server`、`port`、`public-key`、`pre-shared-key` 不再生效，顶层 `reserved` 作为未填写 peer 的默认值，`private-key` 仍在顶层指定。
 
 ```{.yaml linenums="1"}
 proxies:
@@ -97,7 +97,7 @@ proxies:
 
 ### ipv6
 
-可选字段，本机在 Wireguard 网络中使用的 IPv6 地址
+可选，本机在 Wireguard 网络中使用的 IPv6 地址
 
 ### private-key
 
@@ -111,47 +111,47 @@ base64 编码的 Wireguard 服务端公钥
 
 ### allowed-ips
 
-字符串数组。`peers` 写法中每个 peer 必须填写，限定经该 peer 转发的 IP 段；简化写法中由路由规则决定，一般可填 `['0.0.0.0/0']`
+限定经该 peer 转发的 IP 段（字符串数组），`peers` 写法中每个 peer 必须填写。简化写法中由路由规则决定，一般可填 `['0.0.0.0/0']`
 
 ### pre-shared-key
 
-可选字段，预共享密钥
+可选，预共享密钥
 
 ### reserved
 
-可选字段，Wireguard 协议保留字段的值，部分 WARP 节点需要使用
+可选，Wireguard 协议保留字段的值，部分 WARP 节点需要使用
 
 ### persistent-keepalive
 
-整数，单位为秒，默认 `0`（不发送）。定期发送保活数据包维持连接
+定期发送保活数据包维持连接，默认 `0` 秒（不发送）
 
 ### ip-stack
 
-可选，IP 协议栈配置，映射。
+IP 协议栈配置。
 
 #### ip-stack.congestion-controller
 
-字符串，默认 `cubic`。隧道内 TCP 拥塞控制算法，可选 `cubic`/`reno`/`bbr`。
+隧道内 TCP 拥塞控制算法，可选 `cubic`/`reno`/`bbr`，默认 `cubic`。
 
 ### mtu
 
-整数。MTU，默认 `1408`，取值范围 1280–65495（超出时钳制到边界）
+MTU，默认 `1408`，取值范围 1280–65495（超出时钳制到边界）
 
 ### refresh-server-ip-interval
 
-整数，单位为秒，默认 `0`（不刷新）。定期重新解析 peer 的 `server` 域名并更新端点地址。
+定期重新解析 peer 的 `server` 域名并更新端点地址，默认 `0` 秒（不刷新）。
 
 ### amnezia-wg-option
 
-映射。填写后启用 AmneziaWG 混淆，字段见上方示例注释：`version`、`jc`/`jmin`/`jmax`、`s1`–`s4`、`h1`–`h4`、`i1`–`i5`、`j1`–`j3`、`itime`、`header-protection-key` 等。v3 的 `content-padding-addition`、重协商/拒绝/保活/握手尝试次数等计时字段与 `disable-cookies` 当前不生效，`random-trailers` 仅作用于握手消息。
+填写后启用 AmneziaWG 混淆，字段见上方示例注释：`version`、`jc`/`jmin`/`jmax`、`s1`–`s4`、`h1`–`h4`、`i1`–`i5`、`j1`–`j3`、`itime`、`header-protection-key` 等。v3 的 `content-padding-addition`、重协商/拒绝/保活/握手尝试次数等计时字段与 `disable-cookies` 当前不生效，`random-trailers` 仅作用于握手消息。
 
 ### remote-dns-resolve
 
-布尔，默认 `false`。为 `true` 时目标域名经隧道内的 `dns` 服务器解析
+启用后目标域名经隧道内的 `dns` 服务器解析，默认关闭
 
 ### dns
 
-字符串数组。`remote-dns-resolve: true` 时生效，远程解析使用的 DNS 服务器，仅接受普通 UDP/TCP 服务器（裸 IP、IP:端口或 `udp://`/`tcp://` 地址）
+远程解析使用的 DNS 服务器（字符串数组），`remote-dns-resolve: true` 时生效，仅接受普通 UDP/TCP 服务器（裸 IP、IP:端口或 `udp://`/`tcp://` 地址）
 
 ## 从 Wireguard 标准配置文件翻译
 

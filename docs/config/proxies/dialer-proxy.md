@@ -91,11 +91,11 @@ rules:
 
 ## 多跳链的写法
 
-proxy-group 不直接支持 dialer-proxy，多跳链通过给后一跳节点设置 `dialer-proxy` 组成。针对部分使用场景，给出参考方案
+proxy-group 不直接支持 dialer-proxy，多跳链通过给后一跳节点设置 `dialer-proxy` 组成。
 
 ### 链中包含多个 select
 
-要组成「先经 select1、再经 select2」的两跳链，将第二跳的节点定义到 proxy-provider 中，并通过 override 给该 provider 中所有 proxy 设置 `dialer-proxy` 指向第一跳的组，如下所示：
+组成「先经 select1、再经 select2」的两跳链时，将第二跳节点定义到 proxy-provider 中，通过 override 给该 provider 中所有 proxy 设置 `dialer-proxy` 指向第一跳的组：
 
 ```{.yaml linenums="1"}
 proxies:

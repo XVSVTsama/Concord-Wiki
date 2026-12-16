@@ -52,23 +52,23 @@ proxies:
 
 ## uuid
 
-必须，字符串。VLESS 用户 ID。
+必须，VLESS 用户 ID。
 
 ## flow
 
-字符串。VLESS 子协议，可用值为 `xtls-rprx-vision`，不填则无流控。
+VLESS 子协议，可用值为 `xtls-rprx-vision`，不填则无流控。
 
 ## packet-encoding
 
-字符串。UDP 包编码，可选 `packetaddr`/`packet`（packet-addr 编码）/`xudp`；不填时默认使用 XUDP。
+UDP 包编码，可选 `packetaddr`/`packet`（packet-addr 编码）/`xudp`，不填时默认使用 XUDP。
 
 ## packet-addr
 
-布尔，默认 `false`。为 `true` 且未启用 `xudp` 时使用 packet-addr UDP 编码。
+为 `true` 且未启用 `xudp` 时使用 packet-addr UDP 编码，默认关闭。
 
 ## xudp
 
-布尔，默认 `false`。为 `true` 时使用 XUDP 编码。
+使用 XUDP 编码，默认关闭。
 
 ## encryption
 
@@ -78,9 +78,9 @@ vless encryption 客户端配置：
 
 （native/xorpub 的 XTLS Vision 可以 Splice。只使用 1-RTT 模式 / 若服务端发的 ticket 中秒数不为零则 0-RTT 复用）
 
-/ 是只能选一个，后面 base64 至少一个，无限串联，由服务端生成，替换值时需去掉括号
+`/` 表示只能选一个，其后 base64 至少一个、无限串联，由服务端生成，替换时需去掉括号。
 
-Padding 是可选的参数，仅作用于 1-RTT 以消除握手的长度特征，双端默认值均为 "100-111-1111.75-0-111.50-0-3333"：
+Padding 可选，仅作用于 1-RTT 以消除握手的长度特征，双端默认值均为 "100-111-1111.75-0-111.50-0-3333"：
 
 * 在 1-RTT client/server hello 后以 100% 的概率粘上随机 111 到 1111 字节的 padding
 
@@ -88,8 +88,8 @@ Padding 是可选的参数，仅作用于 1-RTT 以消除握手的长度特征�
 
 * 再次以 50% 的概率发送随机 0 到 3333 字节的 padding（若为 0 则不 Write()）
 
-* 服务端、客户端可以设置不同的 padding 参数，按 len、gap 的顺序无限串联，第一个 padding 需概率 100%、至少 35 字节
+* 服务端与客户端可设置不同的 padding 参数，按 len、gap 的顺序无限串联，第一个 padding 需概率 100%、至少 35 字节
 
 ## network
 
-字符串，默认 `tcp`。传输层，可选 `tcp`/`ws`/`httpupgrade`/`http`/`h2`/`grpc`/`xhttp`，见[传输层配置](./transport.md)。
+传输层，默认 `tcp`，可选 `tcp`/`ws`/`httpupgrade`/`http`/`h2`/`grpc`/`xhttp`，见[传输层配置](./transport.md)。

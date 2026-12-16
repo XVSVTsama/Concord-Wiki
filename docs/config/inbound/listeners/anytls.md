@@ -51,8 +51,8 @@ TLS 字段见[通用字段](./index.md#tls)；`shadow-tls`、`jls-config` 与普
 
 ### padding-scheme
 
-填充方案字符串，留空时使用默认方案。格式参阅 [AnyTLS 协议文档](https://github.com/anytls/anytls-go/blob/main/docs/protocol.md#cmdupdatepaddingscheme)。
+填充方案字符串，留空使用默认方案。格式参阅 [AnyTLS 协议文档](https://github.com/anytls/anytls-go/blob/main/docs/protocol.md#cmdupdatepaddingscheme)。
 
 ### allow-insecure
 
-是否允许在没有 TLS 或其他安全封装的情况下提供服务，默认 `false`。仅用于有 nginx、Caddy 等前置代理终结 TLS 的情况。
+允许在没有 TLS 或其他安全封装时提供服务，默认 `false`。仅用于有 nginx、Caddy 等前置代理终结 TLS 的情况。

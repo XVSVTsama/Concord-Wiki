@@ -97,11 +97,11 @@ TLS 字段见[通用字段](./index.md#tls)；`reality-config`、`shadow-tls`、
 
 ### decryption
 
-VLESS Encryption 服务端配置，以 `mlkem768x25519plus` 开头，包含外观模式（`native` / `xorpub` / `random`）、ticket 有效期、可选 padding 以及 X25519 私钥与 ML-KEM-768 种子（可串联多个）。可单独使用，也可与 TLS、`reality-config`、`shadow-tls`、`ws-path`、`grpc-service-name` 组合。填写 `none` 或留空表示不启用。
+VLESS Encryption 服务端配置，以 `mlkem768x25519plus` 开头，含外观模式（`native/xorpub/random`）、ticket 有效期、可选 padding 及 X25519 私钥与 ML-KEM-768 种子（可串联多个）。可单独使用，也可与 TLS、`reality-config`、`shadow-tls`、`ws-path`、`grpc-service-name` 组合。`none` 或留空表示不启用。
 
 ### xhttp-config
 
-XHTTP 传输层配置，`path`、`host`、`mode` 均为空时不开启。`mode` 可选 `auto`、`stream-one`、`stream-up`、`packet-up`，经 HTTP/1.1 和 HTTP/2 承载。其余字段为填充与会话放置选项，取值见示例注释。
+XHTTP 传输层配置，`path`、`host`、`mode` 均为空时不开启。`mode` 可选 `auto/stream-one/stream-up/packet-up`，支持 HTTP/1.1 和 HTTP/2。其余字段为填充与会话放置选项，取值见示例注释。
 
 ### ws-path / grpc-service-name
 
@@ -109,4 +109,4 @@ XHTTP 传输层配置，`path`、`host`、`mode` 均为空时不开启。`mode` 
 
 ### allow-insecure
 
-是否允许在没有 TLS 或其他安全封装的情况下提供服务，默认 `false`。仅用于有 nginx、Caddy 等前置代理终结 TLS 的情况。
+允许在没有 TLS 或其他安全封装时提供服务，默认 `false`。仅用于有 nginx、Caddy 等前置代理终结 TLS 的情况。

@@ -1,6 +1,6 @@
 # HTTP
 
-HTTP 代理出站，仅承载 TCP。
+仅支持 TCP。
 
 ```{.yaml linenums="1"}
 proxies:
@@ -25,12 +25,12 @@ proxies:
 
 ## username / password
 
-字符串。代理认证的用户名与密码。
+代理认证的用户名与密码。
 
 ## tls
 
-布尔，默认 `false`。启用 TLS（HTTPS 代理）。TLS 字段见 [TLS 配置](./tls.md)：`sni`、`skip-cert-verify`、`name-cert-verify`、`fingerprint`、`certificate`、`private-key`。
+启用 TLS（HTTPS 代理），默认关闭。TLS 字段见 [TLS 配置](./tls.md)：`sni`、`skip-cert-verify`、`name-cert-verify`、`fingerprint`、`certificate`、`private-key`。
 
 ## headers
 
-映射。连接代理时附加的请求头，键为头名、值为字符串。
+连接代理时附加的请求头，键为头名、值为字符串。

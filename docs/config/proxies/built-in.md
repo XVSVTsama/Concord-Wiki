@@ -1,6 +1,6 @@
 # 预置出站
 
-以下名称无需在 `proxies` 中定义即可在规则和策略组中使用。
+以下名称无需在 `proxies` 中定义，可直接在规则和策略组中使用。
 
 ## DIRECT
 
@@ -16,23 +16,23 @@
 
 ## REJECT-NO-DROP
 
-拒绝，行为同 `REJECT`。
+拒绝，行为与 `REJECT` 相同。
 
 ## REJECT-TINYGIF / REJECT-IMG
 
-拒绝；经 MITM 处理的 HTTP 请求以一张极小的 GIF 图片作为响应体。
+拒绝，MITM 的 HTTP 请求返回一张极小的 GIF 图片。
 
 ## REJECT-DICT
 
-拒绝；经 MITM 处理的 HTTP 请求以空 JSON 对象 `{}` 作为响应体。
+拒绝，MITM 的 HTTP 请求返回空 JSON 对象 `{}`。
 
 ## REJECT-ARRAY
 
-拒绝；经 MITM 处理的 HTTP 请求以空 JSON 数组 `[]` 作为响应体。
+拒绝，MITM 的 HTTP 请求返回空 JSON 数组 `[]`。
 
 ## REJECT-200 / REJECT-VIDEO
 
-拒绝；经 MITM 处理的 HTTP 请求以状态码 200 的空响应作答。
+拒绝，MITM 的 HTTP 请求返回状态码 200 的空响应。
 
 ## PASS
 
@@ -42,11 +42,11 @@
 
 ## PASS-RULE
 
-绕过。与 `PASS` 类似，区别是：在 `SUB-RULE` 中命中 `PASS-RULE` 时不会跳出子规则，仅跳过当前命中规则分支，继续在 `sub-rules` 中向后匹配规则。
+绕过，与 `PASS` 类似，区别是：在 `SUB-RULE` 中命中 `PASS-RULE` 时不会跳出子规则，仅跳过当前命中规则分支，继续在 `sub-rules` 中向后匹配规则。
 
 ## COMPATIBLE
 
-兼容出站，在策略组筛选不出节点时出现，等效 `DIRECT`。
+兼容，在策略组筛选不出节点时出现，等效 `DIRECT`。
 
 ## GLOBAL
 
@@ -54,4 +54,4 @@
 
 ## TAILSCALE
 
-启用 `mesh.tailscale` 后出现的出站，流量经加入的 tailnet 发出。配置见 [mesh](../mesh.md) 一节；未启用时该名称不存在。
+启用 `mesh.tailscale` 后出现，流量经加入的 tailnet 发出，配置见 [mesh](../mesh.md)；未启用时该名称不存在。

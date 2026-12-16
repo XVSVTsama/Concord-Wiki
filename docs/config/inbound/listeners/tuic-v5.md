@@ -30,7 +30,7 @@ listeners:
 
 ## [通用字段](./index.md)
 
-TLS 字段见[通用字段](./index.md#tls)。未填写 `certificate` 和 `private-key` 时自动生成自签证书，并跨重载保留。
+TLS 字段见[通用字段](./index.md#tls)。未填写 `certificate` 和 `private-key` 时自动生成自签证书，跨重载保留。
 
 同一 `tuic` 入站可同时配置 `users`（v5）与 `token`（v4），两种客户端均可接入。顶层快捷入口见[入站配置](../index.md#shortcuts)。
 
@@ -42,11 +42,11 @@ TUIC v5 用户配置，格式为 `UUID: 密码`，键须为合法 UUID。匹配�
 
 ### congestion-controller
 
-拥塞控制算法，可选 `cubic`、`new_reno`、`bbr`。
+拥塞控制算法，可选 `cubic/new_reno/bbr`。
 
 ### cwnd / bbr-profile
 
-`cwnd` 为 BBR 初始拥塞窗口（包数），`0` 表示使用默认值 `32`。`bbr-profile` 可选 `standard`、`conservative`、`aggressive`，默认 `standard`。
+`cwnd` 为 BBR 初始拥塞窗口（包数），`0` 表示使用默认值 `32`。`bbr-profile` 可选 `standard/conservative/aggressive`，默认 `standard`。
 
 ### max-idle-time
 

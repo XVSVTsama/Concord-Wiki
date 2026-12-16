@@ -22,7 +22,7 @@ listeners:
 
 ### transport
 
-传输方式，必填，可选 `TCP`、`UDP`。
+传输方式，必填，可选 `TCP/UDP`。
 
 ### users
 
@@ -30,7 +30,7 @@ listeners:
 
 ### traffic-pattern
 
-一个 base64 字符串，用于微调网络行为（低熵与 TCP 分片等），留空时使用默认行为。
+base64 字符串，用于微调网络行为（低熵与 TCP 分片等），留空使用默认行为。
 
 ### user-hint-is-mandatory
 

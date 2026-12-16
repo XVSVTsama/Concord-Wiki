@@ -1,6 +1,6 @@
 # DNS
 
-`dns` 出站将请求劫持到内部 [DNS](../dns/index.md) 模块，请求均在内部处理。
+`dns` 出站会将请求劫持到内部 [DNS](../dns/index.md) 模块，所有请求均在内部处理。
 
 ```{.yaml linenums="1"}
 proxies:

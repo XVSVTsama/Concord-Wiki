@@ -1,6 +1,6 @@
 # Tunnel
 
-端口转发入站：将监听端口收到的流量转发到固定目标，转发连接按 `rules`（或通用字段 `rule` / `proxy`）出站。
+端口转发入站：监听端口收到的流量转发到固定目标，转发连接按 `rules`（或通用字段 `rule` / `proxy`）出站。
 
 ```{.yaml linenums="1"}
 listeners:
@@ -19,7 +19,7 @@ listeners:
 
 ### network
 
-监听的网络类型，必填，取值为 `tcp`、`udp` 的列表。
+监听的网络类型，必填，`tcp`、`udp` 的列表。
 
 ### target
 

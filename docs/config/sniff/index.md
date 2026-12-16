@@ -1,6 +1,6 @@
 # 域名嗅探
 
-从连接流量中识别域名：HTTP 读取 Host，TLS 与 QUIC 读取 SNI。识别结果可用于规则匹配，并可按 `override-destination` 决定是否作为实际访问目标。
+从连接流量中识别域名，HTTP 读取 Host，TLS 与 QUIC 读取 SNI。
 
 ```{.yaml linenums="1"}
 sniffer:
@@ -28,30 +28,30 @@ sniffer:
 
 ## enable
 
-是否启用嗅探，默认 `false`。
+是否启用 sniffer，默认关闭。
 
 ## force-dns-mapping
 
-默认 `true`。对 `redir-host` 模式识别出的流量进行嗅探。
+对 `redir-host` 类型识别的流量进行强制嗅探，默认开启。
 
 ## parse-pure-ip
 
-默认 `true`。对未获取到域名的流量（纯 IP 目标）进行嗅探。
+对所有未获取到域名的流量（纯 IP 目标）进行强制嗅探，默认开启。
 
 ## override-destination
 
-默认 `true`。是否使用嗅探结果作为实际访问目标；为 `false` 时嗅探结果只用于规则匹配，连接仍访问原目标。
+是否使用嗅探结果作为实际访问，默认为 true；为 `false` 时只用于规则匹配，连接仍访问原目标。
 
 ## sniff
 
 需要嗅探的协议设置，仅支持 `HTTP`/`TLS`/`QUIC`（大小写不敏感）。
 
-- `ports`：端口列表，支持单端口与端口范围（如 `8080-8880`）；不填写时使用协议默认端口（HTTP 为 80，TLS/QUIC 为 443）。
-- `override-destination`：覆盖全局 `override-destination` 设置；不填写时继承全局值。
+- `ports`：端口列表，支持单端口与端口范围（如 `8080-8880`），不填写时使用协议默认端口（HTTP 为 80，TLS/QUIC 为 443）
+- `override-destination`：覆盖全局 `override-destination` 设置，不填写时继承全局值
 
 ## sniffing / port-whitelist
 
-另一种协议与端口写法，仅在 `sniff` 为空时生效：`sniffing` 列出协议，`port-whitelist` 为各协议共用的端口列表（支持单端口与端口范围），不填写时使用各协议默认端口。此写法下各协议的 `override-destination` 均取全局值。
+另一种协议与端口写法，仅在 `sniff` 为空时生效：`sniffing` 列出协议，`port-whitelist` 为各协议共用的端口列表（支持单端口与端口范围），不填写时使用各协议默认端口，各协议的 `override-destination` 均取全局值。
 
 ```{.yaml linenums="1"}
 sniffer:
@@ -62,16 +62,16 @@ sniffer:
 
 ## force-domain
 
-强制进行嗅探的域名列表。已知域名命中时也进行嗅探。每项为域名通配（`*.example.com` 匹配一级子域名，`+.example.com` 匹配域名本身及所有子域名，`.example.com` 匹配所有子域名），或引入域名集合：`geosite:<集合名>`、`rule-set:<规则集名>`，集合名可用逗号分隔多个。
+强制进行嗅探的域名列表，已知域名命中时也进行嗅探。使用域名通配（`*.example.com` 匹配一级子域名，`+.example.com` 匹配域名本身及所有子域名，`.example.com` 匹配所有子域名），或引入域名集合 `geosite:<集合名>`、`rule-set:<规则集名>`，集合名可用逗号分隔多个。
 
 ## skip-domain
 
-跳过嗅探的域名列表，写法同 `force-domain`。嗅探结果命中时不采用该结果。
+跳过嗅探的域名列表，写法同 `force-domain`；嗅探结果命中时不采用该结果。
 
 ## skip-src-address
 
-跳过嗅探的来源地址列表。每项为 IP、CIDR，或 `geoip:<国家缩写>`（`geoip:lan` 表示局域网地址）、`rule-set:<规则集名>`，名称可用逗号分隔多个。
+跳过嗅探的来源 IP 段列表，每项为 IP、CIDR，或 `geoip:<国家缩写>`（`geoip:lan` 表示局域网地址）、`rule-set:<规则集名>`，名称可用逗号分隔多个。
 
 ## skip-dst-address
 
-跳过嗅探的目标地址列表，写法同 `skip-src-address`。
+跳过嗅探的目标 IP 段列表，写法同 `skip-src-address`。

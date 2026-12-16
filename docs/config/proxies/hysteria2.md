@@ -1,6 +1,6 @@
 # Hysteria2
 
-基于 QUIC，始终承载 UDP。TLS 始终启用。
+基于 QUIC，UDP 默认开启。TLS 强制启用。
 
 ```{.yaml linenums="1"}
 proxies:
@@ -52,11 +52,11 @@ proxies:
 
 ## ports
 
-字符串。配置后启用端口跳跃，格式为逗号分隔的端口与范围，如 `443,20000-30000`。`port` 与 `ports` 至少填写一项
+配置后启用端口跳跃，格式为逗号分隔的端口与范围，如 `443,20000-30000`。`port` 与 `ports` 至少填写一项
 
 ## hop-interval
 
-字符串或整数，单位为秒，默认 `30`，最小 `5`。支持填写 `"15-30"`，每次在范围内随机选取切换间隔；仅支持一个范围（不允许逗号）
+端口跳跃间隔（字符串或整数），默认 `30` 秒，最小 `5`。可填写 `"15-30"`，每次在范围内随机选取切换间隔，仅支持一个范围（不允许逗号）
 
 ## password
 
@@ -64,11 +64,11 @@ proxies:
 
 ## up/down
 
-brutal 速率控制，若不写单位，默认为 Mbps
+Brutal 速率控制，不写单位时为 Mbps
 
 ## obfs
 
-QUIC 流量混淆器类型，可设为 `salamander`或`gecko`，如果为空则禁用
+QUIC 流量混淆器类型，可选 `salamander`/`gecko`，为空则禁用
 
 ## obfs-password
 
@@ -84,39 +84,39 @@ QUIC 流量混淆器密码
 
 ## bbr-profile
 
-字符串，默认 `standard`。BBR 激进程度，可选 `standard`/`conservative`/`aggressive`。`up`/`down` 填写后使用 Brutal 速率控制。
+BBR 激进程度，可选 `standard`/`conservative`/`aggressive`，默认 `standard`。`up`/`down` 填写后使用 Brutal 速率控制。
 
 ## cwnd
 
-整数，默认 `32`。初始拥塞窗口（以数据包计）。
+初始拥塞窗口（以数据包计），默认 `32`。
 
 ## udp-mtu
 
-整数，单位为字节。UDP 数据报的最大大小，`0` 或不填时使用默认值。
+UDP 数据报的最大大小，`0` 或不填时使用默认值，单位为字节。
 
 ## realm-opts
 
-通过 realm 控制服务器与服务端建立连接（NAT 穿透），映射。启用时不能同时设置 `ports` 端口跳跃或 `dialer-proxy`。
+通过 realm 控制服务器与服务端建立连接（NAT 穿透）。启用时不能同时设置 `ports` 端口跳跃或 `dialer-proxy`。
 
 ### realm-opts.enable
 
-布尔，默认 `false`。必须手动开启。
+必须手动开启，默认关闭。
 
 ### realm-opts.server-url
 
-字符串，启用时必须。realm 控制服务器 URL，以 HTTP/1.1 访问。
+启用时必须，realm 控制服务器 URL，以 HTTP/1.1 访问。
 
 ### realm-opts.token
 
-字符串。控制服务器认证令牌。
+控制服务器认证令牌。
 
 ### realm-opts.realm-id
 
-字符串。realm 标识。
+realm 标识。
 
 ### realm-opts.stun-servers
 
-字符串数组。STUN 服务器列表，如 `stun.nextcloud.com:3478`。
+STUN 服务器列表（字符串数组），如 `stun.nextcloud.com:3478`。
 
 ### realm-opts 的 TLS 字段
 
@@ -124,12 +124,12 @@ QUIC 流量混淆器密码
 
 ## initial-stream-receive-window / max-stream-receive-window
 
-整数，单位为字节。单条流接收窗口的初始值与最大值；实际窗口取两者较大者，`0` 或不填时使用默认值。
+单条流接收窗口的初始值与最大值；实际窗口取两者较大者，`0` 或不填时使用默认值，单位为字节。
 
 ## initial-connection-receive-window / max-connection-receive-window
 
-整数，单位为字节。连接级接收窗口的初始值与最大值；实际窗口取两者较大者，`0` 或不填时使用默认值。
+连接级接收窗口的初始值与最大值；实际窗口取两者较大者，`0` 或不填时使用默认值，单位为字节。
 
 ## handshake-timeout
 
-单位为秒；配置后握手时不受外层连接超时影响；默认值为 0，表示仅使用外层连接超时
+握手超时时间，单位为秒，默认 `0`。配置后握手不受外层连接超时影响，`0` 表示仅使用外层连接超时。

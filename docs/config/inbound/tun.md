@@ -33,11 +33,11 @@ TUN 需要平台要求的权限来创建设备和修改路由。ICMP echo 会被
 
 ## enable
 
-是否启用 TUN，默认 `false`。
+启用 TUN，默认 `false`。
 
 ## device
 
-TUN 网卡名称，默认由系统分配。macOS 的设备名只能使用 `utun` 加数字的形式，如 `utun0`。
+TUN 网卡名称，默认由系统分配。macOS 只能使用 `utun` 加数字，如 `utun0`。
 
 ## mtu
 
@@ -45,9 +45,7 @@ TUN 网卡名称，默认由系统分配。macOS 的设备名只能使用 `utun`
 
 ## auto-route
 
-自动设置全局路由，将全局流量路由进入 TUN 网卡，默认 `true`。
-
-启用后，桌面平台上 TUN 同时成为系统 DNS 解析器。
+自动设置全局路由，将全局流量路由进入 TUN 网卡，默认 `true`。启用后，桌面平台上 TUN 同时成为系统 DNS 解析器。
 
 ## auto-detect-interface
 
@@ -63,9 +61,9 @@ TUN 网卡名称，默认由系统分配。macOS 的设备名只能使用 `utun`
 
 ## dns-hijack
 
-DNS 劫持列表，默认 `[0.0.0.0:53]`。匹配到的 DNS 连接（UDP 与 TCP）导入内部 [DNS](../dns/index.md) 模块处理。
+DNS 劫持列表，默认 `[0.0.0.0:53]`。匹配到的连接（UDP 与 TCP）导入内部 [DNS](../dns/index.md) 模块处理。
 
-每项为 `地址:端口`；`any:53` 表示任意地址的 53 端口。可以带协议前缀，如 `tcp://any:53`，前缀不改变劫持范围，UDP 与 TCP 都会被劫持。
+每项为 `地址:端口`，`any:53` 表示任意地址的 53 端口；可带协议前缀，如 `tcp://any:53`，前缀不改变劫持范围，UDP 与 TCP 都会被劫持。
 
 !!! warning ""
     * 在 macOS / Windows 无法自动劫持发往局域网的 DNS 请求
@@ -73,7 +71,7 @@ DNS 劫持列表，默认 `[0.0.0.0:53]`。匹配到的 DNS 连接（UDP 与 TCP
 
 ## route-address
 
-启用 `auto-route` 时路由自定义网段而不是默认路由，一般无需配置。CIDR 列表。
+启用 `auto-route` 时路由自定义网段而非默认路由。CIDR 列表，一般无需配置。
 
 ## route-exclude-address
 
@@ -83,7 +81,7 @@ DNS 劫持列表，默认 `[0.0.0.0:53]`。匹配到的 DNS 连接（UDP 与 TCP
 
 ## congestion-controller
 
-TUN 内部 TCP 拥塞控制算法，可选值：`cubic`、`reno`、`bbr`，默认 `cubic`。
+TUN 内部 TCP 拥塞控制算法，可选值 `cubic/reno/bbr`，默认 `cubic`。
 
 ## udp-timeout
 
@@ -91,7 +89,7 @@ UDP NAT 过期时间，单位秒，默认 `300`。
 
 ## disable-icmp-forwarding
 
-是否禁用 ICMP 转发，默认 `false`。
+禁用 ICMP 转发，默认 `false`。
 
 ## include-interface / exclude-interface
 
@@ -99,11 +97,11 @@ UDP NAT 过期时间，单位秒，默认 `300`。
 
 ## include-uid / exclude-uid
 
-按用户 ID 限制或排除被 TUN 路由的流量。`include-uid` 配置后，未被配置的用户不会被 TUN 路由；`exclude-uid` 配置的用户避免被 TUN 路由。默认均不限制。
+`include-uid` 只路由所列用户的流量，`exclude-uid` 排除所列用户。默认均不限制。
 
 !!! note ""
     UID 规则仅在 Linux 下被支持，并且需要 `auto-route`。
 
 ## exclude-src-port / exclude-dst-port
 
-按来源端口或目标端口排除被 TUN 路由的流量，端口号列表。默认均不限制。
+按来源或目标端口排除被 TUN 路由的流量。端口号列表，默认均不限制。

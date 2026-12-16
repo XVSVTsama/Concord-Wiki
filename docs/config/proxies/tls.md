@@ -1,6 +1,6 @@
 # TLS 配置
 
-各协议节点可用的 TLS 字段。字段是否可用、SNI 字段名（`sni` 或 `servername`）随协议而定，见各协议页示例。
+各协议节点可用的 TLS 字段，是否可用及 SNI 字段名（`sni` 或 `servername`）随协议而定，见各协议页示例。
 
 ```{.yaml linenums="1"}
 proxies:
@@ -38,15 +38,15 @@ proxies:
 
 ## tls
 
-布尔，默认 `false`。启用 TLS。`trojan`、`anytls`、`hysteria`、`hysteria2`、`tuic`、`shadowquic`、`naive` 始终启用 TLS，无需填写；`vmess`、`vless`、`http`、`socks5`、`gost-relay` 由此字段开关。
+启用 TLS，默认关闭。`trojan`、`anytls`、`hysteria`、`hysteria2`、`tuic`、`shadowquic`、`naive` 强制启用 TLS，无需填写；`vmess`、`vless`、`http`、`socks5`、`gost-relay` 由此字段开关。
 
 ## sni / servername
 
-字符串。服务器名称指示（SNI）。`vmess`、`vless` 使用 `servername`，其余协议使用 `sni`。为空时使用 `server` 的地址（`masque`、`shadowquic` 等另有默认，见协议页）。
+服务器名称指示（SNI）。`vmess`、`vless` 使用 `servername`，其余协议使用 `sni`。为空时使用 `server` 的地址（`masque`、`shadowquic` 等另有默认，见协议页）。
 
 ## fingerprint
 
-字符串。服务端证书的 SHA256 指纹，固定校验服务端证书。可通过以下命令获取：
+服务端证书的 SHA256 指纹，固定校验服务端证书。可通过以下命令获取：
 
 ```bash
 openssl x509 -noout -fingerprint -sha256 -inform pem -in yourcert.pem
@@ -60,84 +60,84 @@ openssl x509 -noout -fingerprint -sha256 -inform pem -in yourcert.pem
 
 ## alpn
 
-字符串数组。应用层协议协商列表，按优先顺序排列。双方都支持 ALPN 时从列表中选定一个，无共同协议则连接失败。`http`、`socks5`、`naive` 节点不使用此字段。
+应用层协议协商列表（字符串数组），按优先顺序排列。双方都支持 ALPN 时从列表中选定一个，无共同协议则连接失败。`http`、`socks5`、`naive` 节点不使用此字段。
 
 参阅 [Application-Layer Protocol Negotiation](https://en.wikipedia.org/wiki/Application-Layer_Protocol_Negotiation)
 
 ## skip-cert-verify
 
-布尔，默认 `false`。跳过证书验证。填写 `fingerprint` 或 `name-cert-verify` 时，对应的固定校验/名称校验仍然执行。
+跳过证书验证，默认关闭。填写 `fingerprint` 或 `name-cert-verify` 时，对应的固定校验/名称校验仍然执行。
 
 ## name-cert-verify
 
-字符串。仅修改证书 DNSName 校验目标，不修改 SNI。
+仅修改证书 DNSName 校验目标，不修改 SNI。
 
 ## certificate
 
-字符串。客户端证书，PEM 文本或证书文件路径；与 `private-key` 同时填写时启用 mTLS。
+客户端证书，PEM 文本或证书文件路径；与 `private-key` 同时填写时启用 mTLS。
 
 ## private-key
 
-字符串。客户端私钥，PEM 文本或私钥文件路径；与 `certificate` 同时填写时启用 mTLS。
+客户端私钥，PEM 文本或私钥文件路径；与 `certificate` 同时填写时启用 mTLS。
 
 ## client-fingerprint
 
-字符串。客户端 TLS 指纹（uTLS），模拟浏览器的 ClientHello。可选 `chrome`/`firefox`/`safari`/`ios`/`android`/`edge`/`360`/`qq`/`chrome120`/`firefox120`/`safari16`/`random`/`none`。`random` 按权重随机选定一种浏览器指纹。旧名称 `chrome_psk`、`chrome_psk_shuffle`、`chrome_padding_psk_shuffle`、`chrome_pq`、`chrome_pq_psk` 按 `chrome` 处理，`randomized` 按 `random` 处理。
+客户端 TLS 指纹（uTLS），模拟浏览器的 ClientHello。可选 `chrome`/`firefox`/`safari`/`ios`/`android`/`edge`/`360`/`qq`/`chrome120`/`firefox120`/`safari16`/`random`/`none`。`random` 按权重随机选定一种浏览器指纹。旧名称 `chrome_psk`、`chrome_psk_shuffle`、`chrome_padding_psk_shuffle`、`chrome_pq`、`chrome_pq_psk` 按 `chrome` 处理，`randomized` 按 `random` 处理。
 
 适用于 `vmess`、`vless`、`trojan`、`anytls`、`hysteria`、`hysteria2`、`tuic`、`gost-relay`，以及 `ss`、`snell` 的 `shadow-tls`/`jls` 插件握手。`http`、`socks5`、`naive` 节点不使用此字段（`naive` 固定使用 Chrome 指纹）。
 
 ## reality-opts
 
-REALITY 配置，映射。填写且 `public-key` 非空时启用 REALITY。适用于 `vmess`、`vless`、`trojan`；不能与 `ws`/`httpupgrade` 传输组合。
+REALITY 配置。填写且 `public-key` 非空时启用 REALITY。适用于 `vmess`、`vless`、`trojan`；不能与 `ws`/`httpupgrade` 传输组合。
 
 ### reality-opts.public-key
 
-字符串，必填。REALITY 服务端私钥对应的公钥（base64url 编码的 32 字节）。
+必须，REALITY 服务端私钥对应的公钥（base64url 编码的 32 字节）。
 
 ### reality-opts.short-id
 
-字符串。服务端 short id 之一，为偶数长度、至多 16 位的十六进制字符串。
+服务端 short id 之一，为偶数长度、至多 16 位的十六进制字符串。
 
 ### reality-opts.support-x25519mlkem768
 
-布尔，默认 `false`。支持 X25519MLKEM768 密钥交换。
+支持 X25519MLKEM768 密钥交换，默认关闭。
 
 ## ech-opts
 
-ECH（Encrypted Client Hello）配置，映射。适用于带 TLS 的节点；`ss` 的 `v2ray-plugin`/`gost-plugin` 在 `plugin-opts` 内填写。
+ECH（Encrypted Client Hello）配置，适用于带 TLS 的节点。`ss` 的 `v2ray-plugin`/`gost-plugin` 在 `plugin-opts` 内填写。
 
 ### ech-opts.enable
 
-布尔，默认 `false`。启用 ECH。
+启用 ECH，默认关闭。
 
 ### ech-opts.config
 
-字符串。base64 编码的 ECH 配置；为空时通过 DNS 的 HTTPS 记录查询获取。服务端拒绝 ECH 并返回 `retry_configs` 时，TCP 连接会以该列表重试一次。
+base64 编码的 ECH 配置；为空时通过 DNS 的 HTTPS 记录查询获取。服务端拒绝 ECH 并返回 `retry_configs` 时，TCP 连接会以该列表重试一次。
 
 ### ech-opts.query-server-name
 
-字符串。通过 DNS 查询 ECH 配置时使用的域名。
+通过 DNS 查询 ECH 配置时使用的域名。
 
 ## shadow-tls-opts
 
-ShadowTLS 配置，映射。适用于 `vmess`、`vless`、`trojan`、`anytls`，使用节点自身的 `sni`/`servername` 作为 ShadowTLS 的 SNI，节点的证书校验与指纹设置作用于握手目标。`password` 与 `version` 都不填时不启用。
+ShadowTLS 配置，适用于 `vmess`、`vless`、`trojan`、`anytls`。使用节点自身的 `sni`/`servername` 作为 ShadowTLS 的 SNI，节点的证书校验与指纹设置作用于握手目标。`password` 与 `version` 都不填时不启用。
 
 ### shadow-tls-opts.version
 
-整数，默认 `2`。ShadowTLS 版本，支持 `1`/`2`/`3`。
+ShadowTLS 版本，支持 `1`/`2`/`3`，默认 `2`。
 
 ### shadow-tls-opts.password
 
-字符串。ShadowTLS 密码。
+ShadowTLS 密码。
 
 ## jls-opts
 
-JLS 配置，映射。适用于 `vmess`、`vless`、`trojan`、`anytls`，使用节点自身的 `sni`/`servername` 作为 JLS 的 SNI。`username` 与 `password` 必须同时填写或同时省略，省略时不启用。
+JLS 配置，适用于 `vmess`、`vless`、`trojan`、`anytls`。使用节点自身的 `sni`/`servername` 作为 JLS 的 SNI。`username` 与 `password` 必须同时填写或同时省略，省略时不启用。
 
 ### jls-opts.username
 
-字符串。JLS 用户名。
+JLS 用户名。
 
 ### jls-opts.password
 
-字符串。JLS 密码。
+JLS 密码。

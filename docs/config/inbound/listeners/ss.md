@@ -62,8 +62,8 @@ listeners:
 多用户配置，格式为 `用户名: 密码`。匹配到的用户名可用于 `IN-USER` 规则。仅 AEAD 与 `2022-blake3-aes-*` 加密可使用多用户：
 
 * `2022-blake3-aes-*`：上方 `password` 为服务端 PSK，此处为用户 PSK，客户端密码填写 `服务端PSK:用户PSK`。
-* AEAD 加密：上方 `password` 需留空，客户端密码直接填写此处的密码。AEAD 数据包不含用户标识，服务端需对每个包逐个尝试所有用户的密码，用户较多时请使用 `2022-blake3-aes-*`。
+* AEAD 加密：上方 `password` 需留空，客户端密码直接填写此处的密码。AEAD 数据包不含用户标识，服务端需逐个尝试所有用户的密码，用户较多时请使用 `2022-blake3-aes-*`。
 
 ### simple-obfs
 
-TCP simple-obfs 混淆，`enable: true` 时开启，`mode` 可选 `http`、`tls`。
+TCP simple-obfs 混淆，`enable: true` 时开启，`mode` 可选 `http/tls`。

@@ -23,7 +23,7 @@ proxies:
 
 ## cipher
 
-必须，字符串。加密方法，支持：
+必须，加密方法，支持：
 
 | 类别 | 方法 |
 |---|---|
@@ -34,29 +34,29 @@ proxies:
 
 ## password
 
-必须，字符串。Shadowsocks 密码。2022 Blake3 方法的密码为 base64 编码的密钥。
+必须，Shadowsocks 密码。2022 Blake3 方法的密码为 base64 编码的密钥。
 
 ## udp-over-tcp
 
-布尔，默认 `false`。启用 UDP over TCP 承载 UDP（同时需通用字段 `udp: true`）。
+启用 UDP over TCP 传输 UDP（同时需通用字段 `udp: true`），默认关闭。
 
 ## udp-over-tcp-version
 
-整数，默认 `1`。UDP over TCP 协议版本，可选 `1`/`2`。
+UDP over TCP 协议版本，可选 `1`/`2`，默认 `1`。
 
 ## client-fingerprint
 
-字符串。`shadow-tls`、`jls` 插件握手使用的客户端 TLS 指纹，取值见 [TLS 配置](./tls.md#client-fingerprint)。
+`shadow-tls`、`jls` 插件握手使用的客户端 TLS 指纹，取值见 [TLS 配置](./tls.md#client-fingerprint)。
 
 ## 插件
 
 ### plugin
 
-字符串。插件，可选 `obfs`/`v2ray-plugin`/`gost-plugin`/`shadow-tls`/`jls`，不填则无插件。
+插件，可选 `obfs`/`v2ray-plugin`/`gost-plugin`/`shadow-tls`/`jls`，不填则无插件。
 
 ### plugin-opts
 
-映射。插件设置，随 `plugin` 而定。
+插件设置，随 `plugin` 而定。
 
 === "obfs"
     ```{.yaml linenums="1"}

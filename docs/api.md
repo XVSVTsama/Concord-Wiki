@@ -13,16 +13,17 @@ Concord 提供三组控制接口：
 
 ### 连接与传输
 
-桌面端子进程从标准输入读取会话令牌，拨号连接宿主监听的套接字，双方证明持有同一令牌后，
-在该连接上交换长度前缀的 JSON 帧：4 字节小端长度，后跟该长度的 JSON 消息，
-一条帧即一条 JSON-RPC 消息。Android 端经 `libconcord.so` 的 C ABI 交换同样的消息。
+桌面端子进程从标准输入读取会话令牌，拨号连接宿主监听的套接字。
+双方证明持有同一令牌后，在该连接上交换长度前缀的 JSON 帧：
+4 字节小端长度，后跟该长度的 JSON 消息，一条帧即一条 JSON-RPC 消息。
+Android 端经 `libconcord.so` 的 C ABI 交换同样的消息。
 
-单条消息上限 64 MiB（`maxMessage`），单条回复上限 1 GiB；流事件批量上限 51200 字节
-（`maxBatchBytes`）。
+单条消息上限 64 MiB（`maxMessage`），单条回复上限 1 GiB。
+流事件批量上限 51200 字节（`maxBatchBytes`）。
 
 ### 握手
 
-每条连接的第一个调用必须是 `core.hello`，给出客户端支持的协议版本范围与自身信息；
+每条连接的第一个调用必须是 `core.hello`，给出客户端支持的协议版本范围与自身信息。
 当前协议版本为 1。回复给出协商的协议版本、服务端与平台信息、限额、
 可用方法清单、特性开关（`mitm`、`ech`、`systemStack`）与引擎状态。
 `capabilities` 中声明 `debug` 可解锁带 debug 能力的构建上的调试方法。
@@ -33,11 +34,13 @@ Concord 提供三组控制接口：
 
 ### 调用、流与取消
 
-方法分三类：普通调用（unary）一条请求一条回复；流（stream）先回一份快照，
-其后以通知推送事件批次，参数含 `sub`（订阅号）、`seq`（序号）、`data`（事件数组），
+方法分三类。普通调用（unary）一条请求一条回复。
+流（stream）先回一份快照，其后以通知推送事件批次。
+参数含 `sub`（订阅号）、`seq`（序号）、`data`（事件数组）。
 丢弃事件时带 `dropped` 计数，需要重新同步时带 `resync: true`。
-流的推送受信用（credit）控制：缺省信用 4、批量窗口 16 ms，
-宿主以 `$/credit` 通知补充信用。宿主以 `$/cancel` 通知按请求 id 取消进行中的调用，
+
+流的推送受信用（credit）控制：缺省信用 4，批量窗口 16 ms。
+宿主以 `$/credit` 通知补充信用，以 `$/cancel` 通知按请求 id 取消进行中的调用。
 被取消的调用以 `cancelled` 错误回复。
 
 错误回复为 JSON-RPC 错误对象，`data.kind` 区分种类：
@@ -57,7 +60,7 @@ Concord 提供三组控制接口：
 
 ### 方法组
 
-共 81 个方法，按组列出；参数与结果类型见 `schema/api.json`。
+共 81 个方法，按组列出。参数与结果类型见 `schema/api.json`。
 
 | 组 | 方法 | 用途 |
 | --- | --- | --- |
@@ -84,12 +87,14 @@ Concord 提供三组控制接口：
 
 ## Clash REST API
 
-配置的 `external-controller`（监听地址）与 `secret` 提供 Clash REST 与 WebSocket API，
+配置的 `external-controller`（监听地址）与 `secret` 提供 Clash REST 与 WebSocket API。
 metacubexd、zashboard、yacd 等面板按连接其他 Clash 核心的方式连接。
 请求以 `Authorization: Bearer <secret>` 鉴权，支持 CORS。
-独立运行（`concord run`）时两者从配置读取；嵌入宿主时由宿主设置，配置中的值被忽略并在加载报告中以 `info` 指出。
 
-```yaml
+独立运行（`concord run`）时两者从配置读取。嵌入宿主时由宿主设置，
+配置中的值被忽略，并在加载报告中以 `info` 指出。
+
+```{.yaml linenums="1"}
 external-controller: 127.0.0.1:9090
 secret: "your-secret"
 ```
@@ -112,9 +117,11 @@ secret: "your-secret"
 
 `PATCH /configs` 可实时修改：`mode`、`log-level`、`ipv6`、`allow-lan`、`bind-address`、
 `lan-allowed-ips`、`lan-disallowed-ips`、`mixed-port`、`tcp-concurrent`、
-`find-process-mode`，独立运行时还可修改 `tun`。请求中出现其他设置时整单以 400 拒绝并指出设置名。
-`PUT /configs` 的 `path` 只接受主目录内的文件；新配置安装后替换工作副本 `config.yaml`，
-该文件写不了时不安装。
+`find-process-mode`。独立运行时还可修改 `tun`。
+请求中出现其他设置时整单以 400 拒绝，并指出设置名。
+
+`PUT /configs` 的 `path` 只接受主目录内的文件。
+新配置安装后替换工作副本 `config.yaml`，该文件写不了时不安装。
 
 `/restart`、`/upgrade`、`/debug`、`/storage`、`/ui` 不提供服务，回答 501。
 
@@ -129,8 +136,10 @@ concord -t -c config.yaml
 
 加载配置，打开配置声明的监听（`mixed-port`、`port`、`socks-port`、`redir-port`、
 `tproxy-port`、`tun`、`listeners`、`tunnels`、`ss-config`、`vmess-config`），
-按配置的 `log-level` 向标准错误输出日志。Ctrl-C 或 SIGTERM 停止；
-macOS 与 Linux 上 SIGHUP 重新读取配置，校验失败的配置不替换正在运行的配置，错误记入日志。
+按配置的 `log-level` 向标准错误输出日志。
+
+Ctrl-C 或 SIGTERM 停止。macOS 与 Linux 上 SIGHUP 重新读取配置。
+校验失败的配置不替换正在运行的配置，错误记入日志。
 声明协议服务监听的配置以同一命令作为服务器运行，没有单独的服务器模式。
 
 | 选项 | 说明 |
@@ -143,15 +152,16 @@ macOS 与 Linux 上 SIGHUP 重新读取配置，校验失败的配置不替换�
 | `--memory-report-only` | 只记录内存压力，不关闭连接 |
 | `-h`、`--help` | 打印帮助 |
 
-主目录存放工作副本 `config.yaml`（每次启动与重载时以 `-c` 文件替换，编辑 `-c` 文件而非副本）、
-提供者缓存与 Geo 数据。
+主目录存放工作副本 `config.yaml`、提供者缓存与 Geo 数据。
+工作副本每次启动与重载时以 `-c` 文件替换，编辑 `-c` 文件而非副本。
 
 ### concord -t
 
-只加载不运行，打印应用该配置会报告的内容（JSON）：
-加载成功打印 `{"warnings": [{"level", "code", "path", "message"}]}`，
-`level` 为 `warning` 表示改变行为的问题，`info` 为其余；
-加载失败打印 `{"error": "..."}` 并以状态码 1 退出。
+只加载不运行，打印应用该配置会报告的内容（JSON）。
+加载成功打印 `{"warnings": [{"level", "code", "path", "message"}]}`。
+`level` 为 `warning` 表示改变行为的问题，`info` 为其余。
+加载失败打印 `{"error": "..."}`，并以状态码 1 退出。
 `--android` 按 Android 构建的加载方式校验。
-MITM 开启时，读不懂的 MITM 行逐行跳过并报告（`mitm_line`，带配置行号）；
+
+MITM 开启时，读不懂的 MITM 行逐行跳过并报告（`mitm_line`，带配置行号）。
 jq 与 cron 表达式、脚本及其引用的文件在该段应用时校验。

@@ -8,15 +8,11 @@ Concord 通过代理端口、TUN 和 Listeners 接收流量。入站是否能从
 
 ### 代理端口
 
-顶层的 `port`、`socks-port`、`mixed-port`、`redir-port` 和 `tproxy-port` 适合只需要一组固定代理端口的配置。
-
-参阅[代理端口](./port.md)。
+顶层的 `port`、`socks-port`、`mixed-port`、`redir-port` 和 `tproxy-port` 适合只需要一组固定代理端口的配置，参阅[代理端口](./port.md)。
 
 ### TUN
 
-顶层 `tun` 配置用于接管系统流量，适合需要自动路由和 DNS 劫持的场景。
-
-参阅 [TUN](./tun.md)。
+顶层 `tun` 配置用于接管系统流量，适合需要自动路由和 DNS 劫持的场景，参阅 [TUN](./tun.md)。
 
 ### Listeners
 
@@ -54,7 +50,7 @@ listeners:
 
 `ss-config`、`vmess-config` 和 `tuic-server` 可用于快速创建对应入站，传入流量与其他入站一样按照配置的 `mode` 处理。
 
-`ss-config` 和 `vmess-config` 的格式为 `scheme://用户:密钥@监听地址:端口`，监听地址可写多个，以逗号分隔。`ss-config` 的用户为加密方法、密钥为密码；`vmess-config` 的用户为用户名、密钥为 UUID。
+`ss-config` 和 `vmess-config` 的格式为 `scheme://用户:密钥@监听地址:端口`，监听地址可写多个，以逗号分隔。前者的用户为加密方法、密钥为密码，后者的用户为用户名、密钥为 UUID。
 
 ```{.yaml linenums="1"}
 ss-config: ss://2022-blake3-aes-256-gcm:vlmpIPSyHH6f4S8WVPdRIHIlzmB+GIRfoH3aNJ/t9Gg=@:23456
@@ -81,4 +77,4 @@ tuic-server:
 `tuic-server` 的字段与 [TUIC v4](./listeners/tuic-v4.md) / [TUIC v5](./listeners/tuic-v5.md) 相同，另有 `enable` 和 `listen`；`enable` 为 `false` 或未填写时不打开。
 
 !!! note
-    快捷入口适合简单场景。新配置需要更多协议选项或独立路由时，建议使用 `listeners`。
+    快捷入口适合简单场景。需要更多协议选项或独立路由时，使用 `listeners`。
