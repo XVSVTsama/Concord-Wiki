@@ -117,6 +117,14 @@
       box-shadow: 0 6px 22px rgba(15,118,110,.18);
       transform: translateY(-2px);
     }
+    .dl-box{border:1px solid var(--md-default-fg-color--lightest);border-radius:.7rem;padding:1rem 1.1rem;margin:1rem 0}
+    .dl-ver{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+    .dl-ver b{font-size:1.05rem}
+    .dl-tag{background:rgba(15,118,110,.12);color:#0f766e;border-radius:1rem;padding:.1rem .6rem;font-size:.75rem;white-space:nowrap}
+    [data-md-color-scheme="slate"] .dl-tag{color:#2dd4bf}
+    .dl-table{width:100%;border-collapse:collapse;margin-top:.7rem;font-size:.85rem}
+    .dl-table th,.dl-table td{padding:.45rem .5rem;border-bottom:1px solid var(--md-default-fg-color--lightest);text-align:left;vertical-align:top}
+    .dl-muted{color:var(--md-default-fg-color--light);font-size:.8rem}
   </style>
 {% endblock %}
 
@@ -124,4 +132,43 @@
   <strong>⚠️ 非官方声明：</strong>本站为第三方非官方文档，与
   <a href="https://github.com/concord-net/concord">concord-net/concord</a>
   官方项目无隶属关系，未经其背书。内容可能滞后或有误，请以官方仓库与源码为准。
+{% endblock %}
+
+{% block scripts %}
+  {{ super() }}
+  <script>
+  (function () {
+    var box = document.getElementById('concord-downloads');
+    if (!box) return;
+    var API = 'https://api.github.com/repos/concord-net/concord/releases/latest';
+    var CACHE_KEY = 'concord-latest-release';
+    var CACHE_MS = 60 * 60 * 1000;
+    function esc(t) { return String(t).replace(/[&<>"']/g, function (c) {
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+    function mb(n) { return n < 1048576 ? Math.max(1, Math.round(n / 1024)) + ' KB' : (n / 1048576).toFixed(1) + ' MB'; }
+    function render(rel) {
+      var date = (rel.published_at || '').slice(0, 10);
+      var html = '<div class="dl-ver"><b>最新版本 ' + esc(rel.tag_name || '') + '</b>' +
+        (date ? '<span class="dl-tag">' + esc(date) + ' 发布</span>' : '') +
+        '<a href="' + esc(rel.html_url || 'https://github.com/concord-net/concord/releases') + '">Release 页与更新日志</a></div>';
+      html += '<table class="dl-table"><tr><th>文件</th><th>大小</th></tr>';
+      (rel.assets || []).forEach(function (a) {
+        html += '<tr><td><a href="' + esc(a.browser_download_url) + '">' + esc(a.name) +
+          '</a></td><td class="dl-muted">' + mb(a.size) + '</td></tr>';
+      });
+      html += '</table>';
+      box.innerHTML = html;
+    }
+    var cached = null;
+    try { cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null'); } catch (e) {}
+    if (cached && Date.now() - cached.t < CACHE_MS) { render(cached.data); return; }
+    fetch(API, { headers: { 'Accept': 'application/vnd.github+json' } })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (rel) {
+        try { localStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), data: rel })); } catch (e) {}
+        render(rel);
+      })
+      .catch(function () { if (cached) render(cached.data); });
+  })();
+  </script>
 {% endblock %}

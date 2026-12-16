@@ -15,7 +15,11 @@ Linux 构建需要 glibc。macOS 构建需要 macOS 13 或更高版本。二进�
 
 ## 下载预编译构建
 
-在 [Releases](https://github.com/concord-net/concord/releases) 下载 `SHA256SUMS` 和与系统、CPU 对应的构建。每个构建有两种形式：
+<div class="dl-box" id="concord-downloads">
+<p>正在获取最新版本……若未显示，请到 <a href="https://github.com/concord-net/concord/releases">Releases</a> 下载 <code>SHA256SUMS</code> 和与系统、CPU 对应的构建。</p>
+</div>
+
+每个构建有两种形式：
 
 - 单独的可执行文件：运行配置所需即此文件；启用 `mesh.tailscale` 时除外，见下。
 - 压缩包：可执行文件加 Tailscale 库。
