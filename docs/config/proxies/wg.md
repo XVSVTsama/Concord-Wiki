@@ -8,14 +8,14 @@
 proxies:
 - name: "wg"
   type: wireguard
-  private-key: eCtXsJZ27+4PbhDkHnB923tkUn2Gj59wZw5wFA75MnU=
-  server: 162.159.192.1
-  port: 2480
-  ip: 172.16.0.2
-  ipv6: fd01:5ca1:ab1e:80fa:ab85:6eea:213f:f4a5
-  public-key: Cr8hWlKvtDt7nrvf+f0brNQQzabAqrjfBvas9pmowjo=
-  # pre-shared-key: 31aIhAPwktDGpH4JDhA8GNvjFXEf/a6+UaQRyOAiyfM=
-  # reserved: [209,98,59]  # 字符串格式也是合法的，如"U4An"
+  private-key: <客户端私钥，base64>
+  server: wg.example.com
+  port: 51820
+  ip: 10.0.0.2
+  ipv6: fd00::2
+  public-key: <服务端公钥，base64>
+  # pre-shared-key: <预共享密钥，base64>
+  # reserved: [1, 2, 3]  # 字符串格式也是合法的
   # persistent-keepalive: 0
   # ip-stack:
   #   congestion-controller: cubic
@@ -66,16 +66,16 @@ proxies:
 proxies:
 - name: "wg"
   type: wireguard
-  ip: 172.16.0.2
-  ipv6: fd01:5ca1:ab1e:80fa:ab85:6eea:213f:f4a5
-  private-key: eCtXsJZ27+4PbhDkHnB923tkUn2Gj59wZw5wFA75MnU=
+  ip: 10.0.0.2
+  ipv6: fd00::2
+  private-key: <客户端私钥，base64>
   peers:
-    - server: 162.159.192.1
-      port: 2480
-      public-key: Cr8hWlKvtDt7nrvf+f0brNQQzabAqrjfBvas9pmowjo=
+    - server: wg.example.com
+      port: 51820
+      public-key: <服务端公钥，base64>
       allowed-ips: ['0.0.0.0/0']
-      # pre-shared-key: 31aIhAPwktDGpH4JDhA8GNvjFXEf/a6+UaQRyOAiyfM=
-      # reserved: [209,98,59]  # 字符串格式也是合法的，如"U4An"
+      # pre-shared-key: <预共享密钥，base64>
+      # reserved: [1, 2, 3]  # 字符串格式也是合法的
   udp: true
   # mtu: 1408
   # dialer-proxy: "ss1"  # 一个出站代理的标识。当值不为空时，将使用指定的 proxy/proxy-group 发出连接
@@ -181,7 +181,7 @@ PublicKey = <远端公钥>
       port: <远端端口>
       public-key: <远端公钥>
       allowed-ips: ['0.0.0.0/0']     # 分流由规则处理
-      # reserved: [209,98,59]        # 如果需要自己填
+      # reserved: [1, 2, 3]        # 如果需要自己填
   udp: true
   mtu: <预设MTU>               # 按需设置，不用直接删除
   remote-dns-resolve: true    # 按需设置，不用直接删除

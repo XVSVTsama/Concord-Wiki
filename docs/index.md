@@ -4,7 +4,7 @@ hide:
   - toc
 ---
 
-# Concord 文档
+# Concord 非官方文档
 
 !!! warning "非官方声明"
     本站为**第三方非官方文档**，与 [concord-net/concord](https://github.com/concord-net/concord) 官方项目无隶属关系，未经其背书。内容由第三方整理，可能滞后或有误；字段与行为请以官方仓库与源码为准。
@@ -106,3 +106,5 @@ concord -t -c config.yaml
 - [API](api.md)：控制 API
 
 源码与发布：[concord-net/concord](https://github.com/concord-net/concord)。
+
+本页译改自 concord-net/concord 的 `README.md`（提交 `62ba5f98e7de41dc517dc0166fa4b15f241a26c4`），2026-12-16 翻译改写，依 [GPL-3.0-or-later](https://github.com/concord-net/concord/blob/main/LICENSE) 发布。配置文档整理改写自 [MetaCubeX/Meta-Docs](https://github.com/MetaCubeX/Meta-Docs)，其权利归原作者所有。
