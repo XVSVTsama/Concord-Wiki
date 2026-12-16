@@ -3,7 +3,7 @@
 {% block styles %}
   {{ super() }}
   <style>
-    /* 本站自有主题：深青主色 + 系统字体栈 */
+    /* Site theme: deep-teal primary colour + system font stack */
     :root {
       --md-text-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
         "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
@@ -75,7 +75,7 @@
     .md-footer {
       background: #0b2422;
     }
-    /* Concord 新增标记：紫调，与全局深青区分；白天霓虹描边，夜间暗色芯片 */
+    /* Concord-new marking: purple, distinct from the global deep teal; neon outline by day, dark chip by night */
     .concord-new-badge {
       display: inline-block;
       padding: 0.14rem 0.7rem;
@@ -125,7 +125,7 @@
     .dl-table{width:100%;border-collapse:collapse;margin-top:.7rem;font-size:.85rem}
     .dl-table th,.dl-table td{padding:.45rem .5rem;border-bottom:1px solid var(--md-default-fg-color--lightest);text-align:left;vertical-align:top}
     .dl-muted{color:var(--md-default-fg-color--light);font-size:.8rem}
-    /* 项目数据：首页宽屏双卡，窄屏自动降级为数据条；抽屉底部项目卡 */
+    /* Project stats: homepage dual cards on wide screens, data strip on narrow; drawer-bottom project card */
     .proj-hero{display:flex;flex-wrap:wrap;gap:.5rem 1.6rem;align-items:center;
       border-top:1px solid var(--md-default-fg-color--lightest);
       border-bottom:1px solid var(--md-default-fg-color--lightest);
@@ -150,7 +150,7 @@
       .proj-hero .ph-stars{display:block;font-size:2rem;font-weight:800;line-height:1.15}
       .proj-hero .ph-go{display:inline}
     }
-    /* 低性能/省流量/减少动态：强制数据条形态 */
+    /* Low performance / data saver / reduced motion: force the data-strip form */
     .proj-lowperf .proj-hero{display:flex!important;flex-wrap:wrap;gap:.5rem 1.6rem;align-items:center;
       border-top:1px solid var(--md-default-fg-color--lightest);
       border-bottom:1px solid var(--md-default-fg-color--lightest);
@@ -225,7 +225,7 @@
               ['Latest release ', '', 'Release page & changelog', 'File', 'Size'];
       var html = '<div class="dl-ver"><b>' + L[0] + esc(rel.tag_name || '') + '</b>' +
         (date ? '<span class="dl-tag">' + esc(date) + L[1] + '</span>' : '') +
-        '<a href="' + esc(rel.html_url || 'https://github.com/concord-net/concord/releases') + '">Release 页与更新日志</a></div>';
+        '<a href="' + esc(rel.html_url || 'https://github.com/concord-net/concord/releases') + '">' + L[2] + '</a></div>';
       html += '<table class="dl-table"><tr><th>' + L[3] + '</th><th>' + L[4] + '</th></tr>';
       (rel.assets || []).forEach(function (a) {
         html += '<tr><td><a href="' + esc(a.browser_download_url) + '">' + esc(a.name) +

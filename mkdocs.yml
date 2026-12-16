@@ -1,5 +1,5 @@
-# Concord 非官方文档站配置
-# 主题基于 Material for MkDocs，配色与样式为本站自有（见 overrides/main.html）。
+# Concord unofficial documentation site configuration
+# Theme based on Material for MkDocs; palette and styles are this site's own (see overrides/main.html).
 
 site_name: Concord 非官方文档
 site_url: https://xvsvtsama.github.io/Concord-Wiki/
@@ -12,9 +12,9 @@ theme:
   name: material
   custom_dir: overrides
   language: zh
-  # 不加载网络字体，使用系统字体栈（样式见 overrides/main.html）
+  # No web fonts; system font stack (styles in overrides/main.html)
   font: false
-  # 深青主色，与上游 Wiki 的白/蓝、靛蓝/深紫配色区分
+  # Deep-teal primary colour, distinct from the upstream wiki palettes
   palette:
     - media: "(prefers-color-scheme)"
       toggle:
@@ -67,7 +67,7 @@ extra:
       link: https://t.me/+G-veVtwBOl4wODc1
 
 plugins:
-  # 三语：简体中文为默认（根路径），英文 /en/，俄文 /ru/，suffix 文件模式
+  # Trilingual: Simplified Chinese by default (root), English /en/, Russian /ru/, suffix file mode
   - i18n:
       docs_structure: suffix
       fallback_to_default: true
@@ -214,10 +214,10 @@ plugins:
             子规则: Подправила
             流量隧道: Туннели
             实验性配置: Экспериментальные настройки
-  # 中文分词搜索（依赖 jieba）
+  # Chinese segmented search (requires jieba)
   - search:
       lang: zh
-  # 页脚显示每页最后更新日期
+  # Show each page's last-updated date in the footer
   - git-revision-date-localized:
       locale: zh
 
