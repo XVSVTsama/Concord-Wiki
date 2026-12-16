@@ -93,7 +93,7 @@ rules:
 | `profile` | 策略组选择与 fake-ip 映射的持久化 | [全局配置](general.md) |
 | `tls` | 自定义 CA 证书 | [全局配置](general.md) |
 | `mitm` | HTTPS 拦截与模块 | [MITM](mitm/index.md) |
-| `mesh` | Tailscale 组网 | [Mesh](mesh.md) |
+| `mesh` | Tailscale 组网 | [Mesh](mesh/index.md) |
 | `ntp` | NTP 时间同步 | [NTP](ntp/index.md) |
 | `experimental` | 实验性选项 | [实验性配置](experimental.md) |
 | `memory-watchdog`、`memory-limit`、`memory-safety-margin`、`memory-report-only` | 进程内存看门狗 | [全局配置](general.md) |

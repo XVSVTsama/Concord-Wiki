@@ -93,7 +93,7 @@ rules:
 | `profile` | Сохранение выбора групп прокси и сопоставлений fake-ip | [Общие настройки](general.md) |
 | `tls` | Пользовательские сертификаты CA | [Общие настройки](general.md) |
 | `mitm` | Перехват HTTPS и модули | [MITM](mitm/index.md) |
-| `mesh` | Сеть Tailscale | [Mesh](mesh.md) |
+| `mesh` | Сеть Tailscale | [Mesh](mesh/index.md) |
 | `ntp` | Синхронизация времени NTP | [NTP](ntp/index.md) |
 | `experimental` | Экспериментальные параметры | [Экспериментальные настройки](experimental.md) |
 | `memory-watchdog`, `memory-limit`, `memory-safety-margin`, `memory-report-only` | Сторожевой таймер памяти процесса | [Общие настройки](general.md) |

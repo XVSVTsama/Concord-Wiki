@@ -28,7 +28,7 @@ It reads Clash-format configuration files (profiles) and connects outbound throu
 - **HTTPS interception (MITM) and module compatibility**: MITM for specified hosts. Supports request header, URL, and body rewriting, including `jq` filters, Map Local, and request body mocking.
 
     Supports QuickJS scripts (`http-request`, `http-response`, `rule`, `dns`), `URL-REGEX`, `USER-AGENT`, and `SCRIPT` rules and REJECT variants. It can read Surge `.sgmodule`, Loon plugins, Quantumult X snippets, and Stash `.stoverride` modules directly. See [MITM](config/mitm/index.md).
-- **Outbound protocols and server inbounds**: Outbounds include Shadowsocks, ShadowsocksR, VMess, VLESS (REALITY), Trojan, AnyTLS, Snell (up to v6), Hysteria, Hysteria2, TUIC, ShadowQUIC, mieru, WireGuard (AmneziaWG options), OpenVPN, MASQUE, Tailscale (see [Mesh](config/mesh.md)), NaiveProxy, Gost relay, SSH, SOCKS5, and HTTP; transports include WebSocket, gRPC, HTTP/2, HTTPUpgrade, xhttp, ShadowTLS, JLS, gost-plugin, and sing-mux, with support for ECH and browser TLS fingerprints. There are also the special outbounds `direct`, `reject`, `dns`, and `rematch`.
+- **Outbound protocols and server inbounds**: Outbounds include Shadowsocks, ShadowsocksR, VMess, VLESS (REALITY), Trojan, AnyTLS, Snell (up to v6), Hysteria, Hysteria2, TUIC, ShadowQUIC, mieru, WireGuard (AmneziaWG options), OpenVPN, MASQUE, Tailscale (see [Mesh](config/mesh/tailscale.md)), NaiveProxy, Gost relay, SSH, SOCKS5, and HTTP; transports include WebSocket, gRPC, HTTP/2, HTTPUpgrade, xhttp, ShadowTLS, JLS, gost-plugin, and sing-mux, with support for ECH and browser TLS fingerprints. There are also the special outbounds `direct`, `reject`, `dns`, and `rematch`.
 
     The same executable can also run protocol server inbounds through `listeners`, including Shadowsocks, VMess, VLESS (Vision), Trojan, AnyTLS, TUIC, Hysteria2 (masquerade), ShadowTLS v1–v3, sing-mux, and Mux.Cool.
 - **Built-in TUN**: A native Rust userspace TCP/IP stack supporting CUBIC, Reno, and BBR. Supports macOS, Linux, Windows, and Android.
@@ -135,7 +135,7 @@ A `level` of `warning` means the item changes behaviour; `info` means other noti
 
     The architectural form in which the whole machine joins the tailnet and takes over routing.
 
-    [:octicons-arrow-right-24: View Mesh](config/mesh.md)
+    [:octicons-arrow-right-24: View Mesh](config/mesh/index.md)
 
 -   :material-api:{ .lg .middle } __Control API__
 

@@ -28,7 +28,7 @@ Concord 是用 Rust 编写的代理内核。
 - **HTTPS 拦截（MITM）与模块兼容**：对指定主机做 MITM。支持请求头、URL 与正文重写，包括 `jq` 过滤、Map Local、请求体 mock。
 
     支持 QuickJS 脚本（`http-request`、`http-response`、`rule`、`dns`）、`URL-REGEX`、`USER-AGENT`、`SCRIPT` 规则与 REJECT 变体。可直接读取 Surge `.sgmodule`、Loon 插件、Quantumult X 片段与 Stash `.stoverride` 模块。详见 [MITM](config/mitm/index.md)。
-- **出站协议与服务端入站**：出站包括 Shadowsocks、ShadowsocksR、VMess、VLESS（REALITY）、Trojan、AnyTLS、Snell（至 v6）、Hysteria、Hysteria2、TUIC、ShadowQUIC、mieru、WireGuard（AmneziaWG 选项）、OpenVPN、MASQUE、Tailscale（见 [Mesh](config/mesh.md)）、NaiveProxy、Gost relay、SSH、SOCKS5 与 HTTP；传输层含 WebSocket、gRPC、HTTP/2、HTTPUpgrade、xhttp、ShadowTLS、JLS、gost-plugin 与 sing-mux，支持 ECH 与浏览器 TLS 指纹。另有 `direct`、`reject`、`dns`、`rematch` 特殊出站。
+- **出站协议与服务端入站**：出站包括 Shadowsocks、ShadowsocksR、VMess、VLESS（REALITY）、Trojan、AnyTLS、Snell（至 v6）、Hysteria、Hysteria2、TUIC、ShadowQUIC、mieru、WireGuard（AmneziaWG 选项）、OpenVPN、MASQUE、Tailscale（见 [Mesh](config/mesh/tailscale.md)）、NaiveProxy、Gost relay、SSH、SOCKS5 与 HTTP；传输层含 WebSocket、gRPC、HTTP/2、HTTPUpgrade、xhttp、ShadowTLS、JLS、gost-plugin 与 sing-mux，支持 ECH 与浏览器 TLS 指纹。另有 `direct`、`reject`、`dns`、`rematch` 特殊出站。
 
     同一可执行文件还可通过 `listeners` 运行协议服务端入站，包括 Shadowsocks、VMess、VLESS（Vision）、Trojan、AnyTLS、TUIC、Hysteria2（masquerade）、ShadowTLS v1–v3、sing-mux 与 Mux.Cool。
 - **内置 TUN**：原生 Rust 用户态 TCP/IP 栈，支持 CUBIC、Reno、BBR。支持 macOS、Linux、Windows 与 Android。
@@ -135,7 +135,7 @@ concord -t -c config.yaml
 
     整机加入 tailnet 并接管路由的架构性形态。
 
-    [:octicons-arrow-right-24: 查看 Mesh](config/mesh.md)
+    [:octicons-arrow-right-24: 查看 Mesh](config/mesh/index.md)
 
 -   :material-api:{ .lg .middle } __控制 API__
 

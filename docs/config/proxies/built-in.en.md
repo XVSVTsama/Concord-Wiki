@@ -56,4 +56,4 @@ The global proxy group, containing all outbounds and proxy groups, used by the `
 
 ## <span class="concord-new-field">TAILSCALE</span> <span class="concord-new-badge">✦ Concord Architecture</span> {#tailscale}
 
-Appears after `mesh.tailscale` is enabled; traffic goes out through the joined tailnet. For configuration, see [mesh](../mesh.md). When not enabled, this name does not exist.
+Appears after `mesh.tailscale` is enabled; traffic goes out through the joined tailnet. For configuration, see [mesh](../mesh/tailscale.md). When not enabled, this name does not exist.

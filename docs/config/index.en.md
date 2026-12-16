@@ -93,7 +93,7 @@ Nodes that cannot be built are set aside and listed in the JSON warnings in the 
 | `profile` | Persistence of proxy group selections and fake-ip mappings | [General settings](general.md) |
 | `tls` | Custom CA certificates | [General settings](general.md) |
 | `mitm` | HTTPS interception and modules | [MITM](mitm/index.md) |
-| `mesh` | Tailscale networking | [Mesh](mesh.md) |
+| `mesh` | Tailscale networking | [Mesh](mesh/index.md) |
 | `ntp` | NTP time synchronization | [NTP](ntp/index.md) |
 | `experimental` | Experimental options | [Experimental settings](experimental.md) |
 | `memory-watchdog`, `memory-limit`, `memory-safety-margin`, `memory-report-only` | Process memory watchdog | [General settings](general.md) |

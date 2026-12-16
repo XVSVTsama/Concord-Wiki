@@ -116,7 +116,7 @@ rules:
 ### 注释开关
 
 - [MITM](../config/mitm/index.md)：取消注释后对 `hostname` 列出的域名做 HTTPS 拦截，可再加重写、脚本与模块。启用前先读 MITM 页的证书与信任说明。
-- [Mesh](../config/mesh.md)：取消注释并填 `auth-key` 后整机加入 tailnet，tailnet 的名称与路由优先于规则。需要 Tailscale 库与可执行文件同目录，见[安装](../startup/install.md)。
+- [Mesh](../config/mesh/tailscale.md)：取消注释并填 `auth-key` 后整机加入 tailnet，tailnet 的名称与路由优先于规则。需要 Tailscale 库与可执行文件同目录，见[安装](../startup/install.md)。
 
 ## 改完之后
 

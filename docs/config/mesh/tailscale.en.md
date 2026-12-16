@@ -2,7 +2,7 @@
 description: "Concord Mesh: joining a Tailscale tailnet or a self-hosted control service as a node."
 ---
 
-# <span class="concord-new-title">Mesh</span> <span class="concord-new-badge">✦ Concord Architecture</span> {#mesh}
+# <span class="concord-new-title">Tailscale</span> <span class="concord-new-badge">✦ Concord Architecture</span> {#tailscale}
 
 `mesh` declares the mesh networks this machine joins. Currently there is only `mesh.tailscale`:
 this machine joins a Tailscale tailnet (or a self-hosted control service) as a node.

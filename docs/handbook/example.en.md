@@ -116,7 +116,7 @@ Rules match from top to bottom and stop at the first hit: `GEOSITE,cn` and `GEOI
 ### Commented-out switches
 
 - [MITM](../config/mitm/index.md): after uncommenting, HTTPS interception applies to the domains listed in `hostname`, and rewriting, scripts, and modules can be added. Read the certificate and trust notes on the MITM page before enabling.
-- [Mesh](../config/mesh.md): after uncommenting and filling in `auth-key`, the whole machine joins the tailnet, and the tailnet's names and routes take precedence over the rules. The Tailscale library must be in the same directory as the executable; see [Installation](../startup/install.md).
+- [Mesh](../config/mesh/tailscale.md): after uncommenting and filling in `auth-key`, the whole machine joins the tailnet, and the tailnet's names and routes take precedence over the rules. The Tailscale library must be in the same directory as the executable; see [Installation](../startup/install.md).
 
 ## After editing
 

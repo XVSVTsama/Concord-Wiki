@@ -28,7 +28,7 @@ Concord — прокси-ядро, написанное на Rust.
 - **Перехват HTTPS (MITM) и совместимость с модулями**: MITM для указанных хостов. Поддерживается перезапись заголовков запросов, URL и тела, включая фильтры `jq`, Map Local и подмену тела запроса (mock).
 
     Поддерживаются скрипты QuickJS (`http-request`, `http-response`, `rule`, `dns`), правила `URL-REGEX`, `USER-AGENT` и `SCRIPT`, а также варианты REJECT. Можно напрямую читать модули Surge `.sgmodule`, плагины Loon, фрагменты Quantumult X и модули Stash `.stoverride`. Подробнее см. [MITM](config/mitm/index.md).
-- **Исходящие протоколы и серверные входящие соединения**: к исходящим относятся Shadowsocks, ShadowsocksR, VMess, VLESS (REALITY), Trojan, AnyTLS, Snell (до v6), Hysteria, Hysteria2, TUIC, ShadowQUIC, mieru, WireGuard (опции AmneziaWG), OpenVPN, MASQUE, Tailscale (см. [Mesh](config/mesh.md)), NaiveProxy, Gost relay, SSH, SOCKS5 и HTTP; транспортный уровень включает WebSocket, gRPC, HTTP/2, HTTPUpgrade, xhttp, ShadowTLS, JLS, gost-plugin и sing-mux, поддерживаются ECH и браузерные отпечатки TLS. Есть также особые исходящие `direct`, `reject`, `dns` и `rematch`.
+- **Исходящие протоколы и серверные входящие соединения**: к исходящим относятся Shadowsocks, ShadowsocksR, VMess, VLESS (REALITY), Trojan, AnyTLS, Snell (до v6), Hysteria, Hysteria2, TUIC, ShadowQUIC, mieru, WireGuard (опции AmneziaWG), OpenVPN, MASQUE, Tailscale (см. [Mesh](config/mesh/tailscale.md)), NaiveProxy, Gost relay, SSH, SOCKS5 и HTTP; транспортный уровень включает WebSocket, gRPC, HTTP/2, HTTPUpgrade, xhttp, ShadowTLS, JLS, gost-plugin и sing-mux, поддерживаются ECH и браузерные отпечатки TLS. Есть также особые исходящие `direct`, `reject`, `dns` и `rematch`.
 
     Тот же исполняемый файл может через `listeners` запускать серверные входящие соединения протоколов, включая Shadowsocks, VMess, VLESS (Vision), Trojan, AnyTLS, TUIC, Hysteria2 (masquerade), ShadowTLS v1–v3, sing-mux и Mux.Cool.
 - **Встроенный TUN**: собственный пользовательский стек TCP/IP на Rust с поддержкой CUBIC, Reno и BBR. Поддерживаются macOS, Linux, Windows и Android.
@@ -135,7 +135,7 @@ concord -t -c config.yaml
 
     Архитектурная форма, при которой вся машина присоединяется к tailnet и берёт маршрутизацию на себя.
 
-    [:octicons-arrow-right-24: Смотреть Mesh](config/mesh.md)
+    [:octicons-arrow-right-24: Смотреть Mesh](config/mesh/index.md)
 
 -   :material-api:{ .lg .middle } __API управления__
 

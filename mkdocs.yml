@@ -148,6 +148,7 @@ plugins:
             子规则: Sub-rules
             流量隧道: Tunnels
             MITM 配置: MITM Settings
+            Mesh 配置: Mesh Settings
             重写行: Rewrite Lines
             脚本: Scripts
             模块: Modules
@@ -226,6 +227,7 @@ plugins:
             子规则: Подправила
             流量隧道: Туннели
             MITM 配置: Настройки MITM
+            Mesh 配置: Настройки Mesh
             重写行: Строки перезаписи
             脚本: Скрипты
             模块: Модули
@@ -369,7 +371,9 @@ nav:
         - Loon 插件: config/mitm/modules/loon.md
         - Quantumult X 片段: config/mitm/modules/quantumult-x.md
         - Stash 覆写: config/mitm/modules/stash.md
-    - Mesh: config/mesh.md
+    - Mesh:
+      - Mesh 配置: config/mesh/index.md
+      - Tailscale: config/mesh/tailscale.md
     - NTP: config/ntp/index.md
     - 实验性配置: config/experimental.md
   - API: api.md
