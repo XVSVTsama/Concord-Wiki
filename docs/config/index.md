@@ -61,7 +61,7 @@ rules:
 - MATCH,DIRECT
 ```
 
-启动前可用 `concord -t -c config.yaml` 校验。
+启动前可用 `concord -t -c config.yaml` 校验。带订阅、smart 组与注释开关的整份配置见[完整示例](../handbook/example.md)，语法要点见[配置语法](../handbook/syntax.md)。
 
 无法构建的节点会被搁置，并列在输出的 JSON 警告中。其余部分照常加载。
 

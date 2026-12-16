@@ -114,9 +114,9 @@ concord -t -c config.yaml
 
     ---
 
-    全局、DNS、入站、出站代理、代理组与路由规则的字段说明。
+    全局、DNS、入站、出站代理、代理组与路由规则的字段说明；手册含配置语法与完整示例。
 
-    [:octicons-arrow-right-24: 查看配置](config/index.md)
+    [:octicons-arrow-right-24: 查看配置](config/index.md) · [完整示例](handbook/example.md)
 
 -   :material-shield-lock:{ .lg .middle } __MITM__ <span class="concord-new-badge">✦ Concord 新增</span>
 

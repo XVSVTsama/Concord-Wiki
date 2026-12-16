@@ -7,12 +7,13 @@
 [Concord](https://github.com/concord-net/concord) 配置文档站，客观描述 Concord 内核的配置字段与行为。
 
 - 站点：https://xvsvtsama.github.io/Concord-Wiki/
-- 内容范围：入门（安装、运行与服务、客户端与面板、常见问题）、配置文档（全局、DNS、入站、出站代理、代理集合、代理组、规则、规则集合、MITM、Mesh、NTP 等）与控制 API 说明，只提供简体中文。
+- 内容范围：入门（安装、运行与服务、客户端与面板、常见问题）、手册（配置语法、完整示例）、配置文档（全局、DNS、入站、出站代理、代理集合、代理组、规则、规则集合、MITM、Mesh、NTP 等）与控制 API 说明，只提供简体中文。
 
 ## 出处与版本锚点
 
 - 本站文档基于 [MetaCubeX/Meta-Docs](https://github.com/MetaCubeX/Meta-Docs) 的 `/config/` 部分整理改写，整理时所据提交：`ae1be0ea31418552f79529cd54d3f7333b3cf7bf`。
 - 文档内容对应 Concord 提交：`62ba5f98e7de41dc517dc0166fa4b15f241a26c4`（2026-12-16）。Concord 更新后，字段与行为以其源码为准，本站随之增量同步并更新此锚点。
+- 手册区（`docs/handbook/`）为本站自写：配置语法按 YAML 与 Concord 校验行为编写，完整示例为本站编写的场景化配置，字段语义经 Concord 源码核对。
 - 站点首页（`docs/index.md`）与入门区（`docs/startup/`）译改自 concord-net/concord 的 `README.md` 与 `docs/usage.md`（同一提交），2026-12-16 翻译改写。
 
 ## 本地构建
@@ -34,5 +35,6 @@ python3 -m venv .venv
 
 - **Meta-Docs 整理改写部分**（配置文档主体）：整理改写自 [MetaCubeX/Meta-Docs](https://github.com/MetaCubeX/Meta-Docs) 的 `/config/` 部分（锚点提交见上），其权利归原作者所有。Meta-Docs 未附许可证，本仓库不对该部分授予任何权利；复用前请取得原作者许可。
 - **Concord 译改部分**（站点首页与入门区）：译改自 [concord-net/concord](https://github.com/concord-net/concord) 的 `README.md` 与 `docs/usage.md`，依 [GPL-3.0-or-later](LICENSE) 发布，2026-12-16 翻译改写。
+- **本站自写部分**（手册区）：配置语法与完整示例为本站编写，示例字段语义据 Concord 源码核对，依 GPL-3.0-or-later 发布。
 - **本站原创与改写贡献**：Copyright © 2026 Concord-Wiki contributors，依 GPL-3.0-or-later 发布。此授权只覆盖贡献者有权授权的部分，不覆盖上述 Meta-Docs 原文的权利。
 - **第三方组件**（构建时引入，未 vendored 入仓）：Material for MkDocs（MIT）、MkDocs（BSD-2-Clause）、mkdocs-git-revision-date-localized-plugin（MIT）、jieba（MIT）、Font Awesome 图标（CC BY 4.0）、Material 图标（Apache-2.0）、Twemoji 图形（CC BY 4.0）。
