@@ -22,15 +22,22 @@
      "html.fx-force ..." selectors, or from JS via ConcordFX.register()
      (see the registry in the scripts block). */
   (function () {
-    var mode = 'auto';
+    var lowPerf = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2) ||
+      (navigator.deviceMemory && navigator.deviceMemory <= 2) ||
+      (navigator.connection && (navigator.connection.saveData ||
+        /^(slow-)?2g$|^3g$/.test(navigator.connection.effectiveType || ''))) ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var mode = lowPerf ? 'off' : 'force';
     try {
       var saved = localStorage.getItem('concord-fx-force');
-      if (saved === '1' || saved === 'force') mode = 'force';
-      else if (saved === 'off') mode = 'off';
+      if (saved === 'force' || saved === 'off') mode = saved;
     } catch (e) {}
-    document.documentElement.classList.toggle('fx-force', mode === 'force');
-    document.documentElement.classList.toggle('fx-off', mode === 'off');
-    document.documentElement.dataset.fx = mode;
+    var root = document.documentElement;
+    root.classList.toggle('proj-lowperf', !!lowPerf);
+    root.classList.toggle('fx-force', mode === 'force');
+    root.classList.toggle('fx-off', mode === 'off');
+    root.dataset.fx = mode;
+    root.dataset.lowperf = lowPerf ? '1' : '0';
   })();
   </script>
 {% endblock %}
@@ -1045,9 +1052,8 @@
     /* Header effects switch: same box as the palette toggle, dimmed with a
        slash while off, full opacity while forced */
     .fx-toggle { position: relative; }
-    .fx-toggle[data-mode="auto"] { opacity: .55; }
-    .fx-toggle[data-mode="off"] { opacity: .55; }
-    .fx-toggle[data-mode="off"]::after {
+    .fx-toggle[aria-pressed="false"] { opacity: .55; }
+    .fx-toggle[aria-pressed="false"]::after {
       content: "";
       position: absolute;
       left: 50%;
@@ -1306,20 +1312,21 @@
   window.ConcordFX = (function () {
     var KEY = 'concord-fx-force';
     var effects = {};
-    function mode() { return document.documentElement.dataset.fx || 'auto'; }
+    function mode() { return document.documentElement.dataset.fx; }
     function forced() { return mode() === 'force'; }
     function apply() {
-      var m = mode();
+      var root = document.documentElement;
+      root.classList.toggle('fx-force', mode() === 'force');
+      root.classList.toggle('fx-off', mode() === 'off');
       Object.keys(effects).forEach(function (name) {
-        try { effects[name](m === 'force'); } catch (e) {}
+        try { effects[name](forced()); } catch (e) {}
       });
       var btn = document.querySelector('.fx-toggle');
       if (btn) {
-        btn.dataset.mode = m;
-        btn.setAttribute('aria-pressed', m === 'force' ? 'true' : 'false');
+        btn.setAttribute('aria-pressed', forced() ? 'true' : 'false');
         if (btn._labels) {
-          btn.title = btn._labels[m];
-          btn.setAttribute('aria-label', btn._labels[m]);
+          btn.title = btn._labels[mode()];
+          btn.setAttribute('aria-label', btn._labels[mode()]);
         }
       }
     }
@@ -1332,15 +1339,10 @@
       },
       set: function (m) {
         document.documentElement.dataset.fx = m;
-        document.documentElement.classList.toggle('fx-force', m === 'force');
-        document.documentElement.classList.toggle('fx-off', m === 'off');
         try { localStorage.setItem(KEY, m); } catch (e) {}
         apply();
       },
-      toggle: function () {
-        var order = ['auto', 'force', 'off'];
-        this.set(order[(order.indexOf(mode()) + 1) % order.length]);
-      }
+      toggle: function () { this.set(mode() === 'force' ? 'off' : 'force'); }
     };
   })();
   (function () {
@@ -1354,17 +1356,14 @@
 
     var lang = (document.documentElement.lang || 'zh').slice(0, 2);
     var labels = {
-      zh: { auto: '视觉效果：自动（点击强制开启）',
-            force: '视觉效果：强制开启（点击主动降级）',
-            off: '视觉效果：主动降级（点击恢复自动）' },
-      en: { auto: 'Visual effects: auto (click to force on)',
-            force: 'Visual effects: forced on (click to downgrade)',
-            off: 'Visual effects: downgraded (click for auto)' },
-      ru: { auto: 'Эффекты: авто (нажмите, чтобы включить принудительно)',
-            force: 'Эффекты: принудительно включены (нажмите, чтобы понизить)',
-            off: 'Эффекты: понижены вручную (нажмите для авто)' }
-    }[lang] || { auto: 'Visual effects: auto', force: 'Visual effects: forced on',
-                  off: 'Visual effects: downgraded' };
+      zh: { force: '强制渲染中（点击强制降级）',
+            off: '强制降级中（点击强制渲染）' },
+      en: { force: 'Force-rendering (click to force downgrade)',
+            off: 'Force-downgraded (click to force render)' },
+      ru: { force: 'Принудительный рендер (нажмите для принудительного понижения)',
+            off: 'Принудительное понижение (нажмите для принудительного рендера)' }
+    }[lang] || { force: 'Force-rendering (click to force downgrade)',
+                  off: 'Force-downgraded (click to force render)' };
     var label = labels[ConcordFX.mode()];
     var palette = document.querySelector('.md-header__option');
     if (!palette) return;
@@ -1376,7 +1375,6 @@
     btn.title = label;
     btn.setAttribute('aria-label', label);
     btn._labels = labels;
-    btn.dataset.mode = ConcordFX.mode();
     btn.setAttribute('aria-pressed', ConcordFX.forced() ? 'true' : 'false');
     btn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">' +
       '<path d="M10.6 9.6 9 15 7.4 9.6 2 8l5.4-1.6L9 1l1.6 5.4L16 8zm6.4 4.6 4-2.2-2.2 4 2.2 4-4-2.2-4 2.2 2.2-4-2.2-4zM10 16l-1.7 3 1.7 3-3-1.7L4 22l1.7-3L4 16l3 1.7z"/></svg>';
@@ -1430,12 +1428,6 @@
   (function () {
     document.querySelectorAll('.md-nav__source, .md-header__source').forEach(function (e) { e.remove(); });
     var lang = (document.documentElement.lang || 'zh').slice(0, 2);
-    var lowPerf = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2) ||
-      (navigator.deviceMemory && navigator.deviceMemory <= 2) ||
-      (navigator.connection && (navigator.connection.saveData ||
-        /^(slow-)?2g$|^3g$/.test(navigator.connection.effectiveType || ''))) ||
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (lowPerf) document.documentElement.classList.add('proj-lowperf');
     var L = {
       zh: { app: '软件', core: '内核', go: '前往仓库', proj: '项目' },
       en: { app: 'App', core: 'Core', go: 'View repository', proj: 'Projects' },
