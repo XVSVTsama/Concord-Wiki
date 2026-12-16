@@ -26,23 +26,23 @@ The node runs in a separate Tailscale library (`libconcord_tsnet.so` / `libconco
 It is loaded only while `mesh.tailscale` is running. If the library is missing, startup records a failure,
 and dialing through `TAILSCALE` fails with the reason stated.
 
-## <span class="concord-new-field">Fields</span>
+## Fields
 
-### <span class="concord-new-field">enable</span>
+### enable
 
 Join the tailnet. Disabled by default.
 
 Allowed values: `true/false`. Default `false`
 
-### <span class="concord-new-field">hostname</span>
+### hostname
 
 The node's hostname in the tailnet. Default empty; when empty, the device's system hostname is used.
 
-### <span class="concord-new-field">auth-key</span>
+### auth-key
 
 The auth key used for login. Default empty.
 
-### <span class="concord-new-field">control-url</span>
+### control-url
 
 Control service address. Default empty; when empty, Tailscale's control service is used. Fill this in for a self-hosted control service.
 It must be a URL starting with `http://` or `https://`, containing only the scheme, host, and optional port and path; URLs with a username and password are not accepted.
@@ -53,7 +53,7 @@ mesh:
     control-url: ""
 ```
 
-### <span class="concord-new-field">state-dir</span>
+### state-dir
 
 Node state directory. Default empty; when empty, `tailscale` under the home directory is used.
 Resolved relative to the home directory, and it must lie within a subdirectory of the home directory.
@@ -64,7 +64,7 @@ mesh:
     state-dir: ""
 ```
 
-### <span class="concord-new-field">ephemeral</span>
+### ephemeral
 
 Ephemeral node; state is kept only in memory. Disabled by default.
 
@@ -76,13 +76,13 @@ mesh:
     ephemeral: false
 ```
 
-### <span class="concord-new-field">accept-routes</span>
+### accept-routes
 
 Accept the tailnet's subnet routes. Disabled by default.
 
 Allowed values: `true/false`. Default `false`
 
-### <span class="concord-new-field">exit-node</span>
+### exit-node
 
 Exit node: give a node IP or name, or `auto:any` to select automatically. Default empty; empty means no exit node is used. Leading and trailing whitespace is ignored.
 
@@ -92,7 +92,7 @@ mesh:
     exit-node: ""
 ```
 
-### <span class="concord-new-field">exit-node-allow-lan-access</span>
+### exit-node-allow-lan-access
 
 Still allow access to the local LAN while using an exit node. Disabled by default.
 
@@ -104,7 +104,7 @@ mesh:
     exit-node-allow-lan-access: false
 ```
 
-### <span class="concord-new-field">dialer-proxy</span>
+### dialer-proxy
 
 The node's own traffic (control, DERP, and WireGuard UDP) is dialed through this outbound. Default empty.
 It cannot be `TAILSCALE`.
@@ -115,7 +115,7 @@ mesh:
     dialer-proxy: ""
 ```
 
-### <span class="concord-new-field">interface-name</span>
+### interface-name
 
 Name of the network interface the node's own outbound traffic is bound to. Default empty; when empty, the top-level `interface-name` is used.
 
@@ -125,7 +125,7 @@ mesh:
     interface-name: ""
 ```
 
-### <span class="concord-new-field">routing-mark</span>
+### routing-mark
 
 Routing mark for the node's own outbound traffic. Default `0`; with `0`, the top-level `routing-mark` is used.
 
@@ -138,7 +138,7 @@ mesh:
 If a field's type or value does not meet the requirements, configuration loading fails — for example, `control-url` missing the `http://`/`https://` prefix, or
 `dialer-proxy` set to `TAILSCALE`. Fields that are written are validated even with `enable: false`.
 
-## <span class="concord-new-field">Routing and names</span>
+## Routing and names
 
 With `enable: true`, the built-in outbound `TAILSCALE` is reserved. It does not count toward `include-all`, but does count toward `GLOBAL`.
 User proxies and proxy groups cannot take this name. Rules can also point traffic directly at `TAILSCALE`.
@@ -158,7 +158,7 @@ Tailnet DNS queries are answered from the node's current DNS snapshot, without f
 The Tailscale service addresses `100.100.100.100` and `fd7a:115c:a1e0::53` provide no service;
 the `TAILSCALE` outbound refuses connections to these two addresses.
 
-## <span class="concord-new-field">Login</span>
+## Login
 
 When there is no `auth-key` and no saved login, after logout, or when the key has expired,
 the node requests a login URL from the control service. Dialing waits in the meantime. On timeout (no URL obtained within 30 seconds)
@@ -174,7 +174,7 @@ Through JSON-RPC, the host observes node state, login state
 peer nodes, and traffic counters via `mesh.status` and `mesh.watch`, and controls the running node with `mesh.setExitNode`, `mesh.login`, `mesh.logout`, and
 `mesh.ping`. When not enabled, the state is reported as `stopped`.
 
-## <span class="concord-new-field">Runtime behavior</span>
+## Runtime behavior
 
 - When the configuration is reloaded and the `mesh.tailscale` settings are unchanged, the running node is kept and does not log in again;
 - When the device network changes or TUN comes up, the node keeps its login and address and reopens its UDP socket on the new network;
