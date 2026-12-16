@@ -130,21 +130,15 @@ The gRPC heartbeat interval. Default: `0` seconds (disabled).
 
 ### grpc-opts.max-connections
 
-The maximum number of connections. The default value 1 means only one underlying connection is used.
-
-Conflicts with `max-streams`.
+The maximum number of connections. Default: `0`. At `0`, the connection count grows and shrinks dynamically with the peer's stream limit; above `0`, existing connections are reused once the pool reaches that count, and `max-streams` takes no part in the decision.
 
 ### grpc-opts.min-streams
 
-The minimum number of multiplexed streams in a connection before a new connection is opened.
-
-Conflicts with `max-streams`.
+The minimum number of multiplexed streams in a connection before a new connection is opened. Takes part only when `max-connections` is above `0`: the least-loaded connection is reused while its stream count is below this value.
 
 ### grpc-opts.max-streams
 
-The maximum number of multiplexed streams in a connection before a new connection is opened.
-
-Conflicts with `max-connections` and `min-streams`.
+The maximum number of multiplexed streams in a connection before a new connection is opened. Takes part only when `max-connections` is `0`: a new connection is opened once the least-loaded connection's stream count reaches this value.
 
 ## ws-opts
 
@@ -160,11 +154,11 @@ Request headers; keys are header names and values are strings. The `Host` header
 
 ### ws-opts.max-early-data
 
-The Early Data first-packet length threshold. Default: `0`. When greater than `0`, the first packet's data is carried in the header specified by `early-data-header-name` (or in a path query parameter).
+The Early Data first-packet length threshold. Default: `0`. When greater than `0`, the first packet's data is carried as base64 (URL-safe, unpadded) in the header specified by `early-data-header-name`; when that header is empty, it is appended directly to the end of the request path.
 
 ### ws-opts.early-data-header-name
 
-The name of the request header carrying Early Data; when empty, a path query parameter is used.
+The name of the request header carrying Early Data; when empty, the Early Data base64 is appended to the end of the request path.
 
 ### ws-opts.v2ray-http-upgrade
 

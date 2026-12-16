@@ -59,7 +59,7 @@ TUN 网卡名称，默认由系统分配。macOS 只能使用 `utun` 加数字�
 
 *在 Linux 中*：让 TUN 未承载的地址族不可达，防止地址泄漏。
 
-*在 Windows 中*：添加防火墙规则，阻止多宿主 DNS 解析造成的 DNS 泄露。它可能会使某些应用程序（如 VirtualBox）在某些情况下无法正常工作。
+*在 Windows 中*：添加防火墙规则，放行本进程与 TUN 接口流量，阻断其他接口的 53 端口；TUN 无 IPv6 地址时阻断 IPv6（邻居发现除外）。
 
 *在 macOS 中*：不生效。
 
@@ -71,8 +71,8 @@ DNS 劫持列表，默认 `[0.0.0.0:53]`。
 每项为 `地址:端口`，`any:53` 表示任意地址的 53 端口。
 可带协议前缀，如 `tcp://any:53`。前缀不改变劫持范围，UDP 与 TCP 都会被劫持。
 
-* 在 macOS / Windows 无法自动劫持发往局域网的 DNS 请求
-* 在 Android 如开启私人 DNS 则无法自动劫持 DNS 请求
+* macOS / Windows 上发往局域网 DNS 服务器的请求经局域网接口直达，不进入 TUN，`dns-hijack` 不作用于它
+* Android 私人 DNS 使用 DNS-over-TLS（853 端口），不经 `dns-hijack` 的 53 端口匹配
 
 ## route-address
 
@@ -100,7 +100,7 @@ UDP NAT 过期时间，单位秒，默认 `300`。
 ## include-interface / exclude-interface
 
 `include-interface` 限制被路由的接口，`exclude-interface` 排除路由的接口。
-默认均不限制，两者不可同时配置。
+默认均不限制；`include-interface` 非空时 `exclude-interface` 被忽略。
 仅 Linux 生效，并需要 `auto-route`。
 
 ## include-uid / exclude-uid

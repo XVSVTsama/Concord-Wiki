@@ -1,6 +1,6 @@
 # Типы DNS
 
-Значения `nameserver`, `fallback`, `default-nameserver`, `proxy-server-nameserver`, `direct-nameserver` и каждой политики могут использовать типы ниже. После адреса через `#` можно добавлять параметры; см. [дополнительные параметры](./index.md#additional-params).
+Значения `nameserver`, `fallback`, `default-nameserver`, `proxy-server-nameserver`, `direct-nameserver` и каждой политики могут использовать типы ниже. После адреса через `#` можно добавлять параметры; см. [дополнительные параметры](./index.md#additional-params). Исключение — `default-nameserver`: хост каждой записи должен быть чистым IP либо `system`/`system://`.
 
 ## UDP
 

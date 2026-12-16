@@ -91,10 +91,11 @@ TLS 字段见[通用字段](./index.md#tls)。
 
 ### users
 
-用户列表，必填。每项含 `username`、`uuid` 和可选的 `flow`（如 `xtls-rprx-vision`）。
+用户列表，必填。每项含 `uuid` 和可选的 `flow`（如 `xtls-rprx-vision`），`username` 可缺省。
 匹配到的用户名可用于 `IN-USER` 规则。
 
-`flow: xtls-rprx-vision` 的用户在 Listener 自身 TLS 或 `decryption` 之上使用 Vision；不带 flow 的请求同样接受。
+`flow: xtls-rprx-vision` 的用户在 Listener 自身 TLS、`reality-config` 或 `jls-config` 的 TLS 1.3 record layer 之上，或 `decryption` 之上使用 Vision；不带 flow 的请求同样接受。
+配置 `ws-path`、`grpc-service-name` 或 `xhttp-config` 传输层时，Vision 只在 `decryption` 之上成立；`shadow-tls` 之上同样只经 `decryption`。
 
 ### decryption
 

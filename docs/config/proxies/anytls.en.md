@@ -45,7 +45,7 @@ Required. The AnyTLS password.
 
 ## client-metadata
 
-Client metadata sent to the server; not sent by default. When set, it is sent with the connection and may be used by the server to collect client statistics.
+Client metadata sent to the server with the connection as `client=<value>`; when unset, `client=` (empty) is still sent.
 
 ## disable-reuse
 

@@ -39,7 +39,7 @@ proxies:
   #   congestion-controller: cubic
   network: h3-l4proxy
   # remote-dns-resolve: true # force remote DNS resolution; default false
-  # dns: [ tls://1.1.1.1, tls://1.0.0.1 ] # effective only when remote-dns-resolve is true
+  # dns: [ tcp://1.1.1.1, tcp://1.0.0.1 ] # effective only when remote-dns-resolve is true; TCP only in l4 mode
   # congestion-controller: bbr
   # handshake-timeout: 30
 
@@ -101,7 +101,7 @@ TCP congestion control algorithm inside the tunnel: `cubic`, `reno`, or `bbr`. D
 
 ## remote-dns-resolve
 
-When enabled, target domains are resolved through the `dns` servers inside the tunnel. Disabled by default.
+When enabled, target domains are resolved through the `dns` servers inside the tunnel. Disabled by default. Has no effect when `dns` is empty.
 
 ## dns
 
@@ -115,7 +115,7 @@ QUIC congestion control algorithm: `cubic`, `new_reno`, `bbr`, `bbr_meta_v1`, or
 
 ## network
 
-`quic` (CONNECT-IP over HTTP/3), `h2` (CONNECT-IP over HTTP/2 capsule), or `h3-l4proxy` (TCP-only L4 proxy). Default: `quic`.
+`quic`/`h3` (CONNECT-IP over HTTP/3), `h2` (CONNECT-IP over HTTP/2 capsule), or `h3-l4proxy` (TCP-only L4 proxy). Default: `quic`. Any other value is treated as `quic`.
 
 !!! note
     UDP in the other modes also requires the common field `udp: true`.
@@ -134,7 +134,7 @@ TLS SNI; if unset, the default Cloudflare MASQUE name for the mode is used.
 
 ## skip-cert-verify
 
-Skips server certificate verification. Disabled by default. The endpoint public key is pinned and verified via `public-key`.
+Skips server certificate verification. Disabled by default. At `true`, the `public-key` pinning check is skipped as well; at `false`, the endpoint public key is pinned and verified via `public-key`.
 
 ## bbr-profile
 

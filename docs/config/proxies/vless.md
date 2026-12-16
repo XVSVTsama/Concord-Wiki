@@ -76,18 +76,18 @@ vless encryption 客户端配置：
 
 `encryption: "mlkem768x25519plus.native/xorpub/random.1rtt/0rtt.(padding len).(padding gap).(X25519 Password).(ML-KEM-768 Client)..."`
 
-（native/xorpub 的 XTLS Vision 可以 Splice。`1rtt` 只使用 1-RTT 完整握手；`0rtt` 在服务端发的 ticket 秒数不为零且未过期时复用 ticket 做 0-RTT，否则仍走 1-RTT 完整握手）
+（`1rtt` 只使用 1-RTT 完整握手；`0rtt` 在服务端发的 ticket 秒数不为零且未过期时复用 ticket 做 0-RTT，否则仍走 1-RTT 完整握手）
 
 
 Padding 可选，仅作用于 1-RTT 完整握手，0-RTT 复用时不发送，用于消除握手的长度特征。双端默认值均为 "100-111-1111.75-0-111.50-0-3333"：
 
-* 在 1-RTT client/server hello 后以 100% 的概率粘上随机 111 到 1111 字节的 padding
+* 在 1-RTT client/server hello 后以 100% 的概率粘上随机 111 到 1110 字节的 padding
 
-* 以 75% 的概率等待随机 0 到 111 毫秒（"probability-from-to"）
+* 以 76/100 的概率等待随机 0 到 110 毫秒（"probability-from-to"）
 
-* 再次以 50% 的概率发送随机 0 到 3333 字节的 padding（若为 0 则不 Write()）
+* 再次以 51/100 的概率发送随机 0 到 3332 字节的 padding（若为 0 则不发送）
 
-* 服务端与客户端可设置不同的 padding 参数，按 len、gap 的顺序无限串联，第一个 padding 需概率 100%、至少 35 字节
+* 服务端与客户端可设置不同的 padding 参数，按 len、gap 交替串联；各 len 段的上限之和至多 65553，首段概率须为 100% 且两端均至少 35 字节
 
 ## network
 

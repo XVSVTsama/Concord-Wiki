@@ -42,9 +42,9 @@ bind-address: "*"
 
 ### lan-allowed-ips
 
-IP ranges allowed to connect; applies only when `allow-lan` is `true`.
+Source IP ranges allowed to connect; always checked for proxy-port connections, and loopback connections are equally restricted when `allow-lan: false`.
 
-The defaults are `0.0.0.0/0` and `::/0`. If written as an empty list, no address may connect.
+The defaults are `0.0.0.0/0` and `::/0`. If written as an empty list, no address, loopback included, may connect.
 
 ```{.yaml linenums="1"}
 lan-allowed-ips:

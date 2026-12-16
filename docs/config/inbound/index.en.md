@@ -116,7 +116,8 @@ tuic-server:
 ### tuic-server
 
 
-`tuic-server` additionally has `enable` and `listen`; the remaining fields are the same as [TUIC v4](./listeners/tuic-v4.md) / [TUIC v5](./listeners/tuic-v5.md).
+`tuic-server` fields: `enable`, `listen`, `token`, `users`, `certificate`, `private-key`, `congestion-controller`, `cwnd`, `max-idle-time`, `authentication-timeout`, `alpn`, `max-udp-relay-packet-size`.
+`client-auth-type`, `client-auth-cert`, `bbr-profile` and `mux-option` are not among them; with `enable: true` and a non-empty `ech-key`, `tuic-server` is skipped.
 
 It does not open when `enable` is `false` or omitted.
 

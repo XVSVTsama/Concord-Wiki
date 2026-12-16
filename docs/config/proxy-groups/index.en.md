@@ -123,9 +123,9 @@ Includes all [proxy providers](../proxy-providers/index.md). The default is `fal
 
 ## filter
 
-Selects members whose names match a keyword or regular expression. It only applies to provider members brought in by `use` and nodes brought in by `include-all-proxies`.
+Selects members whose names match a keyword or regular expression, applying to provider members brought in by `use` and nodes brought in by `include-all-proxies`; explicit `proxies` are not filtered out.
 
-Multiple regular expressions can be separated with `` ` ``. Members are grouped in segment order, and each member appears only once.
+Multiple regular expressions can be separated with `` ` ``; brought-in members are grouped in segment order, and each member appears only once. Exception: with a multi-segment `filter` and members from multiple source sections (explicit `proxies` plus `use`, or several `use` entries), all members are then reordered by segment, explicit `proxies` included, with members matching no segment placed last.
 
 ## exclude-filter
 

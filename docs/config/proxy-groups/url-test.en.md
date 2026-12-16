@@ -13,9 +13,9 @@ proxy-groups:
   # lazy: true
 ```
 
-Automatically selects a member by health check latency, using the available member with the lowest latency.
+Automatically selects a member by health check latency, using the available member with the lowest latency; when all members are unavailable, the first member is used.
 
-After a member is selected manually, that member is pinned and the dashboard shows it as `fixed`. When that member becomes unavailable, automatic selection resumes.
+After a member is selected manually, that member is pinned and the dashboard shows it as `fixed`. When that member becomes unavailable, selection is automatic for the time being but the pin is kept, and the member is pinned again once it recovers; unlike `fallback`, where unavailability revokes the pin.
 
 ## Common Fields
 

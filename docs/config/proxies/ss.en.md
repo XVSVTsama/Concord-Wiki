@@ -39,7 +39,7 @@ Required. The encryption method; the following methods are supported:
 
 ### Stream ciphers
 
-`aes-128-ctr`, `aes-192-ctr`, `aes-256-ctr`, `aes-128-cfb`, `aes-192-cfb`, `aes-256-cfb`, `chacha20-ietf`, `rc4-md5`, `none`
+`aes-128-ctr`, `aes-192-ctr`, `aes-256-ctr`, `aes-128-cfb`, `aes-192-cfb`, `aes-256-cfb`, `chacha20-ietf`, `chacha20`, `xchacha20`, `rc4-md5`, `none`
 
 ## password
 
@@ -83,7 +83,7 @@ Plugin settings, depending on `plugin`. For the fields of `ech-opts`, see [TLS C
       # path: "/"
       # headers:
       #   custom: value
-      # mux: true # default true, smux multiplexing within the connection
+      # mux: true # default true, mux.cool multiplexing within the connection
       # v2ray-http-upgrade: false
       # v2ray-http-upgrade-fast-open: false
       # fingerprint: xxxx # server certificate SHA256 fingerprint

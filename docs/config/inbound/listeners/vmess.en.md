@@ -66,7 +66,7 @@ See [Common Fields](./index.md#tls) for the TLS fields.
 
 ### users
 
-User list, required.Each entry has `username`, `uuid`.
+User list, required. Each entry has `uuid`; `username` may be omitted.
 The matched username can be used in `IN-USER` rules.
 
 The server side verifies requests the AEAD way.

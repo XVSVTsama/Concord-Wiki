@@ -177,19 +177,19 @@ TLS 相关字段见 [TLS 配置](./tls.md)，`network` 传输层字段见[传输
 
 ## interface-name
 
-指定节点绑定的出站接口，从此接口发起连接。
+指定节点绑定的出站接口，从此接口发起连接。Linux、Android、macOS、iOS、Windows 生效，仅对全局单播目标绑定。
 
 ## routing-mark
 
-节点发起连接时附加的路由标记。
+节点发起连接时附加的路由标记。仅 Linux、Android 生效，其余平台忽略；仅对全局单播目标设置。
 
 ## tfo
 
-启用 TCP Fast Open，仅对 TCP 连接生效，默认关闭。
+启用 TCP Fast Open，Linux、Android、macOS、iOS 生效，Windows 不生效；仅对 TCP 连接生效，默认关闭。
 
 ## mptcp
 
-启用 Multipath TCP，仅对 TCP 连接生效，默认关闭。
+启用 Multipath TCP，仅 Linux 生效（不含 Android），其余平台按普通 TCP；仅对 TCP 连接生效，默认关闭。
 
 ## dialer-proxy
 
@@ -197,7 +197,7 @@ TLS 相关字段见 [TLS 配置](./tls.md)，`network` 传输层字段见[传输
 
 ## smux
 
-sing-mux 多路复用，仅限使用 TCP 传输的协议。
+sing-mux 多路复用。除 `rematch` 外各出站类型均可由 `smux` 包装，底层连接经该出站的 TCP 连接建立。
 
 ### smux.enabled
 
@@ -209,25 +209,19 @@ sing-mux 多路复用，仅限使用 TCP 传输的协议。
 
 ### smux.max-connections
 
-最大底层连接数量。
-
-与 `max-streams` 冲突，二选一。
+最大底层连接数量。非零时按此上限与 `min-streams` 决定是否新建连接，`max-streams` 不参与。
 
 ### smux.min-streams
 
-打开新连接之前，连接中的最小多路复用流数量。
-
-与 `max-streams` 冲突。
+打开新连接之前，连接中的最小多路复用流数量。`max-connections` 与 `max-streams` 均为 `0` 时，`min-streams` 作为每连接流数上限；三者均为 `0` 时上限为 `8`。
 
 ### smux.max-streams
 
-打开新连接之前，连接中的最大多路复用流数量。
-
-与 `max-connections`、`min-streams` 冲突。
+每连接流数上限。`max-connections` 非零时不参与；`max-connections` 为 `0` 时优先于 `min-streams`。
 
 ### smux.statistic
 
-将底层连接显示在面板中，默认关闭。
+仅解析，不改变连接与统计行为，默认关闭。
 
 ### smux.only-tcp
 

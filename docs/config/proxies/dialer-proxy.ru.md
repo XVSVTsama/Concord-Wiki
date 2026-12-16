@@ -56,7 +56,7 @@ rules:
 
 ```{.yaml linenums="1"}
 proxies:
-- { name: "socks1", type: "socks5" }
+- { name: "socks1", type: "socks5", server: server, port: 1080 }
 
 proxy-providers:
   provider1:
@@ -87,8 +87,8 @@ rules:
 
 ```{.yaml linenums="1"}
 proxies:
-  - { name: "proxy1", type: "socks5" }
-  - { name: "proxy2", type: "socks5" }
+  - { name: "proxy1", type: "socks5", server: server, port: 1080 }
+  - { name: "proxy2", type: "socks5", server: server, port: 1080 }
 proxy-groups:
   - { name: "select1", type: select, proxies: ["proxy1", "proxy2"] }
   - { name: "select2", type: select, use: ["provider1"] }
@@ -98,11 +98,11 @@ proxy-providers:
     override:
       dialer-proxy: select1
     payload:
-      - { name: "proxy3", type: "socks5" }
-      - { name: "proxy4", type: "socks5" }
+      - { name: "proxy3", type: "socks5", server: server, port: 1080 }
+      - { name: "proxy4", type: "socks5", server: server, port: 1080 }
 rules:
   - MATCH,select2
 ```
 
 !!! note
-    Узел `hysteria2` с включённым `realm-opts` не может одновременно иметь заданный `dialer-proxy`; UDP-транспорту `mieru` нельзя задавать `dialer-proxy`.
+    Узел `hysteria2` с включённым `realm-opts` не может одновременно иметь заданный `dialer-proxy`.

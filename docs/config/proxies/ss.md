@@ -39,7 +39,7 @@ proxies:
 
 ### 流密码
 
-`aes-128-ctr`、`aes-192-ctr`、`aes-256-ctr`、`aes-128-cfb`、`aes-192-cfb`、`aes-256-cfb`、`chacha20-ietf`、`rc4-md5`、`none`
+`aes-128-ctr`、`aes-192-ctr`、`aes-256-ctr`、`aes-128-cfb`、`aes-192-cfb`、`aes-256-cfb`、`chacha20-ietf`、`chacha20`、`xchacha20`、`rc4-md5`、`none`
 
 ## password
 
@@ -83,7 +83,7 @@ UDP over TCP 协议版本，可选 `1`/`2`，默认 `1`。
       # path: "/"
       # headers:
       #   custom: value
-      # mux: true # 默认 true，连接内 smux 多路复用
+      # mux: true # 默认 true，连接内 mux.cool 多路复用
       # v2ray-http-upgrade: false
       # v2ray-http-upgrade-fast-open: false
       # fingerprint: xxxx # 服务端证书 SHA256 指纹

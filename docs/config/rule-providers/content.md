@@ -95,4 +95,4 @@
 `behavior` 与 `format` 都可以省略，由内容推断：
 
 - 格式：`.mrs` 文件头识别为 `mrs`，带 `payload:` 或 `rules:` 键的识别为 `yaml`，其余为 `text`；`domain-set` 不推断，须显式填写。省略 `format` 时还认流式写法 `payload: [a.com, b.com]` 与 JSON 写法；显式填写 `format: yaml` 时只认逐行的 `- 条目`。以 `<` 开头的内容和不带 `payload:` / `rules:` 键的 YAML 映射会被拒绝。
-- 行为：规则行条目为 `classical`，但全部是 `DOMAIN` 与 `DOMAIN-SUFFIX` 时为 `domain`、全部是 `IP-CIDR` 与 `IP-CIDR6` 时为 `ipcidr`；裸域名行构成 `domain` 集合，裸网段与裸 IP 行构成 `ipcidr` 集合；两者混合时域名与网段都匹配，推断的 `behavior` 记为 `classical`。
+- 行为：规则行条目为 `classical`，但全部是值是 plain domain 的 `DOMAIN` 与 `DOMAIN-SUFFIX` 时为 `domain`（如 `DOMAIN-SUFFIX,+.example.com`、`DOMAIN,*.example.com` 的值不是 plain domain，推断为 `classical`）、全部是值带前缀长度的 `IP-CIDR` 与 `IP-CIDR6` 时为 `ipcidr`（如 `IP-CIDR,10.0.0.1` 的裸 IP 无前缀长度，推断为 `classical`）；裸域名行构成 `domain` 集合，裸网段与裸 IP 行构成 `ipcidr` 集合；两者混合时域名与网段都匹配，推断的 `behavior` 记为 `classical`。

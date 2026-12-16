@@ -116,7 +116,8 @@ tuic-server:
 ### tuic-server
 
 
-`tuic-server` 另有 `enable` 和 `listen`，其余字段同 [TUIC v4](./listeners/tuic-v4.md) / [TUIC v5](./listeners/tuic-v5.md)。
+`tuic-server` 字段：`enable`、`listen`、`token`、`users`、`certificate`、`private-key`、`congestion-controller`、`cwnd`、`max-idle-time`、`authentication-timeout`、`alpn`、`max-udp-relay-packet-size`。
+`client-auth-type`、`client-auth-cert`、`bbr-profile`、`mux-option` 不在其中；`enable: true` 且 `ech-key` 非空时 `tuic-server` 被跳过。
 
 `enable` 为 `false` 或未填写时不打开。
 

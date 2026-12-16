@@ -73,7 +73,7 @@ When `allow-insecure` is not `true`, at least one of `certificate` with `private
 
 ### users
 
-User list, required.Each entry has `username` and `password`.The matched username can be used in `IN-USER` rules.
+User list, required. Each entry has `password`; `username` may be omitted. The matched username can be used in `IN-USER` rules.
 
 ### ss-option
 

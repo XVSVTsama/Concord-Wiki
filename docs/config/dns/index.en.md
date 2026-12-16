@@ -115,9 +115,9 @@ The IPv4 range for fake-ip; must be an IPv4 CIDR. Default `198.18.0.1/16`.
 
 ## fake-ip-range6
 
-The IPv6 range for fake-ip; must be an IPv6 CIDR. Default empty. IPv6 fake-ips are allocated only when both the top-level `ipv6` and `dns.ipv6` are `true`.
+The IPv6 range for fake-ip; must be an IPv6 CIDR. Default empty. With top-level `ipv6: false` this field is not read; allocating IPv6 fake-ips also requires `dns.ipv6: true`.
 
-In fake-ip mode, the two ranges cannot both be empty.
+In fake-ip mode, the two ranges cannot both be empty; this field counts as empty when the top-level `ipv6` switch turns it off.
 
 ## fake-ip-filter
 
@@ -229,7 +229,7 @@ By default `geoip: false`, `geoip-code` is empty, and `geosite`/`ipcidr`/`domain
 
 ### geoip
 
-Whether to enable the geoip check. Disabled by default. When enabled, `geoip-code` must also be given.
+Whether to enable the geoip check. Disabled by default. When enabled with an empty `geoip-code`, it only warns and skips the geoip check; the other `fallback-filter` conditions still apply.
 
 ### geoip-code
 
@@ -305,7 +305,7 @@ Discards AAAA answers: AAAA queries return an empty resolution directly, and AAA
 
 ### disable-qtype-\<int\>
 
-Discards answers of a specific type; for example, `disable-qtype-65=true` blocks DNS resolution of the HTTPS (TYPE65) type. Queries of that type return an empty resolution directly, and records of that type in answers are also removed.
+Discards answers of a specific type; for example, `disable-qtype-65=true` blocks DNS resolution of the HTTPS (TYPE65) type. Queries of that type return an empty resolution directly, and records of that type in answers are also removed. Unknown type numbers are ignored.
 
 ### disable-reuse
 

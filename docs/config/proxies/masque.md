@@ -39,7 +39,7 @@ proxies:
   #   congestion-controller: cubic
   network: h3-l4proxy
   # remote-dns-resolve: true # 强制 dns 远程解析，默认值为 false
-  # dns: [ tls://1.1.1.1, tls://1.0.0.1 ] # 仅在 remote-dns-resolve 为 true 时生效
+  # dns: [ tcp://1.1.1.1, tcp://1.0.0.1 ] # 仅在 remote-dns-resolve 为 true 时生效，l4 模式仅 TCP
   # congestion-controller: bbr
   # handshake-timeout: 30
 
@@ -101,7 +101,7 @@ IP 协议栈配置。
 
 ## remote-dns-resolve
 
-启用后目标域名经隧道内的 `dns` 服务器解析，默认关闭。
+启用后目标域名经隧道内的 `dns` 服务器解析，默认关闭。`dns` 为空时不生效。
 
 ## dns
 
@@ -115,7 +115,7 @@ QUIC 拥塞控制算法，可选值 `cubic`/`new_reno`/`bbr`/`bbr_meta_v1`/`bbr_
 
 ## network
 
-可选值 `quic`（CONNECT-IP over HTTP/3）/`h2`（CONNECT-IP over HTTP/2 capsule）/`h3-l4proxy`（仅 TCP 的 L4 代理），默认 `quic`。
+可选值 `quic`/`h3`（CONNECT-IP over HTTP/3）/`h2`（CONNECT-IP over HTTP/2 capsule）/`h3-l4proxy`（仅 TCP 的 L4 代理），默认 `quic`。其余值按 `quic` 处理。
 
 !!! note
     其余模式的 UDP 需同时设置通用字段 `udp: true`。
@@ -134,7 +134,7 @@ TLS SNI；不填时按模式使用 Cloudflare MASQUE 的默认名称。
 
 ## skip-cert-verify
 
-跳过服务端证书验证，默认关闭。端点公钥由 `public-key` 固定校验。
+跳过服务端证书验证，默认关闭。`true` 时 `public-key` 公钥固定校验一并跳过；`false` 时端点公钥由 `public-key` 固定校验。
 
 ## bbr-profile
 

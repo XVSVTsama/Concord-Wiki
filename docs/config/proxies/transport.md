@@ -130,21 +130,15 @@ gRPC 心跳包间隔，默认 `0` 秒（关闭）
 
 ### grpc-opts.max-connections
 
-最大连接数量。默认值为 1 即只使用一条底层链接。
-
-与 `max-streams` 冲突。
+最大连接数量，默认 `0`。`0` 时连接数按对端流上限动态增减；大于 `0` 时连接池达到该数量后复用已有连接，此时 `max-streams` 不参与判定。
 
 ### grpc-opts.min-streams
 
-在打开新连接之前，连接中的最小多路复用流数量。
-
-与 `max-streams` 冲突。
+在打开新连接之前，连接中的最小多路复用流数量。仅 `max-connections` 大于 `0` 时参与判定：最空连接的流数低于此值时复用该连接。
 
 ### grpc-opts.max-streams
 
-在打开新连接之前，连接中的最大多路复用流数量。
-
-与 `max-connections` 和 `min-streams` 冲突。
+在打开新连接之前，连接中的最大多路复用流数量。仅 `max-connections` 为 `0` 时参与判定：最空连接的流数达到此值时打开新连接。
 
 ## ws-opts
 
@@ -160,11 +154,11 @@ gRPC 心跳包间隔，默认 `0` 秒（关闭）
 
 ### ws-opts.max-early-data
 
-Early Data 首包长度阈值，默认 `0`。大于 `0` 时，首包数据经 `early-data-header-name` 指定的头（或路径查询参数）携带。
+Early Data 首包长度阈值，默认 `0`。大于 `0` 时，首包数据以 base64（URL-safe、无填充）经 `early-data-header-name` 指定的头携带；该头为空时直接拼在请求路径末尾。
 
 ### ws-opts.early-data-header-name
 
-携带 Early Data 的请求头名；为空时使用路径查询参数。
+携带 Early Data 的请求头名；为空时 Early Data 的 base64 拼在请求路径末尾。
 
 ### ws-opts.v2ray-http-upgrade
 

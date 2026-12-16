@@ -120,7 +120,7 @@ proxies:
 
 ## peer-info
 
-透传给服务端的 peer-info 键值对，追加在内置 `IV_VER`/`IV_PROTO`/`IV_CIPHERS` 之后。供服务端按 peer-info 做准入判断。
+透传给服务端的 peer-info 键值对。`IV_VER` 可覆盖内置值；`IV_PROTO`/`IV_CIPHERS` 使用内置值，填写的同名项被过滤；`comp-lzo` 启用时 `IV_LZO` 同样使用内置值。其余键按名排序后追加。供服务端按 peer-info 做准入判断。
 
 ## tran-window
 
@@ -134,7 +134,7 @@ proxies:
 
 ## dev
 
-虚拟网卡类型，默认 `tun`。
+虚拟网卡类型，可选值 `tun`/空，默认 `tun`。
 
 ## cipher
 
@@ -152,11 +152,11 @@ proxies:
 
 ## auth
 
-数据验证算法，可选值 `MD5`/`SHA1`/`SHA256`/`SHA384`/`SHA512`，默认 `SHA256`。CBC cipher 时生效。
+数据验证算法，可选值 `MD5`/`SHA1`/`SHA256`/`SHA384`/`SHA512`，默认 `SHA256`。CBC cipher 的数据通道与 `tls-auth` 的 HMAC 使用此算法。
 
 ## comp-lzo
 
-数据压缩方式，可选值 `yes`/`no`/`adaptive`。启用后接收 LZO 压缩的数据包，发送时不压缩。
+数据压缩方式。`yes`/`adaptive` 启用，其余任意值（包括 `no`）为关闭。启用后接收 LZO 压缩的数据包，发送时不压缩。
 
 ## udp
 
@@ -164,7 +164,7 @@ UDP 默认开启，无需填写，传输协议由 `proto` 决定。
 
 ## mtu
 
-隧道 MTU，默认 `1500`，取值范围 1280–65495。
+隧道 MTU，默认 `1500`。填写值钳制到 1280–65495。
 
 ## ip-stack
 
@@ -180,10 +180,10 @@ IP 协议栈配置。
 
 ## remote-dns-resolve
 
-启用后目标域名经隧道内的 `dns` 服务器解析，默认关闭。
+启用后目标域名经隧道内的 `dns` 服务器解析，默认关闭。`dns` 为空时不生效。
 
 ## dns
 
 远程解析使用的 DNS 服务器（字符串数组），`remote-dns-resolve: true` 时生效。
 
-接受普通 UDP/TCP 服务器：裸 IP、IP:端口或 `udp://`/`tcp://` 地址。
+接受普通 UDP/TCP 服务器：裸 IP、IP:端口或 `udp://`/`tcp://` 地址。不支持的条目静默跳过，其余条目继续使用。

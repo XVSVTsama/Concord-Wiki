@@ -116,7 +116,8 @@ tuic-server:
 ### tuic-server
 
 
-У `tuic-server` дополнительно есть `enable` и `listen`; остальные поля такие же, как в [TUIC v4](./listeners/tuic-v4.md) / [TUIC v5](./listeners/tuic-v5.md).
+Поля `tuic-server`: `enable`, `listen`, `token`, `users`, `certificate`, `private-key`, `congestion-controller`, `cwnd`, `max-idle-time`, `authentication-timeout`, `alpn`, `max-udp-relay-packet-size`.
+`client-auth-type`, `client-auth-cert`, `bbr-profile` и `mux-option` в их число не входят; при `enable: true` и непустом `ech-key` `tuic-server` пропускается.
 
 Не открывается, если `enable` равен `false` или не указан.
 

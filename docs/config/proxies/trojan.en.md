@@ -53,7 +53,7 @@ Required. The Trojan server password.
 
 ## ss-opts
 
-The Shadowsocks AEAD encryption layer of trojan-go.
+The Shadowsocks encryption layer of trojan-go.
 
 ### ss-opts.enabled
 
@@ -61,7 +61,7 @@ Enables this encryption layer. Disabled by default.
 
 ### ss-opts.method
 
-The encryption method. Possible values: `aes-128-gcm`/`aes-256-gcm`/`chacha20-ietf-poly1305`.
+The encryption method; empty means `aes-128-gcm`. Possible values: `dummy`/`aes-128-gcm`/`aes-256-gcm`/`aes-128-ccm`/`aes-256-ccm`/`chacha20-ietf-poly1305`/`xchacha20-ietf-poly1305`/`rc4-md5`/`aes-128-ctr`/`aes-192-ctr`/`aes-256-ctr`/`aes-128-cfb`/`aes-192-cfb`/`aes-256-cfb`/`chacha20-ietf`/`chacha20`/`xchacha20`. AEAD methods may also be written in the `aead_...` form, e.g. `aead_aes_128_gcm`. Case-insensitive.
 
 ### ss-opts.password
 

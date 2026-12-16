@@ -63,7 +63,7 @@ ech-key: | # ECH key, PEM text or a path inside the home directory
 
 ### certificate / private-key
 
-TLS is enabled only when both `certificate` and `private-key` are set.
+TLS is enabled only when both `certificate` and `private-key` are set; with only one of them, a TCP Listener serves without TLS (the inbound is skipped when `client-auth-type` or `ech-key` is non-empty), while Hysteria2 and TUIC generate no self-signed certificate and the inbound cannot start.
 Paths must be inside the home directory; files are reloaded automatically when they change.
 
 ### client-auth-type / client-auth-cert
@@ -78,7 +78,7 @@ Enabling it requires both `certificate` and `private-key`, and the certificate m
 
 ### Hysteria2 / TUIC
 
-Hysteria2 and TUIC always use TLS; when `certificate` and `private-key` are omitted, a self-signed certificate is generated automatically and kept across reloads.
+Hysteria2 and TUIC always use TLS; when both `certificate` and `private-key` are omitted, a self-signed certificate is generated automatically and kept across reloads.
 
 ## Security Wrappers {#security}
 
@@ -147,7 +147,7 @@ VLESS can also be configured with `xhttp-config`; see [VLESS](./vless.md).
 
 ## mux-option {#mux}
 
-Shadowsocks, VMess, VLESS, Trojan, TUIC, Hysteria2 and ShadowQUIC can be configured with sing-mux: 
+sing-mux on Shadowsocks, VMess, VLESS and Trojan is controlled by `mux-option`:
 
 ```{.yaml linenums="1"}
 mux-option:
@@ -160,5 +160,7 @@ mux-option:
 
 sing-mux connections are accepted even without `mux-option`. With `padding: true`, clients are required to pad.
 
-`brutal` is available only on Linux and Android and requires the kernel to load the tcp-brutal module.
+TUIC, Hysteria2 and ShadowQUIC parse `mux-option` but do not use it: sing-mux connections are rejected, and `padding` and `brutal` have no effect.
+
+`brutal.enabled: true` outside Linux and Android causes the inbound to be skipped (TUIC, Hysteria2 and ShadowQUIC included); on Linux and Android it requires the kernel tcp-brutal module.
 

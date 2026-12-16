@@ -86,7 +86,7 @@ Possible values: `chrome`/`firefox`/`safari`/`ios`/`android`/`edge`/`360`/`qq`/`
 
 The legacy names `chrome_psk`, `chrome_psk_shuffle`, `chrome_padding_psk_shuffle`, `chrome_pq`, and `chrome_pq_psk` are treated as `chrome`, and `randomized` is treated as `random`.
 
-Applies to `vmess`, `vless`, `trojan`, `anytls`, `hysteria`, `hysteria2`, `tuic`, and `gost-relay`, as well as the `shadow-tls`/`jls` plugin handshake of `ss` and `snell`. `naive` always uses the Chrome fingerprint.
+Applies to `vmess`, `vless`, `trojan`, `anytls`, and `gost-relay`, as well as the `shadow-tls`/`jls` plugin handshake of `ss` and `snell`. On QUIC nodes (such as `hysteria`, `hysteria2`, and `tuic`) it is ignored; it only takes effect in TCP TLS handshakes. `naive` always uses the Chrome fingerprint.
 
 ## reality-opts
 
@@ -94,7 +94,7 @@ REALITY configuration. REALITY is enabled when this is set and `public-key` is n
 
 ### reality-opts.public-key
 
-Required. The public key corresponding to the REALITY server private key (32 bytes, base64url-encoded).
+Set inside `reality-opts`: the public key corresponding to the REALITY server private key (32 bytes, base64url-encoded). An empty string silently disables REALITY and connects with plain TLS.
 
 ### reality-opts.short-id
 

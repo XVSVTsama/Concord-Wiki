@@ -86,7 +86,7 @@ proxies:
 
 Старые имена `chrome_psk`, `chrome_psk_shuffle`, `chrome_padding_psk_shuffle`, `chrome_pq` и `chrome_pq_psk` обрабатываются как `chrome`, а `randomized` — как `random`.
 
-Применимо к `vmess`, `vless`, `trojan`, `anytls`, `hysteria`, `hysteria2`, `tuic` и `gost-relay`, а также к рукопожатию плагинов `shadow-tls`/`jls` у `ss` и `snell`. `naive` всегда использует отпечаток Chrome.
+Применимо к `vmess`, `vless`, `trojan`, `anytls` и `gost-relay`, а также к рукопожатию плагинов `shadow-tls`/`jls` у `ss` и `snell`. На узлах QUIC (например, `hysteria`, `hysteria2`, `tuic`) игнорируется; действует только в рукопожатиях TLS поверх TCP. `naive` всегда использует отпечаток Chrome.
 
 ## reality-opts
 
@@ -94,7 +94,7 @@ proxies:
 
 ### reality-opts.public-key
 
-Обязательно. Открытый ключ, соответствующий закрытому ключу сервера REALITY (32 байта, кодировка base64url).
+Указывается внутри `reality-opts`: открытый ключ, соответствующий закрытому ключу сервера REALITY (32 байта, кодировка base64url). Пустая строка молча отключает REALITY, соединение идёт по обычному TLS.
 
 ### reality-opts.short-id
 

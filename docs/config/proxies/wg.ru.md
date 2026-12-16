@@ -27,27 +27,36 @@ proxies:
   # dns: [ 1.1.1.1, 8.8.8.8 ] # действует только при remote-dns-resolve: true
   # при наличии включает AmneziaWG
   # amnezia-wg-option:
-  #   version: 2
-  #   jc: 5                                             # AmneziaWG v1.0+
-  #   jmin: 500                                         # AmneziaWG v1.0+
-  #   jmax: 501                                         # AmneziaWG v1.0+
-  #   s1: 30                                            # AmneziaWG v1.0+
-  #   s2: 40                                            # AmneziaWG v1.0+
-  #   s3: 50                                            # AmneziaWG v1.5+
-  #   s4: 8                                             # AmneziaWG v1.5+
-  #   h1: 123456                                        # AmneziaWG v1.0/v1.5 поддерживают только одно значение; v2+ также поддерживает диапазоны
-  #   h2: 67543                                         # AmneziaWG v1.0/v1.5 поддерживают только одно значение; v2+ также поддерживает диапазоны
-  #   h3: 123123                                        # AmneziaWG v1.0/v1.5 поддерживают только одно значение; v2+ также поддерживает диапазоны
-  #   h4: 32345                                         # AmneziaWG v1.0/v1.5 поддерживают только одно значение; v2+ также поддерживает диапазоны
-  #   i1: <b 0xf6ab3267fa><b 0xf6ab><t><r 10>           # AmneziaWG v1.5+
-  #   i2: <b 0xf6ab3267fa><r 100>                       # AmneziaWG v1.5+
-  #   i3: ""                                            # AmneziaWG v1.5+
-  #   i4: ""                                            # AmneziaWG v1.5+
-  #   i5: ""                                            # AmneziaWG v1.5+
-  #   j1: <b 0xffffffff><c><b 0xf6ab><t><r 10>          # только AmneziaWG v1.5 (удалено в v2+)
-  #   j2: <c><b 0xf6ab><t><wt 1000>                     # только AmneziaWG v1.5 (удалено в v2+)
-  #   j3: <t><b 0xf6ab><c><r 10>                        # только AmneziaWG v1.5 (удалено в v2+)
-  #   itime: 60                                         # только AmneziaWG v1.5 (удалено в v2+)
+  #   version: 3        # 3 — V3, остальное — Legacy; только два варианта
+  #   jc: 5
+  #   jmin: 500
+  #   jmax: 501
+  #   s1: 30
+  #   s2: 40
+  #   s3: 50
+  #   s4: 8
+  #   h1: 123456        # одно значение или диапазон, например 123456-123999
+  #   h2: 67543
+  #   h3: 123123
+  #   h4: 32345
+  #   i1: <b 0xf6ab3267fa><b 0xf6ab><t><r 10>
+  #   i2: <b 0xf6ab3267fa><r 100>
+  #   i3: ""
+  #   i4: ""
+  #   i5: ""
+  #   j1: <b 0xffffffff><c><b 0xf6ab><t><r 10>  # Legacy
+  #   j2: <c><b 0xf6ab><t><wt 1000>             # Legacy
+  #   j3: <t><b 0xf6ab><c><r 10>                # Legacy
+  #   itime: 60                                 # Legacy
+  #   header-protection-key: <base64, 32 байта>  # V3
+  #   content-padding-addition: "0-100"         # V3
+  #   rekey-after-time: "100-120"               # V3
+  #   rekey-timeout: "5-10"                     # V3
+  #   reject-after-time: "170-190"              # V3
+  #   keepalive-timeout: "10-20"                # V3
+  #   max-handshake-attempts: "15-20"           # V3
+  #   random-trailers: true                     # V3
+  #   disable-cookies: true                     # V3
 
 ```
 
@@ -132,7 +141,7 @@ MTU. По умолчанию: `1408`. Диапазон 1280–65495; значе�
 
 ### amnezia-wg-option
 
-Указание этого поля включает обфускацию AmneziaWG. Поля см. в комментариях к примеру выше: `version`, `jc`/`jmin`/`jmax`, `s1`–`s4`, `h1`–`h4`, `i1`–`i5`, `j1`–`j3`, `itime` и др.
+`version: 3` — V3, остальное — Legacy; только два варианта. Поля см. в примере выше: `jc`/`jmin`/`jmax`, `s1`–`s4`, `h1`–`h4` и `i1`–`i5` общие; `j1`–`j3` и `itime` относятся к Legacy и не входят в V3; `header-protection-key`, `content-padding-addition`, `rekey-after-time`, `rekey-timeout`, `reject-after-time`, `keepalive-timeout`, `max-handshake-attempts`, `random-trailers` и `disable-cookies` относятся к V3. Параметры, не меняющие формат на проводе, работают как обычный WireGuard.
 
 ### remote-dns-resolve
 

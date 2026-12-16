@@ -35,7 +35,7 @@ proxies:
   #     - stun.nextcloud.com:3478
   #     - stun.sip.us:3478
   #     - global.stun.twilio.com:3478
-  #   # ниже поддерживаются настройки TLS для server-url (sni, skip-cert-verify, name-cert-verify, fingerprint, certificate, private-key, alpn)
+  #   # ниже поддерживаются настройки TLS для server-url (sni, skip-cert-verify, name-cert-verify, fingerprint, certificate, private-key)
   #   # skip-cert-verify: false
   #   # name-cert-verify: example.com
   #   # ......
@@ -66,7 +66,7 @@ proxies:
 
 ## up/down
 
-Контроль скорости Brutal. Без единицы измерения значение считается в Mbps.
+`down` сообщается серверу как желаемая скорость приёма, `up` — верхний предел локальной скорости отправки Brutal. Brutal включается, когда сервер не отвечает `auto` и `up` не равен нулю, со скоростью, равной меньшей из скорости в ответе сервера и `up` (или `up`, если ответ равен `0` или отсутствует); при ответе сервера `auto` или `up`, равном `0`, используется BBR. Без единицы измерения значение считается в Mbps.
 
 ## obfs
 
@@ -86,7 +86,7 @@ proxies:
 
 ## bbr-profile
 
-Агрессивность BBR: `standard`, `conservative` или `aggressive`. По умолчанию: `standard`. Когда указаны `up`/`down`, используется контроль скорости Brutal.
+Агрессивность BBR: `standard`, `conservative` или `aggressive`. По умолчанию: `standard`. Условия включения Brutal см. в `up`/`down`.
 
 ## cwnd
 
@@ -122,7 +122,11 @@ proxies:
 
 ### TLS в realm-opts
 
-Настройки TLS для `server-url`: `sni`, `skip-cert-verify`, `name-cert-verify`, `fingerprint`, `certificate`, `private-key`, `alpn`. Их значения см. в разделе [Конфигурация TLS](./tls.md).
+Настройки TLS для `server-url`: `sni`, `skip-cert-verify`, `name-cert-verify`, `fingerprint`, `certificate`, `private-key`. Их значения см. в разделе [Конфигурация TLS](./tls.md).
+
+### realm-opts.alpn
+
+Игнорируется; ALPN фиксирован как `http/1.1`.
 
 ## initial-stream-receive-window / max-stream-receive-window
 
@@ -136,4 +140,4 @@ proxies:
 
 Тайм-аут рукопожатия, в секундах. По умолчанию: `0`.
 
-Если поле указано, рукопожатие не зависит от внешнего тайм-аута соединения. Значение `0` означает, что применяется только внешний тайм-аут соединения.
+Одно подключение ждёт не дольше меньшего из этого значения и оставшегося времени внешнего соединения. Значение `0` означает, что применяется только внешний тайм-аут соединения.

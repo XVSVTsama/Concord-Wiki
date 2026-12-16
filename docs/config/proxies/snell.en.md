@@ -84,7 +84,7 @@ Snell obfuscation settings.
 
 ### obfs-opts.mode
 
-The Snell obfuscation mode. Possible values: `http`/`tls`/`shadow-tls`/`jls`. If not set, no obfuscation is used. `http`/`tls` are not available on v6.
+The Snell obfuscation mode. Possible values: `http`/`tls` (`version` 1–5)/`shadow-tls`/`jls`. If not set, no obfuscation is used.
 
 ### obfs-opts.host
 

@@ -75,11 +75,11 @@ UDP 包编码，可选值 `packetaddr`/`packet`（packet-addr 编码）/`xudp`�
 
 ## global-padding
 
-协议参数，启用后随机填充流量，默认关闭。
+协议参数，启用后随机填充流量，默认关闭。仅 AEAD（`cipher: auto`/`aes-128-gcm`/`chacha20-poly1305`）时生效，`none`/`zero`/`aes-128-cfb` 时忽略。
 
 ## authenticated-length
 
-协议参数，启用长度块加密，默认关闭。
+协议参数，启用长度块加密，默认关闭。仅 AEAD（`cipher: auto`/`aes-128-gcm`/`chacha20-poly1305`）时生效，`none`/`zero`/`aes-128-cfb` 时忽略。
 
 ## network
 

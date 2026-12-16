@@ -76,18 +76,18 @@ The vless encryption client configuration:
 
 `encryption: "mlkem768x25519plus.native/xorpub/random.1rtt/0rtt.(padding len).(padding gap).(X25519 Password).(ML-KEM-768 Client)..."`
 
-(The XTLS Vision of native/xorpub can Splice. `1rtt` uses only the 1-RTT full handshake; `0rtt` reuses the ticket for 0-RTT when the number of seconds in the ticket issued by the server is non-zero and it has not expired, and otherwise still performs the 1-RTT full handshake.)
+(`1rtt` uses only the 1-RTT full handshake; `0rtt` reuses the ticket for 0-RTT when the number of seconds in the ticket issued by the server is non-zero and it has not expired, and otherwise still performs the 1-RTT full handshake.)
 
 
 Padding is optional and applies only to the 1-RTT full handshake; it is not sent on 0-RTT reuse, and serves to eliminate the length characteristics of the handshake. The default value on both ends is "100-111-1111.75-0-111.50-0-3333":
 
-* After the 1-RTT client/server hello, appends random padding of 111 to 1111 bytes with 100% probability
+* After the 1-RTT client/server hello, appends random padding of 111 to 1110 bytes with 100% probability
 
-* Waits a random 0 to 111 milliseconds with 75% probability ("probability-from-to")
+* Waits a random 0 to 110 milliseconds with 76/100 probability ("probability-from-to")
 
-* Again sends random padding of 0 to 3333 bytes with 50% probability (if 0, no Write() is performed)
+* Again sends random padding of 0 to 3332 bytes with 51/100 probability (if 0, nothing is sent)
 
-* The server and client can set different padding parameters, chained without limit in len, gap order; the first padding must have 100% probability and at least 35 bytes
+* The server and client can set different padding parameters, chained alternating len and gap; the upper bounds of the len segments sum to at most 65553, and the first segment must have 100% probability with both ends at least 35 bytes
 
 ## network
 

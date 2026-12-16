@@ -73,7 +73,7 @@ listeners:
 
 ### quic-versions
 
-QUIC 版本列表，填写 `v1`，也可填写 `[v1, v2]`。
+服务端只提供 QUIC v1。`quic-versions` 可填 `v1` 或 `[v1, v2]`；QUIC v2 流量转发到 `jls-upstream`。仅 `[v2]` 不被接受。
 
 ### congestion-controller
 
@@ -88,7 +88,7 @@ Brutal 带宽协商。
 
 ### ignore-client-bandwidth
 
-启用后忽略客户端申报的带宽，使用 `down` 或自动配置，默认 `false`。
+`down` 只参与门控，不决定 Brutal 速率，默认 `false`。客户端申报接收速率为 `rx` 时：`down` 非零、`ignore-client-bandwidth: true` 且 `rx` 为 `0` 时不返回 Brutal 协商响应；`down` 为 `0` 且 `ignore-client-bandwidth: true`、或 `rx` 为 `0` 时使用 BBR；其余情况 Brutal 速率为 `min(rx, up)`，`up` 为 `0` 时为 `rx`。
 
 ### cwnd / bbr-profile
 

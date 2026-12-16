@@ -35,7 +35,7 @@ proxies:
   #     - stun.nextcloud.com:3478
   #     - stun.sip.us:3478
   #     - global.stun.twilio.com:3478
-  #   # TLS settings for server-url are supported below (sni, skip-cert-verify, name-cert-verify, fingerprint, certificate, private-key, alpn)
+  #   # TLS settings for server-url are supported below (sni, skip-cert-verify, name-cert-verify, fingerprint, certificate, private-key)
   #   # skip-cert-verify: false
   #   # name-cert-verify: example.com
   #   # ......
@@ -66,7 +66,7 @@ Authentication password.
 
 ## up/down
 
-Brutal rate control. Without a unit, the value is in Mbps.
+`down` is advertised to the server as the desired receive rate; `up` caps the local Brutal upload rate. Brutal is enabled when the server does not reply `auto` and `up` is non-zero, at the smaller of the server's reply rate and `up` (or `up` when the reply is `0` or absent); a server reply of `auto`, or `up` of `0`, leaves BBR in use. Without a unit, the value is in Mbps.
 
 ## obfs
 
@@ -86,7 +86,7 @@ Maximum on-wire packet size, in bytes. Set only for `gecko`.
 
 ## bbr-profile
 
-BBR aggressiveness: `standard`, `conservative`, or `aggressive`. Default: `standard`. When `up`/`down` are set, Brutal rate control is used.
+BBR aggressiveness: `standard`, `conservative`, or `aggressive`. Default: `standard`. See `up`/`down` for when Brutal is enabled.
 
 ## cwnd
 
@@ -122,7 +122,11 @@ List of STUN servers (array of strings), e.g. `stun.nextcloud.com:3478`.
 
 ### realm-opts TLS
 
-TLS settings for `server-url`: `sni`, `skip-cert-verify`, `name-cert-verify`, `fingerprint`, `certificate`, `private-key`, `alpn`. See [TLS configuration](./tls.md) for their meanings.
+TLS settings for `server-url`: `sni`, `skip-cert-verify`, `name-cert-verify`, `fingerprint`, `certificate`, `private-key`. See [TLS configuration](./tls.md) for their meanings.
+
+### realm-opts.alpn
+
+Ignored; the ALPN is fixed to `http/1.1`.
 
 ## initial-stream-receive-window / max-stream-receive-window
 
@@ -136,4 +140,4 @@ Initial and maximum values of the connection-level receive window, in bytes. The
 
 Handshake timeout, in seconds. Default: `0`.
 
-When set, the handshake is not affected by the outer connection timeout. `0` means only the outer connection timeout applies.
+A single dial waits at most the smaller of this value and the outer connection's remaining time. `0` means only the outer connection timeout applies.

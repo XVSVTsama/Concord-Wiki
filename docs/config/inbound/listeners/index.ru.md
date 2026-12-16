@@ -63,7 +63,7 @@ ech-key: | # ключ ECH, PEM-текст или путь внутри дома�
 
 ### certificate / private-key
 
-TLS включается, только если указаны и `certificate`, и `private-key`.
+TLS включается, только если указаны и `certificate`, и `private-key`; если указано только одно из них, TCP Listener работает без TLS (при непустом `client-auth-type` или `ech-key` входящее подключение пропускается), а Hysteria2 и TUIC не генерируют самоподписанный сертификат, и входящее подключение не запускается.
 Пути должны находиться внутри домашнего каталога; при изменении файлов они перезагружаются автоматически.
 
 ### client-auth-type / client-auth-cert
@@ -78,7 +78,7 @@ TLS включается, только если указаны и `certificate`,
 
 ### Hysteria2 / TUIC
 
-Hysteria2 и TUIC всегда используют TLS; если `certificate` и `private-key` не указаны, самоподписанный сертификат генерируется автоматически и сохраняется при перезагрузках.
+Hysteria2 и TUIC всегда используют TLS; если не указаны ни `certificate`, ни `private-key`, самоподписанный сертификат генерируется автоматически и сохраняется при перезагрузках.
 
 ## Защитные обёртки {#security}
 
@@ -147,7 +147,7 @@ jls-config:
 
 ## mux-option {#mux}
 
-Для Shadowsocks, VMess, VLESS, Trojan, TUIC, Hysteria2 и ShadowQUIC можно настроить sing-mux: 
+sing-mux в Shadowsocks, VMess, VLESS и Trojan управляется через `mux-option`:
 
 ```{.yaml linenums="1"}
 mux-option:
@@ -160,5 +160,7 @@ mux-option:
 
 Соединения sing-mux принимаются и без `mux-option`. При `padding: true` от клиентов требуется заполнение.
 
-`brutal` доступен только в Linux и Android и требует загрузки модуля tcp-brutal в ядро.
+TUIC, Hysteria2 и ShadowQUIC разбирают `mux-option`, но не используют его: соединения sing-mux отклоняются, `padding` и `brutal` не действуют.
+
+`brutal.enabled: true` вне Linux и Android приводит к пропуску входящего подключения (включая TUIC, Hysteria2 и ShadowQUIC); в Linux и Android требуется модуль ядра tcp-brutal.
 

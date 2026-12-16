@@ -90,27 +90,27 @@ The following names can be used as rule targets without being defined; see [buil
 
 When `PASS` matches, the current rule is skipped and matching continues downward; matching inside a sub-rule exits the sub-rule. When `PASS-RULE` matches inside a sub-rule, only the current rule is skipped and matching continues with the following rules in the sub-rule; when it matches in the main rules, it is treated as `REJECT`.
 
-REJECT variants reject the connection as `REJECT`, keeping their own names in the chain. `REJECT-DROP` is not one of those variants: the connection hangs silently for 60 seconds before ending, likewise keeping its name in the chain.
+REJECT variants reject the connection as `REJECT`, keeping their own names in the chain; the answers below are given only when MITM routes request by request, and an ordinary connection gets EOF at once. `REJECT-DROP` is not one of those variants: an ordinary TCP connection hangs silently for 60 seconds before ending, MITM request-by-request routing drops it at once, and it likewise keeps its name in the chain.
 
 #### REJECT / REJECT-NO-DROP
 
-`REJECT` and `REJECT-NO-DROP` answer with a 404 empty response.
+Under MITM request-by-request routing, `REJECT` and `REJECT-NO-DROP` answer with a 404 empty response.
 
 #### REJECT-TINYGIF / REJECT-IMG
 
-`REJECT-TINYGIF` / `REJECT-IMG` answer with a GIF.
+Under MITM request-by-request routing, `REJECT-TINYGIF` / `REJECT-IMG` answer with a GIF.
 
 #### REJECT-DICT / REJECT-ARRAY
 
-`REJECT-DICT` answers `{}`, `REJECT-ARRAY` answers `[]`.
+Under MITM request-by-request routing, `REJECT-DICT` answers `{}`, `REJECT-ARRAY` answers `[]`.
 
 #### REJECT-200 / REJECT-VIDEO
 
-`REJECT-200` / `REJECT-VIDEO` answer with a 200 empty response.
+Under MITM request-by-request routing, `REJECT-200` / `REJECT-VIDEO` answer with a 200 empty response.
 
 #### REJECT-DROP
 
-`REJECT-DROP` does not answer..
+`REJECT-DROP` does not answer: an ordinary TCP connection hangs silently for 60 seconds, and MITM request-by-request routing drops it at once.
 
 ## Additional parameters
 
@@ -138,4 +138,4 @@ Besides the target domain, it also matches the name used for dialing and the sni
 
 ### requires-resolve
 
-Used only on `SCRIPT` rules; see the `SCRIPT` section above.
+Used only on `SCRIPT` rules; see [SCRIPT](./http-logic.md#script).

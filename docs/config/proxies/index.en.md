@@ -177,19 +177,19 @@ UDP is enabled by default for `direct`, `hysteria`, `hysteria2`, `tuic`, `shadow
 
 ## interface-name
 
-Specifies the outbound interface the node is bound to; connections are initiated from this interface.
+Specifies the outbound interface the node is bound to; connections are initiated from this interface. Effective on Linux, Android, macOS, iOS and Windows, and bound only for global unicast destinations.
 
 ## routing-mark
 
-The routing mark attached when the node initiates a connection.
+The routing mark attached when the node initiates a connection. Effective on Linux and Android only and ignored elsewhere; set only for global unicast destinations.
 
 ## tfo
 
-Enables TCP Fast Open. Applies to TCP connections only; disabled by default.
+Enables TCP Fast Open, effective on Linux, Android, macOS and iOS and not on Windows. Applies to TCP connections only; disabled by default.
 
 ## mptcp
 
-Enables Multipath TCP. Applies to TCP connections only; disabled by default.
+Enables Multipath TCP, effective on Linux only (not Android); elsewhere plain TCP is used. Applies to TCP connections only; disabled by default.
 
 ## dialer-proxy
 
@@ -197,7 +197,7 @@ Specifies that the current node establishes its network connection through `dial
 
 ## smux
 
-sing-mux multiplexing, limited to protocols that use TCP transport.
+sing-mux multiplexing. Every outbound type except `rematch` can be wrapped by `smux`; the underlying connections are opened over that outbound's TCP connection.
 
 ### smux.enabled
 
@@ -209,25 +209,19 @@ The multiplexing protocol. Possible values: `smux`/`yamux`/`h2mux`. Default: `h2
 
 ### smux.max-connections
 
-The maximum number of underlying connections.
-
-Conflicts with `max-streams`; choose one of the two.
+The maximum number of underlying connections. When non-zero, this cap together with `min-streams` decides whether a new connection is opened, and `max-streams` does not take part.
 
 ### smux.min-streams
 
-The minimum number of multiplexed streams in a connection before a new connection is opened.
-
-Conflicts with `max-streams`.
+The minimum number of multiplexed streams in a connection before a new connection is opened. When both `max-connections` and `max-streams` are `0`, `min-streams` serves as the per-connection stream cap; when all three are `0`, the cap is `8`.
 
 ### smux.max-streams
 
-The maximum number of multiplexed streams in a connection before a new connection is opened.
-
-Conflicts with `max-connections` and `min-streams`.
+The per-connection stream cap. It does not take part when `max-connections` is non-zero; when `max-connections` is `0`, it takes precedence over `min-streams`.
 
 ### smux.statistic
 
-Shows the underlying connections in the dashboard, making them easy to interrupt. Disabled by default.
+Parsed only; it changes neither connection nor statistics behavior. Disabled by default.
 
 ### smux.only-tcp
 

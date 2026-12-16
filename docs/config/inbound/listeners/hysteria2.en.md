@@ -59,11 +59,11 @@ The username takes no part in authentication; it is only used for [inbound rule]
 
 ### up / down
 
-Rate settings; bare numbers are in Mbps, and forms such as `100 Mbps` or `10 MBps` are also accepted.
+Rate settings; bare numbers are in Mbps, and forms such as `100 Mbps` or `10 MBps` are also accepted. `up` is the server's send rate and `down` its receive rate.
 
 ### ignore-client-bandwidth
 
-When enabled, ignore the bandwidth set by the client and use the conventional congestion control algorithm (BBR); default `false`.
+Default `false`. With the client's declared receive rate as `rx`: when `down` is non-zero, `ignore-client-bandwidth: true` and `rx` is `0`, no successful authentication response is returned; when `down` is `0` with `ignore-client-bandwidth: true`, BBR is used; otherwise a non-zero `rx` gives a Brutal rate of `min(rx, up)` (or `rx` when `up` is `0`), and `rx` of `0` gives BBR.
 
 ### obfs / obfs-password
 
@@ -112,4 +112,4 @@ UDP MTU; `0` uses the default `1197`.
 
 ### initial-stream-receive-window / max-stream-receive-window / initial-connection-receive-window / max-connection-receive-window
 
-Stream and connection receive window sizes in bytes; `0` uses the internal defaults.
+The stream and connection receive windows are fixed and do not grow with the connection: each is the larger of `initial-*-receive-window` and `max-*-receive-window`, with `0` counting as the internal default (stream `8 MiB`, connection `20 MiB`), in bytes.

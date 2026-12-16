@@ -29,6 +29,14 @@ proxies:
 - name: "mark-streaming"
   type: rematch
   target-rematch-name: "streaming"
+- name: "ss1"
+  type: socks5
+  server: server1
+  port: 1080
+- name: "ss2"
+  type: socks5
+  server: server2
+  port: 1080
 
 proxy-groups:
 - name: "Streaming"
@@ -52,6 +60,14 @@ proxies:
 - name: "use-ai-rules"
   type: rematch
   target-sub-rule: "ai-rules"
+- name: "ss1"
+  type: socks5
+  server: server1
+  port: 1080
+- name: "ss2"
+  type: socks5
+  server: server2
+  port: 1080
 
 proxy-groups:
 - name: "AI"

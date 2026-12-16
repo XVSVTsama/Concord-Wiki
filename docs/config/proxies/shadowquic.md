@@ -32,11 +32,11 @@ proxies:
 
 ## username
 
-必须，认证用户名。
+认证用户名，可空。
 
 ## password
 
-必须，认证密码。
+认证密码，可空。
 
 ## sni
 
@@ -64,19 +64,19 @@ QUIC 版本列表（字符串数组），可选值含 `v1`，默认 `[v1]`。列
 
 ## up
 
-客户端上传速度。填写后协商 Brutal 速率控制，对端未协商成功时回退到 `congestion-controller`。
+客户端上传速度。与 `down` 同时填写时协商 Brutal 速率控制，实际速率不超过服务端回告的接收速率；协商回应要求自动速率时回退到 BBR。
 
 ## down
 
-客户端请求的下载速度，受服务端 `up` 限制。填写后协商 Brutal 速率控制，对端未协商成功时回退到 `congestion-controller`。
+客户端请求的下载速度，作为接收速率请求发送给服务端，服务端发送速率不超过其 `up`。只填 `down` 时本端发送不进入 Brutal，回退到 BBR。
 
 ## cwnd
 
-初始拥塞窗口大小，默认 `32`。
+BBR 初始拥塞窗口大小（以数据包计），默认 `32`。仅用于 BBR 系（`bbr`/`bbr_meta_v1`/`bbr_meta_v2` 及 Brutal 回退的 BBR）。
 
 ## bbr-profile
 
-BBR 激进程度，可选值 `standard`/`conservative`/`aggressive`。仅拥塞控制算法为 `bbr` 时有效。
+BBR 激进程度，可选值 `standard`/`conservative`/`aggressive`。拥塞控制为 BBR 系（`bbr`/`bbr_meta_v1`/`bbr_meta_v2`）或 Brutal 回退到 BBR 时生效。
 
 ## max-datagram-frame-size
 

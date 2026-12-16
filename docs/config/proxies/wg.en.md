@@ -27,27 +27,36 @@ proxies:
   # dns: [ 1.1.1.1, 8.8.8.8 ] # effective only when remote-dns-resolve is true
   # enables AmneziaWG when present
   # amnezia-wg-option:
-  #   version: 2
-  #   jc: 5                                             # AmneziaWG v1.0+
-  #   jmin: 500                                         # AmneziaWG v1.0+
-  #   jmax: 501                                         # AmneziaWG v1.0+
-  #   s1: 30                                            # AmneziaWG v1.0+
-  #   s2: 40                                            # AmneziaWG v1.0+
-  #   s3: 50                                            # AmneziaWG v1.5+
-  #   s4: 8                                             # AmneziaWG v1.5+
-  #   h1: 123456                                        # AmneziaWG v1.0/v1.5 support a single value only; v2+ also supports ranges
-  #   h2: 67543                                         # AmneziaWG v1.0/v1.5 support a single value only; v2+ also supports ranges
-  #   h3: 123123                                        # AmneziaWG v1.0/v1.5 support a single value only; v2+ also supports ranges
-  #   h4: 32345                                         # AmneziaWG v1.0/v1.5 support a single value only; v2+ also supports ranges
-  #   i1: <b 0xf6ab3267fa><b 0xf6ab><t><r 10>           # AmneziaWG v1.5+
-  #   i2: <b 0xf6ab3267fa><r 100>                       # AmneziaWG v1.5+
-  #   i3: ""                                            # AmneziaWG v1.5+
-  #   i4: ""                                            # AmneziaWG v1.5+
-  #   i5: ""                                            # AmneziaWG v1.5+
-  #   j1: <b 0xffffffff><c><b 0xf6ab><t><r 10>          # AmneziaWG v1.5 only (removed in v2+)
-  #   j2: <c><b 0xf6ab><t><wt 1000>                     # AmneziaWG v1.5 only (removed in v2+)
-  #   j3: <t><b 0xf6ab><c><r 10>                        # AmneziaWG v1.5 only (removed in v2+)
-  #   itime: 60                                         # AmneziaWG v1.5 only (removed in v2+)
+  #   version: 3        # 3 is V3, anything else is Legacy; two flavours only
+  #   jc: 5
+  #   jmin: 500
+  #   jmax: 501
+  #   s1: 30
+  #   s2: 40
+  #   s3: 50
+  #   s4: 8
+  #   h1: 123456        # single value or range, e.g. 123456-123999
+  #   h2: 67543
+  #   h3: 123123
+  #   h4: 32345
+  #   i1: <b 0xf6ab3267fa><b 0xf6ab><t><r 10>
+  #   i2: <b 0xf6ab3267fa><r 100>
+  #   i3: ""
+  #   i4: ""
+  #   i5: ""
+  #   j1: <b 0xffffffff><c><b 0xf6ab><t><r 10>  # Legacy
+  #   j2: <c><b 0xf6ab><t><wt 1000>             # Legacy
+  #   j3: <t><b 0xf6ab><c><r 10>                # Legacy
+  #   itime: 60                                 # Legacy
+  #   header-protection-key: <base64, 32 bytes>  # V3
+  #   content-padding-addition: "0-100"         # V3
+  #   rekey-after-time: "100-120"               # V3
+  #   rekey-timeout: "5-10"                     # V3
+  #   reject-after-time: "170-190"              # V3
+  #   keepalive-timeout: "10-20"                # V3
+  #   max-handshake-attempts: "15-20"           # V3
+  #   random-trailers: true                     # V3
+  #   disable-cookies: true                     # V3
 
 ```
 
@@ -132,7 +141,7 @@ Periodically re-resolves the peer's `server` domain and updates the endpoint add
 
 ### amnezia-wg-option
 
-Setting this enables AmneziaWG obfuscation. For the fields, see the comments in the example above: `version`, `jc`/`jmin`/`jmax`, `s1`–`s4`, `h1`–`h4`, `i1`–`i5`, `j1`–`j3`, `itime`, etc.
+`version: 3` is V3 and anything else is Legacy; two flavours only. For the fields, see the example above: `jc`/`jmin`/`jmax`, `s1`–`s4`, `h1`–`h4` and `i1`–`i5` are shared; `j1`–`j3` and `itime` belong to Legacy and are not part of V3; `header-protection-key`, `content-padding-addition`, `rekey-after-time`, `rekey-timeout`, `reject-after-time`, `keepalive-timeout`, `max-handshake-attempts`, `random-trailers` and `disable-cookies` belong to V3. Options that leave the wire format unchanged run as plain WireGuard.
 
 ### remote-dns-resolve
 

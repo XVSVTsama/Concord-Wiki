@@ -53,7 +53,7 @@ proxies:
 
 ## ss-opts
 
-Слой шифрования Shadowsocks AEAD из trojan-go.
+Слой шифрования Shadowsocks из trojan-go.
 
 ### ss-opts.enabled
 
@@ -61,7 +61,7 @@ proxies:
 
 ### ss-opts.method
 
-Метод шифрования. Возможные значения: `aes-128-gcm`/`aes-256-gcm`/`chacha20-ietf-poly1305`.
+Метод шифрования; пустое значение означает `aes-128-gcm`. Возможные значения: `dummy`/`aes-128-gcm`/`aes-256-gcm`/`aes-128-ccm`/`aes-256-ccm`/`chacha20-ietf-poly1305`/`xchacha20-ietf-poly1305`/`rc4-md5`/`aes-128-ctr`/`aes-192-ctr`/`aes-256-ctr`/`aes-128-cfb`/`aes-192-cfb`/`aes-256-cfb`/`chacha20-ietf`/`chacha20`/`xchacha20`. Методы AEAD можно также писать в форме `aead_...`, например `aead_aes_128_gcm`. Регистр не учитывается.
 
 ### ss-opts.password
 

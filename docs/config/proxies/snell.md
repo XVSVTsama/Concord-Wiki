@@ -84,7 +84,7 @@ Snell 混淆设置。
 
 ### obfs-opts.mode
 
-Snell 混淆模式，可选值 `http`/`tls`/`shadow-tls`/`jls`，不填则无混淆。
+Snell 混淆模式，可选值 `http`/`tls`（`version` 1–5）/`shadow-tls`/`jls`，不填则无混淆。
 
 ### obfs-opts.host
 

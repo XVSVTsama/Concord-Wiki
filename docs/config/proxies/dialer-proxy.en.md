@@ -56,7 +56,7 @@ Here, put the subscription URL in provider1 and the node set up on your own VPS 
 
 ```{.yaml linenums="1"}
 proxies:
-- { name: "socks1", type: "socks5" }
+- { name: "socks1", type: "socks5", server: server, port: 1080 }
 
 proxy-providers:
   provider1:
@@ -87,8 +87,8 @@ To form a two-hop chain of "first via select1, then via select2", define the sec
 
 ```{.yaml linenums="1"}
 proxies:
-  - { name: "proxy1", type: "socks5" }
-  - { name: "proxy2", type: "socks5" }
+  - { name: "proxy1", type: "socks5", server: server, port: 1080 }
+  - { name: "proxy2", type: "socks5", server: server, port: 1080 }
 proxy-groups:
   - { name: "select1", type: select, proxies: ["proxy1", "proxy2"] }
   - { name: "select2", type: select, use: ["provider1"] }
@@ -98,11 +98,11 @@ proxy-providers:
     override:
       dialer-proxy: select1
     payload:
-      - { name: "proxy3", type: "socks5" }
-      - { name: "proxy4", type: "socks5" }
+      - { name: "proxy3", type: "socks5", server: server, port: 1080 }
+      - { name: "proxy4", type: "socks5", server: server, port: 1080 }
 rules:
   - MATCH,select2
 ```
 
 !!! note
-    A `hysteria2` node with `realm-opts` enabled cannot also have `dialer-proxy` set; the UDP transport of `mieru` cannot have `dialer-proxy` set.
+    A `hysteria2` node with `realm-opts` enabled cannot also have `dialer-proxy` set.

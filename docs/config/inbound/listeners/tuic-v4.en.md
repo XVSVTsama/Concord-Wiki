@@ -63,4 +63,4 @@ TLS ALPN list; default `h3`.
 
 ### max-udp-relay-packet-size
 
-Maximum UDP relay packet size in bytes; default `1500`.
+Maximum UDP relay packet size in bytes; default `1500`. The datagram frame including protocol overhead is capped at `1400` bytes, and anything beyond counts as `1400`.

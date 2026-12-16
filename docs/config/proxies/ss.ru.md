@@ -39,7 +39,7 @@ proxies:
 
 ### Потоковые шифры
 
-`aes-128-ctr`, `aes-192-ctr`, `aes-256-ctr`, `aes-128-cfb`, `aes-192-cfb`, `aes-256-cfb`, `chacha20-ietf`, `rc4-md5`, `none`
+`aes-128-ctr`, `aes-192-ctr`, `aes-256-ctr`, `aes-128-cfb`, `aes-192-cfb`, `aes-256-cfb`, `chacha20-ietf`, `chacha20`, `xchacha20`, `rc4-md5`, `none`
 
 ## password
 
@@ -83,7 +83,7 @@ proxies:
       # path: "/"
       # headers:
       #   custom: value
-      # mux: true # по умолчанию true, мультиплексирование smux внутри соединения
+      # mux: true # по умолчанию true, мультиплексирование mux.cool внутри соединения
       # v2ray-http-upgrade: false
       # v2ray-http-upgrade-fast-open: false
       # fingerprint: xxxx # отпечаток SHA256 сертификата сервера

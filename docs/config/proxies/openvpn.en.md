@@ -120,7 +120,7 @@ How long without received data before the connection is restarted, in seconds. A
 
 ## peer-info
 
-peer-info key-value pairs passed through to the server, appended after the built-in `IV_VER`/`IV_PROTO`/`IV_CIPHERS`. The server can use peer-info for admission decisions.
+peer-info key-value pairs passed through to the server. `IV_VER` overrides the built-in value; `IV_PROTO`/`IV_CIPHERS` keep their built-in values and same-named entries are filtered out; with `comp-lzo` enabled, `IV_LZO` likewise keeps its built-in value. Remaining keys are appended in name order. The server can use peer-info for admission decisions.
 
 ## tran-window
 
@@ -134,7 +134,7 @@ Handshake timeout. Default: `0` seconds. `0` means only the outer connection tim
 
 ## dev
 
-Virtual network interface type. Default: `tun` (the only value).
+Virtual network interface type: `tun` or empty. Default: `tun`.
 
 ## cipher
 
@@ -152,11 +152,11 @@ Fallback cipher when negotiation fails (corresponding to `--data-ciphers-fallbac
 
 ## auth
 
-Data authentication algorithm: `MD5`, `SHA1`, `SHA256`, `SHA384`, or `SHA512`. Default: `SHA256`. Effective with CBC ciphers.
+Data authentication algorithm: `MD5`, `SHA1`, `SHA256`, `SHA384`, or `SHA512`. Default: `SHA256`. Used by the data channel with CBC ciphers and by the `tls-auth` HMAC.
 
 ## comp-lzo
 
-Data compression method: `yes`, `no`, or `adaptive`. When enabled, LZO-compressed packets are received, but sent packets are not compressed.
+Data compression method. `yes`/`adaptive` enable it; any other value (including `no`) disables it. When enabled, LZO-compressed packets are received, but sent packets are not compressed.
 
 ## udp
 
@@ -164,7 +164,7 @@ UDP is enabled by default and need not be set; the transport protocol is determi
 
 ## mtu
 
-Tunnel MTU. Default: `1500`; range 1280–65495.
+Tunnel MTU. Default: `1500`. A set value is clamped to 1280–65495.
 
 ## ip-stack
 
@@ -180,10 +180,10 @@ The `name` of an outbound proxy or proxy group; when set, the OpenVPN connection
 
 ## remote-dns-resolve
 
-When enabled, target domains are resolved through the `dns` servers inside the tunnel. Disabled by default.
+When enabled, target domains are resolved through the `dns` servers inside the tunnel. Disabled by default. Has no effect when `dns` is empty.
 
 ## dns
 
 DNS servers used for remote resolution (array of strings); effective when `remote-dns-resolve: true`.
 
-Only plain UDP/TCP servers are accepted: a bare IP, IP:port, or a `udp://`/`tcp://` address.
+Only plain UDP/TCP servers are accepted: a bare IP, IP:port, or a `udp://`/`tcp://` address. Unsupported entries are silently skipped; the remaining entries are still used.

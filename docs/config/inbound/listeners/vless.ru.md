@@ -91,10 +91,11 @@ listeners:
 
 ### users
 
-Список пользователей, обязательно.Каждая запись содержит `username`, `uuid` и необязательный `flow` (например, `xtls-rprx-vision`).
+Список пользователей, обязательно. Каждая запись содержит `uuid` и необязательный `flow` (например, `xtls-rprx-vision`); `username` можно опустить.
 Совпавшее имя пользователя можно использовать в правилах `IN-USER`.
 
-Пользователи с `flow: xtls-rprx-vision` используют Vision поверх собственного TLS Listener или `decryption`; запросы без flow также принимаются.
+Пользователи с `flow: xtls-rprx-vision` используют Vision поверх собственного TLS Listener, record layer TLS 1.3 в `reality-config` или `jls-config`, либо поверх `decryption`; запросы без flow также принимаются.
+При настроенном транспорте `ws-path`, `grpc-service-name` или `xhttp-config` Vision действует только поверх `decryption`; поверх `shadow-tls` — также только через `decryption`.
 
 ### decryption
 

@@ -86,11 +86,11 @@ proxies:
 
 旧名称 `chrome_psk`、`chrome_psk_shuffle`、`chrome_padding_psk_shuffle`、`chrome_pq`、`chrome_pq_psk` 按 `chrome` 处理，`randomized` 按 `random` 处理。
 
-适用于 `vmess`、`vless`、`trojan`、`anytls`、`hysteria`、`hysteria2`、`tuic`、`gost-relay`，以及 `ss`、`snell` 的 `shadow-tls`/`jls` 插件握手。`naive` 固定使用 Chrome 指纹。
+适用于 `vmess`、`vless`、`trojan`、`anytls`、`gost-relay`，以及 `ss`、`snell` 的 `shadow-tls`/`jls` 插件握手。QUIC 节点（如 `hysteria`、`hysteria2`、`tuic`）填写时忽略，仅 TCP TLS 握手生效。`naive` 固定使用 Chrome 指纹。
 
 ### reality-opts.public-key
 
-必须，REALITY 服务端私钥对应的公钥（base64url 编码的 32 字节）。
+在 `reality-opts` 内填写，REALITY 服务端私钥对应的公钥（base64url 编码的 32 字节）。填空字符串时 REALITY 静默不启用，按普通 TLS 连接。
 
 ### reality-opts.short-id
 

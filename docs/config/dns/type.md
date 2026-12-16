@@ -1,6 +1,6 @@
 # DNS 类型
 
-`nameserver`、`fallback`、`default-nameserver`、`proxy-server-nameserver`、`direct-nameserver` 及各 policy 的值均可使用以下类型，地址后可用 `#` 附加参数，见[附加参数](./index.md#additional-params)。
+`nameserver`、`fallback`、`default-nameserver`、`proxy-server-nameserver`、`direct-nameserver` 及各 policy 的值均可使用以下类型，地址后可用 `#` 附加参数，见[附加参数](./index.md#additional-params)。`default-nameserver` 例外：每项的主机须为纯 IP，或 `system`/`system://`。
 
 ## UDP
 

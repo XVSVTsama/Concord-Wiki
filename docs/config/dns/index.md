@@ -115,9 +115,9 @@ fake-ip 下的 IPv4 段设置，须为 IPv4 CIDR，默认 `198.18.0.1/16`。
 
 ## fake-ip-range6
 
-fake-ip 下的 IPv6 段设置，须为 IPv6 CIDR，默认空。仅在顶层 `ipv6` 与 `dns.ipv6` 均为 `true` 时分配 IPv6 fake-ip。
+fake-ip 下的 IPv6 段设置，须为 IPv6 CIDR，默认空。顶层 `ipv6: false` 时不读取本项；分配 IPv6 fake-ip 还需 `dns.ipv6: true`。
 
-fake-ip 模式下两者不能同时为空。
+fake-ip 模式下两者不能同时为空，本项被顶层 `ipv6` 开关关掉时按空计。
 
 ## fake-ip-filter
 
@@ -229,7 +229,7 @@ dns:
 
 ### geoip
 
-是否启用 geoip 判断，默认关闭。启用时须同时填写 `geoip-code`。
+是否启用 geoip 判断，默认关闭。启用但 `geoip-code` 为空时只警告并跳过 geoip 判断，其余 `fallback-filter` 条件照常。
 
 ### geoip-code
 
@@ -305,7 +305,7 @@ dns:
 
 ### disable-qtype-\<int\>
 
-丢弃特定类型的回应，例如 `disable-qtype-65=true` 可以屏蔽 HTTPS（TYPE65）类型的 DNS 解析；该类型的查询直接返回空解析，回应中的该类型记录也被移除。
+丢弃特定类型的回应，例如 `disable-qtype-65=true` 可以屏蔽 HTTPS（TYPE65）类型的 DNS 解析；该类型的查询直接返回空解析，回应中的该类型记录也被移除。未知类型号忽略。
 
 ### disable-reuse
 

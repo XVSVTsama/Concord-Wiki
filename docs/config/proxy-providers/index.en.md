@@ -80,7 +80,7 @@ The path must be inside the home directory (specified by the `-d` startup flag) 
 
 ## interval
 
-The periodic update interval when `type: http`, in seconds. `0` or omitted means no periodic updates; if the first load fails, it is retried until it succeeds.
+The periodic update interval when `type: http`, in seconds. `0` or omitted means no periodic updates and no retry if the first load fails; with a positive value, a failed first load is retried until it succeeds.
 
 ## proxy
 
@@ -208,7 +208,7 @@ See [ip-version](../proxies/index.md#ip-version).
 
 Selects nodes whose names match a keyword or regular expression. Multiple regular expressions can be separated with `` ` ``.
 
-Nodes are output grouped in segment order, and each node appears only once.
+Nodes are output grouped in segment order, and each node appears only once; after `override` renames a node, a later segment can match it again by its new name, outputting and renaming it again.
 
 ## exclude-filter
 

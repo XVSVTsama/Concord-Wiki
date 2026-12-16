@@ -59,11 +59,11 @@ TLS 字段见[通用字段](./index.md#tls)。未填写 `certificate` 和 `priva
 
 ### up / down
 
-速率设置，裸数字单位为 Mbps，也可写 `100 Mbps`、`10 MBps` 等。
+速率设置，裸数字单位为 Mbps，也可写 `100 Mbps`、`10 MBps` 等。`up` 为服务端发送速率，`down` 为服务端接收速率。
 
 ### ignore-client-bandwidth
 
-启用后忽略客户端设置的带宽，使用传统拥塞控制算法（BBR），默认 `false`。
+默认 `false`。客户端申报接收速率为 `rx` 时：`down` 非零、`ignore-client-bandwidth: true` 且 `rx` 为 `0` 时不返回认证成功响应；`down` 为 `0` 且 `ignore-client-bandwidth: true` 时使用 BBR；其余 `rx` 非零时 Brutal 速率为 `min(rx, up)`（`up` 为 `0` 时为 `rx`），`rx` 为 `0` 时使用 BBR。
 
 ### obfs / obfs-password
 
@@ -112,4 +112,4 @@ UDP MTU，`0` 表示使用默认值 `1197`。
 
 ### initial-stream-receive-window / max-stream-receive-window / initial-connection-receive-window / max-connection-receive-window
 
-流与连接的接收窗口大小，单位字节，`0` 表示使用内部默认值。
+流与连接的接收窗口为固定值，不随连接增长：取 `initial-*-receive-window` 与 `max-*-receive-window` 中较大者，`0` 按内部默认值计（流 `8 MiB`、连接 `20 MiB`），单位字节。

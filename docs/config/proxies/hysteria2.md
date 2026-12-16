@@ -35,7 +35,7 @@ proxies:
   #     - stun.nextcloud.com:3478
   #     - stun.sip.us:3478
   #     - global.stun.twilio.com:3478
-  #   # 下面支持填写针对server-url的TLS配置(sni, skip-cert-verify, name-cert-verify, fingerprint, certificate, private-key, alpn)
+  #   # 下面支持填写针对server-url的TLS配置(sni, skip-cert-verify, name-cert-verify, fingerprint, certificate, private-key)
   #   # skip-cert-verify： false
   #   # name-cert-verify: example.com
   #   # ......
@@ -66,7 +66,7 @@ proxies:
 
 ## up/down
 
-Brutal 速率控制。不写单位时为 Mbps。
+`down` 作为期望接收速率告知服务端，`up` 为本地 Brutal 上行速率上限。服务端未回复 `auto` 且 `up` 非零时启用 Brutal，实际速率取服务端回复速率与 `up` 的较小者，回复为 `0` 或缺失时取 `up`；服务端回复 `auto` 或 `up` 为 `0` 时使用 BBR。不写单位时为 Mbps。
 
 ## obfs
 
@@ -86,7 +86,7 @@ QUIC 流量混淆器密码。
 
 ## bbr-profile
 
-BBR 激进程度，可选值 `standard`/`conservative`/`aggressive`，默认 `standard`。`up`/`down` 填写后使用 Brutal 速率控制。
+BBR 激进程度，可选值 `standard`/`conservative`/`aggressive`，默认 `standard`。Brutal 启用条件见 `up`/`down`。
 
 ## cwnd
 
@@ -122,7 +122,11 @@ STUN 服务器列表（字符串数组），如 `stun.nextcloud.com:3478`。
 
 ### realm-opts TLS
 
-`server-url` 的 TLS 配置：`sni`、`skip-cert-verify`、`name-cert-verify`、`fingerprint`、`certificate`、`private-key`、`alpn`，含义见 [TLS 配置](./tls.md)。
+`server-url` 的 TLS 配置：`sni`、`skip-cert-verify`、`name-cert-verify`、`fingerprint`、`certificate`、`private-key`，含义见 [TLS 配置](./tls.md)。
+
+### realm-opts.alpn
+
+忽略，ALPN 固定为 `http/1.1`。
 
 ## initial-stream-receive-window / max-stream-receive-window
 
@@ -136,4 +140,4 @@ STUN 服务器列表（字符串数组），如 `stun.nextcloud.com:3478`。
 
 握手超时时间，单位为秒，默认 `0`。
 
-配置后握手不受外层连接超时影响。`0` 表示仅使用外层连接超时。
+单次拨号的等待以本值与外层连接剩余时间的较小者为限。`0` 表示仅使用外层连接超时。

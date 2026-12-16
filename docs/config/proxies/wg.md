@@ -27,27 +27,36 @@ proxies:
   # dns: [ 1.1.1.1, 8.8.8.8 ] # 仅在remote-dns-resolve为true时生效
   # 如果存在则开启AmneziaWG功能
   # amnezia-wg-option:
-  #   version: 2
-  #   jc: 5                                             # AmneziaWG v1.0+
-  #   jmin: 500                                         # AmneziaWG v1.0+
-  #   jmax: 501                                         # AmneziaWG v1.0+
-  #   s1: 30                                            # AmneziaWG v1.0+
-  #   s2: 40                                            # AmneziaWG v1.0+
-  #   s3: 50                                            # AmneziaWG v1.5+
-  #   s4: 8                                             # AmneziaWG v1.5+
-  #   h1: 123456                                        # AmneziaWG v1.0/v1.5 仅支持单个数值；v2+ 还支持范围值
-  #   h2: 67543                                         # AmneziaWG v1.0/v1.5 仅支持单个数值；v2+ 还支持范围值
-  #   h3: 123123                                        # AmneziaWG v1.0/v1.5 仅支持单个数值；v2+ 还支持范围值
-  #   h4: 32345                                         # AmneziaWG v1.0/v1.5 仅支持单个数值；v2+ 还支持范围值
-  #   i1: <b 0xf6ab3267fa><b 0xf6ab><t><r 10>           # AmneziaWG v1.5+
-  #   i2: <b 0xf6ab3267fa><r 100>                       # AmneziaWG v1.5+
-  #   i3: ""                                            # AmneziaWG v1.5+
-  #   i4: ""                                            # AmneziaWG v1.5+
-  #   i5: ""                                            # AmneziaWG v1.5+
-  #   j1: <b 0xffffffff><c><b 0xf6ab><t><r 10>          # 仅 AmneziaWG v1.5 支持（v2+ 已移除）
-  #   j2: <c><b 0xf6ab><t><wt 1000>                     # 仅 AmneziaWG v1.5 支持（v2+ 已移除）
-  #   j3: <t><b 0xf6ab><c><r 10>                        # 仅 AmneziaWG v1.5 支持（v2+ 已移除）
-  #   itime: 60                                         # 仅 AmneziaWG v1.5 支持（v2+ 已移除）
+  #   version: 3        # 3 为 V3，其余为 Legacy，只分两档
+  #   jc: 5
+  #   jmin: 500
+  #   jmax: 501
+  #   s1: 30
+  #   s2: 40
+  #   s3: 50
+  #   s4: 8
+  #   h1: 123456        # 单值或范围，如 123456-123999
+  #   h2: 67543
+  #   h3: 123123
+  #   h4: 32345
+  #   i1: <b 0xf6ab3267fa><b 0xf6ab><t><r 10>
+  #   i2: <b 0xf6ab3267fa><r 100>
+  #   i3: ""
+  #   i4: ""
+  #   i5: ""
+  #   j1: <b 0xffffffff><c><b 0xf6ab><t><r 10>  # Legacy
+  #   j2: <c><b 0xf6ab><t><wt 1000>             # Legacy
+  #   j3: <t><b 0xf6ab><c><r 10>                # Legacy
+  #   itime: 60                                 # Legacy
+  #   header-protection-key: <base64，32 字节>  # V3
+  #   content-padding-addition: "0-100"         # V3
+  #   rekey-after-time: "100-120"               # V3
+  #   rekey-timeout: "5-10"                     # V3
+  #   reject-after-time: "170-190"              # V3
+  #   keepalive-timeout: "10-20"                # V3
+  #   max-handshake-attempts: "15-20"           # V3
+  #   random-trailers: true                     # V3
+  #   disable-cookies: true                     # V3
 
 ```
 
@@ -132,7 +141,7 @@ MTU，默认 `1408`。取值范围 1280–65495，超出时钳制到边界。
 
 ### amnezia-wg-option
 
-填写后启用 AmneziaWG 混淆，字段见上方示例注释：`version`、`jc`/`jmin`/`jmax`、`s1`–`s4`、`h1`–`h4`、`i1`–`i5`、`j1`–`j3`、`itime` 等。
+`version: 3` 为 V3，其余为 Legacy，只分两档。字段见上方示例：`jc`/`jmin`/`jmax`、`s1`–`s4`、`h1`–`h4`、`i1`–`i5` 两档共用；`j1`–`j3`、`itime` 属 Legacy，V3 无此字段；`header-protection-key`、`content-padding-addition`、`rekey-after-time`、`rekey-timeout`、`reject-after-time`、`keepalive-timeout`、`max-handshake-attempts`、`random-trailers`、`disable-cookies` 属 V3。参数不改变线格式时按普通 WireGuard 运行。
 
 ### remote-dns-resolve
 

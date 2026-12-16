@@ -53,7 +53,7 @@ proxies:
 
 ## ss-opts
 
-trojan-go 的 Shadowsocks AEAD 加密层。
+trojan-go 的 Shadowsocks 加密层。
 
 ### ss-opts.enabled
 
@@ -61,7 +61,7 @@ trojan-go 的 Shadowsocks AEAD 加密层。
 
 ### ss-opts.method
 
-加密方法，可选值 `aes-128-gcm`/`aes-256-gcm`/`chacha20-ietf-poly1305`。
+加密方法，空时为 `aes-128-gcm`。可选值 `dummy`/`aes-128-gcm`/`aes-256-gcm`/`aes-128-ccm`/`aes-256-ccm`/`chacha20-ietf-poly1305`/`xchacha20-ietf-poly1305`/`rc4-md5`/`aes-128-ctr`/`aes-192-ctr`/`aes-256-ctr`/`aes-128-cfb`/`aes-192-cfb`/`aes-256-cfb`/`chacha20-ietf`/`chacha20`/`xchacha20`；AEAD 方法也可写 `aead_aes_128_gcm` 等 `aead_...` 形式。不区分大小写。
 
 ### ss-opts.password
 

@@ -91,10 +91,11 @@ When `allow-insecure` is not `true`, at least one of `certificate` with `private
 
 ### users
 
-User list, required.Each entry has `username`, `uuid` and an optional `flow` (such as `xtls-rprx-vision`).
+User list, required. Each entry has `uuid` and an optional `flow` (such as `xtls-rprx-vision`); `username` may be omitted.
 The matched username can be used in `IN-USER` rules.
 
-Users with `flow: xtls-rprx-vision` use Vision on top of the Listener's own TLS or `decryption`; requests without flow are also accepted.
+Users with `flow: xtls-rprx-vision` use Vision on top of the Listener's own TLS, the TLS 1.3 record layer of `reality-config` or `jls-config`, or `decryption`; requests without flow are also accepted.
+With a `ws-path`, `grpc-service-name` or `xhttp-config` transport configured, Vision holds only on top of `decryption`; on top of `shadow-tls` likewise only through `decryption`.
 
 ### decryption
 

@@ -9,7 +9,7 @@ proxies:
   server: server.com
   port: 443
   # ports: 1000,2000-3000,4000 # 端口跳跃范围，与 port 至少填一项
-  # hop-interval: 30
+  # hop-interval: 10
   auth-str: yourpassword
   # auth: base64-token
   # obfs: obfs_str
@@ -42,11 +42,11 @@ proxies:
 
 `port` 为整数端口，`ports` 为端口跳跃范围字符串，如 `1000,2000-3000,4000`。两者至少填写一项。
 
-填写 `ports` 后按间隔在范围内跳跃端口。`protocol: wechat-video` 时不跳跃。
+填写 `ports` 后按间隔在范围内跳跃端口。`protocol: wechat-video` 时 `ports` 忽略，只填 `ports` 而无 `port` 时无可用端口。
 
 ## hop-interval
 
-端口跳跃间隔，默认 `30` 秒。
+端口跳跃间隔，默认 `10` 秒。
 
 ## auth-str
 
@@ -78,13 +78,9 @@ base64 编码的认证令牌；填写后优先于 `auth-str`。
 
 填写非零值后覆盖 `up`/`down` 对应方向的带宽，单位为 Mbps。不填或为 `0` 时使用 `up`/`down`。
 
-## recv-window-conn
+## recv-window-conn / recv-window
 
-单条流的接收窗口，`0` 或不填时使用默认值，单位为字节。
-
-## recv-window
-
-连接级接收窗口，`0` 或不填时使用默认值，单位为字节。
+`recv-window-conn` 为单条流的接收窗口，`recv-window` 为连接级接收窗口，单位为字节。组合语义：`recv-window` 为 `0` 或不填时两者都用默认值（单流 `15728640`、连接 `67108864`），单填 `recv-window-conn` 无效；只填 `recv-window` 时单流窗口为 `6291456`；两者都填时各按填写值。
 
 ## disable-mtu-discovery
 

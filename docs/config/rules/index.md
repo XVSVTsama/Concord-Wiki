@@ -90,27 +90,27 @@ rules:
 
 `PASS` 命中后跳过本条规则，继续向下匹配；在子规则中命中则跳出子规则。`PASS-RULE` 在子规则中命中时只跳过本条，继续匹配子规则内的后续规则；在主规则中命中时按 `REJECT` 处理。
 
-REJECT 变体按 `REJECT` 拒绝连接，链中保留各自名称。`REJECT-DROP` 不属于上述变体，连接静默挂起 60 秒后才结束，链中同样保留其名称。
+REJECT 变体按 `REJECT` 拒绝连接，链中保留各自名称；下述应答只在 MITM 逐请求路由时给出，普通连接直接 EOF。`REJECT-DROP` 不属于上述变体：普通 TCP 连接静默挂起 60 秒后才结束，MITM 逐请求路由时直接 Drop，链中同样保留其名称。
 
 #### REJECT / REJECT-NO-DROP
 
-`REJECT` 与 `REJECT-NO-DROP` 回答 404 空响应。
+MITM 逐请求路由时，`REJECT` 与 `REJECT-NO-DROP` 回答 404 空响应。
 
 #### REJECT-TINYGIF / REJECT-IMG
 
-`REJECT-TINYGIF` / `REJECT-IMG` 回答一张 GIF。
+MITM 逐请求路由时，`REJECT-TINYGIF` / `REJECT-IMG` 回答一张 GIF。
 
 #### REJECT-DICT / REJECT-ARRAY
 
-`REJECT-DICT` 回答 `{}`，`REJECT-ARRAY` 回答 `[]`。
+MITM 逐请求路由时，`REJECT-DICT` 回答 `{}`，`REJECT-ARRAY` 回答 `[]`。
 
 #### REJECT-200 / REJECT-VIDEO
 
-`REJECT-200` / `REJECT-VIDEO` 回答 200 空响应。
+MITM 逐请求路由时，`REJECT-200` / `REJECT-VIDEO` 回答 200 空响应。
 
 #### REJECT-DROP
 
-`REJECT-DROP` 不作回答。
+`REJECT-DROP` 不作回答：普通 TCP 连接静默挂起 60 秒，MITM 逐请求路由时直接 Drop。
 
 ## 附加参数
 
@@ -138,4 +138,4 @@ REJECT 变体按 `REJECT` 拒绝连接，链中保留各自名称。`REJECT-DROP
 
 ### requires-resolve
 
-适用于 `SCRIPT` 规则，见上文 `SCRIPT` 一节。
+适用于 `SCRIPT` 规则，见 [SCRIPT](./http-logic.md#script)。

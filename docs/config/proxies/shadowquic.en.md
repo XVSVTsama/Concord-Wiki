@@ -32,11 +32,11 @@ proxies:
 
 ## username
 
-Required. Authentication username.
+Authentication username; may be empty.
 
 ## password
 
-Required. Authentication password.
+Authentication password; may be empty.
 
 ## sni
 
@@ -64,19 +64,19 @@ Congestion control algorithm: `cubic`, `new_reno`, `bbr`, `bbr_meta_v1`, or `bbr
 
 ## up
 
-Client upload speed. When set, Brutal rate control is negotiated; if negotiation with the peer fails, it falls back to `congestion-controller`.
+Client upload speed. When set together with `down`, Brutal rate control is negotiated, capped at the receive rate reported by the server; a negotiation reply asking for automatic rate falls back to BBR.
 
 ## down
 
-Download speed requested by the client, limited by the server's `up`. When set, Brutal rate control is negotiated; if negotiation with the peer fails, it falls back to `congestion-controller`.
+Download speed requested by the client, sent to the server as a receive-rate request; the server's send rate does not exceed its `up`. With only `down` set, this side's sending does not enter Brutal and falls back to BBR.
 
 ## cwnd
 
-Initial congestion window size. Default: `32`.
+Initial BBR congestion window size (in packets). Default: `32`. Used only by the BBR family (`bbr`/`bbr_meta_v1`/`bbr_meta_v2` and the BBR that Brutal falls back to).
 
 ## bbr-profile
 
-BBR aggressiveness: `standard`, `conservative`, or `aggressive`. Effective only when the congestion control algorithm is `bbr`.
+BBR aggressiveness: `standard`, `conservative`, or `aggressive`. Effective when congestion control is a BBR variant (`bbr`/`bbr_meta_v1`/`bbr_meta_v2`) or Brutal falls back to BBR.
 
 ## max-datagram-frame-size
 

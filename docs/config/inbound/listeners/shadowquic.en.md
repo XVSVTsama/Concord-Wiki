@@ -73,7 +73,7 @@ ALPN list; default `h3`.
 
 ### quic-versions
 
-QUIC version list; fill in `v1`, or `[v1, v2]` (only v1 is served).
+The server serves QUIC v1 only. `quic-versions` takes `v1` or `[v1, v2]`; QUIC v2 traffic is forwarded to `jls-upstream`. `[v2]` alone is not accepted.
 
 ### congestion-controller
 
@@ -88,7 +88,7 @@ Bare numbers are in Mbps; forms such as `100 Mbps` are also accepted.
 
 ### ignore-client-bandwidth
 
-When enabled, ignore the bandwidth declared by the client and use `down` or automatic configuration; default `false`.
+`down` only gates the negotiation and does not set the Brutal rate; default `false`. With the client's declared receive rate as `rx`: when `down` is non-zero, `ignore-client-bandwidth: true` and `rx` is `0`, no Brutal negotiation response is returned; when `down` is `0` with `ignore-client-bandwidth: true`, or `rx` is `0`, BBR is used; otherwise the Brutal rate is `min(rx, up)`, or `rx` when `up` is `0`.
 
 ### cwnd / bbr-profile
 

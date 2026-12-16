@@ -1,6 +1,6 @@
 # Mixed
 
-混合入站，同一端口同时支持 HTTP(S) 和 SOCKS5 协议。
+混合入站，同一端口同时支持 HTTP 转发、HTTPS 的 CONNECT 隧道与 SOCKS5 协议。
 可以使用任何支持 HTTP 或 SOCKS 代理的程序连接到这个端口。
 
 ```{.yaml linenums="1"}

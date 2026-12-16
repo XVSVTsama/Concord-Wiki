@@ -1,6 +1,6 @@
 # DNS Types
 
-The values of `nameserver`, `fallback`, `default-nameserver`, `proxy-server-nameserver`, `direct-nameserver`, and each policy can all use the types below. Parameters can be appended after the address with `#`; see [additional parameters](./index.md#additional-params).
+The values of `nameserver`, `fallback`, `default-nameserver`, `proxy-server-nameserver`, `direct-nameserver`, and each policy can all use the types below. Parameters can be appended after the address with `#`; see [additional parameters](./index.md#additional-params). `default-nameserver` is the exception: each entry's host must be a pure IP, or `system`/`system://`.
 
 ## UDP
 

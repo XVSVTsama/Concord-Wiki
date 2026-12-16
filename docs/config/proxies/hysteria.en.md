@@ -9,7 +9,7 @@ proxies:
   server: server.com
   port: 443
   # ports: 1000,2000-3000,4000 # port hopping range; at least one of this and port must be set
-  # hop-interval: 30
+  # hop-interval: 10
   auth-str: yourpassword
   # auth: base64-token
   # obfs: obfs_str
@@ -42,11 +42,11 @@ proxies:
 
 `port` is an integer port; `ports` is a port hopping range string, e.g. `1000,2000-3000,4000`. At least one of the two must be set.
 
-When `ports` is set, the port hops within the range at the given interval. No hopping occurs with `protocol: wechat-video`.
+When `ports` is set, the port hops within the range at the given interval. With `protocol: wechat-video`, `ports` is ignored, and setting only `ports` without `port` leaves no usable port.
 
 ## hop-interval
 
-Port hopping interval. Default: `30` seconds.
+Port hopping interval. Default: `10` seconds.
 
 ## auth-str
 
@@ -78,13 +78,9 @@ Even when `up-speed`/`down-speed` are set, `up`/`down` for the corresponding dir
 
 A non-zero value overrides the bandwidth of the corresponding `up`/`down` direction, in Mbps. If unset or `0`, `up`/`down` are used.
 
-## recv-window-conn
+## recv-window-conn / recv-window
 
-Receive window per stream, in bytes. `0` or unset uses the default.
-
-## recv-window
-
-Connection-level receive window, in bytes. `0` or unset uses the default.
+`recv-window-conn` is the per-stream receive window and `recv-window` the connection-level receive window, in bytes. Combined semantics: when `recv-window` is `0` or unset, both use the defaults (stream `15728640`, connection `67108864`) and setting `recv-window-conn` alone has no effect; when only `recv-window` is set, the stream window is `6291456`; when both are set, each uses its given value.
 
 ## disable-mtu-discovery
 

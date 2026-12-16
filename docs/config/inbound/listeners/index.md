@@ -63,7 +63,7 @@ ech-key: | # ECH 密钥，PEM 文本或主目录内的路径
 
 ### certificate / private-key
 
-`certificate` 与 `private-key` 同时填写才启用 TLS。
+`certificate` 与 `private-key` 同时填写才启用 TLS；只填一项时 TCP 类 Listener 按无 TLS 服务（`client-auth-type` 或 `ech-key` 非空时该入站被跳过），Hysteria2、TUIC 不生成自签证书、该入站无法启动。
 路径须在主目录内，文件变化时自动重载。
 
 ### client-auth-type / client-auth-cert
@@ -78,7 +78,7 @@ ech-key: | # ECH 密钥，PEM 文本或主目录内的路径
 
 ### Hysteria2 / TUIC
 
-Hysteria2 和 TUIC 始终使用 TLS；未填写 `certificate` 和 `private-key` 时自动生成自签证书，跨重载保留。
+Hysteria2 和 TUIC 始终使用 TLS；`certificate` 与 `private-key` 均未填写时自动生成自签证书，跨重载保留。
 
 ## 安全封装 {#security}
 
@@ -147,7 +147,7 @@ VLESS 还可配置 `xhttp-config`，见 [VLESS](./vless.md)。
 
 ## mux-option {#mux}
 
-Shadowsocks、VMess、VLESS、Trojan、TUIC、Hysteria2、ShadowQUIC 可配置 sing-mux：
+Shadowsocks、VMess、VLESS、Trojan 的 sing-mux 由 `mux-option` 控制：
 
 ```{.yaml linenums="1"}
 mux-option:
@@ -160,5 +160,7 @@ mux-option:
 
 不填写 `mux-option` 也接受 sing-mux 连接。`padding: true` 时要求客户端填充。
 
-`brutal` 仅 Linux 和 Android 可用，需要内核加载 tcp-brutal 模块。
+TUIC、Hysteria2、ShadowQUIC 解析 `mux-option` 但不使用：sing-mux 连接被拒绝，`padding` 与 `brutal` 不生效。
+
+`brutal.enabled: true` 在 Linux、Android 以外使该入站被跳过（含 TUIC、Hysteria2、ShadowQUIC）；在 Linux、Android 上需要内核加载 tcp-brutal 模块。
 

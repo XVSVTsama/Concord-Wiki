@@ -1,6 +1,6 @@
 # Mixed
 
-Mixed inbound: HTTP(S) and SOCKS5 protocols are both supported on the same port.
+Mixed inbound: HTTP forwarding, the HTTPS CONNECT tunnel and SOCKS5 are all supported on the same port.
 Any program that supports an HTTP or SOCKS proxy can connect to this port.
 
 ```{.yaml linenums="1"}
