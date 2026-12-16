@@ -11,14 +11,51 @@ description: "Строки перезаписи MITM в Concord: синтакс�
 ^https://ads\.example\.com/ reject-dict
 ```
 
-Хост HTTPS находится в [`hostname`](index.md#hostname), устройство доверяет
-CA; открытый HTTP не расшифровывается.
+Хост HTTPS находится в [`hostname`](index.md#hostname), устройство доверяет CA. Открытый HTTP не расшифровывается.
 
-Пять видов перезаписи находятся в пяти списках под `mitm`, по одной строке. Список может содержать пустые строки и строки комментариев, начинающиеся с `#`.
+## <span class="concord-new-field">Списки и выполнение</span> {#lists-and-execution}
 
-Запрос по порядку проходит перезапись заголовков запроса, перезапись URL и Map Local, подмену тела запроса, перезапись тела запроса и скрипты запроса. Ответ по порядку проходит перезапись заголовков ответа, перезапись тела ответа и скрипты ответа.
+### <span class="concord-new-field">Пять списков</span> {#five-lists}
 
-`url-rewrite`, `map-local` и `request-body-mock` выполняют только первую совпавшую строку. `header-rewrite` и `body-rewrite` выполняют все строки в порядке списка, и последующие строки видят то, что изменили предыдущие.
+- `url-rewrite`
+- `header-rewrite`
+- `body-rewrite`
+- `map-local`
+- `request-body-mock`
+
+Пять видов перезаписи находятся в пяти списках под `mitm`, по одной строке.
+
+### <span class="concord-new-field">Пустые строки и комментарии</span> {#blank-and-comment-lines}
+
+```text
+# comment
+
+```
+
+Список может содержать пустые строки и строки комментариев, начинающиеся с `#`.
+
+### <span class="concord-new-field">Порядок выполнения</span> {#execution-order}
+
+**перезапись заголовков запроса → перезапись URL и Map Local → подмена тела запроса → перезапись тела запроса → скрипты запроса**
+
+**перезапись заголовков ответа → перезапись тела ответа → скрипты ответа**
+
+Запрос и ответ проходят этапы в порядках выше.
+
+### <span class="concord-new-field">Первое совпадение</span> {#first-match}
+
+- `url-rewrite`
+- `map-local`
+- `request-body-mock`
+
+Три вида выше выполняют только первую совпавшую строку.
+
+### <span class="concord-new-field">Все совпадения</span> {#all-matches}
+
+- `header-rewrite`
+- `body-rewrite`
+
+Два вида выше выполняют все строки в порядке списка. Последующие строки видят то, что изменили предыдущие.
 
 ## <span class="concord-new-field">Общий синтаксис</span> {#通用语法}
 
@@ -133,15 +170,21 @@ http-request ^https://api\.example\.com/\d+ header-add X-Id "a\"b"
 ^https://api\.example\.com/ https://new.example.com/$$ header
 ```
 
-## <span class="concord-new-field">Условия на заголовки</span> {#头部条件}
+## <span class="concord-new-field">Условия по заголовкам</span> {#头部条件}
 
-`header-rewrite`, `body-rewrite`, `map-local`, `request-body-mock` и
-HTTP-скрипты несут условие на заголовки после регулярного выражения URL и
-перед действием. Соответствующая форма `url-rewrite` — `url-and-header`.
+Эти строки несут условия по заголовкам после шаблона URL и перед действием:
+
+- `header-rewrite`
+- `body-rewrite`
+- `map-local`
+- `request-body-mock`
+- HTTP-скрипты
+
+Соответствующая форма в `url-rewrite` — `url-and-header`.
 
 ### <span class="concord-new-field">request-head</span> {#request-head}
 
-Могут нести правила запроса и ответа; проверяется по тексту заголовков запроса
+Могут нести правила запроса и ответа; проверяется по тексту заголовков запроса.
 
 ```text
 http-request ^https://api\.example\.com/ request-head "(?i)^X-App-Version: 2\." header-add X-Seen yes
@@ -149,34 +192,61 @@ http-request ^https://api\.example\.com/ request-head "(?i)^X-App-Version: 2\." 
 
 ### <span class="concord-new-field">response-head</span> {#response-head}
 
-Могут нести правила ответа; проверяется по тексту заголовков ответа
+Могут нести правила ответа; проверяется по тексту заголовков ответа.
 
 ```text
 http-response ^https://api\.example\.com/ response-head "^HTTP/1\.1 200" header-add X-Seen yes
 ```
 
-Оба условия могут появляться одновременно, и строка выполняется, только
-если совпадут оба; каждое условие появляется не более одного раза. Имена
-условий нечувствительны к регистру.
-
-Условие на заголовки проверяется по следующему тексту: первая строка —
-строка запроса или строка состояния, затем по одному `Name: value` в
-строке, окончания строк — CRLF, в конце — пустая строка. Имена заголовков
-в этом тексте имеют форму с заглавной буквы, например `Content-Type`. Строка запроса содержит только метод, путь и
-версию, например `GET /api/list?page=1 HTTP/1.1`, без хоста; хост
-находится в строке `Host:` сразу после неё. Строка состояния выглядит как
-`HTTP/1.1 404 Not Found`.
-
-В пределах одного этапа условия на заголовки каждой строки проверяются
-по заголовкам начала этапа; перезаписи, выполненные раньше на этом этапе,
-не меняют заголовки, по которым проверяются условия последующих строк.
+### <span class="concord-new-field">Оба условия вместе</span> {#both-head-conditions}
 
 ```text
 http-response ^https://api\.example\.com/ request-head "(?i)^X-App-Version: 2\." response-head "^HTTP/1\.1 200" header-add X-Seen yes
 ```
 
-Эта строка добавляет к ответу `X-Seen: yes`, когда запрос несёт
-`X-App-Version: 2.x`, а статус ответа — 200.
+Оба условия могут появляться вместе, и строка выполняется, когда совпадают оба. Каждый вид появляется не более одного раза, имена условий нечувствительны к регистру.
+
+Пример добавляет `X-Seen: yes` к ответу, когда запрос несёт `X-App-Version: 2.x`, а статус ответа — 200.
+
+### <span class="concord-new-field">Текст заголовков</span> {#head-text}
+
+```text
+GET /api/list?page=1 HTTP/1.1
+Host: api.example.com
+Content-Type: application/json
+
+```
+
+Условия по заголовкам проверяются по тексту формы выше. Первая строка — строка запроса или строка статуса, каждая следующая строка — один `Name: value`, строки оканчиваются CRLF, а пустая строка завершает текст.
+
+#### <span class="concord-new-field">Строка запроса</span> {#head-text-request-line}
+
+```text
+GET /api/list?page=1 HTTP/1.1
+Host: api.example.com
+```
+
+Строка запроса содержит только метод, путь и версию, без хоста. Хост находится в строке `Host:` сразу после неё.
+
+#### <span class="concord-new-field">Строка статуса</span> {#head-text-status-line}
+
+```text
+HTTP/1.1 404 Not Found
+```
+
+Первая строка текста заголовков ответа — строка статуса.
+
+#### <span class="concord-new-field">Форма имён заголовков</span> {#head-text-header-names}
+
+```text
+Content-Type: application/json
+```
+
+Имена заголовков в этом тексте имеют форму с заглавной буквы, например `Content-Type`.
+
+### <span class="concord-new-field">Момент проверки</span> {#head-condition-timing}
+
+В пределах этапа условия по заголовкам каждой строки проверяются по заголовкам в начале этапа. Перезаписи, выполненные раньше в этапе, не меняют заголовки, по которым проверяются последующие строки.
 
 ## <span class="concord-new-field">url-rewrite</span> {#url-rewrite}
 
@@ -229,15 +299,37 @@ http-response ^https://api\.example\.com/ request-head "(?i)^X-App-Version: 2\."
 
 Выполняется, когда совпадают и URL, и текст заголовков запроса
 
-URL замены заменяет только совпавшую часть, несовпавший текст до и после
-сохраняется, а также могут использоваться ссылки на группы захвата. URL
-замены для `header`, `302` и `307` обязателен и не равен `_`.
+### <span class="concord-new-field">Область замены</span> {#url-rewrite-replacement-scope}
 
-`header`, `302` и `307` несут URL замены; действия отклонения его не несут.
+```text
+^https://api\.example\.com/v1/ https://api.example.com/v2/ header
+```
 
-После перезаписи `header` совпадение Map Local проверяется по новому
-URL; `url-rewrite` повторно не выполняется. Отклонения и перенаправления
-отвечают напрямую, а Map Local и последующие этапы больше не выполняются.
+URL замены заменяет только совпавшую часть, несовпавший текст до и после сохраняется. Могут использоваться ссылки на группы захвата.
+
+### <span class="concord-new-field">Действия с URL замены</span> {#url-rewrite-with-replacement}
+
+- `header`
+- `302`
+- `307`
+
+Действия выше несут URL замены. URL замены обязателен и не равен `_`.
+
+### <span class="concord-new-field">Действия отклонения</span> {#url-rewrite-reject-actions}
+
+```text
+^https://tracker\.example\.com/ _ reject
+```
+
+Действия отклонения не несут URL замены.
+
+### <span class="concord-new-field">После header</span> {#after-header-action}
+
+После перезаписи `header` совпадение Map Local проверяется по новому URL. `url-rewrite` повторно не выполняется.
+
+### <span class="concord-new-field">После отклонения или перенаправления</span> {#after-reject-or-redirect}
+
+Отклонения и перенаправления отвечают напрямую. Map Local и последующие этапы больше не выполняются.
 
 ```text
 ^https://tracker\.example\.com/ _ reject
@@ -319,8 +411,7 @@ URL; `url-rewrite` повторно не выполняется. Отклоне�
 
 ## <span class="concord-new-field">header-rewrite</span> {#header-rewrite}
 
-Следующие две строки соответственно добавляют к запросам
-`X-Client: concord` и удаляют из ответов `X-Powered-By`:
+Две строки ниже добавляют `X-Client: concord` к запросу и удаляют `X-Powered-By` из ответа:
 
 ```text
 ^https://api\.example\.com/ header-add X-Client concord
@@ -331,26 +422,47 @@ http-response ^https://api\.example\.com/ header-del X-Powered-By
 http-response ^https://api\.example\.com/ response-head "^HTTP/1\.1 200" header-add X-Seen yes
 ```
 
-Префикс направления по умолчанию — `http-request`. Префикс и имена
-действий нечувствительны к регистру. Все совпавшие строки выполняются в
-порядке списка, и последующие строки видят заголовки, изменённые
-предыдущими.
+### <span class="concord-new-field">Префикс направления</span> {#header-rewrite-direction}
 
-Значение для `header-add` и `header-replace` — весь оставшийся текст до
-конца строки, оно может содержать пробелы. Замены по регулярному выражению
-могут ссылаться на группы захвата. Заголовки остаются без изменений, когда
-целевой заголовок `header-replace-regex` отсутствует или совпадений нет.
+```text
+^https://api\.example\.com/ header-add X-Client concord
+http-response ^https://api\.example\.com/ header-del X-Powered-By
+```
+
+Префикс направления по умолчанию — `http-request`. Префиксы и имена действий нечувствительны к регистру.
+
+### <span class="concord-new-field">Порядок выполнения</span> {#header-rewrite-order}
+
+Все совпавшие строки выполняются в порядке списка. Последующие строки видят заголовки такими, какими их изменили предыдущие.
+
+### <span class="concord-new-field">Значение берёт остаток строки</span> {#header-rewrite-value-to-end}
 
 ```text
 http-request ^https://api\.example\.com/ header-replace User-Agent MyApp/2.0 (iPhone)
+```
+
+Значение в `header-add` и `header-replace` берёт весь оставшийся текст до конца строки и может содержать пробелы.
+
+### <span class="concord-new-field">Замена по регулярному выражению</span> {#header-rewrite-regex}
+
+```text
 http-request ^https://api\.example\.com/ header-replace-regex Cookie "session=([0-9a-f]+)" "session=$1; theme=dark"
+```
+
+Замена по регулярному выражению может ссылаться на группы захвата. Когда целевой заголовок `header-replace-regex` отсутствует или не совпадает, заголовки не меняются.
+
+### <span class="concord-new-field">Регистр имён заголовков</span> {#header-rewrite-name-case}
+
+Действия с заголовками ищут заголовки по имени без учёта регистра.
+
+### <span class="concord-new-field">Замена всех заголовков</span> {#header-rewrite-whole-head}
+
+```text
 http-request ^https://api\.example\.com/legacy header-text-replace "^GET " "POST "
 http-response ^https://api\.example\.com/ header-text-replace "^HTTP/1\.1 404" "HTTP/1.1 200"
 ```
 
-Действия с заголовками ищут заголовки по имени без учёта регистра.
-
-После замены всего заголовка метод и путь запроса и код статуса ответа могут отличаться от исходных значений, путь начинается с `/`, а целевой хост остаётся исходным.
+После замены всех заголовков метод и путь запроса и код статуса ответа могут отличаться от исходных, а путь начинается с `/`. Целевой хост остаётся исходным хостом.
 
 ### <span class="concord-new-field">header-add</span> {#header-add}
 
@@ -394,17 +506,23 @@ http-request ^https://api\.example\.com/legacy header-text-replace "^GET " "POST
 
 ## <span class="concord-new-field">body-rewrite</span> {#body-rewrite}
 
-Следующая строка устанавливает в JSON ответа `vip` в `true`, а `level` —
-в `9`:
+Строка ниже устанавливает `vip` в `true` и `level` в `9` в JSON ответа:
 
 ```text
 http-response-jq ^https://api\.example\.com/user .vip = true | .level = 9
 ```
 
-Префикс направления обязателен. Все совпавшие строки выполняются в порядке
-списка, и последующие строки видят тело, изменённое предыдущими. Сжатое
-тело участвует в сопоставлении и перезаписи как декодированный текст;
-перезаписанное тело — текст UTF-8 и не несёт `Content-Encoding`.
+### <span class="concord-new-field">Префикс направления</span> {#body-rewrite-direction}
+
+Префикс направления обязателен.
+
+### <span class="concord-new-field">Порядок выполнения</span> {#body-rewrite-order}
+
+Все совпавшие строки выполняются в порядке списка. Последующие строки видят тело таким, каким его изменили предыдущие.
+
+### <span class="concord-new-field">Сжатые тела</span> {#body-rewrite-compressed}
+
+Сжатые тела участвуют в проверке совпадения и перезаписи как декодированный текст. Переписанное тело — текст UTF-8 без `Content-Encoding`.
 
 ### <span class="concord-new-field">Форма с регулярными выражениями</span> {#正则形式}
 
@@ -413,34 +531,56 @@ http-response ^https://api\.example\.com/ "vip":false "vip":true "level":0 "leve
 http-request ^https://api\.example\.com/login "password":"[^"]*" "password":""
 ```
 
+#### <span class="concord-new-field">Пары</span> {#body-regex-pairs}
+
 ```text
 http-response ^https://api\.example\.com/ "vip":false "vip":true "level":0 "level":9
 ```
 
-Регулярные выражения тела и замены появляются парами, пар может быть
-несколько; они выполняются по порядку, и каждая следующая пара видит
-результат предыдущей. `^` и `$` совпадают соответственно в начале и
-конце каждой строки; `.` не переходит через
-строки, а `(?s)` означает переход через строки. Заменяются все совпадения
-в теле, а замена может ссылаться на группы захвата. Регулярное выражение
-или замена с пробелами заключены в двойные кавычки.
+Шаблоны тела и замены идут парами, пар может быть несколько. Пары выполняются по порядку, и последующая пара видит результат предыдущей.
+
+#### <span class="concord-new-field">^ и $</span> {#body-regex-line-anchors}
+
+`^` и `$` совпадают с началом и концом каждой строки.
+
+#### <span class="concord-new-field">. и (?s)</span> {#body-regex-dot}
+
+`.` не пересекает строки. `(?s)` заставляет её пересекать строки.
+
+#### <span class="concord-new-field">Все совпадения</span> {#body-regex-all-matches}
+
+Все совпадения в теле заменяются. Замены могут ссылаться на группы захвата.
+
+#### <span class="concord-new-field">Шаблоны и замены с пробелами</span> {#body-regex-quoting}
+
+Шаблоны или замены, содержащие пробелы, заключаются в двойные кавычки.
 
 ### <span class="concord-new-field">Форма jq</span> {#jq-形式}
 
 ```text
 http-request-jq ^https://api\.example\.com/track del(.device_id)
-```
-
-```text
 http-response-jq ^https://api\.example\.com/user .vip = true | .level = 9
 ```
 
-Выражение jq — весь оставшийся текст до конца строки, оно может содержать
-пробелы и кавычки; если всё выражение заключено в одну пару кавычек, кавычки
-убираются. Тело — одно значение JSON. Первое значение, которое даёт
-выражение, становится новым телом; без вывода,
-например при `empty`, тело остаётся как было. Предел вложенности JSON тела
-— 128 уровней, а предел времени всего этапа — 5 секунд.
+#### <span class="concord-new-field">Выражение берёт остаток строки</span> {#body-jq-expression}
+
+Выражение jq берёт весь оставшийся текст до конца строки и может содержать пробелы и кавычки. Когда оно целиком заключено в пару кавычек, кавычки снимаются.
+
+#### <span class="concord-new-field">Одно значение JSON</span> {#body-jq-single-value}
+
+Тело — одно значение JSON. Первое значение, которое даёт выражение, становится новым телом.
+
+#### <span class="concord-new-field">empty</span> {#body-jq-empty}
+
+```text
+http-response-jq ^https://api\.example\.com/ empty
+```
+
+Когда выражение не даёт вывода, как `empty`, тело остаётся прежним.
+
+#### <span class="concord-new-field">Глубина вложенности и предел времени</span> {#body-jq-limits}
+
+Вложенность JSON тела ограничена 128 уровнями. Весь этап имеет предел времени 5 секунд.
 
 ## <span class="concord-new-field">map-local</span> {#map-local}
 
@@ -456,9 +596,17 @@ http-response-jq ^https://api\.example\.com/user .vip = true | .level = 9
 ^https://api\.example\.com/config request-head "(?i)^X-App-Version: 2\." data-type=json data="{"maintenance":false}" status-code=200 header="X-Source: local"
 ```
 
-Параметры могут идти в любом порядке, имена параметров нечувствительны к
-регистру. Параметр имеет форму вида `data-type=json`. Если один и тот же параметр
-появляется несколько раз, действует последний из них.
+### <span class="concord-new-field">Форма параметра</span> {#map-local-parameter-form}
+
+```text
+^https://api\.example\.com/config data-type=json data="{"maintenance":false}" status-code=200
+```
+
+Параметр имеет форму вида `data-type=json`. Параметры могут идти в любом порядке, имена параметров нечувствительны к регистру.
+
+### <span class="concord-new-field">Один параметр несколько раз</span> {#map-local-duplicate-parameter}
+
+Если один и тот же параметр появляется несколько раз, действует последний из них.
 
 ### <span class="concord-new-field">data-type</span> {#data-type}
 
@@ -508,9 +656,22 @@ http-response-jq ^https://api\.example\.com/user .vip = true | .level = 9
 ^https://cdn\.example\.com/app\.js data=app.js
 ```
 
-`Content-Type` по умолчанию, определяемый по расширению для `file`,
-покрывает avif, css, gif, htm/html, jpeg/jpg, js/mjs, json, pdf, png,
-svg, wasm, webp, xml, txt.
+`Content-Type` по умолчанию, определяемый по расширению для `file`, покрывает эти расширения:
+
+- `avif`
+- `css`
+- `gif`
+- `htm`, `html`
+- `jpeg`, `jpg`
+- `js`, `mjs`
+- `json`
+- `pdf`
+- `png`
+- `svg`
+- `wasm`
+- `webp`
+- `xml`
+- `txt`
 
 ### <span class="concord-new-field">data</span> {#data}
 
@@ -566,11 +727,26 @@ svg, wasm, webp, xml, txt.
 ^https://api\.example\.com/upload data=payload.bin
 ```
 
-Параметры те же, что у [`map-local`](#map-local), а набор параметров не
-содержит `status-code`. Выполняется только первая совпавшая строка, и её
-данные отправляются наверх как тело запроса, то же касается запросов, у
-которых тела изначально не было.
+### <span class="concord-new-field">Параметры</span> {#request-body-mock-parameters}
 
-В заголовках запроса, отправляемых наверх, заголовки из `header` заменяют исходные заголовки запроса с тем же именем; если `Content-Type` не задан, запрос несёт значение по умолчанию для `data-type`. `Content-Encoding`, `Transfer-Encoding` и `Trailer` больше не появляются, а длина соответствует новому телу.
+Параметры те же, что у [`map-local`](#map-local). Набор параметров не включает `status-code`.
 
-Последующие перезаписи тела запроса и скрипты запроса видят заменённое тело.
+### <span class="concord-new-field">Первое совпадение</span> {#request-body-mock-first-match}
+
+Выполняется только первая совпавшая строка. Её данные отправляются наверх как тело запроса, в том числе для запросов, у которых тела изначально не было.
+
+### <span class="concord-new-field">Заголовки запроса, отправляемого наверх</span> {#request-body-mock-upstream-headers}
+
+Заголовки, заданные `header`, заменяют исходные заголовки запроса с тем же именем. Когда `Content-Type` не задан, запрос несёт значение по умолчанию для `data-type`.
+
+#### <span class="concord-new-field">Заголовки, которых больше нет</span> {#request-body-mock-removed-headers}
+
+- `Content-Encoding`
+- `Transfer-Encoding`
+- `Trailer`
+
+Заголовков выше больше нет. Длина соответствует новому телу.
+
+### <span class="concord-new-field">Последующие этапы</span> {#request-body-mock-later-stages}
+
+Перезапись тела запроса и скрипты запроса после неё видят заменённое тело.

@@ -4,11 +4,9 @@ description: "Concord MITM: HTTPS interception and decryption, rewrite lines, Ma
 
 # <span class="concord-new-title">MITM</span> <span class="concord-new-badge">✦ New in Concord</span> {#mitm}
 
-MITM inspects and modifies HTTP requests and responses. HTTPS hosts
-written into `hostname` are decrypted, and plaintext HTTP is handled too;
-other connections are forwarded as-is, without decryption.
+MITM inspects and modifies HTTP requests and responses.
 
-Example `mitm` section:
+An example `mitm` section:
 
 ```{.yaml linenums="1"}
 mitm:
@@ -17,9 +15,32 @@ mitm:
     - "api.example.com"
 ```
 
-When the CA is trusted, the example decrypts only `api.example.com`.
-When the CA is not trusted, HTTPS is forwarded as-is and only plaintext
-HTTP is handled (see [`decrypt-tls`](#decrypt-tls)).
+## <span class="concord-new-field">Decryption scope</span> {#scope}
+
+### <span class="concord-new-field">HTTPS in hostname</span> {#scope-https}
+
+```yaml
+hostname:
+  - "api.example.com"
+```
+
+HTTPS hosts written into `hostname` are decrypted. When the CA is trusted, the example decrypts only `api.example.com`.
+
+### <span class="concord-new-field">Plaintext HTTP</span> {#scope-http}
+
+```text
+http://api.example.com/
+```
+
+Plaintext HTTP is handled too. When the CA is not trusted, HTTPS is forwarded as-is and only plaintext HTTP is handled (see [`decrypt-tls`](#decrypt-tls)).
+
+### <span class="concord-new-field">Other connections</span> {#scope-other}
+
+```text
+https://other.example.com/
+```
+
+Other connections are forwarded as-is, without decryption.
 
 ## <span class="concord-new-field">Processing order</span> {#处理顺序}
 
@@ -84,39 +105,47 @@ a `:port` suffix restricts the entry to that port, as in `api.example.com:8443`;
 
 #### <span class="concord-new-field">&lt;ip-address&gt;</span> {#hostname-ip-address}
 
-`<ip-address>`, `<ipv4-address>`, and `<ipv6-address>` mean servers connected to directly by IP address, with no SNI name; the token entries above carry no port and can likewise be excluded with `-`;
+`<ip-address>` means servers connected to directly by IP address, with no SNI name.
 
 ```yaml
 - "<ip-address>"
 - "-<ip-address>"
 ```
 
+Token entries carry no port. A `-` prefix means exclusion.
+
 #### <span class="concord-new-field">&lt;ipv4-address&gt;</span> {#hostname-ipv4-address}
 
-`<ip-address>`, `<ipv4-address>`, and `<ipv6-address>` mean servers connected to directly by IP address, with no SNI name; the token entries above carry no port and can likewise be excluded with `-`;
+`<ipv4-address>` means servers connected to directly by IPv4 address, with no SNI name.
 
 ```yaml
 - "<ipv4-address>"
 - "-<ipv4-address>"
 ```
 
+Token entries carry no port. A `-` prefix means exclusion.
+
 #### <span class="concord-new-field">&lt;ipv6-address&gt;</span> {#hostname-ipv6-address}
 
-`<ip-address>`, `<ipv4-address>`, and `<ipv6-address>` mean servers connected to directly by IP address, with no SNI name; the token entries above carry no port and can likewise be excluded with `-`;
+`<ipv6-address>` means servers connected to directly by IPv6 address, with no SNI name.
 
 ```yaml
 - "<ipv6-address>"
 - "-<ipv6-address>"
 ```
 
+Token entries carry no port. A `-` prefix means exclusion.
+
 #### <span class="concord-new-field">&lt;simple-hostname&gt;</span> {#hostname-simple-hostname}
 
-`<simple-hostname>` means a name without dots; the token entries above carry no port and can likewise be excluded with `-`;
+`<simple-hostname>` means a name without a dot.
 
 ```yaml
 - "<simple-hostname>"
 - "-<simple-hostname>"
 ```
+
+Token entries carry no port. A `-` prefix means exclusion.
 
 #### <span class="concord-new-field">api.example.com.</span> {#hostname-trailing-dot}
 
@@ -138,15 +167,29 @@ a bare IPv6 address (several `:`) does not restrict the port; square brackets re
 
 ## <span class="concord-new-field">hostname-disabled</span> {#hostname-disabled}
 
-A list, empty by default. Entries identical to an entry in `hostname`,
-including the exclusion marker and port, no longer take effect;
-`hostname` entries that differ in writing and are only covered by an
-entry here still take effect.
+A list, empty by default.
+
+### <span class="concord-new-field">Entries identical to hostname</span> {#hostname-disabled-identical}
 
 ```yaml
+hostname:
+  - "*.example.com"
 hostname-disabled:
   - "*.example.com"
 ```
+
+Entries identical to an entry in `hostname` no longer take effect. Identity includes the `-` exclusion marker and port.
+
+### <span class="concord-new-field">Entries written differently</span> {#hostname-disabled-different}
+
+```yaml
+hostname:
+  - "api.example.com"
+hostname-disabled:
+  - "*.example.com"
+```
+
+`hostname` entries that differ in writing and are only covered by an entry here still take effect.
 
 ## skip-server-cert-verify {#skip-server-cert-verify}
 
@@ -170,10 +213,17 @@ skip-server-cert-verify-hostname:
 
 ## <span class="concord-new-field">client-source-address</span> {#client-source-address}
 
-A list, empty by default, meaning all clients. Once filled in, only
-clients from these source addresses or CIDRs are decrypted for; each item
-can also hold several comma-separated addresses or CIDRs, and a `-`
-prefix means exclusion.
+A list, empty by default.
+
+### <span class="concord-new-field">Empty list</span> {#client-source-address-empty}
+
+```yaml
+client-source-address: []
+```
+
+An empty list means all clients.
+
+### <span class="concord-new-field">Source addresses and CIDRs</span> {#client-source-address-cidr}
 
 ```yaml
 client-source-address:
@@ -181,20 +231,32 @@ client-source-address:
   - "-192.168.1.10"
 ```
 
-Under TUN, local applications' source is the TUN address. When only
-other clients are listed, local traffic is not decrypted.
+Once filled in, only clients from these source addresses or CIDRs are decrypted for. Each item can also hold several comma-separated addresses or CIDRs, and a `-` prefix means exclusion.
+
+### <span class="concord-new-field">TUN source</span> {#client-source-address-tun}
+
+Under TUN, local applications have the TUN address as their source. When only other clients are listed, local traffic is not decrypted.
 
 ## <span class="concord-new-field">auto-quic-block</span> {#auto-quic-block}
 
-A boolean, default `true`. When TLS can be decrypted and the source
-satisfies `client-source-address`, all new UDP flows to the hosts and
-ports matched by `hostname` are dropped, whether or not the payload is
-QUIC; clients then use decryptable TCP/TLS. `hostname` entries without
-a port cover only ports 80 and 443.
+A boolean, default `true`.
 
 ```yaml
 auto-quic-block: true
 ```
+
+### <span class="concord-new-field">true</span> {#auto-quic-block-true}
+
+When TLS can be decrypted and the source satisfies `client-source-address`, all new UDP flows to the hosts and ports matched by `hostname` are dropped. Whether or not the payload is QUIC, clients then use decryptable TCP/TLS.
+
+### <span class="concord-new-field">hostname entries without a port</span> {#auto-quic-block-no-port}
+
+```yaml
+hostname:
+  - "api.example.com"
+```
+
+`hostname` entries without a port cover only ports 80 and 443.
 
 ## <span class="concord-new-field">h2</span> {#h2}
 
@@ -273,15 +335,22 @@ script:
 
 ## <span class="concord-new-field">modules</span> {#modules}
 
-A list, empty by default: the modules to enable. For module declaration,
-parameters, and policy mapping, see the [module overview](modules/index.md);
-Surge, Loon, Quantumult X, and Stash formats are supported.
+A list, empty by default: the modules to enable.
 
 ```yaml
 modules:
   - name: example
     path: example.sgmodule
 ```
+
+For module declaration, parameters, and policy mapping, see the [module overview](modules/index.md).
+
+- Surge
+- Loon
+- Quantumult X
+- Stash
+
+The four module formats above are supported.
 
 ## <span class="concord-new-field">module-policy</span> {#module-policy}
 
@@ -325,10 +394,6 @@ module-language: zh-Hans
 
 ## <span class="concord-new-field">Example</span> {#example}
 
-An example containing `enable`, `hostname`, `skip-server-cert-verify`,
-`h2`, `url-rewrite`, `header-rewrite`, `body-rewrite`, `map-local`, and
-`script`:
-
 ```{.yaml linenums="1"}
 mitm:
   enable: true
@@ -351,9 +416,7 @@ mitm:
 
 ## <span class="concord-new-field">limits</span> {#limits}
 
-A mapping, empty by default; its fields are MITM resource limits.
-Positive fields in it override the defaults; zero or negative values keep
-the defaults. The defaults are the same on all platforms.
+A mapping, empty by default; its fields are MITM resource limits. The defaults are the same on all platforms.
 
 ```{.yaml linenums="1"}
 mitm:
@@ -363,11 +426,47 @@ mitm:
     max-sessions: 0
 ```
 
-Scripts also have the following fixed limits: `$persistentStore` totals
-8 MiB, with a single value at most 4 MiB; `console.log` keeps at most
-200 lines for manual runs; `$httpClient` follows at most 20 redirects,
-and `timeout` defaults to 5 seconds, counted in seconds below 300 and in
-milliseconds at 300 and above.
+### <span class="concord-new-field">Positive values</span> {#limits-positive}
+
+```yaml
+script-concurrency: 4
+```
+
+Positive fields override the defaults.
+
+### <span class="concord-new-field">Zero or negative values</span> {#limits-non-positive}
+
+```yaml
+max-sessions: 0
+```
+
+Zero or negative values keep the defaults.
+
+### <span class="concord-new-field">Fixed script limits</span> {#limits-script-fixed}
+
+#### <span class="concord-new-field">$persistentStore</span> {#limits-persistent-store}
+
+```javascript
+$persistentStore.write(value, key)
+```
+
+Total limit 8 MiB. Single-value limit 4 MiB.
+
+#### <span class="concord-new-field">console.log</span> {#limits-console-log}
+
+```javascript
+console.log(message)
+```
+
+At most 200 lines are kept for manual runs.
+
+#### <span class="concord-new-field">$httpClient</span> {#limits-http-client}
+
+```javascript
+$httpClient.get(url, callback)
+```
+
+At most 20 redirects are followed. `timeout` defaults to 5 seconds; below 300 it is in seconds, at 300 and above in milliseconds.
 
 ### <span class="concord-new-field">script-concurrency</span> {#script-concurrency}
 
@@ -387,19 +486,31 @@ max-body-size: 10485760
 
 ### <span class="concord-new-field">body-buffer</span> {#body-buffer}
 
-Combined buffer limit for request and response bodies. Default `80 MiB`.When `body-buffer` is unwritten, its limit is `2 × script-concurrency × max-body-size`, and not less than `max-body-size`.
+The combined buffering limit for request and response bodies. Default `80 MiB`.
 
 ```yaml
 body-buffer: 83886080
 ```
 
+#### <span class="concord-new-field">body-buffer unset</span> {#body-buffer-unset}
+
+The limit is `2 × script-concurrency × max-body-size`. It is also at least `max-body-size`.
+
 ### <span class="concord-new-field">script-memory</span> {#script-memory}
 
-Total script memory limit; the limit per concurrent script is this divided by `script-concurrency`. Default `480 MiB`.When `script-memory` is unwritten, its limit is `12 × script-concurrency × max-body-size`.
+The total script memory limit. Default `480 MiB`.
 
 ```yaml
 script-memory: 503316480
 ```
+
+#### <span class="concord-new-field">Per concurrent script</span> {#script-memory-per-script}
+
+Each concurrent script's limit is the total divided by `script-concurrency`.
+
+#### <span class="concord-new-field">script-memory unset</span> {#script-memory-unset}
+
+The limit is `12 × script-concurrency × max-body-size`.
 
 ### <span class="concord-new-field">capture-entries</span> {#capture-entries}
 

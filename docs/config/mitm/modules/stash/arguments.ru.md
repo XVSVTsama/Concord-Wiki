@@ -21,10 +21,21 @@ arguments:
     type: switch
 ```
 
-В примере — три значения `type`: `select`, `input` и `switch`.
-Каждое имя аргумента — ключ `arguments`, а его значение —
-сопоставление с ключами из разделов ниже; ссылки описаны в разделе
-[`${args.region}`](#args-fill).
+## <span class="concord-new-title">Имена аргументов</span> {#argument-name}
+
+```yaml
+arguments:
+  region:
+    type: select
+  retries:
+    type: input
+  verbose:
+    type: switch
+```
+
+В примере — три значения `type`: `select`, `input` и `switch`. Каждое имя аргумента — ключ `arguments`, а его значение — сопоставление с ключами из разделов ниже.
+
+Ссылки описаны в разделе [`${args.region}`](#args-fill).
 
 ## <span class="concord-new-field">type</span> {#type}
 
@@ -34,7 +45,15 @@ arguments:
     type: select
 ```
 
-`type` находится внутри каждого объявления аргумента и задаёт форму элемента управления и тип значения. `switch` и числовой аргумент сохраняют логический/числовой тип в ссылке, составляющей всю строку (см. [подстановку](#args-fill)); у остальных аргументов значения строковые.
+`type` находится внутри каждого объявления аргумента и задаёт форму элемента управления и тип значения.
+
+### <span class="concord-new-title">Тип в ссылке, составляющей всю строку</span> {#type-whole-string}
+
+```yaml
+      timeout: "${args.retries}"
+```
+
+`switch` и числовой аргумент сохраняют логический/числовой тип в ссылке, составляющей всю строку (см. [подстановку](#args-fill)). У остальных аргументов значения строковые.
 
 ### <span class="concord-new-title">input</span> {#input}
 
@@ -75,10 +94,15 @@ arguments:
     title: Region
 ```
 
-`title` — заголовок аргумента, независимый от имени аргумента
-(ключа под `arguments`): в ссылках пишется имя аргумента, а
-`title` только сопровождает объявление и не участвует в
-сопоставлении `${args.<имя>}`.
+`title` — заголовок аргумента, независимый от имени аргумента (ключа под `arguments`).
+
+### <span class="concord-new-title">Имя аргумента в `${args.region}`</span> {#title-reference-name}
+
+```yaml
+      argument: "region=${args.region}"
+```
+
+В ссылках пишется имя аргумента. `title` только сопровождает объявление и не участвует в сопоставлении `${args.<имя>}`.
 
 ## <span class="concord-new-field">description</span> {#description}
 
@@ -88,9 +112,15 @@ arguments:
     description: Region code
 ```
 
-`description` — поясняющий текст аргумента, в том же
-объявлении, что и `title`. Он не меняет ни значение
-аргумента, ни сопоставление ссылок.
+`description` — поясняющий текст аргумента, в том же объявлении, что и `title`.
+
+### <span class="concord-new-title">`description: Region code`</span> {#description-effect}
+
+```yaml
+    description: Region code
+```
+
+Он не меняет ни значение аргумента, ни сопоставление ссылок.
 
 ## <span class="concord-new-field">default</span> {#default}
 
@@ -100,10 +130,28 @@ arguments:
     default: HK
 ```
 
-`default` — значение аргумента, когда значение не выбрано;
-выбранное значение имеет приоритет. Значение `switch` по
-умолчанию пишется `true` / `false`; у числового аргумента —
-число, как `3` у `retries` выше.
+`default` — значение аргумента, когда значение не выбрано. имеет приоритет.
+
+### <span class="concord-new-title">`default: true`</span> {#default-switch}
+
+```yaml
+  verbose:
+    type: switch
+    default: true
+```
+
+Значение `switch` по умолчанию пишется `true` / `false`.
+
+### <span class="concord-new-title">`default: 3`</span> {#default-number}
+
+```yaml
+  retries:
+    type: input
+    value-type: integer
+    default: 3
+```
+
+У числового аргумента значение по умолчанию — число, как `3` у `retries` выше.
 
 ## <span class="concord-new-field">options</span> {#options}
 
@@ -116,7 +164,26 @@ arguments:
       - JP
 ```
 
-`options` даёт варианты для `type: select`, по порядку. Каждая запись пишется как `{value, label}` или как голое значение. Когда все варианты — целые числа, значение аргумента — число, числового типа в ссылке, составляющей всю строку.
+`options` даёт варианты для `type: select`, по порядку.
+
+### <span class="concord-new-title">`{value, label}`</span> {#options-entry-forms}
+
+```yaml
+    options:
+      - value: HK
+        label: Hong Kong
+      - JP
+```
+
+Каждая запись пишется как `{value, label}` или как голое значение.
+
+### <span class="concord-new-title">`options` из целых чисел</span> {#options-integer}
+
+```yaml
+    options: [1, 2]
+```
+
+Когда все варианты — целые числа, значение аргумента — число. В ссылке, составляющей всю строку, оно числового типа.
 
 ### <span class="concord-new-title">value</span> {#options-value}
 
@@ -144,6 +211,12 @@ arguments:
     value-type: integer
 ```
 
+```yaml
+  retries:
+    type: input
+    value-type: integer
+```
+
 Он находится рядом с `type` в том же объявлении, обычно вместе с `input`, как у `retries` выше.
 
 ### <span class="concord-new-title">integer</span> {#integer}
@@ -152,7 +225,23 @@ arguments:
     value-type: integer
 ```
 
-`value-type: integer` делает значение аргумента числом: ссылка, составляющая всю строку, в итоге — число, а ссылка внутри строки — текст числа.
+`value-type: integer` делает значение аргумента числом.
+
+#### <span class="concord-new-title">Ссылка, составляющая всю строку</span> {#integer-whole-string}
+
+```yaml
+      timeout: "${args.retries}"
+```
+
+Ссылка, составляющая всю строку, в итоге — число.
+
+#### <span class="concord-new-title">Ссылка внутри строки</span> {#integer-in-string}
+
+```yaml
+      argument: "retries=${args.retries}"
+```
+
+Ссылка внутри строки — текст числа.
 
 ## <span class="concord-new-field">${args.region}</span> {#args-fill}
 
@@ -170,10 +259,30 @@ http:
       argument: "region=${args.region}"
 ```
 
-Ссылки встречаются в значениях сопоставлений и в строках
-элементов списков, включая вложенные сопоставления и списки;
-ключи сопоставлений не подставляются. Одна строка может
-содержать несколько ссылок, каждая заменяется на месте.
+### <span class="concord-new-title">Значения сопоставлений и элементы списков</span> {#args-fill-places}
+
+```yaml
+      argument: "region=${args.region}"
+```
+
+Ссылки встречаются в значениях сопоставлений и в строках элементов списков. Во вложенных сопоставлениях и списках подстановка та же.
+
+### <span class="concord-new-title">Ключи сопоставлений</span> {#args-fill-keys}
+
+```yaml
+  region:
+    type: select
+```
+
+Ключи сопоставлений не подставляются.
+
+### <span class="concord-new-title">Несколько ссылок в одной строке</span> {#args-fill-multiple}
+
+```yaml
+      argument: "${args.region}-${args.region}"
+```
+
+Одна строка может содержать несколько ссылок, каждая заменяется на месте.
 
 ### <span class="concord-new-title">`timeout: "${args.retries}"`</span> {#args-whole-string}
 
@@ -181,7 +290,19 @@ http:
       timeout: "${args.retries}"
 ```
 
-Итоговое значение сохраняет тип аргумента: `switch` — логическое значение, числовой аргумент — число, остальные — строку.
+Итоговое значение сохраняет тип аргумента.
+
+```yaml
+  verbose:
+    type: switch
+  retries:
+    type: input
+    value-type: integer
+  region:
+    type: select
+```
+
+`switch` — логическое значение, числовой аргумент — число, остальные — строку.
 
 ### <span class="concord-new-title">`argument: "region=${args.region}"`</span> {#args-in-string}
 
@@ -197,7 +318,13 @@ http:
       argument: "${args.region|json}"
 ```
 
-На этом месте — JSON-форма значения: строка в кавычках либо логическое значение/число как JSON.
+На этом месте — JSON-форма значения.
+
+```yaml
+      argument: "${args.region|json}"
+```
+
+Строка — в кавычках. Логическое значение и число — как JSON.
 
 ### <span class="concord-new-title">`$${args.region}`</span> {#args-escaped}
 
@@ -232,8 +359,30 @@ http:
       name: clean-copy
 ```
 
-Вторая запись выше в итоге — `name: clean-copy`,
-`type: response` и `match` записи с якорем. Значение ключа
-слияния — сопоставление или список сопоставлений; одноимённый
-ключ в итоге имеет явно записанное значение, а при списке
-сопоставлений — значение более раннего сопоставления.
+### <span class="concord-new-title">Итоговая форма `<<: *clean`</span> {#yaml-merge-result}
+
+```yaml
+    - name: clean-copy
+      type: response
+      match: ^https://api\.example\.com/
+```
+
+Вторая запись выше в итоге — `name: clean-copy`, `type: response` и `match` записи с якорем.
+
+### <span class="concord-new-title">Значение ключа слияния</span> {#yaml-merge-value}
+
+```yaml
+    - <<: *clean
+      name: clean-copy
+```
+
+Значение ключа слияния — сопоставление или список сопоставлений.
+
+### <span class="concord-new-title">Одноимённые ключи</span> {#yaml-merge-same-key}
+
+```yaml
+    - <<: *clean
+      name: clean-copy
+```
+
+Одноимённый ключ в итоге имеет явно записанное значение. При списке сопоставлений — значение более раннего сопоставления.

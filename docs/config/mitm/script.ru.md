@@ -31,25 +31,66 @@ if (!$response.body) {
 }
 ```
 
-Когда имя HTTPS-хоста находится в списке [`hostname`](index.md#hostname), а устройство доверяет CA, скрипт читает расшифрованное содержимое.
+Когда имя хоста HTTPS находится в списке [`hostname`](index.md#hostname) и устройство доверяет CA, скрипт читает расшифрованное содержимое.
 
-При `requires-body=true` скрипт выполняется после прибытия полного тела ответа; при `requires-body=false` он выполняется, когда пришли заголовки ответа, и `$response.body` не появляется.
+## <span class="concord-new-field">Тело и результат</span> {#body-and-result}
 
-`$done(...)` даёт результат выполнения; `$done({})` означает отсутствие изменений, ответ передаётся клиенту.
+### <span class="concord-new-field">requires-body=true</span> {#intro-requires-body-true}
 
-Каждая строка имеет форму из примера ниже, параметры пишутся как
-`type=http-response`.
-Имя можно опустить, в этом случае именем служит имя файла скрипта.
+```text
+clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,script-path=clean.js
+```
+
+Скрипт выполняется после того, как придёт полное тело ответа.
+
+### <span class="concord-new-field">requires-body=false</span> {#intro-requires-body-false}
+
+```text
+clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=false,script-path=clean.js
+```
+
+Скрипт выполняется, когда приходят заголовки ответа. `$response.body` не появляется.
+
+### <span class="concord-new-field">$done</span> {#intro-done}
+
+```javascript
+$done({})
+```
+
+`$done(...)` даёт результат выполнения. `$done({})` означает отсутствие изменений, и ответ достигает клиента.
+
+## <span class="concord-new-field">Форма строки скрипта</span> {#script-line-form}
 
 ```text
 clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,script-path=clean.js
 daily = type=cron,cronexp="0 9 * * *",script-path=daily.js
 ```
 
-Имена параметров нечувствительны к регистру. Значение можно заключить в двойные
-кавычки, `\"` внутри означает одну кавычку; запятые внутри кавычек, скобок,
-фигурных скобок и символьных классов параметры не разделяют. Если параметр
-записан несколько раз, действует последний.
+Каждая строка имеет форму примера выше, с параметрами вида `type=http-response`.
+
+### <span class="concord-new-field">Имя опущено</span> {#script-line-name-omitted}
+
+Имя можно опустить. Тогда именем служит имя файла скрипта.
+
+### <span class="concord-new-field">Регистр имён параметров</span> {#script-line-parameter-case}
+
+Имена параметров нечувствительны к регистру.
+
+### <span class="concord-new-field">Кавычки</span> {#script-line-quotes}
+
+```text
+daily = type=cron,cronexp="0 9 * * *",script-path=daily.js
+```
+
+Значения можно заключать в двойные кавычки. Внутри кавычек `\"` означает одну кавычку.
+
+### <span class="concord-new-field">Разделение запятыми</span> {#script-line-commas}
+
+Запятые внутри кавычек, круглых скобок, фигурных скобок и символьных классов не разделяют параметры.
+
+### <span class="concord-new-field">Один параметр несколько раз</span> {#script-line-duplicate-parameters}
+
+Когда один параметр записан несколько раз, действует последний.
 
 ## <span class="concord-new-field">type</span> {#type}
 
@@ -115,13 +156,27 @@ resolve = type=dns,script-path=resolve.js
 
 ### <span class="concord-new-field">cron</span> {#type-cron}
 
-Выполняется по расписанию согласно `cronexp`, по местному времени. Если устройство
-проспало несколько моментов, при пробуждении скрипт выполняется один раз;
-если предыдущее выполнение ещё не завершилось, это пропускается.
+```text
+daily = type=cron,cronexp="0 9 * * *",script-path=daily.js
+```
 
-`$cronexp` — выражение cron этой строки как записано.
+Выполняется по расписанию в местном времени согласно `cronexp`.
 
-Значение `$done` показывается при ручном запуске.
+#### <span class="concord-new-field">Моменты, пропущенные во сне</span> {#type-cron-sleep}
+
+Когда устройство спит через несколько моментов, при пробуждении происходит только один догоняющий запуск.
+
+#### <span class="concord-new-field">Предыдущий запуск не завершён</span> {#type-cron-overlap}
+
+Когда предыдущий запуск не завершился, этот запуск пропускается.
+
+#### <span class="concord-new-field">$cronexp</span> {#type-cron-cronexp}
+
+`$cronexp` — исходный текст выражения cron этой строки.
+
+#### <span class="concord-new-field">$done</span> {#type-cron-done}
+
+Значение `$done` показывается при ручных запусках.
 
 ### <span class="concord-new-field">event</span> {#type-event}
 
@@ -153,13 +208,19 @@ net = type=event,event-name=profile-reloaded,script-path=net.js
 
 ### <span class="concord-new-field">generic</span> {#type-generic}
 
-Выполняется при ручном запуске по имени. Скрипты `cron` и `event` тоже
-можно запускать вручную; при ручном запуске `$trigger` равен `"button"`,
-а `$event.name` скрипта `event` — `"manually"`.
-
 ```text
 clean = type=generic,script-path=clean.js
 ```
+
+Выполняется при ручном запуске по имени. Скрипты `cron` и `event` также можно запускать вручную.
+
+#### <span class="concord-new-field">$trigger</span> {#type-generic-trigger}
+
+При ручных запусках `$trigger` равен `"button"`.
+
+#### <span class="concord-new-field">$event.name</span> {#type-generic-event-name}
+
+При ручных запусках скриптов `event` `$event.name` равен `"manually"`.
 
 ## <span class="concord-new-field">script-path</span> {#script-path}
 
@@ -251,138 +312,189 @@ clean = type=http-response,pattern=^https://api\.example\.com/,script-path=clean
 
 ## <span class="concord-new-field">argument-json</span> {#argument-json}
 
-Аргумент JSON, передаваемый скрипту, скрипт читает его как `$argument`, тип
-соответствует JSON (объект, массив, число, логическое, строка).
-
-Если записаны оба, `$argument` принимает значение `argument-json`.
-При `argument-json=null` `$argument` не появляется.
+Параметр JSON, передаваемый скрипту и читаемый как `$argument`.
 
 ```text
 clean = type=http-response,pattern=^https://api\.example\.com/,script-path=clean.js,argument-json="{\"region\":\"CN\"}"
 ```
 
+### <span class="concord-new-field">Тип</span> {#argument-json-types}
+
+Тип `$argument` соответствует JSON:
+
+- объект
+- массив
+- число
+- логическое значение
+- строка
+
+### <span class="concord-new-field">Записан вместе с argument</span> {#argument-json-with-argument}
+
+Когда записан вместе с `argument`, `$argument` берёт значение `argument-json`.
+
+### <span class="concord-new-field">argument-json=null</span> {#argument-json-null}
+
+При `argument-json=null` `$argument` не появляется.
+
 ## <span class="concord-new-field">pattern</span> {#pattern}
 
-Регулярное выражение URL для скриптов HTTP, обязательно.
-
-Ищется по всему URL; `^` и `$` — собственные якоря регулярного выражения.
-
-Чувствительно к регистру, `(?i)` означает нечувствительность к регистру. Устаревшие строки в модулях — исключение, см. [Устаревшие строки](#legacy).
+Шаблон URL HTTP-скриптов, обязателен.
 
 ```text
 clean = type=http-response,pattern=^https://api\.example\.com/v1/,script-path=clean.js
 ```
 
+### <span class="concord-new-field">Поиск совпадения</span> {#pattern-search}
+
+Ищет совпадение по полному URL. `^` и `$` — собственные якоря шаблона.
+
+### <span class="concord-new-field">Регистр</span> {#pattern-case}
+
+Совпадение чувствительно к регистру. `(?i)` делает его нечувствительным к регистру.
+
+### <span class="concord-new-field">Старые строки</span> {#pattern-legacy}
+
+Старые строки в модулях — исключение; см. [Старые строки](#legacy).
+
 ## <span class="concord-new-field">request-head</span> {#request-head}
 
-Регулярное выражение условия на заголовки запроса, необязательно. Строка
-выполняется, когда совпадают и `pattern`, и оно, причём оно сопоставляется
-с текстом заголовков запроса; при его несовпадении сопоставление продолжает
-следующий скрипт. Его можно записать для обоих типов HTTP; в `http-response`
-оно сопоставляется с заголовками исходного запроса.
-
-Текст заголовков запроса выглядит так: строка запроса, строка `Host:`, остальные
-заголовки построчно `Имя: значение`, окончания строк — CRLF, в конце — пустая строка.
+Шаблон условия для заголовков запроса, необязателен.
 
 ```text
 clean = type=http-request,pattern=^https://api\.example\.com/,request-head="^POST ",script-path=clean.js
 ```
 
+### <span class="concord-new-field">Условие совпадения</span> {#request-head-match}
+
+Строка выполняется, когда совпадают и `pattern`, и он. Он совпадает с текстом заголовков запроса.
+
+### <span class="concord-new-field">Нет совпадения</span> {#request-head-no-match}
+
+Когда он не совпадает, следующий скрипт продолжает проверку.
+
+### <span class="concord-new-field">Оба HTTP-типа</span> {#request-head-http-types}
+
+Могут писать оба HTTP-типа. В `http-response` он совпадает с заголовками исходного запроса.
+
+### <span class="concord-new-field">Текст заголовков запроса</span> {#request-head-text}
+
+```text
+POST /api/list HTTP/1.1
+Host: api.example.com
+Content-Type: application/json
+
+```
+
+Текст заголовков запроса имеет форму выше: строка запроса, строка `Host:`, остальные заголовки по одному `Name: value` на строку, окончания строк CRLF и завершающая пустая строка.
+
 ## <span class="concord-new-field">response-head</span> {#response-head}
 
-Регулярное выражение условия на заголовки ответа, необязательно, для
-`http-response`. Строка выполняется, когда совпадают и `pattern`, и оно.
-
-Текст заголовков ответа выглядит так: строка состояния (например `HTTP/1.1 200 OK`),
-заголовки построчно `Имя: значение`, окончания строк — CRLF, в конце — пустая строка.
+Шаблон условия для заголовков ответа, необязателен, используется `http-response`.
 
 ```text
 clean = type=http-response,pattern=^https://api\.example\.com/,response-head=" 200\r\n",script-path=clean.js
 ```
 
+### <span class="concord-new-field">Условие совпадения</span> {#response-head-match}
+
+Строка выполняется, когда совпадают и `pattern`, и он.
+
+### <span class="concord-new-field">Текст заголовков ответа</span> {#response-head-text}
+
+```text
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+```
+
+Текст заголовков ответа имеет форму выше: строка статуса, заголовки по одному `Name: value` на строку, окончания строк CRLF и завершающая пустая строка.
+
 ## <span class="concord-new-field">requires-body</span> {#requires-body}
 
-Форма чтения тела для скриптов HTTP, по умолчанию `false`.
+Как HTTP-скрипты читают тело, по умолчанию `false`.
 
 #### <span class="concord-new-field">true</span> {#requires-body-true}
-
-`true`: выполняется после полного чтения тела, тело находится в `$request.body` или `$response.body`. Когда у тела есть `Content-Encoding`, скрипт читает декодированное тело; если скрипт тело не изменил, исходное кодирование отправляется как пришло.
 
 ```text
 clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,script-path=clean.js
 ```
 
-#### <span class="concord-new-field">false</span> {#requires-body-false}
+Выполняется после полного чтения тела. Тело находится в `$request.body` или `$response.body`.
 
-`false`: выполняется, как только пришли заголовки, `$request.body` и `$response.body` не появляются.
+##### <span class="concord-new-field">Content-Encoding</span> {#requires-body-encoding}
+
+Когда тело несёт `Content-Encoding`, скрипт читает декодированное тело. Когда скрипт не меняет тело, исходное кодирование отправляется как есть.
+
+#### <span class="concord-new-field">false</span> {#requires-body-false}
 
 ```text
 clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=false,script-path=clean.js
 ```
 
-Можно писать `true/1/yes` и `false/0/no`, без учёта регистра, пустое значение —
-`false`. То же относится к `binary-body-mode` и `full-header-mode`. Когда тело
-пусто, свойство `body` не появляется, даже если записано `true`.
+Выполняется, как только приходят заголовки. `$request.body` и `$response.body` не появляются.
 
-```text
-clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,script-path=clean.js
-```
+### <span class="concord-new-field">Написания значения</span> {#requires-body-spellings}
+
+- `true`, `1`, `yes`
+- `false`, `0`, `no`
+
+Написания выше нечувствительны к регистру, а пустое значение — `false`. `binary-body-mode` и `full-header-mode` работают так же.
+
+### <span class="concord-new-field">Пустое тело</span> {#requires-body-empty}
+
+Когда тело пусто, свойство `body` не появляется даже при `true`.
 
 ## <span class="concord-new-field">binary-body-mode</span> {#binary-body-mode}
 
-Форма `body` в скриптах HTTP, по умолчанию `false`. Вместе с
-`requires-body=true` `body` принимает форму ниже.
+Форма `body` в HTTP-скриптах, по умолчанию `false`. Вместе с `requires-body=true` `body` принимает формы ниже.
 
 #### <span class="concord-new-field">false</span> {#binary-body-mode-false}
-
-`false`: `body` — строка.
 
 ```text
 raw = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,binary-body-mode=false,script-path=raw.js
 ```
 
+`body` — строка.
+
 #### <span class="concord-new-field">true</span> {#binary-body-mode-true}
 
-`true`: `body` — `ArrayBuffer`, читается через `new Uint8Array($response.body)`; возвращаемое тело тоже можно дать как `ArrayBuffer` или его представление.
-
 ```text
 raw = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,binary-body-mode=true,script-path=raw.js
 ```
 
-В строках модулей Quantumult X `body` — строка (байты, когда не UTF-8),
-рядом есть `bodyBytes` (`ArrayBuffer`).
+`body` — `ArrayBuffer`, читаемый через `new Uint8Array($response.body)`. Возвращаемое тело также может быть `ArrayBuffer` или его представлением.
 
-```text
-raw = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,binary-body-mode=true,script-path=raw.js
-```
+### <span class="concord-new-field">Строки модулей Quantumult X</span> {#binary-body-mode-quantumult-x}
+
+В строках модулей Quantumult X `body` — строка, а при не-UTF-8 — байты. Есть также `bodyBytes` (`ArrayBuffer`).
 
 ## <span class="concord-new-field">full-header-mode</span> {#full-header-mode}
 
-Форма `headers` в скриптах HTTP, по умолчанию `false`.
+Форма `headers` в HTTP-скриптах, по умолчанию `false`.
 
 #### <span class="concord-new-field">false</span> {#full-header-mode-false}
-
-`false`: `headers` — объект, ключи которого — имена заголовков в канонической форме, несколько значений с одним именем соединены через `, `; чтение и запись по имени нечувствительны к регистру.
 
 ```text
 clean = type=http-response,pattern=^https://api\.example\.com/,full-header-mode=false,script-path=clean.js
 ```
 
+`headers` — объект с ключами из канонических имён заголовков, повторяющиеся значения соединяются через `, `. Чтение и запись по имени нечувствительны к регистру.
+
 #### <span class="concord-new-field">true</span> {#full-header-mode-true}
 
-`true`: `headers` — массив записей `{field, value}`, отсортированный по имени, каждое из нескольких значений с одним именем занимает отдельную запись.
-
 ```text
 clean = type=http-response,pattern=^https://api\.example\.com/,full-header-mode=true,script-path=clean.js
 ```
 
-В обеих формах возвращаемые через `$done` `headers` можно писать объектом или
-массивом записей. Хвосты ответа `trailers` (когда полное тело прочитано и они есть)
-принимают ту же форму.
+`headers` — массив записей `{field, value}`, отсортированный по имени. Повторяющиеся значения занимают по одной записи.
 
-```text
-clean = type=http-response,pattern=^https://api\.example\.com/,full-header-mode=true,script-path=clean.js
-```
+### <span class="concord-new-field">headers, возвращаемые $done</span> {#full-header-mode-done}
+
+В обеих формах `headers`, возвращаемые `$done`, можно писать объектом или массивом записей.
+
+### <span class="concord-new-field">trailers</span> {#full-header-mode-trailers}
+
+`trailers` ответа принимают ту же форму. Они появляются, когда полное тело было прочитано и они существуют.
 
 ## <span class="concord-new-field">max-size</span> {#max-size}
 
@@ -435,7 +547,14 @@ daily = type=cron,cronexp="*/15 * * * *",script-path=daily.js
 daily = type=cron,cronexp="0 9 ? * mon",script-path=daily.js
 ```
 
-Каждое поле можно писать как `*`, `?`, одно значение, список через запятую, диапазон `a-b` и `/шаг`.
+Каждое поле можно писать как:
+
+- `*`
+- `?`
+- одно значение
+- список через запятую
+- диапазон `a-b`
+- `/шаг`
 
 ```text
 daily = type=cron,cronexp="0 9 * jan mon",script-path=daily.js
@@ -459,8 +578,11 @@ daily = type=cron,cronexp="0 9 * * mon-fri",script-path=daily.js
 
 ## <span class="concord-new-field">event-name</span> {#event-name}
 
-Имя события, при котором выполняется скрипт `event`, обязательно. Значения —
-`network-changed`, `engine-started`, `profile-reloaded`.
+Имя события, по которому выполняется скрипт `event`, обязательно.
+
+- `network-changed`
+- `engine-started`
+- `profile-reloaded`
 
 ```text
 net = type=event,event-name=network-changed,script-path=net.js
@@ -468,21 +590,65 @@ net = type=event,event-name=network-changed,script-path=net.js
 
 ## <span class="concord-new-field">tag</span> {#tag}
 
-Имя устаревшей строки. Без него имя — имя файла скрипта или значение после
-типа, см. ниже. Имя именованной строки (`имя = …`) — текст слева от знака
-равенства. Устаревшая строка без `tag`: типы HTTP, `cron`
-и `event` берут имя файла скрипта в качестве имени; типы `generic`, `rule`
-и `dns` берут значение после типа, а когда значения тоже нет, используют имя файла.
+Имя старой строки.
 
 ```text
 http-request ^https://api\.example\.com/ script-path=clean.js,tag=clean,requires-body=true
 ```
 
+### <span class="concord-new-field">Именованные строки</span> {#tag-named-line}
+
+```text
+clean = type=http-response,pattern=^https://api\.example\.com/,script-path=clean.js
+```
+
+Имя именованной строки (`имя = …`) — текст слева от знака равенства.
+
+### <span class="concord-new-field">Старая строка без tag</span> {#tag-legacy-omitted}
+
+Когда опущен, имя — имя файла скрипта или значение после типа, как ниже.
+
+#### <span class="concord-new-field">http-request</span> {#tag-legacy-http-request}
+
+HTTP-типы используют имя файла скрипта как имя.
+
+#### <span class="concord-new-field">http-response</span> {#tag-legacy-http-response}
+
+HTTP-типы используют имя файла скрипта как имя.
+
+#### <span class="concord-new-field">cron</span> {#tag-legacy-cron}
+
+Тип `cron` использует имя файла скрипта как имя.
+
+#### <span class="concord-new-field">event</span> {#tag-legacy-event}
+
+Тип `event` использует имя файла скрипта как имя.
+
+#### <span class="concord-new-field">generic</span> {#tag-legacy-generic}
+
+Тип `generic` использует значение после типа как имя. Без значения тоже используется имя файла.
+
+#### <span class="concord-new-field">rule</span> {#tag-legacy-rule}
+
+Тип `rule` использует значение после типа как имя. Без значения тоже используется имя файла.
+
+#### <span class="concord-new-field">dns</span> {#tag-legacy-dns}
+
+Тип `dns` использует значение после типа как имя. Без значения тоже используется имя файла.
+
 ## <span class="concord-new-field">API времени выполнения</span> {#runtime}
 
-Глобальная переменная, заданная в одном выполнении, не появляется в
-следующем выполнении. `$done(...)` даёт результат и завершает выполнение.
-В скрипте можно записать `return` на верхнем уровне.
+### <span class="concord-new-field">Глобальные переменные</span> {#runtime-globals}
+
+Глобальные переменные, установленные в одном запуске, не появляются в следующем запуске.
+
+### <span class="concord-new-field">$done</span> {#runtime-done}
+
+`$done(...)` даёт результат и завершает запуск.
+
+### <span class="concord-new-field">return</span> {#runtime-return}
+
+`return` можно писать на верхнем уровне скрипта.
 
 ### <span class="concord-new-field">$request и $response</span> {#request-response}
 
@@ -694,17 +860,43 @@ $request.dnsResult.v6Addresses
 
 ### <span class="concord-new-field">$done</span> {#done}
 
-`$done(value)` завершает выполнение и даёт результат, форма зависит от типа. Результат — первый вызов.
+`$done(value)` завершает запуск и даёт результат в форме, зависящей от типа. Берётся результат первого вызова.
 
-Тело можно дать строкой, `ArrayBuffer` или его представлением, а также
-объектом; объект выступает телом JSON.
+#### <span class="concord-new-field">Формы тела</span> {#done-body-forms}
 
-Типы не HTTP отвечают любым значением JSON:
+- строка
+- `ArrayBuffer` или его представление
+- объект, как тело JSON
 
-Есть в скриптах всех типов:
+#### <span class="concord-new-field">Не-HTTP типы</span> {#done-non-http}
 
-Дополнительно по типу есть: `$request`, `$response`, `$cronexp`, `$event`,
-`$trigger` (только ручные запуски), `$domain` (только `dns`).
+Не-HTTP типы отвечают любым значением JSON.
+
+#### <span class="concord-new-field">Объекты во всех типах</span> {#done-common-objects}
+
+У всех типов скриптов есть эти объекты:
+
+- `$script`
+- `$environment`
+- `$argument`
+- `console`
+- `setTimeout`, `clearTimeout`
+- `$persistentStore`
+- `$notification.post`
+- `$httpClient`
+- `$utils.ungzip`
+- `URL`, `URLSearchParams`
+- `TextEncoder`, `TextDecoder`
+- `btoa`, `atob`
+
+#### <span class="concord-new-field">Объекты по типу</span> {#done-type-objects}
+
+- `$request`
+- `$response`
+- `$cronexp`
+- `$event`
+- `$trigger`, только ручные запуски
+- `$domain`, только `dns`
 
 #### <span class="concord-new-field">http-request</span> {#done-http-request}
 
@@ -792,11 +984,29 @@ $done({matched: true})
 
 #### <span class="concord-new-field">dns</span> {#done-dns}
 
-`{address}` или `{addresses: [...]}`, можно с `ttl` (секунды); или `{server}` или `{servers: [...]}`, указывающие серверы DNS (IP или IP:порт, порт по умолчанию 53)
-
 ```javascript
 $done({address: "1.2.3.4"})
 ```
+
+##### <span class="concord-new-field">address</span> {#done-dns-address}
+
+`{address}` даёт один адрес.
+
+##### <span class="concord-new-field">addresses</span> {#done-dns-addresses}
+
+`{addresses: [...]}` даёт несколько адресов.
+
+##### <span class="concord-new-field">ttl</span> {#done-dns-ttl}
+
+Можно включить `ttl`, в секундах.
+
+##### <span class="concord-new-field">server</span> {#done-dns-server}
+
+`{server}` называет DNS-сервер в виде IP или IP:порт. Порт по умолчанию 53.
+
+##### <span class="concord-new-field">servers</span> {#done-dns-servers}
+
+`{servers: [...]}` называет несколько DNS-серверов в той же форме, что `server`.
 
 #### <span class="concord-new-field">cron</span> {#done-cron}
 
@@ -872,43 +1082,107 @@ clearTimeout(timer)
 
 ### <span class="concord-new-field">$persistentStore</span> {#persistentstore}
 
-Постоянные пары ключ-значение。
+Постоянные пары ключ-значение.
+
+#### <span class="concord-new-field">$persistentStore.read(key)</span> {#persistentstore-read}
 
 ```javascript
 $persistentStore.read("key")
 ```
 
-`$persistentStore.read(key)` читает строку, при отсутствии возвращает `null`;
-`$persistentStore.write(value, key)` пишет строку, при `value`, равном `null`, удаляет.
-Без `key` ключом служит имя скрипта. Общий предел — 8 MiB, предел одного значения — 4 MiB.
+Читает строку. Возвращает `null`, когда отсутствует.
+
+#### <span class="concord-new-field">$persistentStore.write(value, key)</span> {#persistentstore-write}
+
+```javascript
+$persistentStore.write("value", "key")
+```
+
+Пишет строку. `value` равное `null` удаляет.
+
+#### <span class="concord-new-field">Ключ не задан</span> {#persistentstore-no-key}
+
+Без `key` ключом служит имя скрипта.
+
+#### <span class="concord-new-field">Пределы</span> {#persistentstore-limits}
+
+Общий предел 8 MiB. Предел одного значения 4 MiB.
 
 ### <span class="concord-new-field">$notification.post</span> {#notification-post}
 
-Отправляет уведомление。
+Отправляет уведомление.
 
 ```javascript
 $notification.post("title", "subtitle", "body")
 ```
 
-`$notification.post(title, subtitle, body, options)` отправляет уведомление;
-`options` можно дать строкой URL или объектом с `url`, `open-url`, `openUrl`.
+#### <span class="concord-new-field">options как строка URL</span> {#notification-options-url}
+
+`options` может быть строкой URL.
+
+#### <span class="concord-new-field">options как объект</span> {#notification-options-object}
+
+`options` может быть объектом с этими ключами:
+
+- `url`
+- `open-url`
+- `openUrl`
 
 ### <span class="concord-new-field">$httpClient</span> {#apis}
 
-Скрипт сам отправляет HTTP-запросы。
+Скрипт сам делает HTTP-запросы.
 
 ```javascript
 $httpClient.get("https://api.example.com/", (error, response, body) => {})
 ```
 
-`$httpClient.get/post/put/delete/head/options/patch(options, callback)`:
-`options` — строка URL или
-`{url, headers, body, timeout, 'auto-redirect', 'binary-mode', insecure}`.
-Когда `body` дан объектом, он отправляется в форме JSON. Обратный вызов —
-`callback(error, response, body)`, `response` содержит `status`, `statusCode`
-и `headers`; при истинном `'binary-mode'` `body` — `Uint8Array`, иначе строка.
-Следует не более чем за 20 перенаправлениями; `timeout` по умолчанию 5 секунд,
-меньше 300 считается в секундах, 300 и выше — в миллисекундах.
+#### <span class="concord-new-field">Методы</span> {#httpclient-methods}
+
+- `$httpClient.get`
+- `$httpClient.post`
+- `$httpClient.put`
+- `$httpClient.delete`
+- `$httpClient.head`
+- `$httpClient.options`
+- `$httpClient.patch`
+
+Все методы выше имеют форму `(options, callback)`.
+
+#### <span class="concord-new-field">options как строка URL</span> {#httpclient-options-url}
+
+`options` — строка URL.
+
+#### <span class="concord-new-field">options как объект</span> {#httpclient-options-object}
+
+`options` — объект с этими ключами:
+
+- `url`
+- `headers`
+- `body`
+- `timeout`
+- `'auto-redirect'`
+- `'binary-mode'`
+- `insecure`
+
+#### <span class="concord-new-field">body как объект</span> {#httpclient-body-object}
+
+Объект `body` отправляется как JSON.
+
+#### <span class="concord-new-field">callback</span> {#httpclient-callback}
+
+Обратный вызов — `callback(error, response, body)`. `response` содержит `status`, `statusCode` и `headers`.
+
+#### <span class="concord-new-field">binary-mode</span> {#httpclient-binary-mode}
+
+При истинном `'binary-mode'` `body` — `Uint8Array`. Иначе это строка.
+
+#### <span class="concord-new-field">Перенаправления</span> {#httpclient-redirects}
+
+Следует не более чем за 20 перенаправлениями.
+
+#### <span class="concord-new-field">timeout</span> {#httpclient-timeout}
+
+`timeout` по умолчанию 5 секунд. Ниже 300 — в секундах; при 300 и выше — в миллисекундах.
 
 ### <span class="concord-new-field">$utils.ungzip</span> {#utils-ungzip}
 
@@ -968,41 +1242,65 @@ atob("dGV4dA==")
 
 ### <span class="concord-new-field">Объекты совместимости Quantumult X</span> {#quantumult}
 
-Когда в скрипте записаны `$task.fetch`, `$prefs.` или `$notify(`
-и не записаны `$httpClient`, `$persistentStore`, `$notification`,
-в скрипте также есть объекты в форме Quantumult X:
+Когда скрипт содержит любую из этих форм, у него также есть объекты формы Quantumult X:
+
+- `$task.fetch`
+- `$prefs.`
+- `$notify(`
+
+И он не содержит этих форм:
+
+- `$httpClient`
+- `$persistentStore`
+- `$notification`
 
 #### <span class="concord-new-field">$task.fetch</span> {#task-fetch}
-
-`$task.fetch(request)`: возвращает Promise, результат содержит `statusCode`, `headers`, `body` и `bodyBytes`; `opts.redirection`, `opts['skip-cert-verify']` действуют.
 
 ```javascript
 $task.fetch("https://api.example.com/")
 ```
 
-#### <span class="concord-new-field">$prefs.valueForKey</span> {#prefs-valueforkey}
+`$task.fetch(request)` возвращает Promise.
 
-`$prefs.valueForKey / setValueForKey / removeValueForKey`: как `$persistentStore`, при отсутствии читается `undefined`.
+##### <span class="concord-new-field">Результат</span> {#task-fetch-result}
+
+Результат содержит:
+
+- `statusCode`
+- `headers`
+- `body`
+- `bodyBytes`
+
+##### <span class="concord-new-field">opts</span> {#task-fetch-opts}
+
+- `opts.redirection`
+- `opts['skip-cert-verify']`
+
+Опции выше действуют.
+
+#### <span class="concord-new-field">$prefs.valueForKey</span> {#prefs-valueforkey}
 
 ```javascript
 $prefs.valueForKey("key")
 ```
 
-#### <span class="concord-new-field">$prefs.setValueForKey</span> {#prefs-setvalueforkey}
+Чтение `$prefs`, как `$persistentStore`. Возвращает `undefined`, когда отсутствует.
 
-`$prefs.valueForKey / setValueForKey / removeValueForKey`: как `$persistentStore`, при отсутствии читается `undefined`.
+#### <span class="concord-new-field">$prefs.setValueForKey</span> {#prefs-setvalueforkey}
 
 ```javascript
 $prefs.setValueForKey("key")
 ```
 
-#### <span class="concord-new-field">$prefs.removeValueForKey</span> {#prefs-removevalueforkey}
+Запись `$prefs`, как `$persistentStore`.
 
-`$prefs.valueForKey / setValueForKey / removeValueForKey`: как `$persistentStore`, при отсутствии читается `undefined`.
+#### <span class="concord-new-field">$prefs.removeValueForKey</span> {#prefs-removevalueforkey}
 
 ```javascript
 $prefs.removeValueForKey("key")
 ```
+
+Удаление `$prefs`, как `$persistentStore`.
 
 #### <span class="concord-new-field">$notify</span> {#notify}
 
@@ -1012,11 +1310,7 @@ $prefs.removeValueForKey("key")
 $notify("title", "subtitle", "message")
 ```
 
-## <span class="concord-new-field">Устаревшие строки</span> {#legacy}
-
-Устаревшая строка Loon имеет такую форму: тип пишется в начале строки, за ним —
-значение этого типа, затем параметры через запятую, а `tag` задаёт имя.
-Параметры те же, что в именованных строках.
+## <span class="concord-new-field">Старые строки</span> {#legacy}
 
 ```text
 http-request ^https://api\.example\.com/ script-path=clean.js,tag=clean,requires-body=true
@@ -1024,8 +1318,32 @@ cron 0 9 * * * script-path=daily.js,tag=daily
 network-changed script-path=net.js,tag=net
 ```
 
-Значение типов HTTP — `pattern`, несколько полей `cron` вместе образуют `cronexp`, значение `event` — имя события.
+Старая строка Loon имеет эту форму: тип в начале строки, затем значение этого типа, затем параметры через запятую. `tag` даёт имя, а параметры те же, что в именованных строках.
 
-`network-changed` в начале строки эквивалентен событию `network-changed` типа `event`.
+### <span class="concord-new-field">Значение HTTP-типа</span> {#legacy-http-value}
 
-В модулях регулярное выражение URL устаревшей строки HTTP нечувствительно к регистру; в собственных устаревших строках конфигурации регулярное выражение URL чувствительно к регистру.
+Значение HTTP-типов — `pattern`.
+
+### <span class="concord-new-field">Значение cron</span> {#legacy-cron-value}
+
+Несколько полей значения `cron` вместе образуют `cronexp`.
+
+### <span class="concord-new-field">Значение event</span> {#legacy-event-value}
+
+Значение `event` — имя события.
+
+### <span class="concord-new-field">network-changed</span> {#legacy-network-changed}
+
+```text
+network-changed script-path=net.js,tag=net
+```
+
+`network-changed` в начале строки равен событию `network-changed` типа `event`.
+
+### <span class="concord-new-field">Регистр шаблона URL</span> {#legacy-pattern-case}
+
+```text
+http-request ^https://api\.example\.com/ script-path=clean.js,tag=clean
+```
+
+В старых HTTP-строках в модулях шаблон URL нечувствителен к регистру. В собственных старых строках конфигурации шаблон URL чувствителен к регистру.

@@ -5,9 +5,13 @@ description: "Плагины Loon MITM в Concord: объявления [Argumen
 
 # <span class="concord-new-title">Плагины Loon</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#loon}
 
-Часть разделов у плагинов Loon общая с модулями Surge, а сверх того есть
-настраиваемые аргументы, удалённые наборы правил, устаревшие и новые строки
-`[Rewrite]`, а также новые строки `[Script]`.
+Часть разделов у плагинов Loon общая с модулями Surge, а сверх того
+есть:
+
+- `[Argument]` настраиваемые аргументы
+- `[Remote Rule]` удалённые наборы правил
+- `[Rewrite]` устаревшие и новые строки
+- `[Script]` новые строки
 
 ```text
 #!name=Example
@@ -26,21 +30,80 @@ cron "0 9 * * *" then script("https://cdn.test/daily.js") with tag="Daily"
 hostname = api.example.com, ads.example.com
 ```
 
-`[Argument]` объявляет переключатель `enabled` и текст `host`; их
+### <span class="concord-new-title">[Argument]</span>
+
+```text
+enabled = switch,true
+host = input,api.example.com
+```
+
+`[Argument]` объявляет переключатель `enabled` и текст `host`. Их
 значения можно менять в настройках модуля.
-В строке `[Rule]` политика не указана; политика — `DIRECT`.
+
+### <span class="concord-new-title">[Rule]</span>
+
+```text
+DOMAIN-SUFFIX,example.com
+```
+
+В строке `[Rule]` политика не указана. Политика — `DIRECT`.
+
+### <span class="concord-new-title">[Rewrite]: устаревшие строки</span>
+
+```text
+^https://ads\.example\.com/ reject
+^https://api\.example\.com/ header-add X-Host {host}
+```
+
 Первые две строки `[Rewrite]` — устаревшие: отклонить запрос и добавить
 заголовок запроса, при этом `{host}` заменяется значением аргумента
-`host`. Третья — строка нового стиля: когда переключатель истинен и URL
+`host`.
+
+### <span class="concord-new-title">[Rewrite]: новая строка</span>
+
+```text
+response if ${enabled} == true && ${url} ~= /^https:\/\/api\.example\.com\// then response.json.delete("data.ads")
+```
+
+Третья — строка нового стиля: когда переключатель истинен и URL
 совпадает, `data.ads` удаляется из JSON ответа.
+
+### <span class="concord-new-title">[Script]</span>
+
+```text
+cron "0 9 * * *" then script("https://cdn.test/daily.js") with tag="Daily"
+```
+
 `[Script]` — строка скрипта нового стиля со временем запуска в 9 часов
 каждый день.
-`hostname` в `[MITM]` перечисляет `api.example.com` и
-`ads.example.com`.
+
+### <span class="concord-new-title">[MITM]</span>
+
+```text
+hostname = api.example.com, ads.example.com
+```
+
+`hostname` в `[MITM]` перечисляет `api.example.com` и `ads.example.com`.
+
+### <span class="concord-new-title">Общие разделы</span>
+
+```text
+[General]
+[Rule]
+[Script]
+```
 
 Ключи Surge в `[General]`, базовая форма `[Rule]` и устаревшие строки
-`[Script]` находятся в разделе [Модули Surge](../surge/index.md). В метаданных
-`#!tag` — текст отображения категории, когда нет `#!category`.
+`[Script]` находятся в разделе [Модули Surge](../surge/index.md).
+
+### <span class="concord-new-title">#!tag</span>
+
+```text
+#!tag=<категория>
+```
+
+В метаданных `#!tag` — текст отображения категории, когда нет
+`#!category`.
 
 ## <span class="concord-new-title">Аргументы</span> {#argument}
 
@@ -60,9 +123,15 @@ hostname = api.example.com, ads.example.com
 
 ## <span class="concord-new-title">Перезапись (устаревший синтаксис)</span> {#rewrite-legacy}
 
-Устаревшие строки `[Rewrite]` — действия отказа, перезапись URL,
-действия с заголовками, действия с телом и подмена тела — в разделе
-[Перезапись (устаревший синтаксис)](rewrite-legacy.md).
+Устаревшие строки `[Rewrite]` включают:
+
+- действия отказа
+- перезапись URL
+- действия с заголовками
+- действия с телом
+- подмену тела
+
+См. [Перезапись (устаревший синтаксис)](rewrite-legacy.md).
 
 ## <span class="concord-new-title">Перезапись (новый синтаксис)</span> {#rewrite-new}
 

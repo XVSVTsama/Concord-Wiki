@@ -47,11 +47,27 @@ With the policy omitted, the policy is `DIRECT`.
 https://cdn.test/rules.txt,Proxy,update-interval=86400
 ```
 
-`update-interval` is an option of a URL rule-set line in `[Rule]`;
-the value is the update interval in seconds, written after the
-policy. A negative value means no updates; omitted, the update
-interval is the host default. A `no-resolve` on the same line means
-a match does not trigger DNS resolution.
+`update-interval` is an option of a URL rule-set line in `[Rule]`. The
+value is the update interval in seconds, written after the policy.
+
+#### <span class="concord-new-title">Negative and omitted</span>
+
+```text
+https://cdn.test/rules.txt,Proxy,update-interval=-1
+https://cdn.test/rules.txt,Proxy
+```
+
+A negative value means no updates. Omitted, the update interval is the
+host default.
+
+#### <span class="concord-new-title">no-resolve</span>
+
+```text
+https://cdn.test/rules.txt,Proxy,no-resolve
+```
+
+A `no-resolve` on the same line means a match does not trigger DNS
+resolution.
 
 `[Remote Rule]` holds one remote rule set per line:
 
@@ -74,13 +90,43 @@ the policy and options follow it.
 https://cdn.test/rules.txt,policy=Proxy
 ```
 
-`policy` is the policy of the remote rule set; the value is a policy
-name. The policy can also be the positional segment after the URL,
-as in `https://cdn.test/rules.txt,Proxy`. Omitted, the policy is
-`DIRECT`. The positional form holds only in the first segment after
-the URL; `policy=` can be written in any segment after the URL, and
-written after the positional form it prevails. Rules in the set that
-match use this policy.
+`policy` is the policy of the remote rule set. The value is a policy
+name.
+
+#### <span class="concord-new-title">Positional form</span>
+
+```text
+https://cdn.test/rules.txt,Proxy
+```
+
+The policy can also be the positional segment after the URL, as in
+`https://cdn.test/rules.txt,Proxy`.
+
+#### <span class="concord-new-title">Default</span>
+
+```text
+https://cdn.test/rules.txt
+```
+
+Omitted, the policy is `DIRECT`.
+
+#### <span class="concord-new-title">policy=</span>
+
+```text
+https://cdn.test/rules.txt,Proxy,policy=DIRECT
+```
+
+The positional form holds only in the first segment after the URL.
+`policy=` can be written in any segment after the URL, and written after
+the positional form it prevails.
+
+#### <span class="concord-new-title">On a match</span>
+
+```text
+https://cdn.test/rules.txt,policy=Proxy
+```
+
+Rules in the set that match use this policy.
 
 ### <span class="concord-new-title">tag</span> {#tag}
 
@@ -101,5 +147,12 @@ https://cdn.test/rules.txt,Proxy,enabled=false
 
 `enabled` decides whether the line is enabled. A line with
 `enabled=false` is not enabled and the rule set does not enter the
-rules; omitted, it is enabled. The name and `false` are
-case-insensitive.
+rules. Omitted, it is enabled.
+
+#### <span class="concord-new-title">Case</span>
+
+```text
+https://cdn.test/rules.txt,Proxy,ENABLED=FALSE
+```
+
+The name and `false` are case-insensitive.

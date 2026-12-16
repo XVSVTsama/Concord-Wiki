@@ -149,9 +149,16 @@ GIF 1×1, ничего не отправляется вверх по цепоч�
 ^https://old\.example\.com/(.*) 302 https://new.example.com/$1
 ```
 
-За `302` следует цель перенаправления. Совпадение получает ответ
-302, `Location` — строка цели с раскрытыми в ней захватывающими
-группами; запрос не отправляется вверх по цепочке по исходному URL.
+За `302` следует цель перенаправления. Совпадение получает ответ 302,
+`Location` — строка цели с раскрытыми в ней захватывающими группами.
+Запрос не отправляется вверх по цепочке по исходному URL.
+
+#### <span class="concord-new-title">Действие после цели</span>
+
+```text
+^https://old\.example\.com/(.*) https://new.example.com/$1 302
+```
+
 С действием после цели строка имеет вид
 `<регулярное выражение> <цель> 302`, смысл тот же.
 
@@ -171,11 +178,19 @@ GIF 1×1, ничего не отправляется вверх по цепоч�
 ^https://old\.example\.com/(.*) header https://new.example.com/$1
 ```
 
-За `header` следует переписанный URL запроса. При совпадении URL
-запроса становится строкой цели с раскрытыми в ней захватывающими
-группами, и запрос отправляется дальше по новому URL. Только цель
-без действия даёт то же действие; с действием после цели строка
-имеет вид `<регулярное выражение> <цель> header`.
+За `header` следует переписанный URL запроса. При совпадении URL запроса
+становится строкой цели с раскрытыми в ней захватывающими группами, и
+запрос отправляется дальше по новому URL.
+
+#### <span class="concord-new-title">Действие после цели</span>
+
+```text
+^https://old\.example\.com/(.*) https://new.example.com/$1
+^https://old\.example\.com/(.*) https://new.example.com/$1 header
+```
+
+Только цель без действия даёт то же действие. С действием после цели
+строка имеет вид `<регулярное выражение> <цель> header`.
 
 ### <span class="concord-new-title">url</span> {#url}
 
@@ -183,9 +198,17 @@ GIF 1×1, ничего не отправляется вверх по цепоч�
 ^https://old\.example\.com/(.*) url header https://new.example.com/$1
 ```
 
-За `url` следуют действие и заменяющий URL, в форме и с действием
-формы `url` в разделе [Строки перезаписи](../../rewrite.md#url-rewrite);
-вся строка читается в этой форме.
+За `url` следуют действие и заменяющий URL.
+
+#### <span class="concord-new-title">Форма url</span>
+
+```text
+^https://old\.example\.com/(.*) url header https://new.example.com/$1
+```
+
+Форма и действие — как у формы `url` в разделе
+[Строки перезаписи](../../rewrite.md#url-rewrite). Вся строка читается в
+этой форме.
 
 ## <span class="concord-new-field">Действия с заголовками</span>
 
@@ -223,11 +246,18 @@ GIF 1×1, ничего не отправляется вверх по цепоч�
 ```
 
 Каждая группа `header-add` — `<имя> <значение>`, одна строка может
-содержать несколько групп. При совпадении эти заголовки добавляются
-в голову сообщения; префикс `request-` действует на заголовки
-запроса, `response-` — на заголовки ответа, без префикса — на
-заголовки запроса. Когда заголовок с тем же именем уже существует,
-новое значение стоит рядом со старым.
+содержать несколько групп. При совпадении эти заголовки добавляются в
+голову сообщения. Префикс `request-` действует на заголовки запроса,
+`response-` — на заголовки ответа, без префикса — на заголовки запроса.
+
+#### <span class="concord-new-title">Заголовок с тем же именем</span>
+
+```text
+^https://api\.example\.com/ header-add X-Env prod
+```
+
+Когда заголовок с тем же именем уже существует, новое значение стоит
+рядом со старым.
 
 ### <span class="concord-new-title">header-replace</span> {#header-replace}
 
@@ -235,10 +265,20 @@ GIF 1×1, ничего не отправляется вверх по цепоч�
 ^https://api\.example\.com/ response-header-replace Server concord
 ```
 
-Каждая группа `header-replace` — `<имя> <значение>`, одна строка
-может содержать несколько групп. При совпадении значение названного
-заголовка заменяется данным значением. Префикс определяет заголовки
-запроса или ответа; без префикса — заголовки запроса.
+Каждая группа `header-replace` — `<имя> <значение>`, одна строка может
+содержать несколько групп. При совпадении значение названного заголовка
+заменяется данным значением.
+
+#### <span class="concord-new-title">Префикс</span>
+
+```text
+^https://api\.example\.com/ request-header-replace Server concord
+^https://api\.example\.com/ response-header-replace Server concord
+^https://api\.example\.com/ header-replace Server concord
+```
+
+Префикс определяет заголовки запроса или ответа. Без префикса —
+заголовки запроса.
 
 ### <span class="concord-new-title">header-del</span> {#header-del}
 
@@ -246,9 +286,18 @@ GIF 1×1, ничего не отправляется вверх по цепоч�
 ^https://api\.example\.com/ response-header-del Server
 ```
 
-Каждая группа `header-del` — одно `<имя>`, одна строка может
-содержать несколько имён. При совпадении эти заголовки удаляются.
-Префикс определяет заголовки запроса или ответа; без префикса —
+Каждая группа `header-del` — одно `<имя>`, одна строка может содержать
+несколько имён. При совпадении эти заголовки удаляются.
+
+#### <span class="concord-new-title">Префикс</span>
+
+```text
+^https://api\.example\.com/ request-header-del Server
+^https://api\.example\.com/ response-header-del Server
+^https://api\.example\.com/ header-del Server
+```
+
+Префикс определяет заголовки запроса или ответа. Без префикса —
 заголовки запроса.
 
 ### <span class="concord-new-title">header-replace-regex</span> {#header-replace-regex}
@@ -259,10 +308,20 @@ GIF 1×1, ничего не отправляется вверх по цепоч�
 
 Каждая группа `header-replace-regex` —
 `<имя> <регулярное выражение> <замена>`, одна строка может содержать
-несколько групп. При совпадении значение названного заголовка
-заменяется по регулярному выражению, `$1` и подобное в замене —
-захватывающие группы этого регулярного выражения. Префикс определяет
-заголовки запроса или ответа; без префикса — заголовки запроса.
+несколько групп. При совпадении значение названного заголовка заменяется
+по регулярному выражению, `$1` и подобное в замене — захватывающие
+группы этого регулярного выражения.
+
+#### <span class="concord-new-title">Префикс</span>
+
+```text
+^https://api\.example\.com/ request-header-replace-regex Server nginx concord
+^https://api\.example\.com/ response-header-replace-regex Server nginx concord
+^https://api\.example\.com/ header-replace-regex Server nginx concord
+```
+
+Префикс определяет заголовки запроса или ответа. Без префикса —
+заголовки запроса.
 
 ## <span class="concord-new-field">Действия с телом</span>
 
@@ -300,10 +359,34 @@ GIF 1×1, ничего не отправляется вверх по цепоч�
 ```
 
 Путь ключа записывается через точки, `[n]` — элемент массива, допустим
-префикс `$`, как в `data.ads[0]` и `$.data.ads`. Значение — значение
-JSON (число, булево, `null`, объект, массив, строка в кавычках); текст
-не в формате JSON — строковое значение. `\x20` в строке обозначает
-пробел.
+префикс `$`, как в `data.ads[0]` и `$.data.ads`.
+
+#### <span class="concord-new-title">Значение</span>
+
+```text
+^https://api\.example\.com/ response-body-json-add data.level 3
+^https://api\.example\.com/ response-body-json-add data.vip true
+^https://api\.example\.com/ response-body-json-add data.note "text"
+```
+
+Значение — значение JSON:
+
+- число
+- булево
+- `null`
+- объект
+- массив
+- строка в кавычках
+
+Текст не в формате JSON — строковое значение.
+
+#### <span class="concord-new-title">\x20</span>
+
+```text
+^https://api\.example\.com/ response-body-json-add data.note hello\x20world
+```
+
+`\x20` в строке обозначает пробел.
 
 ### <span class="concord-new-title">body-replace-regex</span> {#body-replace-regex}
 
@@ -314,9 +397,17 @@ JSON (число, булево, `null`, объект, массив, строка
 `body-replace-regex` записывается парами
 `<регулярное выражение> <замена>`, допустимо несколько пар. При
 совпадении каждая пара по очереди заменяет по регулярному выражению
-внутри тела, `$1` и подобное в замене — захватывающие группы этой
-пары. Префикс определяет тело запроса или ответа; без префикса —
-тело запроса.
+внутри тела, `$1` и подобное в замене — захватывающие группы этой пары.
+
+#### <span class="concord-new-title">Префикс</span>
+
+```text
+^https://api\.example\.com/ request-body-replace-regex "ad":true "ad":false
+^https://api\.example\.com/ response-body-replace-regex "ad":true "ad":false
+^https://api\.example\.com/ body-replace-regex "ad":true "ad":false
+```
+
+Префикс определяет тело запроса или ответа. Без префикса — тело запроса.
 
 ### <span class="concord-new-title">body-json-jq</span> {#body-json-jq}
 
@@ -324,11 +415,27 @@ JSON (число, булево, `null`, объект, массив, строка
 ^https://api\.example\.com/ response-body-json-jq del(.data.ads)
 ```
 
-За `body-json-jq` следует выражение jq, занимающее оставшийся текст
-от после действия до конца строки, включая пробелы; парные одинарные
-или двойные кавычки вокруг него не входят в выражение. При
-совпадении выражение преобразует тело JSON. Префикс определяет тело
-запроса или ответа; без префикса — тело запроса.
+За `body-json-jq` следует выражение jq, занимающее оставшийся текст от
+после действия до конца строки, включая пробелы. Парные одинарные или
+двойные кавычки вокруг него не входят в выражение.
+
+#### <span class="concord-new-title">При совпадении</span>
+
+```text
+^https://api\.example\.com/ response-body-json-jq del(.data.ads)
+```
+
+При совпадении выражение преобразует тело JSON.
+
+#### <span class="concord-new-title">Префикс</span>
+
+```text
+^https://api\.example\.com/ request-body-json-jq del(.data.ads)
+^https://api\.example\.com/ response-body-json-jq del(.data.ads)
+^https://api\.example\.com/ body-json-jq del(.data.ads)
+```
+
+Префикс определяет тело запроса или ответа. Без префикса — тело запроса.
 
 ### <span class="concord-new-title">body-json-add</span> {#body-json-add}
 
@@ -336,12 +443,28 @@ JSON (число, булево, `null`, объект, массив, строка
 ^https://api\.example\.com/ response-body-json-add data.vip true data.level 3
 ```
 
-`body-json-add` записывается парами `<путь ключа> <значение>`,
-допустимо несколько пар. При совпадении значения записываются по
-путям ключей, даже где пути нет, и существующее значение
-перезаписывается новым. Значение — значение JSON; текст, не
-являющийся JSON, — строковое значение. Префикс определяет тело
-запроса или ответа.
+`body-json-add` записывается парами `<путь ключа> <значение>`, допустимо
+несколько пар. При совпадении значения записываются по путям ключей,
+даже где пути нет, и существующее значение перезаписывается новым.
+
+#### <span class="concord-new-title">Значение</span>
+
+```text
+^https://api\.example\.com/ response-body-json-add data.vip true data.level 3
+```
+
+Значение — значение JSON. Текст, не являющийся JSON, — строковое
+значение.
+
+#### <span class="concord-new-title">Префикс</span>
+
+```text
+^https://api\.example\.com/ request-body-json-add data.vip true
+^https://api\.example\.com/ response-body-json-add data.vip true
+^https://api\.example\.com/ body-json-add data.vip true
+```
+
+Префикс определяет тело запроса или ответа.
 
 ### <span class="concord-new-title">body-json-replace</span> {#body-json-replace}
 
@@ -350,10 +473,27 @@ JSON (число, булево, `null`, объект, массив, строка
 ```
 
 `body-json-replace` записывается парами `<путь ключа> <значение>`,
-допустимо несколько пар. При совпадении значения записываются по
-путям ключей; где пути нет или его текущее значение `null`, эта пара
-не записывает, остальные продолжаются как обычно. Значение —
-значение JSON; текст, не являющийся JSON, — строковое значение.
+допустимо несколько пар. При совпадении значения записываются по путям
+ключей. Где пути нет или его текущее значение `null`, эта пара не
+записывает, остальные продолжаются как обычно.
+
+#### <span class="concord-new-title">Значение</span>
+
+```text
+^https://api\.example\.com/ response-body-json-replace data.vip true
+```
+
+Значение — значение JSON. Текст, не являющийся JSON, — строковое
+значение.
+
+#### <span class="concord-new-title">Префикс</span>
+
+```text
+^https://api\.example\.com/ request-body-json-replace data.vip true
+^https://api\.example\.com/ response-body-json-replace data.vip true
+^https://api\.example\.com/ body-json-replace data.vip true
+```
+
 Префикс определяет тело запроса или ответа.
 
 ### <span class="concord-new-title">body-json-del</span> {#body-json-del}
@@ -363,8 +503,17 @@ JSON (число, булево, `null`, объект, массив, строка
 ```
 
 `body-json-del` принимает один или несколько путей ключей. При
-совпадении эти пути удаляются. Префикс определяет тело запроса или
-ответа; без префикса — тело запроса.
+совпадении эти пути удаляются.
+
+#### <span class="concord-new-title">Префикс</span>
+
+```text
+^https://api\.example\.com/ request-body-json-del data.ads
+^https://api\.example\.com/ response-body-json-del data.ads
+^https://api\.example\.com/ body-json-del data.ads
+```
+
+Префикс определяет тело запроса или ответа. Без префикса — тело запроса.
 
 ## <span class="concord-new-field">Подмена тела</span>
 
@@ -379,9 +528,16 @@ JSON (число, булево, `null`, объект, массив, строка
 ^https://api\.example\.com/submit mock-request-body data-type=json data={"ok":true}
 ```
 
-За `mock-request-body` следуют параметры `key=value`. При
-совпадении тело, заданное параметрами, отправляется вверх как тело
-запроса, его тип содержимого определяется `data-type`.
+За `mock-request-body` следуют параметры `key=value`. При совпадении
+тело, заданное параметрами, отправляется вверх как тело запроса, его тип
+содержимого определяется `data-type`.
+
+#### <span class="concord-new-title">status-code</span>
+
+```text
+^https://api\.example\.com/submit mock-request-body data-type=json data={"ok":true}
+```
+
 `status-code` в подмене запроса не участвует.
 
 ### <span class="concord-new-title">mock-response-body</span> {#mock-response-body}
@@ -401,13 +557,30 @@ JSON (число, булево, `null`, объект, массив, строка
 ^https://api\.example\.com/config mock-response-body data-type=json data={"ads":false}
 ```
 
-`data-type` — тип содержимого тела, без учёта регистра, по
-умолчанию `text`. Допустимые значения — `json`, `text`,
-`text/event-stream`, `css`, `html`, `javascript`, `plain`, `png`,
-`gif`, `jpeg`, `tiff`, `svg`, `mp4` и `form-data`, каждое
-соответствует `Content-Type`, например `json` —
-`application/json`, а `text` и `plain` —
-`text/plain; charset=utf-8`.
+`data-type` — тип содержимого тела, без учёта регистра, по умолчанию
+`text`.
+
+#### <span class="concord-new-title">Допустимые значения</span>
+
+Допустимые значения:
+
+- `json`
+- `text`
+- `text/event-stream`
+- `css`
+- `html`
+- `javascript`
+- `plain`
+- `png`
+- `gif`
+- `jpeg`
+- `tiff`
+- `svg`
+- `mp4`
+- `form-data`
+
+Каждое соответствует `Content-Type`, например `json` —
+`application/json`, а `text` и `plain` — `text/plain; charset=utf-8`.
 
 ### <span class="concord-new-title">data</span> {#data}
 
@@ -415,10 +588,24 @@ JSON (число, булево, `null`, объект, массив, строка
 ^https://api\.example\.com/config mock-response-body data-type=text data=hello
 ```
 
-`data` — данные тела, по умолчанию пусто. Данные с пробелами
-записываются со всем полем в двойных кавычках, как в
-`data="hello world"`. Когда задан `data-path`, тело — содержимое
-файла, и `data` не участвует.
+`data` — данные тела, по умолчанию пусто.
+
+#### <span class="concord-new-title">С пробелами</span>
+
+```text
+^https://api\.example\.com/config mock-response-body data-type=text data="hello world"
+```
+
+Данные с пробелами записываются со всем полем в двойных кавычках, как в
+`data="hello world"`.
+
+#### <span class="concord-new-title">data-path</span>
+
+```text
+^https://api\.example\.com/config mock-response-body data-type=json data-path=config.json
+```
+
+Когда задан `data-path`, тело — содержимое файла, и `data` не участвует.
 
 ### <span class="concord-new-title">data-path</span> {#data-path}
 
@@ -427,9 +614,16 @@ JSON (число, булево, `null`, объект, массив, строка
 ```
 
 `data-path` — путь к файлу, по умолчанию нет. Когда задан, тело —
-содержимое этого файла, перед `data`. Вместе с
-`mock-data-is-base64=true` содержимое файла — тело, закодированное
-в base64.
+содержимое этого файла, перед `data`.
+
+#### <span class="concord-new-title">mock-data-is-base64=true</span>
+
+```text
+^https://api\.example\.com/logo mock-response-body data-type=png data-path=logo.txt mock-data-is-base64=true
+```
+
+Вместе с `mock-data-is-base64=true` содержимое файла — тело,
+закодированное в base64.
 
 ### <span class="concord-new-title">mock-data-is-base64</span> {#mock-data-is-base64}
 

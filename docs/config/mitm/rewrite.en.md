@@ -11,14 +11,51 @@ response with an empty JSON object:
 ^https://ads\.example\.com/ reject-dict
 ```
 
-The HTTPS host is in [`hostname`](index.md#hostname), and the device
-trusts the CA; plaintext HTTP is not decrypted.
+The HTTPS host is in [`hostname`](index.md#hostname) and the device trusts the CA. Plaintext HTTP is not decrypted.
 
-The five kinds of rewrites are in the five lists under `mitm`, one line each. A list may contain blank lines and comment lines starting with `#`.
+## <span class="concord-new-field">Lists and execution</span> {#lists-and-execution}
 
-A request passes in order through request header rewrite, URL rewrite and Map Local, request body mock, request body rewrite, and request scripts. A response passes in order through response header rewrite, response body rewrite, and response scripts.
+### <span class="concord-new-field">Five lists</span> {#five-lists}
 
-`url-rewrite`, `map-local`, and `request-body-mock` run only the first matching line. `header-rewrite` and `body-rewrite` all run in list order, and later lines see what earlier lines changed.
+- `url-rewrite`
+- `header-rewrite`
+- `body-rewrite`
+- `map-local`
+- `request-body-mock`
+
+The five kinds of rewrite live in five lists under `mitm`, one line each.
+
+### <span class="concord-new-field">Blank and comment lines</span> {#blank-and-comment-lines}
+
+```text
+# comment
+
+```
+
+A list may contain blank lines and comment lines starting with `#`.
+
+### <span class="concord-new-field">Execution order</span> {#execution-order}
+
+**Request header rewrite → URL rewrite and Map Local → request body mock → request body rewrite → request scripts**
+
+**Response header rewrite → response body rewrite → response scripts**
+
+Requests and responses pass through the stages in the orders above.
+
+### <span class="concord-new-field">First match</span> {#first-match}
+
+- `url-rewrite`
+- `map-local`
+- `request-body-mock`
+
+The three kinds above run only the first matching line.
+
+### <span class="concord-new-field">All matches</span> {#all-matches}
+
+- `header-rewrite`
+- `body-rewrite`
+
+The two kinds above run all lines in list order. Later lines see what earlier lines changed.
 
 ## <span class="concord-new-field">Common syntax</span> {#通用语法}
 
@@ -135,13 +172,19 @@ A literal `$`
 
 ## <span class="concord-new-field">Header conditions</span> {#头部条件}
 
-`header-rewrite`, `body-rewrite`, `map-local`, `request-body-mock`, and
-HTTP scripts carry a header condition after the URL regex and before the
-action. The corresponding `url-rewrite` form is `url-and-header`.
+These lines carry header conditions after the URL pattern and before the action:
+
+- `header-rewrite`
+- `body-rewrite`
+- `map-local`
+- `request-body-mock`
+- HTTP scripts
+
+The corresponding form in `url-rewrite` is `url-and-header`.
 
 ### <span class="concord-new-field">request-head</span> {#request-head}
 
-Request and response rules may carry it; judged against the request header text
+Both request and response rules may carry it; judged against the request head text.
 
 ```text
 http-request ^https://api\.example\.com/ request-head "(?i)^X-App-Version: 2\." header-add X-Seen yes
@@ -149,34 +192,61 @@ http-request ^https://api\.example\.com/ request-head "(?i)^X-App-Version: 2\." 
 
 ### <span class="concord-new-field">response-head</span> {#response-head}
 
-Response rules may carry it; judged against the response header text
+Response rules may carry it; judged against the response head text.
 
 ```text
 http-response ^https://api\.example\.com/ response-head "^HTTP/1\.1 200" header-add X-Seen yes
 ```
 
-Both conditions may appear together, and both must match for the rule to
-run; each condition appears at most once. Condition names are
-case-insensitive.
-
-A header condition is judged against the following text: the first line
-is the request line or status line, then one `Name: value` per line, with
-CRLF line endings and a final blank line. Header names in that text are
-in capitalized form, such as `Content-Type`. The request line holds only the
-method, path, and version, such as `GET /api/list?page=1 HTTP/1.1`,
-without the host; the host is in the `Host:` line right after it. A status
-line looks like `HTTP/1.1 404 Not Found`.
-
-Within one stage, every line's header conditions are judged against
-the headers as the stage began; rewrites that run earlier in the stage do
-not change the headers later lines' conditions are judged against.
+### <span class="concord-new-field">Both conditions together</span> {#both-head-conditions}
 
 ```text
 http-response ^https://api\.example\.com/ request-head "(?i)^X-App-Version: 2\." response-head "^HTTP/1\.1 200" header-add X-Seen yes
 ```
 
-This line adds `X-Seen: yes` to the response when the request carries
-`X-App-Version: 2.x` and the response status is 200.
+The two conditions may appear together, and the line runs when both match. Each kind appears at most once, and condition names are case-insensitive.
+
+The example adds `X-Seen: yes` to the response when the request carries `X-App-Version: 2.x` and the response status is 200.
+
+### <span class="concord-new-field">Head text</span> {#head-text}
+
+```text
+GET /api/list?page=1 HTTP/1.1
+Host: api.example.com
+Content-Type: application/json
+
+```
+
+Header conditions are judged against text in the form above. The first line is the request line or status line, each following line is one `Name: value`, lines end with CRLF, and a blank line ends the text.
+
+#### <span class="concord-new-field">Request line</span> {#head-text-request-line}
+
+```text
+GET /api/list?page=1 HTTP/1.1
+Host: api.example.com
+```
+
+The request line holds only the method, path, and version, without the host. The host is in the `Host:` line right after it.
+
+#### <span class="concord-new-field">Status line</span> {#head-text-status-line}
+
+```text
+HTTP/1.1 404 Not Found
+```
+
+The first line of response head text is the status line.
+
+#### <span class="concord-new-field">Header name form</span> {#head-text-header-names}
+
+```text
+Content-Type: application/json
+```
+
+Header names in this text take capitalized form, such as `Content-Type`.
+
+### <span class="concord-new-field">When judged</span> {#head-condition-timing}
+
+Within a stage, every line's header conditions are judged against the head as it was at the start of the stage. Rewrites run earlier in the stage do not change the head later lines are judged against.
 
 ## <span class="concord-new-field">url-rewrite</span> {#url-rewrite}
 
@@ -229,17 +299,37 @@ The action follows `url`
 
 Runs when both the URL and the request header text match
 
-The replacement URL replaces only the matched part; the unmatched text
-before and after stays, and capture groups may be referenced. The
-replacement URL for `header`, `302`, and `307` is required and is not
-`_`.
+### <span class="concord-new-field">Replacement scope</span> {#url-rewrite-replacement-scope}
 
-`header`, `302`, and `307` carry a replacement URL; reject actions do
-not carry one.
+```text
+^https://api\.example\.com/v1/ https://api.example.com/v2/ header
+```
 
-After a `header` rewrite, Map Local matching is judged against the new
-URL; `url-rewrite` does not run again. Rejects and redirects answer
-directly, and Map Local and later stages no longer run.
+The replacement URL replaces only the matched part; the unmatched text before and after is kept. Capture group references may be used.
+
+### <span class="concord-new-field">Actions with a replacement URL</span> {#url-rewrite-with-replacement}
+
+- `header`
+- `302`
+- `307`
+
+The actions above carry a replacement URL. The replacement URL is required and is not `_`.
+
+### <span class="concord-new-field">Reject actions</span> {#url-rewrite-reject-actions}
+
+```text
+^https://tracker\.example\.com/ _ reject
+```
+
+Reject actions carry no replacement URL.
+
+### <span class="concord-new-field">After header</span> {#after-header-action}
+
+After a `header` rewrite, Map Local matching is judged against the new URL. `url-rewrite` does not run again.
+
+### <span class="concord-new-field">After a reject or redirect</span> {#after-reject-or-redirect}
+
+Rejects and redirects answer directly. Map Local and the later stages no longer run.
 
 ```text
 ^https://tracker\.example\.com/ _ reject
@@ -321,8 +411,7 @@ Answer 200 with `[]`, `Content-Type: application/json`
 
 ## <span class="concord-new-field">header-rewrite</span> {#header-rewrite}
 
-The following two lines add `X-Client: concord` to requests and delete
-`X-Powered-By` from responses, respectively:
+The two lines below add `X-Client: concord` to the request and remove `X-Powered-By` from the response:
 
 ```text
 ^https://api\.example\.com/ header-add X-Client concord
@@ -333,25 +422,47 @@ http-response ^https://api\.example\.com/ header-del X-Powered-By
 http-response ^https://api\.example\.com/ response-head "^HTTP/1\.1 200" header-add X-Seen yes
 ```
 
-The direction prefix defaults to `http-request`. The prefix and action
-names are case-insensitive. All matching lines run in list order, and
-later lines see the headers earlier lines changed.
+### <span class="concord-new-field">Direction prefix</span> {#header-rewrite-direction}
 
-The value in `header-add` and `header-replace` is all remaining text to
-the end of the line and may contain spaces. Regex replacements may
-reference capture groups. The headers stay unchanged when the target
-header of `header-replace-regex` is absent or nothing matches.
+```text
+^https://api\.example\.com/ header-add X-Client concord
+http-response ^https://api\.example\.com/ header-del X-Powered-By
+```
+
+The direction prefix defaults to `http-request`. Prefixes and action names are case-insensitive.
+
+### <span class="concord-new-field">Execution order</span> {#header-rewrite-order}
+
+All matching lines run in list order. Later lines see the head as earlier lines changed it.
+
+### <span class="concord-new-field">Value takes the rest of the line</span> {#header-rewrite-value-to-end}
 
 ```text
 http-request ^https://api\.example\.com/ header-replace User-Agent MyApp/2.0 (iPhone)
+```
+
+The value in `header-add` and `header-replace` takes all remaining text to the end of the line and may contain spaces.
+
+### <span class="concord-new-field">Regex replacement</span> {#header-rewrite-regex}
+
+```text
 http-request ^https://api\.example\.com/ header-replace-regex Cookie "session=([0-9a-f]+)" "session=$1; theme=dark"
+```
+
+Regex replacement may reference capture groups. When the target header of `header-replace-regex` is absent or does not match, the head is unchanged.
+
+### <span class="concord-new-field">Header name case</span> {#header-rewrite-name-case}
+
+Header actions look headers up by name case-insensitively.
+
+### <span class="concord-new-field">Whole-head replacement</span> {#header-rewrite-whole-head}
+
+```text
 http-request ^https://api\.example\.com/legacy header-text-replace "^GET " "POST "
 http-response ^https://api\.example\.com/ header-text-replace "^HTTP/1\.1 404" "HTTP/1.1 200"
 ```
 
-Header actions look headers up by name case-insensitively.
-
-After a whole-head replacement, a request's method and path and a response's status code may differ from the original values, the path starts with `/`, and the target host is still the original host.
+After whole-head replacement, the request method and path and the response status code may differ from the originals, and the path starts with `/`. The target host remains the original host.
 
 ### <span class="concord-new-field">header-add</span> {#header-add}
 
@@ -395,17 +506,23 @@ http-request ^https://api\.example\.com/legacy header-text-replace "^GET " "POST
 
 ## <span class="concord-new-field">body-rewrite</span> {#body-rewrite}
 
-The following line sets `vip` to `true` and `level` to `9` in the
-response JSON:
+The line below sets `vip` to `true` and `level` to `9` in the response JSON:
 
 ```text
 http-response-jq ^https://api\.example\.com/user .vip = true | .level = 9
 ```
 
-The direction prefix is required. All matching lines run in list order,
-and later lines see the body earlier lines changed. A compressed body
-takes part in matching and rewriting as its decoded text; the rewritten
-body is UTF-8 text and carries no `Content-Encoding`.
+### <span class="concord-new-field">Direction prefix</span> {#body-rewrite-direction}
+
+The direction prefix is required.
+
+### <span class="concord-new-field">Execution order</span> {#body-rewrite-order}
+
+All matching lines run in list order. Later lines see the body as earlier lines changed it.
+
+### <span class="concord-new-field">Compressed bodies</span> {#body-rewrite-compressed}
+
+Compressed bodies take part in matching and rewriting as decoded text. The rewritten body is UTF-8 text without `Content-Encoding`.
 
 ### <span class="concord-new-field">Regex form</span> {#正则形式}
 
@@ -414,35 +531,56 @@ http-response ^https://api\.example\.com/ "vip":false "vip":true "level":0 "leve
 http-request ^https://api\.example\.com/login "password":"[^"]*" "password":""
 ```
 
+#### <span class="concord-new-field">Pairs</span> {#body-regex-pairs}
+
 ```text
 http-response ^https://api\.example\.com/ "vip":false "vip":true "level":0 "level":9
 ```
 
-Body regexes and replacements appear in pairs, and there may be several
-pairs; they run pair by pair in order, each pair seeing the previous
-pair's result. `^` and `$` match at each line's start and end,
-respectively; `.` does not cross lines, and `(?s)` means
-crossing lines. Every match in the body is replaced, and the replacement
-may reference capture groups. A regex or replacement containing spaces is
-wrapped in double quotes.
+Body patterns and replacements come in pairs, and there may be several pairs. Pairs run in order, and a later pair sees the result of the earlier one.
+
+#### <span class="concord-new-field">^ and $</span> {#body-regex-line-anchors}
+
+`^` and `$` match the start and end of each line.
+
+#### <span class="concord-new-field">. and (?s)</span> {#body-regex-dot}
+
+`.` does not cross lines. `(?s)` makes it cross lines.
+
+#### <span class="concord-new-field">All matches</span> {#body-regex-all-matches}
+
+All matches in the body are replaced. Replacements may reference capture groups.
+
+#### <span class="concord-new-field">Patterns and replacements with spaces</span> {#body-regex-quoting}
+
+Patterns or replacements containing spaces are enclosed in double quotes.
 
 ### <span class="concord-new-field">jq form</span> {#jq-形式}
 
 ```text
 http-request-jq ^https://api\.example\.com/track del(.device_id)
-```
-
-```text
 http-response-jq ^https://api\.example\.com/user .vip = true | .level = 9
 ```
 
-The jq expression is all remaining text to the end of the line and may
-contain spaces and quotes; when the whole thing is wrapped in one pair of
-quotes, the quotes are removed. The body is a single JSON value. The
-first value the expression gives becomes the new body; with no output,
-such as `empty`, the body stays as it was. The body
-JSON nesting limit is 128 levels, and the whole-stage time limit is
-5 seconds.
+#### <span class="concord-new-field">Expression takes the rest of the line</span> {#body-jq-expression}
+
+The jq expression takes all remaining text to the end of the line and may contain spaces and quotes. When enclosed as a whole in a pair of quotes, the quotes are removed.
+
+#### <span class="concord-new-field">Single JSON value</span> {#body-jq-single-value}
+
+The body is a single JSON value. The first value the expression produces becomes the new body.
+
+#### <span class="concord-new-field">empty</span> {#body-jq-empty}
+
+```text
+http-response-jq ^https://api\.example\.com/ empty
+```
+
+When the expression produces no output, as with `empty`, the body stays as it was.
+
+#### <span class="concord-new-field">Nesting depth and time limit</span> {#body-jq-limits}
+
+Body JSON nesting is limited to 128 levels. The whole stage has a 5-second time limit.
 
 ## <span class="concord-new-field">map-local</span> {#map-local}
 
@@ -458,9 +596,17 @@ Only the first matching line runs, and the request does not go upstream.
 ^https://api\.example\.com/config request-head "(?i)^X-App-Version: 2\." data-type=json data="{"maintenance":false}" status-code=200 header="X-Source: local"
 ```
 
-Parameters may be in any order, and parameter names are case-insensitive.
-A parameter takes a form such as `data-type=json`. When the same parameter appears
-several times, the last one is the one that takes effect.
+### <span class="concord-new-field">Parameter form</span> {#map-local-parameter-form}
+
+```text
+^https://api\.example\.com/config data-type=json data="{"maintenance":false}" status-code=200
+```
+
+A parameter takes a form such as `data-type=json`. Parameters may be in any order, and parameter names are case-insensitive.
+
+### <span class="concord-new-field">Same parameter several times</span> {#map-local-duplicate-parameter}
+
+When the same parameter appears several times, the last one is the one that takes effect.
 
 ### <span class="concord-new-field">data-type</span> {#data-type}
 
@@ -510,9 +656,22 @@ A file name in the resource directory (`mitm/resources/` under the home director
 ^https://cdn\.example\.com/app\.js data=app.js
 ```
 
-The extension-based default `Content-Type` for `file` covers avif, css,
-gif, htm/html, jpeg/jpg, js/mjs, json, pdf, png, svg, wasm, webp, xml,
-and txt.
+The extension-based default `Content-Type` for `file` covers these extensions:
+
+- `avif`
+- `css`
+- `gif`
+- `htm`, `html`
+- `jpeg`, `jpg`
+- `js`, `mjs`
+- `json`
+- `pdf`
+- `png`
+- `svg`
+- `wasm`
+- `webp`
+- `xml`
+- `txt`
 
 ### <span class="concord-new-field">data</span> {#data}
 
@@ -568,11 +727,26 @@ the answer.
 ^https://api\.example\.com/upload data=payload.bin
 ```
 
-The parameters are the same as [`map-local`](#map-local), and the
-parameter set does not contain `status-code`. Only the first matching
-line runs; its data is sent upstream as the request body, including for
-requests that originally had no body.
+### <span class="concord-new-field">Parameters</span> {#request-body-mock-parameters}
 
-In the request headers sent upstream, the headers given by `header` replace original request headers of the same name; without a `Content-Type`, the request carries the `data-type` default. `Content-Encoding`, `Transfer-Encoding`, and `Trailer` no longer appear, and the length matches the new body.
+The parameters are the same as [`map-local`](#map-local). The parameter set does not include `status-code`.
 
-Subsequent request body rewrites and request scripts see the replaced body.
+### <span class="concord-new-field">First match</span> {#request-body-mock-first-match}
+
+Only the first matching line runs. Its data is sent upstream as the request body, including for requests that originally had no body.
+
+### <span class="concord-new-field">Request head sent upstream</span> {#request-body-mock-upstream-headers}
+
+Headers given by `header` replace original request headers of the same name. When no `Content-Type` is given, the request carries the `data-type` default.
+
+#### <span class="concord-new-field">Headers no longer present</span> {#request-body-mock-removed-headers}
+
+- `Content-Encoding`
+- `Transfer-Encoding`
+- `Trailer`
+
+The headers above are no longer present. The length matches the new body.
+
+### <span class="concord-new-field">Later stages</span> {#request-body-mock-later-stages}
+
+The request body rewrite and request scripts after it see the replaced body.

@@ -4,10 +4,7 @@ description: "MITM в Concord: перехват и расшифровка HTTPS,
 
 # <span class="concord-new-title">MITM</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#mitm}
 
-MITM просматривает и изменяет HTTP-запросы и ответы. HTTPS-хосты,
-записанные в `hostname`, расшифровываются, открытый HTTP тоже
-обрабатывается; остальные подключения перенаправляются как есть, без
-расшифровки.
+MITM просматривает и изменяет HTTP-запросы и ответы.
 
 Пример раздела `mitm`:
 
@@ -18,9 +15,32 @@ mitm:
     - "api.example.com"
 ```
 
-Когда CA доверяют, в примере расшифровывается только `api.example.com`.
-Когда CA не доверяют, HTTPS перенаправляется как есть, а обрабатывается
-только открытый HTTP (см. [`decrypt-tls`](#decrypt-tls)).
+## <span class="concord-new-field">Область расшифровки</span> {#scope}
+
+### <span class="concord-new-field">HTTPS в hostname</span> {#scope-https}
+
+```yaml
+hostname:
+  - "api.example.com"
+```
+
+HTTPS-хосты, записанные в `hostname`, расшифровываются. Когда CA доверяют, в примере расшифровывается только `api.example.com`.
+
+### <span class="concord-new-field">Открытый HTTP</span> {#scope-http}
+
+```text
+http://api.example.com/
+```
+
+Открытый HTTP тоже обрабатывается. Когда CA не доверяют, HTTPS перенаправляется как есть, а обрабатывается только открытый HTTP (см. [`decrypt-tls`](#decrypt-tls)).
+
+### <span class="concord-new-field">Остальные подключения</span> {#scope-other}
+
+```text
+https://other.example.com/
+```
+
+Остальные подключения перенаправляются как есть, без расшифровки.
 
 ## <span class="concord-new-field">Порядок обработки</span> {#处理顺序}
 
@@ -84,39 +104,47 @@ hostname:
 
 #### <span class="concord-new-field">&lt;ip-address&gt;</span> {#hostname-ip-address}
 
-`<ip-address>`, `<ipv4-address>` и `<ipv6-address>` означают серверы, к которым подключаются напрямую по IP-адресу, без имени SNI; перечисленные выше записи-токены не несут порта и также могут исключаться через `-`;
+`<ip-address>` означает серверы, к которым подключаются напрямую по IP-адресу, без имени SNI.
 
 ```yaml
 - "<ip-address>"
 - "-<ip-address>"
 ```
 
+Записи-токены не несут порта. Префикс `-` означает исключение.
+
 #### <span class="concord-new-field">&lt;ipv4-address&gt;</span> {#hostname-ipv4-address}
 
-`<ip-address>`, `<ipv4-address>` и `<ipv6-address>` означают серверы, к которым подключаются напрямую по IP-адресу, без имени SNI; перечисленные выше записи-токены не несут порта и также могут исключаться через `-`;
+`<ipv4-address>` означает серверы, к которым подключаются напрямую по IPv4-адресу, без имени SNI.
 
 ```yaml
 - "<ipv4-address>"
 - "-<ipv4-address>"
 ```
 
+Записи-токены не несут порта. Префикс `-` означает исключение.
+
 #### <span class="concord-new-field">&lt;ipv6-address&gt;</span> {#hostname-ipv6-address}
 
-`<ip-address>`, `<ipv4-address>` и `<ipv6-address>` означают серверы, к которым подключаются напрямую по IP-адресу, без имени SNI; перечисленные выше записи-токены не несут порта и также могут исключаться через `-`;
+`<ipv6-address>` означает серверы, к которым подключаются напрямую по IPv6-адресу, без имени SNI.
 
 ```yaml
 - "<ipv6-address>"
 - "-<ipv6-address>"
 ```
 
+Записи-токены не несут порта. Префикс `-` означает исключение.
+
 #### <span class="concord-new-field">&lt;simple-hostname&gt;</span> {#hostname-simple-hostname}
 
-`<simple-hostname>` означает имя без точек; перечисленные выше записи-токены не несут порта и также могут исключаться через `-`;
+`<simple-hostname>` означает имя без точки.
 
 ```yaml
 - "<simple-hostname>"
 - "-<simple-hostname>"
 ```
+
+Записи-токены не несут порта. Префикс `-` означает исключение.
 
 #### <span class="concord-new-field">api.example.com.</span> {#hostname-trailing-dot}
 
@@ -138,15 +166,29 @@ hostname:
 
 ## <span class="concord-new-field">hostname-disabled</span> {#hostname-disabled}
 
-Список, по умолчанию пуст. Записи, полностью совпадающие с записью в
-`hostname`, включая маркер исключения и порт, перестают действовать;
-записи `hostname`, отличающиеся по написанию и лишь покрываемые записью
-отсюда, продолжают действовать.
+Список, по умолчанию пуст.
+
+### <span class="concord-new-field">Записи, одинаковые с hostname</span> {#hostname-disabled-identical}
 
 ```yaml
+hostname:
+  - "*.example.com"
 hostname-disabled:
   - "*.example.com"
 ```
+
+Записи, одинаковые с записью в `hostname`, больше не действуют. Одинаковость включает маркер исключения `-` и порт.
+
+### <span class="concord-new-field">Записи с другой записью</span> {#hostname-disabled-different}
+
+```yaml
+hostname:
+  - "api.example.com"
+hostname-disabled:
+  - "*.example.com"
+```
+
+Записи `hostname`, записанные иначе и лишь покрываемые записью здесь, продолжают действовать.
 
 ## skip-server-cert-verify {#skip-server-cert-verify}
 
@@ -170,10 +212,17 @@ skip-server-cert-verify-hostname:
 
 ## <span class="concord-new-field">client-source-address</span> {#client-source-address}
 
-Список, по умолчанию пуст, что означает всех клиентов. Если заполнить, расшифровка
-выполняется только для клиентов с этих адресов источника или CIDR; каждая запись
-также может содержать несколько адресов или CIDR через запятую, а префикс `-`
-означает исключение.
+Список, по умолчанию пуст.
+
+### <span class="concord-new-field">Пустой список</span> {#client-source-address-empty}
+
+```yaml
+client-source-address: []
+```
+
+Пустой список означает всех клиентов.
+
+### <span class="concord-new-field">Адреса источника и CIDR</span> {#client-source-address-cidr}
 
 ```yaml
 client-source-address:
@@ -181,20 +230,32 @@ client-source-address:
   - "-192.168.1.10"
 ```
 
-Под TUN источником локальных приложений является адрес TUN. Когда перечислены
-только другие клиенты, локальный трафик расшифровываться не будет.
+После заполнения расшифровка выполняется только для клиентов с этих адресов источника или CIDR. Каждый элемент также может содержать несколько адресов или CIDR через запятую, а префикс `-` означает исключение.
+
+### <span class="concord-new-field">Источник в TUN</span> {#client-source-address-tun}
+
+В TUN источником локальных приложений является адрес TUN. Если перечислены только другие клиенты, локальный трафик не расшифровывается.
 
 ## <span class="concord-new-field">auto-quic-block</span> {#auto-quic-block}
 
-Логическое значение, по умолчанию `true`. Когда TLS можно расшифровать и источник
-удовлетворяет `client-source-address`, все новые UDP-потоки к хостам и портам,
-совпадающим с `hostname`, отбрасываются, независимо от того, является ли
-нагрузка QUIC; клиенты затем используют расшифровываемый TCP/TLS. Записи `hostname`
-без порта покрывают только порты 80 и 443.
+Логическое значение, по умолчанию `true`.
 
 ```yaml
 auto-quic-block: true
 ```
+
+### <span class="concord-new-field">true</span> {#auto-quic-block-true}
+
+Когда TLS можно расшифровать и источник удовлетворяет `client-source-address`, все новые потоки UDP к хостам и портам, совпавшим с `hostname`, отбрасываются. Независимо от того, является ли полезная нагрузка QUIC, клиенты затем используют расшифровываемый TCP/TLS.
+
+### <span class="concord-new-field">Записи hostname без порта</span> {#auto-quic-block-no-port}
+
+```yaml
+hostname:
+  - "api.example.com"
+```
+
+Записи `hostname` без порта покрывают только порты 80 и 443.
 
 ## <span class="concord-new-field">h2</span> {#h2}
 
@@ -274,16 +335,22 @@ script:
 
 ## <span class="concord-new-field">modules</span> {#modules}
 
-Список, по умолчанию пуст: модули для включения. Объявление модулей,
-параметры и сопоставление политик см. в разделе
-[Обзор модулей](modules/index.md); поддерживаются форматы Surge, Loon,
-Quantumult X и Stash.
+Список, по умолчанию пуст: модули, которые нужно включить.
 
 ```yaml
 modules:
   - name: example
     path: example.sgmodule
 ```
+
+Объявление модулей, параметры и сопоставление политик см. в [обзоре модулей](modules/index.md).
+
+- Surge
+- Loon
+- Quantumult X
+- Stash
+
+Поддерживаются четыре формата модулей выше.
 
 ## <span class="concord-new-field">module-policy</span> {#module-policy}
 
@@ -325,9 +392,6 @@ module-language: zh-Hans
 
 ## <span class="concord-new-field">Пример</span> {#example}
 
-Пример с полями `enable`, `hostname`, `skip-server-cert-verify`, `h2`,
-`url-rewrite`, `header-rewrite`, `body-rewrite`, `map-local` и `script`:
-
 ```{.yaml linenums="1"}
 mitm:
   enable: true
@@ -350,9 +414,7 @@ mitm:
 
 ## <span class="concord-new-field">limits</span> {#limits}
 
-Словарь, по умолчанию пуст; его поля — лимиты ресурсов MITM.
-Положительные поля в нём перекрывают значения по умолчанию; ноль или отрицательные
-значения сохраняют значения по умолчанию. Значения по умолчанию одинаковы на всех платформах.
+Сопоставление, по умолчанию пусто; его поля — пределы ресурсов MITM. Значения по умолчанию одинаковы на всех платформах.
 
 ```{.yaml linenums="1"}
 mitm:
@@ -362,10 +424,47 @@ mitm:
     max-sessions: 0
 ```
 
-У скриптов также есть следующие фиксированные пределы: `$persistentStore` в сумме 8 MiB,
-одно значение — не более 4 MiB; `console.log` сохраняет для ручных запусков не более
-200 строк; `$httpClient` следует не более чем за 20 перенаправлениями, а `timeout`
-по умолчанию равен 5 секундам, ниже 300 считается в секундах, при 300 и выше — в миллисекундах.
+### <span class="concord-new-field">Положительные значения</span> {#limits-positive}
+
+```yaml
+script-concurrency: 4
+```
+
+Положительные поля перекрывают значения по умолчанию.
+
+### <span class="concord-new-field">Ноль или отрицательные значения</span> {#limits-non-positive}
+
+```yaml
+max-sessions: 0
+```
+
+Ноль или отрицательные значения сохраняют значения по умолчанию.
+
+### <span class="concord-new-field">Фиксированные пределы скриптов</span> {#limits-script-fixed}
+
+#### <span class="concord-new-field">$persistentStore</span> {#limits-persistent-store}
+
+```javascript
+$persistentStore.write(value, key)
+```
+
+Общий предел 8 MiB. Предел одного значения 4 MiB.
+
+#### <span class="concord-new-field">console.log</span> {#limits-console-log}
+
+```javascript
+console.log(message)
+```
+
+Для ручных запусков сохраняется не более 200 строк.
+
+#### <span class="concord-new-field">$httpClient</span> {#limits-http-client}
+
+```javascript
+$httpClient.get(url, callback)
+```
+
+Следует не более чем за 20 перенаправлениями. `timeout` по умолчанию 5 секунд; ниже 300 — в секундах, при 300 и выше — в миллисекундах.
 
 ### <span class="concord-new-field">script-concurrency</span> {#script-concurrency}
 
@@ -385,19 +484,31 @@ max-body-size: 10485760
 
 ### <span class="concord-new-field">body-buffer</span> {#body-buffer}
 
-Суммарный предел буфера тел запроса и ответа. По умолчанию `80 MiB`.Если `body-buffer` не записан, его предел равен `2 × script-concurrency × max-body-size` и не меньше `max-body-size`.
+Суммарный предел буферизации тел запроса и ответа. По умолчанию `80 MiB`.
 
 ```yaml
 body-buffer: 83886080
 ```
 
+#### <span class="concord-new-field">body-buffer не задан</span> {#body-buffer-unset}
+
+Предел равен `2 × script-concurrency × max-body-size`. Он также не меньше `max-body-size`.
+
 ### <span class="concord-new-field">script-memory</span> {#script-memory}
 
-Верхний предел суммарной памяти скриптов; предел на каждый параллельный скрипт — это значение, делённое на `script-concurrency`. По умолчанию `480 MiB`.Если `script-memory` не записан, его предел равен `12 × script-concurrency × max-body-size`.
+Общий предел памяти скриптов. По умолчанию `480 MiB`.
 
 ```yaml
 script-memory: 503316480
 ```
+
+#### <span class="concord-new-field">На один параллельный скрипт</span> {#script-memory-per-script}
+
+Предел каждого параллельного скрипта равен общему, делённому на `script-concurrency`.
+
+#### <span class="concord-new-field">script-memory не задан</span> {#script-memory-unset}
+
+Предел равен `12 × script-concurrency × max-body-size`.
 
 ### <span class="concord-new-field">capture-entries</span> {#capture-entries}
 

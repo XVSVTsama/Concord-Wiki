@@ -1,9 +1,10 @@
 # <span class="concord-new-title">Rules, rule sets and IP Rewrite</span> <span class="concord-new-badge">✦ New in Concord</span> {#rule}
 
-Each line is `type,payload,policy[,options…]` and goes before
-the configuration's own rules, in module order and then line
-order. Omitting this section leaves the configuration's own
-rules unchanged.
+Each line is `type,payload,policy[,options…]`.
+
+Lines go before the configuration's own rules, in module order and then line order.
+
+Omitting this section leaves the configuration's own rules unchanged.
 
 ```text
 [Rule]
@@ -12,21 +13,36 @@ IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
 DEST-PORT,>=8000,Proxy
 ```
 
-A `//`, `#`, or `;` after a space at the end of a line
-starts a comment; a payload in double quotes may contain
-commas; types and options are case-insensitive:
+### <span class="concord-new-title">Comments</span>
 
 ```text
 [Rule]
 DOMAIN-SUFFIX,ads.example.com,REJECT // comment
 DOMAIN-SUFFIX,ads.example.com,REJECT # comment
 DOMAIN-SUFFIX,ads.example.com,REJECT ; comment
+```
+
+A `//`, `#`, or `;` after a space at the end of a line starts a comment.
+
+### <span class="concord-new-title">Payload in double quotes</span>
+
+```text
+[Rule]
 URL-REGEX,"^https://ads\.example\.com/a,b",REJECT
+```
+
+A payload in double quotes may contain commas.
+
+### <span class="concord-new-title">Case of types and options</span>
+
+```text
+[Rule]
 domain-suffix,example.com,Proxy,EXTENDED-MATCHING
 ```
 
-Port payloads have these forms, with `=>` and `=<` as
-synonyms of `>=` and `<=`:
+Types and options are case-insensitive.
+
+### <span class="concord-new-title">Port payloads</span>
 
 ```text
 [Rule]
@@ -41,21 +57,26 @@ DEST-PORT,=>8000,Proxy
 DEST-PORT,=<8000,Proxy
 ```
 
-The policy follows the payload; omitted, it is `DIRECT`,
-and options may then follow the payload directly. Options
-follow the policy:
+Port payloads have the forms above.
+
+`=>` and `=<` are synonyms of `>=` and `<=`.
+
+### <span class="concord-new-title">Position of policy and options</span>
 
 ```text
 [Rule]
 DOMAIN-SUFFIX,example.com
 IP-CIDR,10.0.0.0/8,no-resolve
+DOMAIN-SUFFIX,example.com,Proxy,extended-matching
 ```
 
-Built-in policy names are case-insensitive; other names
-match `module-policy` and configuration outbounds as
-written, the final outbound being the configuration
-outbound mapped in `module-policy`, or the outbound of
-the same name when there is no mapping:
+The policy follows the payload; omitted, it is `DIRECT`.
+
+With the policy omitted, options may follow the payload directly.
+
+Options follow the policy.
+
+### <span class="concord-new-title">Policy name matching</span>
 
 ```text
 [Rule]
@@ -63,13 +84,20 @@ DOMAIN-SUFFIX,example.com,direct
 DOMAIN-SUFFIX,example.net,Proxy
 ```
 
-A line starting with a URL is likewise a rule-set rule,
-with the policy after the URL:
+Built-in policy names are case-insensitive.
+
+Other names match `module-policy` and configuration outbounds as written.
+
+The final outbound is the configuration outbound mapped in `module-policy`, or the outbound of the same name when there is no mapping.
+
+### <span class="concord-new-title">URL at the start of a line</span>
 
 ```text
 [Rule]
 https://cdn.test/rules.list,REJECT
 ```
+
+A line starting with a URL is likewise a rule-set rule, with the policy after the URL.
 
 ## <span class="concord-new-title">DIRECT</span> {#direct}
 
@@ -168,7 +196,11 @@ Reject; MITM HTTP requests are answered with an empty 200 response.
 DOMAIN,api.example.com,Proxy
 ```
 
-The payload is a full domain name; it matches that domain itself. The line goes before the configuration's own rules, in module order and then line order. With the policy omitted it is `DIRECT`, and options may follow the payload directly.
+The payload is a full domain name; it matches that domain itself.
+
+The line goes before the configuration's own rules, in module order and then line order.
+
+With the policy omitted it is `DIRECT`, and options may follow the payload directly.
 
 ## <span class="concord-new-title">DOMAIN-SUFFIX</span> {#domain-suffix}
 
@@ -177,7 +209,11 @@ The payload is a full domain name; it matches that domain itself. The line goes 
 DOMAIN-SUFFIX,example.com,Proxy
 ```
 
-The payload is a domain suffix; it matches that domain and its subdomains. The line goes before the configuration's own rules, in module order and then line order. With the policy omitted it is `DIRECT`, and options may follow the payload directly.
+The payload is a domain suffix; it matches that domain and its subdomains.
+
+The line goes before the configuration's own rules, in module order and then line order.
+
+With the policy omitted it is `DIRECT`, and options may follow the payload directly.
 
 ## <span class="concord-new-title">DOMAIN-KEYWORD</span> {#domain-keyword}
 
@@ -186,7 +222,11 @@ The payload is a domain suffix; it matches that domain and its subdomains. The l
 DOMAIN-KEYWORD,example,Proxy
 ```
 
-The payload is a keyword; it matches when the domain contains that substring. The line goes before the configuration's own rules, in module order and then line order. With the policy omitted it is `DIRECT`, and options may follow the payload directly.
+The payload is a keyword; it matches when the domain contains that substring.
+
+The line goes before the configuration's own rules, in module order and then line order.
+
+With the policy omitted it is `DIRECT`, and options may follow the payload directly.
 
 ## <span class="concord-new-title">DOMAIN-WILDCARD</span> {#domain-wildcard}
 
@@ -195,7 +235,11 @@ The payload is a keyword; it matches when the domain contains that substring. Th
 DOMAIN-WILDCARD,*.example.com,Proxy
 ```
 
-The payload is a wildcard pattern with `*`; domains match by that pattern. The line goes before the configuration's own rules, in module order and then line order. With the policy omitted it is `DIRECT`, and options may follow the payload directly.
+The payload is a wildcard pattern with `*`; domains match by that pattern.
+
+The line goes before the configuration's own rules, in module order and then line order.
+
+With the policy omitted it is `DIRECT`, and options may follow the payload directly.
 
 ## <span class="concord-new-title">DOMAIN-REGEX</span> {#domain-regex}
 
@@ -204,7 +248,11 @@ The payload is a wildcard pattern with `*`; domains match by that pattern. The l
 DOMAIN-REGEX,^api\d+\.example\.com$,Proxy
 ```
 
-The payload is a regular expression matched against the domain. The line goes before the configuration's own rules, in module order and then line order. With the policy omitted it is `DIRECT`, and options may follow the payload directly.
+The payload is a regular expression matched against the domain.
+
+The line goes before the configuration's own rules, in module order and then line order.
+
+With the policy omitted it is `DIRECT`, and options may follow the payload directly.
 
 ## <span class="concord-new-title">IP-CIDR</span> {#ip-cidr}
 
@@ -213,7 +261,13 @@ The payload is a regular expression matched against the domain. The line goes be
 IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
 ```
 
-The payload is a destination address or CIDR; the prefix length may be omitted, and a single address counts as a host route. `no-resolve` applies to this type. The line goes before the configuration's own rules, in module order and then line order. With the policy omitted it is `DIRECT`, and options may follow the payload directly.
+The payload is a destination address or CIDR; the prefix length may be omitted, and a single address counts as a host route.
+
+`no-resolve` applies to this type.
+
+The line goes before the configuration's own rules, in module order and then line order.
+
+With the policy omitted it is `DIRECT`, and options may follow the payload directly.
 
 ## <span class="concord-new-title">IP-CIDR6</span> {#ip-cidr6}
 
@@ -222,7 +276,13 @@ The payload is a destination address or CIDR; the prefix length may be omitted, 
 IP-CIDR6,fd7a::/16,DIRECT,no-resolve
 ```
 
-The payload is a destination IPv6 address or CIDR; the prefix length may be omitted, and a single address counts as a host route. `no-resolve` applies to this type. The line goes before the configuration's own rules, in module order and then line order. With the policy omitted it is `DIRECT`, and options may follow the payload directly.
+The payload is a destination IPv6 address or CIDR; the prefix length may be omitted, and a single address counts as a host route.
+
+`no-resolve` applies to this type.
+
+The line goes before the configuration's own rules, in module order and then line order.
+
+With the policy omitted it is `DIRECT`, and options may follow the payload directly.
 
 ## <span class="concord-new-title">SRC-IP</span> {#src-ip}
 
@@ -231,7 +291,13 @@ The payload is a destination IPv6 address or CIDR; the prefix length may be omit
 SRC-IP,192.168.1.10,DIRECT
 ```
 
-The payload is a source address or CIDR; the prefix length may be omitted, and a single address counts as a host route. The final rule's type is `SRC-IP-CIDR`. The line goes before the configuration's own rules, in module order and then line order. With the policy omitted it is `DIRECT`, and options may follow the payload directly.
+The payload is a source address or CIDR; the prefix length may be omitted, and a single address counts as a host route.
+
+The final rule's type is `SRC-IP-CIDR`.
+
+The line goes before the configuration's own rules, in module order and then line order.
+
+With the policy omitted it is `DIRECT`, and options may follow the payload directly.
 
 ## <span class="concord-new-title">SRC-IP-CIDR</span> {#src-ip-cidr}
 
@@ -240,7 +306,13 @@ The payload is a source address or CIDR; the prefix length may be omitted, and a
 SRC-IP-CIDR,192.168.1.0/24,DIRECT
 ```
 
-The payload is a source address or CIDR; the prefix length may be omitted, and a single address counts as a host route. The final rule's type is `SRC-IP-CIDR`, as with `SRC-IP`. The line goes before the configuration's own rules, in module order and then line order. With the policy omitted it is `DIRECT`, and options may follow the payload directly.
+The payload is a source address or CIDR; the prefix length may be omitted, and a single address counts as a host route.
+
+The final rule's type is `SRC-IP-CIDR`, as with `SRC-IP`.
+
+The line goes before the configuration's own rules, in module order and then line order.
+
+With the policy omitted it is `DIRECT`, and options may follow the payload directly.
 
 ## <span class="concord-new-title">DEST-PORT</span> {#dest-port}
 
@@ -249,7 +321,13 @@ The payload is a source address or CIDR; the prefix length may be omitted, and a
 DEST-PORT,>=8000,Proxy
 ```
 
-The payload is a destination port, as a single value, range, multiple values, or a comparison; see the head of this page. The final rule's type is `DST-PORT`. The line goes before the configuration's own rules, in module order and then line order. With the policy omitted it is `DIRECT`, and options may follow the payload directly.
+The payload is a destination port, as a single value, range, multiple values, or a comparison; see the head of this page.
+
+The final rule's type is `DST-PORT`.
+
+The line goes before the configuration's own rules, in module order and then line order.
+
+With the policy omitted it is `DIRECT`, and options may follow the payload directly.
 
 ## <span class="concord-new-title">DST-PORT</span> {#dst-port}
 
@@ -258,7 +336,13 @@ The payload is a destination port, as a single value, range, multiple values, or
 DST-PORT,443,Proxy
 ```
 
-The payload is a destination port, as a single value, range, multiple values, or a comparison; see the head of this page. The final rule's type is `DST-PORT`, as with `DEST-PORT`. The line goes before the configuration's own rules, in module order and then line order. With the policy omitted it is `DIRECT`, and options may follow the payload directly.
+The payload is a destination port, as a single value, range, multiple values, or a comparison; see the head of this page.
+
+The final rule's type is `DST-PORT`, as with `DEST-PORT`.
+
+The line goes before the configuration's own rules, in module order and then line order.
+
+With the policy omitted it is `DIRECT`, and options may follow the payload directly.
 
 ## <span class="concord-new-title">SRC-PORT</span> {#src-port}
 
@@ -267,7 +351,11 @@ The payload is a destination port, as a single value, range, multiple values, or
 SRC-PORT,1024-65535,DIRECT
 ```
 
-The payload is a source port, as a single value, range, multiple values, or a comparison; see the head of this page. The line goes before the configuration's own rules, in module order and then line order. With the policy omitted it is `DIRECT`, and options may follow the payload directly.
+The payload is a source port, as a single value, range, multiple values, or a comparison; see the head of this page.
+
+The line goes before the configuration's own rules, in module order and then line order.
+
+With the policy omitted it is `DIRECT`, and options may follow the payload directly.
 
 ## <span class="concord-new-title">IN-PORT</span> {#in-port}
 
@@ -276,7 +364,11 @@ The payload is a source port, as a single value, range, multiple values, or a co
 IN-PORT,7890,DIRECT
 ```
 
-The payload is an inbound port, as a single value, range, multiple values, or a comparison; see the head of this page. The line goes before the configuration's own rules, in module order and then line order. With the policy omitted it is `DIRECT`, and options may follow the payload directly.
+The payload is an inbound port, as a single value, range, multiple values, or a comparison; see the head of this page.
+
+The line goes before the configuration's own rules, in module order and then line order.
+
+With the policy omitted it is `DIRECT`, and options may follow the payload directly.
 
 ## <span class="concord-new-title">PROCESS-NAME</span> {#process-name}
 
@@ -285,7 +377,11 @@ The payload is an inbound port, as a single value, range, multiple values, or a 
 PROCESS-NAME,example-app,DIRECT
 ```
 
-The payload is a process name; matching is by process name. The line goes before the configuration's own rules, in module order and then line order. With the policy omitted it is `DIRECT`, and options may follow the payload directly.
+The payload is a process name; matching is by process name.
+
+The line goes before the configuration's own rules, in module order and then line order.
+
+With the policy omitted it is `DIRECT`, and options may follow the payload directly.
 
 ## <span class="concord-new-title">PROCESS-PATH</span> {#process-path}
 
@@ -294,7 +390,11 @@ The payload is a process name; matching is by process name. The line goes before
 PROCESS-PATH,/usr/bin/example-app,DIRECT
 ```
 
-The payload is a process path; matching is by process path. The line goes before the configuration's own rules, in module order and then line order. With the policy omitted it is `DIRECT`, and options may follow the payload directly.
+The payload is a process path; matching is by process path.
+
+The line goes before the configuration's own rules, in module order and then line order.
+
+With the policy omitted it is `DIRECT`, and options may follow the payload directly.
 
 ## <span class="concord-new-title">GEOIP</span> {#geoip}
 
@@ -303,7 +403,13 @@ The payload is a process path; matching is by process path. The line goes before
 GEOIP,CN,DIRECT,no-resolve
 ```
 
-The payload is a country code; matching is by the GeoIP result for the destination address. `no-resolve` applies to this type. The line goes before the configuration's own rules, in module order and then line order. With the policy omitted it is `DIRECT`, and options may follow the payload directly.
+The payload is a country code; matching is by the GeoIP result for the destination address.
+
+`no-resolve` applies to this type.
+
+The line goes before the configuration's own rules, in module order and then line order.
+
+With the policy omitted it is `DIRECT`, and options may follow the payload directly.
 
 ## <span class="concord-new-title">IP-ASN</span> {#ip-asn}
 
@@ -312,7 +418,13 @@ The payload is a country code; matching is by the GeoIP result for the destinati
 IP-ASN,13335,DIRECT,no-resolve
 ```
 
-The payload is an ASN number; matching is by the ASN the destination address belongs to. `no-resolve` applies to this type. The line goes before the configuration's own rules, in module order and then line order. With the policy omitted it is `DIRECT`, and options may follow the payload directly.
+The payload is an ASN number; matching is by the ASN the destination address belongs to.
+
+`no-resolve` applies to this type.
+
+The line goes before the configuration's own rules, in module order and then line order.
+
+With the policy omitted it is `DIRECT`, and options may follow the payload directly.
 
 ## <span class="concord-new-title">GEOSITE</span> {#geosite}
 
@@ -321,7 +433,11 @@ The payload is an ASN number; matching is by the ASN the destination address bel
 GEOSITE,cn,DIRECT
 ```
 
-The payload is a geosite name; domains match by that geosite set. The line goes before the configuration's own rules, in module order and then line order. With the policy omitted it is `DIRECT`, and options may follow the payload directly.
+The payload is a geosite name; domains match by that geosite set.
+
+The line goes before the configuration's own rules, in module order and then line order.
+
+With the policy omitted it is `DIRECT`, and options may follow the payload directly.
 
 ## <span class="concord-new-title">NETWORK</span> {#network}
 
@@ -331,7 +447,11 @@ NETWORK,UDP,DIRECT
 NETWORK,TCP,DIRECT
 ```
 
-The payload is `TCP` or `UDP`; matching is by the connection's network type. The line goes before the configuration's own rules, in module order and then line order. With the policy omitted it is `DIRECT`, and options may follow the payload directly.
+The payload is `TCP` or `UDP`; matching is by the connection's network type.
+
+The line goes before the configuration's own rules, in module order and then line order.
+
+With the policy omitted it is `DIRECT`, and options may follow the payload directly.
 
 ## <span class="concord-new-title">PROTOCOL</span> {#protocol}
 
@@ -342,7 +462,15 @@ PROTOCOL,TCP,DIRECT
 AND,((PROTOCOL,QUIC),(DEST-PORT,443)),Proxy
 ```
 
-The payload is `TCP` or `UDP`; matching is by the connection's network type. The final rule's type is `NETWORK`. Inside a logical rule, `PROTOCOL,QUIC` matches the same traffic as `PROTOCOL,UDP`. The line goes before the configuration's own rules, in module order and then line order. With the policy omitted it is `DIRECT`, and options may follow the payload directly.
+The payload is `TCP` or `UDP`; matching is by the connection's network type.
+
+The final rule's type is `NETWORK`.
+
+Inside a logical rule, `PROTOCOL,QUIC` matches the same traffic as `PROTOCOL,UDP`.
+
+The line goes before the configuration's own rules, in module order and then line order.
+
+With the policy omitted it is `DIRECT`, and options may follow the payload directly.
 
 ## <span class="concord-new-title">URL-REGEX</span> {#url-regex}
 
@@ -351,7 +479,11 @@ The payload is `TCP` or `UDP`; matching is by the connection's network type. The
 URL-REGEX,^https://ads\.example\.com/,REJECT
 ```
 
-The payload is a URL regular expression matched against the request URL; the payload may contain commas. The line goes before the configuration's own rules, in module order and then line order. With the policy omitted it is `DIRECT`, and options may follow the payload directly.
+The payload is a URL regular expression matched against the request URL; the payload may contain commas.
+
+The line goes before the configuration's own rules, in module order and then line order.
+
+With the policy omitted it is `DIRECT`, and options may follow the payload directly.
 
 ## <span class="concord-new-title">USER-AGENT</span> {#user-agent}
 
@@ -360,7 +492,11 @@ The payload is a URL regular expression matched against the request URL; the pay
 USER-AGENT,ExampleApp*,REJECT
 ```
 
-The payload is a User-Agent pattern matched against the request's User-Agent; the payload may contain commas. The line goes before the configuration's own rules, in module order and then line order. With the policy omitted it is `DIRECT`, and options may follow the payload directly.
+The payload is a User-Agent pattern matched against the request's User-Agent; the payload may contain commas.
+
+The line goes before the configuration's own rules, in module order and then line order.
+
+With the policy omitted it is `DIRECT`, and options may follow the payload directly.
 
 ## <span class="concord-new-title">SCRIPT</span> {#script}
 
@@ -369,7 +505,13 @@ The payload is a User-Agent pattern matched against the request's User-Agent; th
 SCRIPT,pick,Proxy,requires-resolve
 ```
 
-The payload is the name of a `rule` script, which answers whether the rule matches; see [Scripts](script.md#rule). `requires-resolve` applies to this type. The line goes before the configuration's own rules, in module order and then line order. With the policy omitted it is `DIRECT`, and options may follow the payload directly.
+The payload is the name of a `rule` script, which answers whether the rule matches; see [Scripts](script.md#rule).
+
+`requires-resolve` applies to this type.
+
+The line goes before the configuration's own rules, in module order and then line order.
+
+With the policy omitted it is `DIRECT`, and options may follow the payload directly.
 
 ## <span class="concord-new-title">RULE-SET</span> {#rule-set}
 
@@ -378,10 +520,12 @@ The payload is the name of a `rule` script, which answers whether the rule match
 RULE-SET,https://cdn.test/rules.list,REJECT,update-interval=86400
 ```
 
-Payload forms, by example: a URL is a remote rule set,
-`LAN` and `SYSTEM` are built-in sets, `Mine` is the inline
-set declared by `[Ruleset Mine]`, and a relative path is
-the file given in `attachments`:
+### <span class="concord-new-title">Payload forms</span>
+
+- A URL: a remote rule set
+- `LAN`, `SYSTEM`: built-in sets
+- `Mine`: the inline set declared by `[Ruleset Mine]`
+- A relative path: a file given in `attachments`
 
 ```text
 [Rule]
@@ -392,7 +536,15 @@ RULE-SET,Mine,REJECT
 RULE-SET,rules.list,REJECT
 ```
 
-The payload names a rule-set source; this line matches when a rule in the set matches. `no-resolve` and, for URL sources, `update-interval=<seconds>` apply to this type. The final form is a configuration rule provider plus one `RULE-SET` rule. The line goes before the configuration's own rules, in module order and then line order. With the policy omitted it is `DIRECT`, and options may follow the payload directly.
+The payload names a rule-set source; this line matches when a rule in the set matches.
+
+`no-resolve` and, for URL sources, `update-interval=<seconds>` apply to this type.
+
+The final form is a configuration rule provider plus one `RULE-SET` rule.
+
+The line goes before the configuration's own rules, in module order and then line order.
+
+With the policy omitted it is `DIRECT`, and options may follow the payload directly.
 
 ## <span class="concord-new-title">DOMAIN-SET</span> {#domain-set}
 
@@ -401,7 +553,15 @@ The payload names a rule-set source; this line matches when a rule in the set ma
 DOMAIN-SET,https://cdn.test/domains.list,REJECT
 ```
 
-The payload names a domain-set source, in the same forms as `RULE-SET`; a file holds one domain per line. `no-resolve` and, for URL sources, `update-interval=<seconds>` apply to this type. The final form is a configuration rule provider with domain behavior plus one `RULE-SET` rule. The line goes before the configuration's own rules, in module order and then line order. With the policy omitted it is `DIRECT`, and options may follow the payload directly.
+The payload names a domain-set source, in the same forms as `RULE-SET`; a file holds one domain per line.
+
+`no-resolve` and, for URL sources, `update-interval=<seconds>` apply to this type.
+
+The final form is a configuration rule provider with domain behavior plus one `RULE-SET` rule.
+
+The line goes before the configuration's own rules, in module order and then line order.
+
+With the policy omitted it is `DIRECT`, and options may follow the payload directly.
 
 ## <span class="concord-new-title">AND</span> {#and}
 
@@ -410,7 +570,13 @@ The payload names a domain-set source, in the same forms as `RULE-SET`; a file h
 AND,((DOMAIN-SUFFIX,example.com),(DEST-PORT,443)),Proxy
 ```
 
-The payload is a parenthesized group of sub-rules, `((type,payload),(type,payload))`; this line matches when all sub-rules match. Sub-rule types are the types on this page; sub-rules carry no policy. The line goes before the configuration's own rules, in module order and then line order. With the policy omitted it is `DIRECT`, and options may follow the payload directly.
+The payload is a parenthesized group of sub-rules, `((type,payload),(type,payload))`; this line matches when all sub-rules match.
+
+Sub-rule types are the types on this page; sub-rules carry no policy.
+
+The line goes before the configuration's own rules, in module order and then line order.
+
+With the policy omitted it is `DIRECT`, and options may follow the payload directly.
 
 ## <span class="concord-new-title">OR</span> {#or}
 
@@ -419,7 +585,13 @@ The payload is a parenthesized group of sub-rules, `((type,payload),(type,payloa
 OR,((DOMAIN-SUFFIX,example.com),(DOMAIN-SUFFIX,example.net)),Proxy
 ```
 
-The payload is a parenthesized group of sub-rules, `((type,payload),(type,payload))`; this line matches when any sub-rule matches. Sub-rule types are the types on this page; sub-rules carry no policy. The line goes before the configuration's own rules, in module order and then line order. With the policy omitted it is `DIRECT`, and options may follow the payload directly.
+The payload is a parenthesized group of sub-rules, `((type,payload),(type,payload))`; this line matches when any sub-rule matches.
+
+Sub-rule types are the types on this page; sub-rules carry no policy.
+
+The line goes before the configuration's own rules, in module order and then line order.
+
+With the policy omitted it is `DIRECT`, and options may follow the payload directly.
 
 ## <span class="concord-new-title">NOT</span> {#not}
 
@@ -428,7 +600,13 @@ The payload is a parenthesized group of sub-rules, `((type,payload),(type,payloa
 NOT,((DOMAIN-SUFFIX,example.com)),Proxy
 ```
 
-The payload is one parenthesized sub-rule, `((type,payload))`; this line matches when that sub-rule does not match. Sub-rule types are the types on this page; sub-rules carry no policy. The line goes before the configuration's own rules, in module order and then line order. With the policy omitted it is `DIRECT`, and options may follow the payload directly.
+The payload is one parenthesized sub-rule, `((type,payload))`; this line matches when that sub-rule does not match.
+
+Sub-rule types are the types on this page; sub-rules carry no policy.
+
+The line goes before the configuration's own rules, in module order and then line order.
+
+With the policy omitted it is `DIRECT`, and options may follow the payload directly.
 
 ## <span class="concord-new-title">no-resolve</span> {#no-resolve}
 
@@ -438,10 +616,22 @@ IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
 GEOIP,CN,DIRECT,no-resolve
 ```
 
-An option after the policy; with the policy omitted it may
-follow the payload directly. It applies to `IP-CIDR`,
-`IP-CIDR6`, `GEOIP`, `IP-ASN`, and rule-set rules. With this
-option, matching this line does not trigger DNS resolution.
+An option after the policy; with the policy omitted it may follow the payload directly.
+
+### <span class="concord-new-title">Applicable types</span>
+
+- `IP-CIDR`
+- `IP-CIDR6`
+- `GEOIP`
+- `IP-ASN`
+- Rule-set rules
+
+### <span class="concord-new-title">With this option</span>
+
+With this option, matching this line does not trigger DNS resolution.
+
+### <span class="concord-new-title">Omitted</span>
+
 Omitted, matching may trigger resolution.
 
 ## <span class="concord-new-title">extended-matching</span> {#extended-matching}
@@ -451,10 +641,15 @@ Omitted, matching may trigger resolution.
 DOMAIN-SUFFIX,example.com,Proxy,extended-matching
 ```
 
-An option after the policy; with the policy omitted it may
-follow the payload directly. With this option, the domain
-matches both the SNI and the Host header. Omitted, the domain
-is matched in the usual way.
+An option after the policy; with the policy omitted it may follow the payload directly.
+
+### <span class="concord-new-title">With this option</span>
+
+With this option, the domain matches both the SNI and the Host header.
+
+### <span class="concord-new-title">Omitted</span>
+
+Omitted, the domain is matched in the usual way.
 
 ## <span class="concord-new-title">requires-resolve</span> {#requires-resolve}
 
@@ -463,11 +658,19 @@ is matched in the usual way.
 SCRIPT,pick,Proxy,requires-resolve
 ```
 
-An option after the policy; with the policy omitted it may
-follow the payload directly. It applies to
-[`SCRIPT`](#script) rules. With this option, the script can
-read the resolved address. Omitted, the script does not get
-that resolved address.
+An option after the policy; with the policy omitted it may follow the payload directly.
+
+### <span class="concord-new-title">Applicable types</span>
+
+It applies to [`SCRIPT`](#script) rules.
+
+### <span class="concord-new-title">With this option</span>
+
+With this option, the script can read the resolved address.
+
+### <span class="concord-new-title">Omitted</span>
+
+Omitted, the script does not get that resolved address.
 
 ## <span class="concord-new-title">update-interval</span> {#update-interval}
 
@@ -477,11 +680,19 @@ RULE-SET,https://cdn.test/rules.list,REJECT,update-interval=86400
 RULE-SET,https://cdn.test/rules.list,REJECT,update-interval=-1
 ```
 
-An option of the form `update-interval=<seconds>`, after the
-policy. It applies to URL-sourced [`RULE-SET`](#rule-set) and
-[`DOMAIN-SET`](#domain-set). The value is the update interval
-in seconds; a negative value means no updates, and omitted,
-the interval is the host default.
+An option of the form `update-interval=<seconds>`, after the policy.
+
+### <span class="concord-new-title">Applicable types</span>
+
+It applies to URL-sourced [`RULE-SET`](#rule-set) and [`DOMAIN-SET`](#domain-set).
+
+### <span class="concord-new-title">Value</span>
+
+The value is the update interval in seconds.
+
+A negative value means no updates.
+
+Omitted, the interval is the host default.
 
 ## <span class="concord-new-title">`[Ruleset Mine]`</span> {#ruleset}
 
@@ -493,14 +704,28 @@ IP-CIDR,10.0.0.0/8,no-resolve
 RULE-SET,Mine,REJECT
 ```
 
-Each line in the section is a rule without a policy, of the
-types in `[Rule]`; a line may end with `no-resolve`. The
-reference form is `RULE-SET,<name>,<policy>`; the policy
-decides the outbound when a rule in the set matches, and
-`no-resolve` on lines in the set still applies. When sections
-of the same name appear in several modules, the final set is
-one set holding every module's lines. Omitting this section
-means no inline set.
+Each line in the section is a rule without a policy, of the types in `[Rule]`; a line may end with `no-resolve`.
+
+### <span class="concord-new-title">Reference form</span>
+
+```text
+[Rule]
+RULE-SET,Mine,REJECT
+```
+
+The reference form is `RULE-SET,<name>,<policy>`.
+
+The policy decides the outbound when a rule in the set matches.
+
+`no-resolve` on lines in the set still applies.
+
+### <span class="concord-new-title">Sections of the same name</span>
+
+When sections of the same name appear in several modules, the final set is one set holding every module's lines.
+
+### <span class="concord-new-title">Omitted</span>
+
+Omitting this section means no inline set.
 
 ## <span class="concord-new-title">`[IP Rewrite]`</span> {#ip-rewrite}
 
@@ -510,11 +735,19 @@ means no inline set.
 192.168.1.10 = drop
 ```
 
-Each line is `address[/prefix] = action`; the prefix length
-may be omitted, and a single address counts as a host route.
-The lines go before the configuration's own rules, together
-with the `[Rule]` lines as module rules. Actions are case-insensitive. Omitting this section means
-no such rules.
+Each line is `address[/prefix] = action`; the prefix length may be omitted, and a single address counts as a host route.
+
+### <span class="concord-new-title">Position</span>
+
+The lines go before the configuration's own rules, together with the `[Rule]` lines as module rules.
+
+### <span class="concord-new-title">Case of actions</span>
+
+Actions are case-insensitive.
+
+### <span class="concord-new-title">Omitted</span>
+
+Omitting this section means no such rules.
 
 ## <span class="concord-new-title">reject</span> {#ip-rewrite-reject}
 

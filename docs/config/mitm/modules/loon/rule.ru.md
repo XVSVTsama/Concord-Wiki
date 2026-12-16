@@ -47,10 +47,25 @@ https://cdn.test/rules.txt
 https://cdn.test/rules.txt,Proxy,update-interval=86400
 ```
 
-`update-interval` — параметр строки URL-набора правил в `[Rule]`;
-значение — интервал обновления в секундах, записывается после
-политики. Отрицательное значение означает отсутствие обновлений; без
-него интервал обновления — значение хоста по умолчанию.
+`update-interval` — параметр строки URL-набора правил в `[Rule]`.
+Значение — интервал обновления в секундах, записывается после политики.
+
+#### <span class="concord-new-title">Отрицательное значение и пропуск</span>
+
+```text
+https://cdn.test/rules.txt,Proxy,update-interval=-1
+https://cdn.test/rules.txt,Proxy
+```
+
+Отрицательное значение означает отсутствие обновлений. Без него интервал
+обновления — значение хоста по умолчанию.
+
+#### <span class="concord-new-title">no-resolve</span>
+
+```text
+https://cdn.test/rules.txt,Proxy,no-resolve
+```
+
 `no-resolve` в той же строке означает, что совпадение не запускает
 разрешение DNS.
 
@@ -75,13 +90,42 @@ URL — адрес набора правил, обязателен, в нача�
 https://cdn.test/rules.txt,policy=Proxy
 ```
 
-`policy` — политика удалённого набора правил; значение — имя
-политики. Политика может также быть позиционным сегментом после URL,
-как в `https://cdn.test/rules.txt,Proxy`. Без неё политика —
-`DIRECT`. Позиционная форма действует только в первом сегменте после
-URL; `policy=` можно записывать в любом сегменте после URL, и
-записанный после позиционной формы, он преобладает. Совпадающие
-правила набора используют эту политику.
+`policy` — политика удалённого набора правил. Значение — имя политики.
+
+#### <span class="concord-new-title">Позиционная форма</span>
+
+```text
+https://cdn.test/rules.txt,Proxy
+```
+
+Политика может также быть позиционным сегментом после URL, как в
+`https://cdn.test/rules.txt,Proxy`.
+
+#### <span class="concord-new-title">По умолчанию</span>
+
+```text
+https://cdn.test/rules.txt
+```
+
+Без неё политика — `DIRECT`.
+
+#### <span class="concord-new-title">policy=</span>
+
+```text
+https://cdn.test/rules.txt,Proxy,policy=DIRECT
+```
+
+Позиционная форма действует только в первом сегменте после URL.
+`policy=` можно записывать в любом сегменте после URL, и записанный
+после позиционной формы, он преобладает.
+
+#### <span class="concord-new-title">При совпадении</span>
+
+```text
+https://cdn.test/rules.txt,policy=Proxy
+```
+
+Совпадающие правила набора используют эту политику.
 
 ### <span class="concord-new-title">tag</span> {#tag}
 
@@ -100,6 +144,14 @@ https://cdn.test/rules.txt,Proxy,tag=Пример
 https://cdn.test/rules.txt,Proxy,enabled=false
 ```
 
-`enabled` определяет, включена ли строка. Строка с
-`enabled=false` не включается, и набор правил не входит в правила;
-без него строка включена. Имя и `false` без учёта регистра.
+`enabled` определяет, включена ли строка. Строка с `enabled=false` не
+включается, и набор правил не входит в правила. Без него строка
+включена.
+
+#### <span class="concord-new-title">Регистр</span>
+
+```text
+https://cdn.test/rules.txt,Proxy,ENABLED=FALSE
+```
+
+Имя и `false` без учёта регистра.

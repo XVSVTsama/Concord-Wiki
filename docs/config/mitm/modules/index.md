@@ -120,10 +120,6 @@ modules:
 
 传给模块的参数值，映射，默认为空。键是参数名，值是给该参数的值。
 
-值以文本形式作为参数值：YAML 里的布尔、数字等标量按其文本形式计，
-`null` 的参数值为空。参数的类型由模块自己的声明决定，
-见各格式页。未在此给出的已声明参数，取声明的缺省值。
-
 ```{.yaml linenums="1"}
 mitm:
   modules:
@@ -134,10 +130,25 @@ mitm:
         on: true
 ```
 
+### <span class="concord-new-field">标量值</span> {#arguments-scalars}
+
+值以文本形式作为参数值。YAML 里的布尔、数字等标量按其文本形式计。
+
+### <span class="concord-new-field">null</span> {#arguments-null}
+
+`null` 的参数值为空。
+
+### <span class="concord-new-field">参数类型</span> {#arguments-type}
+
+参数的类型由模块自己的声明决定，见各格式页。
+
+### <span class="concord-new-field">未给出的已声明参数</span> {#arguments-default}
+
+未在此给出的已声明参数，取声明的缺省值。
+
 ## <span class="concord-new-field">attachments</span> {#attachments}
 
-模块引用的相对路径到资源目录中文件的映射，默认为空。
-键是模块里写的相对路径，值是主目录下 `mitm/resources/` 中的文件名。
+模块引用的相对路径到资源目录中文件的映射，默认为空。键是模块里写的相对路径，值是主目录下 `mitm/resources/` 中的文件名。
 
 ```yaml
 modules:
@@ -147,23 +158,43 @@ modules:
       clean.js: clean.js
 ```
 
-脚本、Map Local 文件、jq 文件、规则集等相对路径引用经此映射
-对应到实际文件。`http://`/`https://` URL 引用见
-[远程文件](#remote-files)。
+### <span class="concord-new-field">相对路径引用</span> {#attachments-references}
+
+- 脚本
+- Map Local 文件
+- jq 文件
+- 规则集
+
+以上相对路径引用经此映射对应到实际文件。
+
+### <span class="concord-new-field">URL 引用</span> {#attachments-url-references}
+
+`http://`/`https://` URL 引用见[远程文件](#remote-files)。
 
 ## <span class="concord-new-field">module-policy</span> {#module-policy}
 
-`module-policy` 写在 `mitm` 下，对全部模块起作用。
-模块策略名到配置出站名的映射，默认为空。
-
-模块规则里的策略名经此映射对应到配置中的出站名；
-未映射的名字对应同名出站。`DIRECT` 与 `REJECT` 等内建策略不经映射。
+`module-policy` 写在 `mitm` 下，对全部模块起作用。模块策略名到配置出站名的映射，默认为空。
 
 ```{.yaml linenums="1"}
 mitm:
   module-policy:
     Proxy: 节点组名
 ```
+
+### <span class="concord-new-field">已映射的名字</span> {#module-policy-mapped}
+
+模块规则里的策略名经此映射对应到配置中的出站名。
+
+### <span class="concord-new-field">未映射的名字</span> {#module-policy-unmapped}
+
+未映射的名字对应同名出站。
+
+### <span class="concord-new-field">内建策略</span> {#module-policy-builtins}
+
+- `DIRECT`
+- `REJECT`
+
+以上内建策略不经映射。
 
 ## <span class="concord-new-field">module-language</span> {#module-language}
 
@@ -182,50 +213,84 @@ mitm:
 
 ### <span class="concord-new-field">Stash</span> {#recognition-stash}
 
-没有形如 `[…]` 的行、能按 YAML 读，且顶层含 `http`、`script-providers`、`cron`、`rules`、`tiles`、`dns`、`hosts` 之一
-
 ```text
 http:
 ```
 
-### <span class="concord-new-field">Loon</span> {#recognition-loon}
+没有形如 `[…]` 的行、能按 YAML 读，且顶层含以下任一键：
 
-出现 `[Rewrite]`、`[Argument]`、`[Remote Rule]`、`[Plugin]` 之一
+- `http`
+- `script-providers`
+- `cron`
+- `rules`
+- `tiles`
+- `dns`
+- `hosts`
+
+### <span class="concord-new-field">Loon</span> {#recognition-loon}
 
 ```text
 [Rewrite]
 ```
 
-### <span class="concord-new-field">Quantumult X</span> {#recognition-quantumult-x}
+出现以下任一段：
 
-出现 `[rewrite_local]`、`[filter_local]`、`[task_local]`、`[rewrite_remote]`、`[filter_remote]`、`[server_remote]` 之一，或第一个段之前有可识别的 Quantumult X 裸行
+- `[Rewrite]`
+- `[Argument]`
+- `[Remote Rule]`
+- `[Plugin]`
+
+### <span class="concord-new-field">Quantumult X</span> {#recognition-quantumult-x}
 
 ```text
 [rewrite_local]
 ```
 
-### <span class="concord-new-field">Surge</span> {#recognition-surge}
+出现以下任一段：
 
-其余段式文本的缺省
+- `[rewrite_local]`
+- `[filter_local]`
+- `[task_local]`
+- `[rewrite_remote]`
+- `[filter_remote]`
+- `[server_remote]`
+
+或第一个段之前有可识别的 Quantumult X 裸行。
+
+### <span class="concord-new-field">Surge</span> {#recognition-surge}
 
 ```text
 [MITM]
 ```
 
-Surge 的段在 Loon 插件里同样生效，
-`[MITM]` 在 Quantumult X 片段里同样生效。
+其余段式文本的缺省。
+
+### <span class="concord-new-field">跨格式的段</span> {#recognition-cross-format}
+
+Surge 的段在 Loon 插件里同样生效。`[MITM]` 在 Quantumult X 片段里同样生效。
 
 ## <span class="concord-new-field">注释与 `#!` 键</span> {#meta}
 
-段式文本中，空行不产生条目。以 `#`、`;`、`//` 开头的行是注释；
-以 `#!` 开头的行是声明，见下与各格式页。
+段式文本中，空行不产生条目。
+
+### <span class="concord-new-field">注释行</span> {#meta-comments}
 
 ```text
 # …
+
 ; …
 // …
+```
+
+以 `#`、`;`、`//` 开头的行是注释。
+
+### <span class="concord-new-field">#! 声明行</span> {#meta-declarations}
+
+```text
 #!name=example
 ```
+
+以 `#!` 开头的行是声明，见下与各格式页。
 
 ### <span class="concord-new-field">#!name=example</span> {#meta-name}
 
@@ -299,22 +364,31 @@ Loon 的分类，`#!category` 未给时作分类
 #!tag=example
 ```
 
-这些键以首个非空值为其值，值中的 `\n` 为换行。
+### <span class="concord-new-field">键的值</span> {#meta-values}
+
+这些键以首个非空值为其值。值中的 `\n` 为换行。
 
 ## <span class="concord-new-field">需求表达式</span> {#requirement}
 
-`#!requirement` 是需求表达式。条件成立时模块保留；
-条件不成立时，整个模块被跳过。
+`#!requirement` 是需求表达式。
 
 ```text
 #!requirement=SYSTEM == 'iOS' && CORE_VERSION >= 20
 ```
 
+### <span class="concord-new-field">条件成立</span> {#requirement-true}
+
+条件成立时模块保留。
+
+### <span class="concord-new-field">条件不成立</span> {#requirement-false}
+
+条件不成立时，整个模块被跳过。
+
 表达式语法：
 
 ### <span class="concord-new-field">&&</span> {#requirement-op-0}
 
-逻辑：`&&`/`AND`、`\|\|`/`OR`、`!`/`NOT`、括号
+逻辑运算符。
 
 ```text
 SYSTEM == 'iOS' && CORE_VERSION >= 20
@@ -322,7 +396,7 @@ SYSTEM == 'iOS' && CORE_VERSION >= 20
 
 ### <span class="concord-new-field">AND</span> {#requirement-op-1}
 
-逻辑：`&&`/`AND`、`\|\|`/`OR`、`!`/`NOT`、括号
+逻辑运算符。
 
 ```text
 SYSTEM == 'iOS' AND CORE_VERSION >= 20
@@ -330,7 +404,7 @@ SYSTEM == 'iOS' AND CORE_VERSION >= 20
 
 ### <span class="concord-new-field">||</span> {#requirement-op-2}
 
-逻辑：`&&`/`AND`、`\|\|`/`OR`、`!`/`NOT`、括号
+逻辑运算符。
 
 ```text
 SYSTEM == 'iOS' || SYSTEM == 'macOS'
@@ -338,7 +412,7 @@ SYSTEM == 'iOS' || SYSTEM == 'macOS'
 
 ### <span class="concord-new-field">OR</span> {#requirement-op-3}
 
-逻辑：`&&`/`AND`、`\|\|`/`OR`、`!`/`NOT`、括号
+逻辑运算符。
 
 ```text
 SYSTEM == 'iOS' OR SYSTEM == 'macOS'
@@ -346,7 +420,7 @@ SYSTEM == 'iOS' OR SYSTEM == 'macOS'
 
 ### <span class="concord-new-field">!</span> {#requirement-op-4}
 
-逻辑：`&&`/`AND`、`\|\|`/`OR`、`!`/`NOT`、括号
+逻辑运算符。
 
 ```text
 !(SYSTEM == 'iOS')
@@ -354,7 +428,7 @@ SYSTEM == 'iOS' OR SYSTEM == 'macOS'
 
 ### <span class="concord-new-field">NOT</span> {#requirement-op-5}
 
-逻辑：`&&`/`AND`、`\|\|`/`OR`、`!`/`NOT`、括号
+逻辑运算符。
 
 ```text
 NOT (SYSTEM == 'iOS')
@@ -362,7 +436,7 @@ NOT (SYSTEM == 'iOS')
 
 ### <span class="concord-new-field">()</span> {#requirement-op-6}
 
-逻辑：`&&`/`AND`、`\|\|`/`OR`、`!`/`NOT`、括号
+逻辑运算符。
 
 ```text
 (SYSTEM == 'iOS')
@@ -370,7 +444,7 @@ NOT (SYSTEM == 'iOS')
 
 ### <span class="concord-new-field">=</span> {#requirement-op-7}
 
-比较：`=`、`==`、`!=`、`<>`、`>`、`<`、`>=`、`=>`、`<=`、`=<`
+比较运算符。
 
 ```text
 SYSTEM = 'iOS'
@@ -378,7 +452,7 @@ SYSTEM = 'iOS'
 
 ### <span class="concord-new-field">==</span> {#requirement-op-8}
 
-比较：`=`、`==`、`!=`、`<>`、`>`、`<`、`>=`、`=>`、`<=`、`=<`
+比较运算符。
 
 ```text
 SYSTEM == 'iOS'
@@ -386,7 +460,7 @@ SYSTEM == 'iOS'
 
 ### <span class="concord-new-field">!=</span> {#requirement-op-9}
 
-比较：`=`、`==`、`!=`、`<>`、`>`、`<`、`>=`、`=>`、`<=`、`=<`
+比较运算符。
 
 ```text
 SYSTEM != 'iOS'
@@ -394,7 +468,7 @@ SYSTEM != 'iOS'
 
 ### <span class="concord-new-field">&lt;&gt;</span> {#requirement-op-10}
 
-比较：`=`、`==`、`!=`、`<>`、`>`、`<`、`>=`、`=>`、`<=`、`=<`
+比较运算符。
 
 ```text
 SYSTEM <> 'iOS'
@@ -402,7 +476,7 @@ SYSTEM <> 'iOS'
 
 ### <span class="concord-new-field">&gt;</span> {#requirement-op-11}
 
-比较：`=`、`==`、`!=`、`<>`、`>`、`<`、`>=`、`=>`、`<=`、`=<`
+比较运算符。
 
 ```text
 CORE_VERSION > 20
@@ -410,7 +484,7 @@ CORE_VERSION > 20
 
 ### <span class="concord-new-field">&lt;</span> {#requirement-op-12}
 
-比较：`=`、`==`、`!=`、`<>`、`>`、`<`、`>=`、`=>`、`<=`、`=<`
+比较运算符。
 
 ```text
 CORE_VERSION < 20
@@ -418,7 +492,7 @@ CORE_VERSION < 20
 
 ### <span class="concord-new-field">&gt;=</span> {#requirement-op-13}
 
-比较：`=`、`==`、`!=`、`<>`、`>`、`<`、`>=`、`=>`、`<=`、`=<`
+比较运算符。
 
 ```text
 CORE_VERSION >= 20
@@ -426,7 +500,7 @@ CORE_VERSION >= 20
 
 ### <span class="concord-new-field">=&gt;</span> {#requirement-op-14}
 
-比较：`=`、`==`、`!=`、`<>`、`>`、`<`、`>=`、`=>`、`<=`、`=<`
+比较运算符。
 
 ```text
 CORE_VERSION => 20
@@ -434,7 +508,7 @@ CORE_VERSION => 20
 
 ### <span class="concord-new-field">&lt;=</span> {#requirement-op-15}
 
-比较：`=`、`==`、`!=`、`<>`、`>`、`<`、`>=`、`=>`、`<=`、`=<`
+比较运算符。
 
 ```text
 CORE_VERSION <= 20
@@ -442,7 +516,7 @@ CORE_VERSION <= 20
 
 ### <span class="concord-new-field">=&lt;</span> {#requirement-op-16}
 
-比较：`=`、`==`、`!=`、`<>`、`>`、`<`、`>=`、`=>`、`<=`、`=<`
+比较运算符。
 
 ```text
 CORE_VERSION =< 20
@@ -450,7 +524,7 @@ CORE_VERSION =< 20
 
 ### <span class="concord-new-field">BEGINSWITH</span> {#requirement-op-17}
 
-字符串：`BEGINSWITH`、`CONTAINS`、`ENDSWITH`、`LIKE`（`*`、`?` 通配）、`MATCHES`（正则，整串匹配）
+字符串运算符。
 
 ```text
 LANGUAGE BEGINSWITH 'zh'
@@ -458,7 +532,7 @@ LANGUAGE BEGINSWITH 'zh'
 
 ### <span class="concord-new-field">CONTAINS</span> {#requirement-op-18}
 
-字符串：`BEGINSWITH`、`CONTAINS`、`ENDSWITH`、`LIKE`（`*`、`?` 通配）、`MATCHES`（正则，整串匹配）
+字符串运算符。
 
 ```text
 LANGUAGE CONTAINS 'Hans'
@@ -466,7 +540,7 @@ LANGUAGE CONTAINS 'Hans'
 
 ### <span class="concord-new-field">ENDSWITH</span> {#requirement-op-19}
 
-字符串：`BEGINSWITH`、`CONTAINS`、`ENDSWITH`、`LIKE`（`*`、`?` 通配）、`MATCHES`（正则，整串匹配）
+字符串运算符。
 
 ```text
 LANGUAGE ENDSWITH 'Hans'
@@ -474,7 +548,7 @@ LANGUAGE ENDSWITH 'Hans'
 
 ### <span class="concord-new-field">LIKE</span> {#requirement-op-20}
 
-字符串：`BEGINSWITH`、`CONTAINS`、`ENDSWITH`、`LIKE`（`*`、`?` 通配）、`MATCHES`（正则，整串匹配）
+字符串运算符。`*`、`?` 为通配。
 
 ```text
 LANGUAGE LIKE 'zh*'
@@ -482,7 +556,7 @@ LANGUAGE LIKE 'zh*'
 
 ### <span class="concord-new-field">MATCHES</span> {#requirement-op-21}
 
-字符串：`BEGINSWITH`、`CONTAINS`、`ENDSWITH`、`LIKE`（`*`、`?` 通配）、`MATCHES`（正则，整串匹配）
+字符串运算符。正则，整串匹配。
 
 ```text
 LANGUAGE MATCHES 'zh.*'
@@ -492,11 +566,17 @@ LANGUAGE MATCHES 'zh.*'
 
 ### <span class="concord-new-field">SYSTEM</span> {#system}
 
-在 macOS、iOS、tvOS 上为相应系统名；其他系统上与这三个系统名的相等比较均不成立
-
 ```text
 SYSTEM == 'iOS'
 ```
+
+在以下系统上为相应系统名：
+
+- macOS
+- iOS
+- tvOS
+
+其他系统上与这三个系统名的相等比较均不成立。
 
 ### <span class="concord-new-field">LANGUAGE</span> {#language}
 
@@ -590,5 +670,16 @@ hostname = %APPEND% *.example.com #!TVOS-ONLY
 
 ## <span class="concord-new-field">远程文件</span> {#remote-files}
 
-模块引用的远程文件（脚本、Map Local 文件、jq 文件等）就绪后，
-引用它的行生效。MITM 关闭时不抓取远程文件。
+模块引用的远程文件包括：
+
+- 脚本
+- Map Local 文件
+- jq 文件
+
+### <span class="concord-new-field">就绪后</span> {#remote-files-ready}
+
+远程文件就绪后，引用它的行生效。
+
+### <span class="concord-new-field">MITM 关闭时</span> {#remote-files-mitm-off}
+
+MITM 关闭时不抓取远程文件。

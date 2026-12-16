@@ -37,13 +37,28 @@ A list without a marker sits after the corresponding configuration list.
 doh-server = https://dns.example.com/dns-query
 ```
 
-`doh-server` is the same as `encrypted-dns-server`; the value is a
-list of encrypted DNS servers and the entries go into
-`dns.nameserver`. Server forms are as for Surge's
-`encrypted-dns-server`; `h3://…` is the form for an HTTP/3 DoH
-server and enters `dns.nameserver` as an `https` entry with
-`h3=true`. The marker decides where the entries sit relative to the
-configuration's own entries in `dns.nameserver`.
+`doh-server` is the same as `encrypted-dns-server`. The value is a list
+of encrypted DNS servers and the entries go into `dns.nameserver`.
+
+#### <span class="concord-new-title">h3://…</span>
+
+```text
+doh-server = h3://dns.example.com/dns-query
+```
+
+Server forms are as for Surge's `encrypted-dns-server`. `h3://…` is the
+form for an HTTP/3 DoH server and enters `dns.nameserver` as an `https`
+entry with `h3=true`.
+
+#### <span class="concord-new-title">Position</span>
+
+```text
+doh-server = %INSERT% https://dns.example.com/dns-query
+doh-server = %APPEND% https://dns.example.com/dns-query
+```
+
+The marker decides where the entries sit relative to the configuration's
+own entries in `dns.nameserver`.
 
 ### <span class="concord-new-title">doh3-server</span> {#doh3-server}
 
@@ -51,11 +66,18 @@ configuration's own entries in `dns.nameserver`.
 doh3-server = h3://dns.example.com/dns-query
 ```
 
-`doh3-server` is the same as `encrypted-dns-server`; the value is a
-list of encrypted DNS servers and the entries go into
-`dns.nameserver`. As with `doh-server`, an entry's scheme follows
-its server form; the `h3://…` form enters `dns.nameserver` as an
-`https` entry with `h3=true`.
+`doh3-server` is the same as `encrypted-dns-server`. The value is a list
+of encrypted DNS servers and the entries go into `dns.nameserver`.
+
+#### <span class="concord-new-title">h3://…</span>
+
+```text
+doh3-server = h3://dns.example.com/dns-query
+```
+
+As with `doh-server`, an entry's scheme follows its server form. The
+`h3://…` form enters `dns.nameserver` as an `https` entry with
+`h3=true`.
 
 ### <span class="concord-new-title">doq-server</span> {#doq-server}
 
@@ -63,10 +85,17 @@ its server form; the `h3://…` form enters `dns.nameserver` as an
 doq-server = quic://dns.example.com
 ```
 
-`doq-server` is the same as `encrypted-dns-server`; the value is a
-list of encrypted DNS servers and the entries go into
-`dns.nameserver`. As with `doh-server`, an entry's scheme follows
-its server form, such as `quic://…` for a DNS over QUIC server.
+`doq-server` is the same as `encrypted-dns-server`. The value is a list
+of encrypted DNS servers and the entries go into `dns.nameserver`.
+
+#### <span class="concord-new-title">quic://…</span>
+
+```text
+doq-server = quic://dns.example.com
+```
+
+As with `doh-server`, an entry's scheme follows its server form, such as
+`quic://…` for a DNS over QUIC server.
 
 ### <span class="concord-new-title">bypass-tun</span> {#bypass-tun}
 
@@ -74,12 +103,20 @@ its server form, such as `quic://…` for a DNS over QUIC server.
 bypass-tun = 192.168.0.0/16
 ```
 
-`bypass-tun` is the same as `tun-excluded-routes`; the value is a
-list of CIDRs or single IPs and the entries go into
-`tun.route-exclude-address`, the routes kept out of the TUN. A
-single IP counts as a route for that host. The marker decides where
-the entries sit relative to the configuration's own entries; without
-a marker they sit after them.
+`bypass-tun` is the same as `tun-excluded-routes`. The value is a list
+of CIDRs or single IPs and the entries go into
+`tun.route-exclude-address`, the routes kept out of the TUN. A single IP
+counts as a route for that host.
+
+#### <span class="concord-new-title">Position</span>
+
+```text
+bypass-tun = %INSERT% 192.168.0.0/16
+bypass-tun = %APPEND% 192.168.0.0/16
+```
+
+The marker decides where the entries sit relative to the configuration's
+own entries. Without a marker they sit after them.
 
 ### <span class="concord-new-title">include-tun</span> {#include-tun}
 
@@ -87,11 +124,19 @@ a marker they sit after them.
 include-tun = 10.0.0.0/8
 ```
 
-`include-tun` is the same as `tun-included-routes`; the value is a
-list of CIDRs or single IPs and the entries go into
-`tun.route-address`, the routes into the TUN. A single IP counts as
-a route for that host. The entries sit after the corresponding
-configuration list regardless of marker.
+`include-tun` is the same as `tun-included-routes`. The value is a list
+of CIDRs or single IPs and the entries go into `tun.route-address`, the
+routes into the TUN. A single IP counts as a route for that host.
+
+#### <span class="concord-new-title">Position</span>
+
+```text
+include-tun = %INSERT% 10.0.0.0/8
+include-tun = %APPEND% 10.0.0.0/8
+```
+
+The entries sit after the corresponding configuration list regardless of
+marker.
 
 ### <span class="concord-new-title">real-ip</span> {#real-ip}
 
@@ -112,9 +157,24 @@ dns-server = 223.5.5.5, system
 doh-server = https://dns.example.com/dns-query
 ```
 
-The `dns-server` value is a list of plain DNS servers. When
-encrypted DNS (`encrypted-dns-server` or an alias) is also given,
-both are in `dns.nameserver`: without markers, the `dns-server`
-entries come before the encrypted DNS entries and both sit after the
-configuration's own entries. When only one is given,
-`dns.nameserver` holds that key's servers.
+The `dns-server` value is a list of plain DNS servers.
+
+#### <span class="concord-new-title">With encrypted DNS</span>
+
+```text
+dns-server = 223.5.5.5, system
+doh-server = https://dns.example.com/dns-query
+```
+
+When encrypted DNS (`encrypted-dns-server` or an alias) is also given,
+both are in `dns.nameserver`: without markers, the `dns-server` entries
+come before the encrypted DNS entries and both sit after the
+configuration's own entries.
+
+#### <span class="concord-new-title">Only one given</span>
+
+```text
+dns-server = 223.5.5.5, system
+```
+
+When only one is given, `dns.nameserver` holds that key's servers.

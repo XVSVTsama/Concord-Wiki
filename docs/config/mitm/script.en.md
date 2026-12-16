@@ -34,23 +34,64 @@ if (!$response.body) {
 
 With the HTTPS host name in the [`hostname`](index.md#hostname) list and the device trusting the CA, a script reads the decrypted content.
 
-With `requires-body=true`, the script runs after the complete response body has arrived; with `requires-body=false`, it runs when the response headers arrive, and `$response.body` does not appear.
+## <span class="concord-new-field">Body and result</span> {#body-and-result}
 
-`$done(...)` gives the result of the run; `$done({})` means no change, and the response reaches the client.
+### <span class="concord-new-field">requires-body=true</span> {#intro-requires-body-true}
 
-Each line has the form in the example below, with parameters written as
-`type=http-response`. The name may be omitted, in which case the script file name
-is used as the name.
+```text
+clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,script-path=clean.js
+```
+
+The script runs after the complete response body has arrived.
+
+### <span class="concord-new-field">requires-body=false</span> {#intro-requires-body-false}
+
+```text
+clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=false,script-path=clean.js
+```
+
+The script runs when the response headers arrive. `$response.body` does not appear.
+
+### <span class="concord-new-field">$done</span> {#intro-done}
+
+```javascript
+$done({})
+```
+
+`$done(...)` gives the result of the run. `$done({})` means no change, and the response reaches the client.
+
+## <span class="concord-new-field">Script line form</span> {#script-line-form}
 
 ```text
 clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,script-path=clean.js
 daily = type=cron,cronexp="0 9 * * *",script-path=daily.js
 ```
 
-Parameter names are case-insensitive. A value may be wrapped in double
-quotes, with `\"` inside for a quote; commas inside quotes, parentheses,
-braces, and character classes do not separate parameters. When the same
-parameter is written several times, the last one wins.
+Each line has the form in the example above, with parameters written as `type=http-response`.
+
+### <span class="concord-new-field">Name omitted</span> {#script-line-name-omitted}
+
+The name may be omitted. The script file name is then used as the name.
+
+### <span class="concord-new-field">Parameter name case</span> {#script-line-parameter-case}
+
+Parameter names are case-insensitive.
+
+### <span class="concord-new-field">Quotes</span> {#script-line-quotes}
+
+```text
+daily = type=cron,cronexp="0 9 * * *",script-path=daily.js
+```
+
+Values may be enclosed in double quotes. Inside quotes, `\"` stands for one quote.
+
+### <span class="concord-new-field">Comma separation</span> {#script-line-commas}
+
+Commas inside quotes, parentheses, braces, and character classes do not separate parameters.
+
+### <span class="concord-new-field">Same parameter several times</span> {#script-line-duplicate-parameters}
+
+When the same parameter is written several times, the last one wins.
 
 ## <span class="concord-new-field">type</span> {#type}
 
@@ -116,13 +157,27 @@ resolve = type=dns,script-path=resolve.js
 
 ### <span class="concord-new-field">cron</span> {#type-cron}
 
-Runs on schedule according to `cronexp`, in local time. If the device
-slept through several times, it runs once on waking; if the previous run
-has not finished yet, this run is skipped.
+```text
+daily = type=cron,cronexp="0 9 * * *",script-path=daily.js
+```
 
-`$cronexp` is the line's cron expression as written.
+Runs on a schedule in local time according to `cronexp`.
 
-The `$done` value is shown on a manual run.
+#### <span class="concord-new-field">Times missed while asleep</span> {#type-cron-sleep}
+
+When the device sleeps through several times, only one catch-up run happens on waking.
+
+#### <span class="concord-new-field">Previous run unfinished</span> {#type-cron-overlap}
+
+When the previous run has not finished, this run is skipped.
+
+#### <span class="concord-new-field">$cronexp</span> {#type-cron-cronexp}
+
+`$cronexp` is the original cron expression text of the line.
+
+#### <span class="concord-new-field">$done</span> {#type-cron-done}
+
+The `$done` value is shown on manual runs.
 
 ### <span class="concord-new-field">event</span> {#type-event}
 
@@ -155,13 +210,19 @@ net = type=event,event-name=profile-reloaded,script-path=net.js
 
 ### <span class="concord-new-field">generic</span> {#type-generic}
 
-Runs when run manually by name. `cron` and `event` scripts can also
-be run manually; on a manual run `$trigger` is `"button"`, and an
-`event` script's `$event.name` is `"manually"`.
-
 ```text
 clean = type=generic,script-path=clean.js
 ```
+
+Runs when run manually by name. `cron` and `event` scripts can also be run manually.
+
+#### <span class="concord-new-field">$trigger</span> {#type-generic-trigger}
+
+On manual runs, `$trigger` is `"button"`.
+
+#### <span class="concord-new-field">$event.name</span> {#type-generic-event-name}
+
+On manual runs of `event` scripts, `$event.name` is `"manually"`.
 
 ## <span class="concord-new-field">script-path</span> {#script-path}
 
@@ -252,113 +313,161 @@ clean = type=http-response,pattern=^https://api\.example\.com/,script-path=clean
 
 ## <span class="concord-new-field">argument-json</span> {#argument-json}
 
-A JSON argument passed to the script, read as `$argument`, with the type
-matching the JSON (object, array, number, boolean, string).
-
-When both are written, `$argument` takes the `argument-json` value.
-With `argument-json=null`, `$argument` does not appear.
+A JSON parameter passed to the script, read as `$argument`.
 
 ```text
 clean = type=http-response,pattern=^https://api\.example\.com/,script-path=clean.js,argument-json="{\"region\":\"CN\"}"
 ```
 
+### <span class="concord-new-field">Type</span> {#argument-json-types}
+
+The type of `$argument` matches the JSON:
+
+- object
+- array
+- number
+- boolean
+- string
+
+### <span class="concord-new-field">Written together with argument</span> {#argument-json-with-argument}
+
+When written together with `argument`, `$argument` takes the `argument-json` value.
+
+### <span class="concord-new-field">argument-json=null</span> {#argument-json-null}
+
+With `argument-json=null`, `$argument` does not appear.
+
 ## <span class="concord-new-field">pattern</span> {#pattern}
 
-The URL regex for HTTP scripts, required.
-
-Searched against the whole URL; `^` and `$` are the regex's own anchors.
-
-Case-sensitive; `(?i)` means case-insensitive matching. Legacy lines in modules are the exception; see [legacy lines](#legacy).
+The URL pattern of HTTP scripts, required.
 
 ```text
 clean = type=http-response,pattern=^https://api\.example\.com/v1/,script-path=clean.js
 ```
 
+### <span class="concord-new-field">Search matching</span> {#pattern-search}
+
+It search-matches the complete URL. `^` and `$` are the pattern's own anchors.
+
+### <span class="concord-new-field">Case</span> {#pattern-case}
+
+Matching is case-sensitive. `(?i)` makes it case-insensitive.
+
+### <span class="concord-new-field">Legacy lines</span> {#pattern-legacy}
+
+Legacy lines in modules are the exception; see [Legacy lines](#legacy).
+
 ## <span class="concord-new-field">request-head</span> {#request-head}
 
-An optional condition regex on the request headers. The line runs
-when both `pattern` and it match, it matching the request header text;
-when it does not match, the next script continues matching. Both HTTP
-types may write it; in `http-response` it matches the original
-request's headers.
-
-The request header text looks like this: the request line, a `Host:`
-line, then the remaining headers one per line as `Name: value`, with CRLF
-line endings and a final blank line.
+A condition pattern for the request head, optional.
 
 ```text
 clean = type=http-request,pattern=^https://api\.example\.com/,request-head="^POST ",script-path=clean.js
 ```
 
+### <span class="concord-new-field">Match condition</span> {#request-head-match}
+
+The line runs when both `pattern` and it match. It matches the request head text.
+
+### <span class="concord-new-field">No match</span> {#request-head-no-match}
+
+When it does not match, the next script continues matching.
+
+### <span class="concord-new-field">Both HTTP types</span> {#request-head-http-types}
+
+Both HTTP types may write it. In `http-response` it matches the original request's head.
+
+### <span class="concord-new-field">Request head text</span> {#request-head-text}
+
+```text
+POST /api/list HTTP/1.1
+Host: api.example.com
+Content-Type: application/json
+
+```
+
+The request head text has the form above: the request line, the `Host:` line, the remaining headers one `Name: value` per line, CRLF line endings, and a final blank line.
+
 ## <span class="concord-new-field">response-head</span> {#response-head}
 
-An optional condition regex on the response headers, for
-`http-response`. The line runs when both `pattern` and it match.
-
-The response header text looks like this: the status line (such as
-`HTTP/1.1 200 OK`), then the headers one per line as `Name: value`, with
-CRLF line endings and a final blank line.
+A condition pattern for the response head, optional, used by `http-response`.
 
 ```text
 clean = type=http-response,pattern=^https://api\.example\.com/,response-head=" 200\r\n",script-path=clean.js
 ```
 
+### <span class="concord-new-field">Match condition</span> {#response-head-match}
+
+The line runs when both `pattern` and it match.
+
+### <span class="concord-new-field">Response head text</span> {#response-head-text}
+
+```text
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+```
+
+The response head text has the form above: the status line, headers one `Name: value` per line, CRLF line endings, and a final blank line.
+
 ## <span class="concord-new-field">requires-body</span> {#requires-body}
 
-The body-reading form for HTTP scripts, default `false`.
+How HTTP scripts read the body, default `false`.
 
 #### <span class="concord-new-field">true</span> {#requires-body-true}
-
-`true`: runs after the body is read whole, with the body in `$request.body` or `$response.body`. When the body carries a `Content-Encoding`, the script reads the decoded body; when the script leaves the body unchanged, the original encoding is sent as it came.
 
 ```text
 clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,script-path=clean.js
 ```
 
-#### <span class="concord-new-field">false</span> {#requires-body-false}
+Runs after the body has been read completely. The body is in `$request.body` or `$response.body`.
 
-`false`: runs as soon as the headers arrive, and `$request.body` and `$response.body` do not appear.
+##### <span class="concord-new-field">Content-Encoding</span> {#requires-body-encoding}
+
+When the body carries `Content-Encoding`, the script reads the decoded body. When the script does not change the body, the original encoding is sent as-is.
+
+#### <span class="concord-new-field">false</span> {#requires-body-false}
 
 ```text
 clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=false,script-path=clean.js
 ```
 
-`true/1/yes` and `false/0/no` may be written, case-insensitively, with
-empty meaning `false`. `binary-body-mode` and `full-header-mode` are
-the same. When the body is empty, the `body` property does not appear
-even with `true` written.
+Runs as soon as the head arrives. `$request.body` and `$response.body` do not appear.
 
-```text
-clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,script-path=clean.js
-```
+### <span class="concord-new-field">Value spellings</span> {#requires-body-spellings}
+
+- `true`, `1`, `yes`
+- `false`, `0`, `no`
+
+The spellings above are case-insensitive, and an empty value is `false`. `binary-body-mode` and `full-header-mode` work the same way.
+
+### <span class="concord-new-field">Empty body</span> {#requires-body-empty}
+
+When the body is empty, the `body` property does not appear even with `true`.
 
 ## <span class="concord-new-field">binary-body-mode</span> {#binary-body-mode}
 
-The form of `body` in HTTP scripts, default `false`. Together with
-`requires-body=true`, `body` takes the form below.
+The form of `body` in HTTP scripts, default `false`. Used together with `requires-body=true`, `body` takes the forms below.
 
 #### <span class="concord-new-field">false</span> {#binary-body-mode-false}
-
-`false`: `body` is a string.
 
 ```text
 raw = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,binary-body-mode=false,script-path=raw.js
 ```
 
+`body` is a string.
+
 #### <span class="concord-new-field">true</span> {#binary-body-mode-true}
 
-`true`: `body` is an `ArrayBuffer`, read with `new Uint8Array($response.body)`; a returned body may likewise be an `ArrayBuffer` or a view of one.
-
 ```text
 raw = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,binary-body-mode=true,script-path=raw.js
 ```
 
-In Quantumult X module lines, `body` is a string (bytes when not UTF-8),
-beside a `bodyBytes` (`ArrayBuffer`).
+`body` is an `ArrayBuffer`, read with `new Uint8Array($response.body)`. A returned body may also be an `ArrayBuffer` or a view of one.
 
-```text
-raw = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,binary-body-mode=true,script-path=raw.js
-```
+### <span class="concord-new-field">Quantumult X module lines</span> {#binary-body-mode-quantumult-x}
+
+In Quantumult X module lines, `body` is a string, or bytes when not UTF-8. There is also `bodyBytes` (an `ArrayBuffer`).
 
 ## <span class="concord-new-field">full-header-mode</span> {#full-header-mode}
 
@@ -366,27 +475,27 @@ The form of `headers` in HTTP scripts, default `false`.
 
 #### <span class="concord-new-field">false</span> {#full-header-mode-false}
 
-`false`: `headers` is an object whose keys are header names in canonical form, repeated values joined with `, `; reading and writing by name is case-insensitive.
-
 ```text
 clean = type=http-response,pattern=^https://api\.example\.com/,full-header-mode=false,script-path=clean.js
 ```
 
+`headers` is an object keyed by canonical header names, with repeated values joined by `, `. Reading and writing by name is case-insensitive.
+
 #### <span class="concord-new-field">true</span> {#full-header-mode-true}
 
-`true`: `headers` is an array of `{field, value}` entries, sorted by name, each repeated value its own entry.
-
 ```text
 clean = type=http-response,pattern=^https://api\.example\.com/,full-header-mode=true,script-path=clean.js
 ```
 
-Either way, the `headers` returned through `$done` may be an object or an
-entry array. Response trailers, `trailers` (when the complete body was
-read and they exist), take the same form.
+`headers` is an array of `{field, value}` entries sorted by name. Repeated values each take one entry.
 
-```text
-clean = type=http-response,pattern=^https://api\.example\.com/,full-header-mode=true,script-path=clean.js
-```
+### <span class="concord-new-field">headers returned by $done</span> {#full-header-mode-done}
+
+In both forms, `headers` returned by `$done` may be written as an object or an entry array.
+
+### <span class="concord-new-field">trailers</span> {#full-header-mode-trailers}
+
+Response `trailers` take the same form. They appear when the complete body was read and they exist.
 
 ## <span class="concord-new-field">max-size</span> {#max-size}
 
@@ -440,7 +549,14 @@ daily = type=cron,cronexp="*/15 * * * *",script-path=daily.js
 daily = type=cron,cronexp="0 9 ? * mon",script-path=daily.js
 ```
 
-Each field may be `*`, `?`, a single value, a comma list, an `a-b` range, and a `/step`.
+Each field may be:
+
+- `*`
+- `?`
+- a single value
+- a comma list
+- an `a-b` range
+- a `/step`
 
 ```text
 daily = type=cron,cronexp="0 9 * jan mon",script-path=daily.js
@@ -464,8 +580,11 @@ daily = type=cron,cronexp="0 9 * * mon-fri",script-path=daily.js
 
 ## <span class="concord-new-field">event-name</span> {#event-name}
 
-The event name at which an `event` script runs, required. Its values are
-`network-changed`, `engine-started`, and `profile-reloaded`.
+The event name an `event` script runs on, required.
+
+- `network-changed`
+- `engine-started`
+- `profile-reloaded`
 
 ```text
 net = type=event,event-name=network-changed,script-path=net.js
@@ -473,22 +592,65 @@ net = type=event,event-name=network-changed,script-path=net.js
 
 ## <span class="concord-new-field">tag</span> {#tag}
 
-The name of a legacy line. Unwritten, the name is the script file name
-or the value after the type, as below. A named line's (`name = …`)
-name is the text left of the equals sign. A legacy line without `tag`
-takes the script file name as its name for the HTTP, `cron`, and `event`
-types; for `generic`, `rule`, and `dns` it takes the value after the
-type, or the file name when there is no value either.
+The name of a legacy line.
 
 ```text
 http-request ^https://api\.example\.com/ script-path=clean.js,tag=clean,requires-body=true
 ```
 
+### <span class="concord-new-field">Named lines</span> {#tag-named-line}
+
+```text
+clean = type=http-response,pattern=^https://api\.example\.com/,script-path=clean.js
+```
+
+The name of a named line (`name = …`) is the text left of the equals sign.
+
+### <span class="concord-new-field">Legacy line without tag</span> {#tag-legacy-omitted}
+
+When omitted, the name is the script file name or the value after the type, as below.
+
+#### <span class="concord-new-field">http-request</span> {#tag-legacy-http-request}
+
+HTTP types use the script file name as the name.
+
+#### <span class="concord-new-field">http-response</span> {#tag-legacy-http-response}
+
+HTTP types use the script file name as the name.
+
+#### <span class="concord-new-field">cron</span> {#tag-legacy-cron}
+
+The `cron` type uses the script file name as the name.
+
+#### <span class="concord-new-field">event</span> {#tag-legacy-event}
+
+The `event` type uses the script file name as the name.
+
+#### <span class="concord-new-field">generic</span> {#tag-legacy-generic}
+
+The `generic` type uses the value after the type as the name. With no value either, the file name is used.
+
+#### <span class="concord-new-field">rule</span> {#tag-legacy-rule}
+
+The `rule` type uses the value after the type as the name. With no value either, the file name is used.
+
+#### <span class="concord-new-field">dns</span> {#tag-legacy-dns}
+
+The `dns` type uses the value after the type as the name. With no value either, the file name is used.
+
 ## <span class="concord-new-field">Runtime API</span> {#runtime}
 
-A global variable set in one run does not appear in the next run.
-`$done(...)` gives the result and ends the run. A script may write
-`return` at its top level.
+### <span class="concord-new-field">Global variables</span> {#runtime-globals}
+
+Global variables set in one run do not appear in the next run.
+
+### <span class="concord-new-field">$done</span> {#runtime-done}
+
+`$done(...)` gives the result and ends the run.
+
+### <span class="concord-new-field">return</span> {#runtime-return}
+
+`return` may be written at the top level of a script.
 
 ### <span class="concord-new-field">$request and $response</span> {#request-response}
 
@@ -698,17 +860,43 @@ $request.dnsResult.v6Addresses
 
 ### <span class="concord-new-field">$done</span> {#done}
 
-`$done(value)` ends the run and gives the result, in the form for its type. The result is the first call.
+`$done(value)` ends the run and gives the result, in a form depending on the type. The first call's result is taken.
 
-A body may be a string, an `ArrayBuffer` or a view of one, or an
-object; an object stands as a JSON body.
+#### <span class="concord-new-field">Body forms</span> {#done-body-forms}
 
-Non-HTTP types answer with any JSON value:
+- a string
+- an `ArrayBuffer` or a view of one
+- an object, as a JSON body
 
-Present in scripts of every type:
+#### <span class="concord-new-field">Non-HTTP types</span> {#done-non-http}
 
-Present in addition, by type: `$request`, `$response`, `$cronexp`,
-`$event`, `$trigger` (manual runs only), `$domain` (`dns` only).
+Non-HTTP types answer with any JSON value.
+
+#### <span class="concord-new-field">Objects in all types</span> {#done-common-objects}
+
+All script types have these objects:
+
+- `$script`
+- `$environment`
+- `$argument`
+- `console`
+- `setTimeout`, `clearTimeout`
+- `$persistentStore`
+- `$notification.post`
+- `$httpClient`
+- `$utils.ungzip`
+- `URL`, `URLSearchParams`
+- `TextEncoder`, `TextDecoder`
+- `btoa`, `atob`
+
+#### <span class="concord-new-field">Objects by type</span> {#done-type-objects}
+
+- `$request`
+- `$response`
+- `$cronexp`
+- `$event`
+- `$trigger`, manual runs only
+- `$domain`, `dns` only
 
 #### <span class="concord-new-field">http-request</span> {#done-http-request}
 
@@ -796,11 +984,29 @@ $done({matched: true})
 
 #### <span class="concord-new-field">dns</span> {#done-dns}
 
-`{address}` or `{addresses: [...]}`, optionally with `ttl` (seconds); or `{server}` or `{servers: [...]}` naming DNS servers (IP or IP:port, port defaulting to 53)
-
 ```javascript
 $done({address: "1.2.3.4"})
 ```
+
+##### <span class="concord-new-field">address</span> {#done-dns-address}
+
+`{address}` gives one address.
+
+##### <span class="concord-new-field">addresses</span> {#done-dns-addresses}
+
+`{addresses: [...]}` gives several addresses.
+
+##### <span class="concord-new-field">ttl</span> {#done-dns-ttl}
+
+A `ttl` may be included, in seconds.
+
+##### <span class="concord-new-field">server</span> {#done-dns-server}
+
+`{server}` names a DNS server, as an IP or IP:port. The port defaults to 53.
+
+##### <span class="concord-new-field">servers</span> {#done-dns-servers}
+
+`{servers: [...]}` names several DNS servers, in the same form as `server`.
 
 #### <span class="concord-new-field">cron</span> {#done-cron}
 
@@ -878,14 +1084,29 @@ clearTimeout(timer)
 
 Persistent key-values.
 
+#### <span class="concord-new-field">$persistentStore.read(key)</span> {#persistentstore-read}
+
 ```javascript
 $persistentStore.read("key")
 ```
 
-`$persistentStore.read(key)` reads a string, returning `null` when
-absent; `$persistentStore.write(value, key)` writes a string, deleting
-when `value` is `null`. Without a `key`, the script name is the key. The
-total limit is 8 MiB, the single-value limit 4 MiB.
+Reads a string. Returns `null` when absent.
+
+#### <span class="concord-new-field">$persistentStore.write(value, key)</span> {#persistentstore-write}
+
+```javascript
+$persistentStore.write("value", "key")
+```
+
+Writes a string. A `null` `value` deletes.
+
+#### <span class="concord-new-field">No key given</span> {#persistentstore-no-key}
+
+Without a `key`, the script name is used as the key.
+
+#### <span class="concord-new-field">Limits</span> {#persistentstore-limits}
+
+Total limit 8 MiB. Single-value limit 4 MiB.
 
 ### <span class="concord-new-field">$notification.post</span> {#notification-post}
 
@@ -895,27 +1116,73 @@ Posts a notification.
 $notification.post("title", "subtitle", "body")
 ```
 
-`$notification.post(title, subtitle, body, options)` posts a
-notification; `options` may be a URL string, or an object holding `url`,
-`open-url`, or `openUrl`.
+#### <span class="concord-new-field">options as a URL string</span> {#notification-options-url}
+
+`options` may be a URL string.
+
+#### <span class="concord-new-field">options as an object</span> {#notification-options-object}
+
+`options` may be an object with these keys:
+
+- `url`
+- `open-url`
+- `openUrl`
 
 ### <span class="concord-new-field">$httpClient</span> {#apis}
 
-HTTP requests of the script's own.
+The script makes its own HTTP requests.
 
 ```javascript
 $httpClient.get("https://api.example.com/", (error, response, body) => {})
 ```
 
-`$httpClient.get/post/put/delete/head/options/patch(options, callback)`:
-`options` is a URL string, or
-`{url, headers, body, timeout, 'auto-redirect', 'binary-mode', insecure}`.
-An object `body` is sent in JSON form. The callback is
-`callback(error, response, body)`, with `response` holding `status`,
-`statusCode`, and `headers`; with `'binary-mode'` true, `body` is a
-`Uint8Array`, otherwise a string. At most 20 redirects are followed;
-`timeout` defaults to 5 seconds, counted in seconds below 300 and in
-milliseconds at 300 and above.
+#### <span class="concord-new-field">Methods</span> {#httpclient-methods}
+
+- `$httpClient.get`
+- `$httpClient.post`
+- `$httpClient.put`
+- `$httpClient.delete`
+- `$httpClient.head`
+- `$httpClient.options`
+- `$httpClient.patch`
+
+All methods above have the form `(options, callback)`.
+
+#### <span class="concord-new-field">options as a URL string</span> {#httpclient-options-url}
+
+`options` is a URL string.
+
+#### <span class="concord-new-field">options as an object</span> {#httpclient-options-object}
+
+`options` is an object with these keys:
+
+- `url`
+- `headers`
+- `body`
+- `timeout`
+- `'auto-redirect'`
+- `'binary-mode'`
+- `insecure`
+
+#### <span class="concord-new-field">body as an object</span> {#httpclient-body-object}
+
+An object `body` is sent as JSON.
+
+#### <span class="concord-new-field">callback</span> {#httpclient-callback}
+
+The callback is `callback(error, response, body)`. `response` holds `status`, `statusCode`, and `headers`.
+
+#### <span class="concord-new-field">binary-mode</span> {#httpclient-binary-mode}
+
+With `'binary-mode'` true, `body` is a `Uint8Array`. Otherwise it is a string.
+
+#### <span class="concord-new-field">Redirects</span> {#httpclient-redirects}
+
+At most 20 redirects are followed.
+
+#### <span class="concord-new-field">timeout</span> {#httpclient-timeout}
+
+`timeout` defaults to 5 seconds. Below 300 it is in seconds; at 300 and above, in milliseconds.
 
 ### <span class="concord-new-field">$utils.ungzip</span> {#utils-ungzip}
 
@@ -975,41 +1242,65 @@ atob("dGV4dA==")
 
 ### <span class="concord-new-field">Quantumult X compatibility objects</span> {#quantumult}
 
-When a script contains `$task.fetch`, `$prefs.`, or `$notify(`, and
-none of `$httpClient`, `$persistentStore`, or `$notification`, the
-script also has the Quantumult X forms:
+When a script contains any of these forms, it also has Quantumult X form objects:
+
+- `$task.fetch`
+- `$prefs.`
+- `$notify(`
+
+And it does not contain these forms:
+
+- `$httpClient`
+- `$persistentStore`
+- `$notification`
 
 #### <span class="concord-new-field">$task.fetch</span> {#task-fetch}
-
-`$task.fetch(request)`: returns a Promise; the result holds `statusCode`, `headers`, `body`, and `bodyBytes`; `opts.redirection` and `opts['skip-cert-verify']` take effect.
 
 ```javascript
 $task.fetch("https://api.example.com/")
 ```
 
-#### <span class="concord-new-field">$prefs.valueForKey</span> {#prefs-valueforkey}
+`$task.fetch(request)` returns a Promise.
 
-`$prefs.valueForKey / setValueForKey / removeValueForKey`: as `$persistentStore`, returning `undefined` when absent.
+##### <span class="concord-new-field">Result</span> {#task-fetch-result}
+
+The result holds:
+
+- `statusCode`
+- `headers`
+- `body`
+- `bodyBytes`
+
+##### <span class="concord-new-field">opts</span> {#task-fetch-opts}
+
+- `opts.redirection`
+- `opts['skip-cert-verify']`
+
+The options above take effect.
+
+#### <span class="concord-new-field">$prefs.valueForKey</span> {#prefs-valueforkey}
 
 ```javascript
 $prefs.valueForKey("key")
 ```
 
-#### <span class="concord-new-field">$prefs.setValueForKey</span> {#prefs-setvalueforkey}
+The read of `$prefs`, as `$persistentStore`. Returns `undefined` when absent.
 
-`$prefs.valueForKey / setValueForKey / removeValueForKey`: as `$persistentStore`, returning `undefined` when absent.
+#### <span class="concord-new-field">$prefs.setValueForKey</span> {#prefs-setvalueforkey}
 
 ```javascript
 $prefs.setValueForKey("key")
 ```
 
-#### <span class="concord-new-field">$prefs.removeValueForKey</span> {#prefs-removevalueforkey}
+The write of `$prefs`, as `$persistentStore`.
 
-`$prefs.valueForKey / setValueForKey / removeValueForKey`: as `$persistentStore`, returning `undefined` when absent.
+#### <span class="concord-new-field">$prefs.removeValueForKey</span> {#prefs-removevalueforkey}
 
 ```javascript
 $prefs.removeValueForKey("key")
 ```
+
+The delete of `$prefs`, as `$persistentStore`.
 
 #### <span class="concord-new-field">$notify</span> {#notify}
 
@@ -1021,18 +1312,38 @@ $notify("title", "subtitle", "message")
 
 ## <span class="concord-new-field">Legacy lines</span> {#legacy}
 
-A Loon legacy line has this form: the type at the start of the line,
-then that type's value, then comma-separated parameters, with `tag`
-giving the name. The parameters are the same as in named lines.
-
 ```text
 http-request ^https://api\.example\.com/ script-path=clean.js,tag=clean,requires-body=true
 cron 0 9 * * * script-path=daily.js,tag=daily
 network-changed script-path=net.js,tag=net
 ```
 
-The HTTP types' value is `pattern`, `cron`'s several fields together form `cronexp`, and `event`'s value is the event name.
+A Loon legacy line has this form: the type at the start of the line, then that type's value, then comma-separated parameters. `tag` gives the name, and the parameters are the same as in named lines.
 
-A leading `network-changed` is equivalent to the `network-changed` event of the `event` type.
+### <span class="concord-new-field">HTTP type value</span> {#legacy-http-value}
 
-In modules, a legacy HTTP line's URL regex is case-insensitive; the configuration's own legacy lines, the URL regex is case-sensitive.
+The HTTP types' value is `pattern`.
+
+### <span class="concord-new-field">cron value</span> {#legacy-cron-value}
+
+The several fields of a `cron` value together form `cronexp`.
+
+### <span class="concord-new-field">event value</span> {#legacy-event-value}
+
+The `event` value is the event name.
+
+### <span class="concord-new-field">network-changed</span> {#legacy-network-changed}
+
+```text
+network-changed script-path=net.js,tag=net
+```
+
+`network-changed` at the start of a line equals the `network-changed` event of the `event` type.
+
+### <span class="concord-new-field">URL pattern case</span> {#legacy-pattern-case}
+
+```text
+http-request ^https://api\.example\.com/ script-path=clean.js,tag=clean
+```
+
+In legacy HTTP lines in modules, the URL pattern is case-insensitive. In the configuration's own legacy lines, the URL pattern is case-sensitive.

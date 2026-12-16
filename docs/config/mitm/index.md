@@ -4,8 +4,7 @@ description: "Concord MITM：HTTPS 拦截与解密、重写行、Map Local、脚
 
 # <span class="concord-new-title">MITM</span> <span class="concord-new-badge">✦ Concord 新增</span> {#mitm}
 
-MITM 查看和修改 HTTP 请求与响应。写进 `hostname` 的 HTTPS 主机会被解密，
-明文 HTTP 也会处理；其他连接原样转发，不解密。
+MITM 查看和修改 HTTP 请求与响应。
 
 `mitm` 段示例：
 
@@ -16,8 +15,32 @@ mitm:
     - "api.example.com"
 ```
 
-CA 受信任时，上例只解密 `api.example.com`。CA 不受信任时，HTTPS
-原样转发，只处理明文 HTTP（见 [`decrypt-tls`](#decrypt-tls)）。
+## <span class="concord-new-field">解密范围</span> {#scope}
+
+### <span class="concord-new-field">hostname 中的 HTTPS</span> {#scope-https}
+
+```yaml
+hostname:
+  - "api.example.com"
+```
+
+写进 `hostname` 的 HTTPS 主机会被解密。CA 受信任时，上例只解密 `api.example.com`。
+
+### <span class="concord-new-field">明文 HTTP</span> {#scope-http}
+
+```text
+http://api.example.com/
+```
+
+明文 HTTP 也会处理。CA 不受信任时，HTTPS 原样转发，只处理明文 HTTP（见 [`decrypt-tls`](#decrypt-tls)）。
+
+### <span class="concord-new-field">其他连接</span> {#scope-other}
+
+```text
+https://other.example.com/
+```
+
+其他连接原样转发，不解密。
 
 ## <span class="concord-new-field">处理顺序</span> {#处理顺序}
 
@@ -79,39 +102,47 @@ hostname:
 
 #### <span class="concord-new-field">&lt;ip-address&gt;</span> {#hostname-ip-address}
 
-`<ip-address>`、`<ipv4-address>`、`<ipv6-address>` 表示以 IP 地址直连、无 SNI 名称的服务器； 上面这些令牌条目不带端口，同样可用 `-` 排除；
+`<ip-address>` 表示以 IP 地址直连、无 SNI 名称的服务器。
 
 ```yaml
 - "<ip-address>"
 - "-<ip-address>"
 ```
 
+令牌条目不带端口。`-` 前缀表示排除。
+
 #### <span class="concord-new-field">&lt;ipv4-address&gt;</span> {#hostname-ipv4-address}
 
-`<ip-address>`、`<ipv4-address>`、`<ipv6-address>` 表示以 IP 地址直连、无 SNI 名称的服务器； 上面这些令牌条目不带端口，同样可用 `-` 排除；
+`<ipv4-address>` 表示以 IPv4 地址直连、无 SNI 名称的服务器。
 
 ```yaml
 - "<ipv4-address>"
 - "-<ipv4-address>"
 ```
 
+令牌条目不带端口。`-` 前缀表示排除。
+
 #### <span class="concord-new-field">&lt;ipv6-address&gt;</span> {#hostname-ipv6-address}
 
-`<ip-address>`、`<ipv4-address>`、`<ipv6-address>` 表示以 IP 地址直连、无 SNI 名称的服务器； 上面这些令牌条目不带端口，同样可用 `-` 排除；
+`<ipv6-address>` 表示以 IPv6 地址直连、无 SNI 名称的服务器。
 
 ```yaml
 - "<ipv6-address>"
 - "-<ipv6-address>"
 ```
 
+令牌条目不带端口。`-` 前缀表示排除。
+
 #### <span class="concord-new-field">&lt;simple-hostname&gt;</span> {#hostname-simple-hostname}
 
-`<simple-hostname>` 表示不带点的名称； 上面这些令牌条目不带端口，同样可用 `-` 排除；
+`<simple-hostname>` 表示不带点的名称。
 
 ```yaml
 - "<simple-hostname>"
 - "-<simple-hostname>"
 ```
+
+令牌条目不带端口。`-` 前缀表示排除。
 
 #### <span class="concord-new-field">api.example.com.</span> {#hostname-trailing-dot}
 
@@ -133,13 +164,29 @@ hostname:
 
 ## <span class="concord-new-field">hostname-disabled</span> {#hostname-disabled}
 
-列表，默认为空。与 `hostname` 中完全相同的条目（包括 `-` 排除标记与
-端口）不再生效；仅被这里的条目覆盖、写法不同的 `hostname` 条目仍生效。
+列表，默认为空。
+
+### <span class="concord-new-field">与 hostname 完全相同的条目</span> {#hostname-disabled-identical}
 
 ```yaml
+hostname:
+  - "*.example.com"
 hostname-disabled:
   - "*.example.com"
 ```
+
+与 `hostname` 中完全相同的条目不再生效。相同包括 `-` 排除标记与端口。
+
+### <span class="concord-new-field">写法不同的条目</span> {#hostname-disabled-different}
+
+```yaml
+hostname:
+  - "api.example.com"
+hostname-disabled:
+  - "*.example.com"
+```
+
+仅被这里的条目覆盖、写法不同的 `hostname` 条目仍生效。
 
 ## skip-server-cert-verify {#skip-server-cert-verify}
 
@@ -161,8 +208,17 @@ skip-server-cert-verify-hostname:
 
 ## <span class="concord-new-field">client-source-address</span> {#client-source-address}
 
-列表，默认为空，表示全部客户端。填了以后，只为这些来源地址或 CIDR 的
-客户端解密；每项也可以是逗号分隔的多个地址或 CIDR，`-` 前缀表示排除。
+列表，默认为空。
+
+### <span class="concord-new-field">空列表</span> {#client-source-address-empty}
+
+```yaml
+client-source-address: []
+```
+
+空列表表示全部客户端。
+
+### <span class="concord-new-field">来源地址与 CIDR</span> {#client-source-address-cidr}
 
 ```yaml
 client-source-address:
@@ -170,19 +226,32 @@ client-source-address:
   - "-192.168.1.10"
 ```
 
-在 TUN 下，本机应用的来源是 TUN 地址。只列其他客户端时，
-本机流量不会被解密。
+填了以后，只为这些来源地址或 CIDR 的客户端解密。每项也可以是逗号分隔的多个地址或 CIDR，`-` 前缀表示排除。
+
+### <span class="concord-new-field">TUN 来源</span> {#client-source-address-tun}
+
+在 TUN 下，本机应用的来源是 TUN 地址。只列其他客户端时，本机流量不会被解密。
 
 ## <span class="concord-new-field">auto-quic-block</span> {#auto-quic-block}
 
-布尔值，默认 `true`。当 TLS 可以解密、且来源符合
-`client-source-address` 时，发往 `hostname` 命中主机与端口的新 UDP 流
-都会被丢弃，无论载荷是否为 QUIC；客户端改用可解密的 TCP/TLS。
-无端口的 `hostname` 条目只覆盖 80 与 443 端口。
+布尔值，默认 `true`。
 
 ```yaml
 auto-quic-block: true
 ```
+
+### <span class="concord-new-field">true</span> {#auto-quic-block-true}
+
+TLS 可以解密、且来源符合 `client-source-address` 时，发往 `hostname` 命中主机与端口的新 UDP 流都会被丢弃。无论载荷是否为 QUIC，客户端改用可解密的 TCP/TLS。
+
+### <span class="concord-new-field">无端口的 hostname 条目</span> {#auto-quic-block-no-port}
+
+```yaml
+hostname:
+  - "api.example.com"
+```
+
+无端口的 `hostname` 条目只覆盖 80 与 443 端口。
 
 ## <span class="concord-new-field">h2</span> {#h2}
 
@@ -256,15 +325,22 @@ script:
 
 ## <span class="concord-new-field">modules</span> {#modules}
 
-列表，默认为空。要启用的模块列表。模块声明、参数和策略映射见
-[模块总览](modules/index.md)；支持 Surge、Loon、Quantumult X 与
-Stash 格式。
+列表，默认为空。要启用的模块列表。
 
 ```yaml
 modules:
   - name: example
     path: example.sgmodule
 ```
+
+模块声明、参数和策略映射见[模块总览](modules/index.md)。
+
+- Surge
+- Loon
+- Quantumult X
+- Stash
+
+支持以上四种模块格式。
 
 ## <span class="concord-new-field">module-policy</span> {#module-policy}
 
@@ -304,10 +380,6 @@ module-language: zh-Hans
 
 ## <span class="concord-new-field">示例</span> {#example}
 
-包含 `enable`、`hostname`、`skip-server-cert-verify`、`h2`、
-`url-rewrite`、`header-rewrite`、`body-rewrite`、`map-local` 与
-`script` 的示例：
-
 ```{.yaml linenums="1"}
 mitm:
   enable: true
@@ -330,8 +402,7 @@ mitm:
 
 ## <span class="concord-new-field">limits</span> {#limits}
 
-映射，默认为空，字段为 MITM 的资源上限。
-其中为正数的字段会覆盖缺省值；写零或负数则保持缺省。各平台缺省相同。
+映射，默认为空，字段为 MITM 的资源上限。各平台缺省相同。
 
 ```{.yaml linenums="1"}
 mitm:
@@ -341,9 +412,47 @@ mitm:
     max-sessions: 0
 ```
 
-脚本还有以下固定上限：`$persistentStore` 总量 8 MiB、单值 4 MiB；
-`console.log` 为手动运行保留至多 200 行；`$httpClient` 至多跟随
-20 次重定向，`timeout` 缺省 5 秒，小于 300 按秒计、300 及以上按毫秒计。
+### <span class="concord-new-field">正数</span> {#limits-positive}
+
+```yaml
+script-concurrency: 4
+```
+
+为正数的字段覆盖缺省值。
+
+### <span class="concord-new-field">零或负数</span> {#limits-non-positive}
+
+```yaml
+max-sessions: 0
+```
+
+写零或负数则保持缺省。
+
+### <span class="concord-new-field">脚本固定上限</span> {#limits-script-fixed}
+
+#### <span class="concord-new-field">$persistentStore</span> {#limits-persistent-store}
+
+```javascript
+$persistentStore.write(value, key)
+```
+
+总量上限 8 MiB。单值上限 4 MiB。
+
+#### <span class="concord-new-field">console.log</span> {#limits-console-log}
+
+```javascript
+console.log(message)
+```
+
+为手动运行保留至多 200 行。
+
+#### <span class="concord-new-field">$httpClient</span> {#limits-http-client}
+
+```javascript
+$httpClient.get(url, callback)
+```
+
+至多跟随 20 次重定向。`timeout` 缺省 5 秒，小于 300 按秒计、300 及以上按毫秒计。
 
 ### <span class="concord-new-field">script-concurrency</span> {#script-concurrency}
 
@@ -363,19 +472,31 @@ max-body-size: 10485760
 
 ### <span class="concord-new-field">body-buffer</span> {#body-buffer}
 
-请求与响应正文合计的缓冲上限。默认 `80 MiB`。没写 `body-buffer` 时，它的上限为 `2 × script-concurrency × max-body-size`，且不小于 `max-body-size`。
+请求与响应正文合计的缓冲上限。默认 `80 MiB`。
 
 ```yaml
 body-buffer: 83886080
 ```
 
+#### <span class="concord-new-field">未写 body-buffer</span> {#body-buffer-unset}
+
+上限为 `2 × script-concurrency × max-body-size`。且不小于 `max-body-size`。
+
 ### <span class="concord-new-field">script-memory</span> {#script-memory}
 
-脚本内存总量上限；每个并发脚本的上限为其除以 `script-concurrency`。默认 `480 MiB`。没写 `script-memory` 时，它的上限为 `12 × script-concurrency × max-body-size`。
+脚本内存总量上限。默认 `480 MiB`。
 
 ```yaml
 script-memory: 503316480
 ```
+
+#### <span class="concord-new-field">每个并发脚本</span> {#script-memory-per-script}
+
+每个并发脚本的上限为总量除以 `script-concurrency`。
+
+#### <span class="concord-new-field">未写 script-memory</span> {#script-memory-unset}
+
+上限为 `12 × script-concurrency × max-body-size`。
 
 ### <span class="concord-new-field">capture-entries</span> {#capture-entries}
 

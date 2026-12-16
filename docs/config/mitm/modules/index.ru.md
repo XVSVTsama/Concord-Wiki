@@ -122,15 +122,7 @@ modules:
 
 ## <span class="concord-new-field">arguments</span> {#arguments}
 
-Значения аргументов, передаваемые модулю, отображение, по умолчанию
-пусто. Ключи — имена аргументов, значения — данные им значения.
-
-Значения — значения аргументов в текстовой форме: скаляры YAML, такие
-как логические значения и числа, учитываются в их текстовой форме, а
-`null` даёт пустое значение аргумента. Тип аргумента задаёт собственное
-объявление модуля; см. страницы
-форматов. Объявленный аргумент, не данный здесь, берёт
-объявленное значение по умолчанию.
+Значения параметров, передаваемые модулю, сопоставление, по умолчанию пусто. Ключи — имена параметров, значения — значения, заданные этим параметрам.
 
 ```{.yaml linenums="1"}
 mitm:
@@ -142,12 +134,25 @@ mitm:
         on: true
 ```
 
+### <span class="concord-new-field">Скалярные значения</span> {#arguments-scalars}
+
+Значения служат значениями параметров в текстовой форме. Скаляры YAML, такие как логические значения и числа, считаются в их текстовой форме.
+
+### <span class="concord-new-field">null</span> {#arguments-null}
+
+Значение параметра `null` пусто.
+
+### <span class="concord-new-field">Тип параметра</span> {#arguments-type}
+
+Тип параметра определяется собственным объявлением модуля; см. страницы форматов.
+
+### <span class="concord-new-field">Объявленные параметры, которые не заданы</span> {#arguments-default}
+
+Объявленные параметры, не заданные здесь, берут значение по умолчанию из объявления.
+
 ## <span class="concord-new-field">attachments</span> {#attachments}
 
-Сопоставление относительных путей, на которые ссылается модуль, файлам в
-каталоге ресурсов, по умолчанию пусто. Ключи — относительные пути, как
-они записаны в модуле; значения — имена файлов в `mitm/resources/` в
-домашнем каталоге.
+Сопоставление относительных путей, на которые ссылается модуль, с файлами в каталоге ресурсов, по умолчанию пусто. Ключи — относительные пути, записанные в модуле, значения — имена файлов в `mitm/resources/` под домашним каталогом.
 
 ```yaml
 modules:
@@ -157,27 +162,43 @@ modules:
       clean.js: clean.js
 ```
 
-Ссылки по относительным путям из скриптов, файлов Map Local, файлов jq,
-наборов правил и подобного соответствуют настоящим файлам через это
-сопоставление. Ссылки URL `http://`/`https://` описаны в разделе
-[Удалённые файлы](#remote-files).
+### <span class="concord-new-field">Ссылки по относительному пути</span> {#attachments-references}
+
+- скрипты
+- файлы Map Local
+- файлы jq
+- наборы правил
+
+Ссылки по относительному пути, такие как выше, через это сопоставление соответствуют действительным файлам.
+
+### <span class="concord-new-field">Ссылки URL</span> {#attachments-url-references}
+
+Ссылки URL `http://`/`https://` см. в [Удалённые файлы](#remote-files).
 
 ## <span class="concord-new-field">module-policy</span> {#module-policy}
 
-`module-policy` пишется под `mitm` и действует на все модули.
-Сопоставление имён политик модулей именам исходящих подключений
-конфигурации, по умолчанию пусто.
-
-Имя политики в правиле модуля через это сопоставление соответствует
-имени исходящего подключения в конфигурации; несопоставленные имена
-соответствуют исходящим подключениям с тем же именем. Встроенные
-политики, такие как `DIRECT` и `REJECT`, не сопоставляются.
+`module-policy` пишется под `mitm` и действует на все модули. Сопоставление имён политик модулей с именами исходящих конфигурации, по умолчанию пусто.
 
 ```{.yaml linenums="1"}
 mitm:
   module-policy:
     Proxy: имя-группы-прокси
 ```
+
+### <span class="concord-new-field">Сопоставленные имена</span> {#module-policy-mapped}
+
+Имена политик в правилах модулей через это сопоставление соответствуют именам исходящих в конфигурации.
+
+### <span class="concord-new-field">Несопоставленные имена</span> {#module-policy-unmapped}
+
+Несопоставленные имена соответствуют исходящим с тем же именем.
+
+### <span class="concord-new-field">Встроенные политики</span> {#module-policy-builtins}
+
+- `DIRECT`
+- `REJECT`
+
+Встроенные политики, такие как выше, не сопоставляются.
 
 ## <span class="concord-new-field">module-language</span> {#module-language}
 
@@ -192,55 +213,88 @@ mitm:
 
 ## <span class="concord-new-field">Распознавание формата</span> {#recognition}
 
-Формат распознаётся по содержимому:
+Форматы распознаются по содержимому:
 
 ### <span class="concord-new-field">Stash</span> {#recognition-stash}
-
-Нет строки вида `[…]`, читается как YAML, и верхний уровень содержит одно из `http`, `script-providers`, `cron`, `rules`, `tiles`, `dns` или `hosts`
 
 ```text
 http:
 ```
 
-### <span class="concord-new-field">Loon</span> {#recognition-loon}
+Нет строки вида `[…]`, читается как YAML, а верхний уровень содержит один из этих ключей:
 
-Присутствует одно из `[Rewrite]`, `[Argument]`, `[Remote Rule]` или `[Plugin]`
+- `http`
+- `script-providers`
+- `cron`
+- `rules`
+- `tiles`
+- `dns`
+- `hosts`
+
+### <span class="concord-new-field">Loon</span> {#recognition-loon}
 
 ```text
 [Rewrite]
 ```
 
-### <span class="concord-new-field">Quantumult X</span> {#recognition-quantumult-x}
+Присутствует один из этих разделов:
 
-Присутствует одно из `[rewrite_local]`, `[filter_local]`, `[task_local]`, `[rewrite_remote]`, `[filter_remote]` или `[server_remote]`, либо распознаваемая голая строка Quantumult X перед первым разделом
+- `[Rewrite]`
+- `[Argument]`
+- `[Remote Rule]`
+- `[Plugin]`
+
+### <span class="concord-new-field">Quantumult X</span> {#recognition-quantumult-x}
 
 ```text
 [rewrite_local]
 ```
 
-### <span class="concord-new-field">Surge</span> {#recognition-surge}
+Присутствует один из этих разделов:
 
-Значение по умолчанию для остального текста с разделами
+- `[rewrite_local]`
+- `[filter_local]`
+- `[task_local]`
+- `[rewrite_remote]`
+- `[filter_remote]`
+- `[server_remote]`
+
+Или распознаваемая голая строка Quantumult X перед первым разделом.
+
+### <span class="concord-new-field">Surge</span> {#recognition-surge}
 
 ```text
 [MITM]
 ```
 
-Разделы Surge так же действуют в плагинах Loon, а `[MITM]` так же
-действует во фрагментах Quantumult X.
+Значение по умолчанию для остального текста с разделами.
+
+### <span class="concord-new-field">Разделы между форматами</span> {#recognition-cross-format}
+
+Разделы Surge также действуют в плагинах Loon. `[MITM]` также действует во фрагментах Quantumult X.
 
 ## <span class="concord-new-field">Комментарии и ключи `#!`</span> {#meta}
 
-В тексте с разделами пустые строки не дают записей. Строки, начинающиеся
-с `#`, `;` или `//`, — комментарии; строки, начинающиеся с `#!`, —
-объявления, как ниже и на страницах форматов.
+В тексте с разделами пустые строки не дают записей.
+
+### <span class="concord-new-field">Строки комментариев</span> {#meta-comments}
 
 ```text
 # …
+
 ; …
 // …
+```
+
+Строки, начинающиеся с `#`, `;` или `//`, — комментарии.
+
+### <span class="concord-new-field">Строки объявлений #!</span> {#meta-declarations}
+
+```text
 #!name=example
 ```
+
+Строки, начинающиеся с `#!`, — объявления; см. ниже и страницы форматов.
 
 ### <span class="concord-new-field">#!name=example</span> {#meta-name}
 
@@ -314,23 +368,31 @@ http:
 #!tag=example
 ```
 
-Для этих ключей первое непустое значение является значением, а
-`\n` в значении — перевод строки.
+### <span class="concord-new-field">Значения ключей</span> {#meta-values}
+
+Для этих ключей первое непустое значение является значением. `\n` в значении — перевод строки.
 
 ## <span class="concord-new-field">Выражения требования</span> {#requirement}
 
-`#!requirement` — выражение требования. Когда условие выполняется,
-модуль сохраняется; когда не выполняется, весь модуль пропускается.
+`#!requirement` — выражение требования.
 
 ```text
 #!requirement=SYSTEM == 'iOS' && CORE_VERSION >= 20
 ```
 
-Синтаксис выражений:
+### <span class="concord-new-field">Условие выполняется</span> {#requirement-true}
+
+Когда условие выполняется, модуль сохраняется.
+
+### <span class="concord-new-field">Условие не выполняется</span> {#requirement-false}
+
+Когда условие не выполняется, весь модуль пропускается.
+
+Синтаксис выражения:
 
 ### <span class="concord-new-field">&&</span> {#requirement-op-0}
 
-Логика: `&&`/`AND`, `\|\|`/`OR`, `!`/`NOT`, скобки
+Логический оператор.
 
 ```text
 SYSTEM == 'iOS' && CORE_VERSION >= 20
@@ -338,7 +400,7 @@ SYSTEM == 'iOS' && CORE_VERSION >= 20
 
 ### <span class="concord-new-field">AND</span> {#requirement-op-1}
 
-Логика: `&&`/`AND`, `\|\|`/`OR`, `!`/`NOT`, скобки
+Логический оператор.
 
 ```text
 SYSTEM == 'iOS' AND CORE_VERSION >= 20
@@ -346,7 +408,7 @@ SYSTEM == 'iOS' AND CORE_VERSION >= 20
 
 ### <span class="concord-new-field">||</span> {#requirement-op-2}
 
-Логика: `&&`/`AND`, `\|\|`/`OR`, `!`/`NOT`, скобки
+Логический оператор.
 
 ```text
 SYSTEM == 'iOS' || SYSTEM == 'macOS'
@@ -354,7 +416,7 @@ SYSTEM == 'iOS' || SYSTEM == 'macOS'
 
 ### <span class="concord-new-field">OR</span> {#requirement-op-3}
 
-Логика: `&&`/`AND`, `\|\|`/`OR`, `!`/`NOT`, скобки
+Логический оператор.
 
 ```text
 SYSTEM == 'iOS' OR SYSTEM == 'macOS'
@@ -362,7 +424,7 @@ SYSTEM == 'iOS' OR SYSTEM == 'macOS'
 
 ### <span class="concord-new-field">!</span> {#requirement-op-4}
 
-Логика: `&&`/`AND`, `\|\|`/`OR`, `!`/`NOT`, скобки
+Логический оператор.
 
 ```text
 !(SYSTEM == 'iOS')
@@ -370,7 +432,7 @@ SYSTEM == 'iOS' OR SYSTEM == 'macOS'
 
 ### <span class="concord-new-field">NOT</span> {#requirement-op-5}
 
-Логика: `&&`/`AND`, `\|\|`/`OR`, `!`/`NOT`, скобки
+Логический оператор.
 
 ```text
 NOT (SYSTEM == 'iOS')
@@ -378,7 +440,7 @@ NOT (SYSTEM == 'iOS')
 
 ### <span class="concord-new-field">()</span> {#requirement-op-6}
 
-Логика: `&&`/`AND`, `\|\|`/`OR`, `!`/`NOT`, скобки
+Логический оператор.
 
 ```text
 (SYSTEM == 'iOS')
@@ -386,7 +448,7 @@ NOT (SYSTEM == 'iOS')
 
 ### <span class="concord-new-field">=</span> {#requirement-op-7}
 
-Сравнение: `=`, `==`, `!=`, `<>`, `>`, `<`, `>=`, `=>`, `<=`, `=<`
+Оператор сравнения.
 
 ```text
 SYSTEM = 'iOS'
@@ -394,7 +456,7 @@ SYSTEM = 'iOS'
 
 ### <span class="concord-new-field">==</span> {#requirement-op-8}
 
-Сравнение: `=`, `==`, `!=`, `<>`, `>`, `<`, `>=`, `=>`, `<=`, `=<`
+Оператор сравнения.
 
 ```text
 SYSTEM == 'iOS'
@@ -402,7 +464,7 @@ SYSTEM == 'iOS'
 
 ### <span class="concord-new-field">!=</span> {#requirement-op-9}
 
-Сравнение: `=`, `==`, `!=`, `<>`, `>`, `<`, `>=`, `=>`, `<=`, `=<`
+Оператор сравнения.
 
 ```text
 SYSTEM != 'iOS'
@@ -410,7 +472,7 @@ SYSTEM != 'iOS'
 
 ### <span class="concord-new-field">&lt;&gt;</span> {#requirement-op-10}
 
-Сравнение: `=`, `==`, `!=`, `<>`, `>`, `<`, `>=`, `=>`, `<=`, `=<`
+Оператор сравнения.
 
 ```text
 SYSTEM <> 'iOS'
@@ -418,7 +480,7 @@ SYSTEM <> 'iOS'
 
 ### <span class="concord-new-field">&gt;</span> {#requirement-op-11}
 
-Сравнение: `=`, `==`, `!=`, `<>`, `>`, `<`, `>=`, `=>`, `<=`, `=<`
+Оператор сравнения.
 
 ```text
 CORE_VERSION > 20
@@ -426,7 +488,7 @@ CORE_VERSION > 20
 
 ### <span class="concord-new-field">&lt;</span> {#requirement-op-12}
 
-Сравнение: `=`, `==`, `!=`, `<>`, `>`, `<`, `>=`, `=>`, `<=`, `=<`
+Оператор сравнения.
 
 ```text
 CORE_VERSION < 20
@@ -434,7 +496,7 @@ CORE_VERSION < 20
 
 ### <span class="concord-new-field">&gt;=</span> {#requirement-op-13}
 
-Сравнение: `=`, `==`, `!=`, `<>`, `>`, `<`, `>=`, `=>`, `<=`, `=<`
+Оператор сравнения.
 
 ```text
 CORE_VERSION >= 20
@@ -442,7 +504,7 @@ CORE_VERSION >= 20
 
 ### <span class="concord-new-field">=&gt;</span> {#requirement-op-14}
 
-Сравнение: `=`, `==`, `!=`, `<>`, `>`, `<`, `>=`, `=>`, `<=`, `=<`
+Оператор сравнения.
 
 ```text
 CORE_VERSION => 20
@@ -450,7 +512,7 @@ CORE_VERSION => 20
 
 ### <span class="concord-new-field">&lt;=</span> {#requirement-op-15}
 
-Сравнение: `=`, `==`, `!=`, `<>`, `>`, `<`, `>=`, `=>`, `<=`, `=<`
+Оператор сравнения.
 
 ```text
 CORE_VERSION <= 20
@@ -458,7 +520,7 @@ CORE_VERSION <= 20
 
 ### <span class="concord-new-field">=&lt;</span> {#requirement-op-16}
 
-Сравнение: `=`, `==`, `!=`, `<>`, `>`, `<`, `>=`, `=>`, `<=`, `=<`
+Оператор сравнения.
 
 ```text
 CORE_VERSION =< 20
@@ -466,7 +528,7 @@ CORE_VERSION =< 20
 
 ### <span class="concord-new-field">BEGINSWITH</span> {#requirement-op-17}
 
-Строки: `BEGINSWITH`, `CONTAINS`, `ENDSWITH`, `LIKE` (подстановочные знаки `*`, `?`), `MATCHES` (регулярное выражение, сопоставление всей строки)
+Строковый оператор.
 
 ```text
 LANGUAGE BEGINSWITH 'zh'
@@ -474,7 +536,7 @@ LANGUAGE BEGINSWITH 'zh'
 
 ### <span class="concord-new-field">CONTAINS</span> {#requirement-op-18}
 
-Строки: `BEGINSWITH`, `CONTAINS`, `ENDSWITH`, `LIKE` (подстановочные знаки `*`, `?`), `MATCHES` (регулярное выражение, сопоставление всей строки)
+Строковый оператор.
 
 ```text
 LANGUAGE CONTAINS 'Hans'
@@ -482,7 +544,7 @@ LANGUAGE CONTAINS 'Hans'
 
 ### <span class="concord-new-field">ENDSWITH</span> {#requirement-op-19}
 
-Строки: `BEGINSWITH`, `CONTAINS`, `ENDSWITH`, `LIKE` (подстановочные знаки `*`, `?`), `MATCHES` (регулярное выражение, сопоставление всей строки)
+Строковый оператор.
 
 ```text
 LANGUAGE ENDSWITH 'Hans'
@@ -490,7 +552,7 @@ LANGUAGE ENDSWITH 'Hans'
 
 ### <span class="concord-new-field">LIKE</span> {#requirement-op-20}
 
-Строки: `BEGINSWITH`, `CONTAINS`, `ENDSWITH`, `LIKE` (подстановочные знаки `*`, `?`), `MATCHES` (регулярное выражение, сопоставление всей строки)
+Строковый оператор. `*` и `?` — подстановочные знаки.
 
 ```text
 LANGUAGE LIKE 'zh*'
@@ -498,7 +560,7 @@ LANGUAGE LIKE 'zh*'
 
 ### <span class="concord-new-field">MATCHES</span> {#requirement-op-21}
 
-Строки: `BEGINSWITH`, `CONTAINS`, `ENDSWITH`, `LIKE` (подстановочные знаки `*`, `?`), `MATCHES` (регулярное выражение, сопоставление всей строки)
+Строковый оператор. Регулярное выражение, совпадение всей строки.
 
 ```text
 LANGUAGE MATCHES 'zh.*'
@@ -508,11 +570,17 @@ LANGUAGE MATCHES 'zh.*'
 
 ### <span class="concord-new-field">SYSTEM</span> {#system}
 
-Соответствующее имя системы на macOS, iOS или tvOS; на других системах сравнения на равенство с этими тремя именами систем не выполняются
-
 ```text
 SYSTEM == 'iOS'
 ```
+
+В этих системах это соответствующее имя системы:
+
+- macOS
+- iOS
+- tvOS
+
+В других системах сравнения на равенство с этими тремя именами систем никогда не выполняются.
 
 ### <span class="concord-new-field">LANGUAGE</span> {#language}
 
@@ -611,6 +679,16 @@ hostname = %APPEND% *.example.com #!TVOS-ONLY
 
 ## <span class="concord-new-field">Удалённые файлы</span> {#remote-files}
 
-Когда удалённый файл, на который ссылается модуль (скрипты, файлы Map
-Local, файлы jq и подобное), готов, ссылающаяся на него строка
-действует. Когда MITM выключен, удалённые файлы не загружаются.
+Удалённые файлы, на которые ссылаются модули, включают:
+
+- скрипты
+- файлы Map Local
+- файлы jq
+
+### <span class="concord-new-field">Когда готов</span> {#remote-files-ready}
+
+Когда удалённый файл готов, ссылающаяся на него строка действует.
+
+### <span class="concord-new-field">Когда MITM выключен</span> {#remote-files-mitm-off}
+
+Когда MITM выключен, удалённые файлы не загружаются.

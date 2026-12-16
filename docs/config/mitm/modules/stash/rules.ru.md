@@ -1,10 +1,32 @@
 # <span class="concord-new-title">Правила и наборы правил</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#rules}
 
-Каждая запись `rules` — одна строка правила, синтаксис как в
-`[Rule]` Surge: форма — `тип,нагрузка,политика[,опции…]`,
-ставится перед собственными правилами профиля и сопоставляется
-по порядку списка. Набор правил, объявленный в
-`rule-providers`, упоминается как `RULE-SET,<имя>,<политика>`:
+## <span class="concord-new-title">Форма строки правила</span> {#rule-line-form}
+
+```yaml
+rules:
+  - DOMAIN-SUFFIX,ads.example.com,REJECT
+```
+
+Каждая запись `rules` — одна строка правила, синтаксис как в `[Rule]` Surge. Форма — `тип,нагрузка,политика[,опции…]`.
+
+## <span class="concord-new-title">Позиция и порядок</span> {#rules-position-order}
+
+```yaml
+rules:
+  - DOMAIN-SUFFIX,ads.example.com,REJECT
+  - RULE-SET,extra,DIRECT
+```
+
+Правила ставятся перед собственными правилами профиля и сопоставляются по порядку списка.
+
+## <span class="concord-new-title">`RULE-SET,<имя>,<политика>`</span> {#rule-set-reference}
+
+```yaml
+rules:
+  - RULE-SET,extra,DIRECT
+```
+
+Набор правил, объявленный в `rule-providers`, упоминается в этой форме:
 
 ```yaml
 rules:
@@ -41,7 +63,16 @@ rules:
   - RULE-SET,extra,DIRECT
 ```
 
-Нагрузка `RULE-SET` — имя набора правил, объявленного в [`rule-providers`](#rule-providers), а его политика определяет исходящее направление для соединений, совпадающих с этим набором.
+Нагрузка `RULE-SET` — имя набора правил, объявленного в [`rule-providers`](#rule-providers).
+
+### <span class="concord-new-title">Политика</span> {#rule-set-policy}
+
+```yaml
+rules:
+  - RULE-SET,extra,DIRECT
+```
+
+Его политика определяет исходящее направление для соединений, совпадающих с этим набором.
 
 ## <span class="concord-new-field">rule-providers</span> {#rule-providers}
 
@@ -72,7 +103,16 @@ rule-providers:
     behavior: domain
 ```
 
-`behavior` объявляет форму содержимого набора правил, внутри каждого объявления набора, и определяет, как читается каждая запись [`payload`](#payload) и удалённого содержимого. Он находится рядом с [`format`](#format): `behavior` — форма содержимого, `format` — формат файла.
+`behavior` объявляет форму содержимого набора правил, внутри каждого объявления набора, и определяет, как читается каждая запись [`payload`](#payload) и удалённого содержимого.
+
+#### <span class="concord-new-title">Разделение с `format`</span> {#behavior-vs-format}
+
+```yaml
+    behavior: domain
+    format: mrs
+```
+
+Он находится рядом с [`format`](#format): `behavior` — форма содержимого, `format` — формат файла.
 
 #### <span class="concord-new-title">domain</span> {#behavior-domain}
 
@@ -105,7 +145,16 @@ rule-providers:
       - DOMAIN,x.test
 ```
 
-Каждая запись — одно правило без политики, записывается как строка `rules` без политики; исходящее направление для совпадения определяет политика ссылающейся строки `RULE-SET`.
+Каждая запись — одно правило без политики, записывается как строка `rules` без политики.
+
+##### <span class="concord-new-title">Политика ссылающейся строки</span> {#behavior-classical-policy}
+
+```yaml
+rules:
+  - RULE-SET,extra,DIRECT
+```
+
+Исходящее направление для совпадения определяет политика ссылающейся строки `RULE-SET`.
 
 ### <span class="concord-new-field">format</span> {#format}
 
@@ -115,7 +164,16 @@ rule-providers:
     format: mrs
 ```
 
-`format` — формат содержимого набора правил, одинаково для удалённого содержимого из `url` и inline-содержимого.
+`format` — формат содержимого набора правил.
+
+#### <span class="concord-new-title">Удалённое и inline</span> {#format-remote-inline}
+
+```yaml
+    format: mrs
+    url: https://cdn.test/remote.mrs
+```
+
+Он одинаково применим к удалённому содержимому из `url` и inline-содержимому.
 
 #### <span class="concord-new-title">yaml</span> {#format-yaml}
 
@@ -190,10 +248,26 @@ rule-providers:
     url: https://cdn.test/remote.mrs
 ```
 
-`url` — адрес удалённого набора правил, рядом с `behavior` и
-`format`: содержимое читается по `format` и толкуется по
-`behavior`. Интервал обновления — [`interval`](#interval) той
-же записи. Обязателен при `type: http` или опущенном `type`.
+`url` — адрес удалённого набора правил, рядом с `behavior` и `format`.
+
+#### <span class="concord-new-title">Как читается содержимое</span> {#rule-provider-url-reading}
+
+```yaml
+    behavior: ipcidr
+    format: mrs
+    url: https://cdn.test/remote.mrs
+```
+
+Содержимое читается по `format` и толкуется по `behavior`.
+
+#### <span class="concord-new-title">`interval`</span> {#rule-provider-url-interval}
+
+```yaml
+    url: https://cdn.test/remote.mrs
+    interval: 86400
+```
+
+Интервал обновления — [`interval`](#interval) той же записи. Обязателен при `type: http` или опущенном `type`.
 
 ### <span class="concord-new-field">interval</span> {#interval}
 
@@ -203,5 +277,13 @@ rule-providers:
     interval: 86400
 ```
 
-`interval` — интервал обновления набора правил из `url`, в том
-же объявлении; он действует только на удалённое содержимое.
+`interval` — интервал обновления набора правил из `url`, в том же объявлении.
+
+#### <span class="concord-new-title">На что он действует</span> {#interval-target}
+
+```yaml
+    url: https://cdn.test/remote.mrs
+    interval: 86400
+```
+
+Он действует только на удалённое содержимое.

@@ -4,10 +4,23 @@ description: "Concord MITM Stash overrides (.stoverride): top-level keys, argume
 
 # <span class="concord-new-title">Stash overrides</span> <span class="concord-new-badge">✦ New in Concord</span> {#stash}
 
-A Stash override is a YAML document. One YAML document can
-contain hosts to decrypt, URL and header/body rewrites, scripts,
-rules, DNS and hosts, and can contain `arguments` declarations;
-argument values are chosen when the override is enabled.
+## <span class="concord-new-title">YAML document</span> {#yaml-document}
+
+```yaml
+name: Example
+```
+
+A Stash override is a YAML document. One YAML document can contain the top-level keys below.
+
+## <span class="concord-new-title">`arguments` declarations</span> {#arguments-declaration}
+
+```yaml
+arguments:
+  region:
+    type: select
+```
+
+One YAML document can contain `arguments` declarations. Argument values are chosen when the override is enabled.
 
 ```yaml
 name: Example
@@ -33,20 +46,94 @@ rules:
   - DOMAIN-SUFFIX,ads.example.com,REJECT
 ```
 
-The example contains a `select` argument `region` (with
-`default` `HK`), the `mitm` host `*.example.com`, a
-`url-rewrite` `reject`, the `clean` script attached to API
-responses, and one `REJECT` rule. `clean` has
-`require-body: true`, and the script itself is given by
-`script-providers.clean.url`.
+### <span class="concord-new-title">`region`</span> {#example-region}
 
-A file with no section-header lines whose top level contains
-one of `http`, `script-providers`, `cron`, `rules`, `tiles`,
-`dns`, `hosts` takes effect as a Stash override.
+```yaml
+arguments:
+  region:
+    type: select
+    default: HK
+    options: [HK, JP]
+```
+
+The example contains a `select` argument `region`. Its `default` is `HK`.
+
+### <span class="concord-new-title">`*.example.com`</span> {#example-mitm-host}
+
+```yaml
+http:
+  mitm:
+    - "*.example.com"
+```
+
+The example's `mitm` host is `*.example.com`.
+
+### <span class="concord-new-title">`reject`</span> {#example-reject}
+
+```yaml
+http:
+  url-rewrite:
+    - ^https://ads\.example\.com/ - reject
+```
+
+The example's `url-rewrite` is a `reject`.
+
+### <span class="concord-new-title">`clean`</span> {#example-clean}
+
+```yaml
+http:
+  script:
+    - match: ^https://api\.example\.com/
+      name: clean
+      type: response
+      require-body: true
+script-providers:
+  clean:
+    url: https://cdn.test/clean.js
+```
+
+The `clean` script is attached to API responses. It has `require-body: true`, and the script itself is given by `script-providers.clean.url`.
+
+### <span class="concord-new-title">`REJECT` rule</span> {#example-reject-rule}
+
+```yaml
+rules:
+  - DOMAIN-SUFFIX,ads.example.com,REJECT
+```
+
+The example contains one `REJECT` rule.
+
+## <span class="concord-new-title">Effective form</span> {#effective-form}
+
+```yaml
+http:
+rules:
+dns:
+hosts:
+```
+
+A file with no section-header lines whose top level contains one of `http`, `script-providers`, `cron`, `rules`, `tiles`, `dns`, `hosts` takes effect as a Stash override.
 
 ## <span class="concord-new-field">Top-level keys</span> {#top-level}
 
-`arguments`, `http`, `cron`, `rule-providers`, `script-providers`, `dns` and `hosts` are mappings, and `rules` is a list; each key is empty by default.
+```yaml
+arguments:
+http:
+cron:
+rule-providers:
+script-providers:
+dns:
+hosts:
+```
+
+The keys above are mappings.
+
+```yaml
+rules:
+  - DOMAIN-SUFFIX,ads.example.com,REJECT
+```
+
+`rules` is a list. Each key is empty by default.
 
 ## <span class="concord-new-title">Override parameters</span> {#arguments}
 

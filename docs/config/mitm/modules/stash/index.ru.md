@@ -4,11 +4,23 @@ description: "Переопределения Stash MITM в Concord (.stoverride)
 
 # <span class="concord-new-title">Перезаписи Stash</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#stash}
 
-Переопределение Stash — документ YAML. Один документ YAML может
-содержать хосты для расшифровки, перезаписи URL и
-заголовков/тел, скрипты, правила, DNS и hosts, а также
-объявления `arguments`; значения аргументов выбираются при
-включении переопределения.
+## <span class="concord-new-title">Документ YAML</span> {#yaml-document}
+
+```yaml
+name: Example
+```
+
+Переопределение Stash — документ YAML. Один документ YAML может содержать ключи верхнего уровня ниже.
+
+## <span class="concord-new-title">Объявления `arguments`</span> {#arguments-declaration}
+
+```yaml
+arguments:
+  region:
+    type: select
+```
+
+Один документ YAML может содержать объявления `arguments`. Значения аргументов выбираются при включении переопределения.
 
 ```yaml
 name: Example
@@ -34,20 +46,94 @@ rules:
   - DOMAIN-SUFFIX,ads.example.com,REJECT
 ```
 
-В примере — аргумент `select` с именем `region` (`default` —
-`HK`), хост `mitm` `*.example.com`, `reject` в `url-rewrite`,
-скрипт `clean` на ответах API и одно правило `REJECT`. У
-`clean` задан `require-body: true`, а сам скрипт дан через
-`script-providers.clean.url`.
+### <span class="concord-new-title">`region`</span> {#example-region}
 
-Файл без строк заголовков разделов, на верхнем уровне которого
-есть один из ключей `http`, `script-providers`, `cron`,
-`rules`, `tiles`, `dns`, `hosts`, действует как
-переопределение Stash.
+```yaml
+arguments:
+  region:
+    type: select
+    default: HK
+    options: [HK, JP]
+```
+
+В примере — аргумент `select` с именем `region`. Его `default` — `HK`.
+
+### <span class="concord-new-title">`*.example.com`</span> {#example-mitm-host}
+
+```yaml
+http:
+  mitm:
+    - "*.example.com"
+```
+
+Хост `mitm` в примере — `*.example.com`.
+
+### <span class="concord-new-title">`reject`</span> {#example-reject}
+
+```yaml
+http:
+  url-rewrite:
+    - ^https://ads\.example\.com/ - reject
+```
+
+`url-rewrite` в примере — `reject`.
+
+### <span class="concord-new-title">`clean`</span> {#example-clean}
+
+```yaml
+http:
+  script:
+    - match: ^https://api\.example\.com/
+      name: clean
+      type: response
+      require-body: true
+script-providers:
+  clean:
+    url: https://cdn.test/clean.js
+```
+
+Скрипт `clean` — на ответах API. У него задан `require-body: true`, а сам скрипт дан через `script-providers.clean.url`.
+
+### <span class="concord-new-title">Правило `REJECT`</span> {#example-reject-rule}
+
+```yaml
+rules:
+  - DOMAIN-SUFFIX,ads.example.com,REJECT
+```
+
+В примере одно правило `REJECT`.
+
+## <span class="concord-new-title">Действующая форма</span> {#effective-form}
+
+```yaml
+http:
+rules:
+dns:
+hosts:
+```
+
+Файл без строк заголовков разделов, на верхнем уровне которого есть один из ключей `http`, `script-providers`, `cron`, `rules`, `tiles`, `dns`, `hosts`, действует как переопределение Stash.
 
 ## <span class="concord-new-field">Ключи верхнего уровня</span> {#top-level}
 
-`arguments`, `http`, `cron`, `rule-providers`, `script-providers`, `dns` и `hosts` — сопоставления, а `rules` — список; каждый ключ по умолчанию пуст.
+```yaml
+arguments:
+http:
+cron:
+rule-providers:
+script-providers:
+dns:
+hosts:
+```
+
+Ключи выше — сопоставления.
+
+```yaml
+rules:
+  - DOMAIN-SUFFIX,ads.example.com,REJECT
+```
+
+`rules` — список. Каждый ключ по умолчанию пуст.
 
 ## <span class="concord-new-title">Параметры переопределения</span> {#arguments}
 

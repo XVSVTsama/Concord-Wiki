@@ -4,9 +4,23 @@ description: "Concord MITM Stash 覆写（.stoverride）：顶层键、arguments
 
 # <span class="concord-new-title">Stash 覆写</span> <span class="concord-new-badge">✦ Concord 新增</span> {#stash}
 
-Stash 覆写是 YAML 文档。同一份 YAML 可含要解密的主机、URL 与
-头部/正文重写、脚本、规则、DNS 与 hosts，并可含 `arguments`
-参数声明；参数值在启用时选定。
+## <span class="concord-new-title">YAML 文档</span> {#yaml-document}
+
+```yaml
+name: Example
+```
+
+Stash 覆写是 YAML 文档。同一份 YAML 可含下文各顶层键。
+
+## <span class="concord-new-title">`arguments` 参数声明</span> {#arguments-declaration}
+
+```yaml
+arguments:
+  region:
+    type: select
+```
+
+同一份 YAML 可含 `arguments` 参数声明。参数值在启用时选定。
 
 ```yaml
 name: Example
@@ -32,19 +46,94 @@ rules:
   - DOMAIN-SUFFIX,ads.example.com,REJECT
 ```
 
-上例含 `select` 参数 `region`（`default` 为 `HK`）、`mitm`
-主机 `*.example.com`、`url-rewrite` 的 `reject`、挂在 API
-响应上的 `clean` 脚本与一条 `REJECT` 规则。`clean` 的
-`require-body` 为 `true`，脚本本体由
-`script-providers.clean.url` 给出。
+### <span class="concord-new-title">`region`</span> {#example-region}
 
-无段头行、顶层含有 `http`、`script-providers`、`cron`、
-`rules`、`tiles`、`dns`、`hosts` 之一的文件，生效为
-Stash 覆写。
+```yaml
+arguments:
+  region:
+    type: select
+    default: HK
+    options: [HK, JP]
+```
+
+上例含 `select` 参数 `region`。其 `default` 为 `HK`。
+
+### <span class="concord-new-title">`*.example.com`</span> {#example-mitm-host}
+
+```yaml
+http:
+  mitm:
+    - "*.example.com"
+```
+
+上例的 `mitm` 主机为 `*.example.com`。
+
+### <span class="concord-new-title">`reject`</span> {#example-reject}
+
+```yaml
+http:
+  url-rewrite:
+    - ^https://ads\.example\.com/ - reject
+```
+
+上例的 `url-rewrite` 为 `reject`。
+
+### <span class="concord-new-title">`clean`</span> {#example-clean}
+
+```yaml
+http:
+  script:
+    - match: ^https://api\.example\.com/
+      name: clean
+      type: response
+      require-body: true
+script-providers:
+  clean:
+    url: https://cdn.test/clean.js
+```
+
+`clean` 脚本挂在 API 响应上。其 `require-body` 为 `true`，脚本本体由 `script-providers.clean.url` 给出。
+
+### <span class="concord-new-title">`REJECT` 规则</span> {#example-reject-rule}
+
+```yaml
+rules:
+  - DOMAIN-SUFFIX,ads.example.com,REJECT
+```
+
+上例含一条 `REJECT` 规则。
+
+## <span class="concord-new-title">生效形态</span> {#effective-form}
+
+```yaml
+http:
+rules:
+dns:
+hosts:
+```
+
+无段头行的文件，顶层含有 `http`、`script-providers`、`cron`、`rules`、`tiles`、`dns`、`hosts` 之一时，生效为 Stash 覆写。
 
 ## <span class="concord-new-field">顶层键</span> {#top-level}
 
-`arguments`、`http`、`cron`、`rule-providers`、`script-providers`、`dns`、`hosts` 是映射，`rules` 是列表；各键默认为空。
+```yaml
+arguments:
+http:
+cron:
+rule-providers:
+script-providers:
+dns:
+hosts:
+```
+
+以上各键是映射。
+
+```yaml
+rules:
+  - DOMAIN-SUFFIX,ads.example.com,REJECT
+```
+
+`rules` 是列表。各键默认为空。
 
 ## <span class="concord-new-title">覆写参数</span> {#arguments}
 

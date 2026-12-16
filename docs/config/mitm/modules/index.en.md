@@ -122,13 +122,7 @@ files it references are not fetched.
 
 ## <span class="concord-new-field">arguments</span> {#arguments}
 
-Argument values handed to the module, a mapping, empty by default. Keys
-are argument names; values are the values given to them.
-
-Values are argument values in text form: YAML scalars such as booleans
-and numbers count in their text form, and `null` gives an empty argument
-value. An argument's type comes from the module's own declaration; see each format
-page. A declared argument not given here takes its declared default.
+Parameter values passed to the module, a mapping, empty by default. Keys are parameter names and values are the values given to those parameters.
 
 ```{.yaml linenums="1"}
 mitm:
@@ -140,12 +134,25 @@ mitm:
         on: true
 ```
 
+### <span class="concord-new-field">Scalar values</span> {#arguments-scalars}
+
+Values serve as parameter values in text form. YAML scalars such as booleans and numbers count in their text form.
+
+### <span class="concord-new-field">null</span> {#arguments-null}
+
+A `null` parameter value is empty.
+
+### <span class="concord-new-field">Parameter type</span> {#arguments-type}
+
+A parameter's type is decided by the module's own declaration; see the format pages.
+
+### <span class="concord-new-field">Declared parameters not given</span> {#arguments-default}
+
+Declared parameters not given here take the declaration's default value.
+
 ## <span class="concord-new-field">attachments</span> {#attachments}
 
-Mapping from relative paths the module references to files in the resource
-directory, empty by default. Keys are the relative paths as written in the
-module; values are file names in `mitm/resources/` under the home
-directory.
+A mapping from relative paths referenced by the module to files in the resource directory, empty by default. Keys are the relative paths written in the module, and values are file names in `mitm/resources/` under the home directory.
 
 ```yaml
 modules:
@@ -155,27 +162,43 @@ modules:
       clean.js: clean.js
 ```
 
-Relative-path references from scripts, Map Local files, jq files, rule
-sets and the like correspond to actual files through this mapping.
-`http://`/`https://` URL references are covered under
-[Remote files](#remote-files).
+### <span class="concord-new-field">Relative path references</span> {#attachments-references}
+
+- scripts
+- Map Local files
+- jq files
+- rule sets
+
+Relative path references such as the above are mapped to actual files through this mapping.
+
+### <span class="concord-new-field">URL references</span> {#attachments-url-references}
+
+For `http://`/`https://` URL references, see [Remote files](#remote-files).
 
 ## <span class="concord-new-field">module-policy</span> {#module-policy}
 
-`module-policy` sits under `mitm` and applies to all modules.
-Mapping from module policy names to configuration outbound names, empty by
-default.
-
-A policy name in a module rule corresponds through this mapping to an
-outbound name in the configuration; unmapped names correspond to
-outbounds of the same name. Built-in policies such as `DIRECT` and
-`REJECT` are not mapped.
+`module-policy` is written under `mitm` and applies to all modules. A mapping from module policy names to configuration outbound names, empty by default.
 
 ```{.yaml linenums="1"}
 mitm:
   module-policy:
     Proxy: proxy-group-name
 ```
+
+### <span class="concord-new-field">Mapped names</span> {#module-policy-mapped}
+
+Policy names in module rules are mapped through this to outbound names in the configuration.
+
+### <span class="concord-new-field">Unmapped names</span> {#module-policy-unmapped}
+
+Unmapped names correspond to outbounds of the same name.
+
+### <span class="concord-new-field">Built-in policies</span> {#module-policy-builtins}
+
+- `DIRECT`
+- `REJECT`
+
+Built-in policies such as the above are not mapped.
 
 ## <span class="concord-new-field">module-language</span> {#module-language}
 
@@ -191,55 +214,88 @@ mitm:
 
 ## <span class="concord-new-field">Format recognition</span> {#recognition}
 
-The format is recognized from the content:
+Formats are recognized by content:
 
 ### <span class="concord-new-field">Stash</span> {#recognition-stash}
-
-No line of the form `[…]`, readable as YAML, and the top level contains one of `http`, `script-providers`, `cron`, `rules`, `tiles`, `dns`, or `hosts`
 
 ```text
 http:
 ```
 
-### <span class="concord-new-field">Loon</span> {#recognition-loon}
+No line of the form `[…]`, readable as YAML, and the top level holds one of these keys:
 
-One of `[Rewrite]`, `[Argument]`, `[Remote Rule]`, or `[Plugin]` is present
+- `http`
+- `script-providers`
+- `cron`
+- `rules`
+- `tiles`
+- `dns`
+- `hosts`
+
+### <span class="concord-new-field">Loon</span> {#recognition-loon}
 
 ```text
 [Rewrite]
 ```
 
-### <span class="concord-new-field">Quantumult X</span> {#recognition-quantumult-x}
+One of these sections appears:
 
-One of `[rewrite_local]`, `[filter_local]`, `[task_local]`, `[rewrite_remote]`, `[filter_remote]`, or `[server_remote]` is present, or a recognizable Quantumult X bare line appears before the first section
+- `[Rewrite]`
+- `[Argument]`
+- `[Remote Rule]`
+- `[Plugin]`
+
+### <span class="concord-new-field">Quantumult X</span> {#recognition-quantumult-x}
 
 ```text
 [rewrite_local]
 ```
 
-### <span class="concord-new-field">Surge</span> {#recognition-surge}
+One of these sections appears:
 
-The default for other sectioned text
+- `[rewrite_local]`
+- `[filter_local]`
+- `[task_local]`
+- `[rewrite_remote]`
+- `[filter_remote]`
+- `[server_remote]`
+
+Or a recognizable Quantumult X bare line appears before the first section.
+
+### <span class="concord-new-field">Surge</span> {#recognition-surge}
 
 ```text
 [MITM]
 ```
 
-Surge sections likewise take effect in Loon plugins, and `[MITM]`
-likewise takes effect in Quantumult X snippets.
+The default for other sectioned text.
+
+### <span class="concord-new-field">Sections across formats</span> {#recognition-cross-format}
+
+Surge sections also take effect in Loon plugins. `[MITM]` also takes effect in Quantumult X snippets.
 
 ## <span class="concord-new-field">Comments and `#!` keys</span> {#meta}
 
-In sectioned text, blank lines produce no entries. Lines starting with
-`#`, `;`, or `//` are comments; lines starting with `#!` are declarations,
-as below and on each format page.
+In sectioned text, blank lines produce no entries.
+
+### <span class="concord-new-field">Comment lines</span> {#meta-comments}
 
 ```text
 # …
+
 ; …
 // …
+```
+
+Lines starting with `#`, `;`, or `//` are comments.
+
+### <span class="concord-new-field">#! declaration lines</span> {#meta-declarations}
+
+```text
 #!name=example
 ```
+
+Lines starting with `#!` are declarations; see below and the format pages.
 
 ### <span class="concord-new-field">#!name=example</span> {#meta-name}
 
@@ -313,23 +369,31 @@ Loon's category; the category when `#!category` is not given
 #!tag=example
 ```
 
-For these keys, the first non-empty value is the value, and
-`\n` in a value is a newline.
+### <span class="concord-new-field">Key values</span> {#meta-values}
+
+For these keys, the first non-empty value is the value. `\n` in a value is a line break.
 
 ## <span class="concord-new-field">Requirement expressions</span> {#requirement}
 
-`#!requirement` is a requirement expression. When the condition holds,
-the module is kept; when it does not hold, the whole module is skipped.
+`#!requirement` is a requirement expression.
 
 ```text
 #!requirement=SYSTEM == 'iOS' && CORE_VERSION >= 20
 ```
 
+### <span class="concord-new-field">Condition holds</span> {#requirement-true}
+
+When the condition holds, the module is kept.
+
+### <span class="concord-new-field">Condition does not hold</span> {#requirement-false}
+
+When the condition does not hold, the whole module is skipped.
+
 Expression syntax:
 
 ### <span class="concord-new-field">&&</span> {#requirement-op-0}
 
-Logic: `&&`/`AND`, `\|\|`/`OR`, `!`/`NOT`, parentheses
+A logic operator.
 
 ```text
 SYSTEM == 'iOS' && CORE_VERSION >= 20
@@ -337,7 +401,7 @@ SYSTEM == 'iOS' && CORE_VERSION >= 20
 
 ### <span class="concord-new-field">AND</span> {#requirement-op-1}
 
-Logic: `&&`/`AND`, `\|\|`/`OR`, `!`/`NOT`, parentheses
+A logic operator.
 
 ```text
 SYSTEM == 'iOS' AND CORE_VERSION >= 20
@@ -345,7 +409,7 @@ SYSTEM == 'iOS' AND CORE_VERSION >= 20
 
 ### <span class="concord-new-field">||</span> {#requirement-op-2}
 
-Logic: `&&`/`AND`, `\|\|`/`OR`, `!`/`NOT`, parentheses
+A logic operator.
 
 ```text
 SYSTEM == 'iOS' || SYSTEM == 'macOS'
@@ -353,7 +417,7 @@ SYSTEM == 'iOS' || SYSTEM == 'macOS'
 
 ### <span class="concord-new-field">OR</span> {#requirement-op-3}
 
-Logic: `&&`/`AND`, `\|\|`/`OR`, `!`/`NOT`, parentheses
+A logic operator.
 
 ```text
 SYSTEM == 'iOS' OR SYSTEM == 'macOS'
@@ -361,7 +425,7 @@ SYSTEM == 'iOS' OR SYSTEM == 'macOS'
 
 ### <span class="concord-new-field">!</span> {#requirement-op-4}
 
-Logic: `&&`/`AND`, `\|\|`/`OR`, `!`/`NOT`, parentheses
+A logic operator.
 
 ```text
 !(SYSTEM == 'iOS')
@@ -369,7 +433,7 @@ Logic: `&&`/`AND`, `\|\|`/`OR`, `!`/`NOT`, parentheses
 
 ### <span class="concord-new-field">NOT</span> {#requirement-op-5}
 
-Logic: `&&`/`AND`, `\|\|`/`OR`, `!`/`NOT`, parentheses
+A logic operator.
 
 ```text
 NOT (SYSTEM == 'iOS')
@@ -377,7 +441,7 @@ NOT (SYSTEM == 'iOS')
 
 ### <span class="concord-new-field">()</span> {#requirement-op-6}
 
-Logic: `&&`/`AND`, `\|\|`/`OR`, `!`/`NOT`, parentheses
+A logic operator.
 
 ```text
 (SYSTEM == 'iOS')
@@ -385,7 +449,7 @@ Logic: `&&`/`AND`, `\|\|`/`OR`, `!`/`NOT`, parentheses
 
 ### <span class="concord-new-field">=</span> {#requirement-op-7}
 
-Comparison: `=`, `==`, `!=`, `<>`, `>`, `<`, `>=`, `=>`, `<=`, `=<`
+A comparison operator.
 
 ```text
 SYSTEM = 'iOS'
@@ -393,7 +457,7 @@ SYSTEM = 'iOS'
 
 ### <span class="concord-new-field">==</span> {#requirement-op-8}
 
-Comparison: `=`, `==`, `!=`, `<>`, `>`, `<`, `>=`, `=>`, `<=`, `=<`
+A comparison operator.
 
 ```text
 SYSTEM == 'iOS'
@@ -401,7 +465,7 @@ SYSTEM == 'iOS'
 
 ### <span class="concord-new-field">!=</span> {#requirement-op-9}
 
-Comparison: `=`, `==`, `!=`, `<>`, `>`, `<`, `>=`, `=>`, `<=`, `=<`
+A comparison operator.
 
 ```text
 SYSTEM != 'iOS'
@@ -409,7 +473,7 @@ SYSTEM != 'iOS'
 
 ### <span class="concord-new-field">&lt;&gt;</span> {#requirement-op-10}
 
-Comparison: `=`, `==`, `!=`, `<>`, `>`, `<`, `>=`, `=>`, `<=`, `=<`
+A comparison operator.
 
 ```text
 SYSTEM <> 'iOS'
@@ -417,7 +481,7 @@ SYSTEM <> 'iOS'
 
 ### <span class="concord-new-field">&gt;</span> {#requirement-op-11}
 
-Comparison: `=`, `==`, `!=`, `<>`, `>`, `<`, `>=`, `=>`, `<=`, `=<`
+A comparison operator.
 
 ```text
 CORE_VERSION > 20
@@ -425,7 +489,7 @@ CORE_VERSION > 20
 
 ### <span class="concord-new-field">&lt;</span> {#requirement-op-12}
 
-Comparison: `=`, `==`, `!=`, `<>`, `>`, `<`, `>=`, `=>`, `<=`, `=<`
+A comparison operator.
 
 ```text
 CORE_VERSION < 20
@@ -433,7 +497,7 @@ CORE_VERSION < 20
 
 ### <span class="concord-new-field">&gt;=</span> {#requirement-op-13}
 
-Comparison: `=`, `==`, `!=`, `<>`, `>`, `<`, `>=`, `=>`, `<=`, `=<`
+A comparison operator.
 
 ```text
 CORE_VERSION >= 20
@@ -441,7 +505,7 @@ CORE_VERSION >= 20
 
 ### <span class="concord-new-field">=&gt;</span> {#requirement-op-14}
 
-Comparison: `=`, `==`, `!=`, `<>`, `>`, `<`, `>=`, `=>`, `<=`, `=<`
+A comparison operator.
 
 ```text
 CORE_VERSION => 20
@@ -449,7 +513,7 @@ CORE_VERSION => 20
 
 ### <span class="concord-new-field">&lt;=</span> {#requirement-op-15}
 
-Comparison: `=`, `==`, `!=`, `<>`, `>`, `<`, `>=`, `=>`, `<=`, `=<`
+A comparison operator.
 
 ```text
 CORE_VERSION <= 20
@@ -457,7 +521,7 @@ CORE_VERSION <= 20
 
 ### <span class="concord-new-field">=&lt;</span> {#requirement-op-16}
 
-Comparison: `=`, `==`, `!=`, `<>`, `>`, `<`, `>=`, `=>`, `<=`, `=<`
+A comparison operator.
 
 ```text
 CORE_VERSION =< 20
@@ -489,7 +553,7 @@ LANGUAGE ENDSWITH 'Hans'
 
 ### <span class="concord-new-field">LIKE</span> {#requirement-op-20}
 
-Strings: `BEGINSWITH`, `CONTAINS`, `ENDSWITH`, `LIKE` (`*`, `?` wildcards), `MATCHES` (regex, whole-string match)
+A string operator. `*` and `?` are wildcards.
 
 ```text
 LANGUAGE LIKE 'zh*'
@@ -497,7 +561,7 @@ LANGUAGE LIKE 'zh*'
 
 ### <span class="concord-new-field">MATCHES</span> {#requirement-op-21}
 
-Strings: `BEGINSWITH`, `CONTAINS`, `ENDSWITH`, `LIKE` (`*`, `?` wildcards), `MATCHES` (regex, whole-string match)
+A string operator. A regular expression, matching the whole string.
 
 ```text
 LANGUAGE MATCHES 'zh.*'
@@ -507,11 +571,17 @@ Variable values in comparisons are as follows.
 
 ### <span class="concord-new-field">SYSTEM</span> {#system}
 
-The corresponding system name on macOS, iOS, or tvOS; on other systems, equality comparisons against these three system names do not hold
-
 ```text
 SYSTEM == 'iOS'
 ```
+
+On these systems it is the corresponding system name:
+
+- macOS
+- iOS
+- tvOS
+
+On other systems, equality comparisons against these three system names never hold.
 
 ### <span class="concord-new-field">LANGUAGE</span> {#language}
 
@@ -609,6 +679,16 @@ If any module turns on `h2`, the merged `h2` is on.
 
 ## <span class="concord-new-field">Remote files</span> {#remote-files}
 
-Once a remote file referenced by a module (scripts, Map Local files, jq
-files, and the like) is ready, the line referencing it takes effect.
+Remote files referenced by modules include:
+
+- scripts
+- Map Local files
+- jq files
+
+### <span class="concord-new-field">Once ready</span> {#remote-files-ready}
+
+Once a remote file is ready, the line referencing it takes effect.
+
+### <span class="concord-new-field">When MITM is off</span> {#remote-files-mitm-off}
+
 When MITM is off, remote files are not fetched.

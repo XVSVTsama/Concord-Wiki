@@ -1,10 +1,32 @@
 # <span class="concord-new-title">Rules and rule sets</span> <span class="concord-new-badge">✦ New in Concord</span> {#rules}
 
-Each `rules` entry is one rule line, with syntax as in Surge's
-`[Rule]`: the form is `type,payload,policy[,options…]`, placed
-before the profile's own rules and matched in list order.
-A rule set declared in `rule-providers` is referenced as
-`RULE-SET,<name>,<policy>`:
+## <span class="concord-new-title">Rule-line form</span> {#rule-line-form}
+
+```yaml
+rules:
+  - DOMAIN-SUFFIX,ads.example.com,REJECT
+```
+
+Each `rules` entry is one rule line, with syntax as in Surge's `[Rule]`. The form is `type,payload,policy[,options…]`.
+
+## <span class="concord-new-title">Position and order</span> {#rules-position-order}
+
+```yaml
+rules:
+  - DOMAIN-SUFFIX,ads.example.com,REJECT
+  - RULE-SET,extra,DIRECT
+```
+
+The rules are placed before the profile's own rules and matched in list order.
+
+## <span class="concord-new-title">`RULE-SET,<name>,<policy>`</span> {#rule-set-reference}
+
+```yaml
+rules:
+  - RULE-SET,extra,DIRECT
+```
+
+A rule set declared in `rule-providers` is referenced in this form:
 
 ```yaml
 rules:
@@ -41,7 +63,16 @@ rules:
   - RULE-SET,extra,DIRECT
 ```
 
-The `RULE-SET` payload is the name of a rule set declared in [`rule-providers`](#rule-providers), and its policy decides the outbound for connections matching that set.
+The `RULE-SET` payload is the name of a rule set declared in [`rule-providers`](#rule-providers).
+
+### <span class="concord-new-title">Policy</span> {#rule-set-policy}
+
+```yaml
+rules:
+  - RULE-SET,extra,DIRECT
+```
+
+Its policy decides the outbound for connections matching that set.
 
 ## <span class="concord-new-field">rule-providers</span> {#rule-providers}
 
@@ -72,7 +103,16 @@ Values: `domain`, `ipcidr`, `classical`; required.
     behavior: domain
 ```
 
-`behavior` declares the shape of the rule set's contents, inside each rule-set declaration, and decides how each entry of [`payload`](#payload) and of the remote contents is read. It sits beside [`format`](#format): `behavior` is the content shape, `format` the file format.
+`behavior` declares the shape of the rule set's contents, inside each rule-set declaration, and decides how each entry of [`payload`](#payload) and of the remote contents is read.
+
+#### <span class="concord-new-title">Division with `format`</span> {#behavior-vs-format}
+
+```yaml
+    behavior: domain
+    format: mrs
+```
+
+It sits beside [`format`](#format): `behavior` is the content shape, `format` the file format.
 
 #### <span class="concord-new-title">domain</span> {#behavior-domain}
 
@@ -105,7 +145,16 @@ Each entry is one CIDR.
       - DOMAIN,x.test
 ```
 
-Each entry is one policy-less rule, written as a `rules` line without a policy; the outbound for a match is decided by the policy of the referencing `RULE-SET` line.
+Each entry is one policy-less rule, written as a `rules` line without a policy.
+
+##### <span class="concord-new-title">Policy of the referencing line</span> {#behavior-classical-policy}
+
+```yaml
+rules:
+  - RULE-SET,extra,DIRECT
+```
+
+The outbound for a match is decided by the policy of the referencing `RULE-SET` line.
 
 ### <span class="concord-new-field">format</span> {#format}
 
@@ -115,7 +164,16 @@ Values: `yaml`, `text`, `mrs`. Omitted: `yaml`.
     format: mrs
 ```
 
-`format` is the format of the rule set's contents, for the remote contents from `url` and the inline contents alike.
+`format` is the format of the rule set's contents.
+
+#### <span class="concord-new-title">Remote and inline</span> {#format-remote-inline}
+
+```yaml
+    format: mrs
+    url: https://cdn.test/remote.mrs
+```
+
+It applies to the remote contents from `url` and the inline contents alike.
 
 #### <span class="concord-new-title">yaml</span> {#format-yaml}
 
@@ -190,10 +248,26 @@ Type: string. Omitted: a rule set with `type: http` or `type` omitted has no rem
     url: https://cdn.test/remote.mrs
 ```
 
-`url` is the remote rule set's address, beside `behavior`
-and `format`: the contents are read by `format` and
-interpreted by `behavior`. The update interval is the same
-entry's [`interval`](#interval). Required with `type: http` or `type` omitted.
+`url` is the remote rule set's address, beside `behavior` and `format`.
+
+#### <span class="concord-new-title">How contents are read</span> {#rule-provider-url-reading}
+
+```yaml
+    behavior: ipcidr
+    format: mrs
+    url: https://cdn.test/remote.mrs
+```
+
+The contents are read by `format` and interpreted by `behavior`.
+
+#### <span class="concord-new-title">`interval`</span> {#rule-provider-url-interval}
+
+```yaml
+    url: https://cdn.test/remote.mrs
+    interval: 86400
+```
+
+The update interval is the same entry's [`interval`](#interval). Required with `type: http` or `type` omitted.
 
 ### <span class="concord-new-field">interval</span> {#interval}
 
@@ -203,5 +277,13 @@ Type: integer (seconds). Omitted: the host's default update interval; `0` means 
     interval: 86400
 ```
 
-`interval` is the update interval of a `url` rule set, in the
-same declaration; it acts on the remote contents only.
+`interval` is the update interval of a `url` rule set, in the same declaration.
+
+#### <span class="concord-new-title">What it acts on</span> {#interval-target}
+
+```yaml
+    url: https://cdn.test/remote.mrs
+    interval: 86400
+```
+
+It acts on the remote contents only.
