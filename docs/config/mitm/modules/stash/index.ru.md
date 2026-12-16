@@ -1,0 +1,67 @@
+---
+description: "Переопределения Stash MITM в Concord (.stoverride): ключи верхнего уровня, arguments, http, cron, rules, dns и hosts."
+---
+
+# <span class="concord-new-title">Перезаписи Stash (.stoverride)</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#stash}
+
+Переопределение Stash — документ YAML. Один документ YAML может
+содержать хосты для расшифровки, перезаписи URL и
+заголовков/тел, скрипты, правила, DNS и hosts, а также
+объявления `arguments`; значения аргументов выбираются при
+включении переопределения.
+
+```yaml
+name: Example
+arguments:
+  region:
+    type: select
+    default: HK
+    options: [HK, JP]
+http:
+  mitm:
+    - "*.example.com"
+  url-rewrite:
+    - ^https://ads\.example\.com/ - reject
+  script:
+    - match: ^https://api\.example\.com/
+      name: clean
+      type: response
+      require-body: true
+script-providers:
+  clean:
+    url: https://cdn.test/clean.js
+rules:
+  - DOMAIN-SUFFIX,ads.example.com,REJECT
+```
+
+В примере — аргумент `select` с именем `region` (`default` —
+`HK`), хост `mitm` `*.example.com`, `reject` в `url-rewrite`,
+скрипт `clean` на ответах API и одно правило `REJECT`. У
+`clean` задан `require-body: true`, а сам скрипт дан через
+`script-providers.clean.url`.
+
+Файл без строк заголовков разделов, на верхнем уровне которого
+есть один из ключей `http`, `script-providers`, `cron`,
+`rules`, `tiles`, `dns`, `hosts`, действует как
+переопределение Stash.
+
+## Ключи верхнего уровня {#top-level}
+
+| Имя | Тип | По умолчанию | Примечания |
+|---|---|---|---|
+| `arguments` | Сопоставление | Пусто | Объявления аргументов; см. [`arguments`](arguments.md#arguments) |
+| `http` | Сопоставление | Пусто | Хосты, перезаписи, mock и скрипты; см. [`http`](http.md#http) |
+| `cron` | Сопоставление | Пусто | Скрипты по расписанию; см. [`cron`](cron.md#cron) |
+| `rules` | Список | Пусто | Строки правил; см. [`rules`](rules.md#rules) |
+| `rule-providers` | Сопоставление | Пусто | Объявления наборов правил; см. [`rule-providers`](rules.md#rule-providers) |
+| `script-providers` | Сопоставление | Пусто | Источники скриптов; см. [`script-providers`](cron.md#script-providers) |
+| `dns` | Сопоставление | Пусто | Списки DNS; см. [`dns`](dns.md#dns) |
+| `hosts` | Сопоставление | Пусто | Разрешение доменов; см. [`hosts`](dns.md#hosts) |
+
+| Название | Содержание | Ссылка |
+|---|---|---|
+| `arguments` | Объявления аргументов, якоря YAML и ключи слияния | [`arguments`](arguments.md) |
+| `http` | Хосты, перезаписи, mock и скрипты | [`http`](http.md) |
+| `cron` | Скрипты по расписанию и источники скриптов | [`cron`](cron.md) |
+| `rules` | Строки правил и объявления наборов правил | [`rules`](rules.md) |
+| `dns` | Списки DNS и разрешение доменов | [`dns`](dns.md) |

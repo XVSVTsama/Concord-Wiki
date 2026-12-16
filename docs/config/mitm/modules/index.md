@@ -33,10 +33,10 @@ mitm:
 
 | 文件 | 格式 | 入口 |
 |---|---|---|
-| `.sgmodule`，段式文本，`#!arguments` 声明参数 | Surge | [Surge](surge.md) |
-| 插件：Surge 段之外还有 `[Rewrite]`、`[Argument]` 与新式行 | Loon | [Loon](loon.md) |
-| 片段：裸行与 `[rewrite_local]` 等段 | Quantumult X | [Quantumult X](quantumult-x.md) |
-| `.stoverride`，YAML 覆写 | Stash | [Stash](stash.md) |
+| `.sgmodule`，段式文本，`#!arguments` 声明参数 | Surge | [Surge](surge/index.md) |
+| 插件：Surge 段之外还有 `[Rewrite]`、`[Argument]` 与新式行 | Loon | [Loon](loon/index.md) |
+| 片段：裸行与 `[rewrite_local]` 等段 | Quantumult X | [Quantumult X](quantumult-x/index.md) |
+| `.stoverride`，YAML 覆写 | Stash | [Stash](stash/index.md) |
 
 格式按内容识别，见[格式识别](#recognition)。
 

@@ -33,10 +33,10 @@ mitm:
 
 | Файл | Формат | Страница |
 |---|---|---|
-| `.sgmodule`, текст с разделами, `#!arguments` объявляет аргументы | Surge | [Surge](surge.md) |
-| Плагин: разделы Surge плюс `[Rewrite]`, `[Argument]` и строки нового стиля | Loon | [Loon](loon.md) |
-| Фрагмент: голые строки и разделы вида `[rewrite_local]` | Quantumult X | [Quantumult X](quantumult-x.md) |
-| `.stoverride`, YAML-переопределение | Stash | [Stash](stash.md) |
+| `.sgmodule`, текст с разделами, `#!arguments` объявляет аргументы | Surge | [Surge](surge/index.md) |
+| Плагин: разделы Surge плюс `[Rewrite]`, `[Argument]` и строки нового стиля | Loon | [Loon](loon/index.md) |
+| Фрагмент: голые строки и разделы вида `[rewrite_local]` | Quantumult X | [Quantumult X](quantumult-x/index.md) |
+| `.stoverride`, YAML-переопределение | Stash | [Stash](stash/index.md) |
 
 Формат распознаётся по содержимому, см.
 [Распознавание формата](#recognition).

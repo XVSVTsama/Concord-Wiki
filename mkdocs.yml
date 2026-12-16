@@ -151,6 +151,17 @@ plugins:
             Loon 插件: Loon Plugins
             Quantumult X 片段: Quantumult X Snippets
             Stash 覆写: Stash Overrides
+            '[URL Rewrite] 等': '[URL Rewrite] etc.'
+            '[General] 别名与差异': '[General] Aliases and Differences'
+            '[Rule] 与 [Remote Rule]': '[Rule] and [Remote Rule]'
+            '[Rewrite] 旧式行': '[Rewrite] Legacy Lines'
+            '[Rewrite] 新式行': '[Rewrite] New-style Lines'
+            '[Script] 新式行': '[Script] New-style Lines'
+            段与裸行: Sections and Bare Lines
+            MITM 键: MITM Keys
+            过滤规则: Filter Rules
+            重写: Rewrites
+            任务: Tasks
             实验性配置: Experimental Settings
         - locale: ru
           name: Русский
@@ -228,6 +239,17 @@ plugins:
             Loon 插件: Плагины Loon
             Quantumult X 片段: Фрагменты Quantumult X
             Stash 覆写: Перезаписи Stash
+            '[URL Rewrite] 等': '[URL Rewrite] и др.'
+            '[General] 别名与差异': '[General]: псевдонимы и различия'
+            '[Rule] 与 [Remote Rule]': '[Rule] и [Remote Rule]'
+            '[Rewrite] 旧式行': '[Rewrite]: строки старого стиля'
+            '[Rewrite] 新式行': '[Rewrite]: строки нового стиля'
+            '[Script] 新式行': '[Script]: строки нового стиля'
+            段与裸行: Разделы и голые строки
+            MITM 键: Ключи MITM
+            过滤规则: Правила фильтрации
+            重写: Перезапись
+            任务: Задачи
             实验性配置: Экспериментальные настройки
   # Chinese segmented search (requires jieba)
   - search:
@@ -359,10 +381,37 @@ nav:
       - 脚本: config/mitm/script.md
       - 模块:
         - 模块总览: config/mitm/modules/index.md
-        - Surge 模块: config/mitm/modules/surge.md
-        - Loon 插件: config/mitm/modules/loon.md
-        - Quantumult X 片段: config/mitm/modules/quantumult-x.md
-        - Stash 覆写: config/mitm/modules/stash.md
+        - Surge 模块:
+          - Surge 模块: config/mitm/modules/surge/index.md
+          - '#!arguments': config/mitm/modules/surge/arguments.md
+          - '[General]': config/mitm/modules/surge/general.md
+          - '[Host]': config/mitm/modules/surge/host.md
+          - '[Rule]': config/mitm/modules/surge/rule.md
+          - '[URL Rewrite] 等': config/mitm/modules/surge/rewrite.md
+          - '[MITM]': config/mitm/modules/surge/mitm.md
+          - '[Script]': config/mitm/modules/surge/script.md
+        - Loon 插件:
+          - Loon 插件: config/mitm/modules/loon/index.md
+          - '[Argument]': config/mitm/modules/loon/argument.md
+          - '[General] 别名与差异': config/mitm/modules/loon/general.md
+          - '[Rule] 与 [Remote Rule]': config/mitm/modules/loon/rule.md
+          - '[Rewrite] 旧式行': config/mitm/modules/loon/rewrite-legacy.md
+          - '[Rewrite] 新式行': config/mitm/modules/loon/rewrite-new.md
+          - '[Script] 新式行': config/mitm/modules/loon/script.md
+        - Quantumult X 片段:
+          - Quantumult X 片段: config/mitm/modules/quantumult-x/index.md
+          - 段与裸行: config/mitm/modules/quantumult-x/sections.md
+          - MITM 键: config/mitm/modules/quantumult-x/mitm.md
+          - 过滤规则: config/mitm/modules/quantumult-x/filter.md
+          - 重写: config/mitm/modules/quantumult-x/rewrite.md
+          - 任务: config/mitm/modules/quantumult-x/task.md
+        - Stash 覆写:
+          - Stash 覆写: config/mitm/modules/stash/index.md
+          - arguments: config/mitm/modules/stash/arguments.md
+          - http: config/mitm/modules/stash/http.md
+          - cron: config/mitm/modules/stash/cron.md
+          - rules: config/mitm/modules/stash/rules.md
+          - dns: config/mitm/modules/stash/dns.md
     - Mesh:
       - Mesh 配置: config/mesh/index.md
       - Tailscale: config/mesh/tailscale.md

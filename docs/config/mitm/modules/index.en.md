@@ -33,10 +33,10 @@ One of `path` and `text` is given.
 
 | File | Format | Page |
 |---|---|---|
-| `.sgmodule`, sectioned text, `#!arguments` declares arguments | Surge | [Surge](surge.md) |
-| Plugin: Surge sections plus `[Rewrite]`, `[Argument]` and new-style lines | Loon | [Loon](loon.md) |
-| Snippet: bare lines and sections such as `[rewrite_local]` | Quantumult X | [Quantumult X](quantumult-x.md) |
-| `.stoverride`, YAML override | Stash | [Stash](stash.md) |
+| `.sgmodule`, sectioned text, `#!arguments` declares arguments | Surge | [Surge](surge/index.md) |
+| Plugin: Surge sections plus `[Rewrite]`, `[Argument]` and new-style lines | Loon | [Loon](loon/index.md) |
+| Snippet: bare lines and sections such as `[rewrite_local]` | Quantumult X | [Quantumult X](quantumult-x/index.md) |
+| `.stoverride`, YAML override | Stash | [Stash](stash/index.md) |
 
 The format is recognized from the content; see
 [Format recognition](#recognition).
