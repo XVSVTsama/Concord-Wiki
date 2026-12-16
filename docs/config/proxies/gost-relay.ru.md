@@ -1,4 +1,4 @@
-# <span class="concord-new-title">Gost relay</span> <span class="concord-new-badge">✦ Введено в Concord</span> {#gost-relay}
+# Gost relay {#gost-relay}
 
 Поддерживает TCP и UDP с привязкой к назначению.
 
