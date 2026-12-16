@@ -16,23 +16,23 @@
 
 Следующие семь вариантов REJECT происходят от имён политик Surge и Loon. В обычных соединениях они отклоняют так же, как `REJECT`; на HTTP-запросы, перехваченные MITM, отвечают в соответствии с именем. `REJECT-IMG` — название `REJECT-TINYGIF` в Loon, а `REJECT-VIDEO` — название `REJECT-200` в Loon.
 
-## <span class="concord-new-field">REJECT-NO-DROP</span> {#reject-no-drop}
+## <span class="concord-new-field">REJECT-NO-DROP</span> <span class="concord-new-badge">✦ Введено в Concord</span> {#reject-no-drop}
 
 Отклонение; поведение то же, что у `REJECT`.
 
-## <span class="concord-new-field">REJECT-TINYGIF / REJECT-IMG</span> {#reject-tinygif-reject-img}
+## <span class="concord-new-field">REJECT-TINYGIF / REJECT-IMG</span> <span class="concord-new-badge">✦ Введено в Concord</span> {#reject-tinygif-reject-img}
 
 Отклонение; HTTP-запросы MITM возвращают крошечное изображение GIF.
 
-## <span class="concord-new-field">REJECT-DICT</span> {#reject-dict}
+## <span class="concord-new-field">REJECT-DICT</span> <span class="concord-new-badge">✦ Введено в Concord</span> {#reject-dict}
 
 Отклонение; HTTP-запросы MITM возвращают пустой объект JSON `{}`.
 
-## <span class="concord-new-field">REJECT-ARRAY</span> {#reject-array}
+## <span class="concord-new-field">REJECT-ARRAY</span> <span class="concord-new-badge">✦ Введено в Concord</span> {#reject-array}
 
 Отклонение; HTTP-запросы MITM возвращают пустой массив JSON `[]`.
 
-## <span class="concord-new-field">REJECT-200 / REJECT-VIDEO</span> {#reject-200-reject-video}
+## <span class="concord-new-field">REJECT-200 / REJECT-VIDEO</span> <span class="concord-new-badge">✦ Введено в Concord</span> {#reject-200-reject-video}
 
 Отклонение; HTTP-запросы MITM возвращают пустой ответ с кодом состояния 200.
 

@@ -1,4 +1,4 @@
-# Gost relay
+# <span class="concord-new-title">Gost relay</span> <span class="concord-new-badge">✦ Concord 引入</span> {#gost-relay}
 
 支持 TCP 和目标绑定的 UDP。
 

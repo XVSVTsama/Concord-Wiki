@@ -14,7 +14,7 @@ description: "Unofficial documentation for the Concord core: installation, confi
 
 ## How to read this site {#how-to-read}
 
-This site is based on the mihomo configuration documentation from [Meta-Docs](https://github.com/MetaCubeX/Meta-Docs), rewritten after checking it against the Concord source code, with Concord's own content added. Pages or sections with a <span class="concord-new-badge">✦ New in Concord</span> badge and a purple title are major content newly added in Concord relative to mihomo (such as the NaiveProxy protocol, the smart proxy group, and MITM); those with a <span class="concord-new-badge">✦ Concord Architecture</span> badge cover concepts that exist in mihomo but were architecturally reworked in Concord (such as Mesh); small new fields and behaviour changes are not marked. A purple field title means the field is unique to Concord, or its semantics (including architectural semantic changes) and actual behaviour differ enough from the corresponding mihomo field; a field with the same semantics as a common field takes that common field's colour — purple if the common field is purple, the global colour otherwise.
+This site is based on the mihomo configuration documentation from [Meta-Docs](https://github.com/MetaCubeX/Meta-Docs), rewritten after checking it against the Concord source code, with Concord's own content added. Pages or sections with a <span class="concord-new-badge">✦ New in Concord</span> badge and a purple title are major content newly added in Concord relative to mihomo (such as MITM, the JSON-RPC API, and the memory watchdog); those with a <span class="concord-new-badge">✦ Concord Architecture</span> badge cover concepts that exist in mihomo but were architecturally reworked in Concord (such as Mesh); those with a <span class="concord-new-badge">✦ Introduced in Concord</span> badge cover existing concepts, protocols, or policy names introduced into Concord that mihomo does not have (such as the NaiveProxy and gost-relay protocols, the smart proxy group, and the REJECT variants); small new fields and behaviour changes are not marked. A purple field title means the field is unique to Concord, or its semantics (including architectural semantic changes) and actual behaviour differ enough from the corresponding mihomo field; a field with the same semantics as a common field takes that common field's colour — purple if the common field is purple, the global colour otherwise.
 
 Concord is a proxy core written in Rust.
 
@@ -149,7 +149,7 @@ A `level` of `warning` means the item changes behaviour; `info` means other noti
 
     ---
 
-    The provenance statement and the meaning of the purple badges: the new and architecture markers.
+    The provenance statement and the meaning of the purple badges: the new, architecture, and introduced markers.
 
     [:octicons-arrow-right-24: Read the explanation](#how-to-read)
 

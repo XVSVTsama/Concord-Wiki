@@ -256,7 +256,7 @@ proxy-groups:
     hidden: false       # Hide in the dashboard, default false
     icon: ''            # Dashboard icon URL
   - name: Auto
-    type: smart         # New in Concord: selects automatically from latency and connection behaviour
+    type: smart         # Introduced in Concord: selects automatically from latency and connection behaviour
     use: [subscription]
     tolerance: 20       # Switching tolerance (milliseconds)
     # policy-priority: 'Hong Kong:1.5;Japan:1.2' # Name pattern:preference factor, separated by ;

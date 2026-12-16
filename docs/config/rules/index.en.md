@@ -203,7 +203,7 @@ Matches `tcp` or `udp`.
 
 Matches the DSCP mark, with values 0–63: a single value, a `start-end` range, or multiple values and ranges separated by `/`. DSCP is read only on TProxy UDP inbounds.
 
-### <span class="concord-new-field">URL-REGEX</span> <span class="concord-new-badge">✦ New in Concord</span> {#url-regex}
+### <span class="concord-new-field">URL-REGEX</span> <span class="concord-new-badge">✦ Introduced in Concord</span> {#url-regex}
 
 Runs a regex match against the full URL of an HTTP request; a match anywhere counts.
 
@@ -211,7 +211,7 @@ When the condition contains a comma, wrap the whole condition in double quotes, 
 
 Judged from the request read by the MITM engine. While the request has not been read yet, the state is undetermined: it does not match, and matching continues downward; wrapped in `NOT`, it does not become a match either.
 
-### <span class="concord-new-field">USER-AGENT</span> <span class="concord-new-badge">✦ New in Concord</span> {#user-agent}
+### <span class="concord-new-field">USER-AGENT</span> <span class="concord-new-badge">✦ Introduced in Concord</span> {#user-agent}
 
 Runs a wildcard match against the `User-Agent` header of an HTTP request; only `*` and `?` are supported, and matching is case-sensitive.
 
@@ -219,7 +219,7 @@ When the condition contains a comma, wrap the whole condition in double quotes.
 
 While the request has not been read by the MITM engine yet, the state is undetermined, as with `URL-REGEX`. For connections established through an HTTP proxy `CONNECT`, before the request is read, the `User-Agent` of the `CONNECT` request is used.
 
-### <span class="concord-new-field">SCRIPT</span> <span class="concord-new-badge">✦ New in Concord</span> {#script}
+### <span class="concord-new-field">SCRIPT</span> <span class="concord-new-badge">✦ Introduced in Concord</span> {#script}
 
 `SCRIPT,script-name,target`: the `rule` script of the same name decides whether it matches.
 

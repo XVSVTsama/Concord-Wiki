@@ -1,4 +1,4 @@
-# <span class="concord-new-title">Smart</span> <span class="concord-new-badge">✦ New in Concord</span> {#smart}
+# <span class="concord-new-title">Smart</span> <span class="concord-new-badge">✦ Introduced in Concord</span> {#smart}
 
 ```{.yaml linenums="1"}
 proxy-groups:

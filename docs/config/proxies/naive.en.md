@@ -1,4 +1,4 @@
-# <span class="concord-new-title">NaiveProxy</span> <span class="concord-new-badge">✦ New in Concord</span> {#naiveproxy}
+# <span class="concord-new-title">NaiveProxy</span> <span class="concord-new-badge">✦ Introduced in Concord</span> {#naiveproxy}
 
 Based on HTTP/2 CONNECT. With `quic: true` it uses HTTP/3 instead; TLS is always enabled.
 

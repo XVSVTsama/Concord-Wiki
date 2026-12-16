@@ -203,7 +203,7 @@ rules:
 
 匹配 DSCP 标记，取值 0–63，可为单个值、`起始-结束` 范围，或以 `/` 分隔的多个值与范围。DSCP 只在 TProxy UDP 入站时读到。
 
-### <span class="concord-new-field">URL-REGEX</span> <span class="concord-new-badge">✦ Concord 新增</span> {#url-regex}
+### <span class="concord-new-field">URL-REGEX</span> <span class="concord-new-badge">✦ Concord 引入</span> {#url-regex}
 
 对 HTTP 请求的完整 URL 做正则匹配，任意位置命中即匹配。
 
@@ -211,7 +211,7 @@ rules:
 
 依据 MITM 引擎读到的请求判断。请求尚未读到时为未定状态：不命中，继续向下匹配；套在 `NOT` 内也不会变成命中。
 
-### <span class="concord-new-field">USER-AGENT</span> <span class="concord-new-badge">✦ Concord 新增</span> {#user-agent}
+### <span class="concord-new-field">USER-AGENT</span> <span class="concord-new-badge">✦ Concord 引入</span> {#user-agent}
 
 对 HTTP 请求的 `User-Agent` 头做通配符匹配，仅支持 `*` 和 `?`，区分大小写。
 
@@ -219,7 +219,7 @@ rules:
 
 请求尚未被 MITM 引擎读到时同 `URL-REGEX` 为未定状态。经 HTTP 代理 `CONNECT` 建立的连接，在请求读到前按 `CONNECT` 请求的 `User-Agent` 判断。
 
-### <span class="concord-new-field">SCRIPT</span> <span class="concord-new-badge">✦ Concord 新增</span> {#script}
+### <span class="concord-new-field">SCRIPT</span> <span class="concord-new-badge">✦ Concord 引入</span> {#script}
 
 `SCRIPT,脚本名,目标`，由同名 `rule` 脚本决定是否命中。
 

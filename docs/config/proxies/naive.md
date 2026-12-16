@@ -1,4 +1,4 @@
-# <span class="concord-new-title">NaiveProxy</span> <span class="concord-new-badge">✦ Concord 新增</span> {#naiveproxy}
+# <span class="concord-new-title">NaiveProxy</span> <span class="concord-new-badge">✦ Concord 引入</span> {#naiveproxy}
 
 基于 HTTP/2 CONNECT。`quic: true` 时改走 HTTP/3，TLS 强制启用。
 

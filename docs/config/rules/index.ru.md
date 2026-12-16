@@ -203,7 +203,7 @@ rules:
 
 Сопоставляет метку DSCP со значениями 0–63: одно значение, диапазон `начало-конец` или несколько значений и диапазонов через `/`. DSCP читается только на входящих подключениях TProxy UDP.
 
-### <span class="concord-new-field">URL-REGEX</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#url-regex}
+### <span class="concord-new-field">URL-REGEX</span> <span class="concord-new-badge">✦ Введено в Concord</span> {#url-regex}
 
 Сопоставляет полный URL HTTP-запроса с регулярным выражением; совпадение в любом месте засчитывается.
 
@@ -211,7 +211,7 @@ rules:
 
 Решение принимается по запросу, прочитанному движком MITM. Пока запрос ещё не прочитан, состояние не определено: совпадения нет, и сопоставление продолжается вниз; внутри `NOT` оно также не становится совпадением.
 
-### <span class="concord-new-field">USER-AGENT</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#user-agent}
+### <span class="concord-new-field">USER-AGENT</span> <span class="concord-new-badge">✦ Введено в Concord</span> {#user-agent}
 
 Сопоставляет заголовок `User-Agent` HTTP-запроса с подстановочными знаками; поддерживаются только `*` и `?`, сопоставление с учётом регистра.
 
@@ -219,7 +219,7 @@ rules:
 
 Пока запрос ещё не прочитан движком MITM, состояние не определено, как у `URL-REGEX`. Для подключений, установленных через HTTP-прокси `CONNECT`, до чтения запроса используется `User-Agent` запроса `CONNECT`.
 
-### <span class="concord-new-field">SCRIPT</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#script}
+### <span class="concord-new-field">SCRIPT</span> <span class="concord-new-badge">✦ Введено в Concord</span> {#script}
 
 `SCRIPT,имя-скрипта,цель`: скрипт `rule` с тем же именем решает, есть ли совпадение.
 

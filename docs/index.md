@@ -14,7 +14,7 @@ description: "Concord 内核非官方文档：安装、配置语法与完整配�
 
 ## 如何阅读本站 {#how-to-read}
 
-本站以 [Meta-Docs](https://github.com/MetaCubeX/Meta-Docs) 的 mihomo 配置文档为基础，经 Concord 源码核对改写，并加入 Concord 自有内容。带 <span class="concord-new-badge">✦ Concord 新增</span> 徽章、标题为紫色的页面或章节，是 Concord 相对 mihomo 全新增加的重要内容（如 NaiveProxy 协议、smart 代理组、MITM）；带 <span class="concord-new-badge">✦ Concord 架构</span> 徽章的，是 mihomo 有对应概念、但 Concord 架构性重做的内容（如 Mesh）；小的新增字段与行为变动不标记。紫色的字段标题表示该字段为 Concord 独有，或其语义（含架构性语义变化）、实际行为与 mihomo 对应字段有足够差异；与某个通用字段语义相同的字段，颜色随该通用字段——通用字段为紫色时同样标紫，为全局色时保持全局色。
+本站以 [Meta-Docs](https://github.com/MetaCubeX/Meta-Docs) 的 mihomo 配置文档为基础，经 Concord 源码核对改写，并加入 Concord 自有内容。带 <span class="concord-new-badge">✦ Concord 新增</span> 徽章、标题为紫色的页面或章节，是 Concord 相对 mihomo 全新增加的重要内容（如 MITM、JSON-RPC API、内存看门狗）；带 <span class="concord-new-badge">✦ Concord 架构</span> 徽章的，是 mihomo 有对应概念、但 Concord 架构性重做的内容（如 Mesh）；带 <span class="concord-new-badge">✦ Concord 引入</span> 徽章的，是既有概念、协议或策略名被 Concord 引入、mihomo 没有的内容（如 NaiveProxy 与 gost-relay 协议、smart 代理组、REJECT 变体）；小的新增字段与行为变动不标记。紫色的字段标题表示该字段为 Concord 独有，或其语义（含架构性语义变化）、实际行为与 mihomo 对应字段有足够差异；与某个通用字段语义相同的字段，颜色随该通用字段——通用字段为紫色时同样标紫，为全局色时保持全局色。
 
 Concord 是用 Rust 编写的代理内核。
 
@@ -149,7 +149,7 @@ concord -t -c config.yaml
 
     ---
 
-    来源声明与紫调徽章的含义：新增与架构两类标记。
+    来源声明与紫调徽章的含义：新增、架构与引入三类标记。
 
     [:octicons-arrow-right-24: 阅读说明](#how-to-read)
 

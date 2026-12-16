@@ -256,7 +256,7 @@ proxy-groups:
     hidden: false       # скрывать в панели, по умолчанию false
     icon: ''            # URL значка в панели
   - name: Auto
-    type: smart         # новое в Concord: автоматический выбор по задержке и поведению подключений
+    type: smart         # введено в Concord: автоматический выбор по задержке и поведению подключений
     use: [subscription]
     tolerance: 20       # допуск переключения (миллисекунды)
     # policy-priority: 'HongKong:1.5;Japan:1.2' # шаблон имени:коэффициент предпочтения, разделитель ;

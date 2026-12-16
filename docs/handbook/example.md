@@ -256,7 +256,7 @@ proxy-groups:
     hidden: false       # 面板中隐藏，默认 false
     icon: ''            # 面板图标 URL
   - name: 自动
-    type: smart         # Concord 新增：结合延迟与连接表现自动选
+    type: smart         # Concord 引入：结合延迟与连接表现自动选
     use: [订阅]
     tolerance: 20       # 切换容差（毫秒）
     # policy-priority: '香港:1.5;日本:1.2' # 名称模式:偏好因子，; 分隔
