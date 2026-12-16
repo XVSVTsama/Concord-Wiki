@@ -324,6 +324,40 @@
     .proj-drawer .pd-title{font-size:.72rem;letter-spacing:.14em;opacity:.65;margin-bottom:.5rem}
     .proj-drawer a{display:flex;justify-content:space-between;color:inherit;text-decoration:none;padding:.3rem 0}
     .proj-drawer .pd-kind{opacity:.65;font-size:.8rem}
+    /* Page-navigation loading indicator: circular spinner, bottom-right,
+       shown while an internal link navigation is in flight (script in the
+       scripts block). Full form: glass disc, teal/purple ring, soft glow.
+       Downgraded under .proj-lowperf unless fx-force; reduced motion gets
+       a static ring (still visible, no spin) unless fx-force. */
+    .nav-loading{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));
+      width:2.75rem;height:2.75rem;border-radius:50%;z-index:1000;pointer-events:none;
+      display:flex;align-items:center;justify-content:center;
+      background:rgba(13,43,40,.55);border:1px solid rgba(94,234,212,.35);
+      box-shadow:0 6px 24px rgba(13,84,74,.35),0 0 18px rgba(147,51,234,.25);
+      backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+      opacity:0;transform:translateY(.4rem) scale(.92);
+      transition:opacity .18s ease,transform .18s ease}
+    [data-md-color-scheme="default"] .nav-loading{background:rgba(255,255,255,.65);
+      border-color:rgba(15,118,110,.30);
+      box-shadow:0 6px 24px rgba(15,118,110,.20),0 0 18px rgba(147,51,234,.18)}
+    .nav-loading.show{opacity:1;transform:none}
+    .nav-loading .nl-ring{width:1.5rem;height:1.5rem;border-radius:50%;
+      border:3px solid rgba(94,234,212,.22);border-top-color:#14b8a6;
+      border-right-color:#a855f7;animation:nav-loading-spin .8s linear infinite}
+    [data-md-color-scheme="default"] .nav-loading .nl-ring{
+      border-color:rgba(15,118,110,.18);border-top-color:#0f766e;border-right-color:#9333ea}
+    @keyframes nav-loading-spin{to{transform:rotate(360deg)}}
+    /* Low performance: plain ring, no glass/glow */
+    .proj-lowperf:not(.fx-force) .nav-loading{background:rgba(13,43,40,.75);
+      box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+    .proj-lowperf:not(.fx-force) [data-md-color-scheme="default"] .nav-loading{
+      background:rgba(255,255,255,.85)}
+    /* Reduced motion: static ring, no spin, unless effects are forced */
+    @media (prefers-reduced-motion: reduce){
+      html:not(.fx-force) .nav-loading{transition:none;transform:none}
+      html:not(.fx-force) .nav-loading .nl-ring{animation:none;
+        border-color:rgba(94,234,212,.35);border-top-color:#14b8a6;border-right-color:#a855f7}
+    }
   </style>
 {% endblock %}
 
@@ -554,6 +588,45 @@
       try { localStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), data: stats })); } catch (e) {}
       render(stats);
     }).catch(function () {});
+  })();
+  </script>
+  <script>
+  /* Page-navigation loading indicator (bottom-right circular spinner).
+     No instant navigation on this site, so: show on internal-link click,
+     the element simply goes away with the old page; pageshow hides it for
+     bfcache restores. A short delay avoids a flash on fast navigations.
+     Hooked into the fx registry like the other decorative effects; the
+     visual downgrade itself is CSS (.proj-lowperf / reduced motion). */
+  (function () {
+    var el = document.createElement('div');
+    el.className = 'nav-loading';
+    el.setAttribute('role', 'status');
+    el.setAttribute('aria-hidden', 'true');
+    el.innerHTML = '<div class="nl-ring"></div>';
+    document.body.appendChild(el);
+    if (window.ConcordFX) ConcordFX.register('nav-loading', function () {});
+    var showTimer = null, hideTimer = null;
+    function hide() {
+      clearTimeout(showTimer); clearTimeout(hideTimer);
+      el.classList.remove('show');
+    }
+    function show() {
+      clearTimeout(showTimer); clearTimeout(hideTimer);
+      showTimer = setTimeout(function () { el.classList.add('show'); }, 120);
+      hideTimer = setTimeout(hide, 15000);
+    }
+    document.addEventListener('click', function (e) {
+      if (e.defaultPrevented || e.button !== 0 ||
+          e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var a = e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a || a.target === '_blank' || a.hasAttribute('download')) return;
+      var url;
+      try { url = new URL(a.href, location.href); } catch (err) { return; }
+      if (url.origin !== location.origin) return;
+      if (url.pathname === location.pathname && url.search === location.search) return;
+      show();
+    }, true);
+    window.addEventListener('pageshow', hide);
   })();
   </script>
 {% endblock %}
