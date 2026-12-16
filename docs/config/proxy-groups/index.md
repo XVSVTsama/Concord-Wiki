@@ -141,6 +141,7 @@ proxy-groups:
 按成员类型排除，不支持正则表达式，以 `|` 分隔多个类型，作用于全部成员。
 
 比较成员的类型显示名，不区分大小写。如 `Shadowsocks`、`Vmess`、`Http`、`Socks5`。代理组为 `Selector`、`URLTest`、`Fallback`、`LoadBalance`、`Smart`。
+支持类型请参阅源码中的[类型显示名定义](https://github.com/concord-net/concord/blob/62ba5f98e7de41dc517dc0166fa4b15f241a26c4/crates/common/src/outbound.rs#L53-L85)。
 
 ## expected-status
 

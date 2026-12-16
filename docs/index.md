@@ -23,6 +23,8 @@ Concord 是用 Rust 编写的代理内核。
     另有 mixed、HTTP、SOCKS、redirect 与 TProxy 监听。详见 [入站](config/inbound/index.md)。
 - **控制与嵌入 API**：JSON-RPC 2.0（含实时流），以及供 metacubexd、zashboard、yacd 等面板使用的 Clash REST API。详见 [API](api.md)。
 
+性能数据与测法见官方 [performance 文档](https://github.com/concord-net/concord/blob/main/docs/performance.md)。
+
 ## 平台
 
 | 平台 | 架构 | 形式 |

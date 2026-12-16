@@ -23,7 +23,6 @@ listeners:
     # alpn:
     #   - h3
     # quic-versions: [v1]
-    # zero-rtt: false
     # congestion-controller: bbr # cubic / new_reno / bbr，默认 cubic
     # up: 100 Mbps
     # down: 100 Mbps
@@ -64,10 +63,6 @@ listeners:
 ### quic-versions
 
 QUIC 版本列表，填写 `v1`，也可填写 `[v1, v2]`（只服务 v1）。
-
-### zero-rtt
-
-是否启用 0-RTT。目前不生效，填写与否不改变服务行为。
 
 ### congestion-controller
 

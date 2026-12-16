@@ -42,7 +42,7 @@
 
 ## PASS-RULE
 
-绕过。与 `PASS` 类似，区别是：在 `SUB-RULE` 中命中 `PASS-RULE` 时不会跳出子规则，仅跳过当前命中规则分支，继续在 `sub-rules` 中向后匹配规则。
+绕过。与 `PASS` 类似，区别是：在 `SUB-RULE` 中命中 `PASS-RULE` 时不会跳出子规则，仅跳过当前命中规则分支，继续在 `sub-rules` 中向后匹配规则。在主规则中命中时按 `REJECT` 处理。
 
 ## COMPATIBLE
 

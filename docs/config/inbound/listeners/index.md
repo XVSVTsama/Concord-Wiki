@@ -136,3 +136,11 @@ mux-option:
 不填写 `mux-option` 也接受 sing-mux 连接。`padding: true` 时要求客户端填充。
 
 `brutal` 仅 Linux 和 Android 可用，需要内核加载 tcp-brutal 模块。
+
+## 不支持的选项
+
+以下选项填了会使整个 Listener 不服务。该 Listener 被跳过并给出警告，其余配置照常加载：
+
+* `http`、`socks`、`mixed` 填写 `certificate` 与 `private-key` 启用 TLS，或填写 `reality-config`。
+* `tuic`、`hysteria2` 填写 `ech-key`。顶层 `tuic-server` 同样。
+* 启用 `res-tls`、`tlsmirror-config`、`mkcp-config`、`mekya-config`、`kcp-tun`。

@@ -50,14 +50,7 @@ proxies:
   #   itime: 60                                         # 仅 AmneziaWG v1.5 支持（v2+ 已移除）
   #   header-protection-key: >-                         # AmneziaWG v3+
   #     MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=
-  #   content-padding-addition: 0-32                    # AmneziaWG v3+，当前不生效
-  #   rekey-after-time: 120                             # AmneziaWG v3+，当前不生效
-  #   rekey-timeout: 5                                  # AmneziaWG v3+，当前不生效
-  #   reject-after-time: 180                            # AmneziaWG v3+，当前不生效
-  #   keepalive-timeout: 10                             # AmneziaWG v3+，当前不生效
-  #   max-handshake-attempts: 18                        # AmneziaWG v3+，当前不生效
   #   random-trailers: true                             # AmneziaWG v3.1+，仅作用于握手消息
-  #   disable-cookies: true                             # AmneziaWG v3.1+，当前不生效
 
 ```
 
@@ -146,7 +139,6 @@ MTU，默认 `1408`。取值范围 1280–65495，超出时钳制到边界。
 
 填写后启用 AmneziaWG 混淆，字段见上方示例注释：`version`、`jc`/`jmin`/`jmax`、`s1`–`s4`、`h1`–`h4`、`i1`–`i5`、`j1`–`j3`、`itime`、`header-protection-key` 等。
 
-v3 的 `content-padding-addition`、重协商/拒绝/保活/握手尝试次数等计时字段与 `disable-cookies` 当前不生效。`random-trailers` 仅作用于握手消息。
 
 ### remote-dns-resolve
 

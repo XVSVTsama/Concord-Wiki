@@ -37,6 +37,7 @@
 ## DNS over HTTPS
 
 默认端口 443，路径按 URL 书写，不写路径时请求 `/`。
+地址中带用户名密码（如 `https://user:pass@host/dns-query`）时，用户名密码不会被发送。
 
 ```{.yaml linenums="1"}
 - https://doh.pub/dns-query

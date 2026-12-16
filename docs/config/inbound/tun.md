@@ -5,7 +5,6 @@ tun:
   enable: true
   device: utun0
   mtu: 9000
-  # gso: true
   auto-route: true
   auto-detect-interface: true
   strict-route: true
@@ -44,10 +43,6 @@ TUN 网卡名称，默认由系统分配。macOS 只能使用 `utun` 加数字�
 ## mtu
 
 最大传输单元，默认 `9000`。
-
-## gso
-
-通用分段卸载。Linux 上设备支持时自动启用，`gso: false` 不关闭。
 
 ## auto-route
 
