@@ -24,10 +24,40 @@ The effect of each of the four line forms does not change with the
 section it sits in: a filter-rule line inside `[rewrite_local]`
 still filters.
 
-| Name | Content | Link |
-|---|---|---|
-| Sections and bare lines | The effect of each line form in `[rewrite_local]`, `[filter_local]`, `[task_local]`, `[mitm]`, and as bare lines before the first section | [Sections and bare lines](sections.md) |
-| MITM keys | MITM keys as bare lines and inside the `[mitm]` section: `hostname`, `skip_validating_cert`, `skip_src_ip`, `hostname-disabled`, `h2`, `skip-server-cert-verify`, `client-source-address` | [MITM keys](mitm.md) |
-| Filter rules | Filter-rule line form and types that decide a connection's policy by domain, IP, and similar conditions | [Filter rules](filter.md) |
-| Rewrites | Rewrites of requests or responses whose URL matches: line forms, types, and script rewrites | [Rewrites](rewrite.md) |
-| Tasks | Task line forms and parameters for scheduled, network-change, and manual runs | [Tasks](task.md) |
+## <span class="concord-new-title">Sections and bare lines</span> {#sections}
+
+The effect of each line form in `[rewrite_local]`,
+`[filter_local]`, `[task_local]`, `[mitm]`, and as bare lines
+before the first section.
+
+[Sections and bare lines](sections.md)
+
+## <span class="concord-new-title">MitM keys</span> {#mitm-keys}
+
+MITM keys as bare lines and inside the `[mitm]` section:
+`hostname`, `skip_validating_cert`, `skip_src_ip`,
+`hostname-disabled`, `h2`, `skip-server-cert-verify`,
+`client-source-address`.
+
+[MitM keys](mitm.md)
+
+## <span class="concord-new-title">Filter rules</span> {#filter}
+
+Filter-rule line form and types that decide a connection's policy
+by domain, IP, and similar conditions.
+
+[Filter rules](filter.md)
+
+## <span class="concord-new-title">Rewrites</span> {#rewrite}
+
+Rewrites of requests or responses whose URL matches: line forms,
+types, and script rewrites.
+
+[Rewrites](rewrite.md)
+
+## <span class="concord-new-title">Tasks</span> {#task}
+
+Task line forms and parameters for scheduled, network-change, and
+manual runs.
+
+[Tasks](task.md)

@@ -46,19 +46,33 @@ Stash 覆写。
 
 | 名称 | 类型 | 默认 | 说明 |
 |---|---|---|---|
-| `arguments` | 映射 | 空 | 参数声明，见 [`arguments`](arguments.md#arguments) |
-| `http` | 映射 | 空 | 主机、重写、mock 与脚本，见 [`http`](http.md#http) |
-| `cron` | 映射 | 空 | 定时脚本，见 [`cron`](cron.md#cron) |
-| `rules` | 列表 | 空 | 规则行，见 [`rules`](rules.md#rules) |
-| `rule-providers` | 映射 | 空 | 规则集声明，见 [`rule-providers`](rules.md#rule-providers) |
-| `script-providers` | 映射 | 空 | 脚本来源，见 [`script-providers`](cron.md#script-providers) |
-| `dns` | 映射 | 空 | DNS 列表，见 [`dns`](dns.md#dns) |
-| `hosts` | 映射 | 空 | 域名解析，见 [`hosts`](dns.md#hosts) |
+| `arguments` | 映射 | 空 | 参数声明，见 [覆写参数](arguments.md#arguments) |
+| `http` | 映射 | 空 | 主机、重写、mock 与脚本，见 [HTTP 引擎](http.md#http) |
+| `cron` | 映射 | 空 | 定时脚本，见 [定时任务与管理脚本](cron.md#cron) |
+| `rules` | 列表 | 空 | 规则行，见 [规则与规则集](rules.md#rules) |
+| `rule-providers` | 映射 | 空 | 规则集声明，见 [规则与规则集](rules.md#rule-providers) |
+| `script-providers` | 映射 | 空 | 脚本来源，见 [定时任务与管理脚本](cron.md#script-providers) |
+| `dns` | 映射 | 空 | DNS 列表，见 [DNS 服务与 Hosts](dns.md#dns) |
+| `hosts` | 映射 | 空 | 域名解析，见 [DNS 服务与 Hosts](dns.md#hosts) |
 
-| 名称 | 内容 | 链接 |
-|---|---|---|
-| `arguments` | 参数声明、YAML 锚点与合并键 | [`arguments`](arguments.md) |
-| `http` | 主机、重写、mock 与脚本 | [`http`](http.md) |
-| `cron` | 定时脚本与脚本来源 | [`cron`](cron.md) |
-| `rules` | 规则行与规则集声明 | [`rules`](rules.md) |
-| `dns` | DNS 列表与域名解析 | [`dns`](dns.md) |
+## <span class="concord-new-title">覆写参数</span> {#arguments}
+
+`arguments` 含参数声明、YAML 锚点与合并键。[覆写参数](arguments.md)
+
+## <span class="concord-new-title">HTTP 引擎</span> {#http}
+
+`http` 含主机、重写、mock 与脚本。[HTTP 引擎](http.md)
+
+## <span class="concord-new-title">定时任务与管理脚本</span> {#cron}
+
+`cron` 含定时脚本；`script-providers` 含脚本来源。
+[定时任务与管理脚本](cron.md)
+
+## <span class="concord-new-title">规则与规则集</span> {#rules}
+
+`rules` 含规则行；`rule-providers` 含规则集声明。
+[规则与规则集](rules.md)
+
+## <span class="concord-new-title">DNS 服务与 Hosts</span> {#dns}
+
+`dns` 含 DNS 列表；`hosts` 含域名解析。[DNS 服务与 Hosts](dns.md)

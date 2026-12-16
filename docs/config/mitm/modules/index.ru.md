@@ -31,12 +31,14 @@ mitm:
 
 Даётся одно из `path` и `text`.
 
+## <span class="concord-new-title">Четыре формата</span> {#formats}
+
 | Файл | Формат | Страница |
 |---|---|---|
-| `.sgmodule`, текст с разделами, `#!arguments` объявляет аргументы | Surge | [Surge](surge/index.md) |
-| Плагин: разделы Surge плюс `[Rewrite]`, `[Argument]` и строки нового стиля | Loon | [Loon](loon/index.md) |
-| Фрагмент: голые строки и разделы вида `[rewrite_local]` | Quantumult X | [Quantumult X](quantumult-x/index.md) |
-| `.stoverride`, YAML-переопределение | Stash | [Stash](stash/index.md) |
+| `.sgmodule`, текст с разделами, `#!arguments` объявляет аргументы | Surge | [Модули Surge](surge/index.md) |
+| Плагин: разделы Surge плюс `[Rewrite]`, `[Argument]` и строки нового стиля | Loon | [Плагины Loon](loon/index.md) |
+| Фрагмент: голые строки и разделы вида `[rewrite_local]` | Quantumult X | [Фрагменты Quantumult X](quantumult-x/index.md) |
+| `.stoverride`, YAML-переопределение | Stash | [Переопределения Stash](stash/index.md) |
 
 Формат распознаётся по содержимому, см.
 [Распознавание формата](#recognition).

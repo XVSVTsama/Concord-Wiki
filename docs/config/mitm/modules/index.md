@@ -31,12 +31,14 @@ mitm:
 
 `path` 与 `text` 二选一。
 
+## <span class="concord-new-title">四种格式</span> {#formats}
+
 | 文件 | 格式 | 入口 |
 |---|---|---|
-| `.sgmodule`，段式文本，`#!arguments` 声明参数 | Surge | [Surge](surge/index.md) |
-| 插件：Surge 段之外还有 `[Rewrite]`、`[Argument]` 与新式行 | Loon | [Loon](loon/index.md) |
-| 片段：裸行与 `[rewrite_local]` 等段 | Quantumult X | [Quantumult X](quantumult-x/index.md) |
-| `.stoverride`，YAML 覆写 | Stash | [Stash](stash/index.md) |
+| `.sgmodule`，段式文本，`#!arguments` 声明参数 | Surge | [Surge 模块](surge/index.md) |
+| 插件：Surge 段之外还有 `[Rewrite]`、`[Argument]` 与新式行 | Loon | [Loon 插件](loon/index.md) |
+| 片段：裸行与 `[rewrite_local]` 等段 | Quantumult X | [Quantumult X 片段](quantumult-x/index.md) |
+| `.stoverride`，YAML 覆写 | Stash | [Stash 覆写](stash/index.md) |
 
 格式按内容识别，见[格式识别](#recognition)。
 

@@ -41,17 +41,49 @@ clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=tru
 Ключи отображения, выражения требования и итоговый порядок позиций
 разделов: [Модули](../index.md).
 
-| Раздел | Содержание | Ссылка |
-|---|---|---|
-| `#!arguments` | Объявления аргументов и ссылки `{{{имя}}}` | [#!arguments](arguments.md#arguments) |
-| `[General]` | Ключи сетевых настроек, такие как DNS-серверы, обход прокси и маршруты TUN | [General](general.md#general) |
-| `[Host]` | Цели для доменов: IP, домены-псевдонимы, DNS-серверы или скрипты `dns` | [Host](host.md#host) |
-| `[Rule]` | Строки правил из типа, нагрузки, политики и параметров | [Rule](rule.md#rule) |
-| `[Ruleset <имя>]` | Встроенные наборы правил без политики | [Ruleset](rule.md#ruleset) |
-| `[IP Rewrite]` | Действия `reject` и `drop` для адресов или префиксов | [IP Rewrite](rule.md#ip-rewrite) |
-| `[URL Rewrite]` | Строки перезаписи URL, перенаправления и отклонения | [URL Rewrite](rewrite.md#url-rewrite) |
-| `[Header Rewrite]` | Строки перезаписи заголовков запросов и ответов | [Header Rewrite](rewrite.md#header-rewrite) |
-| `[Body Rewrite]` | Строки перезаписи тела запросов и ответов | [Body Rewrite](rewrite.md#body-rewrite) |
-| `[Map Local]` | Строки, возвращающие фиксированные данные при совпадении URL | [Map Local](rewrite.md#map-local) |
-| `[MITM]` | Ключи `hostname`, `hostname-disabled`, `h2`, `skip-server-cert-verify` и `client-source-address` | [MITM](mitm.md#mitm) |
-| `[Script]` | Строки скриптов типов `http-request`, `http-response`, `cron`, `event`, `generic`, `rule` и `dns` | [Script](script.md#script) |
+## <span class="concord-new-title">Объявление параметров</span> {#arguments}
+
+`#!arguments` объявляет аргументы; строки ссылаются на аргумент как
+`{{{имя}}}`. См. [Объявление параметров](arguments.md#arguments).
+
+## <span class="concord-new-title">Общие настройки</span> {#general}
+
+`[General]` содержит ключи сетевых настроек, такие как DNS-серверы,
+обход прокси и маршруты TUN. См. [Общие настройки](general.md#general).
+
+## <span class="concord-new-title">Локальное сопоставление DNS</span> {#host}
+
+Цели `[Host]` для доменов — IP, домены-псевдонимы, DNS-серверы или
+скрипты `dns`. См. [Локальное сопоставление DNS](host.md#host).
+
+## <span class="concord-new-title">Правила, наборы правил и IP Rewrite</span> {#rule}
+
+- Строки `[Rule]` состоят из типа, нагрузки, политики и параметров;
+  см. [Правила](rule.md#rule).
+- `[Ruleset <имя>]` — встроенный набор правил без политики;
+  см. [Наборы правил](rule.md#ruleset).
+- `[IP Rewrite]` содержит действия `reject` и `drop` для адресов или
+  префиксов; см. [IP Rewrite](rule.md#ip-rewrite).
+
+## <span class="concord-new-title">Перезапись URL, заголовков и тела и Map Local</span> {#rewrite}
+
+- Строки `[URL Rewrite]` перезаписывают URL, перенаправляют или
+  отклоняют; см. [Перезапись URL](rewrite.md#url-rewrite).
+- Строки `[Header Rewrite]` перезаписывают заголовки запросов и
+  ответов; см. [Перезапись заголовков](rewrite.md#header-rewrite).
+- Строки `[Body Rewrite]` перезаписывают тело запросов и ответов;
+  см. [Перезапись тела](rewrite.md#body-rewrite).
+- Строки `[Map Local]` возвращают фиксированные данные при совпадении
+  URL; см. [Map Local](rewrite.md#map-local).
+
+## <span class="concord-new-title">Расшифровка HTTPS</span> {#mitm}
+
+`[MITM]` содержит ключи `hostname`, `hostname-disabled`, `h2`,
+`skip-server-cert-verify` и `client-source-address`.
+См. [Расшифровка HTTPS](mitm.md#mitm).
+
+## <span class="concord-new-title">Скрипты</span> {#script}
+
+`[Script]` содержит строки скриптов типов `http-request`,
+`http-response`, `cron`, `event`, `generic`, `rule` и `dns`.
+См. [Скрипты](script.md#script).

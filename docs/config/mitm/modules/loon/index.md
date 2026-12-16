@@ -36,11 +36,31 @@ hostname = api.example.com, ads.example.com
 在 [Surge 模块](../surge/index.md) 中。元数据中没有 `#!category` 时，
 `#!tag` 是分类展示文字。
 
-| 段名 | 内容 | 子页 |
-|---|---|---|
-| `[Argument]` | 参数的声明与参数值的使用 | [argument.md](argument.md) |
-| `[General]` | Surge 键的别名，以及与 Surge 的差异 | [general.md](general.md) |
-| `[Rule]`、`[Remote Rule]` | 规则行与远程规则集的写法 | [rule.md](rule.md) |
-| `[Rewrite]` | 旧式行：拒绝类动作、改写 URL、头部动作、正文动作与 mock 正文 | [rewrite-legacy.md](rewrite-legacy.md) |
-| `[Rewrite]` | 新式行：条件、捕获、动作与字符串 | [rewrite-new.md](rewrite-new.md) |
-| `[Script]` | 新式脚本行：触发、参数与 `with` 选项 | [script.md](script.md) |
+## <span class="concord-new-title">参数</span> {#argument}
+
+`[Argument]` 中参数的声明与参数值的使用，见[参数](argument.md)。
+
+## <span class="concord-new-title">通用配置别名与差异</span> {#general-aliases}
+
+`[General]` 中 Surge 键的别名，以及与 Surge 的差异，
+见[通用配置别名与差异](general.md)。
+
+## <span class="concord-new-title">规则与远程规则集</span> {#rule-remote-rule}
+
+`[Rule]` 与 `[Remote Rule]` 中规则行与远程规则集的写法，
+见[规则与远程规则集](rule.md)。
+
+## <span class="concord-new-title">复写（旧版语法）</span> {#rewrite-legacy}
+
+`[Rewrite]` 旧式行包含拒绝类动作、改写 URL、头部动作、正文动作与
+mock 正文，见[复写（旧版语法）](rewrite-legacy.md)。
+
+## <span class="concord-new-title">复写（新版语法）</span> {#rewrite-new}
+
+`[Rewrite]` 新式行由条件、捕获、动作与字符串组成，
+见[复写（新版语法）](rewrite-new.md)。
+
+## <span class="concord-new-title">脚本（新版语法）</span> {#script-new}
+
+`[Script]` 新式脚本行包含触发、参数与 `with` 选项，
+见[脚本（新版语法）](script.md)。

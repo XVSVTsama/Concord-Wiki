@@ -39,11 +39,33 @@ The Surge keys in `[General]`, the basic form of `[Rule]`, and legacy
 `[Script]` lines are in [Surge modules](../surge/index.md). In the metadata,
 `#!tag` is the category display text when there is no `#!category`.
 
-| Section | Contents | Subpage |
-|---|---|---|
-| `[Argument]` | Argument declarations and the use of argument values | [argument.md](argument.md) |
-| `[General]` | Aliases for Surge keys, and differences from Surge | [general.md](general.md) |
-| `[Rule]`, `[Remote Rule]` | Rule lines and remote rule sets | [rule.md](rule.md) |
-| `[Rewrite]` | Legacy lines: reject actions, URL rewriting, header actions, body actions, and mocked bodies | [rewrite-legacy.md](rewrite-legacy.md) |
-| `[Rewrite]` | New-style lines: conditions, captures, actions, and strings | [rewrite-new.md](rewrite-new.md) |
-| `[Script]` | New-style script lines: triggers, arguments, and `with` options | [script.md](script.md) |
+## <span class="concord-new-title">Arguments</span> {#argument}
+
+Argument declarations in `[Argument]` and the use of argument values are
+in [Arguments](argument.md).
+
+## <span class="concord-new-title">General aliases and differences</span> {#general-aliases}
+
+Aliases for Surge keys in `[General]`, and differences from Surge, are in
+[General aliases and differences](general.md).
+
+## <span class="concord-new-title">Rules and remote rule sets</span> {#rule-remote-rule}
+
+The form of rule lines in `[Rule]` and remote rule sets in
+`[Remote Rule]` is in [Rules and remote rule sets](rule.md).
+
+## <span class="concord-new-title">Rewrite (legacy syntax)</span> {#rewrite-legacy}
+
+Legacy lines in `[Rewrite]` — reject actions, URL rewriting, header
+actions, body actions, and mocked bodies — are in
+[Rewrite (legacy syntax)](rewrite-legacy.md).
+
+## <span class="concord-new-title">Rewrite (new syntax)</span> {#rewrite-new}
+
+New-style lines in `[Rewrite]` — conditions, captures, actions, and
+strings — are in [Rewrite (new syntax)](rewrite-new.md).
+
+## <span class="concord-new-title">Scripts (new syntax)</span> {#script-new}
+
+New-style script lines in `[Script]` — triggers, arguments, and `with`
+options — are in [Scripts (new syntax)](script.md).

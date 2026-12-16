@@ -41,17 +41,49 @@ the content of these sections likewise takes effect.
 Display keys, requirement expressions, and the final position order
 of the sections: [Modules](../index.md).
 
-| Section | Content | Link |
-|---|---|---|
-| `#!arguments` | Argument declarations and `{{{name}}}` references | [#!arguments](arguments.md#arguments) |
-| `[General]` | Network setting keys such as DNS servers, proxy bypass, and TUN routes | [General](general.md#general) |
-| `[Host]` | Targets for domains: IPs, alias domains, DNS servers, or `dns` scripts | [Host](host.md#host) |
-| `[Rule]` | Rule lines made of a type, payload, policy, and options | [Rule](rule.md#rule) |
-| `[Ruleset <name>]` | Inline sets of policy-less rules | [Ruleset](rule.md#ruleset) |
-| `[IP Rewrite]` | `reject` and `drop` actions for addresses or prefixes | [IP Rewrite](rule.md#ip-rewrite) |
-| `[URL Rewrite]` | Lines that rewrite URLs, redirect, or reject | [URL Rewrite](rewrite.md#url-rewrite) |
-| `[Header Rewrite]` | Request and response header rewrite lines | [Header Rewrite](rewrite.md#header-rewrite) |
-| `[Body Rewrite]` | Request and response body rewrite lines | [Body Rewrite](rewrite.md#body-rewrite) |
-| `[Map Local]` | Lines returning fixed data when a URL matches | [Map Local](rewrite.md#map-local) |
-| `[MITM]` | The `hostname`, `hostname-disabled`, `h2`, `skip-server-cert-verify`, and `client-source-address` keys | [MITM](mitm.md#mitm) |
-| `[Script]` | Script lines of the `http-request`, `http-response`, `cron`, `event`, `generic`, `rule`, and `dns` types | [Script](script.md#script) |
+## <span class="concord-new-title">Arguments</span> {#arguments}
+
+`#!arguments` declares arguments; lines refer to an argument as
+`{{{name}}}`. See [Arguments](arguments.md#arguments).
+
+## <span class="concord-new-title">General settings</span> {#general}
+
+`[General]` contains network setting keys such as DNS servers, proxy
+bypass, and TUN routes. See [General settings](general.md#general).
+
+## <span class="concord-new-title">Local DNS mapping</span> {#host}
+
+`[Host]` targets for domains are IPs, alias domains, DNS servers, or
+`dns` scripts. See [Local DNS mapping](host.md#host).
+
+## <span class="concord-new-title">Rules, rule sets and IP Rewrite</span> {#rule}
+
+- `[Rule]` lines are made of a type, payload, policy, and options;
+  see [Rules](rule.md#rule).
+- `[Ruleset <name>]` is an inline set of policy-less rules;
+  see [Rule sets](rule.md#ruleset).
+- `[IP Rewrite]` carries `reject` and `drop` actions for addresses or
+  prefixes; see [IP Rewrite](rule.md#ip-rewrite).
+
+## <span class="concord-new-title">URL, header and body rewrite and Map Local</span> {#rewrite}
+
+- `[URL Rewrite]` lines rewrite URLs, redirect, or reject;
+  see [URL rewrite](rewrite.md#url-rewrite).
+- `[Header Rewrite]` lines rewrite request and response headers;
+  see [Header rewrite](rewrite.md#header-rewrite).
+- `[Body Rewrite]` lines rewrite request and response bodies;
+  see [Body rewrite](rewrite.md#body-rewrite).
+- `[Map Local]` lines return fixed data when a URL matches;
+  see [Map Local](rewrite.md#map-local).
+
+## <span class="concord-new-title">HTTPS decryption</span> {#mitm}
+
+`[MITM]` contains the `hostname`, `hostname-disabled`, `h2`,
+`skip-server-cert-verify`, and `client-source-address` keys.
+See [HTTPS decryption](mitm.md#mitm).
+
+## <span class="concord-new-title">Scripts</span> {#script}
+
+`[Script]` contains script lines of the `http-request`,
+`http-response`, `cron`, `event`, `generic`, `rule`, and `dns` types.
+See [Scripts](script.md#script).

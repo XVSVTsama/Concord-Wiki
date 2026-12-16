@@ -41,11 +41,34 @@ hostname = api.example.com, ads.example.com
 `[Script]` находятся в разделе [Модули Surge](../surge/index.md). В метаданных
 `#!tag` — текст отображения категории, когда нет `#!category`.
 
-| Раздел | Содержимое | Подстраница |
-|---|---|---|
-| `[Argument]` | Объявления аргументов и использование их значений | [argument.md](argument.md) |
-| `[General]` | Псевдонимы ключей Surge и отличия от Surge | [general.md](general.md) |
-| `[Rule]`, `[Remote Rule]` | Строки правил и удалённые наборы правил | [rule.md](rule.md) |
-| `[Rewrite]` | Устаревшие строки: действия отказа, перезапись URL, действия с заголовками, действия с телом и подмена тела | [rewrite-legacy.md](rewrite-legacy.md) |
-| `[Rewrite]` | Строки нового стиля: условия, захваты, действия и строки | [rewrite-new.md](rewrite-new.md) |
-| `[Script]` | Строки скриптов нового стиля: триггеры, аргументы и параметры `with` | [script.md](script.md) |
+## <span class="concord-new-title">Аргументы</span> {#argument}
+
+Объявления аргументов в `[Argument]` и использование их значений — в
+разделе [Аргументы](argument.md).
+
+## <span class="concord-new-title">Общая конфигурация: псевдонимы и отличия</span> {#general-aliases}
+
+Псевдонимы ключей Surge в `[General]` и отличия от Surge — в разделе
+[Общая конфигурация: псевдонимы и отличия](general.md).
+
+## <span class="concord-new-title">Правила и удалённые наборы правил</span> {#rule-remote-rule}
+
+Форма строк правил в `[Rule]` и удалённых наборов правил в
+`[Remote Rule]` — в разделе
+[Правила и удалённые наборы правил](rule.md).
+
+## <span class="concord-new-title">Перезапись (устаревший синтаксис)</span> {#rewrite-legacy}
+
+Устаревшие строки `[Rewrite]` — действия отказа, перезапись URL,
+действия с заголовками, действия с телом и подмена тела — в разделе
+[Перезапись (устаревший синтаксис)](rewrite-legacy.md).
+
+## <span class="concord-new-title">Перезапись (новый синтаксис)</span> {#rewrite-new}
+
+Строки нового стиля в `[Rewrite]` — условия, захваты, действия и
+строки — в разделе [Перезапись (новый синтаксис)](rewrite-new.md).
+
+## <span class="concord-new-title">Скрипты (новый синтаксис)</span> {#script-new}
+
+Строки скриптов нового стиля в `[Script]` — триггеры, аргументы и
+параметры `with` — в разделе [Скрипты (новый синтаксис)](script.md).

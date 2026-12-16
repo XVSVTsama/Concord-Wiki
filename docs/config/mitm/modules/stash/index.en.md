@@ -48,19 +48,36 @@ one of `http`, `script-providers`, `cron`, `rules`, `tiles`,
 
 | Name | Type | Default | Notes |
 |---|---|---|---|
-| `arguments` | Mapping | Empty | Argument declarations; see [`arguments`](arguments.md#arguments) |
-| `http` | Mapping | Empty | Hosts, rewrites, mocks and scripts; see [`http`](http.md#http) |
-| `cron` | Mapping | Empty | Scheduled scripts; see [`cron`](cron.md#cron) |
-| `rules` | List | Empty | Rule lines; see [`rules`](rules.md#rules) |
-| `rule-providers` | Mapping | Empty | Rule-set declarations; see [`rule-providers`](rules.md#rule-providers) |
-| `script-providers` | Mapping | Empty | Script sources; see [`script-providers`](cron.md#script-providers) |
-| `dns` | Mapping | Empty | DNS lists; see [`dns`](dns.md#dns) |
-| `hosts` | Mapping | Empty | Domain resolution; see [`hosts`](dns.md#hosts) |
+| `arguments` | Mapping | Empty | Argument declarations; see [Override parameters](arguments.md#arguments) |
+| `http` | Mapping | Empty | Hosts, rewrites, mocks and scripts; see [HTTP engine](http.md#http) |
+| `cron` | Mapping | Empty | Scheduled scripts; see [Scheduled tasks and script management](cron.md#cron) |
+| `rules` | List | Empty | Rule lines; see [Rules and rule sets](rules.md#rules) |
+| `rule-providers` | Mapping | Empty | Rule-set declarations; see [Rules and rule sets](rules.md#rule-providers) |
+| `script-providers` | Mapping | Empty | Script sources; see [Scheduled tasks and script management](cron.md#script-providers) |
+| `dns` | Mapping | Empty | DNS lists; see [DNS service and hosts](dns.md#dns) |
+| `hosts` | Mapping | Empty | Domain resolution; see [DNS service and hosts](dns.md#hosts) |
 
-| Name | Contents | Link |
-|---|---|---|
-| `arguments` | Argument declarations, YAML anchors and merge keys | [`arguments`](arguments.md) |
-| `http` | Hosts, rewrites, mocks and scripts | [`http`](http.md) |
-| `cron` | Scheduled scripts and script sources | [`cron`](cron.md) |
-| `rules` | Rule lines and rule-set declarations | [`rules`](rules.md) |
-| `dns` | DNS lists and domain resolution | [`dns`](dns.md) |
+## <span class="concord-new-title">Override parameters</span> {#arguments}
+
+`arguments` contains argument declarations, YAML anchors and
+merge keys. [Override parameters](arguments.md)
+
+## <span class="concord-new-title">HTTP engine</span> {#http}
+
+`http` contains hosts, rewrites, mocks and scripts.
+[HTTP engine](http.md)
+
+## <span class="concord-new-title">Scheduled tasks and script management</span> {#cron}
+
+`cron` contains scheduled scripts; `script-providers` contains
+script sources. [Scheduled tasks and script management](cron.md)
+
+## <span class="concord-new-title">Rules and rule sets</span> {#rules}
+
+`rules` contains rule lines; `rule-providers` contains rule-set
+declarations. [Rules and rule sets](rules.md)
+
+## <span class="concord-new-title">DNS service and hosts</span> {#dns}
+
+`dns` contains DNS lists; `hosts` contains domain resolution.
+[DNS service and hosts](dns.md)

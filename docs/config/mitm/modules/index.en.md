@@ -31,12 +31,14 @@ mitm:
 
 One of `path` and `text` is given.
 
+## <span class="concord-new-title">Four formats</span> {#formats}
+
 | File | Format | Page |
 |---|---|---|
-| `.sgmodule`, sectioned text, `#!arguments` declares arguments | Surge | [Surge](surge/index.md) |
-| Plugin: Surge sections plus `[Rewrite]`, `[Argument]` and new-style lines | Loon | [Loon](loon/index.md) |
-| Snippet: bare lines and sections such as `[rewrite_local]` | Quantumult X | [Quantumult X](quantumult-x/index.md) |
-| `.stoverride`, YAML override | Stash | [Stash](stash/index.md) |
+| `.sgmodule`, sectioned text, `#!arguments` declares arguments | Surge | [Surge modules](surge/index.md) |
+| Plugin: Surge sections plus `[Rewrite]`, `[Argument]` and new-style lines | Loon | [Loon plugins](loon/index.md) |
+| Snippet: bare lines and sections such as `[rewrite_local]` | Quantumult X | [Quantumult X snippets](quantumult-x/index.md) |
+| `.stoverride`, YAML override | Stash | [Stash overrides](stash/index.md) |
 
 The format is recognized from the content; see
 [Format recognition](#recognition).
