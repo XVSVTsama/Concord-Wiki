@@ -9,7 +9,7 @@ hide:
 !!! warning "非官方声明"
     本站为**第三方非官方文档**，与 [concord-net/concord](https://github.com/concord-net/concord) 官方项目无隶属关系，未经其背书。内容由第三方整理，可能滞后或有误；字段与行为请以官方仓库与源码为准。
 
-## 如何阅读本站
+## 如何阅读本站 {#how-to-read}
 
 本站内容是 [Meta-Docs](https://github.com/MetaCubeX/Meta-Docs) 的 mihomo 配置文档，经 Concord 源码核对改写，并加入 Concord 自有内容。带 <span class="concord-new-badge">✦ Concord 新增</span> 徽章、标题为紫色的页面或章节，是 Concord 相对 mihomo 全新增加的重要内容（如 NaiveProxy 协议、smart 代理组、MITM）；带 <span class="concord-new-badge">✦ Concord 架构</span> 徽章的，是 mihomo 有对应概念、但 Concord 架构性重做的内容（如 Mesh）；小的新增字段与行为变动不标记。紫色的字段标题表示该字段为 Concord 独有，或其语义（含架构性语义变化）、实际行为与通用字段有足够差异；语义与通用字段无异的字段保持全局色。
 
@@ -100,15 +100,57 @@ concord -t -c config.yaml
 
 ## 文档导航
 
-- 入门：[安装](startup/install.md)、[运行与服务](startup/run.md)、[客户端与面板](startup/clients.md)、[常见问题](startup/faq.md)
-- [配置](config/index.md)：配置文件结构总览与最小示例
-- [全局配置](config/general.md)：顶层标量字段、外部控制、Geo 数据与内存看门狗
-- [DNS](config/dns/index.md)、[域名嗅探](config/sniff/index.md)：解析与嗅探配置
-- [入站](config/inbound/index.md)：代理端口、TUN 与 `listeners` 服务端入站
-- [出站代理](config/proxies/index.md)、[代理集合](config/proxy-providers/index.md)、[代理组](config/proxy-groups/index.md)：节点、集合与选路组
-- [路由规则](config/rules/index.md)、[规则集合](config/rule-providers/index.md)、[子规则](config/sub-rule.md)、[流量隧道](config/tunnels.md)：分流与转发
-- [MITM](config/mitm.md)、[Mesh](config/mesh.md)、[NTP](config/ntp/index.md)、[实验性配置](config/experimental.md)
-- [API](api.md)：控制 API
+<div class="grid cards" markdown>
+
+-   :material-rocket-launch:{ .lg .middle } __入门__
+
+    ---
+
+    安装、运行与服务、客户端与面板、常见问题。
+
+    [:octicons-arrow-right-24: 进入入门](startup/install.md)
+
+-   :material-cog:{ .lg .middle } __配置__
+
+    ---
+
+    全局、DNS、入站、出站代理、代理组与路由规则的字段说明。
+
+    [:octicons-arrow-right-24: 查看配置](config/index.md)
+
+-   :material-shield-lock:{ .lg .middle } __MITM__ <span class="concord-new-badge">✦ Concord 新增</span>
+
+    ---
+
+    HTTPS 拦截、重写、脚本与 Surge/Loon/Quantumult X/Stash 模块兼容。
+
+    [:octicons-arrow-right-24: 查看 MITM](config/mitm.md)
+
+-   :material-lan:{ .lg .middle } __Mesh__ <span class="concord-new-badge">✦ Concord 架构</span>
+
+    ---
+
+    整机加入 tailnet 并接管路由的架构性形态。
+
+    [:octicons-arrow-right-24: 查看 Mesh](config/mesh.md)
+
+-   :material-api:{ .lg .middle } __控制 API__
+
+    ---
+
+    JSON-RPC 2.0 与 Clash REST API，驱动配置、连接、流量与日志。
+
+    [:octicons-arrow-right-24: 查看 API](api.md)
+
+-   :material-book-open-variant:{ .lg .middle } __如何阅读本站__
+
+    ---
+
+    来源声明与紫调徽章的含义：新增与架构两类标记。
+
+    [:octicons-arrow-right-24: 阅读说明](#how-to-read)
+
+</div>
 
 源码与发布：[concord-net/concord](https://github.com/concord-net/concord)。
 

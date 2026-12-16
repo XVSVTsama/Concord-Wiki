@@ -108,6 +108,15 @@
     [data-md-color-scheme="slate"] .concord-new-field {
       color: #d8b4fe;
     }
+    .md-typeset .grid.cards > ul > li {
+      border-radius: 0.7rem;
+      transition: border-color .2s, box-shadow .2s, transform .2s;
+    }
+    .md-typeset .grid.cards > ul > li:hover {
+      border-color: var(--concord-teal);
+      box-shadow: 0 6px 22px rgba(15,118,110,.18);
+      transform: translateY(-2px);
+    }
   </style>
 {% endblock %}
 
