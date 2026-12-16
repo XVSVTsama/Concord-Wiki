@@ -1,3 +1,9 @@
+---
+hide:
+  - navigation
+  - toc
+---
+
 # Concord 文档
 
 !!! warning "非官方声明"

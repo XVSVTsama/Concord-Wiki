@@ -77,7 +77,8 @@ markdown_extensions:
       emoji_index: !!python/name:material.extensions.emoji.twemoji
 
 plugins:
-  - search
+  - search:
+      lang: zh
   - git-revision-date-localized:
       locale: zh
 
