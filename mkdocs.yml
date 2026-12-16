@@ -78,6 +78,8 @@ markdown_extensions:
 
 plugins:
   - search
+  - git-revision-date-localized:
+      locale: zh
 
 nav:
   - 简介: index.md
