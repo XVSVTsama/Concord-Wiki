@@ -92,7 +92,7 @@ rules:
 | `geox-url`, `geo-auto-update`, `geo-update-interval` | Загрузка и обновление данных Geo | [Общие настройки](general.md) |
 | `profile` | Сохранение выбора групп прокси и сопоставлений fake-ip | [Общие настройки](general.md) |
 | `tls` | Пользовательские сертификаты CA | [Общие настройки](general.md) |
-| `mitm` | Перехват HTTPS и модули | [MITM](mitm.md) |
+| `mitm` | Перехват HTTPS и модули | [MITM](mitm/index.md) |
 | `mesh` | Сеть Tailscale | [Mesh](mesh.md) |
 | `ntp` | Синхронизация времени NTP | [NTP](ntp/index.md) |
 | `experimental` | Экспериментальные параметры | [Экспериментальные настройки](experimental.md) |

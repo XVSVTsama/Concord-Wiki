@@ -92,7 +92,7 @@ rules:
 | `geox-url`、`geo-auto-update`、`geo-update-interval` | Geo 数据下载与更新 | [全局配置](general.md) |
 | `profile` | 策略组选择与 fake-ip 映射的持久化 | [全局配置](general.md) |
 | `tls` | 自定义 CA 证书 | [全局配置](general.md) |
-| `mitm` | HTTPS 拦截与模块 | [MITM](mitm.md) |
+| `mitm` | HTTPS 拦截与模块 | [MITM](mitm/index.md) |
 | `mesh` | Tailscale 组网 | [Mesh](mesh.md) |
 | `ntp` | NTP 时间同步 | [NTP](ntp/index.md) |
 | `experimental` | 实验性选项 | [实验性配置](experimental.md) |

@@ -27,7 +27,7 @@ It reads Clash-format configuration files (profiles) and connects outbound throu
     Nodes that cannot be built or are unsupported are set aside individually with a structured warning. The rest of the configuration loads as usual. Warnings can be viewed with `concord -t`.
 - **HTTPS interception (MITM) and module compatibility**: MITM for specified hosts. Supports request header, URL, and body rewriting, including `jq` filters, Map Local, and request body mocking.
 
-    Supports QuickJS scripts (`http-request`, `http-response`, `rule`, `dns`), `URL-REGEX`, `USER-AGENT`, and `SCRIPT` rules and REJECT variants. It can read Surge `.sgmodule`, Loon plugins, Quantumult X snippets, and Stash `.stoverride` modules directly. See [MITM](config/mitm.md).
+    Supports QuickJS scripts (`http-request`, `http-response`, `rule`, `dns`), `URL-REGEX`, `USER-AGENT`, and `SCRIPT` rules and REJECT variants. It can read Surge `.sgmodule`, Loon plugins, Quantumult X snippets, and Stash `.stoverride` modules directly. See [MITM](config/mitm/index.md).
 - **Outbound protocols and server inbounds**: Outbounds include Shadowsocks, ShadowsocksR, VMess, VLESS (REALITY), Trojan, AnyTLS, Snell (up to v6), Hysteria, Hysteria2, TUIC, ShadowQUIC, mieru, WireGuard (AmneziaWG options), OpenVPN, MASQUE, Tailscale (see [Mesh](config/mesh.md)), NaiveProxy, Gost relay, SSH, SOCKS5, and HTTP; transports include WebSocket, gRPC, HTTP/2, HTTPUpgrade, xhttp, ShadowTLS, JLS, gost-plugin, and sing-mux, with support for ECH and browser TLS fingerprints. There are also the special outbounds `direct`, `reject`, `dns`, and `rematch`.
 
     The same executable can also run protocol server inbounds through `listeners`, including Shadowsocks, VMess, VLESS (Vision), Trojan, AnyTLS, TUIC, Hysteria2 (masquerade), ShadowTLS v1–v3, sing-mux, and Mux.Cool.
@@ -127,7 +127,7 @@ A `level` of `warning` means the item changes behaviour; `info` means other noti
 
     HTTPS interception, rewriting, scripts, and Surge/Loon/Quantumult X/Stash module compatibility.
 
-    [:octicons-arrow-right-24: View MITM](config/mitm.md)
+    [:octicons-arrow-right-24: View MITM](config/mitm/index.md)
 
 -   :material-lan:{ .lg .middle } __Mesh__ <span class="concord-new-badge">✦ Concord Architecture</span>
 

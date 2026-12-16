@@ -147,6 +147,15 @@ plugins:
             规则集合内容: Rule Provider Content
             子规则: Sub-rules
             流量隧道: Tunnels
+            MITM 配置: MITM Settings
+            重写行: Rewrite Lines
+            脚本: Scripts
+            模块: Modules
+            模块总览: Module Overview
+            Surge 模块: Surge Modules
+            Loon 插件: Loon Plugins
+            Quantumult X 片段: Quantumult X Snippets
+            Stash 覆写: Stash Overrides
             实验性配置: Experimental Settings
         - locale: ru
           name: Русский
@@ -216,6 +225,15 @@ plugins:
             规则集合内容: Содержимое провайдера правил
             子规则: Подправила
             流量隧道: Туннели
+            MITM 配置: Настройки MITM
+            重写行: Строки перезаписи
+            脚本: Скрипты
+            模块: Модули
+            模块总览: Обзор модулей
+            Surge 模块: Модули Surge
+            Loon 插件: Плагины Loon
+            Quantumult X 片段: Фрагменты Quantumult X
+            Stash 覆写: Перезаписи Stash
             实验性配置: Экспериментальные настройки
   # Chinese segmented search (requires jieba)
   - search:
@@ -341,7 +359,16 @@ nav:
       - 规则集合内容: config/rule-providers/content.md
     - 子规则: config/sub-rule.md
     - 流量隧道: config/tunnels.md
-    - MITM: config/mitm.md
+    - MITM:
+      - MITM 配置: config/mitm/index.md
+      - 重写行: config/mitm/rewrite.md
+      - 脚本: config/mitm/script.md
+      - 模块:
+        - 模块总览: config/mitm/modules/index.md
+        - Surge 模块: config/mitm/modules/surge.md
+        - Loon 插件: config/mitm/modules/loon.md
+        - Quantumult X 片段: config/mitm/modules/quantumult-x.md
+        - Stash 覆写: config/mitm/modules/stash.md
     - Mesh: config/mesh.md
     - NTP: config/ntp/index.md
     - 实验性配置: config/experimental.md

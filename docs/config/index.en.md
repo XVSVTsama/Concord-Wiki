@@ -92,7 +92,7 @@ Nodes that cannot be built are set aside and listed in the JSON warnings in the 
 | `geox-url`, `geo-auto-update`, `geo-update-interval` | Geo data download and updates | [General settings](general.md) |
 | `profile` | Persistence of proxy group selections and fake-ip mappings | [General settings](general.md) |
 | `tls` | Custom CA certificates | [General settings](general.md) |
-| `mitm` | HTTPS interception and modules | [MITM](mitm.md) |
+| `mitm` | HTTPS interception and modules | [MITM](mitm/index.md) |
 | `mesh` | Tailscale networking | [Mesh](mesh.md) |
 | `ntp` | NTP time synchronization | [NTP](ntp/index.md) |
 | `experimental` | Experimental options | [Experimental settings](experimental.md) |
