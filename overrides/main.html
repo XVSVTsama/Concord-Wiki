@@ -129,9 +129,19 @@
 {% endblock %}
 
 {% block announce %}
+  {% if config.theme.language == 'en' %}
+  <strong>⚠️ Unofficial notice:</strong> This is third-party unofficial documentation, not affiliated with or endorsed by the
+  <a href="https://github.com/concord-net/concord">concord-net/concord</a>
+  project. Content may lag or contain errors; the official repository and source code prevail.
+  {% elif config.theme.language == 'ru' %}
+  <strong>⚠️ Неофициальная документация:</strong> Это сторонняя неофициальная документация, не связанная с проектом
+  <a href="https://github.com/concord-net/concord">concord-net/concord</a>
+  и не одобренная им. Содержание может отставать или содержать ошибки; приоритет у официального репозитория и исходного кода.
+  {% else %}
   <strong>⚠️ 非官方声明：</strong>本站为第三方非官方文档，与
   <a href="https://github.com/concord-net/concord">concord-net/concord</a>
   官方项目无隶属关系，未经其背书。内容可能滞后或有误，请以官方仓库与源码为准。
+  {% endif %}
 {% endblock %}
 
 {% block scripts %}
@@ -148,10 +158,15 @@
     function mb(n) { return n < 1048576 ? Math.max(1, Math.round(n / 1024)) + ' KB' : (n / 1048576).toFixed(1) + ' MB'; }
     function render(rel) {
       var date = (rel.published_at || '').slice(0, 10);
-      var html = '<div class="dl-ver"><b>最新版本 ' + esc(rel.tag_name || '') + '</b>' +
-        (date ? '<span class="dl-tag">' + esc(date) + ' 发布</span>' : '') +
+      var lang = (document.documentElement.lang || 'zh').slice(0, 2);
+      var L = { zh: ['最新版本 ', ' 发布', 'Release 页与更新日志', '文件', '大小'],
+                en: ['Latest release ', '', 'Release page & changelog', 'File', 'Size'],
+                ru: ['Последний релиз ', '', 'Страница релиза и журнал изменений', 'Файл', 'Размер'] }[lang] ||
+              ['Latest release ', '', 'Release page & changelog', 'File', 'Size'];
+      var html = '<div class="dl-ver"><b>' + L[0] + esc(rel.tag_name || '') + '</b>' +
+        (date ? '<span class="dl-tag">' + esc(date) + L[1] + '</span>' : '') +
         '<a href="' + esc(rel.html_url || 'https://github.com/concord-net/concord/releases') + '">Release 页与更新日志</a></div>';
-      html += '<table class="dl-table"><tr><th>文件</th><th>大小</th></tr>';
+      html += '<table class="dl-table"><tr><th>' + L[3] + '</th><th>' + L[4] + '</th></tr>';
       (rel.assets || []).forEach(function (a) {
         html += '<tr><td><a href="' + esc(a.browser_download_url) + '">' + esc(a.name) +
           '</a></td><td class="dl-muted">' + mb(a.size) + '</td></tr>';

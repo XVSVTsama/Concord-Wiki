@@ -59,8 +59,145 @@ extra:
     - icon: material/file-document
       name: XVSVTsama/Concord-Wiki（本站仓库）
       link: https://github.com/XVSVTsama/Concord-Wiki
+    - icon: fontawesome/brands/telegram
+      name: FlClash 社区频道（Telegram）
+      link: https://t.me/FlClash
+    - icon: fontawesome/brands/telegram
+      name: FlClash 社区群组（Telegram）
+      link: https://t.me/+G-veVtwBOl4wODc1
 
 plugins:
+  # 三语：简体中文为默认（根路径），英文 /en/，俄文 /ru/，suffix 文件模式
+  - i18n:
+      docs_structure: suffix
+      fallback_to_default: true
+      reconfigure_material: true
+      reconfigure_search: true
+      languages:
+        - locale: zh
+          name: 简体中文
+          default: true
+          build: true
+        - locale: en
+          name: English
+          build: true
+          site_name: Concord Unofficial Documentation
+          copyright: 'Third-party unofficial documentation, not affiliated with the concord-net/concord project · Configuration documentation rewritten from <a href="https://github.com/MetaCubeX/Meta-Docs">MetaCubeX/Meta-Docs</a>, rights reserved to its original authors · Homepage adapted from <a href="https://github.com/concord-net/concord">concord-net/concord</a> under <a href="https://github.com/XVSVTsama/Concord-Wiki/blob/main/LICENSE">GPL-3.0-or-later</a> · Original and rewritten contributions &copy; 2026 Concord-Wiki contributors, under GPL-3.0-or-later'
+          extra:
+            generator: false
+            social:
+              - icon: fontawesome/brands/github
+                name: concord-net/concord (official repository)
+                link: https://github.com/concord-net/concord
+              - icon: material/file-document
+                name: XVSVTsama/Concord-Wiki (this site repository)
+                link: https://github.com/XVSVTsama/Concord-Wiki
+              - icon: fontawesome/brands/telegram
+                name: FlClash community channel (Telegram)
+                link: https://t.me/FlClash
+              - icon: fontawesome/brands/telegram
+                name: FlClash community group (Telegram)
+                link: https://t.me/+G-veVtwBOl4wODc1
+          nav_translations:
+            简介: Introduction
+            入门: Getting Started
+            安装: Installation
+            运行与服务: Running & Services
+            客户端与面板: Clients & Dashboards
+            常见问题: FAQ
+            手册: Handbook
+            配置语法: Configuration Syntax
+            完整示例: Complete Example
+            配置: Configuration
+            全局配置: General Settings
+            DNS配置: DNS Settings
+            DNS类型: DNS Types
+            解析流程: Resolution Flow
+            域名嗅探: Domain Sniffing
+            入站: Inbound
+            入站配置: Inbound Settings
+            代理端口: Proxy Ports
+            通用字段: Common Fields
+            出站代理: Outbound Proxies
+            TLS配置: TLS Settings
+            传输层配置: Transport Settings
+            内置代理策略: Built-in Policies
+            代理集合: Proxy Providers
+            代理集合配置: Proxy Provider Settings
+            代理集合内容: Proxy Provider Content
+            代理组: Proxy Groups
+            代理组配置: Proxy Group Settings
+            内置代理组: Built-in Proxy Groups
+            手动选择: Manual Selection
+            自动选择: Automatic Selection
+            自动回退: Fallback
+            负载均衡: Load Balancing
+            路由规则: Routing Rules
+            规则集合: Rule Providers
+            规则集合内容: Rule Provider Content
+            子规则: Sub-rules
+            流量隧道: Tunnels
+            实验性配置: Experimental Settings
+        - locale: ru
+          name: Русский
+          build: true
+          site_name: Неофициальная документация Concord
+          copyright: 'Сторонняя неофициальная документация, не связанная с проектом concord-net/concord · Документация конфигурации переработана из <a href="https://github.com/MetaCubeX/Meta-Docs">MetaCubeX/Meta-Docs</a>, права принадлежат её авторам · Главная страница адаптирована из <a href="https://github.com/concord-net/concord">concord-net/concord</a> по лицензии <a href="https://github.com/XVSVTsama/Concord-Wiki/blob/main/LICENSE">GPL-3.0-or-later</a> · Оригинальные и переработанные материалы &copy; 2026 Concord-Wiki contributors, по лицензии GPL-3.0-or-later'
+          extra:
+            generator: false
+            social:
+              - icon: fontawesome/brands/github
+                name: concord-net/concord (официальный репозиторий)
+                link: https://github.com/concord-net/concord
+              - icon: material/file-document
+                name: XVSVTsama/Concord-Wiki (репозиторий этого сайта)
+                link: https://github.com/XVSVTsama/Concord-Wiki
+              - icon: fontawesome/brands/telegram
+                name: Канал сообщества FlClash (Telegram)
+                link: https://t.me/FlClash
+              - icon: fontawesome/brands/telegram
+                name: Группа сообщества FlClash (Telegram)
+                link: https://t.me/+G-veVtwBOl4wODc1
+          nav_translations:
+            简介: Введение
+            入门: Начало работы
+            安装: Установка
+            运行与服务: Запуск и службы
+            客户端与面板: Клиенты и панели
+            常见问题: Частые вопросы
+            手册: Руководство
+            配置语法: Синтаксис конфигурации
+            完整示例: Полный пример
+            配置: Конфигурация
+            全局配置: Общие настройки
+            DNS配置: Настройки DNS
+            DNS类型: Типы DNS
+            解析流程: Процесс разрешения
+            域名嗅探: Сниффинг доменов
+            入站: Входящие
+            入站配置: Настройки входящих
+            代理端口: Прокси-порты
+            通用字段: Общие поля
+            出站代理: Исходящие прокси
+            TLS配置: Настройки TLS
+            传输层配置: Настройки транспорта
+            内置代理策略: Встроенные политики
+            代理集合: Провайдеры прокси
+            代理集合配置: Настройки провайдера прокси
+            代理集合内容: Содержимое провайдера прокси
+            代理组: Группы прокси
+            代理组配置: Настройки группы прокси
+            内置代理组: Встроенные группы прокси
+            手动选择: Ручной выбор
+            自动选择: Автоматический выбор
+            自动回退: Автоматический откат
+            负载均衡: Балансировка нагрузки
+            路由规则: Правила маршрутизации
+            规则集合: Провайдеры правил
+            规则集合内容: Содержимое провайдера правил
+            子规则: Подправила
+            流量隧道: Туннели
+            实验性配置: Экспериментальные настройки
   # 中文分词搜索（依赖 jieba）
   - search:
       lang: zh
