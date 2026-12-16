@@ -34,6 +34,14 @@ description: "Обзор конфигурации Concord: поля верхне
 
     Вышестоящие (upstream) серверы, fake-ip, hosts
 
+- :material-shield-lock: &nbsp; __[MITM][mitm]__ <span class="concord-new-badge">✦ Новое в Concord</span>
+
+    Перехват HTTPS, перезапись, скрипты и модули
+
+- :material-lan: &nbsp; __[Mesh][mesh]__ <span class="concord-new-badge">✦ Архитектура Concord</span>
+
+    Подключение к tailnet и перехват маршрутизации
+
 </div>
 
 ## Минимальный пример
@@ -104,3 +112,5 @@ rules:
 [proxie]: ./proxies/index.md
 [rule]: ./rules/index.md
 [dns]: ./dns/index.md
+[mitm]: ./mitm/index.md
+[mesh]: ./mesh/index.md

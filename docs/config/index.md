@@ -34,6 +34,14 @@ description: "Concord 配置总览：Clash profile 格式的顶层字段、最�
 
     上游、fake-ip、hosts
 
+- :material-shield-lock: &nbsp; __[MITM][mitm]__ <span class="concord-new-badge">✦ Concord 新增</span>
+
+    HTTPS 拦截、重写、脚本与模块
+
+- :material-lan: &nbsp; __[Mesh][mesh]__ <span class="concord-new-badge">✦ Concord 架构</span>
+
+    加入 tailnet 组网并接管路由
+
 </div>
 
 ## 最小示例
@@ -104,3 +112,5 @@ rules:
 [proxie]: ./proxies/index.md
 [rule]: ./rules/index.md
 [dns]: ./dns/index.md
+[mitm]: ./mitm/index.md
+[mesh]: ./mesh/index.md

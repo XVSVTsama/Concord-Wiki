@@ -34,6 +34,14 @@ Top-level fields consist of global scalars and configuration sections. Global sc
 
     Upstreams, fake-ip, hosts
 
+- :material-shield-lock: &nbsp; __[MITM][mitm]__ <span class="concord-new-badge">✦ New in Concord</span>
+
+    HTTPS interception, rewrites, scripts and modules
+
+- :material-lan: &nbsp; __[Mesh][mesh]__ <span class="concord-new-badge">✦ Concord Architecture</span>
+
+    Join a tailnet and take over routing
+
 </div>
 
 ## Minimal example
@@ -104,3 +112,5 @@ Nodes that cannot be built are set aside and listed in the JSON warnings in the 
 [proxie]: ./proxies/index.md
 [rule]: ./rules/index.md
 [dns]: ./dns/index.md
+[mitm]: ./mitm/index.md
+[mesh]: ./mesh/index.md
