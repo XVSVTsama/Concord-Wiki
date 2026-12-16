@@ -76,7 +76,7 @@ proxy-providers:
 
 `type: file` 时必须，文件路径。`type: http` 时可选，为下载内容的缓存路径，不填写时使用主目录下 `proxies/<url 的 MD5>`。
 
-路径须在主目录（启动参数 `-d` 指定）之内，不能经过符号链接。
+路径须在主目录之内，不能经过符号链接。
 
 ## interval
 

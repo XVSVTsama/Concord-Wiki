@@ -76,7 +76,7 @@ Required when `type: http`. The download URL.
 
 Required when `type: file`: the file path. Optional when `type: http`: the cache path for the downloaded content; when omitted, `proxies/<MD5 of the URL>` under the home directory is used.
 
-The path must be inside the home directory (specified by the `-d` startup flag) and must not pass through a symbolic link.
+The path must be inside the home directory and must not pass through a symbolic link.
 
 ## interval
 

@@ -36,7 +36,7 @@ Required for the `http` type; the provider content is downloaded from this URL.
 
 ## path
 
-The file path. It must be inside the home directory (configured by the `-d` startup flag); paths pointing outside the home directory or passing through a symbolic link are rejected.
+The file path. It must be inside the home directory; paths pointing outside the home directory or passing through a symbolic link are rejected.
 
 Required for the `file` type; the content is read from this file and reloaded automatically when the file changes.
 

@@ -148,7 +148,7 @@ proxies:
 
 ## data-ciphers-fallback
 
-协商失败时的回退 cipher（对应 `--data-ciphers-fallback`）。
+协商失败时的回退 cipher。
 
 ## auth
 

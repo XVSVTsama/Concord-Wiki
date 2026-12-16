@@ -21,7 +21,7 @@ WebSocket connections can also put the secret in the `token` query parameter.
 
 CORS is supported; see `external-controller-cors`.
 
-When running standalone (`concord run`), both are read from the configuration.
+When running standalone, both are read from the configuration.
 
 When embedded in a host, they are set by the host, the values in the configuration are ignored, and this is noted in the load report as `info`.
 

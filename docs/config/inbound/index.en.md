@@ -7,7 +7,7 @@ description: "Concord inbound settings: how proxy ports, TUN and listener protoc
 Concord receives traffic through proxy ports, TUN and Listeners. Whether an inbound is reachable from the public internet depends on the listen address, system routing and firewall configuration.
 
 `listeners`, `tunnels` and the shortcuts below are started and stopped by the host.
-When run standalone with `concord run`, they open at startup.
+When run standalone, they open at startup.
 
 On Android, privileged ports 1–1023 in the configuration are skipped.
 

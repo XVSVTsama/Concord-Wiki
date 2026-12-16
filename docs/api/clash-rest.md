@@ -21,7 +21,7 @@ WebSocket 连接也可把 secret 放在查询参数 `token` 中。
 
 支持 CORS，见 `external-controller-cors`。
 
-独立运行（`concord run`）时两者从配置读取。
+独立运行时两者从配置读取。
 
 嵌入宿主时由宿主设置，配置中的值被忽略，并在加载报告中以 `info` 指出。
 

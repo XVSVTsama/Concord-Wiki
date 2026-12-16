@@ -7,7 +7,7 @@ description: "Concord 入站配置：代理端口、TUN 与 listeners 协议服�
 Concord 通过代理端口、TUN 和 Listeners 接收流量。入站是否能从公网访问取决于监听地址、系统路由和防火墙配置。
 
 `listeners`、`tunnels` 和下文的快捷入口由宿主启动和停止。
-使用 `concord run` 独立运行时，启动时即打开。
+独立运行时，启动时即打开。
 
 Android 上，配置中的 1–1023 特权端口会被跳过。
 

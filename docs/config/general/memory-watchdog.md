@@ -30,6 +30,6 @@ memory-report-only: false
 
 ### 优先级
 
-优先级：宿主通过 RPC `config.apply`/`config.patch` 的 `options` 显式设置 > `concord run` 命令行参数 > 配置文件。
+优先级：宿主通过 RPC `config.apply`/`config.patch` 的 `options` 显式设置 > 配置文件。
 
-命令行参数为 `--memory-watchdog`、`--memory-limit`、`--memory-safety-margin`、`--memory-report-only`。SIGHUP 与控制 API 的 `PUT /configs` 重载配置文件时，宿主与命令行覆盖保持不变。
+SIGHUP 与控制 API 的 `PUT /configs` 重载配置文件时，宿主覆盖保持不变。

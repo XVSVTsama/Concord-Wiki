@@ -8,11 +8,6 @@ An annotated configuration covering the full field catalogue: every section — 
 
 Usage: copy the whole block and save it as `config.yaml`, replace placeholder values such as `example.com` and `127.0.0.1` with your own, delete whole sections you do not need, and pick one of each pair of mutually exclusive fields as the comments indicate. The parts enabled by default are self-consistent; MITM and Mesh are given in full but disabled by default.
 
-```sh
-concord -t -c config.yaml
-concord run -c config.yaml
-```
-
 ```yaml
 # ===== Top level: ports and inbounds =====
 mixed-port: 7890        # HTTP and SOCKS mixed inbound port, default 0 (disabled)

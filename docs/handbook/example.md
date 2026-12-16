@@ -8,11 +8,6 @@ description: "Concord 完整配置示例：全部配置段与字段的带注释�
 
 用法：整段复制保存为 `config.yaml`，把 `example.com`、`127.0.0.1` 等占位值换成自己的，不需要的段整段删除，互斥字段按注释二选一。默认启用部分自洽；MITM 与 Mesh 完整给出但默认关闭。
 
-```sh
-concord -t -c config.yaml
-concord run -c config.yaml
-```
-
 ```yaml
 # ===== 顶层：端口与入站 =====
 mixed-port: 7890        # HTTP 与 SOCKS 混合入站端口，默认 0（关闭）

@@ -30,6 +30,6 @@ memory-report-only: false
 
 ### Приоритет
 
-Приоритет: значения, явно заданные хостом через `options` RPC `config.apply`/`config.patch` > аргументы командной строки `concord run` > файл конфигурации.
+Приоритет: значения, явно заданные хостом через `options` RPC `config.apply`/`config.patch` > файл конфигурации.
 
-Аргументы командной строки: `--memory-watchdog`, `--memory-limit`, `--memory-safety-margin` и `--memory-report-only`. При перезагрузке файла конфигурации через SIGHUP или `PUT /configs` управляющего API переопределения хоста и командной строки сохраняются.
+При перезагрузке файла конфигурации через SIGHUP или `PUT /configs` управляющего API переопределения хоста сохраняются.

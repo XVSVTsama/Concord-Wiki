@@ -148,7 +148,7 @@ Data channel cipher negotiation list: an array of strings, or a colon-separated 
 
 ## data-ciphers-fallback
 
-Fallback cipher when negotiation fails (corresponding to `--data-ciphers-fallback`).
+Fallback cipher when negotiation fails.
 
 ## auth
 

@@ -106,7 +106,6 @@ plugins:
             简介: Introduction
             手册: Handbook
             完整示例: Complete Example
-            命令行: Command Line
             旧式行: Legacy Lines
             $request 与 $response: $request and $response
             全局对象: Global Objects
@@ -220,7 +219,6 @@ plugins:
             简介: Введение
             手册: Руководство
             完整示例: Полный пример
-            命令行: Командная строка
             旧式行: Устаревшие строки
             $request 与 $response: $request и $response
             全局对象: Глобальные объекты
@@ -526,4 +524,3 @@ nav:
     - API: api/index.md
     - JSON-RPC 2.0 API: api/json-rpc.md
     - Clash REST API: api/clash-rest.md
-    - 命令行: api/cli.md

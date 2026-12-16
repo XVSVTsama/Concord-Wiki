@@ -30,6 +30,6 @@ With `memory-report-only: true`, memory pressure is still published and lossless
 
 ### Priority
 
-Priority: values explicitly set by the host through the `options` of RPC `config.apply`/`config.patch` > `concord run` command-line arguments > the configuration file.
+Priority: values explicitly set by the host through the `options` of RPC `config.apply`/`config.patch` > the configuration file.
 
-The command-line arguments are `--memory-watchdog`, `--memory-limit`, `--memory-safety-margin`, and `--memory-report-only`. When the configuration file is reloaded via SIGHUP or the control API's `PUT /configs`, host and command-line overrides remain unchanged.
+When the configuration file is reloaded via SIGHUP or the control API's `PUT /configs`, host overrides remain unchanged.

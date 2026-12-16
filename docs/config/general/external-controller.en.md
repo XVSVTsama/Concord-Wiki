@@ -4,7 +4,7 @@
 
 The external controller can control the Concord kernel through a RESTful API; see [API](../../api/clash-rest.md) for the interface.
 
-When running standalone (`concord run`), the fields in this section are read from the configuration file. Applications embedding Concord set these values themselves.
+When running standalone, the fields in this section are read from the configuration file. Applications embedding Concord set these values themselves.
 
 API listening address. Default empty (not listening).
 

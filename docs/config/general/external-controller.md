@@ -4,7 +4,7 @@
 
 外部控制器，可以使用 RESTful API 来控制 Concord 内核，接口见 [API](../../api/clash-rest.md)。
 
-独立运行（`concord run`）时，从配置文件读取本节字段。嵌入 Concord 的应用自行设置这些值。
+独立运行时，从配置文件读取本节字段。嵌入 Concord 的应用自行设置这些值。
 
 API 监听地址，默认空（不监听）。
 
