@@ -10,14 +10,6 @@ generic then script("<路径>"[, <参数>]) [with <选项…>]
 network-changed then script("<路径>"[, <参数>]) [with <选项…>]
 ```
 
-| 触发 | 说明 |
-|---|---|
-| `request if <条件>` | 请求命中条件时运行 |
-| `response if <条件>` | 响应命中条件时运行 |
-| `cron "<表达式>"` | 按 cron 表达式定时运行 |
-| `generic` | 通用脚本，由界面手动运行 |
-| `network-changed` | 网络变化时运行 |
-
 条件写法同[复写新版语法](rewrite-new.md#condition)。
 
 ### <span class="concord-new-title">request</span> {#request}
@@ -51,7 +43,8 @@ cron "0 9 * * *" then script("daily.js")
 
 `cron "<表达式>"` 按 cron 表达式定时运行脚本，
 表达式是双引号串或反引号串。表达式也可由字符串参数
-给出，如 `cron ${schedule} then script("daily.js")`。
+给出，如 `cron ${schedule} then
+script("daily.js")`。
 这类脚本是任务脚本，`timeout` 缺省为 300 秒。
 
 ### <span class="concord-new-title">generic</span> {#generic}
@@ -73,25 +66,36 @@ network-changed then script("on-network.js")
 `network-changed` 在网络变化时运行脚本。这类脚本是
 任务脚本，`timeout` 缺省为 300 秒。
 
-`script(…)` 的第一个参数是脚本路径，第二个参数是传给
-脚本的参数：
+### <span class="concord-new-title">script</span> {#script}
 
-- 路径是固定字符串，双引号串或反引号串，内容按字面值使用。
-- 参数写字符串，或 `{${名}, ${名}}`，已声明参数按名对应、类型保留；
-  无值的参数为 `null`。省略参数时脚本没有参数。
+```text
+cron "0 9 * * *" then script("daily.js", {${host}, ${enabled}})
+```
+
+`script(…)` 写脚本路径与参数，位于触发之后、`with` 选项之前。
+
+### <span class="concord-new-title">"daily.js"</span> {#script-path}
+
+```text
+cron "0 9 * * *" then script("daily.js")
+```
+
+`script(…)`
+的第一个参数是脚本路径。路径是固定字符串，双引号串或反引号串，内容按字面值使用。
+
+### <span class="concord-new-title">{${host}, ${enabled}}</span> {#script-argument}
+
+```text
+cron "0 9 * * *" then script("daily.js", {${host}, ${enabled}})
+generic then script("tool.js", "arg")
+```
+
+`script(…)` 的第二个参数是传给脚本的参数。参数写字符串，或
+`{${名}, ${名}}`，已声明参数按名对应、类型保留；无值的参数为
+`null`。省略参数时脚本没有参数。
 
 `with` 之后是逗号分隔的选项，每项写 `选项=值`，
-同一选项在一行中写一次：
-
-| 选项 | 取值 | 缺省 |
-|---|---|---|
-| `enable` | `true`/`false` 或开关参数 `${名}` | `true` |
-| `debug` | `true`/`false` 或开关参数 | `false` |
-| `tag` | 固定字符串 | 脚本文件名 |
-| `img_url` | 固定字符串 | 无 |
-| `timeout` | 正数秒，或数字/数字字符串参数 | HTTP 脚本 20，任务脚本 300 |
-| `requires_body` | `true`/`false` | `false` |
-| `binary_body_mode` | `true`/`false` | `false` |
+同一选项在一行中写一次。
 
 ### <span class="concord-new-title">enable</span> {#enable}
 
@@ -158,10 +162,12 @@ response if ${url} ~= /api/ then script("clean.js") with requires_body=true
 response if ${url} ~= /api/ then script("clean.js") with requires_body=true, binary_body_mode=true
 ```
 
-`binary_body_mode` 取 `true`/`false`，缺省 `false`，
+`binary_body_mode` 取
+`true`/`false`，缺省 `false`，
 用于 HTTP 脚本。`true` 表示正文按二进制传递；
 与 `requires_body` 同写时，正文以二进制形式交给脚本。
 
 旧式脚本行同[脚本](../../script.md)的 Loon 旧式行；
-其 `argument=[{名},{名}]` 或 `argument={名,名}` 中参数按名对应、
+其 `argument=[{名},{名}]` 或
+`argument={名,名}` 中参数按名对应、
 类型保留，无值的参数为 `null`。

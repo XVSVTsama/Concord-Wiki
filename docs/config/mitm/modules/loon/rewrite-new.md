@@ -13,32 +13,44 @@ response if <条件> then <动作>[ | <动作>…]
 
 ## <span class="concord-new-field">条件</span> {#condition}
 
-单个测试写 `${变量} == <值>`（相等）或 `${变量} ~= /<正则>/[ims]`（正则命中），
+单个测试写 `${变量} == <值>`（相等）或 `${变量} ~=
+/<正则>/[ims]`（正则命中），
 以 `&&`、`\|\|` 与括号组合；`&&` 先于 `\|\|` 组合。
-
-| 变量 | `==` 的值 | `~=` 的值 | 说明 |
-|---|---|---|---|
-| `${url}` | 字符串（整串相等） | 正则 | 请求 URL |
-| `${request.method}` | 字符串 | 正则 | 请求方法 |
-| `${response.status}` | 数字 | 正则 | 响应状态码，只用于 `response` 行 |
-| `${request.header['<名>']}` | 字符串或 `null` | 正则 | 请求头；`== null` 表示该头不存在 |
-| `${response.header['<名>']}` | 字符串或 `null` | 正则 | 响应头，只用于 `response` 行；`== null` 同上 |
-| `${参数名}` | 同类型的值 | 正则（参数为字符串） | 已声明参数 |
 
 ```text
 request if ${request.method} == "POST" && ${url} ~= /^https:\/\/api\.example\.com\// then request.header.set("X-Env", "prod")
 response if ${response.status} == 200 && ${response.header['Content-Type']} ~= /^application\/json/ then response.json.delete("data.ads")
 ```
 
-第一行的条件为请求方法 `POST` 与 URL 命中，动作为设置请求头 `X-Env`；
-第二行的条件为状态码 200 与响应头 `Content-Type` 命中 JSON 正则，
+第一行的条件为请求方法 `POST` 与 URL 命中，动作为设置请求头
+`X-Env`；
+第二行的条件为状态码 200 与响应头 `Content-Type`
+命中 JSON 正则，
 动作为删除 `data.ads`。
 
-- `~=` 的正则也可由字符串参数给出：`${url} ~= ${pattern}`。
-  正则标志为 `i`、`m`、`s`，写在正则之后。
-- `request` 行的条件对象不含响应状态与响应头。
-- `\|\|` 与括号组内，URL 测试与头部测试分开，请求头测试与响应头
-  测试分开；顶层 `&&` 可连接不同对象。
+### <span class="concord-new-title">==</span> {#equals}
+
+```text
+request if ${request.method} == "POST" then request.header.set("X-Env", "prod")
+```
+
+单个测试写 `${变量} == <值>`，变量与值相等时成立。
+
+### <span class="concord-new-title">~=</span> {#regex-match}
+
+```text
+request if ${url} ~= /^https:\/\/api\.example\.com\// then reject(403)
+request if ${url} ~= ${pattern} then reject(403)
+```
+
+单个测试写 `${变量} ~=
+/<正则>/[ims]`，正则命中时成立。正则标志为
+`i`、`m`、`s`，写在正则之后；正则也可由字符串参数给出，如
+`${url} ~= ${pattern}`。
+
+`request` 行的条件对象不含响应状态与响应头。`\|\|`
+与括号组内，URL 测试与头部测试分开，请求头测试与响应头测试分开；顶层
+`&&` 可连接不同对象。
 
 ### <span class="concord-new-title">${url}</span> {#url}
 
@@ -71,7 +83,7 @@ response if ${response.status} == 200 && ${url} ~= /api/ then response.json.dele
 行。`==` 的值是数字，如 `200`；`~=` 的值是正则，
 对状态码的数字文本判定。
 
-### <span class="concord-new-title">${request.header['<名>']}</span> {#request-header}
+### <span class="concord-new-title">${request.header['X-Env']}</span> {#request-header}
 
 ```text
 request if ${request.header['X-Env']} == null && ${url} ~= /api/ then request.header.set("X-Env", "prod")
@@ -82,17 +94,18 @@ request if ${request.header['X-Env']} == null && ${url} ~= /api/ then request.he
 该头不存在。`~=` 的值是正则，对头部值判定，
 正则中的 `^`、`$` 是头部值的首尾。
 
-### <span class="concord-new-title">${response.header['<名>']}</span> {#response-header}
+### <span class="concord-new-title">${response.header['Content-Type']}</span> {#response-header}
 
 ```text
 response if ${response.header['Content-Type']} ~= /^application\/json/ && ${url} ~= /api/ then response.json.delete("data.ads")
 ```
 
-`${response.header['<名>']}` 是名为 `<名>` 的响应头的值，
+`${response.header['<名>']}` 是名为
+`<名>` 的响应头的值，
 只用于 `response` 行。`==`、`== null` 与 `~=` 的含义
 同请求头。
 
-### <span class="concord-new-title">${参数名}</span> {#argument-name}
+### <span class="concord-new-title">${enabled}</span> {#argument-name}
 
 ```text
 response if ${enabled} == true && ${url} ~= /api/ then response.json.delete("data.ads")
@@ -114,16 +127,30 @@ request if ${url} ~= /^https:\/\/old\.example\.com(\/.*)$/ as m then url.replace
 
 `${m.1}` 是正则第一个捕获组，即旧 URL 的路径部分。
 
-- `${<名>.<组号>}` 用于 `url.replace` / `redirect` 的目标串。
-- 组号从 0 起：`0` 是整个命中，`1` 起是正则的捕获组；
-  `(?:…)` 没有组号，命名组有组号。
-- 捕获写在单个 URL 正则测试之后。
-- 捕获名不同于参数名，各个捕获名互不相同。
+### <span class="concord-new-title">as m</span> {#as-capture}
+
+```text
+request if ${url} ~= /^https:\/\/old\.example\.com(\/.*)$/ as m then url.replace("https://new.example.com${m.1}")
+```
+
+捕获写在单个 URL 正则测试之后。捕获名不同于参数名，各个捕获名互不相同。
+
+### <span class="concord-new-title">${m.1}</span> {#capture-group}
+
+```text
+request if ${url} ~= /^https:\/\/old\.example\.com(\/.*)$/ as m then url.replace("https://new.example.com${m.1}")
+```
+
+`${<名>.<组号>}` 用于 `url.replace` /
+`redirect` 的目标串。组号从 0 起：`0`
+是整个命中，`1` 起是正则的捕获组；`(?:…)`
+没有组号，命名组有组号。
 
 ## <span class="concord-new-field">动作</span> {#new-actions}
 
 动作以 `|` 连接，按书写顺序依次执行。`request.…`
-动作用于 `request` 行，`response.…` 用于 `response` 行。
+动作用于 `request` 行，`response.…` 用于
+`response` 行。
 头部、JSON、正文替换动作的参数可写等长数组，一次写多组；
 每个参数均为数组，长度相同且非空，各组按数组顺序对应：
 
@@ -136,6 +163,11 @@ JSON 动作的值可写字符串、数字、`true`/`false`/`null`，
 反引号串的内容是字面字符串。
 键路径点分写，`[n]` 是数组项，可带 `$` 前缀，
 如 `data.ads[0]`、`$.data.ads`。
+
+```text
+response if ${url} ~= /api/ then response.json.add("data.ads[0]", true)
+response if ${url} ~= /api/ then response.json.add("$.data.level", 3)
+```
 
 ### <span class="concord-new-title">url.replace</span> {#url-replace}
 
@@ -246,7 +278,8 @@ response if ${url} ~= /api/ then response.header.del("Server")
 response if ${url} ~= /api/ then response.header.replace("Server", /nginx/, "concord")
 ```
 
-`request.header.replace("<名>", /<正则>/, "<替换>")`
+`request.header.replace("<名>",
+/<正则>/, "<替换>")`
 对请求头的值做正则替换，`response.header.replace`
 对响应头同理。替换串中的 `$1` 等是该正则的捕获组。
 参数可写等长数组一次写多组。
@@ -320,9 +353,11 @@ response if ${url} ~= /api/ then response.json.jq_file("clean.jq")
 response if ${url} ~= /api\/config/ then response.body.mock("json", "{\"ads\":false}", 200)
 ```
 
-`request.body.mock("<内容类型>", "<数据>"[, true|false])`
+`request.body.mock("<内容类型>",
+"<数据>"[, true|false])`
 以数据代替请求体发往上游；
-`response.body.mock("<内容类型>", "<数据>"[, <状态码>[, true|false]])`
+`response.body.mock("<内容类型>",
+"<数据>"[, <状态码>[, true|false]])`
 直接以数据应答。内容类型同旧式 `data-type` 的可选值。
 响应 mock 的状态码缺省 200，取 200–599；请求 mock
 不带状态码。最后的布尔是 base64 标记，`true` 时数据
@@ -344,14 +379,25 @@ response if ${url} ~= /api\/config/ then response.body.mock_file("json", "config
 
 ## <span class="concord-new-field">字符串</span> {#strings}
 
-| 写法 | 说明 |
-|---|---|
-| `"<文本>"` | `${参数名}` 对应参数值；`\n`、`\r`、`\t` 是转义写法，其他 `\x` 表示 `x`；`\${` 表示字面 `${` |
-| `` `<文本>` `` | 内容按字面值使用，`${}` 不是参数引用；两个反引号表示一个反引号 |
+### <span class="concord-new-title">"${host}\n"</span> {#double-quoted-string}
 
-双引号串中，`${参数名}` 所在位置是参数值的文本，
-数字与布尔参数也是其文本写法；`\${` 是字面 `${`，
-不作参数引用。反引号串的内容按字面值使用，
-`${}` 不是参数引用，两个反引号表示一个反引号。
-脚本路径与 `tag`、`img_url` 的值是固定字符串，
-双引号串中不含参数引用时与反引号串相同。
+```text
+response if ${url} ~= /api/ then response.header.set("X-Host", "${host}\n")
+```
+
+双引号串中，`${参数名}`
+所在位置是参数值的文本，数字与布尔参数也是其文本写法；`\${` 是字面
+`${`，不作参数引用。`\n`、`\r`、`\t` 是转义写法，其他
+`\x` 表示 `x`。
+
+### <span class="concord-new-title">`${host}`</span> {#backtick-string}
+
+```text
+response if ${url} ~= /api/ then response.header.set("X-Host", `${host}`)
+```
+
+反引号串的内容按字面值使用，`${}`
+不是参数引用，两个反引号表示一个反引号。脚本路径与
+`tag`、`img_url`
+的值是固定字符串，双引号串中不含参数引用时与反引号串相同。
+

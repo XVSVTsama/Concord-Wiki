@@ -10,15 +10,6 @@ api.example.com = 1.2.3.4
 *.cdn.example.com = server:https://dns.example.com/dns-query
 ```
 
-Формы цели:
-
-| Форма цели | Примечание |
-|---|---|
-| `1.2.3.4`, `1.2.3.4, 5.6.7.8` | IP через запятую |
-| `alias.example.com` | Домен-псевдоним; можно смешивать с IP |
-| `server:<DNS-сервер>` | `nameserver-policy` этого домена; формы серверов как в `[General]` |
-| `script:<имя-скрипта>` | Разрешается этим скриптом `dns` |
-
 Цели IP, псевдонима и `script:` попадают в `hosts`
 конфигурации; цели `server:` — в `dns.nameserver-policy`.
 Внутри одного места назначения для одного домена в нескольких
@@ -27,7 +18,7 @@ api.example.com = 1.2.3.4
 Два места назначения хранят свои записи для домена и не
 перезаписывают друг друга.
 
-## <span class="concord-new-title">`домен = <IP>`</span> {#ip-target}
+## <span class="concord-new-title">`api.example.com = 1.2.3.4`</span> {#ip-target}
 
 ```text
 [Host]
@@ -41,7 +32,7 @@ api.example.com = 1.2.3.4, 5.6.7.8
 пишет цель IP или псевдонима, итоговая запись — цель поздней
 строки.
 
-## <span class="concord-new-title">`домен = <домен-псевдоним>`</span> {#alias-target}
+## <span class="concord-new-title">`api.example.com = alias.example.com`</span> {#alias-target}
 
 ```text
 [Host]
@@ -55,7 +46,7 @@ api.example.com = alias.example.com, 1.2.3.4
 одного домена в нескольких строках итоговая запись — запись
 поздней строки.
 
-## <span class="concord-new-title">`домен = server:<DNS-сервер>`</span> {#server}
+## <span class="concord-new-title">`api.example.com = server:223.5.5.5`</span> {#server}
 
 ```text
 [Host]
@@ -73,7 +64,7 @@ DNS-сервер в формах серверов
 псевдонима или `script:` для того же домена хранит отдельную
 запись в `hosts` и не перезаписывает эту.
 
-## <span class="concord-new-title">`домен = script:<имя-скрипта>`</span> {#script-target}
+## <span class="concord-new-title">`api.example.com = script:resolve`</span> {#script-target}
 
 ```text
 [Host]

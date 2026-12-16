@@ -9,51 +9,54 @@ case-insensitive, and values are comma-separated lists.
 [General]
 always-real-ip = %APPEND% *.example.com
 skip-proxy = %INSERT% localhost, *.local
-dns-server = 223.5.5.5, system
+DNS-SERVER = 223.5.5.5, system
 ```
-
-| Key (value type) | Notes |
-|---|---|
-| `force-http-engine-hosts` (host list) | Matched plaintext HTTP goes through the HTTP engine; TLS is not decrypted |
-| `dns-server` (DNS server list) | Plaintext DNS servers |
-| `encrypted-dns-server` (DNS server list) | Encrypted DNS servers |
-| `skip-proxy` (domain list) | Proxy bypass list |
-| `tun-excluded-routes` (CIDR list) | Routes kept out of the TUN |
-| `tun-included-routes` (CIDR list) | Routes put into the TUN |
-| `always-real-ip` (domain list) | Fake-ip filter list; matched domains return real IPs |
 
 Except for `force-http-engine-hosts` and
 `tun-included-routes`, the marker at the start of the value
 decides where the module list sits in the corresponding
-configuration list:
-
-| Marker | Position |
-|---|---|
-| `%INSERT%` | Before the corresponding configuration list |
-| `%APPEND%` | After the corresponding configuration list |
-| No marker | Replaces the corresponding configuration list |
+configuration list; with no marker, the module list
+replaces the configuration list (the `DNS-SERVER` line
+above).
 
 For a key written on multiple lines, a later `%INSERT%`
 line's entries go before earlier entries and a later
 `%APPEND%` line's entries go after them; with a later
 unmarked line, the final list is that line's entries and
-earlier entries no longer appear.
+earlier entries no longer appear:
 
-Each entry of `dns-server` and `encrypted-dns-server` has
-the same forms:
+```text
+[General]
+skip-proxy = %INSERT% a.example.com
+skip-proxy = %INSERT% b.example.com
+skip-proxy = %APPEND% c.example.com
+skip-proxy = %APPEND% d.example.com
+```
 
-| Form | Notes |
-|---|---|
-| `223.5.5.5`, `223.5.5.5:5353` | An IP, optionally with a port |
-| `[fd7a::1]`, `[fd7a::1]:5353` | IPv6 in square brackets, optionally with a port |
-| `system`, `syslib` | System DNS |
-| `udp://…`, `tcp://…`, `tls://…`, `https://…`, `http://…`, `quic://…`, `system://…`, `dhcp://…`, `rcode://…` | A URL with that scheme |
+## <span class="concord-new-title">%INSERT%</span> {#insert}
+
+```text
+[General]
+skip-proxy = %INSERT% localhost, *.local
+```
+
+The entries go before the corresponding configuration list.
+
+## <span class="concord-new-title">%APPEND%</span> {#append}
+
+```text
+[General]
+always-real-ip = %APPEND% *.example.com
+```
+
+The entries go after the corresponding configuration list.
 
 ## <span class="concord-new-title">force-http-engine-hosts</span> {#force-http-engine-hosts}
 
 ```text
 [General]
 force-http-engine-hosts = *.example.com, -ads.example.com
+force-http-engine-hosts = %APPEND% cdn?.example.com, api.example.com:8080
 ```
 
 A host list with the host syntax of the configuration's
@@ -73,9 +76,18 @@ in line order, and entries from multiple lines are all kept.
 dns-server = 223.5.5.5, system
 ```
 
-A DNS server list; each entry has the forms in the table at
-the head of this page. Given on its own, the entries land in
-the configuration's `dns.nameserver` by their marker:
+A DNS server list; each entry has one of these forms:
+
+```text
+[General]
+dns-server = 223.5.5.5, 223.5.5.5:5353, [fd7a::1], [fd7a::1]:5353, system, syslib, udp://…, tcp://…, tls://…, https://…, http://…, quic://…, system://…, dhcp://…, rcode://…
+```
+
+An IP may carry a port; IPv6 goes in square brackets and
+may carry a port; `system` and `syslib` are the system
+DNS; the rest are URLs with that scheme. Given on its own,
+the entries land in the configuration's `dns.nameserver`
+by their marker:
 `%INSERT%` before the configuration list, `%APPEND%` after
 it, and no marker replacing it. Omitting the key leaves both
 `dns.nameserver` and `dns.default-nameserver` unchanged.
@@ -140,6 +152,7 @@ configuration lists.
 ```text
 [General]
 tun-included-routes = 192.168.1.100/32
+tun-included-routes = %APPEND% 192.168.2.10
 ```
 
 A CIDR list; each entry is a CIDR or a single IP, a single

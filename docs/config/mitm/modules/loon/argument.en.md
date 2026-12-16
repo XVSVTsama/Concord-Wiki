@@ -14,12 +14,6 @@ the value.
 
 ## <span class="concord-new-field">Controls</span>
 
-| Control | Values | Default |
-|---|---|---|
-| `input` | Any text, or none | First value; empty if none |
-| `select` | At least one option | First option |
-| `switch` | Only `true` / `false` | First value; `false` if none |
-
 ### <span class="concord-new-title">input</span> {#input}
 
 ```text
@@ -58,13 +52,7 @@ is `false`. The argument value is boolean, pairing with
 
 ## <span class="concord-new-field">Named items</span>
 
-Named items follow the values:
-
-| Name | Values | Default | Meaning |
-|---|---|---|---|
-| `type` | `string` / `number` / `boolean` | By control | Declares the argument's type |
-| `tag` | Text, may contain commas | None | Label shown in the settings UI |
-| `desc` | Text, may contain commas | None | Description shown in the settings UI |
+Named items follow the values.
 
 ### <span class="concord-new-title">type</span> {#type}
 
@@ -110,28 +98,70 @@ named-item name.
 
 ## <span class="concord-new-field">Using argument values</span>
 
-| Form | Where | Meaning |
-|---|---|---|
-| `{name}`, `${name}` | Legacy lines, Surge section lines | This form corresponds to the argument's text value |
-| `{{{name}}}` | Same | As in Surge |
-| `${name}` in a condition or double-quoted string | New-style lines | The value has the declared type: `switch` is boolean, `type=number` is a number, the rest are strings |
-| `{${name}, ${name}}` | A new-style script's argument | Several arguments correspond by name, types preserved; [new-style scripts](script.md#script-new) |
-| `argument=[{name},{name}]`, `argument={name,name}` | Legacy script lines | Arguments correspond by name, types preserved |
+### <span class="concord-new-title">{host}</span> {#brace-name}
 
-In legacy lines and Surge section lines, `{name}`, `${name}`, and
-`{{{name}}}` stand for the argument's text value, numeric and
-boolean arguments in their text form as well; the substitution
-happens before the line is read in its own syntax, and the result is
-part of the line's text. In new-style lines, `${name}` in a
-condition is the value of the declared type and `${name}` in a
-double-quoted string is that value's text; backtick strings are not
-substituted. A new-style script's `{${name}, ${name}}` and a legacy
-script line's `argument=[{name},{name}]` or `argument={name,name}`
-both form an argument object: keys are argument names and values
-keep their declared types.
+```text
+^https://api\.example\.com/ header-add X-Host {host}
+```
+
+In legacy lines and Surge section lines, `{name}` stands for the
+argument's text value, numeric and boolean arguments in their text form
+as well; the substitution happens before the line is read in its own
+syntax, and the result is part of the line's text.
+
+### <span class="concord-new-title">${host}</span> {#dollar-brace-name}
+
+```text
+^https://api\.example\.com/ header-add X-Host ${host}
+response if ${enabled} == true then response.header.set("X-Host", "${host}")
+```
+
+In legacy lines and Surge section lines, `${name}` is the argument's
+text value, substituted before the line is read in its own syntax. In
+new-style lines, `${name}` in a condition is the value of the declared
+type (`switch` is boolean, `type=number` is a number, the rest are
+strings) and `${name}` in a double-quoted string is that value's text;
+backtick strings are not substituted.
+
+### <span class="concord-new-title">{{{host}}}</span> {#triple-brace-name}
+
+```text
+^https://api\.example\.com/ header-add X-Host {{{host}}}
+```
+
+`{{{name}}}` is as in Surge, used in legacy lines and Surge section
+lines, standing for the argument's text value.
+
+### <span class="concord-new-title">{${host}, ${enabled}}</span> {#script-argument-object}
+
+```text
+cron "0 9 * * *" then script("daily.js", {${host}, ${enabled}})
+```
+
+A new-style script's argument written `{${name}, ${name}}` forms an
+argument object: keys are argument names and values keep their declared
+types; see [new-style scripts](script.md#script-new).
+
+### <span class="concord-new-title">argument=[{host},{enabled}]</span> {#argument-list}
+
+```text
+argument=[{host},{enabled}]
+```
+
+A legacy script line's `argument=[{name},{name}]` forms an argument
+object: arguments correspond by name, types preserved.
+
+### <span class="concord-new-title">argument={host,enabled}</span> {#argument-set}
+
+```text
+argument={host,enabled}
+```
+
+A legacy script line's `argument={name,name}` forms an argument object:
+arguments correspond by name, types preserved.
 
 When an `input`/`select` has no default and no filled-in value, the
 argument has no value; in a script argument object it is `null`. The
 effective value of a valueless argument in the `enable` and `timeout`
-options is stated for the corresponding option under
-[new-style scripts](script.md#script-new).
+options is stated for the corresponding option under [new-style
+scripts](script.md#script-new).

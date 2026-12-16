@@ -17,15 +17,6 @@ A single test is `${variable} == <value>` (equal) or
 `${variable} ~= /<regex>/[ims]` (regex match), combined with `&&`,
 `\|\|`, and parentheses; `&&` groups before `\|\|`.
 
-| Variable | `==` value | `~=` value | Meaning |
-|---|---|---|---|
-| `${url}` | String (whole-string equality) | Regex | The request URL |
-| `${request.method}` | String | Regex | The request method |
-| `${response.status}` | Number | Regex | The response status code; `response` lines only |
-| `${request.header['<name>']}` | String or `null` | Regex | A request header; `== null` means the header does not exist |
-| `${response.header['<name>']}` | String or `null` | Regex | A response header; `response` lines only; `== null` as above |
-| `${argument-name}` | A value of the same type | Regex (the argument is a string) | A declared argument |
-
 ```text
 request if ${request.method} == "POST" && ${url} ~= /^https:\/\/api\.example\.com\// then request.header.set("X-Env", "prod")
 response if ${response.status} == 200 && ${response.header['Content-Type']} ~= /^application\/json/ then response.json.delete("data.ads")
@@ -36,14 +27,31 @@ and its action sets the request header `X-Env`; the second line's
 condition is status code 200 and a response `Content-Type` header
 matching the JSON regex, and its action deletes `data.ads`.
 
-- The regex of `~=` can also be given by a string argument:
-  `${url} ~= ${pattern}`. The regex flags are `i`, `m`, and `s`,
-  written after the regex.
-- The subjects of a `request` line's condition do not include the
-  response status or response headers.
-- Inside `\|\|` or a parenthesized group, URL tests and header tests are
-  separate, as are request-header and response-header tests; top-level
-  `&&` can join different subjects.
+### <span class="concord-new-title">==</span> {#equals}
+
+```text
+request if ${request.method} == "POST" then request.header.set("X-Env", "prod")
+```
+
+A single test is written `${variable} == <value>` and holds when the
+variable equals the value.
+
+### <span class="concord-new-title">~=</span> {#regex-match}
+
+```text
+request if ${url} ~= /^https:\/\/api\.example\.com\// then reject(403)
+request if ${url} ~= ${pattern} then reject(403)
+```
+
+A single test is written `${variable} ~= /<regex>/[ims]` and holds when
+the regex matches. The regex flags are `i`, `m`, and `s`, written after
+the regex; the regex can also be given by a string argument, as in
+`${url} ~= ${pattern}`.
+
+The subjects of a `request` line's condition do not include the response
+status or response headers. Inside `\|\|` or a parenthesized group, URL
+tests and header tests are separate, as are request-header and
+response-header tests; top-level `&&` can join different subjects.
 
 ### <span class="concord-new-title">${url}</span> {#url}
 
@@ -78,7 +86,7 @@ response if ${response.status} == 200 && ${url} ~= /api/ then response.json.dele
 lines only. The `==` value is a number such as `200`; the `~=`
 value is a regex judged against the status code's digit text.
 
-### <span class="concord-new-title">${request.header['<name>']}</span> {#request-header}
+### <span class="concord-new-title">${request.header['X-Env']}</span> {#request-header}
 
 ```text
 request if ${request.header['X-Env']} == null && ${url} ~= /api/ then request.header.set("X-Env", "prod")
@@ -90,7 +98,7 @@ whole-string equality; `== null` means the header does not exist.
 The `~=` value is a regex judged against the header value, where
 `^` and `$` in the regex are the start and end of the header value.
 
-### <span class="concord-new-title">${response.header['<name>']}</span> {#response-header}
+### <span class="concord-new-title">${response.header['Content-Type']}</span> {#response-header}
 
 ```text
 response if ${response.header['Content-Type']} ~= /^application\/json/ && ${url} ~= /api/ then response.json.delete("data.ads")
@@ -100,7 +108,7 @@ response if ${response.header['Content-Type']} ~= /^application\/json/ && ${url}
 named `<name>`, for `response` lines only. `==`, `== null`, and
 `~=` mean the same as for a request header.
 
-### <span class="concord-new-title">${argument-name}</span> {#argument-name}
+### <span class="concord-new-title">${enabled}</span> {#argument-name}
 
 ```text
 response if ${enabled} == true && ${url} ~= /api/ then response.json.delete("data.ads")
@@ -125,14 +133,26 @@ request if ${url} ~= /^https:\/\/old\.example\.com(\/.*)$/ as m then url.replace
 `${m.1}` is the regex's first capturing group: the path part of the old
 URL.
 
-- `${<name>.<group-number>}` is used in the target string of
-  `url.replace` / `redirect`.
-- Group numbers start at 0: `0` is the whole match, `1` onwards are the
-  regex's capturing groups; `(?:…)` has no group number and a named
-  group has one.
-- A capture is written after a single URL regex test.
-- A capture name differs from every argument name, and capture names
-  differ from each other.
+### <span class="concord-new-title">as m</span> {#as-capture}
+
+```text
+request if ${url} ~= /^https:\/\/old\.example\.com(\/.*)$/ as m then url.replace("https://new.example.com${m.1}")
+```
+
+A capture is written after a single URL regex test. A capture name
+differs from every argument name, and capture names differ from each
+other.
+
+### <span class="concord-new-title">${m.1}</span> {#capture-group}
+
+```text
+request if ${url} ~= /^https:\/\/old\.example\.com(\/.*)$/ as m then url.replace("https://new.example.com${m.1}")
+```
+
+`${<name>.<group-number>}` is used in the target string of `url.replace`
+/ `redirect`. Group numbers start at 0: `0` is the whole match, `1`
+onwards are the regex's capturing groups; `(?:…)` has no group number
+and a named group has one.
 
 ## <span class="concord-new-field">Actions</span> {#new-actions}
 
@@ -152,6 +172,11 @@ or an argument `${name}` (type preserved). A string is written as a
 double-quoted or backtick string, the backtick string's content being
 a literal string. Key paths are dot-separated, `[n]` is an array item,
 and a `$` prefix is allowed, as in `data.ads[0]` or `$.data.ads`.
+
+```text
+response if ${url} ~= /api/ then response.json.add("data.ads[0]", true)
+response if ${url} ~= /api/ then response.json.add("$.data.level", 3)
+```
 
 ### <span class="concord-new-title">url.replace</span> {#url-replace}
 
@@ -371,16 +396,26 @@ base64 marker `true`, the file contents are base64-encoded data.
 
 ## <span class="concord-new-field">Strings</span> {#strings}
 
-| Form | Meaning |
-|---|---|
-| `"<text>"` | `${argument-name}` corresponds to the argument value; `\n`, `\r`, `\t` are escape forms and any other `\x` stands for `x`; `\${` stands for a literal `${` |
-| `` `<text>` `` | The content is used literally and `${}` is not an argument reference; two backticks stand for one backtick |
+### <span class="concord-new-title">"${host}\n"</span> {#double-quoted-string}
+
+```text
+response if ${url} ~= /api/ then response.header.set("X-Host", "${host}\n")
+```
 
 In a double-quoted string, `${argument-name}` stands for the argument
-value's text, numeric and boolean arguments in their text form as
-well; `\${` is a literal `${`, not an argument reference. A backtick
-string's content is used literally, `${}` in it is not an argument
-reference, and two backticks stand for one backtick. A script path
-and the `tag` and `img_url` values are fixed strings; a double-quoted
-string without an argument reference in them is the same as a backtick
-string.
+value's text, numeric and boolean arguments in their text form as well;
+`\${` is a literal `${`, not an argument reference. `\n`, `\r`, and `\t`
+are escape forms; any other `\x` stands for `x`.
+
+### <span class="concord-new-title">`${host}`</span> {#backtick-string}
+
+```text
+response if ${url} ~= /api/ then response.header.set("X-Host", `${host}`)
+```
+
+A backtick string's content is used literally, `${}` in it is not an
+argument reference, and two backticks stand for one backtick. A script
+path and the `tag` and `img_url` values are fixed strings; a
+double-quoted string without an argument reference in them is the same
+as a backtick string.
+

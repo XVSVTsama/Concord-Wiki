@@ -5,17 +5,31 @@ alias has the same meaning as the key it points to. Values are
 comma-separated lists; an omitted key leaves the corresponding
 configuration list unchanged.
 
-| Alias | Same as |
-|---|---|
-| `doh-server`, `doh3-server`, `doq-server` | `encrypted-dns-server` |
-| `bypass-tun` | `tun-excluded-routes` |
-| `include-tun` | `tun-included-routes` |
-| `real-ip` | `always-real-ip` |
+### <span class="concord-new-title">%INSERT%</span> {#insert}
 
-A marker at the start of a list value decides where its entries sit
-in the corresponding configuration list: `%INSERT%` before it,
-`%APPEND%` after it; a list without a marker sits after the
-corresponding configuration list.
+```text
+real-ip = %INSERT% *.example.com
+```
+
+The marker sits at the start of the list value. `%INSERT%` entries sit
+before the corresponding configuration list.
+
+### <span class="concord-new-title">%APPEND%</span> {#append}
+
+```text
+real-ip = %APPEND% *.example.com
+```
+
+The marker sits at the start of the list value. `%APPEND%` entries sit
+after the corresponding configuration list.
+
+### <span class="concord-new-title">No marker</span> {#no-marker}
+
+```text
+real-ip = *.example.com
+```
+
+A list without a marker sits after the corresponding configuration list.
 
 ### <span class="concord-new-title">doh-server</span> {#doh-server}
 

@@ -11,14 +11,6 @@ generic then script("<path>"[, <argument>]) [with <options…>]
 network-changed then script("<path>"[, <argument>]) [with <options…>]
 ```
 
-| Trigger | Meaning |
-|---|---|
-| `request if <condition>` | Run when a request matches the condition |
-| `response if <condition>` | Run when a response matches the condition |
-| `cron "<expression>"` | Run on a cron schedule |
-| `generic` | A generic script, run manually from the UI |
-| `network-changed` | Run when the network changes |
-
 Conditions are written as in [Rewrite, new syntax](rewrite-new.md#condition).
 
 ### <span class="concord-new-title">request</span> {#request}
@@ -78,28 +70,40 @@ network-changed then script("on-network.js")
 of this kind are task scripts, with a default `timeout` of 300
 seconds.
 
-The first argument of `script(…)` is the script path and the second
-is the argument passed to the script:
+### <span class="concord-new-title">script</span> {#script}
 
-- The path is a fixed string, a double-quoted or backtick string
-  whose content is used literally.
-- The argument is a string, or `{${name}, ${name}}`, with declared
-  arguments corresponding by name and types preserved; an argument
-  without a value is `null`. With the argument omitted, the script
-  has no argument.
+```text
+cron "0 9 * * *" then script("daily.js", {${host}, ${enabled}})
+```
+
+`script(…)` gives the script path and argument, after the trigger and
+before the `with` options.
+
+### <span class="concord-new-title">"daily.js"</span> {#script-path}
+
+```text
+cron "0 9 * * *" then script("daily.js")
+```
+
+The first argument of `script(…)` is the script path. The path is a
+fixed string, a double-quoted or backtick string whose content is used
+literally.
+
+### <span class="concord-new-title">{${host}, ${enabled}}</span> {#script-argument}
+
+```text
+cron "0 9 * * *" then script("daily.js", {${host}, ${enabled}})
+generic then script("tool.js", "arg")
+```
+
+The second argument of `script(…)` is the argument passed to the script.
+The argument is a string, or `{${name}, ${name}}`, with declared
+arguments corresponding by name and types preserved; an argument without
+a value is `null`. With the argument omitted, the script has no
+argument.
 
 Comma-separated options follow `with`, each written `option=value`,
-each option once per line:
-
-| Option | Values | Default |
-|---|---|---|
-| `enable` | `true`/`false` or a switch argument `${name}` | `true` |
-| `debug` | `true`/`false` or a switch argument | `false` |
-| `tag` | A fixed string | The script's file name |
-| `img_url` | A fixed string | None |
-| `timeout` | A positive number of seconds, or a numeric / numeric-string argument | 20 for HTTP scripts, 300 for task scripts |
-| `requires_body` | `true`/`false` | `false` |
-| `binary_body_mode` | `true`/`false` | `false` |
+each option once per line.
 
 ### <span class="concord-new-title">enable</span> {#enable}
 

@@ -9,15 +9,8 @@
 DOMAIN-SUFFIX,{{{host}}},Proxy
 ```
 
-The form is `#!arguments=name:default,…`, comma-separated,
-with these declaration items:
-
-| Form | Notes |
-|---|---|
-| `name` | The default content is the empty string |
-| `name:default` | Text argument; the default content is what follows the first colon |
-| `name:true`, `name:false` | Switch argument |
-| `name:"a, b"` | The default may contain commas; the final content has no outer quotes |
+The form is `#!arguments=host:api.example.com,on:true`,
+comma-separated.
 
 Arguments declared on multiple `#!arguments` lines take effect
 together, and a referring line may precede its declaration.
@@ -25,7 +18,14 @@ A value given in the configuration's `arguments` takes
 precedence over the default; see
 [Modules](../index.md#arguments).
 
-## <span class="concord-new-title">`name`</span> {#name}
+```text
+[Rule]
+DOMAIN-SUFFIX,{{{host}}},Proxy
+#!arguments=host:api.example.com
+#!arguments=on:true
+```
+
+## <span class="concord-new-title">`#!arguments=host`</span> {#name}
 
 ```text
 #!arguments=host
@@ -41,7 +41,7 @@ line above ends as `hostname = %APPEND%`; when it does, the
 content is the given value. Spaces around the name are not
 part of the name.
 
-## <span class="concord-new-title">`name:default`</span> {#name-default}
+## <span class="concord-new-title">`#!arguments=host:api.example.com`</span> {#name-default}
 
 ```text
 #!arguments=host:api.example.com,path:/v1
@@ -58,7 +58,7 @@ argument, a reference holds the default content; when it
 does, the reference holds the given value, which does not
 change the argument's text type.
 
-## <span class="concord-new-title">`name:true`, `name:false`</span> {#name-true-false}
+## <span class="concord-new-title">`#!arguments=on:true`, `#!arguments=on:false`</span> {#name-true-false}
 
 ```text
 #!arguments=on:true
@@ -71,12 +71,13 @@ argument is a switch argument and that value is its default
 content. A value given in the configuration's `arguments`
 is likewise filled into references as text. With any other
 default content, the argument is a text argument; see
-[`name:default`](#name-default).
+[`#!arguments=host:api.example.com`](#name-default).
 
-## <span class="concord-new-title">`name:"a, b"`</span> {#name-quoted-default}
+## <span class="concord-new-title">`#!arguments=note:"a, b"`</span> {#name-quoted-default}
 
 ```text
 #!arguments=note:"a, b",host:api.example.com
+#!arguments=label:'a b'
 [Rule]
 DOMAIN-SUFFIX,{{{host}}},Proxy
 ```
@@ -89,7 +90,7 @@ but commas inside it still separate declaration items. A
 quoted default of exactly `true` or `false` makes the
 argument a switch argument.
 
-## <span class="concord-new-title">`{{{name}}}`</span> {#argument-reference}
+## <span class="concord-new-title">`{{{host}}}`</span> {#argument-reference}
 
 ```text
 #!arguments=host:api.example.com

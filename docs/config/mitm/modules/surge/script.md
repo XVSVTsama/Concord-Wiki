@@ -8,19 +8,10 @@
 ```text
 [Script]
 clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,script-path=https://cdn.test/clean.js
+clean2 = type=HTTP-RESPONSE,pattern=^https://api\.example\.com/,script-path=https://cdn.test/clean.js
 ```
 
-`type` 的取值如下，`type` 省略或写空时为 `generic`，
-取值不区分大小写：
-
-| 类型 | 说明 |
-|---|---|
-| `http-request`、`http-response` | 请求发出前、响应返回后，`pattern` 命中时运行 |
-| `cron` | 按 `cronexp` 定时运行 |
-| `event` | 事件发生时运行 |
-| `generic` | 由宿主手动运行 |
-| `rule` | 被 `SCRIPT` 规则引用时回答是否命中 |
-| `dns` | 被 `[Host]` 的 `script:` 引用时回答解析结果 |
+`type` 省略或写空时为 `generic`，取值不区分大小写。
 
 ## <span class="concord-new-title">http-request</span> {#http-request}
 
@@ -79,6 +70,8 @@ net = type=event,event-name=network-changed,script-path=net.js
 ```text
 [Script]
 tool = type=generic,script-path=tool.js
+tool2 = script-path=tool.js
+tool3 = type=,script-path=tool.js
 ```
 
 `type=generic` 的脚本由宿主以名称手动运行时运行。
@@ -120,7 +113,9 @@ api.example.com = script:resolve
 
 ```text
 [Script]
-net = type=event,event-name=engine-started,script-path=net.js
+net = type=event,event-name=network-changed,script-path=net.js
+net2 = type=event,event-name=engine-started,script-path=net.js
+net3 = type=event,event-name=profile-reloaded,script-path=net.js
 ```
 
 `event` 类脚本运行的事件名，取值为

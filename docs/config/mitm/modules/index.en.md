@@ -33,12 +33,39 @@ One of `path` and `text` is given.
 
 ## <span class="concord-new-title">Four formats</span> {#formats}
 
-| File | Format | Page |
-|---|---|---|
-| `.sgmodule`, sectioned text, `#!arguments` declares arguments | Surge | [Surge modules](surge/index.md) |
-| Plugin: Surge sections plus `[Rewrite]`, `[Argument]` and new-style lines | Loon | [Loon plugins](loon/index.md) |
-| Snippet: bare lines and sections such as `[rewrite_local]` | Quantumult X | [Quantumult X snippets](quantumult-x/index.md) |
-| `.stoverride`, YAML override | Stash | [Stash overrides](stash/index.md) |
+### <span class="concord-new-field">Surge</span> {#format-surge}
+
+`.sgmodule`, sectioned text, `#!arguments` declares arguments. [Surge modules](surge/index.md)
+
+```text
+#!name=example
+[MITM]
+hostname = %APPEND% *.example.com
+```
+
+### <span class="concord-new-field">Loon</span> {#format-loon}
+
+Plugin: Surge sections plus `[Rewrite]`, `[Argument]` and new-style lines. [Loon plugins](loon/index.md)
+
+```text
+[Rewrite]
+```
+
+### <span class="concord-new-field">Quantumult X</span> {#format-quantumult-x}
+
+Snippet: bare lines and sections such as `[rewrite_local]`. [Quantumult X snippets](quantumult-x/index.md)
+
+```text
+[rewrite_local]
+```
+
+### <span class="concord-new-field">Stash</span> {#format-stash}
+
+`.stoverride`, YAML override. [Stash overrides](stash/index.md)
+
+```text
+http:
+```
 
 The format is recognized from the content; see
 [Format recognition](#recognition).
@@ -47,21 +74,48 @@ The format is recognized from the content; see
 
 The module name, a string, empty by default, unique among modules.
 
+```yaml
+modules:
+  - name: example
+    path: example.sgmodule
+```
+
 ## <span class="concord-new-field">path</span> {#path}
 
 The module file path, a string with no default, relative to the `mitm/`
 directory under the home directory.
+
+```yaml
+modules:
+  - name: example
+    path: example.sgmodule
+```
 
 ## <span class="concord-new-field">text</span> {#text}
 
 The module's full text, a string with no default, written directly in the
 configuration; see the example at the top of this page.
 
+```yaml
+modules:
+  - name: inline-example
+    text: |
+      [MITM]
+      hostname = %APPEND% *.example.com
+```
+
 An alternative to `path`; if both are given, `text` takes precedence.
 
 ## <span class="concord-new-field">enabled</span> {#enabled}
 
 Whether the module is enabled, a boolean, on by default (`true`).
+
+```yaml
+modules:
+  - name: example
+    path: example.sgmodule
+    enabled: false
+```
 
 When off (`false`), the module's content is not merged in, and remote
 files it references are not fetched.
@@ -92,6 +146,14 @@ Mapping from relative paths the module references to files in the resource
 directory, empty by default. Keys are the relative paths as written in the
 module; values are file names in `mitm/resources/` under the home
 directory.
+
+```yaml
+modules:
+  - name: example
+    path: example.sgmodule
+    attachments:
+      clean.js: clean.js
+```
 
 Relative-path references from scripts, Map Local files, jq files, rule
 sets and the like correspond to actual files through this mapping.
@@ -131,12 +193,37 @@ mitm:
 
 The format is recognized from the content:
 
-| Recognized as | Condition |
-|---|---|
-| Stash | No line of the form `[…]`, readable as YAML, and the top level contains one of `http`, `script-providers`, `cron`, `rules`, `tiles`, `dns`, or `hosts` |
-| Loon | One of `[Rewrite]`, `[Argument]`, `[Remote Rule]`, or `[Plugin]` is present |
-| Quantumult X | One of `[rewrite_local]`, `[filter_local]`, `[task_local]`, `[rewrite_remote]`, `[filter_remote]`, or `[server_remote]` is present, or a recognizable Quantumult X bare line appears before the first section |
-| Surge | The default for other sectioned text |
+### <span class="concord-new-field">Stash</span> {#recognition-stash}
+
+No line of the form `[…]`, readable as YAML, and the top level contains one of `http`, `script-providers`, `cron`, `rules`, `tiles`, `dns`, or `hosts`
+
+```text
+http:
+```
+
+### <span class="concord-new-field">Loon</span> {#recognition-loon}
+
+One of `[Rewrite]`, `[Argument]`, `[Remote Rule]`, or `[Plugin]` is present
+
+```text
+[Rewrite]
+```
+
+### <span class="concord-new-field">Quantumult X</span> {#recognition-quantumult-x}
+
+One of `[rewrite_local]`, `[filter_local]`, `[task_local]`, `[rewrite_remote]`, `[filter_remote]`, or `[server_remote]` is present, or a recognizable Quantumult X bare line appears before the first section
+
+```text
+[rewrite_local]
+```
+
+### <span class="concord-new-field">Surge</span> {#recognition-surge}
+
+The default for other sectioned text
+
+```text
+[MITM]
+```
 
 Surge sections likewise take effect in Loon plugins, and `[MITM]`
 likewise takes effect in Quantumult X snippets.
@@ -145,15 +232,88 @@ likewise takes effect in Quantumult X snippets.
 
 In sectioned text, blank lines produce no entries. Lines starting with
 `#`, `;`, or `//` are comments; lines starting with `#!` are declarations,
-as in the table below and on each format page.
+as below and on each format page.
 
-| Key | Notes |
-|---|---|
-| `#!name`, `#!desc`, `#!author`, `#!icon`, `#!homepage`, `#!category`, `#!arguments-desc` | Module name, description, author, icon, homepage, category and argument description respectively |
-| `#!system` | Target systems |
-| `#!tag` | Loon's category; the category when `#!category` is not given |
+```text
+# …
+; …
+// …
+#!name=example
+```
 
-For the keys in the table, the first non-empty value is the value, and
+### <span class="concord-new-field">#!name=example</span> {#meta-name}
+
+Module name.
+
+```text
+#!name=example
+```
+
+### <span class="concord-new-field">#!desc=example</span> {#meta-desc}
+
+Description.
+
+```text
+#!desc=example
+```
+
+### <span class="concord-new-field">#!author=example</span> {#meta-author}
+
+Author.
+
+```text
+#!author=example
+```
+
+### <span class="concord-new-field">#!icon=https://example.com/icon.png</span> {#meta-icon}
+
+Icon.
+
+```text
+#!icon=https://example.com/icon.png
+```
+
+### <span class="concord-new-field">#!homepage=https://example.com/</span> {#meta-homepage}
+
+Homepage.
+
+```text
+#!homepage=https://example.com/
+```
+
+### <span class="concord-new-field">#!category=example</span> {#meta-category}
+
+Category.
+
+```text
+#!category=example
+```
+
+### <span class="concord-new-field">#!arguments-desc=example</span> {#meta-arguments-desc}
+
+Argument description.
+
+```text
+#!arguments-desc=example
+```
+
+### <span class="concord-new-field">#!system=iOS</span> {#meta-system}
+
+Target systems
+
+```text
+#!system=iOS
+```
+
+### <span class="concord-new-field">#!tag=example</span> {#meta-tag}
+
+Loon's category; the category when `#!category` is not given
+
+```text
+#!tag=example
+```
+
+For these keys, the first non-empty value is the value, and
 `\n` in a value is a newline.
 
 ## <span class="concord-new-field">Requirement expressions</span> {#requirement}
@@ -167,31 +327,262 @@ the module is kept; when it does not hold, the whole module is skipped.
 
 Expression syntax:
 
-| Kind | Forms |
-|---|---|
-| Logic | `&&`/`AND`, `\|\|`/`OR`, `!`/`NOT`, parentheses |
-| Comparison | `=`, `==`, `!=`, `<>`, `>`, `<`, `>=`, `=>`, `<=`, `=<` |
-| Strings | `BEGINSWITH`, `CONTAINS`, `ENDSWITH`, `LIKE` (`*`, `?` wildcards), `MATCHES` (regex, whole-string match) |
+### <span class="concord-new-field">&&</span> {#requirement-op-0}
+
+Logic: `&&`/`AND`, `\|\|`/`OR`, `!`/`NOT`, parentheses
+
+```text
+SYSTEM == 'iOS' && CORE_VERSION >= 20
+```
+
+### <span class="concord-new-field">AND</span> {#requirement-op-1}
+
+Logic: `&&`/`AND`, `\|\|`/`OR`, `!`/`NOT`, parentheses
+
+```text
+SYSTEM == 'iOS' AND CORE_VERSION >= 20
+```
+
+### <span class="concord-new-field">||</span> {#requirement-op-2}
+
+Logic: `&&`/`AND`, `\|\|`/`OR`, `!`/`NOT`, parentheses
+
+```text
+SYSTEM == 'iOS' || SYSTEM == 'macOS'
+```
+
+### <span class="concord-new-field">OR</span> {#requirement-op-3}
+
+Logic: `&&`/`AND`, `\|\|`/`OR`, `!`/`NOT`, parentheses
+
+```text
+SYSTEM == 'iOS' OR SYSTEM == 'macOS'
+```
+
+### <span class="concord-new-field">!</span> {#requirement-op-4}
+
+Logic: `&&`/`AND`, `\|\|`/`OR`, `!`/`NOT`, parentheses
+
+```text
+!(SYSTEM == 'iOS')
+```
+
+### <span class="concord-new-field">NOT</span> {#requirement-op-5}
+
+Logic: `&&`/`AND`, `\|\|`/`OR`, `!`/`NOT`, parentheses
+
+```text
+NOT (SYSTEM == 'iOS')
+```
+
+### <span class="concord-new-field">()</span> {#requirement-op-6}
+
+Logic: `&&`/`AND`, `\|\|`/`OR`, `!`/`NOT`, parentheses
+
+```text
+(SYSTEM == 'iOS')
+```
+
+### <span class="concord-new-field">=</span> {#requirement-op-7}
+
+Comparison: `=`, `==`, `!=`, `<>`, `>`, `<`, `>=`, `=>`, `<=`, `=<`
+
+```text
+SYSTEM = 'iOS'
+```
+
+### <span class="concord-new-field">==</span> {#requirement-op-8}
+
+Comparison: `=`, `==`, `!=`, `<>`, `>`, `<`, `>=`, `=>`, `<=`, `=<`
+
+```text
+SYSTEM == 'iOS'
+```
+
+### <span class="concord-new-field">!=</span> {#requirement-op-9}
+
+Comparison: `=`, `==`, `!=`, `<>`, `>`, `<`, `>=`, `=>`, `<=`, `=<`
+
+```text
+SYSTEM != 'iOS'
+```
+
+### <span class="concord-new-field">&lt;&gt;</span> {#requirement-op-10}
+
+Comparison: `=`, `==`, `!=`, `<>`, `>`, `<`, `>=`, `=>`, `<=`, `=<`
+
+```text
+SYSTEM <> 'iOS'
+```
+
+### <span class="concord-new-field">&gt;</span> {#requirement-op-11}
+
+Comparison: `=`, `==`, `!=`, `<>`, `>`, `<`, `>=`, `=>`, `<=`, `=<`
+
+```text
+CORE_VERSION > 20
+```
+
+### <span class="concord-new-field">&lt;</span> {#requirement-op-12}
+
+Comparison: `=`, `==`, `!=`, `<>`, `>`, `<`, `>=`, `=>`, `<=`, `=<`
+
+```text
+CORE_VERSION < 20
+```
+
+### <span class="concord-new-field">&gt;=</span> {#requirement-op-13}
+
+Comparison: `=`, `==`, `!=`, `<>`, `>`, `<`, `>=`, `=>`, `<=`, `=<`
+
+```text
+CORE_VERSION >= 20
+```
+
+### <span class="concord-new-field">=&gt;</span> {#requirement-op-14}
+
+Comparison: `=`, `==`, `!=`, `<>`, `>`, `<`, `>=`, `=>`, `<=`, `=<`
+
+```text
+CORE_VERSION => 20
+```
+
+### <span class="concord-new-field">&lt;=</span> {#requirement-op-15}
+
+Comparison: `=`, `==`, `!=`, `<>`, `>`, `<`, `>=`, `=>`, `<=`, `=<`
+
+```text
+CORE_VERSION <= 20
+```
+
+### <span class="concord-new-field">=&lt;</span> {#requirement-op-16}
+
+Comparison: `=`, `==`, `!=`, `<>`, `>`, `<`, `>=`, `=>`, `<=`, `=<`
+
+```text
+CORE_VERSION =< 20
+```
+
+### <span class="concord-new-field">BEGINSWITH</span> {#requirement-op-17}
+
+Strings: `BEGINSWITH`, `CONTAINS`, `ENDSWITH`, `LIKE` (`*`, `?` wildcards), `MATCHES` (regex, whole-string match)
+
+```text
+LANGUAGE BEGINSWITH 'zh'
+```
+
+### <span class="concord-new-field">CONTAINS</span> {#requirement-op-18}
+
+Strings: `BEGINSWITH`, `CONTAINS`, `ENDSWITH`, `LIKE` (`*`, `?` wildcards), `MATCHES` (regex, whole-string match)
+
+```text
+LANGUAGE CONTAINS 'Hans'
+```
+
+### <span class="concord-new-field">ENDSWITH</span> {#requirement-op-19}
+
+Strings: `BEGINSWITH`, `CONTAINS`, `ENDSWITH`, `LIKE` (`*`, `?` wildcards), `MATCHES` (regex, whole-string match)
+
+```text
+LANGUAGE ENDSWITH 'Hans'
+```
+
+### <span class="concord-new-field">LIKE</span> {#requirement-op-20}
+
+Strings: `BEGINSWITH`, `CONTAINS`, `ENDSWITH`, `LIKE` (`*`, `?` wildcards), `MATCHES` (regex, whole-string match)
+
+```text
+LANGUAGE LIKE 'zh*'
+```
+
+### <span class="concord-new-field">MATCHES</span> {#requirement-op-21}
+
+Strings: `BEGINSWITH`, `CONTAINS`, `ENDSWITH`, `LIKE` (`*`, `?` wildcards), `MATCHES` (regex, whole-string match)
+
+```text
+LANGUAGE MATCHES 'zh.*'
+```
 
 Variable values in comparisons are as follows.
 
-| Variable | Value |
-|---|---|
-| `SYSTEM` | The corresponding system name on macOS, iOS, or tvOS; on other systems, equality comparisons against these three system names do not hold |
-| `LANGUAGE` | The value of `module-language` |
-| `CORE_VERSION` | Takes part in numeric comparisons; the comparison result takes part in deciding whether the module or line is kept |
-| `SYSTEM_VERSION`, `DEVICE_MODEL`, `DEVICE_NAME` | Equality comparisons against non-empty strings do not hold |
+### <span class="concord-new-field">SYSTEM</span> {#system}
+
+The corresponding system name on macOS, iOS, or tvOS; on other systems, equality comparisons against these three system names do not hold
+
+```text
+SYSTEM == 'iOS'
+```
+
+### <span class="concord-new-field">LANGUAGE</span> {#language}
+
+The value of `module-language`
+
+```text
+LANGUAGE == 'zh-Hans'
+```
+
+### <span class="concord-new-field">CORE_VERSION</span> {#core-version}
+
+Takes part in numeric comparisons; the comparison result takes part in deciding whether the module or line is kept
+
+```text
+CORE_VERSION >= 20
+```
+
+### <span class="concord-new-field">SYSTEM_VERSION</span> {#system-version}
+
+Equality comparisons against non-empty strings do not hold
+
+```text
+SYSTEM_VERSION == '17'
+```
+
+### <span class="concord-new-field">DEVICE_MODEL</span> {#device-model}
+
+Equality comparisons against non-empty strings do not hold
+
+```text
+DEVICE_MODEL == 'example'
+```
+
+### <span class="concord-new-field">DEVICE_NAME</span> {#device-name}
+
+Equality comparisons against non-empty strings do not hold
+
+```text
+DEVICE_NAME == 'example'
+```
 
 ### <span class="concord-new-field">Line requirements</span> {#line-requirement}
 
 A line requirement decides whether that line is kept: kept when the
 condition holds, skipped when it does not.
 
-| Form | Notes |
-|---|---|
-| `#!REQUIREMENT <expression> <line>` | Start-of-line form; the expression is wrapped in double quotes when it contains spaces |
-| `<line> #!REQUIREMENT <expression>` | End-of-line form; ` //!REQUIREMENT <expression>` is also a form |
-| `<line> #!IOS-ONLY` | Kept on iOS only; `#!MACOS-ONLY` and `#!TVOS-ONLY` likewise, and system markers can also start with `//!` |
+#### <span class="concord-new-field">#!REQUIREMENT SYSTEM == 'iOS' hostname = %APPEND% *.example.com</span> {#line-requirement-0}
+
+Start-of-line form; the expression is wrapped in double quotes when it contains spaces
+
+```text
+#!REQUIREMENT SYSTEM == 'iOS' hostname = %APPEND% *.example.com
+```
+
+#### <span class="concord-new-field">hostname = %APPEND% *.example.com #!REQUIREMENT SYSTEM == 'iOS'</span> {#line-requirement-1}
+
+End-of-line form; ` //!REQUIREMENT SYSTEM == 'iOS'` is also a form
+
+```text
+hostname = %APPEND% *.example.com #!REQUIREMENT SYSTEM == 'iOS'
+```
+
+#### <span class="concord-new-field">hostname = %APPEND% *.example.com #!IOS-ONLY</span> {#line-requirement-2}
+
+Kept on iOS only; `#!MACOS-ONLY` and `#!TVOS-ONLY` likewise, and system markers can also start with `//!`
+
+```text
+hostname = %APPEND% *.example.com #!IOS-ONLY
+hostname = %APPEND% *.example.com #!MACOS-ONLY
+hostname = %APPEND% *.example.com #!TVOS-ONLY
+```
 
 ## <span class="concord-new-field">Merge order</span> {#merge-order}
 

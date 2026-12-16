@@ -23,43 +23,57 @@ arguments:
 
 В примере — три значения `type`: `select`, `input` и `switch`.
 Каждое имя аргумента — ключ `arguments`, а его значение —
-сопоставление с ключами ниже; ссылки описаны в разделе
-[Подстановка ${args.<имя>}](#args-fill).
-
-| Имя | Значения | По умолчанию | Примечания |
-|---|---|---|---|
-| `type` | `input` / `select` / `switch` | `input` | Форма элемента управления |
-| `title` | Строка | Пусто | Заголовок |
-| `description` | Строка | Пусто | Описание |
-| `default` | Любой скаляр | Пусто; `false` для `switch` | Значение по умолчанию, когда значение не дано |
-| `options` | Список | Пусто | Варианты `select` |
-| `value-type` | `integer` | — | При `integer` значение аргумента — число |
+сопоставление с ключами из разделов ниже; ссылки описаны в разделе
+[`${args.region}`](#args-fill).
 
 ## <span class="concord-new-field">type</span> {#type}
+
+Значения: `input`, `select`, `switch`. Опущен: `input`.
 
 ```yaml
     type: select
 ```
 
-- Значения: `input`, `select`, `switch`.
-- Опущен: `input`.
+`type` находится внутри каждого объявления аргумента и задаёт форму элемента управления и тип значения. `switch` и числовой аргумент сохраняют логический/числовой тип в ссылке, составляющей всю строку (см. [подстановку](#args-fill)); у остальных аргументов значения строковые.
 
-`type` находится внутри каждого объявления аргумента и задаёт
-форму элемента управления и тип значения: `input` — ввод
-текста, `select` — выбор одного из [`options`](#options),
-`switch` — логическое значение. `switch` и числовой аргумент
-сохраняют логический/числовой тип в ссылке, составляющей всю
-строку (см. [Подстановка](#args-fill)); у остальных
-аргументов значения строковые.
+### <span class="concord-new-title">input</span> {#input}
+
+```yaml
+  retries:
+    type: input
+    value-type: integer
+    default: 3
+```
+
+`input` — ввод текста.
+
+### <span class="concord-new-title">select</span> {#select}
+
+```yaml
+  region:
+    type: select
+    default: HK
+    options: [HK, JP]
+```
+
+`select` — выбор одного из [`options`](#options).
+
+### <span class="concord-new-title">switch</span> {#switch}
+
+```yaml
+  verbose:
+    type: switch
+```
+
+`switch` — логическое значение.
 
 ## <span class="concord-new-field">title</span> {#title}
+
+Тип: строка. Опущен: пусто.
 
 ```yaml
     title: Region
 ```
-
-- Тип: строка.
-- Опущен: пусто.
 
 `title` — заголовок аргумента, независимый от имени аргумента
 (ключа под `arguments`): в ссылках пишется имя аргумента, а
@@ -68,12 +82,11 @@ arguments:
 
 ## <span class="concord-new-field">description</span> {#description}
 
+Тип: строка. Опущен: пусто.
+
 ```yaml
     description: Region code
 ```
-
-- Тип: строка.
-- Опущен: пусто.
 
 `description` — поясняющий текст аргумента, в том же
 объявлении, что и `title`. Он не меняет ни значение
@@ -81,12 +94,11 @@ arguments:
 
 ## <span class="concord-new-field">default</span> {#default}
 
+Тип: любой скаляр (строка, число, логическое значение). Опущен: пусто; при `type: switch` — `false`.
+
 ```yaml
     default: HK
 ```
-
-- Тип: любой скаляр (строка, число, логическое значение).
-- Опущен: пусто; при `type: switch` — `false`.
 
 `default` — значение аргумента, когда значение не выбрано;
 выбранное значение имеет приоритет. Значение `switch` по
@@ -95,6 +107,8 @@ arguments:
 
 ## <span class="concord-new-field">options</span> {#options}
 
+Тип: список. Опущен: пусто.
+
 ```yaml
     options:
       - value: HK
@@ -102,33 +116,45 @@ arguments:
       - JP
 ```
 
-- Тип: список.
-- Опущен: пусто.
+`options` даёт варианты для `type: select`, по порядку. Каждая запись пишется как `{value, label}` или как голое значение. Когда все варианты — целые числа, значение аргумента — число, числового типа в ссылке, составляющей всю строку.
 
-`options` даёт варианты для `type: select`, по порядку.
-Каждая запись пишется как `{value, label}` или как голое
-значение; в `{value, label}` значение варианта — `value`, а
-`label` — его текст подписи. Когда все варианты — целые
-числа, значение аргумента — число, числового типа в ссылке,
-составляющей всю строку.
+### <span class="concord-new-title">value</span> {#options-value}
+
+```yaml
+      - value: HK
+        label: Hong Kong
+```
+
+`value` — значение варианта.
+
+### <span class="concord-new-title">label</span> {#options-label}
+
+```yaml
+      - value: HK
+        label: Hong Kong
+```
+
+`label` — текст подписи записи.
 
 ## <span class="concord-new-field">value-type</span> {#value-type}
+
+Значения: `integer`. Опущен: значение — строка (кроме `select`, у которого все `options` — целые числа).
 
 ```yaml
     value-type: integer
 ```
 
-- Значения: `integer`.
-- Опущен: значение — строка (кроме `select`, у которого все
-  `options` — целые числа).
+Он находится рядом с `type` в том же объявлении, обычно вместе с `input`, как у `retries` выше.
 
-`value-type: integer` делает значение аргумента числом:
-ссылка, составляющая всю строку, в итоге — число, а ссылка
-внутри строки — текст числа. Он находится рядом с `type` в
-том же объявлении, обычно вместе с `input`, как у `retries`
-выше.
+### <span class="concord-new-title">integer</span> {#integer}
 
-## <span class="concord-new-field">Подстановка ${args.<имя>}</span> {#args-fill}
+```yaml
+    value-type: integer
+```
+
+`value-type: integer` делает значение аргумента числом: ссылка, составляющая всю строку, в итоге — число, а ссылка внутри строки — текст числа.
+
+## <span class="concord-new-field">${args.region}</span> {#args-fill}
 
 Итоговое содержимое на месте ссылки `${args.<имя>}` —
 выбранное значение, а когда значение не выбрано — объявленный
@@ -149,13 +175,45 @@ http:
 ключи сопоставлений не подставляются. Одна строка может
 содержать несколько ссылок, каждая заменяется на месте.
 
-| Форма | Примечания |
-|---|---|
-| Вся строка — одна ссылка, как в `timeout: "${args.retries}"` | Итоговое значение сохраняет тип аргумента: `switch` — логическое значение, числовой аргумент — число, остальные — строку |
-| Ссылка внутри строки, как в `https://${args.region}.example.com/` | На этом месте — значение как текст |
-| `${args.<имя>\|json}` | На этом месте — JSON-форма значения: строка в кавычках либо логическое значение/число как JSON |
-| `$${args.<имя>}` | Итоговое содержимое — буквальный текст `${args.<имя>}` |
-| Необъявленная ссылка | Итоговое содержимое остаётся текстом ссылки |
+### <span class="concord-new-title">`timeout: "${args.retries}"`</span> {#args-whole-string}
+
+```yaml
+      timeout: "${args.retries}"
+```
+
+Итоговое значение сохраняет тип аргумента: `switch` — логическое значение, числовой аргумент — число, остальные — строку.
+
+### <span class="concord-new-title">`argument: "region=${args.region}"`</span> {#args-in-string}
+
+```yaml
+      argument: "region=${args.region}"
+```
+
+На этом месте — значение как текст.
+
+### <span class="concord-new-title">`${args.region|json}`</span> {#args-json}
+
+```yaml
+      argument: "${args.region|json}"
+```
+
+На этом месте — JSON-форма значения: строка в кавычках либо логическое значение/число как JSON.
+
+### <span class="concord-new-title">`$${args.region}`</span> {#args-escaped}
+
+```yaml
+      argument: "$${args.region}"
+```
+
+Итоговое содержимое — буквальный текст `${args.region}`.
+
+### <span class="concord-new-title">`${args.undeclared}`</span> {#args-undeclared}
+
+```yaml
+      argument: "${args.undeclared}"
+```
+
+Необъявленная ссылка остаётся текстом ссылки.
 
 ## Якоря YAML и ключи слияния {#yaml-anchors}
 

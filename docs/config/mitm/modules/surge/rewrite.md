@@ -5,19 +5,13 @@
 模块间按模块顺序，段内按行序。省略的段
 对应的配置列表保持不变。
 
-| 段 | 配置列表 | 命中行 |
-|---|---|---|
-| `[URL Rewrite]` | `mitm.url-rewrite` | 第一条 |
-| `[Header Rewrite]` | `mitm.header-rewrite` | 全部，按顺序 |
-| `[Body Rewrite]` | `mitm.body-rewrite` | 全部，按顺序 |
-| `[Map Local]` | `mitm.map-local` | 第一条 |
-
 ## <span class="concord-new-title">`[URL Rewrite]`</span> {#url-rewrite}
 
 ```text
 [URL Rewrite]
 ^https://ads\.example\.com/ _ reject
 ^https://api\.example\.com/v1/ https://api.example.com/v2/ 307
+^https://api\.example\.com/v1/ https://api.example.com/v2/
 ```
 
 每行语法同[重写行](../../rewrite.md#url-rewrite)的
@@ -34,6 +28,7 @@
 [Header Rewrite]
 http-request ^https://api\.example\.com/ header-add X-Client concord
 http-response ^https://api\.example\.com/ header-del X-Powered-By
+^https://api\.example\.com/ header-add X-Client concord
 ```
 
 每行语法同[重写行](../../rewrite.md#header-rewrite)的
@@ -66,6 +61,7 @@ http-request ^https://api\.example\.com/login "password":"[^"]*" "password":""
 [Map Local]
 ^https://api\.example\.com/ping data-type=json data={"ok":true}
 ^https://cdn\.example\.com/app\.js data=app.js
+^https://cdn\.example\.com/lib\.js data=https://cdn.test/lib.js
 ```
 
 每行语法同[重写行](../../rewrite.md#map-local)的

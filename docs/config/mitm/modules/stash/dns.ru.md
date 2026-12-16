@@ -14,31 +14,37 @@ dns:
     example.com: 8.8.8.8
 ```
 
-| Имя | Тип | По умолчанию | Примечания |
-|---|---|---|---|
-| `nameserver` | Список серверов или одно значение | Пусто | Серверы DNS |
-| `default-nameserver` | Список серверов или одно значение | Пусто | Серверы DNS по умолчанию |
-| `fake-ip-filter` | Список или одно значение | Пусто | Список фильтра fake-ip |
-| `nameserver-policy` | Сопоставление | Пусто | Домены к серверу или списку серверов |
-
 Формы серверов — как в `[General]` Surge: IP (с необязательным
 портом, IPv6 в скобках), `system` / `syslib` или URL со схемой
 `udp`, `tcp`, `tls`, `https`, `http`, `quic`, `system`, `dhcp`
 или `rcode`. Адрес, начинающийся с `h3://`, считается адресом
 `https` с `#h3=true`, а `system` / `syslib` — как `system://`.
 
-Итоговый порядок трёх ключей-списков (`nameserver`,
-`default-nameserver` и `fake-ip-filter`): по умолчанию этот
-список первым, соответствующий список профиля после него; при
-метке `#!append` в комментарии в строке ключа список профиля
-первым, этот список после него; при `#!replace` остаётся
-только этот список. Метка находится в комментарии в строке
-самого ключа, как в `nameserver: #!append` выше, из-за чего
-этот список идёт после `nameserver` профиля. У
-`nameserver-policy` такой семантики меток нет; его записи
-присоединяются к `nameserver-policy` профиля.
+Каждый ключ по умолчанию пуст. Итоговый порядок трёх ключей-списков (`nameserver`, `default-nameserver` и `fake-ip-filter`) определяет метка в комментарии в строке ключа; у `nameserver-policy` такой семантики меток нет, его записи присоединяются к `nameserver-policy` профиля.
+
+## <span class="concord-new-title">`#!append`</span> {#append}
+
+```yaml
+dns:
+  nameserver: #!append
+    - 1.1.1.1
+```
+
+По умолчанию этот список первым, соответствующий список профиля после него; при `#!append` список профиля первым, этот список после него. Метка находится в комментарии в строке самого ключа; выше этот список идёт после `nameserver` профиля.
+
+## <span class="concord-new-title">`#!replace`</span> {#replace}
+
+```yaml
+dns:
+  nameserver: #!replace
+    - 1.1.1.1
+```
+
+При `#!replace` остаётся только этот список.
 
 ## <span class="concord-new-field">nameserver</span> {#nameserver}
+
+Тип: список серверов или одно значение. Опущен: `dns.nameserver` профиля не меняется.
 
 ```yaml
 dns:
@@ -47,23 +53,19 @@ dns:
     - https://dns.example.com/dns-query
 ```
 
-- Тип: список серверов или одно значение.
-- Опущен: `dns.nameserver` профиля не меняется.
-
 `nameserver` попадает в `dns.nameserver` профиля; его
 порядок относительно собственного списка профиля задаёт метка
 в строке ключа, как выше. Порядок внутри списка — как записан.
 
 ## <span class="concord-new-field">default-nameserver</span> {#default-nameserver}
 
+Тип: список серверов или одно значение. Опущен: `dns.default-nameserver` профиля не меняется.
+
 ```yaml
 dns:
   default-nameserver:
     - 223.5.5.5
 ```
-
-- Тип: список серверов или одно значение.
-- Опущен: `dns.default-nameserver` профиля не меняется.
 
 `default-nameserver` попадает в `dns.default-nameserver`
 профиля — серверы по умолчанию, используемые для разрешения
@@ -72,14 +74,13 @@ dns:
 
 ## <span class="concord-new-field">fake-ip-filter</span> {#fake-ip-filter}
 
+Тип: список или одно значение, каждая запись — шаблон домена. Опущен: `dns.fake-ip-filter` профиля не меняется.
+
 ```yaml
 dns:
   fake-ip-filter:
     - "*.example.com"
 ```
-
-- Тип: список или одно значение, каждая запись — шаблон домена.
-- Опущен: `dns.fake-ip-filter` профиля не меняется.
 
 `fake-ip-filter` попадает в `dns.fake-ip-filter` профиля:
 совпадающие домены не идут через fake-ip. Семантика меток и
@@ -89,6 +90,8 @@ dns:
 
 ## <span class="concord-new-field">nameserver-policy</span> {#nameserver-policy}
 
+Тип: сопоставление, домены к серверу или списку серверов. Опущен: записи серверов по доменам не присоединяются.
+
 ```yaml
 dns:
   nameserver-policy:
@@ -97,9 +100,6 @@ dns:
       - 10.0.0.53
       - 10.0.0.54
 ```
-
-- Тип: сопоставление, домены к серверу или списку серверов.
-- Опущен: записи серверов по доменам не присоединяются.
 
 Каждая запись `nameserver-policy` называет серверы разрешения
 для этого домена и попадает в `dns.nameserver-policy`
@@ -120,15 +120,37 @@ hosts:
   internal.example.com: server:1.1.1.1
 ```
 
-- Тип: сопоставление, домены (допустимы подстановочные знаки,
-  такие как `*`) к цели или списку целей.
-- Опущен: `hosts` профиля не меняется.
+Тип: сопоставление, домены (допустимы подстановочные знаки, такие как `*`) к цели или списку целей. Опущен: `hosts` профиля не меняется.
 
-| Значение | Примечания |
-|---|---|
-| IP или домен-псевдоним, или их список | Домен разрешается в эти цели, в `hosts` профиля |
-| `server:<сервер DNS>` | `nameserver-policy` этого домена; формы серверов как в `dns` |
-| `script:<имя скрипта>` | Разрешается этим скриптом `dns` |
+### <span class="concord-new-title">`api.example.com: 203.0.113.10`</span> {#hosts-ip}
+
+```yaml
+hosts:
+  api.example.com: 203.0.113.10
+  cdn.example.com:
+    - 203.0.113.11
+    - 203.0.113.12
+```
+
+Домен разрешается в эти цели, в `hosts` профиля; значение — IP, домен-псевдоним или их список, в порядке списка.
+
+### <span class="concord-new-title">`internal.example.com: server:1.1.1.1`</span> {#hosts-server}
+
+```yaml
+hosts:
+  internal.example.com: server:1.1.1.1
+```
+
+`nameserver-policy` этого домена; формы серверов как в `dns`.
+
+### <span class="concord-new-title">`internal.example.com: script:clean`</span> {#hosts-script}
+
+```yaml
+hosts:
+  internal.example.com: script:clean
+```
+
+Разрешается этим скриптом `dns`; имя скрипта — после `script:`.
 
 При значении-списке порядок списка — порядок целей. `server:`
 и `script:` — префиксы одного значения, не смешиваются со

@@ -5,15 +5,41 @@ the configuration's own rules. The two additional Loon forms are:
 
 ```text
 DOMAIN-SUFFIX,example.com
+DOMAIN-SUFFIX,example.com,no-resolve
 https://cdn.test/rules.txt,Proxy
+https://cdn.test/rules.txt
 ```
 
-- On a line whose third segment is an option or empty, the policy is
-  `DIRECT`. Options follow the payload, in the Surge forms such as
-  `no-resolve`.
-- A whole line written as `<rule-set URL>,<policy>[,options…]`
-  references a remote rule set; the policy defaults to `DIRECT` and
-  options follow the policy.
+### <span class="concord-new-title">DOMAIN-SUFFIX,example.com,no-resolve</span> {#payload-form}
+
+```text
+DOMAIN-SUFFIX,example.com,no-resolve
+DOMAIN-SUFFIX,example.com
+```
+
+On a line whose third segment is an option or empty, the policy is
+`DIRECT`. Options follow the payload, in the Surge forms such as
+`no-resolve`.
+
+### <span class="concord-new-title">https://cdn.test/rules.txt,Proxy</span> {#url-form}
+
+```text
+https://cdn.test/rules.txt,Proxy
+https://cdn.test/rules.txt
+```
+
+A whole line written as `<rule-set URL>,<policy>[,options…]` references
+a remote rule set; the policy defaults to `DIRECT` and options follow
+the policy.
+
+### <span class="concord-new-title">DIRECT</span> {#direct}
+
+```text
+DOMAIN-SUFFIX,example.com
+https://cdn.test/rules.txt
+```
+
+With the policy omitted, the policy is `DIRECT`.
 
 ### <span class="concord-new-title">update-interval</span> {#update-interval}
 
@@ -33,12 +59,14 @@ a match does not trigger DNS resolution.
 https://cdn.test/rules.txt,Proxy,tag=Example
 ```
 
-| Part | Values | Default |
-|---|---|---|
-| URL | Rule-set address, required, at the start of the line | — |
-| Policy | A policy name, positional or `policy=<policy>` | `DIRECT` |
-| `tag` | Text, a name | None |
-| `enabled` | `false` | Enabled |
+### <span class="concord-new-title">URL</span> {#url}
+
+```text
+https://cdn.test/rules.txt,Proxy,tag=Example
+```
+
+The URL is the rule-set address, required, at the start of the line;
+the policy and options follow it.
 
 ### <span class="concord-new-title">policy</span> {#policy}
 

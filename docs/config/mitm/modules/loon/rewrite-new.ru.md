@@ -1,7 +1,7 @@
 # <span class="concord-new-title">Перезапись (новый синтаксис)</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#rewrite-new}
 
 Порядок строки нового стиля — этап, условие, `then`, действия;
-действия соединены через `|` и выполняются в порядке записи:
+действия соединены через `|` и выполняются в порядке записи.
 
 ```text
 request if <условие> then <действие>[ | <действие>…]
@@ -19,15 +19,6 @@ response if <условие> then <действие>[ | <действие>…]
 регулярному выражению), комбинируется через `&&`, `\|\|` и скобки; `&&`
 группируется раньше `\|\|`.
 
-| Переменная | Значение `==` | Значение `~=` | Смысл |
-|---|---|---|---|
-| `${url}` | Строка (равенство целиком) | Регулярное выражение | URL запроса |
-| `${request.method}` | Строка | Регулярное выражение | Метод запроса |
-| `${response.status}` | Число | Регулярное выражение | Код состояния ответа; только строки `response` |
-| `${request.header['<имя>']}` | Строка или `null` | Регулярное выражение | Заголовок запроса; `== null` означает, что заголовка нет |
-| `${response.header['<имя>']}` | Строка или `null` | Регулярное выражение | Заголовок ответа; только строки `response`; `== null` — как выше |
-| `${имя-аргумента}` | Значение того же типа | Регулярное выражение (аргумент — строка) | Объявленный аргумент |
-
 ```text
 request if ${request.method} == "POST" && ${url} ~= /^https:\/\/api\.example\.com\// then request.header.set("X-Env", "prod")
 response if ${response.status} == 200 && ${response.header['Content-Type']} ~= /^application\/json/ then response.json.delete("data.ads")
@@ -38,14 +29,32 @@ response if ${response.status} == 200 && ${response.header['Content-Type']} ~= /
 200 и заголовок ответа `Content-Type`, совпадающий с регулярным выражением
 JSON, действие — удаление `data.ads`.
 
-- Регулярное выражение для `~=` может также задаваться строковым
-  аргументом: `${url} ~= ${pattern}`. Флаги регулярного выражения — `i`,
-  `m` и `s`, записываются после регулярного выражения.
-- Объекты условия строки `request` не включают состояние ответа и
-  заголовки ответа.
-- Внутри `\|\|` или группы в скобках тесты URL и тесты заголовков
-  разделены, как и тесты заголовков запроса и ответа; `&&` верхнего
-  уровня может соединять разные объекты.
+### <span class="concord-new-title">==</span> {#equals}
+
+```text
+request if ${request.method} == "POST" then request.header.set("X-Env", "prod")
+```
+
+Одиночный тест записывается `${переменная} == <значение>` и выполняется,
+когда переменная равна значению.
+
+### <span class="concord-new-title">~=</span> {#regex-match}
+
+```text
+request if ${url} ~= /^https:\/\/api\.example\.com\// then reject(403)
+request if ${url} ~= ${pattern} then reject(403)
+```
+
+Одиночный тест записывается `${переменная} ~= /<регулярное
+выражение>/[ims]` и выполняется при совпадении. Флаги регулярного
+выражения — `i`, `m` и `s`, записываются после него; регулярное
+выражение может также задаваться строковым аргументом, как в `${url} ~=
+${pattern}`.
+
+Объекты условия строки `request` не включают состояние ответа и
+заголовки ответа. Внутри `\|\|` или группы в скобках тесты URL и тесты
+заголовков разделены, как и тесты заголовков запроса и ответа; `&&`
+верхнего уровня может соединять разные объекты.
 
 ### <span class="concord-new-title">${url}</span> {#url}
 
@@ -80,7 +89,7 @@ response if ${response.status} == 200 && ${url} ~= /api/ then response.json.dele
 `response`. Значение `==` — число, например `200`; значение `~=` —
 регулярное выражение, оцениваемое по цифровому тексту кода состояния.
 
-### <span class="concord-new-title">${request.header['<имя>']}</span> {#request-header}
+### <span class="concord-new-title">${request.header['X-Env']}</span> {#request-header}
 
 ```text
 request if ${request.header['X-Env']} == null && ${url} ~= /api/ then request.header.set("X-Env", "prod")
@@ -92,7 +101,7 @@ request if ${request.header['X-Env']} == null && ${url} ~= /api/ then request.he
 выражение, оцениваемое по значению заголовка, где `^` и `$` в
 регулярном выражении — начало и конец значения заголовка.
 
-### <span class="concord-new-title">${response.header['<имя>']}</span> {#response-header}
+### <span class="concord-new-title">${response.header['Content-Type']}</span> {#response-header}
 
 ```text
 response if ${response.header['Content-Type']} ~= /^application\/json/ && ${url} ~= /api/ then response.json.delete("data.ads")
@@ -102,7 +111,7 @@ response if ${response.header['Content-Type']} ~= /^application\/json/ && ${url}
 `<имя>`, только для строк `response`. `==`, `== null` и `~=`
 означают то же, что для заголовка запроса.
 
-### <span class="concord-new-title">${имя-аргумента}</span> {#argument-name}
+### <span class="concord-new-title">${enabled}</span> {#argument-name}
 
 ```text
 response if ${enabled} == true && ${url} ~= /api/ then response.json.delete("data.ads")
@@ -127,15 +136,26 @@ request if ${url} ~= /^https:\/\/old\.example\.com(\/.*)$/ as m then url.replace
 `${m.1}` — первая захватывающая группа регулярного выражения: часть пути
 старого URL.
 
-- `${<имя>.<номер группы>}` используется в строке цели `url.replace` /
-  `redirect`.
-- Номера групп начинаются с 0: `0` — всё совпадение, с `1` —
-  захватывающие группы регулярного выражения; у `(?:…)` номера группы
-  нет, у именованной группы он есть.
-- Захват записывается после одиночного теста URL по регулярному
-  выражению.
-- Имя захвата отличается от каждого имени аргумента, а имена захватов
-  отличаются друг от друга.
+### <span class="concord-new-title">as m</span> {#as-capture}
+
+```text
+request if ${url} ~= /^https:\/\/old\.example\.com(\/.*)$/ as m then url.replace("https://new.example.com${m.1}")
+```
+
+Захват записывается после одиночного теста URL по регулярному выражению.
+Имя захвата отличается от каждого имени аргумента, а имена захватов
+отличаются друг от друга.
+
+### <span class="concord-new-title">${m.1}</span> {#capture-group}
+
+```text
+request if ${url} ~= /^https:\/\/old\.example\.com(\/.*)$/ as m then url.replace("https://new.example.com${m.1}")
+```
+
+`${<имя>.<номер группы>}` используется в строке цели `url.replace` /
+`redirect`. Номера групп начинаются с 0: `0` — всё совпадение, с `1` —
+захватывающие группы регулярного выражения; у `(?:…)` номера группы нет,
+у именованной группы он есть.
 
 ## <span class="concord-new-field">Действия</span> {#new-actions}
 
@@ -156,6 +176,11 @@ response if ${url} ~= /api/ then response.header.set(["X-A", "X-B"], ["1", "2"])
 содержимое строки в обратных кавычках — буквальная строка. Пути ключей
 разделяются точками, `[n]` — элемент массива, допустим префикс `$`,
 как в `data.ads[0]` или `$.data.ads`.
+
+```text
+response if ${url} ~= /api/ then response.json.add("data.ads[0]", true)
+response if ${url} ~= /api/ then response.json.add("$.data.level", 3)
+```
 
 ### <span class="concord-new-title">url.replace</span> {#url-replace}
 
@@ -375,16 +400,26 @@ response if ${url} ~= /api\/config/ then response.body.mock_file("json", "config
 
 ## <span class="concord-new-field">Строки</span> {#strings}
 
-| Форма | Смысл |
-|---|---|
-| `"<текст>"` | `${имя-аргумента}` соответствует значению аргумента; `\n`, `\r`, `\t` — escape-формы, а любое другое `\x` обозначает `x`; `\${` обозначает буквальный `${` |
-| `` `<текст>` `` | Содержимое используется буквально, а `${}` не является ссылкой на аргумент; две обратные кавычки обозначают одну обратную кавычку |
+### <span class="concord-new-title">"${host}\n"</span> {#double-quoted-string}
 
-В строке в двойных кавычках `${имя-аргумента}` обозначает текст
-значения аргумента, числовые и булевы аргументы — также в текстовой
-форме; `\${` — буквальный `${`, а не ссылка на аргумент. Содержимое
-строки в обратных кавычках используется буквально, `${}` в ней не
-является ссылкой на аргумент, а две обратные кавычки обозначают одну
-обратную кавычку. Путь скрипта и значения `tag` и `img_url` —
-фиксированные строки; строка в двойных кавычках без ссылки на
-аргумент в них — то же, что строка в обратных кавычках.
+```text
+response if ${url} ~= /api/ then response.header.set("X-Host", "${host}\n")
+```
+
+В строке в двойных кавычках `${имя-аргумента}` обозначает текст значения
+аргумента, числовые и булевы аргументы — также в текстовой форме; `\${`
+— буквальный `${`, а не ссылка на аргумент. `\n`, `\r` и `\t` —
+escape-формы, а любое другое `\x` обозначает `x`.
+
+### <span class="concord-new-title">`${host}`</span> {#backtick-string}
+
+```text
+response if ${url} ~= /api/ then response.header.set("X-Host", `${host}`)
+```
+
+Содержимое строки в обратных кавычках используется буквально, `${}` в
+ней не является ссылкой на аргумент, а две обратные кавычки обозначают
+одну обратную кавычку. Путь скрипта и значения `tag` и `img_url` —
+фиксированные строки; строка в двойных кавычках без ссылки на аргумент в
+них — то же, что строка в обратных кавычках.
+

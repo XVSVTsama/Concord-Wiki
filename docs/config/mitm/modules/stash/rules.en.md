@@ -12,14 +12,36 @@ rules:
   - RULE-SET,extra,DIRECT
 ```
 
-- Type: list, each entry one rule string.
-- Omitted: no rules join.
+Type: list, each entry one rule string. Omitted: no rules join.
 
-The policy `DIRECT` is a direct connection, `REJECT` and its
-kin are rejections, and any other name is an outbound in the
-profile. The `RULE-SET` payload is the name of a rule set
-declared in [`rule-providers`](#rule-providers), and its
-policy decides the outbound for connections matching that set.
+Any other policy name is an outbound in the profile.
+
+## <span class="concord-new-title">DIRECT</span> {#direct}
+
+```yaml
+rules:
+  - DOMAIN-SUFFIX,example.com,DIRECT
+```
+
+`DIRECT` is a direct connection.
+
+## <span class="concord-new-title">REJECT</span> {#reject}
+
+```yaml
+rules:
+  - DOMAIN-SUFFIX,ads.example.com,REJECT
+```
+
+`REJECT` and its kin are rejections.
+
+## <span class="concord-new-title">RULE-SET</span> {#rule-set}
+
+```yaml
+rules:
+  - RULE-SET,extra,DIRECT
+```
+
+The `RULE-SET` payload is the name of a rule set declared in [`rule-providers`](#rule-providers), and its policy decides the outbound for connections matching that set.
 
 ## <span class="concord-new-field">rule-providers</span> {#rule-providers}
 
@@ -42,58 +64,115 @@ rule-providers:
     interval: 86400
 ```
 
-| Name | Values | Default | Notes |
-|---|---|---|---|
-| `behavior` | `domain` / `ipcidr` / `classical` | Required | The shape of the contents |
-| `format` | `yaml` / `text` / `mrs` | `yaml` | The content format |
-| `type` | `inline` / `http` | `http` | The source |
-| `payload` | List | — | The contents with `type: inline`; see below |
-| `url` | String | — | Required with `type: http` or `type` omitted |
-| `interval` | Integer (seconds) | — | The update interval |
-
 ### <span class="concord-new-field">behavior</span> {#behavior}
+
+Values: `domain`, `ipcidr`, `classical`; required.
 
 ```yaml
     behavior: domain
 ```
 
-- Values: `domain`, `ipcidr`, `classical`; required.
+`behavior` declares the shape of the rule set's contents, inside each rule-set declaration, and decides how each entry of [`payload`](#payload) and of the remote contents is read. It sits beside [`format`](#format): `behavior` is the content shape, `format` the file format.
 
-`behavior` declares the shape of the rule set's contents,
-inside each rule-set declaration, and decides how each entry
-of [`payload`](#payload) and of the remote contents is read:
-`domain` entries are domains, `ipcidr` entries CIDRs, and
-`classical` entries policy-less rule lines. It sits beside
-[`format`](#format): `behavior` is the content shape,
-`format` the file format.
+#### <span class="concord-new-title">domain</span> {#behavior-domain}
+
+```yaml
+    behavior: domain
+    type: inline
+    payload:
+      - ads.example.com
+```
+
+Each entry is one domain.
+
+#### <span class="concord-new-title">ipcidr</span> {#behavior-ipcidr}
+
+```yaml
+    behavior: ipcidr
+    type: inline
+    payload:
+      - 203.0.113.0/24
+```
+
+Each entry is one CIDR.
+
+#### <span class="concord-new-title">classical</span> {#behavior-classical}
+
+```yaml
+    behavior: classical
+    type: inline
+    payload:
+      - DOMAIN,x.test
+```
+
+Each entry is one policy-less rule, written as a `rules` line without a policy; the outbound for a match is decided by the policy of the referencing `RULE-SET` line.
 
 ### <span class="concord-new-field">format</span> {#format}
+
+Values: `yaml`, `text`, `mrs`. Omitted: `yaml`.
 
 ```yaml
     format: mrs
 ```
 
-- Values: `yaml`, `text`, `mrs`.
-- Omitted: `yaml`.
+`format` is the format of the rule set's contents, for the remote contents from `url` and the inline contents alike.
 
-`format` is the format of the rule set's contents, for the
-remote contents from `url` and the inline contents alike.
-With `behavior: classical` the format is `yaml` or `text`.
+#### <span class="concord-new-title">yaml</span> {#format-yaml}
+
+```yaml
+    format: yaml
+```
+
+The content format is `yaml`. With `behavior: classical` the format is `yaml` or `text`.
+
+#### <span class="concord-new-title">text</span> {#format-text}
+
+```yaml
+    format: text
+```
+
+The content format is `text`. With `behavior: classical` the format is `yaml` or `text`.
+
+#### <span class="concord-new-title">mrs</span> {#format-mrs}
+
+```yaml
+    format: mrs
+```
+
+The content format is `mrs`.
 
 ### <span class="concord-new-field">type</span> {#type}
+
+Values: `inline`, `http`. Omitted: `http`.
 
 ```yaml
     type: inline
 ```
 
-- Values: `inline`, `http`.
-- Omitted: `http`.
+`type` decides where the contents come from.
 
-`type` decides where the contents come from: with `inline`
-they are written in the same entry's `payload`; with `http`
-(including omitted) they are given by the same entry's `url`.
+#### <span class="concord-new-title">inline</span> {#type-inline}
+
+```yaml
+    type: inline
+    payload:
+      - ads.example.com
+```
+
+The contents are written in the same entry's `payload`.
+
+#### <span class="concord-new-title">http</span> {#type-http}
+
+```yaml
+    type: http
+    url: https://cdn.test/remote.mrs
+```
+
+The contents are given by the same entry's `url`; omitting `type` is the same as `http`.
 
 ### <span class="concord-new-field">payload</span> {#payload}
+
+Type: list. Omitted: a `type: inline` rule set has no inline contents.
 
 ```yaml
     payload:
@@ -101,46 +180,28 @@ they are written in the same entry's `payload`; with `http`
       - tracker.example.net
 ```
 
-- Type: list.
-- Omitted: a `type: inline` rule set has no inline contents.
-
-`payload` is the rule set's contents with `type: inline`;
-each entry is, by `behavior`:
-
-| `behavior` | Each entry |
-|---|---|
-| `domain` | One domain |
-| `ipcidr` | One CIDR |
-| `classical` | One policy-less rule |
-
-A `classical` entry is written as a `rules` line without a
-policy, as in `DOMAIN,x.test`; the outbound for a match is
-decided by the policy of the referencing `RULE-SET` line.
+`payload` is the rule set's contents with `type: inline`; the shape of each entry by `behavior` is in the sections under [`behavior`](#behavior).
 
 ### <span class="concord-new-field">url</span> {#url}
+
+Type: string. Omitted: a rule set with `type: http` or `type` omitted has no remote contents.
 
 ```yaml
     url: https://cdn.test/remote.mrs
 ```
 
-- Type: string.
-- Omitted: a rule set with `type: http` or `type` omitted has
-  no remote contents.
-
 `url` is the remote rule set's address, beside `behavior`
 and `format`: the contents are read by `format` and
 interpreted by `behavior`. The update interval is the same
-entry's [`interval`](#interval).
+entry's [`interval`](#interval). Required with `type: http` or `type` omitted.
 
 ### <span class="concord-new-field">interval</span> {#interval}
+
+Type: integer (seconds). Omitted: the host's default update interval; `0` means no updates.
 
 ```yaml
     interval: 86400
 ```
-
-- Type: integer (seconds).
-- Omitted: the host's default update interval; `0` means no
-  updates.
 
 `interval` is the update interval of a `url` rule set, in the
 same declaration; it acts on the remote contents only.

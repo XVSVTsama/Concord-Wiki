@@ -10,47 +10,148 @@ IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
 DEST-PORT,>=8000,Proxy
 ```
 
-行尾空格后的 `//`、`#`、`;` 为注释。
-双引号括起的载荷可含逗号。类型与选项不区分大小写。
-端口载荷的形式为单值（`443`）、范围（`80-90`）、
-多值（`80/443`），或比较（`>=8000`、`>8000`、`<=8000`、
-`<8000`，`=>`、`=<` 同义）。
+行尾空格后的 `//`、`#`、`;` 为注释；双引号括起的载荷可含逗号；
+类型与选项不区分大小写：
 
-策略位于载荷之后，省略时为 `DIRECT`，
-此时选项可直接跟在载荷之后：
+```text
+[Rule]
+DOMAIN-SUFFIX,ads.example.com,REJECT // 注释
+DOMAIN-SUFFIX,ads.example.com,REJECT # 注释
+DOMAIN-SUFFIX,ads.example.com,REJECT ; 注释
+URL-REGEX,"^https://ads\.example\.com/a,b",REJECT
+domain-suffix,example.com,Proxy,EXTENDED-MATCHING
+```
 
-| 策略 | 说明 |
-|---|---|
-| `DIRECT` | 直连 |
-| `REJECT`、`REJECT-NO-DROP` | 拒绝 |
-| `REJECT-DROP` | 拒绝，静默丢弃 |
-| `REJECT-TINYGIF`、`REJECT-IMG` | 拒绝；MITM 的 HTTP 请求以极小 GIF 应答 |
-| `REJECT-DICT`、`REJECT-ARRAY` | 拒绝；MITM 的 HTTP 请求以 `{}`、`[]` 应答 |
-| `REJECT-200`、`REJECT-VIDEO` | 拒绝；MITM 的 HTTP 请求以 200 空响应应答 |
-| 其他名字 | 最终出站为 `module-policy` 中对应的配置出站；无对应项时为同名出站 |
+端口载荷的形式如下，`=>`、`=<` 与 `>=`、`<=` 同义：
 
-内建策略名不区分大小写；其他名字按原文对应
-`module-policy` 与配置出站。选项位于策略之后：
+```text
+[Rule]
+DEST-PORT,443,Proxy
+DEST-PORT,80-90,Proxy
+DEST-PORT,80/443,Proxy
+DEST-PORT,>=8000,Proxy
+DEST-PORT,>8000,Proxy
+DEST-PORT,<=8000,Proxy
+DEST-PORT,<8000,Proxy
+DEST-PORT,=>8000,Proxy
+DEST-PORT,=<8000,Proxy
+```
 
-| 选项 | 说明 |
-|---|---|
-| `no-resolve` | 命中时不触发 DNS 解析 |
-| `extended-matching` | 域名同时匹配 SNI 与 Host 头 |
-| `requires-resolve` | 脚本可读解析出的地址 |
-| `update-interval=<秒>` | URL 规则集的更新间隔 |
+策略位于载荷之后，省略时为 `DIRECT`，此时选项可直接跟在
+载荷之后；选项位于策略之后：
 
-`RULE-SET` 与 `DOMAIN-SET` 的载荷写法如下：
+```text
+[Rule]
+DOMAIN-SUFFIX,example.com
+IP-CIDR,10.0.0.0/8,no-resolve
+```
 
-| 载荷写法 | 说明 |
-|---|---|
-| URL | 远程规则集 |
-| `LAN`、`SYSTEM` | 内建集 |
-| `[Ruleset <名称>]` 的名称 | 本模块声明的内联集 |
-| 相对路径 | `attachments` 给出的文件 |
+内建策略名不区分大小写；其他名字按原文对应 `module-policy`
+与配置出站，最终出站为 `module-policy` 中对应的配置出站，
+无对应项时为同名出站：
 
-行首写 URL 时，该行同样为规则集规则，
-策略跟在 URL 之后，如
-`https://cdn.test/rules.list,REJECT`。
+```text
+[Rule]
+DOMAIN-SUFFIX,example.com,direct
+DOMAIN-SUFFIX,example.net,Proxy
+```
+
+行首写 URL 时，该行同样为规则集规则，策略跟在 URL 之后：
+
+```text
+[Rule]
+https://cdn.test/rules.list,REJECT
+```
+
+## <span class="concord-new-title">DIRECT</span> {#direct}
+
+```text
+[Rule]
+DOMAIN-SUFFIX,example.com,DIRECT
+```
+
+直连。
+
+## <span class="concord-new-title">REJECT</span> {#reject}
+
+```text
+[Rule]
+DOMAIN-SUFFIX,example.com,REJECT
+```
+
+拒绝。
+
+## <span class="concord-new-title">REJECT-NO-DROP</span> {#reject-no-drop}
+
+```text
+[Rule]
+DOMAIN-SUFFIX,example.com,REJECT-NO-DROP
+```
+
+拒绝。
+
+## <span class="concord-new-title">REJECT-DROP</span> {#reject-drop}
+
+```text
+[Rule]
+DOMAIN-SUFFIX,example.com,REJECT-DROP
+```
+
+拒绝，静默丢弃。
+
+## <span class="concord-new-title">REJECT-TINYGIF</span> {#reject-tinygif}
+
+```text
+[Rule]
+DOMAIN-SUFFIX,example.com,REJECT-TINYGIF
+```
+
+拒绝；MITM 的 HTTP 请求以极小 GIF 应答。
+
+## <span class="concord-new-title">REJECT-IMG</span> {#reject-img}
+
+```text
+[Rule]
+DOMAIN-SUFFIX,example.com,REJECT-IMG
+```
+
+拒绝；MITM 的 HTTP 请求以极小 GIF 应答。
+
+## <span class="concord-new-title">REJECT-DICT</span> {#reject-dict}
+
+```text
+[Rule]
+DOMAIN-SUFFIX,example.com,REJECT-DICT
+```
+
+拒绝；MITM 的 HTTP 请求以 `{}` 应答。
+
+## <span class="concord-new-title">REJECT-ARRAY</span> {#reject-array}
+
+```text
+[Rule]
+DOMAIN-SUFFIX,example.com,REJECT-ARRAY
+```
+
+拒绝；MITM 的 HTTP 请求以 `[]` 应答。
+
+## <span class="concord-new-title">REJECT-200</span> {#reject-200}
+
+```text
+[Rule]
+DOMAIN-SUFFIX,example.com,REJECT-200
+```
+
+拒绝；MITM 的 HTTP 请求以 200 空响应应答。
+
+## <span class="concord-new-title">REJECT-VIDEO</span> {#reject-video}
+
+```text
+[Rule]
+DOMAIN-SUFFIX,example.com,REJECT-VIDEO
+```
+
+拒绝；MITM 的 HTTP 请求以 200 空响应应答。
 
 ## <span class="concord-new-title">DOMAIN</span> {#domain}
 
@@ -219,6 +320,7 @@ GEOSITE,cn,DIRECT
 ```text
 [Rule]
 NETWORK,UDP,DIRECT
+NETWORK,TCP,DIRECT
 ```
 
 载荷为 `TCP` 或 `UDP`，按连接的网络类型命中。 行排在配置自身规则之前，模块间按模块顺序，段内按行序。策略省略时为 `DIRECT`，选项可直接跟在载荷之后。
@@ -228,6 +330,8 @@ NETWORK,UDP,DIRECT
 ```text
 [Rule]
 PROTOCOL,UDP,DIRECT
+PROTOCOL,TCP,DIRECT
+AND,((PROTOCOL,QUIC),(DEST-PORT,443)),Proxy
 ```
 
 载荷为 `TCP` 或 `UDP`，按连接的网络类型命中。 最终规则的类型为 `NETWORK`。逻辑规则内 `PROTOCOL,QUIC` 与 `PROTOCOL,UDP` 命中相同流量。 行排在配置自身规则之前，模块间按模块顺序，段内按行序。策略省略时为 `DIRECT`，选项可直接跟在载荷之后。
@@ -266,7 +370,20 @@ SCRIPT,pick,Proxy,requires-resolve
 RULE-SET,https://cdn.test/rules.list,REJECT,update-interval=86400
 ```
 
-载荷为规则集来源，写法见下表；集内规则命中时本行命中。 `no-resolve` 与 URL 来源的 `update-interval=<秒>` 适用于本类型。最终规则为配置规则提供者加一条 `RULE-SET` 规则。 行排在配置自身规则之前，模块间按模块顺序，段内按行序。策略省略时为 `DIRECT`，选项可直接跟在载荷之后。
+载荷写法的例子如下：URL 为远程规则集，`LAN`、`SYSTEM`
+为内建集，`Mine` 为 `[Ruleset Mine]` 声明的内联集，
+相对路径为 `attachments` 给出的文件：
+
+```text
+[Rule]
+RULE-SET,https://cdn.test/rules.list,REJECT
+RULE-SET,LAN,DIRECT
+RULE-SET,SYSTEM,DIRECT
+RULE-SET,Mine,REJECT
+RULE-SET,rules.list,REJECT
+```
+
+载荷为规则集来源；集内规则命中时本行命中。 `no-resolve` 与 URL 来源的 `update-interval=<秒>` 适用于本类型。最终规则为配置规则提供者加一条 `RULE-SET` 规则。 行排在配置自身规则之前，模块间按模块顺序，段内按行序。策略省略时为 `DIRECT`，选项可直接跟在载荷之后。
 
 ## <span class="concord-new-title">DOMAIN-SET</span> {#domain-set}
 
@@ -345,6 +462,7 @@ SCRIPT,pick,Proxy,requires-resolve
 ```text
 [Rule]
 RULE-SET,https://cdn.test/rules.list,REJECT,update-interval=86400
+RULE-SET,https://cdn.test/rules.list,REJECT,update-interval=-1
 ```
 
 选项，形式为 `update-interval=<秒>`，位于策略之后。
@@ -352,7 +470,7 @@ RULE-SET,https://cdn.test/rules.list,REJECT,update-interval=86400
 [`DOMAIN-SET`](#domain-set)。值为更新间隔的秒数；
 负数时不更新；省略时更新间隔为宿主缺省。
 
-## <span class="concord-new-title">`[Ruleset <名称>]`</span> {#ruleset}
+## <span class="concord-new-title">`[Ruleset Mine]`</span> {#ruleset}
 
 ```text
 [Ruleset Mine]
@@ -379,12 +497,23 @@ RULE-SET,Mine,REJECT
 
 每行形式为 `地址[/前缀] = 动作`，前缀长度可省，
 单个地址按主机路由计。行排在配置自身规则之前，
-与 `[Rule]` 行同属模块规则。动作不区分大小写：
+与 `[Rule]` 行同属模块规则。动作不区分大小写。省略本段时没有这类规则。
 
-| 动作 | 说明 |
-|---|---|
-| `reject` | 拒绝 |
-| `drop` | 静默丢弃 |
+## <span class="concord-new-title">reject</span> {#ip-rewrite-reject}
 
-`reject` 对应 `REJECT` 策略，`drop` 对应
-`REJECT-DROP` 策略。省略本段时没有这类规则。
+```text
+[IP Rewrite]
+10.0.0.0/8 = reject
+10.1.0.0/8 = REJECT
+```
+
+拒绝，对应 `REJECT` 策略。
+
+## <span class="concord-new-title">drop</span> {#ip-rewrite-drop}
+
+```text
+[IP Rewrite]
+192.168.1.10 = drop
+```
+
+静默丢弃，对应 `REJECT-DROP` 策略。

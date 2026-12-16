@@ -10,22 +10,13 @@ api.example.com = 1.2.3.4
 *.cdn.example.com = server:https://dns.example.com/dns-query
 ```
 
-目标写法：
-
-| 目标写法 | 说明 |
-|---|---|
-| `1.2.3.4`、`1.2.3.4, 5.6.7.8` | IP，可多个，逗号分隔 |
-| `alias.example.com` | 别名域名，可与 IP 混合 |
-| `server:<DNS 服务器>` | 该域名的 `nameserver-policy`，服务器写法同 `[General]` |
-| `script:<脚本名>` | 由该 `dns` 脚本解析 |
-
 IP、别名与 `script:` 目标落入配置 `hosts`，
 `server:` 目标落入配置 `dns.nameserver-policy`。
 同一落点内同域名多行时，最终条目为后行条目；
 与配置同域名时，最终条目为模块条目。两个落点
 各有自己的同域名条目，互不覆盖。
 
-## <span class="concord-new-title">`域名 = <IP>`</span> {#ip-target}
+## <span class="concord-new-title">`api.example.com = 1.2.3.4`</span> {#ip-target}
 
 ```text
 [Host]
@@ -37,7 +28,7 @@ api.example.com = 1.2.3.4, 5.6.7.8
 域名可带 `*` 通配，如 `*.cdn.example.com`。
 同域名后行再写 IP 或别名目标时，最终条目为后行目标。
 
-## <span class="concord-new-title">`域名 = <别名域名>`</span> {#alias-target}
+## <span class="concord-new-title">`api.example.com = alias.example.com`</span> {#alias-target}
 
 ```text
 [Host]
@@ -49,7 +40,7 @@ api.example.com = alias.example.com, 1.2.3.4
 中该域名的条目值。别名与 IP 目标同属 `hosts`
 落点，同域名多行时最终条目为后行条目。
 
-## <span class="concord-new-title">`域名 = server:<DNS 服务器>`</span> {#server}
+## <span class="concord-new-title">`api.example.com = server:223.5.5.5`</span> {#server}
 
 ```text
 [Host]
@@ -65,7 +56,7 @@ api.example.com = server:223.5.5.5
 同域名的 IP、别名或 `script:` 行在 `hosts` 中
 另有条目，不与本条目互相覆盖。
 
-## <span class="concord-new-title">`域名 = script:<脚本名>`</span> {#script-target}
+## <span class="concord-new-title">`api.example.com = script:resolve`</span> {#script-target}
 
 ```text
 [Host]

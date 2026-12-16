@@ -33,12 +33,39 @@ mitm:
 
 ## <span class="concord-new-title">Четыре формата</span> {#formats}
 
-| Файл | Формат | Страница |
-|---|---|---|
-| `.sgmodule`, текст с разделами, `#!arguments` объявляет аргументы | Surge | [Модули Surge](surge/index.md) |
-| Плагин: разделы Surge плюс `[Rewrite]`, `[Argument]` и строки нового стиля | Loon | [Плагины Loon](loon/index.md) |
-| Фрагмент: голые строки и разделы вида `[rewrite_local]` | Quantumult X | [Фрагменты Quantumult X](quantumult-x/index.md) |
-| `.stoverride`, YAML-переопределение | Stash | [Переопределения Stash](stash/index.md) |
+### <span class="concord-new-field">Surge</span> {#format-surge}
+
+`.sgmodule`, текст с разделами, `#!arguments` объявляет аргументы. [Модули Surge](surge/index.md)
+
+```text
+#!name=example
+[MITM]
+hostname = %APPEND% *.example.com
+```
+
+### <span class="concord-new-field">Loon</span> {#format-loon}
+
+Плагин: разделы Surge плюс `[Rewrite]`, `[Argument]` и строки нового стиля. [Плагины Loon](loon/index.md)
+
+```text
+[Rewrite]
+```
+
+### <span class="concord-new-field">Quantumult X</span> {#format-quantumult-x}
+
+Фрагмент: голые строки и разделы вида `[rewrite_local]`. [Фрагменты Quantumult X](quantumult-x/index.md)
+
+```text
+[rewrite_local]
+```
+
+### <span class="concord-new-field">Stash</span> {#format-stash}
+
+`.stoverride`, YAML-переопределение. [Переопределения Stash](stash/index.md)
+
+```text
+http:
+```
 
 Формат распознаётся по содержимому, см.
 [Распознавание формата](#recognition).
@@ -47,21 +74,48 @@ mitm:
 
 Имя модуля, строка, по умолчанию пусто, уникально среди модулей.
 
+```yaml
+modules:
+  - name: example
+    path: example.sgmodule
+```
+
 ## <span class="concord-new-field">path</span> {#path}
 
 Путь файла модуля, строка без значения по умолчанию, относительно
 каталога `mitm/` в домашнем каталоге.
+
+```yaml
+modules:
+  - name: example
+    path: example.sgmodule
+```
 
 ## <span class="concord-new-field">text</span> {#text}
 
 Полный текст модуля, строка без значения по умолчанию, записанный прямо
 в конфигурации; пример — в начале страницы.
 
+```yaml
+modules:
+  - name: inline-example
+    text: |
+      [MITM]
+      hostname = %APPEND% *.example.com
+```
+
 Альтернатива `path`; если даны оба, `text` имеет приоритет.
 
 ## <span class="concord-new-field">enabled</span> {#enabled}
 
 Включён ли модуль, логическое значение, по умолчанию включён (`true`).
+
+```yaml
+modules:
+  - name: example
+    path: example.sgmodule
+    enabled: false
+```
 
 Когда выключен (`false`), содержимое модуля не сливается, а удалённые
 файлы, на которые он ссылается, не загружаются.
@@ -94,6 +148,14 @@ mitm:
 каталоге ресурсов, по умолчанию пусто. Ключи — относительные пути, как
 они записаны в модуле; значения — имена файлов в `mitm/resources/` в
 домашнем каталоге.
+
+```yaml
+modules:
+  - name: example
+    path: example.sgmodule
+    attachments:
+      clean.js: clean.js
+```
 
 Ссылки по относительным путям из скриптов, файлов Map Local, файлов jq,
 наборов правил и подобного соответствуют настоящим файлам через это
@@ -132,12 +194,37 @@ mitm:
 
 Формат распознаётся по содержимому:
 
-| Распознаётся как | Условие |
-|---|---|
-| Stash | Нет строки вида `[…]`, читается как YAML, и верхний уровень содержит одно из `http`, `script-providers`, `cron`, `rules`, `tiles`, `dns` или `hosts` |
-| Loon | Присутствует одно из `[Rewrite]`, `[Argument]`, `[Remote Rule]` или `[Plugin]` |
-| Quantumult X | Присутствует одно из `[rewrite_local]`, `[filter_local]`, `[task_local]`, `[rewrite_remote]`, `[filter_remote]` или `[server_remote]`, либо распознаваемая голая строка Quantumult X перед первым разделом |
-| Surge | Значение по умолчанию для остального текста с разделами |
+### <span class="concord-new-field">Stash</span> {#recognition-stash}
+
+Нет строки вида `[…]`, читается как YAML, и верхний уровень содержит одно из `http`, `script-providers`, `cron`, `rules`, `tiles`, `dns` или `hosts`
+
+```text
+http:
+```
+
+### <span class="concord-new-field">Loon</span> {#recognition-loon}
+
+Присутствует одно из `[Rewrite]`, `[Argument]`, `[Remote Rule]` или `[Plugin]`
+
+```text
+[Rewrite]
+```
+
+### <span class="concord-new-field">Quantumult X</span> {#recognition-quantumult-x}
+
+Присутствует одно из `[rewrite_local]`, `[filter_local]`, `[task_local]`, `[rewrite_remote]`, `[filter_remote]` или `[server_remote]`, либо распознаваемая голая строка Quantumult X перед первым разделом
+
+```text
+[rewrite_local]
+```
+
+### <span class="concord-new-field">Surge</span> {#recognition-surge}
+
+Значение по умолчанию для остального текста с разделами
+
+```text
+[MITM]
+```
 
 Разделы Surge так же действуют в плагинах Loon, а `[MITM]` так же
 действует во фрагментах Quantumult X.
@@ -146,15 +233,88 @@ mitm:
 
 В тексте с разделами пустые строки не дают записей. Строки, начинающиеся
 с `#`, `;` или `//`, — комментарии; строки, начинающиеся с `#!`, —
-объявления, как в таблице ниже и на страницах форматов.
+объявления, как ниже и на страницах форматов.
 
-| Ключ | Примечание |
-|---|---|
-| `#!name`, `#!desc`, `#!author`, `#!icon`, `#!homepage`, `#!category`, `#!arguments-desc` | Соответственно имя модуля, описание, автор, значок, домашняя страница, категория и описание аргументов |
-| `#!system` | Целевые системы |
-| `#!tag` | Категория Loon; категория, когда `#!category` не дан |
+```text
+# …
+; …
+// …
+#!name=example
+```
 
-Для ключей в таблице первое непустое значение является значением, а
+### <span class="concord-new-field">#!name=example</span> {#meta-name}
+
+Имя модуля.
+
+```text
+#!name=example
+```
+
+### <span class="concord-new-field">#!desc=example</span> {#meta-desc}
+
+Описание.
+
+```text
+#!desc=example
+```
+
+### <span class="concord-new-field">#!author=example</span> {#meta-author}
+
+Автор.
+
+```text
+#!author=example
+```
+
+### <span class="concord-new-field">#!icon=https://example.com/icon.png</span> {#meta-icon}
+
+Значок.
+
+```text
+#!icon=https://example.com/icon.png
+```
+
+### <span class="concord-new-field">#!homepage=https://example.com/</span> {#meta-homepage}
+
+Домашняя страница.
+
+```text
+#!homepage=https://example.com/
+```
+
+### <span class="concord-new-field">#!category=example</span> {#meta-category}
+
+Категория.
+
+```text
+#!category=example
+```
+
+### <span class="concord-new-field">#!arguments-desc=example</span> {#meta-arguments-desc}
+
+Описание аргументов.
+
+```text
+#!arguments-desc=example
+```
+
+### <span class="concord-new-field">#!system=iOS</span> {#meta-system}
+
+Целевые системы
+
+```text
+#!system=iOS
+```
+
+### <span class="concord-new-field">#!tag=example</span> {#meta-tag}
+
+Категория Loon; категория, когда `#!category` не дан
+
+```text
+#!tag=example
+```
+
+Для этих ключей первое непустое значение является значением, а
 `\n` в значении — перевод строки.
 
 ## <span class="concord-new-field">Выражения требования</span> {#requirement}
@@ -168,31 +328,262 @@ mitm:
 
 Синтаксис выражений:
 
-| Вид | Формы |
-|---|---|
-| Логика | `&&`/`AND`, `\|\|`/`OR`, `!`/`NOT`, скобки |
-| Сравнение | `=`, `==`, `!=`, `<>`, `>`, `<`, `>=`, `=>`, `<=`, `=<` |
-| Строки | `BEGINSWITH`, `CONTAINS`, `ENDSWITH`, `LIKE` (подстановочные знаки `*`, `?`), `MATCHES` (регулярное выражение, сопоставление всей строки) |
+### <span class="concord-new-field">&&</span> {#requirement-op-0}
+
+Логика: `&&`/`AND`, `\|\|`/`OR`, `!`/`NOT`, скобки
+
+```text
+SYSTEM == 'iOS' && CORE_VERSION >= 20
+```
+
+### <span class="concord-new-field">AND</span> {#requirement-op-1}
+
+Логика: `&&`/`AND`, `\|\|`/`OR`, `!`/`NOT`, скобки
+
+```text
+SYSTEM == 'iOS' AND CORE_VERSION >= 20
+```
+
+### <span class="concord-new-field">||</span> {#requirement-op-2}
+
+Логика: `&&`/`AND`, `\|\|`/`OR`, `!`/`NOT`, скобки
+
+```text
+SYSTEM == 'iOS' || SYSTEM == 'macOS'
+```
+
+### <span class="concord-new-field">OR</span> {#requirement-op-3}
+
+Логика: `&&`/`AND`, `\|\|`/`OR`, `!`/`NOT`, скобки
+
+```text
+SYSTEM == 'iOS' OR SYSTEM == 'macOS'
+```
+
+### <span class="concord-new-field">!</span> {#requirement-op-4}
+
+Логика: `&&`/`AND`, `\|\|`/`OR`, `!`/`NOT`, скобки
+
+```text
+!(SYSTEM == 'iOS')
+```
+
+### <span class="concord-new-field">NOT</span> {#requirement-op-5}
+
+Логика: `&&`/`AND`, `\|\|`/`OR`, `!`/`NOT`, скобки
+
+```text
+NOT (SYSTEM == 'iOS')
+```
+
+### <span class="concord-new-field">()</span> {#requirement-op-6}
+
+Логика: `&&`/`AND`, `\|\|`/`OR`, `!`/`NOT`, скобки
+
+```text
+(SYSTEM == 'iOS')
+```
+
+### <span class="concord-new-field">=</span> {#requirement-op-7}
+
+Сравнение: `=`, `==`, `!=`, `<>`, `>`, `<`, `>=`, `=>`, `<=`, `=<`
+
+```text
+SYSTEM = 'iOS'
+```
+
+### <span class="concord-new-field">==</span> {#requirement-op-8}
+
+Сравнение: `=`, `==`, `!=`, `<>`, `>`, `<`, `>=`, `=>`, `<=`, `=<`
+
+```text
+SYSTEM == 'iOS'
+```
+
+### <span class="concord-new-field">!=</span> {#requirement-op-9}
+
+Сравнение: `=`, `==`, `!=`, `<>`, `>`, `<`, `>=`, `=>`, `<=`, `=<`
+
+```text
+SYSTEM != 'iOS'
+```
+
+### <span class="concord-new-field">&lt;&gt;</span> {#requirement-op-10}
+
+Сравнение: `=`, `==`, `!=`, `<>`, `>`, `<`, `>=`, `=>`, `<=`, `=<`
+
+```text
+SYSTEM <> 'iOS'
+```
+
+### <span class="concord-new-field">&gt;</span> {#requirement-op-11}
+
+Сравнение: `=`, `==`, `!=`, `<>`, `>`, `<`, `>=`, `=>`, `<=`, `=<`
+
+```text
+CORE_VERSION > 20
+```
+
+### <span class="concord-new-field">&lt;</span> {#requirement-op-12}
+
+Сравнение: `=`, `==`, `!=`, `<>`, `>`, `<`, `>=`, `=>`, `<=`, `=<`
+
+```text
+CORE_VERSION < 20
+```
+
+### <span class="concord-new-field">&gt;=</span> {#requirement-op-13}
+
+Сравнение: `=`, `==`, `!=`, `<>`, `>`, `<`, `>=`, `=>`, `<=`, `=<`
+
+```text
+CORE_VERSION >= 20
+```
+
+### <span class="concord-new-field">=&gt;</span> {#requirement-op-14}
+
+Сравнение: `=`, `==`, `!=`, `<>`, `>`, `<`, `>=`, `=>`, `<=`, `=<`
+
+```text
+CORE_VERSION => 20
+```
+
+### <span class="concord-new-field">&lt;=</span> {#requirement-op-15}
+
+Сравнение: `=`, `==`, `!=`, `<>`, `>`, `<`, `>=`, `=>`, `<=`, `=<`
+
+```text
+CORE_VERSION <= 20
+```
+
+### <span class="concord-new-field">=&lt;</span> {#requirement-op-16}
+
+Сравнение: `=`, `==`, `!=`, `<>`, `>`, `<`, `>=`, `=>`, `<=`, `=<`
+
+```text
+CORE_VERSION =< 20
+```
+
+### <span class="concord-new-field">BEGINSWITH</span> {#requirement-op-17}
+
+Строки: `BEGINSWITH`, `CONTAINS`, `ENDSWITH`, `LIKE` (подстановочные знаки `*`, `?`), `MATCHES` (регулярное выражение, сопоставление всей строки)
+
+```text
+LANGUAGE BEGINSWITH 'zh'
+```
+
+### <span class="concord-new-field">CONTAINS</span> {#requirement-op-18}
+
+Строки: `BEGINSWITH`, `CONTAINS`, `ENDSWITH`, `LIKE` (подстановочные знаки `*`, `?`), `MATCHES` (регулярное выражение, сопоставление всей строки)
+
+```text
+LANGUAGE CONTAINS 'Hans'
+```
+
+### <span class="concord-new-field">ENDSWITH</span> {#requirement-op-19}
+
+Строки: `BEGINSWITH`, `CONTAINS`, `ENDSWITH`, `LIKE` (подстановочные знаки `*`, `?`), `MATCHES` (регулярное выражение, сопоставление всей строки)
+
+```text
+LANGUAGE ENDSWITH 'Hans'
+```
+
+### <span class="concord-new-field">LIKE</span> {#requirement-op-20}
+
+Строки: `BEGINSWITH`, `CONTAINS`, `ENDSWITH`, `LIKE` (подстановочные знаки `*`, `?`), `MATCHES` (регулярное выражение, сопоставление всей строки)
+
+```text
+LANGUAGE LIKE 'zh*'
+```
+
+### <span class="concord-new-field">MATCHES</span> {#requirement-op-21}
+
+Строки: `BEGINSWITH`, `CONTAINS`, `ENDSWITH`, `LIKE` (подстановочные знаки `*`, `?`), `MATCHES` (регулярное выражение, сопоставление всей строки)
+
+```text
+LANGUAGE MATCHES 'zh.*'
+```
 
 Значения переменных в сравнениях таковы.
 
-| Переменная | Значение |
-|---|---|
-| `SYSTEM` | Соответствующее имя системы на macOS, iOS или tvOS; на других системах сравнения на равенство с этими тремя именами систем не выполняются |
-| `LANGUAGE` | Значение `module-language` |
-| `CORE_VERSION` | Участвует в числовых сравнениях; результат сравнения участвует в решении, сохраняется ли модуль или строка |
-| `SYSTEM_VERSION`, `DEVICE_MODEL`, `DEVICE_NAME` | Сравнения на равенство с непустыми строками не выполняются |
+### <span class="concord-new-field">SYSTEM</span> {#system}
+
+Соответствующее имя системы на macOS, iOS или tvOS; на других системах сравнения на равенство с этими тремя именами систем не выполняются
+
+```text
+SYSTEM == 'iOS'
+```
+
+### <span class="concord-new-field">LANGUAGE</span> {#language}
+
+Значение `module-language`
+
+```text
+LANGUAGE == 'zh-Hans'
+```
+
+### <span class="concord-new-field">CORE_VERSION</span> {#core-version}
+
+Участвует в числовых сравнениях; результат сравнения участвует в решении, сохраняется ли модуль или строка
+
+```text
+CORE_VERSION >= 20
+```
+
+### <span class="concord-new-field">SYSTEM_VERSION</span> {#system-version}
+
+Сравнения на равенство с непустыми строками не выполняются
+
+```text
+SYSTEM_VERSION == '17'
+```
+
+### <span class="concord-new-field">DEVICE_MODEL</span> {#device-model}
+
+Сравнения на равенство с непустыми строками не выполняются
+
+```text
+DEVICE_MODEL == 'example'
+```
+
+### <span class="concord-new-field">DEVICE_NAME</span> {#device-name}
+
+Сравнения на равенство с непустыми строками не выполняются
+
+```text
+DEVICE_NAME == 'example'
+```
 
 ### <span class="concord-new-field">Требования строки</span> {#line-requirement}
 
 Требование строки решает, сохраняется ли эта строка: сохраняется,
 когда условие выполняется, и пропускается, когда не выполняется.
 
-| Форма | Примечание |
-|---|---|
-| `#!REQUIREMENT <выражение> <строка>` | Форма в начале строки; выражение заключается в двойные кавычки, когда содержит пробелы |
-| `<строка> #!REQUIREMENT <выражение>` | Форма в конце строки; ` //!REQUIREMENT <выражение>` — также форма |
-| `<строка> #!IOS-ONLY` | Сохраняется только на iOS; `#!MACOS-ONLY` и `#!TVOS-ONLY` аналогично, а системные маркеры могут также начинаться с `//!` |
+#### <span class="concord-new-field">#!REQUIREMENT SYSTEM == 'iOS' hostname = %APPEND% *.example.com</span> {#line-requirement-0}
+
+Форма в начале строки; выражение заключается в двойные кавычки, когда содержит пробелы
+
+```text
+#!REQUIREMENT SYSTEM == 'iOS' hostname = %APPEND% *.example.com
+```
+
+#### <span class="concord-new-field">hostname = %APPEND% *.example.com #!REQUIREMENT SYSTEM == 'iOS'</span> {#line-requirement-1}
+
+Форма в конце строки; ` //!REQUIREMENT SYSTEM == 'iOS'` — также форма
+
+```text
+hostname = %APPEND% *.example.com #!REQUIREMENT SYSTEM == 'iOS'
+```
+
+#### <span class="concord-new-field">hostname = %APPEND% *.example.com #!IOS-ONLY</span> {#line-requirement-2}
+
+Сохраняется только на iOS; `#!MACOS-ONLY` и `#!TVOS-ONLY` аналогично, а системные маркеры могут также начинаться с `//!`
+
+```text
+hostname = %APPEND% *.example.com #!IOS-ONLY
+hostname = %APPEND% *.example.com #!MACOS-ONLY
+hostname = %APPEND% *.example.com #!TVOS-ONLY
+```
 
 ## <span class="concord-new-field">Порядок слияния</span> {#merge-order}
 

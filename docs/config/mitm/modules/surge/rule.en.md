@@ -12,49 +12,154 @@ IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
 DEST-PORT,>=8000,Proxy
 ```
 
-A `//`, `#`, or `;` after a space at the end of a line starts a
-comment. A payload in double quotes may contain commas. Types
-and options are case-insensitive. A port payload is a single
-value (`443`), a range (`80-90`), multiple values (`80/443`),
-or a comparison (`>=8000`, `>8000`, `<=8000`, `<8000`, with
-`=>` and `=<` as synonyms).
+A `//`, `#`, or `;` after a space at the end of a line
+starts a comment; a payload in double quotes may contain
+commas; types and options are case-insensitive:
 
-The policy follows the payload; omitted, it is `DIRECT`, and
-options may then follow the payload directly:
+```text
+[Rule]
+DOMAIN-SUFFIX,ads.example.com,REJECT // comment
+DOMAIN-SUFFIX,ads.example.com,REJECT # comment
+DOMAIN-SUFFIX,ads.example.com,REJECT ; comment
+URL-REGEX,"^https://ads\.example\.com/a,b",REJECT
+domain-suffix,example.com,Proxy,EXTENDED-MATCHING
+```
 
-| Policy | Notes |
-|---|---|
-| `DIRECT` | Direct |
-| `REJECT`, `REJECT-NO-DROP` | Reject |
-| `REJECT-DROP` | Reject, silently dropped |
-| `REJECT-TINYGIF`, `REJECT-IMG` | Reject; MITM HTTP requests are answered with a tiny GIF |
-| `REJECT-DICT`, `REJECT-ARRAY` | Reject; MITM HTTP requests are answered with `{}` or `[]` |
-| `REJECT-200`, `REJECT-VIDEO` | Reject; MITM HTTP requests are answered with an empty 200 response |
-| Any other name | The final outbound is the configuration outbound mapped in `module-policy`, or the outbound of the same name when there is no mapping |
+Port payloads have these forms, with `=>` and `=<` as
+synonyms of `>=` and `<=`:
 
-Built-in policy names are case-insensitive; other names match
-`module-policy` and configuration outbounds as written. Options
+```text
+[Rule]
+DEST-PORT,443,Proxy
+DEST-PORT,80-90,Proxy
+DEST-PORT,80/443,Proxy
+DEST-PORT,>=8000,Proxy
+DEST-PORT,>8000,Proxy
+DEST-PORT,<=8000,Proxy
+DEST-PORT,<8000,Proxy
+DEST-PORT,=>8000,Proxy
+DEST-PORT,=<8000,Proxy
+```
+
+The policy follows the payload; omitted, it is `DIRECT`,
+and options may then follow the payload directly. Options
 follow the policy:
 
-| Option | Notes |
-|---|---|
-| `no-resolve` | Matching does not trigger DNS resolution |
-| `extended-matching` | The domain matches both the SNI and the Host header |
-| `requires-resolve` | The script can read the resolved address |
-| `update-interval=<seconds>` | Update interval of a URL rule set |
+```text
+[Rule]
+DOMAIN-SUFFIX,example.com
+IP-CIDR,10.0.0.0/8,no-resolve
+```
 
-`RULE-SET` and `DOMAIN-SET` payloads have these forms:
+Built-in policy names are case-insensitive; other names
+match `module-policy` and configuration outbounds as
+written, the final outbound being the configuration
+outbound mapped in `module-policy`, or the outbound of
+the same name when there is no mapping:
 
-| Payload form | Notes |
-|---|---|
-| URL | A remote rule set |
-| `LAN`, `SYSTEM` | A built-in set |
-| The name of a `[Ruleset <name>]` | An inline set declared in this module |
-| Relative path | The file given in `attachments` |
+```text
+[Rule]
+DOMAIN-SUFFIX,example.com,direct
+DOMAIN-SUFFIX,example.net,Proxy
+```
 
-A line starting with a URL is likewise a rule-set rule, with
-the policy after the URL, as in
-`https://cdn.test/rules.list,REJECT`.
+A line starting with a URL is likewise a rule-set rule,
+with the policy after the URL:
+
+```text
+[Rule]
+https://cdn.test/rules.list,REJECT
+```
+
+## <span class="concord-new-title">DIRECT</span> {#direct}
+
+```text
+[Rule]
+DOMAIN-SUFFIX,example.com,DIRECT
+```
+
+Direct.
+
+## <span class="concord-new-title">REJECT</span> {#reject}
+
+```text
+[Rule]
+DOMAIN-SUFFIX,example.com,REJECT
+```
+
+Reject.
+
+## <span class="concord-new-title">REJECT-NO-DROP</span> {#reject-no-drop}
+
+```text
+[Rule]
+DOMAIN-SUFFIX,example.com,REJECT-NO-DROP
+```
+
+Reject.
+
+## <span class="concord-new-title">REJECT-DROP</span> {#reject-drop}
+
+```text
+[Rule]
+DOMAIN-SUFFIX,example.com,REJECT-DROP
+```
+
+Reject, silently dropped.
+
+## <span class="concord-new-title">REJECT-TINYGIF</span> {#reject-tinygif}
+
+```text
+[Rule]
+DOMAIN-SUFFIX,example.com,REJECT-TINYGIF
+```
+
+Reject; MITM HTTP requests are answered with a tiny GIF.
+
+## <span class="concord-new-title">REJECT-IMG</span> {#reject-img}
+
+```text
+[Rule]
+DOMAIN-SUFFIX,example.com,REJECT-IMG
+```
+
+Reject; MITM HTTP requests are answered with a tiny GIF.
+
+## <span class="concord-new-title">REJECT-DICT</span> {#reject-dict}
+
+```text
+[Rule]
+DOMAIN-SUFFIX,example.com,REJECT-DICT
+```
+
+Reject; MITM HTTP requests are answered with `{}`.
+
+## <span class="concord-new-title">REJECT-ARRAY</span> {#reject-array}
+
+```text
+[Rule]
+DOMAIN-SUFFIX,example.com,REJECT-ARRAY
+```
+
+Reject; MITM HTTP requests are answered with `[]`.
+
+## <span class="concord-new-title">REJECT-200</span> {#reject-200}
+
+```text
+[Rule]
+DOMAIN-SUFFIX,example.com,REJECT-200
+```
+
+Reject; MITM HTTP requests are answered with an empty 200 response.
+
+## <span class="concord-new-title">REJECT-VIDEO</span> {#reject-video}
+
+```text
+[Rule]
+DOMAIN-SUFFIX,example.com,REJECT-VIDEO
+```
+
+Reject; MITM HTTP requests are answered with an empty 200 response.
 
 ## <span class="concord-new-title">DOMAIN</span> {#domain}
 
@@ -223,6 +328,7 @@ The payload is a geosite name; domains match by that geosite set. The line goes 
 ```text
 [Rule]
 NETWORK,UDP,DIRECT
+NETWORK,TCP,DIRECT
 ```
 
 The payload is `TCP` or `UDP`; matching is by the connection's network type. The line goes before the configuration's own rules, in module order and then line order. With the policy omitted it is `DIRECT`, and options may follow the payload directly.
@@ -232,6 +338,8 @@ The payload is `TCP` or `UDP`; matching is by the connection's network type. The
 ```text
 [Rule]
 PROTOCOL,UDP,DIRECT
+PROTOCOL,TCP,DIRECT
+AND,((PROTOCOL,QUIC),(DEST-PORT,443)),Proxy
 ```
 
 The payload is `TCP` or `UDP`; matching is by the connection's network type. The final rule's type is `NETWORK`. Inside a logical rule, `PROTOCOL,QUIC` matches the same traffic as `PROTOCOL,UDP`. The line goes before the configuration's own rules, in module order and then line order. With the policy omitted it is `DIRECT`, and options may follow the payload directly.
@@ -270,7 +378,21 @@ The payload is the name of a `rule` script, which answers whether the rule match
 RULE-SET,https://cdn.test/rules.list,REJECT,update-interval=86400
 ```
 
-The payload names a rule-set source, in the forms in the table below; this line matches when a rule in the set matches. `no-resolve` and, for URL sources, `update-interval=<seconds>` apply to this type. The final form is a configuration rule provider plus one `RULE-SET` rule. The line goes before the configuration's own rules, in module order and then line order. With the policy omitted it is `DIRECT`, and options may follow the payload directly.
+Payload forms, by example: a URL is a remote rule set,
+`LAN` and `SYSTEM` are built-in sets, `Mine` is the inline
+set declared by `[Ruleset Mine]`, and a relative path is
+the file given in `attachments`:
+
+```text
+[Rule]
+RULE-SET,https://cdn.test/rules.list,REJECT
+RULE-SET,LAN,DIRECT
+RULE-SET,SYSTEM,DIRECT
+RULE-SET,Mine,REJECT
+RULE-SET,rules.list,REJECT
+```
+
+The payload names a rule-set source; this line matches when a rule in the set matches. `no-resolve` and, for URL sources, `update-interval=<seconds>` apply to this type. The final form is a configuration rule provider plus one `RULE-SET` rule. The line goes before the configuration's own rules, in module order and then line order. With the policy omitted it is `DIRECT`, and options may follow the payload directly.
 
 ## <span class="concord-new-title">DOMAIN-SET</span> {#domain-set}
 
@@ -352,6 +474,7 @@ that resolved address.
 ```text
 [Rule]
 RULE-SET,https://cdn.test/rules.list,REJECT,update-interval=86400
+RULE-SET,https://cdn.test/rules.list,REJECT,update-interval=-1
 ```
 
 An option of the form `update-interval=<seconds>`, after the
@@ -360,7 +483,7 @@ policy. It applies to URL-sourced [`RULE-SET`](#rule-set) and
 in seconds; a negative value means no updates, and omitted,
 the interval is the host default.
 
-## <span class="concord-new-title">`[Ruleset <name>]`</span> {#ruleset}
+## <span class="concord-new-title">`[Ruleset Mine]`</span> {#ruleset}
 
 ```text
 [Ruleset Mine]
@@ -390,13 +513,24 @@ means no inline set.
 Each line is `address[/prefix] = action`; the prefix length
 may be omitted, and a single address counts as a host route.
 The lines go before the configuration's own rules, together
-with the `[Rule]` lines as module rules. Actions are
-case-insensitive:
+with the `[Rule]` lines as module rules. Actions are case-insensitive. Omitting this section means
+no such rules.
 
-| Action | Notes |
-|---|---|
-| `reject` | Reject |
-| `drop` | Silently dropped |
+## <span class="concord-new-title">reject</span> {#ip-rewrite-reject}
 
-`reject` corresponds to the `REJECT` policy and `drop` to
-`REJECT-DROP`. Omitting this section means no such rules.
+```text
+[IP Rewrite]
+10.0.0.0/8 = reject
+10.1.0.0/8 = REJECT
+```
+
+Reject, corresponding to the `REJECT` policy.
+
+## <span class="concord-new-title">drop</span> {#ip-rewrite-drop}
+
+```text
+[IP Rewrite]
+192.168.1.10 = drop
+```
+
+Silently dropped, corresponding to the `REJECT-DROP` policy.

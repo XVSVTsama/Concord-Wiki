@@ -44,16 +44,7 @@ Stash 覆写。
 
 ## <span class="concord-new-field">顶层键</span> {#top-level}
 
-| 名称 | 类型 | 默认 | 说明 |
-|---|---|---|---|
-| `arguments` | 映射 | 空 | 参数声明，见 [覆写参数](arguments.md#arguments) |
-| `http` | 映射 | 空 | 主机、重写、mock 与脚本，见 [HTTP 引擎](http.md#http) |
-| `cron` | 映射 | 空 | 定时脚本，见 [定时任务与管理脚本](cron.md#cron) |
-| `rules` | 列表 | 空 | 规则行，见 [规则与规则集](rules.md#rules) |
-| `rule-providers` | 映射 | 空 | 规则集声明，见 [规则与规则集](rules.md#rule-providers) |
-| `script-providers` | 映射 | 空 | 脚本来源，见 [定时任务与管理脚本](cron.md#script-providers) |
-| `dns` | 映射 | 空 | DNS 列表，见 [DNS 服务与 Hosts](dns.md#dns) |
-| `hosts` | 映射 | 空 | 域名解析，见 [DNS 服务与 Hosts](dns.md#hosts) |
+`arguments`、`http`、`cron`、`rule-providers`、`script-providers`、`dns`、`hosts` 是映射，`rules` 是列表；各键默认为空。
 
 ## <span class="concord-new-title">覆写参数</span> {#arguments}
 
@@ -65,14 +56,14 @@ Stash 覆写。
 
 ## <span class="concord-new-title">定时任务与管理脚本</span> {#cron}
 
-`cron` 含定时脚本；`script-providers` 含脚本来源。
+`cron` 含定时脚本；[`script-providers`](cron.md#script-providers) 含脚本来源。
 [定时任务与管理脚本](cron.md)
 
 ## <span class="concord-new-title">规则与规则集</span> {#rules}
 
-`rules` 含规则行；`rule-providers` 含规则集声明。
+`rules` 含规则行；[`rule-providers`](rules.md#rule-providers) 含规则集声明。
 [规则与规则集](rules.md)
 
 ## <span class="concord-new-title">DNS 服务与 Hosts</span> {#dns}
 
-`dns` 含 DNS 列表；`hosts` 含域名解析。[DNS 服务与 Hosts](dns.md)
+`dns` 含 DNS 列表；[`hosts`](dns.md#hosts) 含域名解析。[DNS 服务与 Hosts](dns.md)

@@ -1,5 +1,7 @@
 ---
-description: "Concord MITM Loon 插件：[Argument] 参数、[Rewrite] 旧式与新式行、新式脚本行。"
+description: "Concord MITM Loon
+插件：[Argument] 参数、[Rewrite]
+旧式与新式行、新式脚本行。"
 ---
 
 # <span class="concord-new-title">Loon 插件</span> <span class="concord-new-badge">✦ Concord 新增</span> {#loon}
@@ -24,21 +26,27 @@ cron "0 9 * * *" then script("https://cdn.test/daily.js") with tag="Daily"
 hostname = api.example.com, ads.example.com
 ```
 
-- `[Argument]` 声明开关 `enabled` 与文本 `host`，其值可在模块设置中更改。
-- `[Rule]` 行未写策略，策略为 `DIRECT`。
-- `[Rewrite]` 前两行是旧式行：拒绝请求、添加请求头，
-  `{host}` 替换为参数 `host` 的值。第三行是新式行：
-  开关为真且 URL 命中时，删除响应 JSON 中的 `data.ads`。
-- `[Script]` 是新式脚本行，运行时间为每天 9 点。
-- `[MITM]` 的 `hostname` 列出 `api.example.com` 与 `ads.example.com`。
+`[Argument]` 声明开关 `enabled` 与文本
+`host`，其值可在模块设置中更改。
+`[Rule]` 行未写策略，策略为 `DIRECT`。
+`[Rewrite]` 前两行是旧式行：拒绝请求、添加请求头，
+`{host}` 替换为参数 `host` 的值。第三行是新式行：
+开关为真且 URL 命中时，删除响应 JSON 中的 `data.ads`。
+`[Script]` 是新式脚本行，运行时间为每天 9 点。
+`[MITM]` 的 `hostname` 列出
+`api.example.com` 与
+`ads.example.com`。
 
-`[General]` 的 Surge 键、`[Rule]` 的基本写法与 `[Script]` 的旧式行
-在 [Surge 模块](../surge/index.md) 中。元数据中没有 `#!category` 时，
+`[General]` 的 Surge 键、`[Rule]`
+的基本写法与 `[Script]` 的旧式行
+在 [Surge 模块](../surge/index.md)
+中。元数据中没有 `#!category` 时，
 `#!tag` 是分类展示文字。
 
 ## <span class="concord-new-title">参数</span> {#argument}
 
-`[Argument]` 中参数的声明与参数值的使用，见[参数](argument.md)。
+`[Argument]`
+中参数的声明与参数值的使用，见[参数](argument.md)。
 
 ## <span class="concord-new-title">通用配置别名与差异</span> {#general-aliases}
 

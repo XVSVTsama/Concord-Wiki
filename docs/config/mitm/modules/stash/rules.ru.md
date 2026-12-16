@@ -12,15 +12,36 @@ rules:
   - RULE-SET,extra,DIRECT
 ```
 
-- Тип: список, каждая запись — одна строка правила.
-- Опущен: правила не присоединяются.
+Тип: список, каждая запись — одна строка правила. Опущен: правила не присоединяются.
 
-Политика `DIRECT` — прямое соединение, `REJECT` и родственные
-— отказы, а любое другое имя — исходящее направление в
-профиле. Нагрузка `RULE-SET` — имя набора правил,
-объявленного в [`rule-providers`](#rule-providers), а его
-политика определяет исходящее направление для соединений,
-совпадающих с этим набором.
+Любое другое имя политики — исходящее направление в профиле.
+
+## <span class="concord-new-title">DIRECT</span> {#direct}
+
+```yaml
+rules:
+  - DOMAIN-SUFFIX,example.com,DIRECT
+```
+
+`DIRECT` — прямое соединение.
+
+## <span class="concord-new-title">REJECT</span> {#reject}
+
+```yaml
+rules:
+  - DOMAIN-SUFFIX,ads.example.com,REJECT
+```
+
+`REJECT` и родственные имена — отказы.
+
+## <span class="concord-new-title">RULE-SET</span> {#rule-set}
+
+```yaml
+rules:
+  - RULE-SET,extra,DIRECT
+```
+
+Нагрузка `RULE-SET` — имя набора правил, объявленного в [`rule-providers`](#rule-providers), а его политика определяет исходящее направление для соединений, совпадающих с этим набором.
 
 ## <span class="concord-new-field">rule-providers</span> {#rule-providers}
 
@@ -43,57 +64,115 @@ rule-providers:
     interval: 86400
 ```
 
-| Имя | Значения | По умолчанию | Примечания |
-|---|---|---|---|
-| `behavior` | `domain` / `ipcidr` / `classical` | Обязательно | Форма содержимого |
-| `format` | `yaml` / `text` / `mrs` | `yaml` | Формат содержимого |
-| `type` | `inline` / `http` | `http` | Источник |
-| `payload` | Список | — | Содержимое при `type: inline`; см. ниже |
-| `url` | Строка | — | Обязателен при `type: http` или опущенном `type` |
-| `interval` | Целое число (секунды) | — | Интервал обновления |
-
 ### <span class="concord-new-field">behavior</span> {#behavior}
+
+Значения: `domain`, `ipcidr`, `classical`; обязательно.
 
 ```yaml
     behavior: domain
 ```
 
-- Значения: `domain`, `ipcidr`, `classical`; обязательно.
+`behavior` объявляет форму содержимого набора правил, внутри каждого объявления набора, и определяет, как читается каждая запись [`payload`](#payload) и удалённого содержимого. Он находится рядом с [`format`](#format): `behavior` — форма содержимого, `format` — формат файла.
 
-`behavior` объявляет форму содержимого набора правил, внутри
-каждого объявления набора, и определяет, как читается каждая
-запись [`payload`](#payload) и удалённого содержимого: записи
-`domain` — домены, `ipcidr` — CIDR, а `classical` — строки
-правил без политики. Он находится рядом с [`format`](#format):
-`behavior` — форма содержимого, `format` — формат файла.
+#### <span class="concord-new-title">domain</span> {#behavior-domain}
+
+```yaml
+    behavior: domain
+    type: inline
+    payload:
+      - ads.example.com
+```
+
+Каждая запись — один домен.
+
+#### <span class="concord-new-title">ipcidr</span> {#behavior-ipcidr}
+
+```yaml
+    behavior: ipcidr
+    type: inline
+    payload:
+      - 203.0.113.0/24
+```
+
+Каждая запись — один CIDR.
+
+#### <span class="concord-new-title">classical</span> {#behavior-classical}
+
+```yaml
+    behavior: classical
+    type: inline
+    payload:
+      - DOMAIN,x.test
+```
+
+Каждая запись — одно правило без политики, записывается как строка `rules` без политики; исходящее направление для совпадения определяет политика ссылающейся строки `RULE-SET`.
 
 ### <span class="concord-new-field">format</span> {#format}
+
+Значения: `yaml`, `text`, `mrs`. Опущен: `yaml`.
 
 ```yaml
     format: mrs
 ```
 
-- Значения: `yaml`, `text`, `mrs`.
-- Опущен: `yaml`.
+`format` — формат содержимого набора правил, одинаково для удалённого содержимого из `url` и inline-содержимого.
 
-`format` — формат содержимого набора правил, как удалённого
-содержимого из `url`, так и inline-содержимого. При
-`behavior: classical` формат — `yaml` или `text`.
+#### <span class="concord-new-title">yaml</span> {#format-yaml}
+
+```yaml
+    format: yaml
+```
+
+Формат содержимого — `yaml`. При `behavior: classical` формат — `yaml` или `text`.
+
+#### <span class="concord-new-title">text</span> {#format-text}
+
+```yaml
+    format: text
+```
+
+Формат содержимого — `text`. При `behavior: classical` формат — `yaml` или `text`.
+
+#### <span class="concord-new-title">mrs</span> {#format-mrs}
+
+```yaml
+    format: mrs
+```
+
+Формат содержимого — `mrs`.
 
 ### <span class="concord-new-field">type</span> {#type}
+
+Значения: `inline`, `http`. Опущен: `http`.
 
 ```yaml
     type: inline
 ```
 
-- Значения: `inline`, `http`.
-- Опущен: `http`.
+`type` определяет, откуда берётся содержимое.
 
-`type` определяет, откуда берётся содержимое: при `inline`
-оно записано в `payload` той же записи; при `http` (включая
-опущенный) оно даётся `url` той же записи.
+#### <span class="concord-new-title">inline</span> {#type-inline}
+
+```yaml
+    type: inline
+    payload:
+      - ads.example.com
+```
+
+Содержимое записывается в `payload` той же записи.
+
+#### <span class="concord-new-title">http</span> {#type-http}
+
+```yaml
+    type: http
+    url: https://cdn.test/remote.mrs
+```
+
+Содержимое даётся через `url` той же записи; опущенный `type` — то же, что `http`.
 
 ### <span class="concord-new-field">payload</span> {#payload}
+
+Тип: список. Опущен: у набора правил с `type: inline` нет inline-содержимого.
 
 ```yaml
     payload:
@@ -101,47 +180,28 @@ rule-providers:
       - tracker.example.net
 ```
 
-- Тип: список.
-- Опущен: у набора правил с `type: inline` нет
-  inline-содержимого.
-
-`payload` — содержимое набора правил при `type: inline`;
-каждая запись по `behavior` —:
-
-| `behavior` | Каждая запись |
-|---|---|
-| `domain` | Один домен |
-| `ipcidr` | Один CIDR |
-| `classical` | Одно правило без политики |
-
-Запись `classical` пишется как строка `rules` без политики,
-как в `DOMAIN,x.test`; исходящее направление при совпадении
-определяет политика ссылающейся строки `RULE-SET`.
+`payload` — содержимое набора правил при `type: inline`; форма каждой записи по `behavior` — в разделах под [`behavior`](#behavior).
 
 ### <span class="concord-new-field">url</span> {#url}
+
+Тип: строка. Опущен: у набора правил с `type: http` или опущенным `type` нет удалённого содержимого.
 
 ```yaml
     url: https://cdn.test/remote.mrs
 ```
 
-- Тип: строка.
-- Опущен: у набора правил с `type: http` или опущенным `type`
-  нет удалённого содержимого.
-
 `url` — адрес удалённого набора правил, рядом с `behavior` и
 `format`: содержимое читается по `format` и толкуется по
 `behavior`. Интервал обновления — [`interval`](#interval) той
-же записи.
+же записи. Обязателен при `type: http` или опущенном `type`.
 
 ### <span class="concord-new-field">interval</span> {#interval}
+
+Тип: целое число (секунды). Опущен: интервал обновления по умолчанию у хоста; `0` означает отсутствие обновлений.
 
 ```yaml
     interval: 86400
 ```
-
-- Тип: целое число (секунды).
-- Опущен: интервал обновления по умолчанию у хоста; `0` означает
-  отсутствие обновлений.
 
 `interval` — интервал обновления набора правил из `url`, в том
 же объявлении; он действует только на удалённое содержимое.

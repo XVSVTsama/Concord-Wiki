@@ -8,20 +8,20 @@
 DOMAIN-SUFFIX,{{{host}}},Proxy
 ```
 
-写法是 `#!arguments=名:缺省值,…`，逗号分隔，声明项有以下形式：
-
-| 写法 | 说明 |
-|---|---|
-| `名` | 缺省内容为空串 |
-| `名:缺省值` | 文本参数；缺省内容为第一个冒号之后的部分 |
-| `名:true`、`名:false` | 开关参数 |
-| `名:"a, b"` | 缺省内容可含逗号，最终内容不含外层引号 |
+写法是 `#!arguments=host:api.example.com,on:true`，逗号分隔。
 
 多行 `#!arguments` 声明的参数合在一起生效；
 引用行可位于声明之前。配置 `arguments` 中给出的值
 优先于缺省值，见[模块总览](../index.md#arguments)。
 
-## <span class="concord-new-title">`名`</span> {#name}
+```text
+[Rule]
+DOMAIN-SUFFIX,{{{host}}},Proxy
+#!arguments=host:api.example.com
+#!arguments=on:true
+```
+
+## <span class="concord-new-title">`#!arguments=host`</span> {#name}
 
 ```text
 #!arguments=host
@@ -34,7 +34,7 @@ hostname = %APPEND% {{{host}}}
 上例的 `hostname` 行最终为 `hostname = %APPEND%`；
 给出时为给出的值。参数名两侧的空格不计入名称。
 
-## <span class="concord-new-title">`名:缺省值`</span> {#name-default}
+## <span class="concord-new-title">`#!arguments=host:api.example.com`</span> {#name-default}
 
 ```text
 #!arguments=host:api.example.com,path:/v1
@@ -48,7 +48,7 @@ DOMAIN-SUFFIX,{{{host}}},Proxy
 配置 `arguments` 未给出该参数时，引用处为缺省内容；
 给出时为给出的值，给出的值不改变参数的文本类型。
 
-## <span class="concord-new-title">`名:true`、`名:false`</span> {#name-true-false}
+## <span class="concord-new-title">`#!arguments=on:true`, `#!arguments=on:false`</span> {#name-true-false}
 
 ```text
 #!arguments=on:true
@@ -59,12 +59,13 @@ hostname = %APPEND% {{{on}}}
 缺省内容恰为 `true` 或 `false` 时，参数为开关参数，
 缺省内容即该值。配置 `arguments` 给出的值同样以文本形式
 填入引用处。缺省内容为其他文本时，参数为文本参数，
-见 [`名:缺省值`](#name-default)。
+见 [`#!arguments=host:api.example.com`](#name-default)。
 
-## <span class="concord-new-title">`名:"a, b"`</span> {#name-quoted-default}
+## <span class="concord-new-title">`#!arguments=note:"a, b"`</span> {#name-quoted-default}
 
 ```text
 #!arguments=note:"a, b",host:api.example.com
+#!arguments=label:'a b'
 [Rule]
 DOMAIN-SUFFIX,{{{host}}},Proxy
 ```
@@ -75,7 +76,7 @@ DOMAIN-SUFFIX,{{{host}}},Proxy
 但其中的逗号仍分隔声明项。引号内的缺省内容恰为
 `true` 或 `false` 时，参数为开关参数。
 
-## <span class="concord-new-title">`{{{名}}}`</span> {#argument-reference}
+## <span class="concord-new-title">`{{{host}}}`</span> {#argument-reference}
 
 ```text
 #!arguments=host:api.example.com

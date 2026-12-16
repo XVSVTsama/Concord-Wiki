@@ -13,48 +13,153 @@ DEST-PORT,>=8000,Proxy
 ```
 
 `//`, `#` или `;` после пробела в конце строки начинает
-комментарий. Нагрузка в двойных кавычках может содержать
-запятые. Типы и опции не зависят от регистра. Портовая
-нагрузка — одно значение (`443`), диапазон (`80-90`),
-несколько значений (`80/443`) или сравнение (`>=8000`,
-`>8000`, `<=8000`, `<8000`, синонимы `=>` и `=<`).
+комментарий; нагрузка в двойных кавычках может содержать
+запятые; типы и опции не зависят от регистра:
+
+```text
+[Rule]
+DOMAIN-SUFFIX,ads.example.com,REJECT // комментарий
+DOMAIN-SUFFIX,ads.example.com,REJECT # комментарий
+DOMAIN-SUFFIX,ads.example.com,REJECT ; комментарий
+URL-REGEX,"^https://ads\.example\.com/a,b",REJECT
+domain-suffix,example.com,Proxy,EXTENDED-MATCHING
+```
+
+Портовые нагрузки имеют такие формы, `=>` и `=<` —
+синонимы `>=` и `<=`:
+
+```text
+[Rule]
+DEST-PORT,443,Proxy
+DEST-PORT,80-90,Proxy
+DEST-PORT,80/443,Proxy
+DEST-PORT,>=8000,Proxy
+DEST-PORT,>8000,Proxy
+DEST-PORT,<=8000,Proxy
+DEST-PORT,<8000,Proxy
+DEST-PORT,=>8000,Proxy
+DEST-PORT,=<8000,Proxy
+```
 
 Политика идёт после нагрузки; без неё действует `DIRECT`,
-и опции могут идти сразу после нагрузки:
+и опции могут идти сразу после нагрузки. Опции идут после
+политики:
 
-| Политика | Примечание |
-|---|---|
-| `DIRECT` | Напрямую |
-| `REJECT`, `REJECT-NO-DROP` | Отклонение |
-| `REJECT-DROP` | Отклонение, молча отбрасывается |
-| `REJECT-TINYGIF`, `REJECT-IMG` | Отклонение; HTTP-запросам MITM отвечают крошечным GIF |
-| `REJECT-DICT`, `REJECT-ARRAY` | Отклонение; HTTP-запросам MITM отвечают `{}` или `[]` |
-| `REJECT-200`, `REJECT-VIDEO` | Отклонение; HTTP-запросам MITM отвечают пустым ответом 200 |
-| Любое другое имя | Итоговый исходящий — исходящий конфигурации из `module-policy`, а без соответствия — исходящий с тем же именем |
+```text
+[Rule]
+DOMAIN-SUFFIX,example.com
+IP-CIDR,10.0.0.0/8,no-resolve
+```
 
-Имена встроенных политик не зависят от регистра; другие имена
-соответствуют `module-policy` и исходящим конфигурации как
-записаны. Опции идут после политики:
+Имена встроенных политик не зависят от регистра; другие
+имена соответствуют `module-policy` и исходящим
+конфигурации как записаны, итоговый исходящий — исходящий
+конфигурации из `module-policy`, а без соответствия —
+исходящий с тем же именем:
 
-| Опция | Примечание |
-|---|---|
-| `no-resolve` | Совпадение не запускает разрешение DNS |
-| `extended-matching` | Домен совпадает и с SNI, и с заголовком Host |
-| `requires-resolve` | Скрипт может читать разрешённый адрес |
-| `update-interval=<секунды>` | Интервал обновления URL-набора правил |
+```text
+[Rule]
+DOMAIN-SUFFIX,example.com,direct
+DOMAIN-SUFFIX,example.net,Proxy
+```
 
-Нагрузки `RULE-SET` и `DOMAIN-SET` имеют такие формы:
+Строка, начинающаяся с URL, — также правило набора
+правил, политика идёт после URL:
 
-| Форма нагрузки | Примечание |
-|---|---|
-| URL | Удалённый набор правил |
-| `LAN`, `SYSTEM` | Встроенный набор |
-| Имя `[Ruleset <имя>]` | Встроенный набор, объявленный в этом модуле |
-| Относительный путь | Файл, заданный в `attachments` |
+```text
+[Rule]
+https://cdn.test/rules.list,REJECT
+```
 
-Строка, начинающаяся с URL, — также правило набора правил,
-политика идёт после URL, как в
-`https://cdn.test/rules.list,REJECT`.
+## <span class="concord-new-title">DIRECT</span> {#direct}
+
+```text
+[Rule]
+DOMAIN-SUFFIX,example.com,DIRECT
+```
+
+Напрямую.
+
+## <span class="concord-new-title">REJECT</span> {#reject}
+
+```text
+[Rule]
+DOMAIN-SUFFIX,example.com,REJECT
+```
+
+Отклонение.
+
+## <span class="concord-new-title">REJECT-NO-DROP</span> {#reject-no-drop}
+
+```text
+[Rule]
+DOMAIN-SUFFIX,example.com,REJECT-NO-DROP
+```
+
+Отклонение.
+
+## <span class="concord-new-title">REJECT-DROP</span> {#reject-drop}
+
+```text
+[Rule]
+DOMAIN-SUFFIX,example.com,REJECT-DROP
+```
+
+Отклонение, молча отбрасывается.
+
+## <span class="concord-new-title">REJECT-TINYGIF</span> {#reject-tinygif}
+
+```text
+[Rule]
+DOMAIN-SUFFIX,example.com,REJECT-TINYGIF
+```
+
+Отклонение; HTTP-запросам MITM отвечают крошечным GIF.
+
+## <span class="concord-new-title">REJECT-IMG</span> {#reject-img}
+
+```text
+[Rule]
+DOMAIN-SUFFIX,example.com,REJECT-IMG
+```
+
+Отклонение; HTTP-запросам MITM отвечают крошечным GIF.
+
+## <span class="concord-new-title">REJECT-DICT</span> {#reject-dict}
+
+```text
+[Rule]
+DOMAIN-SUFFIX,example.com,REJECT-DICT
+```
+
+Отклонение; HTTP-запросам MITM отвечают `{}`.
+
+## <span class="concord-new-title">REJECT-ARRAY</span> {#reject-array}
+
+```text
+[Rule]
+DOMAIN-SUFFIX,example.com,REJECT-ARRAY
+```
+
+Отклонение; HTTP-запросам MITM отвечают `[]`.
+
+## <span class="concord-new-title">REJECT-200</span> {#reject-200}
+
+```text
+[Rule]
+DOMAIN-SUFFIX,example.com,REJECT-200
+```
+
+Отклонение; HTTP-запросам MITM отвечают пустым ответом 200.
+
+## <span class="concord-new-title">REJECT-VIDEO</span> {#reject-video}
+
+```text
+[Rule]
+DOMAIN-SUFFIX,example.com,REJECT-VIDEO
+```
+
+Отклонение; HTTP-запросам MITM отвечают пустым ответом 200.
 
 ## <span class="concord-new-title">DOMAIN</span> {#domain}
 
@@ -223,6 +328,7 @@ GEOSITE,cn,DIRECT
 ```text
 [Rule]
 NETWORK,UDP,DIRECT
+NETWORK,TCP,DIRECT
 ```
 
 Полезная нагрузка — `TCP` или `UDP`; совпадение по типу сети соединения. Строка встаёт перед собственными правилами конфигурации, по порядку модулей и затем строк. Без политики действует `DIRECT`, а опции могут идти сразу после нагрузки.
@@ -232,6 +338,8 @@ NETWORK,UDP,DIRECT
 ```text
 [Rule]
 PROTOCOL,UDP,DIRECT
+PROTOCOL,TCP,DIRECT
+AND,((PROTOCOL,QUIC),(DEST-PORT,443)),Proxy
 ```
 
 Полезная нагрузка — `TCP` или `UDP`; совпадение по типу сети соединения. Тип итогового правила — `NETWORK`. Внутри логического правила `PROTOCOL,QUIC` совпадает с тем же трафиком, что и `PROTOCOL,UDP`. Строка встаёт перед собственными правилами конфигурации, по порядку модулей и затем строк. Без политики действует `DIRECT`, а опции могут идти сразу после нагрузки.
@@ -270,7 +378,21 @@ SCRIPT,pick,Proxy,requires-resolve
 RULE-SET,https://cdn.test/rules.list,REJECT,update-interval=86400
 ```
 
-Полезная нагрузка указывает источник набора правил в формах из таблицы ниже; строка совпадает, когда совпадает правило из набора. К этому типу применимы `no-resolve` и, для URL-источников, `update-interval=<секунды>`. Итоговая форма — провайдер правил конфигурации и одно правило `RULE-SET`. Строка встаёт перед собственными правилами конфигурации, по порядку модулей и затем строк. Без политики действует `DIRECT`, а опции могут идти сразу после нагрузки.
+Формы нагрузки, на примерах: URL — удалённый набор правил,
+`LAN` и `SYSTEM` — встроенные наборы, `Mine` — встроенный
+набор, объявленный в `[Ruleset Mine]`, относительный путь —
+файл, заданный в `attachments`:
+
+```text
+[Rule]
+RULE-SET,https://cdn.test/rules.list,REJECT
+RULE-SET,LAN,DIRECT
+RULE-SET,SYSTEM,DIRECT
+RULE-SET,Mine,REJECT
+RULE-SET,rules.list,REJECT
+```
+
+Полезная нагрузка указывает источник набора правил; строка совпадает, когда совпадает правило из набора. К этому типу применимы `no-resolve` и, для URL-источников, `update-interval=<секунды>`. Итоговая форма — провайдер правил конфигурации и одно правило `RULE-SET`. Строка встаёт перед собственными правилами конфигурации, по порядку модулей и затем строк. Без политики действует `DIRECT`, а опции могут идти сразу после нагрузки.
 
 ## <span class="concord-new-title">DOMAIN-SET</span> {#domain-set}
 
@@ -351,6 +473,7 @@ SCRIPT,pick,Proxy,requires-resolve
 ```text
 [Rule]
 RULE-SET,https://cdn.test/rules.list,REJECT,update-interval=86400
+RULE-SET,https://cdn.test/rules.list,REJECT,update-interval=-1
 ```
 
 Опция формы `update-interval=<секунды>` после политики.
@@ -360,7 +483,7 @@ RULE-SET,https://cdn.test/rules.list,REJECT,update-interval=86400
 означает отсутствие обновлений, а без опции интервал —
 значение хоста по умолчанию.
 
-## <span class="concord-new-title">`[Ruleset <имя>]`</span> {#ruleset}
+## <span class="concord-new-title">`[Ruleset Mine]`</span> {#ruleset}
 
 ```text
 [Ruleset Mine]
@@ -390,14 +513,24 @@ RULE-SET,Mine,REJECT
 Каждая строка — `адрес[/префикс] = действие`; длину префикса
 можно опустить, отдельный адрес считается хостовым маршрутом.
 Строки встают перед собственными правилами конфигурации,
-вместе со строками `[Rule]` как правила модуля. Действия не
-зависят от регистра:
+вместе со строками `[Rule]` как правила модуля. Действия не зависят от регистра. Пропуск раздела означает
+отсутствие таких правил.
 
-| Действие | Примечание |
-|---|---|
-| `reject` | Отклонение |
-| `drop` | Молча отбрасывается |
+## <span class="concord-new-title">reject</span> {#ip-rewrite-reject}
 
-`reject` соответствует политике `REJECT`, а `drop` —
-`REJECT-DROP`. Пропуск раздела означает отсутствие таких
-правил.
+```text
+[IP Rewrite]
+10.0.0.0/8 = reject
+10.1.0.0/8 = REJECT
+```
+
+Отклонение, соответствует политике `REJECT`.
+
+## <span class="concord-new-title">drop</span> {#ip-rewrite-drop}
+
+```text
+[IP Rewrite]
+192.168.1.10 = drop
+```
+
+Молча отбрасывается, соответствует политике `REJECT-DROP`.

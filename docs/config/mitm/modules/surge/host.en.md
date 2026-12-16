@@ -10,15 +10,6 @@ api.example.com = 1.2.3.4
 *.cdn.example.com = server:https://dns.example.com/dns-query
 ```
 
-Target forms:
-
-| Target form | Notes |
-|---|---|
-| `1.2.3.4`, `1.2.3.4, 5.6.7.8` | IPs, comma-separated |
-| `alias.example.com` | Alias domain; may be mixed with IPs |
-| `server:<DNS server>` | That domain's `nameserver-policy`; server forms as in `[General]` |
-| `script:<script-name>` | Resolved by that `dns` script |
-
 IP, alias, and `script:` targets land in the configuration's
 `hosts`; `server:` targets land in `dns.nameserver-policy`.
 Within one landing place, for the same domain on multiple
@@ -27,7 +18,7 @@ configuration has the same domain the final entry is the
 module's. The two landing places hold their own entries for
 a domain and do not overwrite each other.
 
-## <span class="concord-new-title">`domain = <IP>`</span> {#ip-target}
+## <span class="concord-new-title">`api.example.com = 1.2.3.4`</span> {#ip-target}
 
 ```text
 [Host]
@@ -41,7 +32,7 @@ written order. The domain may carry `*` wildcards, as in
 writes an IP or alias target, the final entry is the later
 line's target.
 
-## <span class="concord-new-title">`domain = <alias domain>`</span> {#alias-target}
+## <span class="concord-new-title">`api.example.com = alias.example.com`</span> {#alias-target}
 
 ```text
 [Host]
@@ -55,7 +46,7 @@ written order. Alias and IP targets share the `hosts`
 landing place, so for the same domain on multiple lines the
 final entry is the later line's.
 
-## <span class="concord-new-title">`domain = server:<DNS server>`</span> {#server}
+## <span class="concord-new-title">`api.example.com = server:223.5.5.5`</span> {#server}
 
 ```text
 [Host]
@@ -73,7 +64,7 @@ to that one server. For the same domain on multiple
 an IP, alias, or `script:` line for the same domain holds a
 separate entry in `hosts` and does not overwrite this one.
 
-## <span class="concord-new-title">`domain = script:<script-name>`</span> {#script-target}
+## <span class="concord-new-title">`api.example.com = script:resolve`</span> {#script-target}
 
 ```text
 [Host]

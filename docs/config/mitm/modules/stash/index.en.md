@@ -46,16 +46,7 @@ one of `http`, `script-providers`, `cron`, `rules`, `tiles`,
 
 ## <span class="concord-new-field">Top-level keys</span> {#top-level}
 
-| Name | Type | Default | Notes |
-|---|---|---|---|
-| `arguments` | Mapping | Empty | Argument declarations; see [Override parameters](arguments.md#arguments) |
-| `http` | Mapping | Empty | Hosts, rewrites, mocks and scripts; see [HTTP engine](http.md#http) |
-| `cron` | Mapping | Empty | Scheduled scripts; see [Scheduled tasks and script management](cron.md#cron) |
-| `rules` | List | Empty | Rule lines; see [Rules and rule sets](rules.md#rules) |
-| `rule-providers` | Mapping | Empty | Rule-set declarations; see [Rules and rule sets](rules.md#rule-providers) |
-| `script-providers` | Mapping | Empty | Script sources; see [Scheduled tasks and script management](cron.md#script-providers) |
-| `dns` | Mapping | Empty | DNS lists; see [DNS service and hosts](dns.md#dns) |
-| `hosts` | Mapping | Empty | Domain resolution; see [DNS service and hosts](dns.md#hosts) |
+`arguments`, `http`, `cron`, `rule-providers`, `script-providers`, `dns` and `hosts` are mappings, and `rules` is a list; each key is empty by default.
 
 ## <span class="concord-new-title">Override parameters</span> {#arguments}
 
@@ -69,15 +60,15 @@ merge keys. [Override parameters](arguments.md)
 
 ## <span class="concord-new-title">Scheduled tasks and script management</span> {#cron}
 
-`cron` contains scheduled scripts; `script-providers` contains
+`cron` contains scheduled scripts; [`script-providers`](cron.md#script-providers) contains
 script sources. [Scheduled tasks and script management](cron.md)
 
 ## <span class="concord-new-title">Rules and rule sets</span> {#rules}
 
-`rules` contains rule lines; `rule-providers` contains rule-set
+`rules` contains rule lines; [`rule-providers`](rules.md#rule-providers) contains rule-set
 declarations. [Rules and rule sets](rules.md)
 
 ## <span class="concord-new-title">DNS service and hosts</span> {#dns}
 
-`dns` contains DNS lists; `hosts` contains domain resolution.
+`dns` contains DNS lists; [`hosts`](dns.md#hosts) contains domain resolution.
 [DNS service and hosts](dns.md)

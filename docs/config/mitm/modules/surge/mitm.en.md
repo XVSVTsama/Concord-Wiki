@@ -7,16 +7,8 @@ Key names are case-insensitive.
 ```text
 [MITM]
 hostname = %APPEND% *.example.com, -ads.example.com
-skip-server-cert-verify = true
+SKIP-SERVER-CERT-VERIFY = true
 ```
-
-| Key (value type) | Notes |
-|---|---|
-| `hostname` (host list) | Hosts this module asks to decrypt |
-| `hostname-disabled` (host list) | These entries are absent from the final `hostname` |
-| `h2` (`true`) | Offer HTTP/2 to clients |
-| `skip-server-cert-verify` (`true`) | Upstream server certificates are not verified for hosts matched by this module's `hostname` |
-| `client-source-address` (address/CIDR list) | Decrypt only for clients from these sources |
 
 ## <span class="concord-new-title">hostname</span> {#hostname}
 
@@ -24,29 +16,47 @@ skip-server-cert-verify = true
 [MITM]
 hostname = %APPEND% *.example.com, -ads.example.com
 hostname = %INSERT% api.example.com
+hostname = %APPEND% cdn?.example.com, api.example.com:8443
 ```
 
 A host list with the host syntax of the configuration's
 `hostname` ([MITM](../../index.md#hostname-语法)), including
 `*` and `?` wildcards, `-` exclusions, and `:port` suffixes.
-The entries enter the configuration's `mitm.hostname`, their
-position decided by the marker at the start of the value:
+The entries enter the configuration's `mitm.hostname`,
+their position decided by the marker at the start of the
+value. Lines with the same marker keep module order and
+then line order. Omitting the key leaves the
+configuration's `mitm.hostname` unchanged. This key's
+entries also decide the range of hosts
+`skip-server-cert-verify` applies to.
 
-| Marker | Position |
-|---|---|
-| `%INSERT%` | After the configuration `hostname`, before other modules' appended lines |
-| `%APPEND%` or no marker | After the configuration `hostname` and all `%INSERT%` lines |
+### <span class="concord-new-title">%INSERT%</span> {#insert}
 
-Lines with the same marker keep module order and then line
-order. Omitting the key leaves the configuration's
-`mitm.hostname` unchanged. This key's entries also decide
-the range of hosts `skip-server-cert-verify` applies to.
+```text
+[MITM]
+hostname = %INSERT% api.example.com
+```
+
+The entries go after the configuration `hostname`, before
+other modules' appended lines.
+
+### <span class="concord-new-title">%APPEND%</span> {#append}
+
+```text
+[MITM]
+hostname = %APPEND% *.example.com, -ads.example.com
+hostname = cdn.example.com
+```
+
+Entries with `%APPEND%` or no marker go after the
+configuration `hostname` and all `%INSERT%` lines.
 
 ## <span class="concord-new-title">hostname-disabled</span> {#hostname-disabled}
 
 ```text
 [MITM]
 hostname-disabled = ads.example.com
+hostname-disabled = %APPEND% tracker.example.com
 ```
 
 A host list with the host syntax of [`hostname`](#hostname).
@@ -97,6 +107,7 @@ it does not change the configuration's
 ```text
 [MITM]
 client-source-address = 192.168.1.0/24, -192.168.1.10
+client-source-address = %APPEND% 10.0.0.0/8
 ```
 
 An address/CIDR list; each entry is an address or a CIDR,

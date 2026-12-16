@@ -5,17 +5,31 @@
 Значения — списки через запятую; пропущенный ключ оставляет
 соответствующий список конфигурации неизменным.
 
-| Псевдоним | То же, что |
-|---|---|
-| `doh-server`, `doh3-server`, `doq-server` | `encrypted-dns-server` |
-| `bypass-tun` | `tun-excluded-routes` |
-| `include-tun` | `tun-included-routes` |
-| `real-ip` | `always-real-ip` |
+### <span class="concord-new-title">%INSERT%</span> {#insert}
 
-Маркер в начале значения-списка определяет, где его записи находятся
-в соответствующем списке конфигурации: `%INSERT%` — перед ним,
-`%APPEND%` — после него; список без маркера находится после
+```text
+real-ip = %INSERT% *.example.com
+```
+
+Маркер стоит в начале значения-списка. Записи `%INSERT%` находятся перед
+соответствующим списком конфигурации.
+
+### <span class="concord-new-title">%APPEND%</span> {#append}
+
+```text
+real-ip = %APPEND% *.example.com
+```
+
+Маркер стоит в начале значения-списка. Записи `%APPEND%` находятся после
 соответствующего списка конфигурации.
+
+### <span class="concord-new-title">Без маркера</span> {#no-marker}
+
+```text
+real-ip = *.example.com
+```
+
+Список без маркера находится после соответствующего списка конфигурации.
 
 ### <span class="concord-new-title">doh-server</span> {#doh-server}
 

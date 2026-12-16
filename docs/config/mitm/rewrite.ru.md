@@ -14,45 +14,124 @@ description: "Строки перезаписи MITM в Concord: синтакс�
 Хост HTTPS находится в [`hostname`](index.md#hostname), устройство доверяет
 CA; открытый HTTP не расшифровывается.
 
-- Пять видов перезаписи находятся в пяти списках под `mitm`, по одной строке.
-  Список может содержать пустые строки и строки комментариев, начинающиеся
-  с `#`.
-- Запрос по порядку проходит перезапись заголовков запроса, перезапись URL и
-  Map Local, подмену тела запроса, перезапись тела запроса и скрипты запроса.
-  Ответ по порядку проходит перезапись заголовков ответа, перезапись тела
-  ответа и скрипты ответа.
-- `url-rewrite`, `map-local` и `request-body-mock` выполняют только первую
-  совпавшую строку. `header-rewrite` и `body-rewrite` выполняют все строки
-  в порядке списка, и последующие строки видят то, что изменили предыдущие.
+Пять видов перезаписи находятся в пяти списках под `mitm`, по одной строке. Список может содержать пустые строки и строки комментариев, начинающиеся с `#`.
+
+Запрос по порядку проходит перезапись заголовков запроса, перезапись URL и Map Local, подмену тела запроса, перезапись тела запроса и скрипты запроса. Ответ по порядку проходит перезапись заголовков ответа, перезапись тела ответа и скрипты ответа.
+
+`url-rewrite`, `map-local` и `request-body-mock` выполняют только первую совпавшую строку. `header-rewrite` и `body-rewrite` выполняют все строки в порядке списка, и последующие строки видят то, что изменили предыдущие.
 
 ## <span class="concord-new-field">Общий синтаксис</span> {#通用语法}
 
-- Поля разделяются пробелами или табуляцией.
-- Фрагмент в двойных кавычках — одно поле, может содержать пробелы; сами
-  кавычки убираются.
-- Внутри кавычек только `\"` раскрывается в `"`, остальные обратные косые
-  черты остаются как написаны, а в регулярном выражении может прямо стоять
-  `\d`.
-- В записи `data="…"` значение в кавычках после `=` может содержать
-  пробелы, а кавычки внутри значения сохраняются; JSON пишется как
-  `data="{"k":1}"`.
-- Строка совпадает, когда её регулярное выражение URL совпадает с любой
-  частью всего URL; `^` ограничивает совпадение началом.
-- Регулярные выражения по умолчанию чувствительны к регистру. `(?i)`
-  означает нечувствительность к регистру.
+```text
+^https://api\.example\.com/v1/ https://api.example.com/v2/ 307
+```
+
+Поля разделяются пробелами или табуляцией.
+
+```text
+http-response ^https://api\.example\.com/ "a b" "c d"
+```
+
+Фрагмент в двойных кавычках — одно поле, может содержать пробелы; сами кавычки убираются.
+
+```text
+http-request ^https://api\.example\.com/\d+ header-add X-Id "a\"b"
+```
+
+Внутри кавычек только `\"` раскрывается в `"`, остальные обратные косые черты остаются как написаны, а в регулярном выражении может прямо стоять `\d`.
+
+```text
+^https://api\.example\.com/config data-type=json data="{"k":1}"
+```
+
+В записи `data="…"` значение в кавычках после `=` может содержать пробелы, а кавычки внутри значения сохраняются; JSON пишется как `data="{"k":1}"`.
+
+```text
+^https://ads\.example\.com/ reject-dict
+```
+
+Строка совпадает, когда её регулярное выражение URL совпадает с любой частью всего URL; `^` ограничивает совпадение началом.
+
+```text
+^(?i)https://ads\.example\.com/ reject-dict
+```
+
+Регулярные выражения по умолчанию чувствительны к регистру. `(?i)` означает нечувствительность к регистру.
 
 Замена URL, замена по регулярному выражению в заголовке, замена всего
 заголовка и замена по регулярному выражению в теле используют эти ссылки:
 
-| Ссылка | Раскрывается в |
-|---|---|
-| `$1`, `$2`, … | Группа захвата 1, 2, …; пусто, если группа не участвовала в совпадении |
-| `${name}` | Содержимое именованной группы захвата `(?<name>…)` |
-| `$&` или `$0` | Весь совпавший текст |
-| `` $` `` | Текст перед совпадением |
-| `$'` | Текст после совпадения |
-| `$_` | Весь заменяемый текст |
-| `$$` | Буквальный `$` |
+### <span class="concord-new-field">$1</span> {#ref-1}
+
+Группа захвата 1; пусто, если группа не участвовала в совпадении.
+
+```text
+^https://old\.example\.com/(.*)$ https://new.example.com/$1 header
+```
+
+### <span class="concord-new-field">$2</span> {#ref-2}
+
+Группа захвата 2; пусто, если группа не участвовала в совпадении.
+
+```text
+^https://old\.example\.com/([^/]+)/(.*)$ https://new.example.com/$2 header
+```
+
+### <span class="concord-new-field">${host}</span> {#ref-name}
+
+Содержимое именованной группы захвата `(?<host>…)`
+
+```text
+^https://(?<host>[^.]+)\.example\.com/ https://example.com/${host} header
+```
+
+### <span class="concord-new-field">$&</span> {#ref-amp}
+
+Весь совпавший текст.
+
+```text
+^https://api\.example\.com/.*$ https://new.example.com/$& header
+```
+
+### <span class="concord-new-field">$0</span> {#ref-0}
+
+Весь совпавший текст.
+
+```text
+^https://api\.example\.com/.*$ https://new.example.com/$0 header
+```
+
+### <span class="concord-new-field">$`</span> {#ref-backtick}
+
+Текст перед совпадением
+
+```text
+^https://api\.example\.com/.*$ https://new.example.com/$` header
+```
+
+### <span class="concord-new-field">$'</span> {#ref-quote}
+
+Текст после совпадения
+
+```text
+^https://api\.example\.com/.*$ https://new.example.com/$' header
+```
+
+### <span class="concord-new-field">$_</span> {#ref-underscore}
+
+Весь заменяемый текст
+
+```text
+^https://api\.example\.com/.*$ https://new.example.com/$_ header
+```
+
+### <span class="concord-new-field">$$</span> {#ref-dollar}
+
+Буквальный `$`
+
+```text
+^https://api\.example\.com/ https://new.example.com/$$ header
+```
 
 ## <span class="concord-new-field">Условия на заголовки</span> {#头部条件}
 
@@ -60,10 +139,21 @@ CA; открытый HTTP не расшифровывается.
 HTTP-скрипты несут условие на заголовки после регулярного выражения URL и
 перед действием. Соответствующая форма `url-rewrite` — `url-and-header`.
 
-| Условие | Где появляется и по чему проверяется |
-|---|---|
-| `request-head <регулярное выражение>` | Могут нести правила запроса и ответа; проверяется по тексту заголовков запроса |
-| `response-head <регулярное выражение>` | Могут нести правила ответа; проверяется по тексту заголовков ответа |
+### <span class="concord-new-field">request-head</span> {#request-head}
+
+Могут нести правила запроса и ответа; проверяется по тексту заголовков запроса
+
+```text
+http-request ^https://api\.example\.com/ request-head "(?i)^X-App-Version: 2\." header-add X-Seen yes
+```
+
+### <span class="concord-new-field">response-head</span> {#response-head}
+
+Могут нести правила ответа; проверяется по тексту заголовков ответа
+
+```text
+http-response ^https://api\.example\.com/ response-head "^HTTP/1\.1 200" header-add X-Seen yes
+```
 
 Оба условия могут появляться одновременно, и строка выполняется, только
 если совпадут оба; каждое условие появляется не более одного раза. Имена
@@ -102,29 +192,46 @@ http-response ^https://api\.example\.com/ request-head "(?i)^X-App-Version: 2\."
 Выполняется только первая совпавшая строка. Имена действий признаются
 только в нижнем регистре.
 
-| Форма | Описание |
-|---|---|
-| `<регулярное выражение URL> <URL замены>` | Действие по умолчанию `header`, переписать URL и продолжать отправку |
-| `<регулярное выражение URL> <URL замены> header\|302\|307` | То же, действие пишется после URL замены |
-| `<регулярное выражение URL> <действие класса reject>` | Действие отклонения, без URL замены |
-| `<регулярное выражение URL> _ <действие класса reject>` или `<регулярное выражение URL> <действие класса reject> _` | `_` — заполнитель на месте URL замены, эффект тот же |
-| `<регулярное выражение URL> url <действие> [URL замены]` | Действие пишется после `url` |
-| `<регулярное выражение URL> <регулярное выражение заголовков> url-and-header <действие> [URL замены]` | Выполняется, когда совпадают и URL, и текст заголовков запроса |
+```text
+^https://old\.example\.com/(.*)$ https://new.example.com/$1
+```
+
+Действие по умолчанию `header`, переписать URL и продолжать отправку
+
+```text
+^https://api\.example\.com/v1/ https://api.example.com/v2/ 307
+```
+
+То же, действие пишется после URL замены
+
+```text
+^https://ads\.example\.com/ reject-dict
+```
+
+Действие отклонения, без URL замены
+
+```text
+^https://tracker\.example\.com/ _ reject
+^https://tracker\.example\.com/ reject _
+```
+
+`_` — заполнитель на месте URL замены, эффект тот же
+
+```text
+^https://api\.example\.com/config url reject-dict
+```
+
+Действие пишется после `url`
+
+```text
+^https://api\.example\.com/ "(?i)^User-Agent: .*OldApp" url-and-header reject-200
+```
+
+Выполняется, когда совпадают и URL, и текст заголовков запроса
 
 URL замены заменяет только совпавшую часть, несовпавший текст до и после
 сохраняется, а также могут использоваться ссылки на группы захвата. URL
 замены для `header`, `302` и `307` обязателен и не равен `_`.
-
-| Действие | Результат |
-|---|---|
-| `header` | Переписать URL запроса и продолжать отправку, не уведомляя клиента |
-| `302` | Ответить 302, `Location` — URL замены, тело пустое |
-| `307` | Ответить 307, в остальном как `302` |
-| `reject` | Ответить пустым ответом 404, наверх не отправлять |
-| `reject-200` | Ответить пустым ответом 200 |
-| `reject-img`, `reject-tinygif` | Ответить 200 с GIF 1×1, `Content-Type: image/gif` |
-| `reject-dict` | Ответить 200 с `{}`, `Content-Type: application/json` |
-| `reject-array` | Ответить 200 с `[]`, `Content-Type: application/json` |
 
 `header`, `302` и `307` несут URL замены; действия отклонения его не несут.
 
@@ -138,6 +245,78 @@ URL; `url-rewrite` повторно не выполняется. Отклоне�
 ^https://api\.example\.com/ "(?i)^User-Agent: .*OldApp" url-and-header reject-200
 ```
 
+### <span class="concord-new-field">header</span> {#header}
+
+Переписать URL запроса и продолжать отправку, не уведомляя клиента
+
+```text
+^https://old\.example\.com/(.*)$ https://new.example.com/$1 header
+```
+
+### <span class="concord-new-field">302</span> {#302}
+
+Ответить 302, `Location` — URL замены, тело пустое
+
+```text
+^https://api\.example\.com/v1/ https://api.example.com/v2/ 302
+```
+
+### <span class="concord-new-field">307</span> {#307}
+
+Ответить 307, в остальном как `302`
+
+```text
+^https://api\.example\.com/v1/ https://api.example.com/v2/ 307
+```
+
+### <span class="concord-new-field">reject</span> {#reject}
+
+Ответить пустым ответом 404, наверх не отправлять
+
+```text
+^https://tracker\.example\.com/ _ reject
+```
+
+### <span class="concord-new-field">reject-200</span> {#reject-200}
+
+Ответить пустым ответом 200
+
+```text
+^https://api\.example\.com/ _ reject-200
+```
+
+### <span class="concord-new-field">reject-img</span> {#reject-img}
+
+Ответить 200 с GIF 1×1, `Content-Type: image/gif`
+
+```text
+^https://ads\.example\.com/banner reject-img
+```
+
+### <span class="concord-new-field">reject-tinygif</span> {#reject-tinygif}
+
+Ответить 200 с GIF 1×1, `Content-Type: image/gif`
+
+```text
+^https://ads\.example\.com/banner reject-tinygif
+```
+
+### <span class="concord-new-field">reject-dict</span> {#reject-dict}
+
+Ответить 200 с `{}`, `Content-Type: application/json`
+
+```text
+^https://ads\.example\.com/ reject-dict
+```
+
+### <span class="concord-new-field">reject-array</span> {#reject-array}
+
+Ответить 200 с `[]`, `Content-Type: application/json`
+
+```text
+^https://ads\.example\.com/list reject-array
+```
+
 ## <span class="concord-new-field">header-rewrite</span> {#header-rewrite}
 
 Следующие две строки соответственно добавляют к запросам
@@ -149,21 +328,13 @@ http-response ^https://api\.example\.com/ header-del X-Powered-By
 ```
 
 ```text
-[http-request|http-response] <регулярное выражение URL> [условия на заголовки…] <действие> …
+http-response ^https://api\.example\.com/ response-head "^HTTP/1\.1 200" header-add X-Seen yes
 ```
 
 Префикс направления по умолчанию — `http-request`. Префикс и имена
 действий нечувствительны к регистру. Все совпавшие строки выполняются в
 порядке списка, и последующие строки видят заголовки, изменённые
 предыдущими.
-
-| Действие | Результат |
-|---|---|
-| `header-add <имя> <значение>` | Добавить заголовок. Если заголовок с тем же именем уже есть, они сосуществуют, а не перекрывают друг друга |
-| `header-replace <имя> <значение>` | Заменить все значения одноимённого заголовка этим одним. Если такого заголовка изначально нет, заголовки остаются без изменений |
-| `header-del <имя>` | Удалить все значения одноимённого заголовка. Если его изначально нет, заголовки остаются без изменений |
-| `header-replace-regex <имя> <регулярное выражение> <замена>` | Выполнить замену по регулярному выражению в каждом значении одноимённого заголовка, заменяются все совпадения в значении |
-| `header-text-replace <регулярное выражение> <замена>` | Выполнить замену по регулярному выражению во всём тексте заголовков, заменяются все совпадения, могут меняться метод, путь, код статуса и заголовки |
 
 Значение для `header-add` и `header-replace` — весь оставшийся текст до
 конца строки, оно может содержать пробелы. Замены по регулярному выражению
@@ -177,10 +348,49 @@ http-request ^https://api\.example\.com/legacy header-text-replace "^GET " "POST
 http-response ^https://api\.example\.com/ header-text-replace "^HTTP/1\.1 404" "HTTP/1.1 200"
 ```
 
-- Действия с заголовками ищут заголовки по имени без учёта регистра.
-- После замены всего заголовка метод и путь запроса и код статуса ответа
-  могут отличаться от исходных значений, путь начинается с `/`, а целевой
-  хост остаётся исходным.
+Действия с заголовками ищут заголовки по имени без учёта регистра.
+
+После замены всего заголовка метод и путь запроса и код статуса ответа могут отличаться от исходных значений, путь начинается с `/`, а целевой хост остаётся исходным.
+
+### <span class="concord-new-field">header-add</span> {#header-add}
+
+Добавить заголовок. Если заголовок с тем же именем уже есть, они сосуществуют, а не перекрывают друг друга
+
+```text
+http-request ^https://api\.example\.com/ header-add X-Client concord
+```
+
+### <span class="concord-new-field">header-replace</span> {#header-replace}
+
+Заменить все значения одноимённого заголовка этим одним. Если такого заголовка изначально нет, заголовки остаются без изменений
+
+```text
+http-request ^https://api\.example\.com/ header-replace User-Agent MyApp/2.0 (iPhone)
+```
+
+### <span class="concord-new-field">header-del</span> {#header-del}
+
+Удалить все значения одноимённого заголовка. Если его изначально нет, заголовки остаются без изменений
+
+```text
+http-response ^https://api\.example\.com/ header-del X-Powered-By
+```
+
+### <span class="concord-new-field">header-replace-regex</span> {#header-replace-regex}
+
+Выполнить замену по регулярному выражению в каждом значении одноимённого заголовка, заменяются все совпадения в значении
+
+```text
+http-request ^https://api\.example\.com/ header-replace-regex Cookie "session=([0-9a-f]+)" "session=$1; theme=dark"
+```
+
+### <span class="concord-new-field">header-text-replace</span> {#header-text-replace}
+
+Выполнить замену по регулярному выражению во всём тексте заголовков, заменяются все совпадения, могут меняться метод, путь, код статуса и заголовки
+
+```text
+http-request ^https://api\.example\.com/legacy header-text-replace "^GET " "POST "
+```
 
 ## <span class="concord-new-field">body-rewrite</span> {#body-rewrite}
 
@@ -204,7 +414,7 @@ http-request ^https://api\.example\.com/login "password":"[^"]*" "password":""
 ```
 
 ```text
-http-request|http-response <регулярное выражение URL> [условия на заголовки…] <регулярное выражение тела> <замена> [<регулярное выражение тела> <замена> …]
+http-response ^https://api\.example\.com/ "vip":false "vip":true "level":0 "level":9
 ```
 
 Регулярные выражения тела и замены появляются парами, пар может быть
@@ -222,7 +432,7 @@ http-request-jq ^https://api\.example\.com/track del(.device_id)
 ```
 
 ```text
-http-request-jq|http-response-jq <регулярное выражение URL> [условия на заголовки…] <выражение jq>
+http-response-jq ^https://api\.example\.com/user .vip = true | .level = 9
 ```
 
 Выражение jq — весь оставшийся текст до конца строки, оно может содержать
@@ -243,38 +453,102 @@ http-request-jq|http-response-jq <регулярное выражение URL> [
 Выполняется только первая совпавшая строка, запрос наверх не отправляется.
 
 ```text
-<регулярное выражение URL> [request-head <регулярное выражение>] data-type=<тип> data=<данные> [status-code=<код>] [header=<заголовок>]
+^https://api\.example\.com/config request-head "(?i)^X-App-Version: 2\." data-type=json data="{"maintenance":false}" status-code=200 header="X-Source: local"
 ```
 
 Параметры могут идти в любом порядке, имена параметров нечувствительны к
-регистру. Параметр имеет форму `имя=значение`. Если один и тот же параметр
+регистру. Параметр имеет форму вида `data-type=json`. Если один и тот же параметр
 появляется несколько раз, действует последний из них.
 
-| Параметр | Значение и значение по умолчанию |
-|---|---|
-| `data-type` | `text`, `json`, `base64`, `tiny-gif`, `file`, признаётся только нижний регистр; по умолчанию `file` |
-| `data` | Данные тела, смысл зависит от `data-type`. При `tiny-gif` этот параметр не влияет на ответ и может опускаться; в остальных случаях по умолчанию пусто |
-| `status-code` | Целое число от 200 до 999, по умолчанию 200 |
-| `header` | Заголовки ответа. Если `Content-Type` не задан, используется значение по умолчанию для `data-type` |
+### <span class="concord-new-field">data-type</span> {#data-type}
 
-| `data-type` | Что значит `data` | `Content-Type` по умолчанию |
-|---|---|---|
-| `text` | Текстовое тело отвечает как написано | `text/plain; charset=utf-8` |
-| `json` | Текстовое тело отвечает как написано | `application/json` |
-| `base64` | Тело в кодировке base64, перед ответом декодируется | `application/octet-stream` |
-| `tiny-gif` | `data` не влияет на ответ, всегда отвечает GIF 1×1 | `image/gif` |
-| `file` | Имя файла в каталоге ресурсов (`mitm/resources/` под домашним каталогом) | Зависит от расширения, при других расширениях — `application/octet-stream` |
+`text`, `json`, `base64`, `tiny-gif`, `file`, признаётся только нижний регистр; по умолчанию `file`
+
+```text
+^https://api\.example\.com/config data-type=json data="{"maintenance":false}"
+```
+
+#### <span class="concord-new-field">text</span> {#data-type-text}
+
+Текстовое тело отвечает как написано. `Content-Type` по умолчанию: `text/plain; charset=utf-8`.
+
+```text
+^https://api\.example\.com/notice data-type=text data="hello world"
+```
+
+#### <span class="concord-new-field">json</span> {#data-type-json}
+
+Текстовое тело отвечает как написано. `Content-Type` по умолчанию: `application/json`.
+
+```text
+^https://api\.example\.com/config data-type=json data="{"maintenance":false}"
+```
+
+#### <span class="concord-new-field">base64</span> {#data-type-base64}
+
+Тело в кодировке base64, перед ответом декодируется. `Content-Type` по умолчанию: `application/octet-stream`.
+
+```text
+^https://api\.example\.com/blob data-type=base64 data=aGVsbG8=
+```
+
+#### <span class="concord-new-field">tiny-gif</span> {#data-type-tiny-gif}
+
+`data` не влияет на ответ, всегда отвечает GIF 1×1. `Content-Type` по умолчанию: `image/gif`.
+
+```text
+^https://ads\.example\.com/banner data-type=tiny-gif
+```
+
+#### <span class="concord-new-field">file</span> {#data-type-file}
+
+Имя файла в каталоге ресурсов (`mitm/resources/` под домашним каталогом). `Content-Type` по умолчанию: Зависит от расширения, при других расширениях — `application/octet-stream`.
+
+```text
+^https://cdn\.example\.com/app\.js data=app.js
+```
 
 `Content-Type` по умолчанию, определяемый по расширению для `file`,
 покрывает avif, css, gif, htm/html, jpeg/jpg, js/mjs, json, pdf, png,
 svg, wasm, webp, xml, txt.
 
+### <span class="concord-new-field">data</span> {#data}
+
+Данные тела, смысл зависит от `data-type`. При `tiny-gif` этот параметр не влияет на ответ и может опускаться; в остальных случаях по умолчанию пусто
+
+```text
+^https://api\.example\.com/config data-type=json data="{"maintenance":false}"
+```
+
+### <span class="concord-new-field">status-code</span> {#status-code}
+
+Целое число от 200 до 999, по умолчанию 200
+
+```text
+^https://api\.example\.com/config data-type=json data="{"maintenance":false}" status-code=200
+```
+
+### <span class="concord-new-field">header</span> {#map-local-header}
+
+Заголовки ответа. Если `Content-Type` не задан, используется значение по умолчанию для `data-type`
+
+```text
+^https://api\.example\.com/notice data-type=text data="hello world" header="X-Source: local|Cache-Control: no-store"
+```
+
 У `header` две формы записи:
 
-- когда значение содержит `:`, каждая часть, разделённая `|`, становится
-  одним заголовком ответа, например `header="Name: value|Name2: value2"`;
-- когда значение не содержит `:`, каждая строка результата декодирования
-  base64 становится одним заголовком ответа, например `header=<base64>`.
+```text
+^https://api\.example\.com/notice data-type=text data="hello world" header="Name: value|Name2: value2"
+```
+
+когда значение содержит `:`, каждая часть, разделённая `|`, становится одним заголовком ответа, например `header="Name: value|Name2: value2"`;
+
+```text
+^https://api\.example\.com/notice data-type=text data=hello header=<base64>
+```
+
+когда значение не содержит `:`, каждая строка результата декодирования base64 становится одним заголовком ответа, например `header=<base64>`.
 
 Одно имя заголовка может появляться несколько раз, и все они сохраняются
 в ответе.
@@ -297,10 +571,6 @@ svg, wasm, webp, xml, txt.
 данные отправляются наверх как тело запроса, то же касается запросов, у
 которых тела изначально не было.
 
-- В заголовках запроса, отправляемых наверх, заголовки из `header`
-  заменяют исходные заголовки запроса с тем же именем; если
-  `Content-Type` не задан, запрос несёт значение по умолчанию для
-  `data-type`. `Content-Encoding`, `Transfer-Encoding` и `Trailer`
-  больше не появляются, а длина соответствует новому телу.
-- Последующие перезаписи тела запроса и скрипты запроса видят заменённое
-  тело.
+В заголовках запроса, отправляемых наверх, заголовки из `header` заменяют исходные заголовки запроса с тем же именем; если `Content-Type` не задан, запрос несёт значение по умолчанию для `data-type`. `Content-Encoding`, `Transfer-Encoding` и `Trailer` больше не появляются, а длина соответствует новому телу.
+
+Последующие перезаписи тела запроса и скрипты запроса видят заменённое тело.

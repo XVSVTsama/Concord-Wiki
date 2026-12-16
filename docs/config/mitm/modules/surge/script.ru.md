@@ -9,19 +9,11 @@
 ```text
 [Script]
 clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,script-path=https://cdn.test/clean.js
+clean2 = type=HTTP-RESPONSE,pattern=^https://api\.example\.com/,script-path=https://cdn.test/clean.js
 ```
 
-Значения `type` следующие; пропущенный или пустой `type` —
-`generic`, значения не зависят от регистра:
-
-| Тип | Примечание |
-|---|---|
-| `http-request`, `http-response` | Перед отправкой запроса или после возвращения ответа, когда `pattern` совпадает |
-| `cron` | Выполняется по расписанию `cronexp` |
-| `event` | Выполняется, когда происходит событие |
-| `generic` | Выполняется вручную хостом |
-| `rule` | Отвечает, совпадает ли, когда на него ссылается правило `SCRIPT` |
-| `dns` | Отвечает разрешением, когда на него ссылается `script:` в `[Host]` |
+Пропущенный или пустой `type` — `generic`, значения не
+зависят от регистра.
 
 ## <span class="concord-new-title">http-request</span> {#http-request}
 
@@ -83,6 +75,8 @@ net = type=event,event-name=network-changed,script-path=net.js
 ```text
 [Script]
 tool = type=generic,script-path=tool.js
+tool2 = script-path=tool.js
+tool3 = type=,script-path=tool.js
 ```
 
 Скрипт `type=generic` выполняется, когда хост выполняет его
@@ -124,7 +118,9 @@ api.example.com = script:resolve
 
 ```text
 [Script]
-net = type=event,event-name=engine-started,script-path=net.js
+net = type=event,event-name=network-changed,script-path=net.js
+net2 = type=event,event-name=engine-started,script-path=net.js
+net3 = type=event,event-name=profile-reloaded,script-path=net.js
 ```
 
 Событие, по которому выполняется скрипт `event`, одно из

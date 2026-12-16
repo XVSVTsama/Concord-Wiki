@@ -7,26 +7,37 @@ separated by spaces or tabs:
 <URL regex> [-|_] <action> <values…>
 ```
 
-- Content in double quotes is one field; `\"` in it is a literal quote.
-- Single quotes at the start of a field or after `=` enclose content;
-  elsewhere a single quote is an ordinary character.
-- The `-` or `_` between the regex and the action is an optional
-  separator.
-- Action names are case-insensitive.
+### <span class="concord-new-title">"hello world"</span> {#double-quotes}
+
+```text
+^https://api\.example\.com/config mock-response-body data="hello world"
+```
+
+Content in double quotes is one field; `\"` in it is a literal quote.
+
+### <span class="concord-new-title">'hello world'</span> {#single-quotes}
+
+```text
+^https://api\.example\.com/config mock-response-body data='hello world'
+```
+
+Single quotes at the start of a field or after `=` enclose content;
+single quotes elsewhere are ordinary characters.
+
+### <span class="concord-new-title">- / _</span> {#separator}
+
+```text
+^https://api\.example\.com/ - reject
+^https://api\.example\.com/ _ REJECT
+```
+
+The `-` or `_` between the regex and the action is an optional
+separator. Action names are case-insensitive.
 
 ## <span class="concord-new-field">Reject actions</span>
 
 Reject actions take no values; a match is answered at once and nothing is
-sent upstream:
-
-| Action | Answer |
-|---|---|
-| `reject`, `reject-drop`, `reject-no-drop` | The request is refused |
-| `reject-200` | 200 with an empty body |
-| `reject-img`, `reject-tinygif` | A 1×1 GIF |
-| `reject-dict` | `{}` |
-| `reject-array` | `[]` |
-| `reject-video` | 200 with an empty `video/mp4` body |
+sent upstream.
 
 ### <span class="concord-new-title">reject</span> {#reject}
 
@@ -112,17 +123,24 @@ empty body, and content type `video/mp4`; nothing is sent upstream.
 
 ## <span class="concord-new-field">Rewriting the URL</span>
 
-| Form | Meaning |
-|---|---|
-| `<regex> 302 <target>`, `<regex> 307 <target>` | Redirect to the target with that status code |
-| `<regex> header <target>` | Rewrite the request URL and send it on |
-| `<regex> <target> 302\|307\|header` | The action after the target; same meaning |
-| `<regex> <target>` | Target only, with the same effect as `header` |
-| `<regex> url …` | The form and effect of the `url` form in [Rewrite lines](../../rewrite.md#url-rewrite) |
+### <span class="concord-new-title">^https://old\.example\.com/(.*) https://new.example.com/$1 302</span> {#action-after-target}
 
-`$1` and the like in the target string are the URL regex's capture
-groups. The action can also follow the target, the line remaining
-regex, target, action in three fields.
+```text
+^https://old\.example\.com/(.*) https://new.example.com/$1 302
+```
+
+The action after the target has the same meaning; the line is still
+regex, target, and action. `$1` and the like in the target string are
+the URL regex's capture groups.
+
+### <span class="concord-new-title">^https://old\.example\.com/(.*) https://new.example.com/$1</span> {#target-only}
+
+```text
+^https://old\.example\.com/(.*) https://new.example.com/$1
+```
+
+Target only, with the same effect as `header`. `$1` and the like in the
+target string are the URL regex's capture groups.
 
 ### <span class="concord-new-title">302</span> {#status-302}
 
@@ -170,17 +188,32 @@ the whole line is read in that form.
 
 ## <span class="concord-new-field">Header actions</span>
 
-The header actions are `header-add`, `header-del`, `header-replace`, and
-`header-replace-regex`. They may carry a `request-`/`response-` prefix;
-without one they act on request headers. One line can hold several
-groups, each acting on the same message head in written order:
+One line can hold several groups of a header action, each acting on the
+same message head in written order.
 
-| Action | Each group | Meaning |
-|---|---|---|
-| `header-add` | `<name> <value>` | Add a header |
-| `header-replace` | `<name> <value>` | Replace the header value |
-| `header-del` | `<name>` | Delete the header |
-| `header-replace-regex` | `<name> <regex> <replacement>` | Regex-replace within the header value |
+### <span class="concord-new-title">request-</span> {#request-prefix}
+
+```text
+^https://api\.example\.com/ request-header-add X-Env prod
+```
+
+An action with the `request-` prefix acts on request headers.
+
+### <span class="concord-new-title">response-</span> {#response-prefix}
+
+```text
+^https://api\.example\.com/ response-header-add X-Env prod
+```
+
+An action with the `response-` prefix acts on response headers.
+
+### <span class="concord-new-title">No prefix</span> {#no-prefix}
+
+```text
+^https://api\.example\.com/ header-add X-Env prod
+```
+
+An action without a prefix acts on request headers.
 
 ### <span class="concord-new-title">header-add</span> {#header-add}
 
@@ -230,22 +263,43 @@ response headers; no prefix means request headers.
 
 ## <span class="concord-new-field">Body actions</span>
 
-Body actions may carry a `request-`/`response-` prefix; without one they
-act on the request body. Several pairs or paths on one line act on the
-same body in written order:
+Several pairs or paths of a body action on one line act on the same body
+in written order.
 
-| Action | Form | Meaning |
-|---|---|---|
-| `body-replace-regex` | `<regex> <replacement> …` | In pairs; several pairs allowed |
-| `body-json-jq` | `<jq expression>` | The expression is the remaining text to the end of the line; a matching pair of quotes around it is not part of the expression |
-| `body-json-add` | `<key-path> <value> …` | In pairs; writes even if the path is absent |
-| `body-json-replace` | `<key-path> <value> …` | In pairs; does not write if the path is absent or `null` |
-| `body-json-del` | `<key-path> …` | Deletes these paths |
+### <span class="concord-new-title">request-</span> {#request-body-prefix}
 
-Key paths are dot-separated, `[n]` is an array item, and a `$` prefix
-is allowed, as in `data.ads[0]` or `$.data.ads`. A value is a JSON value
-(a number, boolean, `null`, object, array, or quoted string); non-JSON
-text is a string value. In a string, `\x20` stands for a space.
+```text
+^https://api\.example\.com/ request-body-json-del data.ads
+```
+
+An action with the `request-` prefix acts on the request body.
+
+### <span class="concord-new-title">response-</span> {#response-body-prefix}
+
+```text
+^https://api\.example\.com/ response-body-json-del data.ads
+```
+
+An action with the `response-` prefix acts on the response body.
+
+### <span class="concord-new-title">No prefix</span> {#no-body-prefix}
+
+```text
+^https://api\.example\.com/ body-json-del data.ads
+```
+
+An action without a prefix acts on the request body.
+
+### <span class="concord-new-title">data.ads[0]</span> {#key-path}
+
+```text
+^https://api\.example\.com/ response-body-json-add data.ads[0] true $.data.level 3
+```
+
+A key path is written dotted, `[n]` is an array item, and a `$` prefix
+is allowed, as in `data.ads[0]` and `$.data.ads`. A value is a JSON
+value (number, boolean, `null`, object, array, quoted string); non-JSON
+text is a string value. `\x20` in a string stands for a space.
 
 ### <span class="concord-new-title">body-replace-regex</span> {#body-replace-regex}
 
@@ -312,15 +366,7 @@ body; no prefix means the request body.
 `mock-request-body` sends the data upstream as the request body;
 `mock-response-body` answers with the data directly. `key=value`
 parameters follow the action; parameter names are case-insensitive
-and a repeated parameter takes the last value:
-
-| Parameter | Values | Default |
-|---|---|---|
-| `data-type` | Body content type | `text` |
-| `data` | The body data | Empty |
-| `data-path` | A file path | None |
-| `mock-data-is-base64` | `true` | No |
-| `status-code` | 200–599 | 200 |
+and a repeated parameter takes the last value.
 
 ### <span class="concord-new-title">mock-request-body</span> {#mock-request-body}
 

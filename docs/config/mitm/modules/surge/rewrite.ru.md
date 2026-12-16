@@ -8,19 +8,13 @@
 Пропуск раздела оставляет соответствующий список конфигурации
 неизменным.
 
-| Раздел | Список конфигурации | Совпадающие строки |
-|---|---|---|
-| `[URL Rewrite]` | `mitm.url-rewrite` | Первая |
-| `[Header Rewrite]` | `mitm.header-rewrite` | Все, по порядку |
-| `[Body Rewrite]` | `mitm.body-rewrite` | Все, по порядку |
-| `[Map Local]` | `mitm.map-local` | Первая |
-
 ## <span class="concord-new-title">`[URL Rewrite]`</span> {#url-rewrite}
 
 ```text
 [URL Rewrite]
 ^https://ads\.example\.com/ _ reject
 ^https://api\.example\.com/v1/ https://api.example.com/v2/ 307
+^https://api\.example\.com/v1/ https://api.example.com/v2/
 ```
 
 Каждая строка имеет синтаксис `url-rewrite` из раздела
@@ -39,6 +33,7 @@
 [Header Rewrite]
 http-request ^https://api\.example\.com/ header-add X-Client concord
 http-response ^https://api\.example\.com/ header-del X-Powered-By
+^https://api\.example\.com/ header-add X-Client concord
 ```
 
 Каждая строка имеет синтаксис `header-rewrite` из раздела
@@ -76,6 +71,7 @@ http-request ^https://api\.example\.com/login "password":"[^"]*" "password":""
 [Map Local]
 ^https://api\.example\.com/ping data-type=json data={"ok":true}
 ^https://cdn\.example\.com/app\.js data=app.js
+^https://cdn\.example\.com/lib\.js data=https://cdn.test/lib.js
 ```
 
 Каждая строка имеет синтаксис `map-local` из раздела

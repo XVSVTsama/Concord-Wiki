@@ -7,16 +7,8 @@
 ```text
 [MITM]
 hostname = %APPEND% *.example.com, -ads.example.com
-skip-server-cert-verify = true
+SKIP-SERVER-CERT-VERIFY = true
 ```
-
-| Ключ (тип значения) | Примечание |
-|---|---|
-| `hostname` (список хостов) | Хосты, которые этот модуль просит расшифровывать |
-| `hostname-disabled` (список хостов) | Эти записи отсутствуют в итоговом `hostname` |
-| `h2` (`true`) | Предлагать клиентам HTTP/2 |
-| `skip-server-cert-verify` (`true`) | Сертификаты вышестоящих серверов для хостов, совпадающих с `hostname` этого модуля, не проверяются |
-| `client-source-address` (список адресов/CIDR) | Расшифровывать только для клиентов из этих источников |
 
 ## <span class="concord-new-title">hostname</span> {#hostname}
 
@@ -24,30 +16,45 @@ skip-server-cert-verify = true
 [MITM]
 hostname = %APPEND% *.example.com, -ads.example.com
 hostname = %INSERT% api.example.com
+hostname = %APPEND% cdn?.example.com, api.example.com:8443
 ```
 
 Список хостов с синтаксисом хостов `hostname` конфигурации
 ([MITM](../../index.md#hostname-语法)), включая подстановочные
-знаки `*` и `?`, исключения с `-` и суффиксы `:порт`. Записи
-входят в `mitm.hostname` конфигурации, их позицию определяет
-маркер в начале значения:
+знаки `*` и `?`, исключения с `-` и суффиксы `:порт`. Записи входят в `mitm.hostname` конфигурации, их позицию
+определяет маркер в начале значения. Строки с одним
+маркером сохраняют порядок модулей и затем порядок строк.
+Пропуск ключа оставляет `mitm.hostname` конфигурации
+неизменным. Записи этого ключа также определяют круг
+хостов, для которых действует `skip-server-cert-verify`.
 
-| Маркер | Позиция |
-|---|---|
-| `%INSERT%` | После `hostname` конфигурации, перед добавленными строками других модулей |
-| `%APPEND%` или без маркера | После `hostname` конфигурации и всех строк `%INSERT%` |
+### <span class="concord-new-title">%INSERT%</span> {#insert}
 
-Строки с одним маркером сохраняют порядок модулей и затем
-порядок строк. Пропуск ключа оставляет `mitm.hostname`
-конфигурации неизменным. Записи этого ключа также определяют
-круг хостов, для которых действует
-`skip-server-cert-verify`.
+```text
+[MITM]
+hostname = %INSERT% api.example.com
+```
+
+Записи встают после `hostname` конфигурации, перед
+добавленными строками других модулей.
+
+### <span class="concord-new-title">%APPEND%</span> {#append}
+
+```text
+[MITM]
+hostname = %APPEND% *.example.com, -ads.example.com
+hostname = cdn.example.com
+```
+
+Записи с `%APPEND%` или без маркера встают после
+`hostname` конфигурации и всех строк `%INSERT%`.
 
 ## <span class="concord-new-title">hostname-disabled</span> {#hostname-disabled}
 
 ```text
 [MITM]
 hostname-disabled = ads.example.com
+hostname-disabled = %APPEND% tracker.example.com
 ```
 
 Список хостов с синтаксисом хостов
@@ -97,6 +104,7 @@ skip-server-cert-verify = true
 ```text
 [MITM]
 client-source-address = 192.168.1.0/24, -192.168.1.10
+client-source-address = %APPEND% 10.0.0.0/8
 ```
 
 Список адресов/CIDR; каждая запись — адрес или CIDR, а

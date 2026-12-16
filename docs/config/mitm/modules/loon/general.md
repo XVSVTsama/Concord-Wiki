@@ -3,15 +3,28 @@
 `[General]` 的键同 Surge，另有以下别名，别名与所指键含义相同。
 值都是逗号分隔的列表；省略的键对应的配置列表保持不变。
 
-| 别名 | 同 |
-|---|---|
-| `doh-server`、`doh3-server`、`doq-server` | `encrypted-dns-server` |
-| `bypass-tun` | `tun-excluded-routes` |
-| `include-tun` | `tun-included-routes` |
-| `real-ip` | `always-real-ip` |
+### <span class="concord-new-title">%INSERT%</span> {#insert}
 
-列表值首的标记决定条目在配置对应列表中的位置：
-`%INSERT%` 排在之前，`%APPEND%` 排在之后；
+```text
+real-ip = %INSERT% *.example.com
+```
+
+标记写在列表值首。`%INSERT%` 的条目排在配置对应列表之前。
+
+### <span class="concord-new-title">%APPEND%</span> {#append}
+
+```text
+real-ip = %APPEND% *.example.com
+```
+
+标记写在列表值首。`%APPEND%` 的条目排在配置对应列表之后。
+
+### <span class="concord-new-title">无标记</span> {#no-marker}
+
+```text
+real-ip = *.example.com
+```
+
 未带标记的列表位于配置对应列表之后。
 
 ### <span class="concord-new-title">doh-server</span> {#doh-server}
@@ -20,9 +33,12 @@
 doh-server = https://dns.example.com/dns-query
 ```
 
-`doh-server` 同 `encrypted-dns-server`，值是加密 DNS
+`doh-server` 同
+`encrypted-dns-server`，值是加密 DNS
 服务器列表，条目进入 `dns.nameserver`。服务器写法同
-Surge 的 `encrypted-dns-server`；`h3://…` 是 HTTP/3 的
+Surge 的
+`encrypted-dns-server`；`h3://…` 是
+HTTP/3 的
 DoH 服务器写法，进入 `dns.nameserver` 时是带 `h3=true`
 的 `https` 条目。标记决定条目在 `dns.nameserver` 中相对
 配置自身条目的位置。
@@ -33,7 +49,8 @@ DoH 服务器写法，进入 `dns.nameserver` 时是带 `h3=true`
 doh3-server = h3://dns.example.com/dns-query
 ```
 
-`doh3-server` 同 `encrypted-dns-server`，值是加密 DNS
+`doh3-server` 同
+`encrypted-dns-server`，值是加密 DNS
 服务器列表，条目进入 `dns.nameserver`。与 `doh-server`
 相同，条目的方案由服务器写法决定；`h3://…` 写法进入
 `dns.nameserver` 时是带 `h3=true` 的 `https` 条目。
@@ -44,7 +61,8 @@ doh3-server = h3://dns.example.com/dns-query
 doq-server = quic://dns.example.com
 ```
 
-`doq-server` 同 `encrypted-dns-server`，值是加密 DNS
+`doq-server` 同
+`encrypted-dns-server`，值是加密 DNS
 服务器列表，条目进入 `dns.nameserver`。与 `doh-server`
 相同，条目的方案由服务器写法决定，如 `quic://…` 是
 DNS over QUIC 服务器。
@@ -55,7 +73,8 @@ DNS over QUIC 服务器。
 bypass-tun = 192.168.0.0/16
 ```
 
-`bypass-tun` 同 `tun-excluded-routes`，值是 CIDR 或单个
+`bypass-tun` 同
+`tun-excluded-routes`，值是 CIDR 或单个
 IP 的列表，条目进入 `tun.route-exclude-address`，
 是不进 TUN 的路由。单个 IP 按该主机一条路由计。
 标记决定条目相对配置自身条目的位置，未带标记时排在之后。
@@ -66,7 +85,8 @@ IP 的列表，条目进入 `tun.route-exclude-address`，
 include-tun = 10.0.0.0/8
 ```
 
-`include-tun` 同 `tun-included-routes`，值是 CIDR 或单个
+`include-tun` 同
+`tun-included-routes`，值是 CIDR 或单个
 IP 的列表，条目进入 `tun.route-address`，是进 TUN 的
 路由。单个 IP 按该主机一条路由计。条目排在配置对应列表
 之后，不分标记。

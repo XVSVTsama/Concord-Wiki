@@ -10,50 +10,53 @@ DNS-серверы, обход прокси и маршруты TUN. Пропу�
 [General]
 always-real-ip = %APPEND% *.example.com
 skip-proxy = %INSERT% localhost, *.local
-dns-server = 223.5.5.5, system
+DNS-SERVER = 223.5.5.5, system
 ```
-
-| Ключ (тип значения) | Примечание |
-|---|---|
-| `force-http-engine-hosts` (список хостов) | Совпадающий открытый HTTP идёт через HTTP-движок; TLS не расшифровывается |
-| `dns-server` (список DNS-серверов) | Открытые DNS-серверы |
-| `encrypted-dns-server` (список DNS-серверов) | Шифрованные DNS-серверы |
-| `skip-proxy` (список доменов) | Список обхода прокси |
-| `tun-excluded-routes` (список CIDR) | Маршруты вне TUN |
-| `tun-included-routes` (список CIDR) | Маршруты в TUN |
-| `always-real-ip` (список доменов) | Список фильтра fake-ip; совпадающие домены возвращают настоящие IP |
 
 Кроме `force-http-engine-hosts` и `tun-included-routes`,
 маркер в начале значения определяет позицию списка модуля в
-соответствующем списке конфигурации:
-
-| Маркер | Позиция |
-|---|---|
-| `%INSERT%` | Перед соответствующим списком конфигурации |
-| `%APPEND%` | После соответствующего списка конфигурации |
-| Без маркера | Заменяет соответствующий список конфигурации |
+соответствующем списке конфигурации; без маркера список
+модуля заменяет список конфигурации (строка `DNS-SERVER`
+выше).
 
 Для ключа в нескольких строках записи поздней строки
 `%INSERT%` встают перед ранними записями, а записи поздней
 строки `%APPEND%` — после них; при поздней строке без
 маркера итоговый список — записи этой строки, а ранние записи
-больше не появляются.
+больше не появляются:
 
-Каждая запись `dns-server` и `encrypted-dns-server` имеет
-одинаковые формы:
+```text
+[General]
+skip-proxy = %INSERT% a.example.com
+skip-proxy = %INSERT% b.example.com
+skip-proxy = %APPEND% c.example.com
+skip-proxy = %APPEND% d.example.com
+```
 
-| Форма | Примечание |
-|---|---|
-| `223.5.5.5`, `223.5.5.5:5353` | IP, можно с портом |
-| `[fd7a::1]`, `[fd7a::1]:5353` | IPv6 в квадратных скобках, можно с портом |
-| `system`, `syslib` | Системный DNS |
-| `udp://…`, `tcp://…`, `tls://…`, `https://…`, `http://…`, `quic://…`, `system://…`, `dhcp://…`, `rcode://…` | URL с этой схемой |
+## <span class="concord-new-title">%INSERT%</span> {#insert}
+
+```text
+[General]
+skip-proxy = %INSERT% localhost, *.local
+```
+
+Записи встают перед соответствующим списком конфигурации.
+
+## <span class="concord-new-title">%APPEND%</span> {#append}
+
+```text
+[General]
+always-real-ip = %APPEND% *.example.com
+```
+
+Записи встают после соответствующего списка конфигурации.
 
 ## <span class="concord-new-title">force-http-engine-hosts</span> {#force-http-engine-hosts}
 
 ```text
 [General]
 force-http-engine-hosts = *.example.com, -ads.example.com
+force-http-engine-hosts = %APPEND% cdn?.example.com, api.example.com:8080
 ```
 
 Список хостов с синтаксисом хостов `hostname` конфигурации
@@ -73,8 +76,16 @@ force-http-engine-hosts = *.example.com, -ads.example.com
 dns-server = 223.5.5.5, system
 ```
 
-Список DNS-серверов; каждая запись имеет формы из таблицы в
-начале страницы. Сам по себе ключ вносит записи в
+Список DNS-серверов; каждая запись имеет одну из этих форм:
+
+```text
+[General]
+dns-server = 223.5.5.5, 223.5.5.5:5353, [fd7a::1], [fd7a::1]:5353, system, syslib, udp://…, tcp://…, tls://…, https://…, http://…, quic://…, system://…, dhcp://…, rcode://…
+```
+
+IP может нести порт; IPv6 — в квадратных скобках, можно с
+портом; `system` и `syslib` — системный DNS; остальное —
+URL с этой схемой. Сам по себе ключ вносит записи в
 `dns.nameserver` конфигурации по их маркеру: `%INSERT%` —
 перед списком конфигурации, `%APPEND%` — после него, без
 маркера — заменяя его. Пропуск ключа оставляет и
@@ -140,6 +151,7 @@ IP считается хостовым маршрутом этого адрес�
 ```text
 [General]
 tun-included-routes = 192.168.1.100/32
+tun-included-routes = %APPEND% 192.168.2.10
 ```
 
 Список CIDR; каждая запись — CIDR или отдельный IP, отдельный

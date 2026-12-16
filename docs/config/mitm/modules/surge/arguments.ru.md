@@ -9,22 +9,22 @@
 DOMAIN-SUFFIX,{{{host}}},Proxy
 ```
 
-Форма: `#!arguments=имя:значение-по-умолчанию,…`, через
-запятую, с такими пунктами объявления:
-
-| Форма | Примечание |
-|---|---|
-| `имя` | Содержимое по умолчанию — пустая строка |
-| `имя:значение-по-умолчанию` | Текстовый аргумент; содержимое по умолчанию — то, что следует за первым двоеточием |
-| `имя:true`, `имя:false` | Аргумент-переключатель |
-| `имя:"a, b"` | Значение по умолчанию может содержать запятые; в итоговом содержимом внешних кавычек нет |
+Форма: `#!arguments=host:api.example.com,on:true`, через
+запятую.
 
 Аргументы из нескольких строк `#!arguments` действуют вместе,
 а ссылающаяся строка может предшествовать своему объявлению.
 Значение из `arguments` конфигурации имеет приоритет над
 значением по умолчанию; см. [Модули](../index.md#arguments).
 
-## <span class="concord-new-title">`имя`</span> {#name}
+```text
+[Rule]
+DOMAIN-SUFFIX,{{{host}}},Proxy
+#!arguments=host:api.example.com
+#!arguments=on:true
+```
+
+## <span class="concord-new-title">`#!arguments=host`</span> {#name}
 
 ```text
 #!arguments=host
@@ -40,7 +40,7 @@ hostname = %APPEND% {{{host}}}
 содержимое — данное значение. Пробелы вокруг имени не входят
 в имя.
 
-## <span class="concord-new-title">`имя:значение-по-умолчанию`</span> {#name-default}
+## <span class="concord-new-title">`#!arguments=host:api.example.com`</span> {#name-default}
 
 ```text
 #!arguments=host:api.example.com,path:/v1
@@ -57,7 +57,7 @@ DOMAIN-SUFFIX,{{{host}}},Proxy
 содержимое по умолчанию; когда даёт — данное значение, которое
 не меняет текстовый тип аргумента.
 
-## <span class="concord-new-title">`имя:true`, `имя:false`</span> {#name-true-false}
+## <span class="concord-new-title">`#!arguments=on:true`, `#!arguments=on:false`</span> {#name-true-false}
 
 ```text
 #!arguments=on:true
@@ -70,12 +70,13 @@ hostname = %APPEND% {{{on}}}
 его содержимое по умолчанию. Значение из `arguments`
 конфигурации также подставляется в ссылки как текст. При
 любом другом содержимом по умолчанию аргумент текстовый; см.
-[`имя:значение-по-умолчанию`](#name-default).
+[`#!arguments=host:api.example.com`](#name-default).
 
-## <span class="concord-new-title">`имя:"a, b"`</span> {#name-quoted-default}
+## <span class="concord-new-title">`#!arguments=note:"a, b"`</span> {#name-quoted-default}
 
 ```text
 #!arguments=note:"a, b",host:api.example.com
+#!arguments=label:'a b'
 [Rule]
 DOMAIN-SUFFIX,{{{host}}},Proxy
 ```
@@ -89,7 +90,7 @@ DOMAIN-SUFFIX,{{{host}}},Proxy
 умолчанию в кавычках, равное ровно `true` или `false`, делает
 аргумент аргументом-переключателем.
 
-## <span class="concord-new-title">`{{{имя}}}`</span> {#argument-reference}
+## <span class="concord-new-title">`{{{host}}}`</span> {#argument-reference}
 
 ```text
 #!arguments=host:api.example.com

@@ -1,5 +1,6 @@
 ---
-description: "Concord MITM Loon plugins: [Argument] declarations, legacy and new-style [Rewrite] lines, new-style script lines."
+description: "Concord MITM Loon plugins: [Argument] declarations, legacy
+and new-style [Rewrite] lines, new-style script lines."
 ---
 
 # <span class="concord-new-title">Loon plugins</span> <span class="concord-new-badge">✦ New in Concord</span> {#loon}
@@ -25,15 +26,15 @@ cron "0 9 * * *" then script("https://cdn.test/daily.js") with tag="Daily"
 hostname = api.example.com, ads.example.com
 ```
 
-- `[Argument]` declares the switch `enabled` and the text `host`; their
-  values can be changed in the module settings.
-- The `[Rule]` line gives no policy; the policy is `DIRECT`.
-- The first two `[Rewrite]` lines are legacy lines: refuse the request and
-  add a request header, with `{host}` replaced by the value of the `host`
-  argument. The third is a new-style line: when the switch is true and the
-  URL matches, `data.ads` is deleted from the response JSON.
-- `[Script]` is a new-style script line with a run time of 9 every day.
-- The `[MITM]` `hostname` lists `api.example.com` and `ads.example.com`.
+`[Argument]` declares the switch `enabled` and the text `host`; their
+values can be changed in the module settings.
+The `[Rule]` line gives no policy; the policy is `DIRECT`.
+The first two `[Rewrite]` lines are legacy lines: refuse the request and
+add a request header, with `{host}` replaced by the value of the `host`
+argument. The third is a new-style line: when the switch is true and the
+URL matches, `data.ads` is deleted from the response JSON.
+`[Script]` is a new-style script line with a run time of 9 every day.
+The `[MITM]` `hostname` lists `api.example.com` and `ads.example.com`.
 
 The Surge keys in `[General]`, the basic form of `[Rule]`, and legacy
 `[Script]` lines are in [Surge modules](../surge/index.md). In the metadata,

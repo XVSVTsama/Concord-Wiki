@@ -5,13 +5,41 @@ Loon 的另外两种写法为：
 
 ```text
 DOMAIN-SUFFIX,example.com
+DOMAIN-SUFFIX,example.com,no-resolve
 https://cdn.test/rules.txt,Proxy
+https://cdn.test/rules.txt
 ```
 
-- 第三段写选项或留空的行，策略为 `DIRECT`。选项位于
-  载荷之后，写法同 Surge 的选项，如 `no-resolve`。
-- 整行写 `<规则集 URL>,<策略>[,选项…]`，引用一个远程
-  规则集；策略省略时为 `DIRECT`，选项位于策略之后。
+### <span class="concord-new-title">DOMAIN-SUFFIX,example.com,no-resolve</span> {#payload-form}
+
+```text
+DOMAIN-SUFFIX,example.com,no-resolve
+DOMAIN-SUFFIX,example.com
+```
+
+第三段写选项或留空的行，策略为
+`DIRECT`。选项位于载荷之后，写法同 Surge 的选项，如
+`no-resolve`。
+
+### <span class="concord-new-title">https://cdn.test/rules.txt,Proxy</span> {#url-form}
+
+```text
+https://cdn.test/rules.txt,Proxy
+https://cdn.test/rules.txt
+```
+
+整行写 `<规则集
+URL>,<策略>[,选项…]`，引用一个远程规则集；策略省略时为
+`DIRECT`，选项位于策略之后。
+
+### <span class="concord-new-title">DIRECT</span> {#direct}
+
+```text
+DOMAIN-SUFFIX,example.com
+https://cdn.test/rules.txt
+```
+
+策略省略时，策略为 `DIRECT`。
 
 ### <span class="concord-new-title">update-interval</span> {#update-interval}
 
@@ -30,12 +58,13 @@ https://cdn.test/rules.txt,Proxy,update-interval=86400
 https://cdn.test/rules.txt,Proxy,tag=示例
 ```
 
-| 部分 | 取值 | 缺省 |
-|---|---|---|
-| URL | 规则集地址，必填，写在行首 | — |
-| 策略 | 策略名，可写位置参数或 `policy=<策略>` | `DIRECT` |
-| `tag` | 文本，名称 | 无 |
-| `enabled` | `false` | 启用 |
+### <span class="concord-new-title">URL</span> {#url}
+
+```text
+https://cdn.test/rules.txt,Proxy,tag=示例
+```
+
+URL 是规则集地址，必填，写在行首；其后是策略与选项。
 
 ### <span class="concord-new-title">policy</span> {#policy}
 

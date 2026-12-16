@@ -11,13 +11,36 @@ rules:
   - RULE-SET,extra,DIRECT
 ```
 
-- 类型：列表，每项一行规则字符串。
-- 省略时：无规则并入。
+类型：列表，每项一行规则字符串。省略时：无规则并入。
 
-策略写 `DIRECT` 为直连，`REJECT` 等为拒绝，其余名字为
-配置中的出站名。`RULE-SET` 的载荷是
-[`rule-providers`](#rule-providers) 中声明的规则集名，
-策略决定命中该集的连接的出站。
+策略的其余名字为配置中的出站名。
+
+## <span class="concord-new-title">DIRECT</span> {#direct}
+
+```yaml
+rules:
+  - DOMAIN-SUFFIX,example.com,DIRECT
+```
+
+`DIRECT` 为直连。
+
+## <span class="concord-new-title">REJECT</span> {#reject}
+
+```yaml
+rules:
+  - DOMAIN-SUFFIX,ads.example.com,REJECT
+```
+
+`REJECT` 等名字为拒绝。
+
+## <span class="concord-new-title">RULE-SET</span> {#rule-set}
+
+```yaml
+rules:
+  - RULE-SET,extra,DIRECT
+```
+
+`RULE-SET` 的载荷是 [`rule-providers`](#rule-providers) 中声明的规则集名，策略决定命中该集的连接的出站。
 
 ## <span class="concord-new-field">rule-providers</span> {#rule-providers}
 
@@ -39,55 +62,115 @@ rule-providers:
     interval: 86400
 ```
 
-| 名称 | 取值 | 默认 | 说明 |
-|---|---|---|---|
-| `behavior` | `domain` / `ipcidr` / `classical` | 必填 | 规则集内容形态 |
-| `format` | `yaml` / `text` / `mrs` | `yaml` | 内容格式 |
-| `type` | `inline` / `http` | `http` | 来源 |
-| `payload` | 列表 | — | `type: inline` 时的内容，见下 |
-| `url` | 字符串 | — | `type: http` 或省略 `type` 时必填 |
-| `interval` | 整数（秒） | — | 更新间隔 |
-
 ### <span class="concord-new-field">behavior</span> {#behavior}
+
+取值：`domain`、`ipcidr`、`classical`，必填。
 
 ```yaml
     behavior: domain
 ```
 
-- 取值：`domain`、`ipcidr`、`classical`，必填。
+`behavior` 声明规则集内容的形态，位于每个规则集声明内，决定 [`payload`](#payload) 每项与远程内容每项的读法。它与 [`format`](#format) 并列：`behavior` 管内容形态，`format` 管文件格式。
 
-`behavior` 声明规则集内容的形态，位于每个规则集声明内，
-决定 [`payload`](#payload) 每项与远程内容每项的读法：
-`domain` 为域名，`ipcidr` 为 CIDR，`classical` 为无策略
-规则行。它与 [`format`](#format) 并列：`behavior` 管内容
-形态，`format` 管文件格式。
+#### <span class="concord-new-title">domain</span> {#behavior-domain}
+
+```yaml
+    behavior: domain
+    type: inline
+    payload:
+      - ads.example.com
+```
+
+每项是一个域名。
+
+#### <span class="concord-new-title">ipcidr</span> {#behavior-ipcidr}
+
+```yaml
+    behavior: ipcidr
+    type: inline
+    payload:
+      - 203.0.113.0/24
+```
+
+每项是一个 CIDR。
+
+#### <span class="concord-new-title">classical</span> {#behavior-classical}
+
+```yaml
+    behavior: classical
+    type: inline
+    payload:
+      - DOMAIN,x.test
+```
+
+每项是一条无策略规则，写法同 `rules` 的一行但不带策略；命中与否由引用它的 `RULE-SET` 行的策略决定出站。
 
 ### <span class="concord-new-field">format</span> {#format}
+
+取值：`yaml`、`text`、`mrs`。省略时：`yaml`。
 
 ```yaml
     format: mrs
 ```
 
-- 取值：`yaml`、`text`、`mrs`。
-- 省略时：`yaml`。
+`format` 是规则集内容的格式，对 `url` 给出的远程内容与内联内容同等适用。
 
-`format` 是规则集内容的格式，对 `url` 给出的远程内容与
-内联内容同等适用。`behavior: classical` 时格式为
-`yaml` 或 `text`。
+#### <span class="concord-new-title">yaml</span> {#format-yaml}
+
+```yaml
+    format: yaml
+```
+
+内容格式为 `yaml`。`behavior: classical` 时格式为 `yaml` 或 `text`。
+
+#### <span class="concord-new-title">text</span> {#format-text}
+
+```yaml
+    format: text
+```
+
+内容格式为 `text`。`behavior: classical` 时格式为 `yaml` 或 `text`。
+
+#### <span class="concord-new-title">mrs</span> {#format-mrs}
+
+```yaml
+    format: mrs
+```
+
+内容格式为 `mrs`。
 
 ### <span class="concord-new-field">type</span> {#type}
+
+取值：`inline`、`http`。省略时：`http`。
 
 ```yaml
     type: inline
 ```
 
-- 取值：`inline`、`http`。
-- 省略时：`http`。
+`type` 决定规则集内容的来源。
 
-`type` 决定规则集内容的来源：`inline` 时内容写在同项的
-`payload` 中，`http`（含省略）时内容由同项的 `url` 给出。
+#### <span class="concord-new-title">inline</span> {#type-inline}
+
+```yaml
+    type: inline
+    payload:
+      - ads.example.com
+```
+
+内容写在同项的 `payload` 中。
+
+#### <span class="concord-new-title">http</span> {#type-http}
+
+```yaml
+    type: http
+    url: https://cdn.test/remote.mrs
+```
+
+内容由同项的 `url` 给出；省略 `type` 时同 `http`。
 
 ### <span class="concord-new-field">payload</span> {#payload}
+
+类型：列表。省略时：`type: inline` 的规则集无内联内容。
 
 ```yaml
     payload:
@@ -95,43 +178,27 @@ rule-providers:
       - tracker.example.net
 ```
 
-- 类型：列表。
-- 省略时：`type: inline` 的规则集无内联内容。
-
-`payload` 是 `type: inline` 时的规则集内容，每项随
-`behavior` 为：
-
-| `behavior` | 每项 |
-|---|---|
-| `domain` | 一个域名 |
-| `ipcidr` | 一个 CIDR |
-| `classical` | 一条无策略规则 |
-
-`classical` 的每项写法同 `rules` 的一行但不带策略，
-如 `DOMAIN,x.test`；命中与否由引用它的 `RULE-SET` 行的
-策略决定出站。
+`payload` 是 `type: inline` 时的规则集内容，每项随 `behavior` 的形态见 [`behavior`](#behavior) 下各节。
 
 ### <span class="concord-new-field">url</span> {#url}
+
+类型：字符串。省略时：`type: http` 或省略 `type` 的规则集无远程内容。
 
 ```yaml
     url: https://cdn.test/remote.mrs
 ```
 
-- 类型：字符串。
-- 省略时：`type: http` 或省略 `type` 的规则集无远程内容。
-
 `url` 是远程规则集的地址，与 `behavior`、`format` 并列：
 内容按 `format` 读取、按 `behavior` 解释。更新间隔由
-同项的 [`interval`](#interval) 给出。
+同项的 [`interval`](#interval) 给出。 `type: http` 或省略 `type` 时必填。
 
 ### <span class="concord-new-field">interval</span> {#interval}
+
+类型：整数（秒）。省略时：更新间隔为宿主缺省；写 `0` 时不更新。
 
 ```yaml
     interval: 86400
 ```
-
-- 类型：整数（秒）。
-- 省略时：更新间隔为宿主缺省；写 `0` 时不更新。
 
 `interval` 是 `url` 规则集的更新间隔，位于同一规则集
 声明内，只对远程内容起作用。

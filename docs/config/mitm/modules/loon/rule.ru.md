@@ -6,15 +6,40 @@
 
 ```text
 DOMAIN-SUFFIX,example.com
+DOMAIN-SUFFIX,example.com,no-resolve
 https://cdn.test/rules.txt,Proxy
+https://cdn.test/rules.txt
 ```
 
-- В строке, где третий сегмент — параметр или пуст, политика —
-  `DIRECT`. Параметры следуют за нагрузкой, в формах Surge, например
-  `no-resolve`.
-- Вся строка в виде `<URL набора правил>,<политика>[,параметры…]`
-  ссылается на удалённый набор правил; политика по умолчанию —
-  `DIRECT`, параметры следуют за политикой.
+### <span class="concord-new-title">DOMAIN-SUFFIX,example.com,no-resolve</span> {#payload-form}
+
+```text
+DOMAIN-SUFFIX,example.com,no-resolve
+DOMAIN-SUFFIX,example.com
+```
+
+В строке, где третий сегмент — параметр или пуст, политика — `DIRECT`.
+Параметры следуют за нагрузкой, в формах Surge, например `no-resolve`.
+
+### <span class="concord-new-title">https://cdn.test/rules.txt,Proxy</span> {#url-form}
+
+```text
+https://cdn.test/rules.txt,Proxy
+https://cdn.test/rules.txt
+```
+
+Вся строка в виде `<URL набора правил>,<политика>[,параметры…]`
+ссылается на удалённый набор правил; политика по умолчанию — `DIRECT`,
+параметры следуют за политикой.
+
+### <span class="concord-new-title">DIRECT</span> {#direct}
+
+```text
+DOMAIN-SUFFIX,example.com
+https://cdn.test/rules.txt
+```
+
+Без политики политика — `DIRECT`.
 
 ### <span class="concord-new-title">update-interval</span> {#update-interval}
 
@@ -35,12 +60,14 @@ https://cdn.test/rules.txt,Proxy,update-interval=86400
 https://cdn.test/rules.txt,Proxy,tag=Пример
 ```
 
-| Часть | Значения | По умолчанию |
-|---|---|---|
-| URL | Адрес набора правил, обязателен, в начале строки | — |
-| Политика | Имя политики, позиционно или `policy=<политика>` | `DIRECT` |
-| `tag` | Текст, имя | Нет |
-| `enabled` | `false` | Включено |
+### <span class="concord-new-title">URL</span> {#url}
+
+```text
+https://cdn.test/rules.txt,Proxy,tag=Пример
+```
+
+URL — адрес набора правил, обязателен, в начале строки; за ним
+следуют политика и параметры.
 
 ### <span class="concord-new-title">policy</span> {#policy}
 

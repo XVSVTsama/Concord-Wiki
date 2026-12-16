@@ -7,19 +7,13 @@ the corresponding list, in module order and then line order.
 Omitting a section leaves the corresponding configuration
 list unchanged.
 
-| Section | Configuration list | Matching lines |
-|---|---|---|
-| `[URL Rewrite]` | `mitm.url-rewrite` | The first |
-| `[Header Rewrite]` | `mitm.header-rewrite` | All, in order |
-| `[Body Rewrite]` | `mitm.body-rewrite` | All, in order |
-| `[Map Local]` | `mitm.map-local` | The first |
-
 ## <span class="concord-new-title">`[URL Rewrite]`</span> {#url-rewrite}
 
 ```text
 [URL Rewrite]
 ^https://ads\.example\.com/ _ reject
 ^https://api\.example\.com/v1/ https://api.example.com/v2/ 307
+^https://api\.example\.com/v1/ https://api.example.com/v2/
 ```
 
 Each line has the syntax of `url-rewrite` in
@@ -38,6 +32,7 @@ answers directly.
 [Header Rewrite]
 http-request ^https://api\.example\.com/ header-add X-Client concord
 http-response ^https://api\.example\.com/ header-del X-Powered-By
+^https://api\.example\.com/ header-add X-Client concord
 ```
 
 Each line has the syntax of `header-rewrite` in
@@ -74,6 +69,7 @@ lines changed.
 [Map Local]
 ^https://api\.example\.com/ping data-type=json data={"ok":true}
 ^https://cdn\.example\.com/app\.js data=app.js
+^https://cdn\.example\.com/lib\.js data=https://cdn.test/lib.js
 ```
 
 Each line has the syntax of `map-local` in

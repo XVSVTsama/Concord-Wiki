@@ -14,36 +14,15 @@ ip-cidr, 203.0.113.0/24, proxy, no-resolve
 сохраняя порядок фрагмента; соединение оценивается по порядку, и
 первое совпавшее правило определяет политику.
 
-Часть политики принимает такие значения: строчное `proxy` действует
-как `PROXY`; `direct` и семейство `reject` (`reject`,
-`reject-drop`, `reject-no-drop`, `reject-tinygif`, `reject-dict`,
-`reject-array`, `reject-200`) не зависят от регистра и действуют
-как в `[Rule]` Surge; любое другое имя сопоставляется как записано,
-через `module-policy`, с именем исходящего в профиле. Параметры
-стоят после политики; см. разделы `no-resolve` и
-`extended-matching` ниже.
-
-| Тип | Совпадает как Surge | Нагрузка |
-|---|---|---|
-| `host` | `DOMAIN` | Домен |
-| `host-suffix` | `DOMAIN-SUFFIX` | Суффикс домена |
-| `host-keyword` | `DOMAIN-KEYWORD` | Ключевое слово в домене |
-| `host-wildcard` | `DOMAIN-WILDCARD` | Домен с `*`, `?` |
-| `ip-cidr` | `IP-CIDR` | Адрес или CIDR IPv4 |
-| `ip6-cidr` | `IP-CIDR6` | Адрес или CIDR IPv6 |
-| `geoip` | `GEOIP` | Код страны |
-| `ip-asn` | `IP-ASN` | ASN |
-| `user-agent` | `USER-AGENT` | Строка совпадения User-Agent |
+Значения части политики — в разделах политик ниже; любое другое имя сопоставляется как записано, через `module-policy`, с именем исходящего в профиле. Параметры стоят после политики; см. разделы `no-resolve` и `extended-matching` ниже.
 
 ## <span class="concord-new-title">`host`</span> {#host}
+
+Нагрузка: один домен. Если опущено: у части типа нет умолчания; часть политики обязательна, политики по умолчанию нет.
 
 ```text
 host, www.example.com, proxy
 ```
-
-- Нагрузка: один домен.
-- Если опущено: у части типа нет умолчания; часть политики
-  обязательна, политики по умолчанию нет.
 
 Совпадает как `DOMAIN` Surge: целевой домен должен в точности
 равняться нагрузке; поддомены не совпадают. В параметрах может
@@ -53,13 +32,11 @@ host, www.example.com, proxy
 
 ## <span class="concord-new-title">`host-suffix`</span> {#host-suffix}
 
+Нагрузка: один суффикс домена. Если опущено: у части типа нет умолчания; часть политики обязательна, политики по умолчанию нет.
+
 ```text
 host-suffix, example.com, reject
 ```
-
-- Нагрузка: один суффикс домена.
-- Если опущено: у части типа нет умолчания; часть политики
-  обязательна, политики по умолчанию нет.
 
 Совпадает как `DOMAIN-SUFFIX` Surge: целевой домен равен нагрузке
 или является её поддоменом. Пример совпадает с `example.com` и
@@ -69,13 +46,11 @@ host-suffix, example.com, reject
 
 ## <span class="concord-new-title">`host-keyword`</span> {#host-keyword}
 
+Нагрузка: фрагмент текста, встречающийся в домене. Если опущено: у части типа нет умолчания; часть политики обязательна, политики по умолчанию нет.
+
 ```text
 host-keyword, ads, reject
 ```
-
-- Нагрузка: фрагмент текста, встречающийся в домене.
-- Если опущено: у части типа нет умолчания; часть политики
-  обязательна, политики по умолчанию нет.
 
 Совпадает как `DOMAIN-KEYWORD` Surge: целевой домен содержит
 текст нагрузки; стоять на границе метки он не обязан. В параметрах
@@ -84,14 +59,11 @@ host-keyword, ads, reject
 
 ## <span class="concord-new-title">`host-wildcard`</span> {#host-wildcard}
 
+Нагрузка: домен с подстановками; `*` совпадает с нулём или более символов, `?` — с одним символом. Если опущено: у части типа нет умолчания; часть политики обязательна, политики по умолчанию нет.
+
 ```text
 host-wildcard, *.example.com, proxy
 ```
-
-- Нагрузка: домен с подстановками; `*` совпадает с нулём или более
-  символов, `?` — с одним символом.
-- Если опущено: у части типа нет умолчания; часть политики
-  обязательна, политики по умолчанию нет.
 
 Совпадает как `DOMAIN-WILDCARD` Surge; `*` может совпадать через
 `.`. В параметрах может стоять `extended-matching`, оцениваемый по
@@ -99,43 +71,35 @@ host-wildcard, *.example.com, proxy
 
 ## <span class="concord-new-title">`ip-cidr`</span> {#ip-cidr}
 
+Нагрузка: CIDR IPv4 или один адрес IPv4, который считается как `/32`. Если опущено: без `no-resolve` доменная цель сначала разрешается в IP и затем оценивается по диапазону нагрузки.
+
 ```text
 ip-cidr, 203.0.113.0/24, proxy, no-resolve
 ip-cidr, 203.0.113.10, direct
 ```
-
-- Нагрузка: CIDR IPv4 или один адрес IPv4, который считается как
-  `/32`.
-- Если опущено: без `no-resolve` доменная цель сначала разрешается
-  в IP и затем оценивается по диапазону нагрузки.
 
 Совпадает с целевым IP как `IP-CIDR` Surge. После политики может
 стоять параметр `no-resolve`; см. его раздел ниже.
 
 ## <span class="concord-new-title">`ip6-cidr`</span> {#ip6-cidr}
 
+Нагрузка: CIDR IPv6 или один адрес IPv6, который считается как `/128`. Если опущено: без `no-resolve` доменная цель сначала разрешается в IP и затем оценивается по диапазону нагрузки.
+
 ```text
 ip6-cidr, 2001:db8::/32, direct
 ip6-cidr, 2001:db8::1, direct
 ```
-
-- Нагрузка: CIDR IPv6 или один адрес IPv6, который считается как
-  `/128`.
-- Если опущено: без `no-resolve` доменная цель сначала разрешается
-  в IP и затем оценивается по диапазону нагрузки.
 
 Совпадает с целевым адресом IPv6 как `IP-CIDR6` Surge. После
 политики может стоять параметр `no-resolve`; см. его раздел ниже.
 
 ## <span class="concord-new-title">`geoip`</span> {#geoip}
 
+Нагрузка: код страны. Если опущено: без `no-resolve` доменная цель сначала разрешается в IP и затем оценивается по его стране.
+
 ```text
 geoip, CN, direct
 ```
-
-- Нагрузка: код страны.
-- Если опущено: без `no-resolve` доменная цель сначала разрешается
-  в IP и затем оценивается по его стране.
 
 Совпадает как `GEOIP` Surge: страна целевого IP равна нагрузке.
 После политики может стоять параметр `no-resolve`; см. его раздел
@@ -143,13 +107,11 @@ geoip, CN, direct
 
 ## <span class="concord-new-title">`ip-asn`</span> {#ip-asn}
 
+Нагрузка: номер ASN. Если опущено: без `no-resolve` доменная цель сначала разрешается в IP и затем оценивается по его ASN.
+
 ```text
 ip-asn, 13335, proxy
 ```
-
-- Нагрузка: номер ASN.
-- Если опущено: без `no-resolve` доменная цель сначала разрешается
-  в IP и затем оценивается по его ASN.
 
 Совпадает с ASN целевого IP как `IP-ASN` Surge, на основе
 `ASN.mmdb`; пока этот файл не загружен, строка не совпадает.
@@ -158,14 +120,11 @@ ip-asn, 13335, proxy
 
 ## <span class="concord-new-title">`user-agent`</span> {#user-agent}
 
+Нагрузка: строка совпадения User-Agent; `*` совпадает с нулём или более символов, `?` — с одним символом, с учётом регистра. Если опущено: у части типа нет умолчания; часть политики обязательна, политики по умолчанию нет.
+
 ```text
 user-agent, *HttpDNS*, reject
 ```
-
-- Нагрузка: строка совпадения User-Agent; `*` совпадает с нулём
-  или более символов, `?` — с одним символом, с учётом регистра.
-- Если опущено: у части типа нет умолчания; часть политики
-  обязательна, политики по умолчанию нет.
 
 Совпадает с заголовком `User-Agent` HTTP-запроса как `USER-AGENT`
 Surge. Место строки в таблице правил — как у остальных правил
@@ -174,15 +133,11 @@ Surge. Место строки в таблице правил — как у ос
 
 ## <span class="concord-new-title">`no-resolve`</span> {#no-resolve}
 
+Значения: буквальный `no-resolve` среди параметров, после части политики. Если опущено: четыре типа `ip-cidr`, `ip6-cidr`, `geoip` и `ip-asn` вызывают разрешение DNS для доменной цели и оценивают по разрешённому IP.
+
 ```text
 ip-cidr, 203.0.113.0/24, proxy, no-resolve
 ```
-
-- Значения: буквальный `no-resolve` среди параметров, после части
-  политики.
-- Если опущено: четыре типа `ip-cidr`, `ip6-cidr`, `geoip` и
-  `ip-asn` вызывают разрешение DNS для доменной цели и оценивают
-  по разрешённому IP.
 
 С этим параметром доменная цель ради этой строки не разрешается;
 цель, сама являющаяся IP, оценивается как обычно. Если более
@@ -192,14 +147,11 @@ ip-cidr, 203.0.113.0/24, proxy, no-resolve
 
 ## <span class="concord-new-title">`extended-matching`</span> {#extended-matching}
 
+Значения: буквальный `extended-matching` среди параметров, после части политики. Если опущено: условие на домен оценивается только по целевому домену.
+
 ```text
 host-suffix, example.com, proxy, extended-matching
 ```
-
-- Значения: буквальный `extended-matching` среди параметров,
-  после части политики.
-- Если опущено: условие на домен оценивается только по целевому
-  домену.
 
 С этим параметром условие на домен четырёх типов `host`,
 `host-suffix`, `host-keyword` и `host-wildcard` совпадает, помимо
@@ -208,3 +160,77 @@ host-suffix, example.com, proxy, extended-matching
 когда движок MITM маршрутизирует запросы по одному, оно совпадает
 также с заголовком `Host` запроса. Совпадение с любым из них —
 совпадение строки.
+
+## <span class="concord-new-title">Политики</span> {#policy}
+
+### <span class="concord-new-title">`proxy`</span> {#proxy}
+
+```text
+ip-cidr, 203.0.113.0/24, proxy
+```
+
+`proxy` действует как `PROXY`.
+
+### <span class="concord-new-title">`direct`</span> {#direct}
+
+```text
+host-suffix, example.com, direct
+```
+
+`direct` не зависит от регистра и действует как политика с тем же именем в `[Rule]` Surge.
+
+### <span class="concord-new-title">`reject`</span> {#reject}
+
+```text
+host-suffix, ads.example.com, reject
+```
+
+`reject` не зависит от регистра и действует как политика с тем же именем в `[Rule]` Surge.
+
+### <span class="concord-new-title">`reject-drop`</span> {#reject-drop}
+
+```text
+host-suffix, ads.example.com, reject-drop
+```
+
+`reject-drop` не зависит от регистра и действует как политика с тем же именем в `[Rule]` Surge.
+
+### <span class="concord-new-title">`reject-no-drop`</span> {#reject-no-drop}
+
+```text
+host-suffix, ads.example.com, reject-no-drop
+```
+
+`reject-no-drop` не зависит от регистра и действует как политика с тем же именем в `[Rule]` Surge.
+
+### <span class="concord-new-title">`reject-tinygif`</span> {#reject-tinygif}
+
+```text
+host-suffix, ads.example.com, reject-tinygif
+```
+
+`reject-tinygif` не зависит от регистра и действует как политика с тем же именем в `[Rule]` Surge.
+
+### <span class="concord-new-title">`reject-dict`</span> {#reject-dict}
+
+```text
+host-suffix, ads.example.com, reject-dict
+```
+
+`reject-dict` не зависит от регистра и действует как политика с тем же именем в `[Rule]` Surge.
+
+### <span class="concord-new-title">`reject-array`</span> {#reject-array}
+
+```text
+host-suffix, ads.example.com, reject-array
+```
+
+`reject-array` не зависит от регистра и действует как политика с тем же именем в `[Rule]` Surge.
+
+### <span class="concord-new-title">`reject-200`</span> {#reject-200}
+
+```text
+host-suffix, ads.example.com, reject-200
+```
+
+`reject-200` не зависит от регистра и действует как политика с тем же именем в `[Rule]` Surge.

@@ -9,19 +9,11 @@ configuration's `mitm.script` unchanged.
 ```text
 [Script]
 clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,script-path=https://cdn.test/clean.js
+clean2 = type=HTTP-RESPONSE,pattern=^https://api\.example\.com/,script-path=https://cdn.test/clean.js
 ```
 
-The values of `type` are as follows; `type` omitted or empty
-is `generic`, and values are case-insensitive:
-
-| Type | Notes |
-|---|---|
-| `http-request`, `http-response` | Before the request is sent or after the response returns, when `pattern` matches |
-| `cron` | Runs on the `cronexp` schedule |
-| `event` | Runs when an event happens |
-| `generic` | Run manually by the host |
-| `rule` | Answers whether it matches when referenced by a `SCRIPT` rule |
-| `dns` | Answers resolution when referenced by `[Host]`'s `script:` |
+`type` omitted or empty is `generic`, and values are
+case-insensitive.
 
 ## <span class="concord-new-title">http-request</span> {#http-request}
 
@@ -82,6 +74,8 @@ run manually by name by the host.
 ```text
 [Script]
 tool = type=generic,script-path=tool.js
+tool2 = script-path=tool.js
+tool3 = type=,script-path=tool.js
 ```
 
 A `type=generic` script runs when the host runs it manually
@@ -125,7 +119,9 @@ same line.
 
 ```text
 [Script]
-net = type=event,event-name=engine-started,script-path=net.js
+net = type=event,event-name=network-changed,script-path=net.js
+net2 = type=event,event-name=engine-started,script-path=net.js
+net3 = type=event,event-name=profile-reloaded,script-path=net.js
 ```
 
 The event an `event` script runs on, one of
