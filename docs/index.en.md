@@ -2,7 +2,7 @@
 hide:
   - navigation
   - toc
-description: "Unofficial configuration documentation for the Concord core: configuration, MITM, Mesh and API."
+description: "Unofficial configuration documentation for the Concord core: configuration, MITM and Mesh."
 ---
 
 # Concord Unofficial Documentation
@@ -42,14 +42,6 @@ This site records its configuration fields and behaviour.
     The whole machine joins the tailnet and takes over routing.
 
     [:octicons-arrow-right-24: View Mesh](config/mesh/index.md)
-
--   :material-api:{ .lg .middle } __Control API__
-
-    ---
-
-    JSON-RPC 2.0 and the Clash REST API.
-
-    [:octicons-arrow-right-24: View API](api/index.md)
 
 
 </div>

@@ -2,7 +2,7 @@
 
 ## external-controller
 
-外部控制器，可以使用 RESTful API 来控制 Concord 内核，接口见 [API](../../api/clash-rest.md)。
+外部控制器，可以使用 RESTful API 来控制 Concord 内核。
 
 独立运行时，从配置文件读取本节字段。嵌入 Concord 的应用自行设置这些值。
 

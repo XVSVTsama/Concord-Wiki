@@ -101,7 +101,7 @@ Outbound interface, routing mark, and download UA。[General settings](general.m
 
 ### `external-controller`, `secret`, `external-controller-cors`
 
-Clash REST API listening and access control。[General settings](general.md), [API](../api/clash-rest.md)
+Clash REST API listening and access control。[General settings](general.md)
 
 ### `dns`, `hosts`
 

@@ -101,7 +101,7 @@ rules:
 
 ### `external-controller`、`secret`、`external-controller-cors`
 
-Clash REST API 监听与访问控制。[全局配置](general.md)、[API](../api/clash-rest.md)
+Clash REST API 监听与访问控制。[全局配置](general.md)
 
 ### `dns`、`hosts`
 

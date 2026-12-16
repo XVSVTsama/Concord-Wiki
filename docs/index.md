@@ -2,7 +2,7 @@
 hide:
   - navigation
   - toc
-description: "Concord 内核非官方配置文档：配置、MITM、Mesh 与 API。"
+description: "Concord 内核非官方配置文档：配置、MITM 与 Mesh。"
 ---
 
 # Concord 非官方文档
@@ -42,14 +42,6 @@ Concord 是 Rust 编写的代理内核，读取 Clash 格式配置。
     整机加入 tailnet 并接管路由。
 
     [:octicons-arrow-right-24: 查看 Mesh](config/mesh/index.md)
-
--   :material-api:{ .lg .middle } __控制 API__
-
-    ---
-
-    JSON-RPC 2.0 与 Clash REST API。
-
-    [:octicons-arrow-right-24: 查看 API](api/index.md)
 
 
 </div>

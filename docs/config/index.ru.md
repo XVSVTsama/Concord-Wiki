@@ -101,7 +101,7 @@ rules:
 
 ### `external-controller`, `secret`, `external-controller-cors`
 
-Прослушивание Clash REST API и контроль доступа。[Общие настройки](general.md), [API](../api/clash-rest.md)
+Прослушивание Clash REST API и контроль доступа。[Общие настройки](general.md)
 
 ### `dns`, `hosts`
 

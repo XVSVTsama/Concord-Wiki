@@ -2,7 +2,7 @@
 
 ## external-controller
 
-The external controller can control the Concord kernel through a RESTful API; see [API](../../api/clash-rest.md) for the interface.
+The external controller can control the Concord kernel through a RESTful API.
 
 When running standalone, the fields in this section are read from the configuration file. Applications embedding Concord set these values themselves.
 

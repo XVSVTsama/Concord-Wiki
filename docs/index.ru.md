@@ -2,7 +2,7 @@
 hide:
   - navigation
   - toc
-description: "Неофициальная документация по конфигурации ядра Concord: конфигурация, MITM, Mesh и API."
+description: "Неофициальная документация по конфигурации ядра Concord: конфигурация, MITM и Mesh."
 ---
 
 # Неофициальная документация Concord
@@ -42,14 +42,6 @@ Concord — прокси-ядро на Rust. Оно читает конфигу�
     Вся машина присоединяется к tailnet и берёт маршрутизацию на себя.
 
     [:octicons-arrow-right-24: Смотреть Mesh](config/mesh/index.md)
-
--   :material-api:{ .lg .middle } __API управления__
-
-    ---
-
-    JSON-RPC 2.0 и Clash REST API.
-
-    [:octicons-arrow-right-24: Смотреть API](api/index.md)
 
 
 </div>
