@@ -111,7 +111,7 @@ jls-config:
 
 `wildcard-sni: all` in `shadow-tls` lets anyone forward through this inbound to port 443 of any host; `authed` is recommended.
 
-## Transport {#carriers}
+## Transport Fields {#carriers}
 
 VMess, VLESS and Trojan can be configured with a transport: 
 

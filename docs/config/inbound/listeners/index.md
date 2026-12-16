@@ -111,7 +111,7 @@ jls-config:
 
 `shadow-tls` 的 `wildcard-sni: all` 会让任何人借该入站转发到任意主机的 443 端口，建议使用 `authed`。
 
-## 传输层 {#carriers}
+## 传输层字段 {#carriers}
 
 VMess、VLESS、Trojan 可配置传输层：
 
