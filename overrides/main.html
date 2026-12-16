@@ -22,10 +22,15 @@
      "html.fx-force ..." selectors, or from JS via ConcordFX.register()
      (see the registry in the scripts block). */
   (function () {
-    var forced = false;
-    try { forced = localStorage.getItem('concord-fx-force') === '1'; } catch (e) {}
-    document.documentElement.classList.toggle('fx-force', forced);
-    document.documentElement.dataset.fx = forced ? 'force' : 'auto';
+    var mode = 'auto';
+    try {
+      var saved = localStorage.getItem('concord-fx-force');
+      if (saved === '1' || saved === 'force') mode = 'force';
+      else if (saved === 'off') mode = 'off';
+    } catch (e) {}
+    document.documentElement.classList.toggle('fx-force', mode === 'force');
+    document.documentElement.classList.toggle('fx-off', mode === 'off');
+    document.documentElement.dataset.fx = mode;
   })();
   </script>
 {% endblock %}
@@ -195,49 +200,49 @@
       font-weight: 700;
     }
     /* Chrome downgrade: original flat header/tabs/sidebar */
-    .proj-lowperf:not(.fx-force) .md-header {
+    :is(.proj-lowperf:not(.fx-force),.fx-off) .md-header {
       background: linear-gradient(90deg, var(--concord-teal-dark), var(--concord-teal) 55%, var(--concord-cyan));
       border-bottom: none;
       box-shadow: 0 0 0.2rem rgba(0,0,0,.1), 0 0.2rem 0.4rem rgba(0,0,0,.2);
       backdrop-filter: none;
       -webkit-backdrop-filter: none;
     }
-    .proj-lowperf:not(.fx-force) .md-header__title {
+    :is(.proj-lowperf:not(.fx-force),.fx-off) .md-header__title {
       text-shadow: none;
     }
-    .proj-lowperf:not(.fx-force) .md-header__button {
+    :is(.proj-lowperf:not(.fx-force),.fx-off) .md-header__button {
       border-radius: 0;
     }
-    .proj-lowperf:not(.fx-force) .md-header__button:hover {
+    :is(.proj-lowperf:not(.fx-force),.fx-off) .md-header__button:hover {
       background: none;
       box-shadow: none;
     }
-    .proj-lowperf:not(.fx-force) .md-search__form {
+    :is(.proj-lowperf:not(.fx-force),.fx-off) .md-search__form {
       background: rgba(0,0,0,.26);
       border: none;
       box-shadow: none;
       backdrop-filter: none;
       -webkit-backdrop-filter: none;
     }
-    .proj-lowperf:not(.fx-force) .md-tabs {
+    :is(.proj-lowperf:not(.fx-force),.fx-off) .md-tabs {
       background: var(--concord-teal-dark);
       border-bottom: none;
       box-shadow: none;
       backdrop-filter: none;
       -webkit-backdrop-filter: none;
     }
-    .proj-lowperf:not(.fx-force) .md-tabs__link {
+    :is(.proj-lowperf:not(.fx-force),.fx-off) .md-tabs__link {
       border-radius: 0;
       padding: 0;
       margin-top: 0.8rem;
     }
-    .proj-lowperf:not(.fx-force) .md-tabs__link:hover,
-    .proj-lowperf:not(.fx-force) .md-tabs__item--active .md-tabs__link {
+    :is(.proj-lowperf:not(.fx-force),.fx-off) .md-tabs__link:hover,
+    :is(.proj-lowperf:not(.fx-force),.fx-off) .md-tabs__item--active .md-tabs__link {
       background: none;
       border: none;
       box-shadow: none;
     }
-    .proj-lowperf:not(.fx-force) .md-sidebar__inner {
+    :is(.proj-lowperf:not(.fx-force),.fx-off) .md-sidebar__inner {
       margin: 0;
       padding: 0;
       border-radius: 0;
@@ -247,14 +252,14 @@
       backdrop-filter: none;
       -webkit-backdrop-filter: none;
     }
-    .proj-lowperf:not(.fx-force) .md-nav__link {
+    :is(.proj-lowperf:not(.fx-force),.fx-off) .md-nav__link {
       border-radius: 0;
       padding: 0;
       margin-top: 0.625em;
     }
-    .proj-lowperf:not(.fx-force) .md-nav__link:hover,
-    .proj-lowperf:not(.fx-force) .md-nav__link:focus,
-    .proj-lowperf:not(.fx-force) .md-nav__link--active {
+    :is(.proj-lowperf:not(.fx-force),.fx-off) .md-nav__link:hover,
+    :is(.proj-lowperf:not(.fx-force),.fx-off) .md-nav__link:focus,
+    :is(.proj-lowperf:not(.fx-force),.fx-off) .md-nav__link--active {
       background: none;
       box-shadow: none;
       text-shadow: none;
@@ -400,10 +405,10 @@
         background: rgba(45,212,191,.13);
         color: #5eead4;
       }
-      .proj-lowperf:not(.fx-force) .md-sidebar--primary .md-sidebar__inner {
+      :is(.proj-lowperf:not(.fx-force),.fx-off) .md-sidebar--primary .md-sidebar__inner {
         padding: 0;
       }
-      .proj-lowperf:not(.fx-force) .md-sidebar--primary .md-nav--primary {
+      :is(.proj-lowperf:not(.fx-force),.fx-off) .md-sidebar--primary .md-nav--primary {
         top: 0;
         bottom: 0;
         left: 0;
@@ -415,7 +420,7 @@
         backdrop-filter: none;
         -webkit-backdrop-filter: none;
       }
-      .proj-lowperf:not(.fx-force) .md-nav--primary .md-nav__title {
+      :is(.proj-lowperf:not(.fx-force),.fx-off) .md-nav--primary .md-nav__title {
         height: 5.6rem;
         padding: 3rem 0.8rem 0.2rem;
         line-height: 2.4rem;
@@ -423,13 +428,13 @@
         background: var(--md-default-fg-color--lightest);
         box-shadow: none;
       }
-      .proj-lowperf:not(.fx-force) .md-nav--primary > .md-nav__list {
+      :is(.proj-lowperf:not(.fx-force),.fx-off) .md-nav--primary > .md-nav__list {
         padding: 0;
       }
-      .proj-lowperf:not(.fx-force) .md-nav--primary .md-nav__item {
+      :is(.proj-lowperf:not(.fx-force),.fx-off) .md-nav--primary .md-nav__item {
         border-top: 0.05rem solid var(--md-default-fg-color--lightest);
       }
-      .proj-lowperf:not(.fx-force) .md-nav--primary .md-nav__link {
+      :is(.proj-lowperf:not(.fx-force),.fx-off) .md-nav--primary .md-nav__link {
         padding: 0.8rem;
         margin-top: 0;
         border-radius: 0;
@@ -437,19 +442,19 @@
         background: transparent !important;
         box-shadow: none;
       }
-      .proj-lowperf:not(.fx-force) .md-sidebar--primary {
+      :is(.proj-lowperf:not(.fx-force),.fx-off) .md-sidebar--primary {
         width: 12.1rem;
         left: -12.1rem !important;
         background: var(--md-default-bg-color) !important;
         box-shadow: none !important;
       }
-      .proj-lowperf:not(.fx-force) [data-md-toggle="drawer"]:checked ~ .md-container .md-sidebar--primary {
+      :is(.proj-lowperf:not(.fx-force),.fx-off) [data-md-toggle="drawer"]:checked ~ .md-container .md-sidebar--primary {
         transform: translateX(12.1rem);
       }
-      .proj-lowperf:not(.fx-force) .md-overlay {
+      :is(.proj-lowperf:not(.fx-force),.fx-off) .md-overlay {
         background-color: rgba(0,0,0,.54);
       }
-      .proj-lowperf:not(.fx-force) .md-nav--primary .md-nav__title {
+      :is(.proj-lowperf:not(.fx-force),.fx-off) .md-nav--primary .md-nav__title {
         display: block;
         position: relative;
         font-size: inherit;
@@ -457,10 +462,10 @@
         white-space: normal;
         border-bottom: none;
       }
-      .proj-lowperf:not(.fx-force) .md-nav--primary > .md-nav__title {
+      :is(.proj-lowperf:not(.fx-force),.fx-off) .md-nav--primary > .md-nav__title {
         padding-left: 0.8rem !important;
       }
-      .proj-lowperf:not(.fx-force) .md-nav--primary > .md-nav__title .md-logo {
+      :is(.proj-lowperf:not(.fx-force),.fx-off) .md-nav--primary > .md-nav__title .md-logo {
         position: absolute;
         left: 0.8rem;
         top: 0.6rem;
@@ -471,22 +476,22 @@
         background: none;
         box-shadow: none;
       }
-      .proj-lowperf:not(.fx-force) .md-nav--primary > .md-nav__title .md-logo svg {
+      :is(.proj-lowperf:not(.fx-force),.fx-off) .md-nav--primary > .md-nav__title .md-logo svg {
         width: 2.4rem;
         height: 2.4rem;
       }
-      .proj-lowperf:not(.fx-force) .md-nav--primary .md-nav__list {
+      :is(.proj-lowperf:not(.fx-force),.fx-off) .md-nav--primary .md-nav__list {
         padding: 0;
       }
-      .proj-lowperf:not(.fx-force) .md-nav--primary .md-nav__container .md-nav__link {
+      :is(.proj-lowperf:not(.fx-force),.fx-off) .md-nav--primary .md-nav__container .md-nav__link {
         padding: 0;
         margin: 0;
       }
-      .proj-lowperf:not(.fx-force) .md-nav--primary .md-nav__link .md-nav__icon {
+      :is(.proj-lowperf:not(.fx-force),.fx-off) .md-nav--primary .md-nav__link .md-nav__icon {
         opacity: 1;
       }
-      .proj-lowperf:not(.fx-force) body .md-nav--primary .md-nav__item--active > .md-nav__link,
-      .proj-lowperf:not(.fx-force) .md-nav--primary .md-nav__link--active {
+      :is(.proj-lowperf:not(.fx-force),.fx-off) body .md-nav--primary .md-nav__item--active > .md-nav__link,
+      :is(.proj-lowperf:not(.fx-force),.fx-off) .md-nav--primary .md-nav__link--active {
         background: transparent !important;
         color: var(--md-typeset-a-color);
         font-weight: 400;
@@ -544,8 +549,7 @@
     [data-md-color-scheme="slate"] .md-typeset .md-typeset__scrollwrap {
       position: relative;
       isolation: isolate;
-      max-width: 1000px;
-      margin: 1em auto;
+      margin: 1em 0;
       overflow: hidden;
       border-radius: 25px;
       color: #e6fff5;
@@ -678,8 +682,7 @@
     [data-md-color-scheme="default"] .md-typeset .md-typeset__scrollwrap {
       position: relative;
       isolation: isolate;
-      max-width: 1000px;
-      margin: 1em auto;
+      margin: 1em 0;
       overflow: hidden;
       border-radius: 25px;
       background:
@@ -802,7 +805,7 @@
     }
     /* Downgrade target is the original pre-glass table, not opaque
        glass: plain Material table, teal header, no panel at all. */
-    .proj-lowperf:not(.fx-force) [data-md-color-scheme]
+    :is(.proj-lowperf:not(.fx-force),.fx-off) [data-md-color-scheme]
       .md-typeset .md-typeset__scrollwrap {
       margin: 1em -0.8rem;
       overflow-x: auto;
@@ -815,80 +818,80 @@
       backdrop-filter: none;
       -webkit-backdrop-filter: none;
     }
-    .proj-lowperf:not(.fx-force) [data-md-color-scheme]
+    :is(.proj-lowperf:not(.fx-force),.fx-off) [data-md-color-scheme]
       .md-typeset .md-typeset__scrollwrap::before,
-    .proj-lowperf:not(.fx-force) [data-md-color-scheme]
+    :is(.proj-lowperf:not(.fx-force),.fx-off) [data-md-color-scheme]
       .md-typeset .md-typeset__scrollwrap::after {
       content: none;
     }
-    .proj-lowperf:not(.fx-force) [data-md-color-scheme]
+    :is(.proj-lowperf:not(.fx-force),.fx-off) [data-md-color-scheme]
       .md-typeset .md-typeset__table {
       padding: 0 0.8rem;
       margin-bottom: 0.5em;
       overflow: visible;
     }
-    .proj-lowperf:not(.fx-force) [data-md-color-scheme]
+    :is(.proj-lowperf:not(.fx-force),.fx-off) [data-md-color-scheme]
       .md-typeset .admonition .md-typeset__scrollwrap,
-    .proj-lowperf:not(.fx-force) [data-md-color-scheme]
+    :is(.proj-lowperf:not(.fx-force),.fx-off) [data-md-color-scheme]
       .md-typeset details .md-typeset__scrollwrap {
       margin: 1em -0.6rem;
     }
-    .proj-lowperf:not(.fx-force) [data-md-color-scheme]
+    :is(.proj-lowperf:not(.fx-force),.fx-off) [data-md-color-scheme]
       .md-typeset .admonition .md-typeset__table,
-    .proj-lowperf:not(.fx-force) [data-md-color-scheme]
+    :is(.proj-lowperf:not(.fx-force),.fx-off) [data-md-color-scheme]
       .md-typeset details .md-typeset__table {
       padding: 0 0.6rem;
     }
-    .proj-lowperf:not(.fx-force) [data-md-color-scheme]
+    :is(.proj-lowperf:not(.fx-force),.fx-off) [data-md-color-scheme]
       .md-typeset table:not([class]) {
-      display: inline-block;
-      width: auto;
-      min-width: 0;
+      display: table;
+      width: max-content;
+      min-width: 100%;
       background: var(--md-default-bg-color);
       border: 0.05rem solid var(--md-typeset-table-color);
       border-radius: 0.5rem;
       overflow: hidden;
     }
-    .proj-lowperf:not(.fx-force) [data-md-color-scheme]
+    :is(.proj-lowperf:not(.fx-force),.fx-off) [data-md-color-scheme]
       .md-typeset table:not([class]) thead {
       background: none;
     }
-    .proj-lowperf:not(.fx-force) [data-md-color-scheme]
+    :is(.proj-lowperf:not(.fx-force),.fx-off) [data-md-color-scheme]
       .md-typeset table:not([class]) th {
       background: var(--concord-teal-dark);
       color: #f0fdfa;
     }
-    .proj-lowperf:not(.fx-force) [data-md-color-scheme]
+    :is(.proj-lowperf:not(.fx-force),.fx-off) [data-md-color-scheme]
       .md-typeset table:not([class]) tbody tr {
       background: none;
     }
-    .proj-lowperf:not(.fx-force) [data-md-color-scheme]
+    :is(.proj-lowperf:not(.fx-force),.fx-off) [data-md-color-scheme]
       .md-typeset table:not([class]) tbody tr:hover {
       background: var(--md-typeset-table-color--light);
       box-shadow: 0 0.05rem 0 var(--md-default-bg-color) inset;
     }
-    .proj-lowperf:not(.fx-force) [data-md-color-scheme]
+    :is(.proj-lowperf:not(.fx-force),.fx-off) [data-md-color-scheme]
       .md-typeset table:not([class]) td {
       border-top: 0.05rem solid var(--md-typeset-table-color);
       border-bottom: none;
     }
-    .proj-lowperf:not(.fx-force) [data-md-color-scheme]
+    :is(.proj-lowperf:not(.fx-force),.fx-off) [data-md-color-scheme]
       .md-typeset table:not([class]) code {
       background: var(--md-code-bg-color);
       border: none;
       box-shadow: none;
       color: var(--md-code-fg-color);
     }
-        .proj-lowperf:not(.fx-force) body[data-md-color-scheme="default"] {
+        :is(.proj-lowperf:not(.fx-force),.fx-off) body[data-md-color-scheme="default"] {
       background-image: none;
       background-color: var(--md-default-bg-color);
     }
-    .proj-lowperf:not(.fx-force) [data-md-color-scheme="default"]
+    :is(.proj-lowperf:not(.fx-force),.fx-off) [data-md-color-scheme="default"]
       .md-typeset .md-typeset__table {
       background: none;
       box-shadow: none;
     }
-    .proj-lowperf:not(.fx-force) [data-md-color-scheme="default"]
+    :is(.proj-lowperf:not(.fx-force),.fx-off) [data-md-color-scheme="default"]
       .md-typeset table:not([class]) th {
       border-bottom: none;
       text-shadow: none;
@@ -1000,13 +1003,13 @@
     /* Performance downgrade (same .proj-lowperf detection as the project
        cards): static glass only — no sheen sweep, smaller glow.
        The header effects switch (html.fx-force) overrides the downgrade. */
-    .proj-lowperf:not(.fx-force) [data-md-color-scheme="slate"] .concord-new-badge {
+    :is(.proj-lowperf:not(.fx-force),.fx-off) [data-md-color-scheme="slate"] .concord-new-badge {
       box-shadow:
         0 0 6px rgba(184,112,255,.45),
         inset 0 1px 3px rgba(255,255,255,.30),
         inset 0 -2px 5px rgba(160,100,255,.50);
     }
-    .proj-lowperf:not(.fx-force) [data-md-color-scheme="slate"] .concord-new-badge::after {
+    :is(.proj-lowperf:not(.fx-force),.fx-off) [data-md-color-scheme="slate"] .concord-new-badge::after {
       animation: none;
       opacity: 0;
     }
@@ -1042,8 +1045,9 @@
     /* Header effects switch: same box as the palette toggle, dimmed with a
        slash while off, full opacity while forced */
     .fx-toggle { position: relative; }
-    .fx-toggle[aria-pressed="false"] { opacity: .55; }
-    .fx-toggle[aria-pressed="false"]::after {
+    .fx-toggle[data-mode="auto"] { opacity: .55; }
+    .fx-toggle[data-mode="off"] { opacity: .55; }
+    .fx-toggle[data-mode="off"]::after {
       content: "";
       position: absolute;
       left: 50%;
@@ -1090,11 +1094,11 @@
     .proj-hero .ph-sep{opacity:.3}
     .proj-hero .ph-go{display:none}
     @media screen and (min-width:20em){
-      .proj-hero{display:grid;grid-template-columns:1fr;gap:.9rem;max-width:clamp(30rem,92vw,56rem);border:none;padding:0;margin:1rem 0 1.4rem}
+      .proj-hero{display:grid;grid-template-columns:1fr;gap:.9rem;width:100%;max-width:100%;border:none;padding:0;margin:1rem 0 1.4rem}
       .proj-hero .ph-sep{display:none}
       .proj-hero a{position:relative;isolation:isolate;overflow:hidden;
         display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:.38rem;
-        aspect-ratio:2/1;min-height:9rem;max-height:13rem;box-sizing:border-box;
+        aspect-ratio:2/1;min-height:9rem;box-sizing:border-box;
         border-radius:1.35rem;
         padding:clamp(.85rem,min(2.2vw,3.2vh),1.45rem) clamp(.95rem,min(2.6vw,3.8vh),1.65rem);
         color:#f5f3ff;
@@ -1147,39 +1151,39 @@
     /* Low performance / data saver / reduced motion: force the data-strip form */
     /* Low-performance: cards return to the original native style
        (solid purple gradient, plain link), ratio rules unchanged. */
-    .proj-lowperf:not(.fx-force) .proj-hero a{
+    :is(.proj-lowperf:not(.fx-force),.fx-off) .proj-hero a{
       color:#f5f3ff;border:none;border-radius:1rem;
       box-shadow:none;transition:none}
-    .proj-lowperf:not(.fx-force) .proj-hero a.ph-app{
+    :is(.proj-lowperf:not(.fx-force),.fx-off) .proj-hero a.ph-app{
       background:linear-gradient(135deg,#5b21b6,#7c3aed)!important}
-    .proj-lowperf:not(.fx-force) .proj-hero a.ph-core{
+    :is(.proj-lowperf:not(.fx-force),.fx-off) .proj-hero a.ph-core{
       background:linear-gradient(135deg,#6d28d9,#9333ea)!important}
-    .proj-lowperf:not(.fx-force) body[data-md-color-scheme="slate"] .proj-hero a,
-    body[data-md-color-scheme="slate"] .proj-lowperf:not(.fx-force) .proj-hero a{
+    html:is(.proj-lowperf:not(.fx-force),.fx-off) body[data-md-color-scheme="slate"] .proj-hero a,
+    html:is(.proj-lowperf:not(.fx-force),.fx-off) body[data-md-color-scheme="slate"] .proj-hero a{
       color:#ede9fe;box-shadow:0 10px 28px rgba(76,29,149,.35)}
-    body[data-md-color-scheme="slate"] .proj-lowperf:not(.fx-force) .proj-hero a.ph-app{
+    html:is(.proj-lowperf:not(.fx-force),.fx-off) body[data-md-color-scheme="slate"] .proj-hero a.ph-app{
       background:linear-gradient(135deg,#4c1d95,#6d28d9)!important}
-    body[data-md-color-scheme="slate"] .proj-lowperf:not(.fx-force) .proj-hero a.ph-core{
+    html:is(.proj-lowperf:not(.fx-force),.fx-off) body[data-md-color-scheme="slate"] .proj-hero a.ph-core{
       background:linear-gradient(135deg,#581c87,#7e22ce)!important}
-    .proj-lowperf:not(.fx-force) .proj-hero a::before,
-    .proj-lowperf:not(.fx-force) .proj-hero a::after{content:none}
-    .proj-lowperf:not(.fx-force) .proj-hero a:hover{transform:none}
-    .proj-lowperf:not(.fx-force) .proj-hero .ph-stars{text-shadow:none}
-    .proj-lowperf:not(.fx-force) .proj-hero .ph-go{
+    :is(.proj-lowperf:not(.fx-force),.fx-off) .proj-hero a::before,
+    :is(.proj-lowperf:not(.fx-force),.fx-off) .proj-hero a::after{content:none}
+    :is(.proj-lowperf:not(.fx-force),.fx-off) .proj-hero a:hover{transform:none}
+    :is(.proj-lowperf:not(.fx-force),.fx-off) .proj-hero .ph-stars{text-shadow:none}
+    :is(.proj-lowperf:not(.fx-force),.fx-off) .proj-hero .ph-go{
       background:none;border:none;box-shadow:none;padding:0;
       backdrop-filter:none;-webkit-backdrop-filter:none}
-    .proj-lowperf:not(.fx-force) .proj-drawer{background:none}
+    :is(.proj-lowperf:not(.fx-force),.fx-off) .proj-drawer{background:none}
 
     @media screen and (min-width:37.5em){
       .proj-hero{grid-template-columns:1fr 1fr}
-      .proj-hero a{aspect-ratio:16/9;min-height:10rem;max-height:15rem}
+      .proj-hero a{aspect-ratio:16/9;min-height:10rem}
     }
     /* Flat / short viewports: cards compress with height, and very flat
        windows fall back to the plain text strip instead of huge cards. */
     @media screen and (min-width:20em) and (max-height:36em){
       .proj-hero{gap:.7rem;margin:.6rem 0 .9rem}
       .proj-hero a{gap:.22rem;border-radius:1.1rem;
-        aspect-ratio:5/2;min-height:7.5rem;max-height:9.5rem;
+        aspect-ratio:5/2;min-height:7.5rem;
         padding:.75rem 1.05rem}
       .proj-hero .ph-head{font-size:.8rem}
       .proj-hero .ph-stars{font-size:1.7rem}
@@ -1239,9 +1243,9 @@
       border-color:rgba(15,118,110,.18);border-top-color:#0f766e;border-right-color:#9333ea}
     @keyframes nav-loading-spin{to{transform:rotate(360deg)}}
     /* Low performance: plain ring, no glass/glow */
-    .proj-lowperf:not(.fx-force) .nav-loading{background:rgba(13,43,40,.75);
+    :is(.proj-lowperf:not(.fx-force),.fx-off) .nav-loading{background:rgba(13,43,40,.75);
       box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
-    .proj-lowperf:not(.fx-force) [data-md-color-scheme="default"] .nav-loading{
+    :is(.proj-lowperf:not(.fx-force),.fx-off) [data-md-color-scheme="default"] .nav-loading{
       background:rgba(255,255,255,.85)}
     /* Reduced motion: static ring, no spin, unless effects are forced */
     @media (prefers-reduced-motion: reduce){
@@ -1295,35 +1299,48 @@
 
      Extending: a CSS-only effect just scopes its full form under
      "html.fx-force ..." and its downgraded form under
-     ".proj-lowperf:not(.fx-force) ..." (see the badge sheen and the
+     ":is(.proj-lowperf:not(.fx-force),.fx-off) ..." (see the badge sheen and the
      project hero cards). A JS effect registers a callback:
        ConcordFX.register('name', function (forced) { ... });
      The callback runs once on registration and on every toggle. */
   window.ConcordFX = (function () {
     var KEY = 'concord-fx-force';
     var effects = {};
-    function forced() { return document.documentElement.classList.contains('fx-force'); }
+    function mode() { return document.documentElement.dataset.fx || 'auto'; }
+    function forced() { return mode() === 'force'; }
     function apply() {
-      var on = forced();
-      document.documentElement.dataset.fx = on ? 'force' : 'auto';
+      var m = mode();
       Object.keys(effects).forEach(function (name) {
-        try { effects[name](on); } catch (e) {}
+        try { effects[name](m === 'force'); } catch (e) {}
       });
       var btn = document.querySelector('.fx-toggle');
-      if (btn) btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (btn) {
+        btn.dataset.mode = m;
+        btn.setAttribute('aria-pressed', m === 'force' ? 'true' : 'false');
+        if (btn._labels) {
+          btn.title = btn._labels[m];
+          btn.setAttribute('aria-label', btn._labels[m]);
+        }
+      }
     }
     return {
       forced: forced,
+      mode: mode,
       register: function (name, fn) {
         effects[name] = fn;
         try { fn(forced()); } catch (e) {}
       },
-      set: function (on) {
-        document.documentElement.classList.toggle('fx-force', !!on);
-        try { localStorage.setItem(KEY, on ? '1' : '0'); } catch (e) {}
+      set: function (m) {
+        document.documentElement.dataset.fx = m;
+        document.documentElement.classList.toggle('fx-force', m === 'force');
+        document.documentElement.classList.toggle('fx-off', m === 'off');
+        try { localStorage.setItem(KEY, m); } catch (e) {}
         apply();
       },
-      toggle: function () { this.set(!forced()); }
+      toggle: function () {
+        var order = ['auto', 'force', 'off'];
+        this.set(order[(order.indexOf(mode()) + 1) % order.length]);
+      }
     };
   })();
   (function () {
@@ -1336,11 +1353,19 @@
     ConcordFX.register('glass-chrome', function () {});
 
     var lang = (document.documentElement.lang || 'zh').slice(0, 2);
-    var label = {
-      zh: '强制开启视觉效果',
-      en: 'Force visual effects',
-      ru: 'Принудительно включить визуальные эффекты'
-    }[lang] || 'Force visual effects';
+    var labels = {
+      zh: { auto: '视觉效果：自动（点击强制开启）',
+            force: '视觉效果：强制开启（点击主动降级）',
+            off: '视觉效果：主动降级（点击恢复自动）' },
+      en: { auto: 'Visual effects: auto (click to force on)',
+            force: 'Visual effects: forced on (click to downgrade)',
+            off: 'Visual effects: downgraded (click for auto)' },
+      ru: { auto: 'Эффекты: авто (нажмите, чтобы включить принудительно)',
+            force: 'Эффекты: принудительно включены (нажмите, чтобы понизить)',
+            off: 'Эффекты: понижены вручную (нажмите для авто)' }
+    }[lang] || { auto: 'Visual effects: auto', force: 'Visual effects: forced on',
+                  off: 'Visual effects: downgraded' };
+    var label = labels[ConcordFX.mode()];
     var palette = document.querySelector('.md-header__option');
     if (!palette) return;
     var wrap = document.createElement('div');
@@ -1350,6 +1375,8 @@
     btn.className = 'md-header__button md-icon fx-toggle';
     btn.title = label;
     btn.setAttribute('aria-label', label);
+    btn._labels = labels;
+    btn.dataset.mode = ConcordFX.mode();
     btn.setAttribute('aria-pressed', ConcordFX.forced() ? 'true' : 'false');
     btn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">' +
       '<path d="M10.6 9.6 9 15 7.4 9.6 2 8l5.4-1.6L9 1l1.6 5.4L16 8zm6.4 4.6 4-2.2-2.2 4 2.2 4-4-2.2-4 2.2 2.2-4-2.2-4zM10 16l-1.7 3 1.7 3-3-1.7L4 22l1.7-3L4 16l3 1.7z"/></svg>';
