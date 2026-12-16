@@ -9,6 +9,10 @@ hide:
 !!! warning "非官方声明"
     本站为**第三方非官方文档**，与 [concord-net/concord](https://github.com/concord-net/concord) 官方项目无隶属关系，未经其背书。内容由第三方整理，可能滞后或有误；字段与行为请以官方仓库与源码为准。
 
+## 如何阅读本站
+
+本站内容是 [Meta-Docs](https://github.com/MetaCubeX/Meta-Docs) 的 mihomo 配置文档，经 Concord 源码核对改写，并加入 Concord 自有内容。带 <span class="concord-new-badge">✦ Concord 新增</span> 徽章、标题为紫色的页面或章节，是 Concord 相对 mihomo 全新增加的重要内容（如 NaiveProxy 协议、smart 代理组、MITM）；带 <span class="concord-new-badge">✦ Concord 架构</span> 徽章的，是 mihomo 有对应概念、但 Concord 架构性重做的内容（如 Mesh）；小的新增字段与行为变动不标记。紫色的字段标题表示该字段为 Concord 独有，或其语义（含架构性语义变化）、实际行为与通用字段有足够差异；语义与通用字段无异的字段保持全局色。
+
 Concord 是用 Rust 编写的代理内核。
 
 它读取 Clash 格式的配置文件（profile），按路由规则经代理组连接出站。可独立运行，也可由应用程序嵌入，并通过控制 API 驱动。

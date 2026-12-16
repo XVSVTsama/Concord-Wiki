@@ -2,6 +2,8 @@
 
 > **⚠️ 非官方声明：本站为第三方非官方文档，与 [concord-net/concord](https://github.com/concord-net/concord) 官方项目无隶属关系，未经其背书。内容由第三方整理，可能滞后或有误；字段与行为请以官方仓库与源码为准。**
 
+本站内容是 [MetaCubeX/Meta-Docs](https://github.com/MetaCubeX/Meta-Docs) 的 mihomo 配置文档，经 Concord 源码核对改写，并加入 Concord 自有内容。Concord 相对 mihomo 全新增加的重要内容（新协议、新代理组类型、新子系统等）在站点中以紫调「✦ Concord 新增」徽章与紫色标题标记，架构性重做的内容（如 Mesh）以「✦ Concord 架构」徽章标记；小的新增字段与行为变动不标记。紫色字段标题表示该字段为 Concord 独有，或语义（含架构性语义变化）、实际行为与通用字段有足够差异；与通用字段无异的保持全局色。
+
 [Concord](https://github.com/concord-net/concord) 配置文档站，客观描述 Concord 内核的配置字段与行为。
 
 - 站点：https://xvsvtsama.github.io/Concord-Wiki/

@@ -6,12 +6,12 @@ Concord 提供三组控制接口：
 - **Clash REST API**：由配置的 `external-controller` 与 `secret` 提供，供面板连接；
 - **命令行**：`concord run` 独立运行，`concord -t` 校验配置。
 
-## JSON-RPC 2.0 API
+## <span class="concord-new-field">JSON-RPC 2.0 API</span> <span class="concord-new-badge">✦ Concord 新增</span> {#json-rpc-20-api}
 
 应用在桌面端把 Concord 作为子进程运行，或在 Android 加载 `libconcord.so`，
 经 JSON-RPC 2.0 驱动：配置、连接、流量、日志与 DNS 查询，带取消与实时流。
 
-### 连接与传输
+### <span class="concord-new-field">连接与传输</span>
 
 桌面端子进程从标准输入读取会话令牌，拨号连接宿主监听的套接字。
 双方证明持有同一令牌后，在该连接上交换长度前缀的 JSON 帧：
@@ -21,7 +21,7 @@ Android 端经 `libconcord.so` 的 C ABI 交换同样的消息。
 单条消息上限 64 MiB（`maxMessage`），单条回复上限 1 GiB。
 流事件批量上限 51200 字节（`maxBatchBytes`）。
 
-### 握手
+### <span class="concord-new-field">握手</span>
 
 每条连接的第一个调用必须是 `core.hello`，给出客户端支持的协议版本范围与自身信息。
 当前协议版本为 1。回复给出协商的协议版本、服务端与平台信息、限额、
@@ -32,7 +32,7 @@ Android 端经 `libconcord.so` 的 C ABI 交换同样的消息。
 {"jsonrpc":"2.0","id":0,"method":"core.hello","params":{"protocol":{"min":1,"max":1},"client":{"name":"app","version":"1.0"}}}
 ```
 
-### 调用、流与取消
+### <span class="concord-new-field">调用、流与取消</span>
 
 方法分三类。普通调用（unary）一条请求一条回复。
 流（stream）先回订阅号与可选的快照，其后以通知推送事件批次。
@@ -59,7 +59,7 @@ RPC 类（rpc）由 RPC 层自身应答，只有 `core.hello` 一个。
 | `payload_too_large` | -32017 | 超过限额 |
 | `internal` | -32603 | 内部错误 |
 
-### 方法组
+### <span class="concord-new-field">方法组</span>
 
 共 81 个方法，按组列出。参数与结果类型见 `schema/api.json`。
 其中流方法 10 个：`proxy.watch`、`delay.run`、`traffic.watch`、`connection.watch`、

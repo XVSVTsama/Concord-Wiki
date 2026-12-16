@@ -286,7 +286,7 @@ geox-url:
 global-ua: clash.meta/1.10.0
 ```
 
-## 内存看门狗
+## <span class="concord-new-field">内存看门狗</span> <span class="concord-new-badge">✦ Concord 新增</span> {#_10}
 
 进程级内存看门狗，默认关闭。
 

@@ -52,6 +52,6 @@
 
 全局策略组，包含全部出站与策略组，由 `global` 模式使用。
 
-## TAILSCALE
+## <span class="concord-new-field">TAILSCALE</span> <span class="concord-new-badge">✦ Concord 架构</span> {#tailscale}
 
 启用 `mesh.tailscale` 后出现，流量经加入的 tailnet 发出，配置见 [mesh](../mesh.md)。未启用时该名称不存在。

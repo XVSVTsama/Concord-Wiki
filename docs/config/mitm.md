@@ -1,4 +1,4 @@
-# MITM
+# <span class="concord-new-title">MITM</span> <span class="concord-new-badge">✦ Concord 新增</span> {#mitm}
 
 `mitm` 开启 HTTPS 拦截。`hostname` 命中的主机解密 TLS，读取 HTTP 请求与响应。
 明文 HTTP 同样处理。未命中的连接原样转发，不解密。
@@ -42,11 +42,11 @@ mitm:
 
 可选值 `true/false`，默认 `false`
 
-### hostname
+### <span class="concord-new-field">hostname</span>
 
 解密的主机列表，默认为空。语法见下文。
 
-### hostname-disabled
+### <span class="concord-new-field">hostname-disabled</span>
 
 从合并后的 `hostname` 中取出的条目，按原文匹配，排除标记与端口一并计。
 只覆盖它的条目不受影响。默认为空。
@@ -62,7 +62,7 @@ mitm:
 
 可选值 `true/false`，默认 `false`
 
-### skip-server-cert-verify-hostname
+### <span class="concord-new-field">skip-server-cert-verify-hostname</span>
 
 `skip-server-cert-verify` 关闭时，单独免校验的主机列表。语法同 `hostname`，默认为空。
 
@@ -71,7 +71,7 @@ mitm:
   skip-server-cert-verify-hostname: []
 ```
 
-### client-source-address
+### <span class="concord-new-field">client-source-address</span>
 
 只为这些来源地址或 CIDR 的客户端解密，`-` 前缀为排除。空为全部客户端。
 
@@ -80,7 +80,7 @@ mitm:
   client-source-address: []
 ```
 
-### auto-quic-block
+### <span class="concord-new-field">auto-quic-block</span>
 
 默认开启。TLS 可解密且来源符合 `client-source-address` 时，
 丢弃发往 `hostname` 命中主机与端口的新 UDP 流，不检查载荷是否为 QUIC，
@@ -91,23 +91,23 @@ mitm:
   auto-quic-block: true
 ```
 
-### url-rewrite
+### <span class="concord-new-field">url-rewrite</span>
 
 URL 重写行，默认为空。见下文。
 
-### header-rewrite
+### <span class="concord-new-field">header-rewrite</span>
 
 请求头/响应头重写行，默认为空。见下文。
 
-### body-rewrite
+### <span class="concord-new-field">body-rewrite</span>
 
 请求体/响应体重写行，默认为空。见下文。
 
-### map-local
+### <span class="concord-new-field">map-local</span>
 
 以本地数据直接应答请求的行，默认为空。见下文。
 
-### request-body-mock
+### <span class="concord-new-field">request-body-mock</span>
 
 以本地数据替换请求体的行，参数同 `map-local`，但不带 `status-code`。默认为空。
 
@@ -116,11 +116,11 @@ mitm:
   request-body-mock: []
 ```
 
-### script
+### <span class="concord-new-field">script</span>
 
 QuickJS 脚本行，默认为空。见下文。
 
-### decrypt-tls
+### <span class="concord-new-field">decrypt-tls</span>
 
 关闭时 HTTPS 原样转发，只处理明文 HTTP。默认未设置，
 通常由宿主应用按 CA 信任状态写入。
@@ -130,7 +130,7 @@ mitm:
   # decrypt-tls: false
 ```
 
-### ca-fingerprint
+### <span class="concord-new-field">ca-fingerprint</span>
 
 宿主已验证的 CA 指纹，TLS 只用这张 CA 解密。默认为空，通常由宿主应用写入。
 
@@ -145,19 +145,19 @@ mitm:
 
 可选值 `true/false`，默认 `false`
 
-### limits
+### <span class="concord-new-field">limits</span>
 
 资源上限，默认为空。见下文。
 
-### modules
+### <span class="concord-new-field">modules</span>
 
 生效的模块列表，默认为空。见下文。
 
-### module-policy
+### <span class="concord-new-field">module-policy</span>
 
 模块策略名到配置出站名的映射，默认为空。见下文模块示例。
 
-### module-language
+### <span class="concord-new-field">module-language</span>
 
 模块需求判定读取的语言，默认为空。
 
@@ -166,7 +166,7 @@ mitm:
   module-language: zh-Hans
 ```
 
-### hostname 语法
+### <span class="concord-new-field">hostname 语法</span>
 
 每行是逗号分隔的主机条目。条目为通配模式（`*`、`?`），不区分大小写：
 
@@ -181,7 +181,7 @@ mitm:
 `client-source-address` 每行是逗号分隔的地址或 CIDR，`-` 前缀排除。
 在 TUN 下本机应用的来源是 TUN 地址，只列其他客户端的列表不会解密本机流量。
 
-## 重写行
+## <span class="concord-new-field">重写行</span>
 
 行内以空格分字段，双引号括起的片段是一个字段。URL 模式与各正则均为正则表达式。
 
@@ -193,7 +193,7 @@ mitm:
 条件匹配整个头部文本：请求行或状态行在前，其后每行一个 `Name: value`，行尾为 CRLF。
 各阶段的规则在阶段开始时选定，阶段内的重写不改变条件所见内容。
 
-### url-rewrite
+### <span class="concord-new-field">url-rewrite</span>
 
 ```text
 <URL 正则> <替换 URL> [header|302|307]
@@ -216,7 +216,7 @@ mitm:
 - ***`reject-array`*** 应答 `[]`
 - ***`url-and-header`*** URL 命中后再以头部正则匹配请求头，两者都命中才执行
 
-### header-rewrite
+### <span class="concord-new-field">header-rewrite</span>
 
 ```text
 [http-request|http-response] <URL 正则> [request-head <正则>] [response-head <正则>] <动作> …
@@ -236,7 +236,7 @@ mitm:
 `header-add` 与 `header-replace` 的值取行尾余下全部文本，可含空格。
 动作名与 `http-request`/`http-response` 不区分大小写。
 
-### body-rewrite
+### <span class="concord-new-field">body-rewrite</span>
 
 ```text
 http-request|http-response <URL 正则> [头部条件…] <正文正则> <替换> [<正文正则> <替换> …]
@@ -246,7 +246,7 @@ http-request-jq|http-response-jq <URL 正则> [头部条件…] <jq 表达式>
 正则形式按多行匹配，成对给出模式与替换。jq 形式以 jq 表达式变换 JSON 正文。
 表达式超时（5 秒）或输出嵌套达 128 层时，正文原样通过。
 
-### map-local 与 request-body-mock
+### <span class="concord-new-field">map-local 与 request-body-mock</span>
 
 ```text
 <URL 正则> [request-head <正则>] data-type=<类型> data=<数据> [status-code=<码>] [header=<头部>]
@@ -270,7 +270,7 @@ http-request-jq|http-response-jq <URL 正则> [头部条件…] <jq 表达式>
 第一条命中的行把其数据作为请求体发往上游，原本无请求体的请求也一样。
 `header` 覆盖到请求头上。其后的请求体重写与请求脚本看到的是替换后的正文。
 
-## 脚本
+## <span class="concord-new-field">脚本</span>
 
 脚本由 QuickJS 执行。每行形式为 `名称 = 参数,参数,…`，参数为 `key=value`：
 
@@ -322,7 +322,7 @@ network-changed script-path=net.js,tag=net
 脚本在配置读取时编译，编译不过的脚本在当时即被拒绝。
 顶层 `return` 的脚本按函数体运行。
 
-## 模块
+## <span class="concord-new-field">模块</span>
 
 Concord 直接读取四种模块格式：Surge `.sgmodule`、Loon 插件、Quantumult X 片段、
 Stash `.stoverride`。模块经 `mitm.modules` 列入配置后生效：
@@ -383,7 +383,7 @@ Surge 的段在 Loon 插件里同样生效，`[MITM]` 在 Quantumult X 片段里
 （系统标记也可写 `//!` 开头）；
 不成立或读不懂的行不生效。
 
-### Surge（.sgmodule）
+### <span class="concord-new-field">Surge（.sgmodule）</span>
 
 参数由 `#!arguments=名:缺省值,…` 声明，缺省值可省略，
 为 `true`/`false` 时是开关，其余是文本。行中的 `{{{名}}}` 在读行前
@@ -474,7 +474,7 @@ clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=tru
 `[Snell Server]`、`[Replica]`、`[Tiles]`、`[Keystore]`、`[WireGuard]`、
 `[WireGuard <名称>]`、`[Tailscale <名称>]` 等应用专属段与未列出的段不生效。
 
-### Loon 插件
+### <span class="concord-new-field">Loon 插件</span>
 
 在 Surge 的段之外另读 `[Rewrite]`、`[Argument]`、`[Remote Rule]`；
 `[Plugin]` 只用于识别格式，其行不读。`#!tag` 在没有 `#!category` 时
@@ -585,7 +585,7 @@ HTTP 脚本另读 `requires_body`、`binary_body_mode`；
 
 不读的段与键同 Surge；`[General]`、`[MITM]` 未列出的键不生效。
 
-### Quantumult X 片段
+### <span class="concord-new-field">Quantumult X 片段</span>
 
 读 `[rewrite_local]`、`[filter_local]`、`[task_local]`，
 以及第一个段之前的裸行。三个段内逐行按行形识别，不按段名分工；
@@ -639,7 +639,7 @@ host-suffix, ads.example.com, reject
 不读的段与键同 Surge；未列出的段不生效，
 `[rewrite_local]` 等段内识别不了的行不生效。
 
-### Stash 覆写（.stoverride）
+### <span class="concord-new-field">Stash 覆写（.stoverride）</span>
 
 顶层展示键读 `name`、`desc`、`icon`、`category`、`author`、`homepage`；
 `openUrl`、`manual`、`date`、`version` 不保存，`arguments-version` 无效果。
@@ -738,7 +738,7 @@ rules:
 抓取失败保留先前保存的文件。至多四个模块同时抓取。
 MITM 关闭时不抓取，也没有定时重抓。
 
-## limits
+## <span class="concord-new-field">limits</span>
 
 `limits` 中为正数的字段覆盖缺省值，零或负数保持缺省。各平台缺省相同。
 

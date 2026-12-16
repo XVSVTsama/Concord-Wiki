@@ -1,4 +1,4 @@
-# Smart
+# <span class="concord-new-title">Smart</span> <span class="concord-new-badge">✦ Concord 新增</span> {#smart}
 
 ```{.yaml linenums="1"}
 proxy-groups:
@@ -21,13 +21,13 @@ proxy-groups:
 
 参阅[通用字段](./index.md)。
 
-## tolerance
+## <span class="concord-new-field">tolerance</span>
 
 节点切换容差，单位为毫秒，默认 `0`，最大 `65535`，超出时按 `65535` 处理。
 
 当前成员的分数在最优分数加容差以内时保持不切换。避免在表现接近的成员间频繁跳动。
 
-## policy-priority
+## <span class="concord-new-field">policy-priority</span>
 
 按成员名称调整优先级。由 `pattern:factor` 对组成，多个对以 `;` 分隔，如 `'^East$:1.5; (?i)jp:0.5'`。
 
