@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '23 18 * * *'
 
 permissions:
   contents: read
@@ -27,6 +29,25 @@ jobs:
           cache: pip
           cache-dependency-path: requirements.txt
       - run: pip install -r requirements.txt
+      - name: Refresh project stats fallback
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PYEOF'
+          import json, pathlib, re, urllib.request
+          p = pathlib.Path('overrides/main.html')
+          s = p.read_text()
+          for repo in ('concord-net/FlClash', 'concord-net/concord'):
+              req = urllib.request.Request(
+                  f'https://api.github.com/repos/{repo}',
+                  headers={'Accept': 'application/vnd.github+json',
+                           'Authorization': 'Bearer ' + __import__('os').environ['GH_TOKEN']})
+              d = json.load(urllib.request.urlopen(req, timeout=30))
+              s = re.sub(r"('" + re.escape(repo) + r"': \{ stars: )\d+(, forks: )\d+",
+                         rf"\g<1>{d['stargazers_count']}\g<2>{d['forks_count']}", s)
+              print(repo, d['stargazers_count'], d['forks_count'])
+          p.write_text(s)
+          PYEOF
       - run: mkdocs build --strict
       - uses: actions/upload-pages-artifact@v3
         with:
