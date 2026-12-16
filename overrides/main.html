@@ -162,6 +162,11 @@
     .proj-lowperf .proj-hero .ph-stars{display:inline;font-size:.92rem;font-weight:700}
     .proj-lowperf .proj-hero .ph-go{display:none}
     .proj-hero.ph-wrapped a{flex:1 1 100%}
+    .md-banner__inner{position:relative;padding-right:2.2rem}
+    .announce-close{position:absolute;right:.4rem;top:50%;transform:translateY(-50%);
+      background:none;border:none;color:inherit;font-size:1rem;line-height:1;
+      padding:.35rem .5rem;cursor:pointer;opacity:.75;border-radius:.3rem}
+    .announce-close:hover{opacity:1;background:rgba(255,255,255,.15)}
     .proj-drawer{margin:1rem .8rem;padding:.9rem;border-radius:.9rem;
       background:linear-gradient(160deg,rgba(124,58,237,.12),rgba(168,85,247,.12))}
     .proj-drawer .pd-title{font-size:.72rem;letter-spacing:.14em;opacity:.65;margin-bottom:.5rem}
@@ -184,6 +189,19 @@
   <a href="https://github.com/concord-net/concord">concord-net/concord</a>
   官方项目无隶属关系，未经其背书。内容可能滞后或有误，请以官方仓库与源码为准。
   {% endif %}
+  <button class="announce-close" type="button" aria-label="Close">✕</button>
+  <script>
+  (function () {
+    var KEY = 'concord-announce-dismissed';
+    var btn = document.currentScript.parentElement.querySelector('.announce-close');
+    var banner = btn.closest('.md-banner');
+    try { if (localStorage.getItem(KEY)) banner.style.display = 'none'; } catch (e) {}
+    btn.addEventListener('click', function () {
+      banner.style.display = 'none';
+      try { localStorage.setItem(KEY, '1'); } catch (e) {}
+    });
+  })();
+  </script>
 {% endblock %}
 
 {% block scripts %}
