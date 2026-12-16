@@ -1,3 +1,7 @@
+---
+description: "Concord MITM：HTTPS 拦截与解密、重写行、Map Local、脚本与 Surge/Loon/Stash/Quantumult X 模块格式。"
+---
+
 # <span class="concord-new-title">MITM</span> <span class="concord-new-badge">✦ Concord 新增</span> {#mitm}
 
 `mitm` 开启 HTTPS 拦截。`hostname` 命中的主机解密 TLS，读取 HTTP 请求与响应。

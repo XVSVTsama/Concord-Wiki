@@ -1,3 +1,7 @@
+---
+description: "Concord DNS settings: upstream servers, fake-ip, hosts, nameserver-policy and the resolution flow."
+---
+
 # DNS
 
 ```{.yaml linenums="1"}

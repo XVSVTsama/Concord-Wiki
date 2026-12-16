@@ -1,5 +1,21 @@
 {% extends "base.html" %}
 
+{% block extrahead %}
+  {{ super() }}
+  {# Open Graph / Twitter card metadata for search engines and link previews #}
+  {% set og_desc = page.meta.description if page and page.meta and page.meta.description else config.site_description %}
+  {% set og_title = config.site_name if page and page.is_homepage else (page.title if page and page.title else config.site_name) %}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ config.site_name }}">
+  <meta property="og:title" content="{{ og_title }}">
+  {% if og_desc %}<meta property="og:description" content="{{ og_desc }}">{% endif %}
+  {% if page and page.canonical_url %}<meta property="og:url" content="{{ page.canonical_url }}">{% endif %}
+  <meta property="og:locale" content="{{ {'zh': 'zh_CN', 'en': 'en_US', 'ru': 'ru_RU'}.get(config.theme.language, 'zh_CN') }}">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="{{ og_title }}">
+  {% if og_desc %}<meta name="twitter:description" content="{{ og_desc }}">{% endif %}
+{% endblock %}
+
 {% block styles %}
   {{ super() }}
   <style>

@@ -1,3 +1,7 @@
+---
+description: "Concord API：JSON-RPC 2.0 嵌入接口、Clash REST API 与 concord 命令行。"
+---
+
 # API
 
 Concord 提供三组控制接口：

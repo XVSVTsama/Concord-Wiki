@@ -1,3 +1,7 @@
+---
+description: "Concord 完整配置示例：一份可直接修改的桌面配置，含 fake-ip DNS、节点与订阅、代理组与分流规则。"
+---
+
 # 完整示例
 
 一份可直接改的桌面配置：本地混合端口、fake-ip DNS、一个 NaiveProxy 节点加一份订阅、select 手动组套 smart 自动组、国内直连其余走代理。MITM 与 Mesh 以注释开关给出，需要时取消注释。

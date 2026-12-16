@@ -1,3 +1,7 @@
+---
+description: "Concord general settings: inbound ports, LAN access and authentication, running mode, external controller, Geo data, memory watchdog and other top-level fields."
+---
+
 # General settings
 
 ## Inbound ports

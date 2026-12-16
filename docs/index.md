@@ -2,6 +2,7 @@
 hide:
   - navigation
   - toc
+description: "Concord 内核非官方文档：安装、配置语法与完整配置参考，涵盖入站、出站、代理组、DNS、规则、MITM、Mesh 与 API。"
 ---
 
 # Concord 非官方文档

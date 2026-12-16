@@ -1,3 +1,7 @@
+---
+description: "Настройки DNS в Concord: вышестоящие серверы, fake-ip, hosts, nameserver-policy и процесс разрешения."
+---
+
 # DNS
 
 ```{.yaml linenums="1"}

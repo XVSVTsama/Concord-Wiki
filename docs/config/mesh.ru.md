@@ -1,3 +1,7 @@
+---
+description: "Mesh в Concord: подключение к tailnet Tailscale или собственному управляющему сервису в качестве узла."
+---
+
 # <span class="concord-new-title">Mesh</span> <span class="concord-new-badge">✦ Архитектура Concord</span> {#mesh}
 
 `mesh` объявляет mesh-сети, к которым подключается эта машина. Сейчас есть только `mesh.tailscale`:

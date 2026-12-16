@@ -1,3 +1,7 @@
+---
+description: "Concord API: the JSON-RPC 2.0 embedding interface, the Clash REST API and the concord command line."
+---
+
 # API
 
 Concord provides three sets of control interfaces:

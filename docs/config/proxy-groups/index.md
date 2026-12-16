@@ -1,3 +1,7 @@
+---
+description: "Concord 代理组通用字段：select、url-test、fallback、load-balance 与 smart 五种选路组的成员与健康检查选项。"
+---
+
 # 通用字段
 
 代理组把多个节点或其他代理组组织成一个出站，按类型选择成员，共五种：

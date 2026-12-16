@@ -1,3 +1,7 @@
+---
+description: "Concord 入站配置：代理端口、TUN 与 listeners 协议服务端如何接收流量。"
+---
+
 # 入站配置
 
 Concord 通过代理端口、TUN 和 Listeners 接收流量。入站是否能从公网访问取决于监听地址、系统路由和防火墙配置。

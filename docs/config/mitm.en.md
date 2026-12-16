@@ -1,3 +1,7 @@
+---
+description: "Concord MITM: HTTPS interception and decryption, rewrite lines, Map Local, scripts and Surge/Loon/Stash/Quantumult X module formats."
+---
+
 # <span class="concord-new-title">MITM</span> <span class="concord-new-badge">✦ New in Concord</span> {#mitm}
 
 `mitm` enables HTTPS interception. Hosts matched by `hostname` have their TLS decrypted and their HTTP requests and responses read.

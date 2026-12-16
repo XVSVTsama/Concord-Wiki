@@ -1,3 +1,7 @@
+---
+description: "Concord DNS 配置：上游服务器、fake-ip、hosts、nameserver-policy 与解析流程。"
+---
+
 # DNS
 
 ```{.yaml linenums="1"}

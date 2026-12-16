@@ -1,3 +1,7 @@
+---
+description: "Concord routing rules: rule syntax, matching order, all rule types and modifiers, and built-in policies."
+---
+
 # Routing rules
 
 Rules are written in the `rules` list, each in the form `type,condition,target[,additional-parameters]`.

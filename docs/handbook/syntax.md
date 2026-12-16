@@ -1,3 +1,7 @@
+---
+description: "Concord 配置语法：YAML 基本形态、字段校验与 concord -t 检查方式。"
+---
+
 # 配置语法
 
 Concord 的配置文件是 YAML。本页只讲写配置时用到的语法与校验方式；每个字段的含义见[配置](../config/index.md)各页，整份可改的配置见[完整示例](example.md)。

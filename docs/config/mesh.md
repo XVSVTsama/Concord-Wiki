@@ -1,3 +1,7 @@
+---
+description: "Concord Mesh：以节点身份加入 Tailscale tailnet 或自建控制服务的组网配置。"
+---
+
 # <span class="concord-new-title">Mesh</span> <span class="concord-new-badge">✦ Concord 架构</span> {#mesh}
 
 `mesh` 声明本机加入的组网网络。目前只有 `mesh.tailscale`：

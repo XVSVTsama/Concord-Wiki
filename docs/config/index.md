@@ -1,3 +1,7 @@
+---
+description: "Concord 配置总览：Clash profile 格式的顶层字段、最小示例与各配置章节入口。"
+---
+
 # 配置
 
 配置文件为 YAML 格式的 Clash profile。

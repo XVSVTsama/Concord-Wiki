@@ -2,6 +2,7 @@
 # Theme based on Material for MkDocs; palette and styles are this site's own (see overrides/main.html).
 
 site_name: Concord 非官方文档
+site_description: 'Concord 内核非官方配置文档：入站、出站代理、代理组、DNS、路由规则、MITM、Mesh 与 API 的字段说明，兼容 mihomo 风格的 Clash 配置格式。'
 site_url: https://concord-wiki.xvsvt.dynv6.net/
 repo_name: XVSVTsama/Concord-Wiki
 repo_url: https://github.com/XVSVTsama/Concord-Wiki
@@ -82,6 +83,7 @@ plugins:
           name: English
           build: true
           site_name: Concord Unofficial Documentation
+          site_description: 'Unofficial configuration documentation for the Concord core: inbound, outbound proxies, proxy groups, DNS, routing rules, MITM, Mesh and API fields, in the mihomo-style Clash configuration format.'
           theme:
             palette:
               - toggle:
@@ -150,6 +152,7 @@ plugins:
           name: Русский
           build: true
           site_name: Неофициальная документация Concord
+          site_description: 'Неофициальная документация по конфигурации ядра Concord: входящие, исходящие прокси, группы прокси, DNS, правила маршрутизации, MITM, Mesh и API в формате конфигурации Clash в стиле mihomo.'
           theme:
             palette:
               - toggle:

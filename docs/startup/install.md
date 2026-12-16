@@ -1,3 +1,7 @@
+---
+description: "安装 Concord：各平台预编译构建下载、从源码构建与 Android 库集成。"
+---
+
 # 安装
 
 Concord 提供预编译构建，也可以从源码构建。Android 形式为库 `libconcord.so`，由嵌入应用集成，不单独安装。

@@ -1,3 +1,7 @@
+---
+description: "API Concord: встраиваемый интерфейс JSON-RPC 2.0, Clash REST API и командная строка concord."
+---
+
 # API
 
 Concord предоставляет три набора интерфейсов управления:

@@ -1,3 +1,7 @@
+---
+description: "MITM в Concord: перехват и расшифровка HTTPS, строки перезаписи, Map Local, скрипты и форматы модулей Surge/Loon/Stash/Quantumult X."
+---
+
 # <span class="concord-new-title">MITM</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#mitm}
 
 `mitm` включает перехват HTTPS. У хостов, совпадающих с `hostname`, TLS расшифровывается, а HTTP-запросы и ответы читаются.

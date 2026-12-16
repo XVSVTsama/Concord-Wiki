@@ -2,6 +2,7 @@
 hide:
   - navigation
   - toc
+description: "Unofficial documentation for the Concord core: installation, configuration syntax and a complete configuration reference covering inbound, outbound, proxy groups, DNS, rules, MITM, Mesh and API."
 ---
 
 # Concord Unofficial Documentation

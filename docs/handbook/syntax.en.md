@@ -1,3 +1,7 @@
+---
+description: "Concord configuration syntax: YAML basics, field validation and checking with concord -t."
+---
+
 # Configuration syntax
 
 Concord's configuration file is YAML. This page covers only the syntax used when writing a configuration and how to validate it; for the meaning of each field, see the [Configuration](../config/index.md) pages, and for a complete configuration you can adapt, see the [complete example](example.md).

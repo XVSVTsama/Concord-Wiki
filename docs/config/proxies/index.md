@@ -1,3 +1,7 @@
+---
+description: "Concord 出站代理通用字段：节点通用选项与各协议（Shadowsocks、VMess、VLESS、Trojan、Hysteria2、WireGuard 等）页面入口。"
+---
+
 # 通用字段
 
 代理节点，内容为数组。本页为通用字段，各协议字段见对应协议页，个别协议另有说明时以协议页为准。

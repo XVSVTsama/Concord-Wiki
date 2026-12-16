@@ -1,3 +1,7 @@
+---
+description: "Installing Concord: prebuilt downloads for each platform, building from source and Android library integration."
+---
+
 # Installation
 
 Concord provides prebuilt builds, and can also be built from source. The Android form is the library `libconcord.so`, integrated by the embedding application; it is not installed separately.

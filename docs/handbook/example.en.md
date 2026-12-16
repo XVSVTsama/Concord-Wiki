@@ -1,3 +1,7 @@
+---
+description: "A complete Concord configuration example: a ready-to-edit desktop config with fake-ip DNS, nodes and subscriptions, proxy groups and routing rules."
+---
+
 # Complete example
 
 A desktop configuration you can adapt directly: a local mixed port, fake-ip DNS, one NaiveProxy node plus a subscription, a select manual group wrapping a smart automatic group, direct connections within China and proxying for the rest. MITM and Mesh are given as commented-out switches; uncomment them when needed.

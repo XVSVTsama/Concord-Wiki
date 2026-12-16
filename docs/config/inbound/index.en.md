@@ -1,3 +1,7 @@
+---
+description: "Concord inbound settings: how proxy ports, TUN and listener protocol servers receive traffic."
+---
+
 # Inbound Configuration
 
 Concord receives traffic through proxy ports, TUN and Listeners. Whether an inbound is reachable from the public internet depends on the listen address, system routing and firewall configuration.

@@ -1,3 +1,7 @@
+---
+description: "Concord configuration overview: top-level fields of the Clash profile format, a minimal example and entry points to each configuration chapter."
+---
+
 # Configuration
 
 The configuration file is a Clash profile in YAML format.

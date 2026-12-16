@@ -1,3 +1,7 @@
+---
+description: "Common fields for Concord outbound proxies: shared node options and entry points to each protocol page (Shadowsocks, VMess, VLESS, Trojan, Hysteria2, WireGuard and more)."
+---
+
 # Common Fields
 
 Proxy nodes, given as an array. This page covers the common fields; protocol-specific fields are on the respective protocol pages. Where a protocol page states otherwise, it takes precedence.

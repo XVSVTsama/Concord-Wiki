@@ -1,3 +1,7 @@
+---
+description: "Common fields for Concord proxy groups: members and health-check options for the select, url-test, fallback, load-balance and smart group types."
+---
+
 # Common Fields
 
 A proxy group organizes multiple nodes or other proxy groups into a single outbound and selects a member by type. There are five types:
