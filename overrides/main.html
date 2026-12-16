@@ -1,5 +1,83 @@
 {% extends "base.html" %}
 
+{% block styles %}
+  {{ super() }}
+  <style>
+    /* 本站自有主题：深青主色 + 系统字体栈 */
+    :root {
+      --md-text-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+        "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+        "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+      --md-code-font-family: ui-monospace, "JetBrains Mono", "Cascadia Code",
+        Consolas, "Noto Sans Mono CJK SC", monospace;
+      --concord-teal: #0f766e;
+      --concord-teal-dark: #115e59;
+      --concord-cyan: #0891b2;
+    }
+    [data-md-color-scheme="default"] {
+      --md-primary-fg-color: var(--concord-teal);
+      --md-primary-fg-color--light: #14b8a6;
+      --md-primary-fg-color--dark: var(--concord-teal-dark);
+      --md-accent-fg-color: var(--concord-cyan);
+      --md-typeset-a-color: var(--concord-teal-dark);
+    }
+    [data-md-color-scheme="slate"] {
+      --md-primary-fg-color: #0d9488;
+      --md-primary-fg-color--light: #2dd4bf;
+      --md-primary-fg-color--dark: #134e4a;
+      --md-accent-fg-color: #22d3ee;
+      --md-typeset-a-color: #5eead4;
+      --md-default-bg-color: #0c1214;
+    }
+    .md-header {
+      background: linear-gradient(90deg, var(--concord-teal-dark), var(--concord-teal) 55%, var(--concord-cyan));
+    }
+    .md-tabs {
+      background: var(--concord-teal-dark);
+    }
+    .md-banner {
+      background: #134e4a;
+      color: #ccfbf1;
+    }
+    .md-banner a {
+      color: #5eead4;
+    }
+    .md-nav__link--active,
+    .md-nav__link:focus,
+    .md-nav__link:hover {
+      color: var(--md-typeset-a-color);
+    }
+    .md-typeset a {
+      text-underline-offset: 0.15em;
+    }
+    .md-typeset code {
+      border-radius: 0.3rem;
+    }
+    .md-typeset pre > code {
+      border-radius: 0.5rem;
+    }
+    .md-typeset .admonition,
+    .md-typeset details {
+      border-radius: 0.5rem;
+      border-left-width: 0.25rem;
+    }
+    .md-typeset table:not([class]) {
+      border-radius: 0.5rem;
+      overflow: hidden;
+    }
+    .md-typeset table:not([class]) th {
+      background: var(--concord-teal-dark);
+      color: #f0fdfa;
+    }
+    .md-search__form {
+      border-radius: 1rem;
+    }
+    .md-footer {
+      background: #0b2422;
+    }
+  </style>
+{% endblock %}
+
 {% block announce %}
   <strong>⚠️ 非官方声明：</strong>本站为第三方非官方文档，与
   <a href="https://github.com/concord-net/concord">concord-net/concord</a>

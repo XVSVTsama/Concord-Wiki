@@ -1,9 +1,55 @@
+# Concord 非官方文档站配置
+# 主题基于 Material for MkDocs，配色与样式为本站自有（见 overrides/main.html）。
+
 site_name: Concord 非官方文档
 site_url: https://xvsvtsama.github.io/Concord-Wiki/
-repo_url: https://github.com/XVSVTsama/Concord-Wiki
 repo_name: XVSVTsama/Concord-Wiki
-copyright: 本站为第三方非官方文档，与 concord-net/concord 官方项目无隶属关系 · 配置文档整理改写自 <a href="https://github.com/MetaCubeX/Meta-Docs">MetaCubeX/Meta-Docs</a>，其权利归原作者所有 · 首页译改自 <a href="https://github.com/concord-net/concord">concord-net/concord</a>，依 <a href="https://github.com/XVSVTsama/Concord-Wiki/blob/main/LICENSE">GPL-3.0-or-later</a> 发布 · 本站原创与改写贡献 &copy; 2026 Concord-Wiki contributors，依 GPL-3.0-or-later 发布
+repo_url: https://github.com/XVSVTsama/Concord-Wiki
 edit_uri: "https://github.com/XVSVTsama/Concord-Wiki/blob/main/docs/"
+copyright: 本站为第三方非官方文档，与 concord-net/concord 官方项目无隶属关系 · 配置文档整理改写自 <a href="https://github.com/MetaCubeX/Meta-Docs">MetaCubeX/Meta-Docs</a>，其权利归原作者所有 · 首页译改自 <a href="https://github.com/concord-net/concord">concord-net/concord</a>，依 <a href="https://github.com/XVSVTsama/Concord-Wiki/blob/main/LICENSE">GPL-3.0-or-later</a> 发布 · 本站原创与改写贡献 &copy; 2026 Concord-Wiki contributors，依 GPL-3.0-or-later 发布
+
+theme:
+  name: material
+  custom_dir: overrides
+  language: zh
+  # 不加载网络字体，使用系统字体栈（样式见 overrides/main.html）
+  font: false
+  # 深青主色，与上游 Wiki 的白/蓝、靛蓝/深紫配色区分
+  palette:
+    - media: "(prefers-color-scheme)"
+      toggle:
+        icon: material/brightness-auto
+        name: 切换到浅色模式
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: teal
+      accent: cyan
+      toggle:
+        icon: material/weather-night
+        name: 切换到深色模式
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: teal
+      accent: cyan
+      toggle:
+        icon: material/weather-sunny
+        name: 跟随系统外观
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.indexes
+    - navigation.path
+    - navigation.top
+    - navigation.tracking
+    - navigation.footer
+    - toc.follow
+    - search.highlight
+    - search.suggest
+    - content.action.edit
+    - content.code.copy
+    - content.code.select
+    - content.tabs.link
+
 extra:
   generator: false
   social:
@@ -14,54 +60,31 @@ extra:
       name: XVSVTsama/Concord-Wiki（本站仓库）
       link: https://github.com/XVSVTsama/Concord-Wiki
 
-theme:
-  name: material
-  custom_dir: overrides
-  language: zh
-  features:
-    - search.highlight
-    - navigation.tracking
-    - navigation.path
-    - navigation.indexes
-    - navigation.top
-    - navigation.tabs
-    - navigation.sections
-    - toc.follow
-    - content.action.edit
-    - content.code.copy
-    - content.code.select
-  palette:
-    - media: "(prefers-color-scheme)"
-      toggle:
-        icon: material/link
-        name: Switch to light mode
-    - media: "(prefers-color-scheme: light)"
-      scheme: default
-      primary: white
-      accent: blue
-      toggle:
-        icon: material/brightness-7
-        name: Switch to dark mode
-    - media: "(prefers-color-scheme: dark)"
-      scheme: slate
-      primary: indigo
-      accent: deep purple
-      toggle:
-        icon: material/brightness-4
-        name: Switch to system preference
+plugins:
+  # 中文分词搜索（依赖 jieba）
+  - search:
+      lang: zh
+  # 页脚显示每页最后更新日期
+  - git-revision-date-localized:
+      locale: zh
 
 markdown_extensions:
-  - pymdownx.highlight:
-      anchor_linenums: true
-  - pymdownx.tabbed:
-      alternate_style: true
+  - admonition
+  - attr_list
+  - md_in_html
   - toc:
       permalink: true
       toc_depth: 3
       anchorlink: true
-  - admonition
-  - attr_list
-  - md_in_html
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
   - pymdownx.details
   - pymdownx.critic
   - pymdownx.caret
@@ -69,20 +92,9 @@ markdown_extensions:
   - pymdownx.mark
   - pymdownx.tilde
   - pymdownx.magiclink
-  - pymdownx.superfences:
-      custom_fences:
-        - name: mermaid
-          class: mermaid
-          format: !!python/name:pymdownx.superfences.fence_code_format
   - pymdownx.emoji:
       emoji_generator: !!python/name:material.extensions.emoji.to_svg
       emoji_index: !!python/name:material.extensions.emoji.twemoji
-
-plugins:
-  - search:
-      lang: zh
-  - git-revision-date-localized:
-      locale: zh
 
 nav:
   - 简介: index.md
