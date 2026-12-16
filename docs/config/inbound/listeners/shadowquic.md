@@ -1,6 +1,7 @@
 # ShadowQUIC
 
-基于 QUIC 与 JLS 的入站。未通过 JLS 认证的流量转发到 `jls-upstream` 伪装上游。
+基于 QUIC 与 JLS 的入站。
+未通过 JLS 认证的流量转发到 `jls-upstream` 伪装上游。
 
 ```{.yaml linenums="1"}
 listeners:
@@ -22,6 +23,7 @@ listeners:
     # alpn:
     #   - h3
     # quic-versions: [v1]
+    # zero-rtt: false
     # congestion-controller: bbr # cubic / new_reno / bbr，默认 cubic
     # up: 100 Mbps
     # down: 100 Mbps
@@ -43,7 +45,8 @@ listeners:
 
 ### users
 
-认证用户列表，必填且至少一个。每项含 `username` 和 `password`，均不可为空。匹配到的用户名可用于 `IN-USER` 规则。
+认证用户列表，必填且至少一个。每项含 `username` 和 `password`，均不可为空。
+匹配到的用户名可用于 `IN-USER` 规则。
 
 ### jls-upstream
 
@@ -60,15 +63,22 @@ listeners:
 
 ### quic-versions
 
-QUIC 版本列表，填写 `v1`。
+QUIC 版本列表，填写 `v1`，也可填写 `[v1, v2]`（只服务 v1）。
+
+### zero-rtt
+
+是否启用 0-RTT。目前不生效，填写与否不改变服务行为。
 
 ### congestion-controller
 
-拥塞控制算法，可选 `cubic/new_reno/bbr`，默认 `cubic`。
+拥塞控制算法，可选值 `cubic`/`new_reno`/`bbr`，默认 `cubic`。
+`bbr_meta_v1`、`bbr_meta_v2` 同 `bbr`。
 
 ### up / down
 
-Brutal 带宽协商。`up` 为服务端上传（客户端下载）速度上限，`down` 为服务端下载（客户端上传）速度。裸数字单位为 Mbps，也可写 `100 Mbps` 等。
+Brutal 带宽协商。
+`up` 为服务端上传（客户端下载）速度上限，`down` 为服务端下载（客户端上传）速度。
+裸数字单位为 Mbps，也可写 `100 Mbps` 等。
 
 ### ignore-client-bandwidth
 
@@ -76,7 +86,8 @@ Brutal 带宽协商。`up` 为服务端上传（客户端下载）速度上限�
 
 ### cwnd / bbr-profile
 
-`cwnd` 为 BBR 初始拥塞窗口（包数），`0` 表示使用默认值 `32`。`bbr-profile` 可选 `standard/conservative/aggressive`，默认 `standard`。
+`cwnd` 为 BBR 初始拥塞窗口（包数），`0` 表示使用默认值 `32`。
+`bbr-profile` 可选值 `standard`/`conservative`/`aggressive`，默认 `standard`。
 
 ### max-idle-time
 

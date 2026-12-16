@@ -36,12 +36,14 @@ dns:
 !!! note ""
     此部分仅说明 DNS 模块的处理过程
 
-DNS 查询来自 `dns.listen` 监听或 TUN 的 DNS 劫持，按 `enhanced-mode` 处理。内部域名解析在连接需要解析域名时进行：直连出口使用 `direct-nameserver`，代理节点域名使用 `proxy-server-nameserver`，未配置时与其它域名一样使用主解析组（`nameserver-policy`、`nameserver`、`fallback`）。
+DNS 查询来自 `dns.listen` 监听或 TUN 的 DNS 劫持，按 `enhanced-mode` 处理。
+
+内部域名解析在连接需要解析域名时进行。直连出口使用 `direct-nameserver`，代理节点域名使用 `proxy-server-nameserver`，未配置时与其它域名一样使用主解析组（`nameserver-policy`、`nameserver`、`fallback`）。
 
 ```mermaid
 flowchart TD
   Query[DNS 查询]
-  Hosts{use-hosts 且 hosts 命中}
+  Hosts{use-hosts 且 A/AAAA/CNAME 查询命中 hosts}
   HostAnswer[以 hosts 结果应答]
   Fake{fake-ip 模式且未被 fake-ip-filter 过滤}
   FakeAnswer[分配 fake-ip 应答]
@@ -71,9 +73,9 @@ flowchart TD
 ```
 
 - `hosts` 值为别名域名时，改查别名目标并在应答中附带 CNAME 记录；内部域名解析同样先查 `hosts`
-- fake-ip 模式下 A/AAAA 查询分配 fake-ip 应答，SVCB/HTTPS 查询返回空解析，其他类型继续向上游查询；被 `fake-ip-filter` 过滤的域名按真实 IP 查询
+- fake-ip 模式下 A/AAAA 查询分配 fake-ip 应答，无对应地址池（如只配了 `fake-ip-range6` 时的 A 查询）返回空解析；SVCB/HTTPS 查询返回空解析，其他类型继续向上游查询。被 `fake-ip-filter` 过滤的域名按真实 IP 查询
 - `redir-host` 模式返回真实 IP 并记录 IP 与域名的对应关系，`normal` 模式不记录
-- `dns.ipv6` 为 `false` 时，AAAA 查询返回空解析
-- 同一解析组内的服务器并发查询，取首个可用结果；结果按 TTL 缓存
-- 配置 `fallback` 后，A/AAAA 查询按 `fallback-filter` 在 `nameserver` 与 `fallback` 结果之间取舍，`fallback-lazy-query` 决定两者并发查询还是需要时再查 `fallback`；非 A/AAAA 查询只使用 `nameserver`（或命中的 policy 服务器）
+- 顶层 `ipv6` 与 `dns.ipv6` 任一为 `false` 时，上游 AAAA 查询返回空解析，hosts 命中时仍按 hosts 应答
+- 同一解析组内的服务器并发查询，取首个可用结果。A/AAAA/CNAME 结果按 TTL 缓存
+- 配置 `fallback` 后，A/AAAA/CNAME 查询按 `fallback-filter` 在 `nameserver` 与 `fallback` 结果之间取舍，`fallback-lazy-query` 决定两者并发查询还是需要时再查 `fallback`。其他类型只使用 `nameserver`（或命中的 policy 服务器）
 - DNS 服务器自身的域名由 `default-nameserver` 解析

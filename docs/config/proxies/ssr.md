@@ -27,7 +27,7 @@ proxies:
 
 ## obfs
 
-必须，混淆方式，可选 `plain`、`http_simple`、`http_post`、`random_head`、`tls1.2_ticket_auth`、`tls1.2_ticket_fastauth`。
+必须，混淆方式。可选值 `plain`/`http_simple`/`http_post`/`random_head`/`tls1.2_ticket_auth`/`tls1.2_ticket_fastauth`。
 
 ## obfs-param
 
@@ -35,7 +35,7 @@ proxies:
 
 ## protocol
 
-必须，协议，可选 `origin`、`auth_sha1_v4`、`auth_aes128_md5`、`auth_aes128_sha1`、`auth_chain_a`、`auth_chain_b`。
+必须，协议。可选值 `origin`/`auth_sha1_v4`/`auth_aes128_md5`/`auth_aes128_sha1`/`auth_chain_a`/`auth_chain_b`。
 
 ## protocol-param
 

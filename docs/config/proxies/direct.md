@@ -13,4 +13,4 @@ proxies:
 
 [通用字段](./index.md)
 
-无需 `server`/`port`，`ip-version` 决定目标域名解析所用的 IP 版本。
+无需 `server`/`port`。`ip-version` 决定目标域名解析所用的 IP 版本。

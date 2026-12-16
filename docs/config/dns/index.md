@@ -64,7 +64,7 @@ dns:
 
 ## enable
 
-是否启用，默认关闭。为 `false` 时使用系统 DNS 解析；启用时 `nameserver` 不能为空。
+是否启用，默认关闭。如为 `false`，则使用系统 DNS 解析。启用时 `nameserver` 不能为空。
 
 ## cache-algorithm
 
@@ -119,7 +119,9 @@ fake-ip 模式下两者不能同时为空。
 
 fake-ip 过滤，默认包含 `dns.msftncsi.com`、`www.msftncsi.com`、`www.msftconnecttest.com`。
 
-`blacklist`/`whitelist` 模式下，值支持域名通配（`*.example.com` 匹配一级子域名，`+.example.com` 匹配域名本身及所有子域名，`.example.com` 匹配所有子域名）以及引入域名集合 `geosite:<集合名>`、`rule-set:<规则集名>`，集合名可用逗号分隔多个。
+`blacklist`/`whitelist` 模式下，值支持域名通配：`*.example.com` 匹配一级子域名，`+.example.com` 匹配域名本身及所有子域名，`.example.com` 匹配所有子域名，`*` 也可位于中间一级，如 `test.*.example.com`。
+
+也可引入域名集合 `geosite:<集合名>`、`rule-set:<规则集名>`，集合名可用逗号分隔多个。
 
 ## fake-ip-filter-mode
 
@@ -127,7 +129,7 @@ fake-ip 过滤，默认包含 `dns.msftncsi.com`、`www.msftncsi.com`、`www.msf
 
 - `blacklist`：命中 `fake-ip-filter` 的域名返回真实 IP，其余返回 fake-ip
 - `whitelist`：只有命中才返回 fake-ip，其余返回真实 IP
-- `rule`：`fake-ip-filter` 按规则逐行书写，自上而下首条命中决定结果，无命中时返回 fake-ip；规则类型仅限域名类 `DOMAIN`、`DOMAIN-SUFFIX`、`DOMAIN-KEYWORD`、`DOMAIN-REGEX`、`DOMAIN-WILDCARD`、`GEOSITE`、`RULE-SET`、`MATCH`，目标只能是 `fake-ip` 或 `real-ip`
+- `rule`：`fake-ip-filter` 按规则逐行书写，自上而下首条命中决定结果，无命中时返回 fake-ip。规则类型仅限域名类 `DOMAIN`、`DOMAIN-SUFFIX`、`DOMAIN-KEYWORD`、`DOMAIN-REGEX`、`DOMAIN-WILDCARD`、`GEOSITE`、`RULE-SET`、`MATCH`，目标只能是 `fake-ip` 或 `real-ip`
 
 ```{.yaml linenums="1"}
 dns:
@@ -152,7 +154,7 @@ dns:
 
 ## use-system-hosts
 
-启用 `dns` 时是否同时查询系统 hosts，默认开启。
+是否查询系统 hosts，默认开启。仅在启用 `dns` 时生效。
 
 ## append-system
 
@@ -164,7 +166,9 @@ dns:
 
 ## default-nameserver
 
-默认 DNS，用于解析 DNS 服务器的域名。至少填写一个，每项须为纯 IP（可带端口或使用加密 DNS 写法）或 `system`。
+默认 DNS，用于解析 DNS 服务器的域名。至少填写一个。
+
+每项须为纯 IP 或 `system`，可带端口，也可使用加密 DNS 写法，但主机部分仍须为 IP，如 `tls://223.5.5.5:853`。
 
 默认值为 `114.114.114.114`、`223.5.5.5`、`8.8.8.8`、`1.0.0.1`。
 
@@ -172,7 +176,9 @@ dns:
 
 指定域名查询的解析服务器，优先于 `nameserver`/`fallback` 查询，命中时只使用该条目的服务器。
 
-键支持域名通配（完整域名优先于 `*` 通配，`*` 通配优先于 `+` 通配）、`geosite:<集合名>` 与 `rule-set:<规则集名>`，均可用逗号分隔多个，如 `geosite:cn,private`、`a.com,b.com`。
+键支持域名通配、`geosite:<集合名>` 与 `rule-set:<规则集名>`，均可用逗号分隔多个，如 `geosite:cn,private`、`a.com,b.com`。
+
+域名通配中完整域名优先于 `*` 通配，`*` 通配优先于 `+` 通配，`*` 也可位于中间一级。不同类的键按书写顺序匹配，首个命中的生效。
 
 值支持字符串/数组。
 
@@ -207,11 +213,13 @@ dns:
 
 ## fallback
 
-后备域名解析服务器，一般情况下使用境外 DNS，保证结果可信。仅对 A/AAAA 查询生效，判定方式见 `fallback-filter`。
+后备域名解析服务器，一般情况下使用境外 DNS，保证结果可信。仅对 A/AAAA/CNAME 查询生效，判定方式见 `fallback-filter`。
 
 ## fallback-filter
 
-后备域名解析服务器筛选，仅在配置了 `fallback` 时读取。满足条件的将使用 `fallback` 结果或只使用 `fallback` 解析：域名类条件（`geosite`、`domain`）命中的查询只使用 `fallback`；其余查询的结果 IP 命中 IP 类条件（`geoip`、`ipcidr`），或 `nameserver` 查询失败、结果为空时，使用 `fallback` 结果。
+后备域名解析服务器筛选，仅在配置了 `fallback` 时读取。满足条件的将使用 `fallback` 结果或只使用 `fallback` 解析。
+
+域名类条件（`geosite`、`domain`）命中的查询只使用 `fallback`。其余查询的结果 IP 命中 IP 类条件（`geoip`、`ipcidr`），或 `nameserver` 查询失败、结果为空时，使用 `fallback` 结果。
 
 默认 `geoip: false`、`geoip-code` 为空、`geosite`/`ipcidr`/`domain` 均为空，即不筛选。
 
@@ -221,7 +229,9 @@ dns:
 
 ### geoip-code
 
-可选值为国家缩写，如 `CN`。`nameserver` 结果中出现该国家以外的公网 IP 时，采用 `fallback` 结果；填写 `lan` 时，非局域网 IP 均触发 `fallback`。
+可选值为国家缩写，如 `CN`。
+
+`nameserver` 结果中出现该国家以外的公网 IP 时，采用 `fallback` 结果。填写 `lan` 时，非局域网 IP 均触发 `fallback`。
 
 ### geosite
 
@@ -237,13 +247,13 @@ dns:
 
 ## fallback-lazy-query
 
-默认值为 `false`，`nameserver` 与 `fallback` 并发查询后按 `fallback-filter` 取舍；为 `true` 时先判断 `nameserver` 的结果是否满足 `fallback-filter`，需要时再发起 `fallback` 查询。
+默认值为 `false`，`nameserver` 与 `fallback` 并发查询后按 `fallback-filter` 取舍。为 `true` 时先判断 `nameserver` 的结果是否满足 `fallback-filter`，需要时再发起 `fallback` 查询。
 
 ## 附加参数 {#additional-params}
 
 此部分可用于发向公网地址的 DNS 服务器，使用 `#` 附加，使用 `&` 连接不同的参数。
 
-除了指定代理/接口、`ecs` 与 `name-cert-verify`，其余项的值均为 bool（`true`/`false`），只有 `true` 生效。
+除了指定代理/接口、`ecs` 与 `name-cert-verify`，其余项的值均为 bool（`true`/`false`），只有 `true` 生效。未识别的参数会被忽略。
 
 ### 示例
 
@@ -265,7 +275,7 @@ dns:
 
 ### h3
 
-强制 HTTP/3。填写后强制启用 HTTP/3 建立 DOH 连接，使用前需确保 DOH 服务器支持 HTTP/3。
+强制 HTTP/3，仅适用于 `https://` 服务器。填写后强制启用 HTTP/3 建立 DOH 连接，使用前需确保 DOH 服务器支持 HTTP/3。
 
 ### skip-cert-verify
 

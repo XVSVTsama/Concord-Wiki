@@ -38,15 +38,18 @@ TLS 字段见[通用字段](./index.md#tls)。未填写 `certificate` 和 `priva
 
 ### users
 
-TUIC v5 用户配置，格式为 `UUID: 密码`，键须为合法 UUID。匹配到的 UUID 可用于 `IN-USER` 规则。
+TUIC v5 用户配置，格式为 `UUID: 密码`，键须为合法 UUID。
+匹配到的 UUID 可用于 `IN-USER` 规则。
 
 ### congestion-controller
 
-拥塞控制算法，可选 `cubic/new_reno/bbr`。
+拥塞控制算法，可选值 `cubic`/`new_reno`/`bbr`，默认 `cubic`。
+`bbr_meta_v1`、`bbr_meta_v2` 同 `bbr`。
 
 ### cwnd / bbr-profile
 
-`cwnd` 为 BBR 初始拥塞窗口（包数），`0` 表示使用默认值 `32`。`bbr-profile` 可选 `standard/conservative/aggressive`，默认 `standard`。
+`cwnd` 为 BBR 初始拥塞窗口（包数），`0` 表示使用默认值 `32`。
+`bbr-profile` 可选值 `standard`/`conservative`/`aggressive`，默认 `standard`。
 
 ### max-idle-time
 

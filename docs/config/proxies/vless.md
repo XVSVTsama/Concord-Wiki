@@ -60,7 +60,7 @@ VLESS 子协议，可用值为 `xtls-rprx-vision`，不填则无流控。
 
 ## packet-encoding
 
-UDP 包编码，可选 `packetaddr`/`packet`（packet-addr 编码）/`xudp`，不填时默认使用 XUDP。
+UDP 包编码，可选值 `packetaddr`/`packet`（packet-addr 编码）/`xudp`。不填时默认使用 XUDP。
 
 ## packet-addr
 
@@ -80,7 +80,7 @@ vless encryption 客户端配置：
 
 `/` 表示只能选一个，其后 base64 至少一个、无限串联，由服务端生成，替换时需去掉括号。
 
-Padding 可选，仅作用于 1-RTT 完整握手（0-RTT 复用时不发送）以消除握手的长度特征，双端默认值均为 "100-111-1111.75-0-111.50-0-3333"：
+Padding 可选，仅作用于 1-RTT 完整握手，0-RTT 复用时不发送，用于消除握手的长度特征。双端默认值均为 "100-111-1111.75-0-111.50-0-3333"：
 
 * 在 1-RTT client/server hello 后以 100% 的概率粘上随机 111 到 1111 字节的 padding
 
@@ -92,4 +92,4 @@ Padding 可选，仅作用于 1-RTT 完整握手（0-RTT 复用时不发送）�
 
 ## network
 
-传输层，默认 `tcp`，可选 `tcp`/`ws`/`httpupgrade`/`http`/`h2`/`grpc`/`xhttp`，见[传输层配置](./transport.md)。
+传输层，默认 `tcp`。可选值 `tcp`/`ws`/`httpupgrade`/`http`/`h2`/`grpc`/`xhttp`，见[传输层配置](./transport.md)。

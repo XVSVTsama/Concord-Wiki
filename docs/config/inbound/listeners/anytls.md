@@ -38,7 +38,8 @@ listeners:
 
 ## [通用字段](./index.md)
 
-TLS 字段见[通用字段](./index.md#tls)；`shadow-tls`、`jls-config` 与普通 TLS 互斥，只能启用一种，完整字段见[通用字段](./index.md#security)。
+TLS 字段见[通用字段](./index.md#tls)。
+`shadow-tls`、`jls-config` 与普通 TLS 互斥，只能启用一种，完整字段见[通用字段](./index.md#security)。
 
 !!! warning ""
     `allow-insecure` 不为 `true` 时，至少需要填写 `certificate` 和 `private-key`、`shadow-tls`、`jls-config` 中的一项。
@@ -51,7 +52,8 @@ TLS 字段见[通用字段](./index.md#tls)；`shadow-tls`、`jls-config` 与普
 
 ### padding-scheme
 
-填充方案字符串，留空使用默认方案。格式参阅 [AnyTLS 协议文档](https://github.com/anytls/anytls-go/blob/main/docs/protocol.md#cmdupdatepaddingscheme)。
+填充方案字符串，留空使用默认方案。
+格式参阅 [AnyTLS 协议文档](https://github.com/anytls/anytls-go/blob/main/docs/protocol.md#cmdupdatepaddingscheme)。
 
 ### allow-insecure
 

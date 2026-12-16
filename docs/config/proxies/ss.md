@@ -23,7 +23,7 @@ proxies:
 
 ## cipher
 
-必须，加密方法，支持：
+必须，加密方法，支持以下方法：
 
 | 类别 | 方法 |
 |---|---|
@@ -56,7 +56,7 @@ UDP over TCP 协议版本，可选 `1`/`2`，默认 `1`。
 
 ### plugin-opts
 
-插件设置，随 `plugin` 而定。
+插件设置，随 `plugin` 而定。`ech-opts` 的字段见 [TLS 配置](./tls.md#ech-opts)。
 
 === "obfs"
     ```{.yaml linenums="1"}

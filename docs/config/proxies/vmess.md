@@ -59,11 +59,11 @@ proxies:
 
 ## cipher
 
-必须，加密方法，可选 `auto`/`none`/`zero`/`aes-128-gcm`/`aes-128-cfb`/`chacha20-poly1305`。`auto` 按平台选择 `aes-128-gcm` 或 `chacha20-poly1305`。
+必须，加密方法。可选值 `auto`/`none`/`zero`/`aes-128-gcm`/`aes-128-cfb`/`chacha20-poly1305`。`auto` 按平台选择 `aes-128-gcm` 或 `chacha20-poly1305`。
 
 ## packet-encoding
 
-UDP 包编码，可选 `packetaddr`/`packet`（packet-addr 编码）/`xudp`；不填则使用原始编码。
+UDP 包编码，可选值 `packetaddr`/`packet`（packet-addr 编码）/`xudp`。不填则使用原始编码。
 
 ## packet-addr
 
@@ -83,4 +83,4 @@ UDP 包编码，可选 `packetaddr`/`packet`（packet-addr 编码）/`xudp`；�
 
 ## network
 
-传输层，默认 `tcp`，可选 `tcp`/`ws`/`httpupgrade`/`http`/`h2`/`grpc`/`xhttp`，见[传输层配置](./transport.md)。
+传输层，默认 `tcp`。可选值 `tcp`/`ws`/`httpupgrade`/`http`/`h2`/`grpc`/`xhttp`，见[传输层配置](./transport.md)。

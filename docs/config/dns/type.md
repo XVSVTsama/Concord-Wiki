@@ -4,7 +4,7 @@
 
 ## UDP
 
-裸 IP、裸域名或 `udp://` 均为 UDP 查询，默认端口 53。
+裸 IP、裸域名或 `udp://` 均为 UDP 查询，默认端口 53。裸域名可带端口，IPv6 地址带端口时须用 `[]` 包裹。
 
 ```{.yaml linenums="1"}
 - 223.5.5.5
@@ -12,6 +12,8 @@
 - udp://223.5.5.5
 - udp://223.5.5.5:5353
 - 2001:4860:4860::8888
+- dns.example.com:5353
+- udp://[2001:4860:4860::8888]:5353
 ```
 
 ## TCP
@@ -34,7 +36,7 @@
 
 ## DNS over HTTPS
 
-默认端口 443，路径按 URL 书写。
+默认端口 443，路径按 URL 书写，不写路径时请求 `/`。
 
 ```{.yaml linenums="1"}
 - https://doh.pub/dns-query
@@ -42,7 +44,7 @@
 
 ## DNS over HTTP
 
-明文 HTTP，默认端口 80，路径按 URL 书写。
+明文 HTTP，默认端口 80，路径按 URL 书写，不写路径时请求 `/`。
 
 ```{.yaml linenums="1"}
 - http://dns.example.com/dns-query
@@ -76,7 +78,7 @@
 
 ## rcode
 
-直接返回指定的响应码，不发出查询。
+直接返回指定的响应码，不发出查询。同一列表中只要有 `rcode://`，即直接返回该响应码，不再等待其他服务器。
 
 ```{.yaml linenums="1"}
 - rcode://success            # 无错误
@@ -86,3 +88,12 @@
 - rcode://not_implemented    # 未实现
 - rcode://refused            # 查询被拒绝
 ```
+
+## tailscale / easytier
+
+```{.yaml linenums="1"}
+- ts://tailscale
+- et://easytier
+```
+
+本内核不支持经 Tailscale/EasyTier 节点查询 DNS，`ts://`、`tailscale://`、`et://`、`easytier://` 条目会被跳过并给出警告。列表中只有这类条目时，查询直接返回 REFUSED；`nameserver` 只有这类条目时，`fallback` 也会被丢弃。

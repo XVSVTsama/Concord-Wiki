@@ -1,7 +1,5 @@
 # 域名嗅探
 
-从连接流量中识别域名，HTTP 读取 Host，TLS 与 QUIC 读取 SNI。
-
 ```{.yaml linenums="1"}
 sniffer:
   enable: true
@@ -46,12 +44,14 @@ sniffer:
 
 需要嗅探的协议设置，仅支持 `HTTP`/`TLS`/`QUIC`（大小写不敏感）。
 
-- `ports`：端口列表，支持单端口与端口范围（如 `8080-8880`），不填写时使用协议默认端口（HTTP 为 80，TLS/QUIC 为 443）
+- `ports`：端口列表，支持单端口与端口范围（如 `8080-8880`），不填写或为空时使用协议默认端口（HTTP 为 80，TLS/QUIC 为 443）
 - `override-destination`：覆盖全局 `override-destination` 设置，不填写时继承全局值
+
+协议下可以为空，此时使用默认端口与全局 `override-destination`。
 
 ## sniffing / port-whitelist
 
-另一种协议与端口写法，仅在 `sniff` 为空时生效：`sniffing` 列出协议，`port-whitelist` 为各协议共用的端口列表（支持单端口与端口范围），不填写时使用各协议默认端口，各协议的 `override-destination` 均取全局值。
+另一种协议与端口写法，仅在 `sniff` 为空时生效。`sniffing` 列出协议，`port-whitelist` 为各协议共用的端口列表（支持单端口与端口范围），不填写或为空时使用各协议默认端口。各协议的 `override-destination` 均取全局值。
 
 ```{.yaml linenums="1"}
 sniffer:
@@ -62,7 +62,9 @@ sniffer:
 
 ## force-domain
 
-强制进行嗅探的域名列表，已知域名命中时也进行嗅探。使用域名通配（`*.example.com` 匹配一级子域名，`+.example.com` 匹配域名本身及所有子域名，`.example.com` 匹配所有子域名），或引入域名集合 `geosite:<集合名>`、`rule-set:<规则集名>`，集合名可用逗号分隔多个。
+强制进行嗅探的域名列表，已知域名命中时也进行嗅探。
+
+使用域名通配：`*.example.com` 匹配一级子域名，`+.example.com` 匹配域名本身及所有子域名，`.example.com` 匹配所有子域名，`*` 也可位于中间一级。也可引入域名集合 `geosite:<集合名>`、`rule-set:<规则集名>`，集合名可用逗号分隔多个。
 
 ## skip-domain
 
@@ -70,7 +72,7 @@ sniffer:
 
 ## skip-src-address
 
-跳过嗅探的来源 IP 段列表，每项为 IP、CIDR，或 `geoip:<国家缩写>`（`geoip:lan` 表示局域网地址）、`rule-set:<规则集名>`，名称可用逗号分隔多个。
+跳过嗅探的来源 IP 段列表。每项为 IP、CIDR，或 `geoip:<国家缩写>`（`geoip:lan` 表示局域网地址）、`rule-set:<IP 规则集名>`，名称可用逗号分隔多个。
 
 ## skip-dst-address
 

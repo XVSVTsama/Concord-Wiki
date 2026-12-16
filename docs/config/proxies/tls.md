@@ -1,6 +1,6 @@
 # TLS 配置
 
-各协议节点可用的 TLS 字段，是否可用及 SNI 字段名（`sni` 或 `servername`）随协议而定，见各协议页示例。
+各协议节点可用的 TLS 字段。是否可用、SNI 字段名（`sni` 或 `servername`）随协议而定，见各协议页示例。
 
 ```{.yaml linenums="1"}
 proxies:
@@ -38,11 +38,15 @@ proxies:
 
 ## tls
 
-启用 TLS，默认关闭。`trojan`、`anytls`、`hysteria`、`hysteria2`、`tuic`、`shadowquic`、`naive` 强制启用 TLS，无需填写；`vmess`、`vless`、`http`、`socks5`、`gost-relay` 由此字段开关。
+启用 TLS，默认关闭。
+
+`trojan`、`anytls`、`hysteria`、`hysteria2`、`tuic`、`shadowquic`、`naive` 强制启用 TLS，无需填写。`vmess`、`vless`、`http`、`socks5`、`gost-relay` 由此字段开关。
 
 ## sni / servername
 
-服务器名称指示（SNI）。`vmess`、`vless` 使用 `servername`，其余协议使用 `sni`。为空时使用 `server` 的地址（`masque`、`shadowquic` 等另有默认，见协议页）。
+服务器名称指示（SNI）。`vmess`、`vless` 使用 `servername`；`trojan`、`anytls`、`hysteria`、`hysteria2`、`tuic`、`http`、`gost-relay`、`naive` 使用 `sni`。`socks5` 不使用此字段。
+
+为空时使用 `server` 的地址。`masque`、`shadowquic` 的 `sni` 另有默认，见协议页。
 
 ## fingerprint
 
@@ -60,7 +64,9 @@ openssl x509 -noout -fingerprint -sha256 -inform pem -in yourcert.pem
 
 ## alpn
 
-应用层协议协商列表（字符串数组），按优先顺序排列。双方都支持 ALPN 时从列表中选定一个，无共同协议则连接失败。`http`、`socks5`、`naive` 节点不使用此字段。
+应用层协议协商列表（字符串数组），按优先顺序排列。
+
+双方都支持 ALPN 时从列表中选定一个，无共同协议则连接失败。`http`、`socks5`、`gost-relay`、`naive` 节点不使用此字段。
 
 参阅 [Application-Layer Protocol Negotiation](https://en.wikipedia.org/wiki/Application-Layer_Protocol_Negotiation)
 
@@ -74,15 +80,19 @@ openssl x509 -noout -fingerprint -sha256 -inform pem -in yourcert.pem
 
 ## certificate
 
-客户端证书，PEM 文本或证书文件路径；与 `private-key` 同时填写时启用 mTLS。
+客户端证书，PEM 文本或证书文件路径。与 `private-key` 同时填写时启用 mTLS。`naive` 不支持此字段。
 
 ## private-key
 
-客户端私钥，PEM 文本或私钥文件路径；与 `certificate` 同时填写时启用 mTLS。
+客户端私钥，PEM 文本或私钥文件路径。与 `certificate` 同时填写时启用 mTLS。`naive` 不支持此字段。
 
 ## client-fingerprint
 
-客户端 TLS 指纹（uTLS），模拟浏览器的 ClientHello。可选 `chrome`/`firefox`/`safari`/`ios`/`android`/`edge`/`360`/`qq`/`chrome120`/`firefox120`/`safari16`/`random`/`none`。`random` 按权重随机选定一种浏览器指纹。旧名称 `chrome_psk`、`chrome_psk_shuffle`、`chrome_padding_psk_shuffle`、`chrome_pq`、`chrome_pq_psk` 按 `chrome` 处理，`randomized` 按 `random` 处理。
+客户端 TLS 指纹（uTLS），模拟浏览器的 ClientHello。
+
+可选值 `chrome`/`firefox`/`safari`/`ios`/`android`/`edge`/`360`/`qq`/`chrome120`/`firefox120`/`safari16`/`random`/`none`。`random` 按权重随机选定一种浏览器指纹。
+
+旧名称 `chrome_psk`、`chrome_psk_shuffle`、`chrome_padding_psk_shuffle`、`chrome_pq`、`chrome_pq_psk` 按 `chrome` 处理，`randomized` 按 `random` 处理。
 
 适用于 `vmess`、`vless`、`trojan`、`anytls`、`hysteria`、`hysteria2`、`tuic`、`gost-relay`，以及 `ss`、`snell` 的 `shadow-tls`/`jls` 插件握手。`http`、`socks5`、`naive` 节点不使用此字段（`naive` 固定使用 Chrome 指纹）。
 
@@ -104,7 +114,9 @@ REALITY 配置。填写且 `public-key` 非空时启用 REALITY。适用于 `vme
 
 ## ech-opts
 
-ECH（Encrypted Client Hello）配置，适用于带 TLS 的节点。`ss` 的 `v2ray-plugin`/`gost-plugin` 在 `plugin-opts` 内填写。
+ECH（Encrypted Client Hello）配置。
+
+适用于 `vmess`、`vless`、`trojan`、`anytls`、`hysteria`、`hysteria2`、`tuic`、`naive`。`ss` 的 `v2ray-plugin`/`gost-plugin` 在 `plugin-opts` 内填写。
 
 ### ech-opts.enable
 
@@ -112,7 +124,9 @@ ECH（Encrypted Client Hello）配置，适用于带 TLS 的节点。`ss` 的 `v
 
 ### ech-opts.config
 
-base64 编码的 ECH 配置；为空时通过 DNS 的 HTTPS 记录查询获取。服务端拒绝 ECH 并返回 `retry_configs` 时，TCP 连接会以该列表重试一次。
+base64 编码的 ECH 配置。为空时通过 DNS 的 HTTPS 记录查询获取。
+
+服务端拒绝 ECH 并返回 `retry_configs` 时，TCP 连接会以该列表重试一次。
 
 ### ech-opts.query-server-name
 
@@ -120,7 +134,9 @@ base64 编码的 ECH 配置；为空时通过 DNS 的 HTTPS 记录查询获取�
 
 ## shadow-tls-opts
 
-ShadowTLS 配置，适用于 `vmess`、`vless`、`trojan`、`anytls`。使用节点自身的 `sni`/`servername` 作为 ShadowTLS 的 SNI，节点的证书校验与指纹设置作用于握手目标。`password` 与 `version` 都不填时不启用。
+ShadowTLS 配置，适用于 `vmess`、`vless`、`trojan`、`anytls`。
+
+使用节点自身的 `sni`/`servername` 作为 ShadowTLS 的 SNI。节点的证书校验与指纹设置作用于握手目标。`password` 与 `version` 都不填时不启用。
 
 ### shadow-tls-opts.version
 
@@ -132,7 +148,9 @@ ShadowTLS 密码。
 
 ## jls-opts
 
-JLS 配置，适用于 `vmess`、`vless`、`trojan`、`anytls`。使用节点自身的 `sni`/`servername` 作为 JLS 的 SNI。`username` 与 `password` 必须同时填写或同时省略，省略时不启用。
+JLS 配置，适用于 `vmess`、`vless`、`trojan`、`anytls`。
+
+使用节点自身的 `sni`/`servername` 作为 JLS 的 SNI。`username` 与 `password` 必须同时填写或同时省略，省略时不启用。
 
 ### jls-opts.username
 

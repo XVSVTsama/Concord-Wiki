@@ -2,7 +2,7 @@
 
 ## 简化写法
 
-如果只有一个 peer，可以使用简化写法。
+只有一个 peer 时，可以使用简化写法。
 
 ```{.yaml linenums="1"}
 proxies:
@@ -14,7 +14,6 @@ proxies:
   ip: 172.16.0.2
   ipv6: fd01:5ca1:ab1e:80fa:ab85:6eea:213f:f4a5
   public-key: Cr8hWlKvtDt7nrvf+f0brNQQzabAqrjfBvas9pmowjo=
-  allowed-ips: ['0.0.0.0/0']
   # pre-shared-key: 31aIhAPwktDGpH4JDhA8GNvjFXEf/a6+UaQRyOAiyfM=
   # reserved: [209,98,59]  # 字符串格式也是合法的，如"U4An"
   # persistent-keepalive: 0
@@ -66,7 +65,9 @@ proxies:
 
 完整写法可指定多个 peer。
 
-多个 peer 时，每个 peer 必须填写 `allowed-ips` 并做区分。此时顶层 `server`、`port`、`public-key`、`pre-shared-key` 不再生效，顶层 `reserved` 作为未填写 peer 的默认值，`private-key` 仍在顶层指定。
+多个 peer 时，每个 peer 必须填写 `allowed-ips` 并做区分。此时顶层 `server`、`port`、`public-key`、`pre-shared-key` 不再生效。
+
+顶层 `reserved` 作为未填写 peer 的默认值，`private-key` 仍在顶层指定。
 
 ```{.yaml linenums="1"}
 proxies:
@@ -93,37 +94,37 @@ proxies:
 
 ### ip
 
-本机在 Wireguard 网络中使用的 IPv4 地址
+本机在 WireGuard 网络中使用的 IPv4 地址。
 
 ### ipv6
 
-可选，本机在 Wireguard 网络中使用的 IPv6 地址
+本机在 WireGuard 网络中使用的 IPv6 地址。
 
 ### private-key
 
-base64 编码的 Wireguard 客户端私钥
+base64 编码的 WireGuard 客户端私钥。
 
-可以使用`wg genkey | tee privatekey | wg pubkey > publickey`命令生成一对可用的公私钥文件
+可以使用 `wg genkey | tee privatekey | wg pubkey > publickey` 命令生成一对可用的公私钥文件。
 
 ### public-key
 
-base64 编码的 Wireguard 服务端公钥
+base64 编码的 WireGuard 服务端公钥。
 
 ### allowed-ips
 
-限定经该 peer 转发的 IP 段（字符串数组），`peers` 写法中每个 peer 必须填写。简化写法中由路由规则决定，一般可填 `['0.0.0.0/0']`
+限定经该 peer 转发的 IP 段（字符串数组）。`peers` 写法中每个 peer 必须填写，简化写法不填写顶层 `allowed-ips`，由路由规则决定。
 
 ### pre-shared-key
 
-可选，预共享密钥
+预共享密钥。
 
 ### reserved
 
-可选，Wireguard 协议保留字段的值，部分 WARP 节点需要使用
+WireGuard 协议保留字段的值。部分 WARP 节点需要使用。
 
 ### persistent-keepalive
 
-定期发送保活数据包维持连接，默认 `0` 秒（不发送）
+定期发送保活数据包维持连接，默认 `0` 秒（不发送）。
 
 ### ip-stack
 
@@ -131,11 +132,11 @@ IP 协议栈配置。
 
 #### ip-stack.congestion-controller
 
-隧道内 TCP 拥塞控制算法，可选 `cubic`/`reno`/`bbr`，默认 `cubic`。
+隧道内 TCP 拥塞控制算法，可选值 `cubic`/`reno`/`bbr`，默认 `cubic`。填 `bbr3` 时按 `cubic` 运行。
 
 ### mtu
 
-MTU，默认 `1408`，取值范围 1280–65495（超出时钳制到边界）
+MTU，默认 `1408`。取值范围 1280–65495，超出时钳制到边界。
 
 ### refresh-server-ip-interval
 
@@ -143,19 +144,23 @@ MTU，默认 `1408`，取值范围 1280–65495（超出时钳制到边界）
 
 ### amnezia-wg-option
 
-填写后启用 AmneziaWG 混淆，字段见上方示例注释：`version`、`jc`/`jmin`/`jmax`、`s1`–`s4`、`h1`–`h4`、`i1`–`i5`、`j1`–`j3`、`itime`、`header-protection-key` 等。v3 的 `content-padding-addition`、重协商/拒绝/保活/握手尝试次数等计时字段与 `disable-cookies` 当前不生效，`random-trailers` 仅作用于握手消息。
+填写后启用 AmneziaWG 混淆，字段见上方示例注释：`version`、`jc`/`jmin`/`jmax`、`s1`–`s4`、`h1`–`h4`、`i1`–`i5`、`j1`–`j3`、`itime`、`header-protection-key` 等。
+
+v3 的 `content-padding-addition`、重协商/拒绝/保活/握手尝试次数等计时字段与 `disable-cookies` 当前不生效。`random-trailers` 仅作用于握手消息。
 
 ### remote-dns-resolve
 
-启用后目标域名经隧道内的 `dns` 服务器解析，默认关闭
+启用后目标域名经隧道内的 `dns` 服务器解析，默认关闭。
 
 ### dns
 
-远程解析使用的 DNS 服务器（字符串数组），`remote-dns-resolve: true` 时生效，仅接受普通 UDP/TCP 服务器（裸 IP、IP:端口或 `udp://`/`tcp://` 地址）
+远程解析使用的 DNS 服务器（字符串数组），`remote-dns-resolve: true` 时生效。
 
-## 从 Wireguard 标准配置文件翻译
+仅接受普通 UDP/TCP 服务器：裸 IP、IP:端口或 `udp://`/`tcp://` 地址。
 
-假设有如下 Wireguard 标准配置文件：
+## 从 WireGuard 标准配置文件翻译
+
+假设有如下 WireGuard 标准配置文件：
 
 ```ini
 [Interface]

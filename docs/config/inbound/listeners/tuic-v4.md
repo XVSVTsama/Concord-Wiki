@@ -41,11 +41,13 @@ TUIC v4 的认证令牌列表。
 
 ### congestion-controller
 
-拥塞控制算法，可选 `cubic/new_reno/bbr`。
+拥塞控制算法，可选值 `cubic`/`new_reno`/`bbr`，默认 `cubic`。
+`bbr_meta_v1`、`bbr_meta_v2` 同 `bbr`。
 
 ### cwnd / bbr-profile
 
-`cwnd` 为 BBR 初始拥塞窗口（包数），`0` 表示使用默认值 `32`。`bbr-profile` 可选 `standard/conservative/aggressive`，默认 `standard`。
+`cwnd` 为 BBR 初始拥塞窗口（包数），`0` 表示使用默认值 `32`。
+`bbr-profile` 可选值 `standard`/`conservative`/`aggressive`，默认 `standard`。
 
 ### max-idle-time
 

@@ -82,7 +82,8 @@ listeners:
 
 ## [通用字段](./index.md)
 
-TLS 字段见[通用字段](./index.md#tls)；`reality-config`、`shadow-tls`、`jls-config` 与普通 TLS 互斥，只能启用一种，完整字段见[通用字段](./index.md#security)。
+TLS 字段见[通用字段](./index.md#tls)。
+`reality-config`、`shadow-tls`、`jls-config` 与普通 TLS 互斥，只能启用一种，完整字段见[通用字段](./index.md#security)。
 
 !!! warning ""
     `allow-insecure` 不为 `true` 时，至少需要填写 `certificate` 和 `private-key`、`shadow-tls`、`jls-config`、`reality-config`、`decryption` 中的一项。
@@ -91,17 +92,24 @@ TLS 字段见[通用字段](./index.md#tls)；`reality-config`、`shadow-tls`、
 
 ### users
 
-用户列表，必填。每项含 `username`、`uuid` 和可选的 `flow`（如 `xtls-rprx-vision`）。匹配到的用户名可用于 `IN-USER` 规则。
+用户列表，必填。每项含 `username`、`uuid` 和可选的 `flow`（如 `xtls-rprx-vision`）。
+匹配到的用户名可用于 `IN-USER` 规则。
 
 `flow: xtls-rprx-vision` 的用户在 Listener 自身 TLS 或 `decryption` 之上使用 Vision；不带 flow 的请求同样接受。
 
 ### decryption
 
-VLESS Encryption 服务端配置，以 `mlkem768x25519plus` 开头，含外观模式（`native/xorpub/random`）、ticket 有效期、可选 padding 及 X25519 私钥与 ML-KEM-768 种子（可串联多个）。可单独使用，也可与 TLS、`reality-config`、`shadow-tls`、`ws-path`、`grpc-service-name` 组合。`none` 或留空表示不启用。
+VLESS Encryption 服务端配置，以 `mlkem768x25519plus` 开头。
+含外观模式（`native`/`xorpub`/`random`）、ticket 有效期、可选 padding 及 X25519 私钥与 ML-KEM-768 种子（可串联多个）。
+
+可单独使用，也可与 TLS、`reality-config`、`shadow-tls`、`ws-path`、`grpc-service-name` 组合。
+`none` 或留空表示不启用。
 
 ### xhttp-config
 
-XHTTP 传输层配置，`path`、`host`、`mode` 均为空时不开启。`mode` 可选 `auto/stream-one/stream-up/packet-up`，支持 HTTP/1.1 和 HTTP/2。其余字段为填充与会话放置选项，取值见示例注释。
+XHTTP 传输层配置，`path`、`host`、`mode` 均为空时不开启。
+`mode` 可选值 `auto`/`stream-one`/`stream-up`/`packet-up`，支持 HTTP/1.1 和 HTTP/2。
+其余字段为填充与会话放置选项，取值见示例注释。
 
 ### ws-path / grpc-service-name
 

@@ -60,13 +60,17 @@ listeners:
 
 ## [通用字段](./index.md)
 
-TLS 字段见[通用字段](./index.md#tls)；`reality-config`、`shadow-tls`、`jls-config` 与普通 TLS 互斥，只能启用一种，完整字段见[通用字段](./index.md#security)。
+TLS 字段见[通用字段](./index.md#tls)。
+`reality-config`、`shadow-tls`、`jls-config` 与普通 TLS 互斥，只能启用一种，完整字段见[通用字段](./index.md#security)。
 
 ## 协议配置
 
 ### users
 
-用户列表，必填。每项含 `username`、`uuid` 和可选的 `alterId`（默认 `0`）。匹配到的用户名可用于 `IN-USER` 规则。服务端按 AEAD 方式验证请求，客户端的 `alterId` 应为 `0`。
+用户列表，必填。每项含 `username`、`uuid` 和可选的 `alterId`（默认 `0`）。
+匹配到的用户名可用于 `IN-USER` 规则。
+
+服务端按 AEAD 方式验证请求，客户端的 `alterId` 应为 `0`。
 
 ### ws-path / grpc-service-name
 

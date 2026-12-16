@@ -29,7 +29,9 @@ proxies:
 
 ## tls
 
-启用 TLS（HTTPS 代理），默认关闭。TLS 字段见 [TLS 配置](./tls.md)：`sni`、`skip-cert-verify`、`name-cert-verify`、`fingerprint`、`certificate`、`private-key`。
+启用 TLS（HTTPS 代理），默认关闭。
+
+TLS 字段见 [TLS 配置](./tls.md)：`sni`、`skip-cert-verify`、`name-cert-verify`、`fingerprint`、`certificate`、`private-key`。
 
 ## headers
 

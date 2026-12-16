@@ -29,7 +29,7 @@ proxies:
 
 ## password
 
-SSH 密码，与 `private-key` 二选一或同时填写。
+SSH 密码。与 `private-key` 二选一，或同时填写。
 
 ## private-key
 
@@ -41,7 +41,7 @@ SSH 密码，与 `private-key` 二选一或同时填写。
 
 ## host-key
 
-预期的服务端主机公钥（字符串数组，`算法 base64` 形式），留空则接受任意主机密钥。
+预期的服务端主机公钥（字符串数组，`算法 base64` 形式）。留空则接受任意主机密钥。
 
 ## host-key-algorithms
 

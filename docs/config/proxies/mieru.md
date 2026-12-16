@@ -23,15 +23,15 @@ proxies:
 
 ## port-range
 
-端口范围，如 `2090-2099`，`port` 与 `port-range` 至少填写一项
+端口范围，如 `2090-2099`。`port` 与 `port-range` 至少填写一项。
 
 ## transport
 
-必须，传输协议，可选 `TCP`/`UDP`。UDP 传输不能同时设置 `dialer-proxy`
+必须，传输协议，可选值 `TCP`/`UDP`。UDP 传输不能同时设置 `dialer-proxy`。
 
 ## multiplexing
 
-多路复用等级，可选 `MULTIPLEXING_OFF`/`MULTIPLEXING_LOW`/`MULTIPLEXING_MIDDLE`/`MULTIPLEXING_HIGH`，默认 `MULTIPLEXING_LOW`；`MULTIPLEXING_OFF` 关闭多路复用
+多路复用等级，可选值 `MULTIPLEXING_OFF`/`MULTIPLEXING_LOW`/`MULTIPLEXING_MIDDLE`/`MULTIPLEXING_HIGH`，默认 `MULTIPLEXING_LOW`。`MULTIPLEXING_OFF` 关闭多路复用。
 
 ## handshake-mode
 
@@ -39,4 +39,4 @@ proxies:
 
 ## traffic-pattern
 
-base64 字符串，用于微调网络行为，格式见 [mieru 官方文档](https://github.com/enfein/mieru/blob/main/docs/traffic-pattern.md)
+base64 字符串，用于微调网络行为。格式见 [mieru 官方文档](https://github.com/enfein/mieru/blob/main/docs/traffic-pattern.md)。

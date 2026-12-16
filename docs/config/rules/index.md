@@ -1,6 +1,8 @@
 # 路由规则
 
-规则写在 `rules` 列表中，每条格式为 `类型,条件,目标[,附加参数]`，目标为节点、代理组或内置策略名，类型名不区分大小写。`MATCH` 无条件，格式为 `MATCH,目标`。
+规则写在 `rules` 列表中，每条格式为 `类型,条件,目标[,附加参数]`。
+
+目标为节点、代理组或[内置策略](#内置策略)名。类型名不区分大小写。`MATCH` 无条件，格式为 `MATCH,目标`。
 
 ```{.yaml linenums="1"}
 rules:
@@ -87,6 +89,8 @@ rules:
 
 通配符匹配，仅支持 `*` 和 `?` 通配符：`*` 匹配零个或多个字符，`?` 匹配一个字符。
 
+这里的 `*` 可以跨 `.` 匹配，与规则集合 `domain` 条目中的通配不同。
+
 ### DOMAIN-REGEX
 
 域名正则表达式匹配。正则中可以包含逗号，目标取最后一个逗号之后的内容。
@@ -94,6 +98,8 @@ rules:
 ### GEOSITE
 
 匹配 GeoSite 数据中指定类别内的域名，如 `GEOSITE,youtube,PROXY`。
+
+类别前加 `!` 取反，如 `GEOSITE,!cn,PROXY`。类别后可加 `@属性`，只取带该属性的条目，如 `GEOSITE,google@ads,PROXY`；可连加多个属性。
 
 ### IP-CIDR & IP-CIDR6
 
@@ -141,7 +147,9 @@ rules:
 
 ### IN-TYPE
 
-匹配[入站类型](../inbound/listeners/index.md#type)，可用 `/` 分隔多个类型，可选值 `HTTP`、`HTTPS`、`SOCKS`、`SOCKS4`、`SOCKS5`、`SHADOWSOCKS`、`SNELL`、`VMESS`、`VLESS`、`REDIR`、`TPROXY`、`TROJAN`、`TUNNEL`、`TUN`、`TUIC`、`HYSTERIA2`、`ANYTLS`、`MIERU`、`SUDOKU`、`TRUSTTUNNEL`、`SHADOWQUIC`、`INNER`。
+匹配[入站类型](../inbound/listeners/index.md#type)，可用 `/` 分隔多个类型。
+
+可选值：`HTTP`、`HTTPS`、`SOCKS`、`SOCKS4`、`SOCKS5`、`SHADOWSOCKS`、`SNELL`、`VMESS`、`VLESS`、`REDIR`、`TPROXY`、`TROJAN`、`TUNNEL`、`TUN`、`TUIC`、`HYSTERIA2`、`ANYTLS`、`MIERU`、`SUDOKU`、`TRUSTTUNNEL`、`SHADOWQUIC`、`INNER`。其中 `SOCKS` 同时匹配 `SOCKS4` 与 `SOCKS5`。
 
 ### IN-USER
 
@@ -157,11 +165,11 @@ rules:
 
 ### PROCESS-PATH
 
-使用完整进程路径匹配。
+使用完整进程路径匹配，不区分大小写。
 
 ### PROCESS-PATH-WILDCARD
 
-使用进程路径通配符匹配，仅支持 `*` 和 `?` 通配符：`*` 匹配零个或多个字符，`?` 匹配一个字符。
+使用进程路径通配符匹配，不区分大小写。仅支持 `*` 和 `?` 通配符：`*` 匹配零个或多个字符，`?` 匹配一个字符。
 
 ### PROCESS-PATH-REGEX
 
@@ -169,11 +177,11 @@ rules:
 
 ### PROCESS-NAME
 
-使用进程名匹配，在 Android 平台可以匹配包名。
+使用进程名匹配，不区分大小写。在 Android 平台可以匹配包名。
 
 ### PROCESS-NAME-WILDCARD
 
-使用进程名称通配符匹配，在 Android 平台可以匹配包名。仅支持 `*` 和 `?` 通配符：`*` 匹配零个或多个字符，`?` 匹配一个字符。
+使用进程名称通配符匹配，不区分大小写。在 Android 平台可以匹配包名。仅支持 `*` 和 `?` 通配符：`*` 匹配零个或多个字符，`?` 匹配一个字符。
 
 ### PROCESS-NAME-REGEX
 
@@ -181,7 +189,7 @@ rules:
 
 ### UID
 
-匹配 Linux USER ID，可为单个 ID、`起始-结束` 范围，或以 `/` 分隔的多个 ID 与范围，如 `1000-1999`。
+匹配 Linux USER ID，可为单个 ID、`起始-结束` 范围，或以 `/` 分隔的多个 ID 与范围，如 `1000-1999`。UID 为 0 时不匹配。
 
 ### NETWORK
 
@@ -193,21 +201,31 @@ rules:
 
 ### URL-REGEX
 
-对 HTTP 请求的完整 URL 做正则匹配，任意位置命中即匹配。条件含逗号时用双引号括起整个条件，如 `URL-REGEX,"^https://a\.com/(x|y),?z",REJECT`。
+对 HTTP 请求的完整 URL 做正则匹配，任意位置命中即匹配。
 
-依据 MITM 引擎读到的请求判断；请求尚未读到时为未定状态，不命中并继续向下匹配，套在 `NOT` 内也不会变成命中。
+条件含逗号时用双引号括起整个条件，如 `URL-REGEX,"^https://a\.com/(x|y),?z",REJECT`。
+
+依据 MITM 引擎读到的请求判断。请求尚未读到时为未定状态：不命中，继续向下匹配；套在 `NOT` 内也不会变成命中。
 
 ### USER-AGENT
 
-对 HTTP 请求的 `User-Agent` 头做通配符匹配，仅支持 `*` 和 `?`，区分大小写。条件含逗号时用双引号括起整个条件。
+对 HTTP 请求的 `User-Agent` 头做通配符匹配，仅支持 `*` 和 `?`，区分大小写。
+
+条件含逗号时用双引号括起整个条件。
 
 请求尚未被 MITM 引擎读到时同 `URL-REGEX` 为未定状态。经 HTTP 代理 `CONNECT` 建立的连接，在请求读到前按 `CONNECT` 请求的 `User-Agent` 判断。
 
 ### SCRIPT
 
-`SCRIPT,脚本名,目标`，由同名 `rule` 脚本决定是否命中。脚本在 `mitm.script` 中声明，或由模块的 `[Script]` 以 `<name> = type=rule,script-path=…` 声明；读取 `$request`，以 `$done({matched})` 回答。同一连接（或 MITM 引擎逐个路由的每个请求）内，同一脚本最多运行一次。
+`SCRIPT,脚本名,目标`，由同名 `rule` 脚本决定是否命中。
 
-脚本只在 `mitm` 启用时运行。无对应声明时加载给出警告且永不命中；脚本缺失、抛错、超时或未回答布尔值时同样不命中。附加参数 `requires-resolve` 表示先解析主机名，并把全部地址作为 `dnsResult` 传给脚本。
+脚本在 `mitm.script` 中声明，或由模块的 `[Script]` 以 `<name> = type=rule,script-path=…` 声明。脚本读取 `$request`，以 `$done({matched})` 回答。
+
+同一连接内同一脚本最多运行一次；MITM 引擎逐个路由请求时，每个请求内最多运行一次。逻辑规则内写 `SCRIPT,脚本名`，不带目标。
+
+脚本只在 `mitm` 启用时运行。无对应声明时加载给出警告，且永不命中。脚本缺失、抛错、超时或未回答布尔值时同样不命中。
+
+附加参数 `requires-resolve` 表示先解析主机名，并把全部地址作为 `dnsResult` 传给脚本，如 `SCRIPT,ad-check,REJECT,requires-resolve`。
 
 ### RULE-SET
 
@@ -229,11 +247,21 @@ rules:
 
 匹配所有请求，无需条件。
 
-## 内置策略
+## 内置策略 {#内置策略}
 
-以下名称无需定义即可作规则目标：`DIRECT`、`REJECT`、`REJECT-DROP`、`PASS`、`PASS-RULE`、`COMPATIBLE`、`GLOBAL`，以及 REJECT 变体 `REJECT-NO-DROP`、`REJECT-TINYGIF`、`REJECT-IMG`、`REJECT-DICT`、`REJECT-ARRAY`、`REJECT-200`、`REJECT-VIDEO`。
+以下名称无需定义即可作规则目标，见[预置出站](../proxies/built-in.md)：`DIRECT`、`REJECT`、`REJECT-DROP`、`PASS`、`PASS-RULE`、`COMPATIBLE`、`GLOBAL`，以及 REJECT 变体 `REJECT-NO-DROP`、`REJECT-TINYGIF`、`REJECT-IMG`、`REJECT-DICT`、`REJECT-ARRAY`、`REJECT-200`、`REJECT-VIDEO`。启用 `mesh.tailscale` 后还有 `TAILSCALE`。
 
-REJECT 变体按 `REJECT` 拒绝连接，链中保留各自名称。`REJECT-DROP` 不属于上述变体，连接静默挂起 60 秒后才结束，链中同样保留其名称。MITM 引擎读到的请求被命中时，`REJECT` 与 `REJECT-NO-DROP` 回答 404 空响应，`REJECT-TINYGIF` / `REJECT-IMG` 回答一张 GIF，`REJECT-DICT` 回答 `{}`，`REJECT-ARRAY` 回答 `[]`，`REJECT-200` / `REJECT-VIDEO` 回答 200 空响应，`REJECT-DROP` 不作回答。
+`PASS` 命中后跳过本条规则，继续向下匹配；在子规则中命中则跳出子规则。`PASS-RULE` 在子规则中命中时只跳过本条，继续匹配子规则内的后续规则；在主规则中命中时按 `REJECT` 处理。
+
+REJECT 变体按 `REJECT` 拒绝连接，链中保留各自名称。`REJECT-DROP` 不属于上述变体，连接静默挂起 60 秒后才结束，链中同样保留其名称。
+
+MITM 引擎读到的请求被命中时：
+
+- `REJECT` 与 `REJECT-NO-DROP` 回答 404 空响应；
+- `REJECT-TINYGIF` / `REJECT-IMG` 回答一张 GIF；
+- `REJECT-DICT` 回答 `{}`，`REJECT-ARRAY` 回答 `[]`；
+- `REJECT-200` / `REJECT-VIDEO` 回答 200 空响应；
+- `REJECT-DROP` 不作回答。
 
 ## 附加参数
 
@@ -257,7 +285,7 @@ REJECT 变体按 `REJECT` 拒绝连接，链中保留各自名称。`REJECT-DROP
 
 仅用于 `DOMAIN`、`DOMAIN-SUFFIX`、`DOMAIN-KEYWORD`、`DOMAIN-WILDCARD` 规则。
 
-除目标域名外，同时匹配拨号所用名称、嗅探到的名称（SNI 需开启嗅探），以及 MITM 引擎逐个路由的请求的 `Host` 头，任一命中即匹配。
+除目标域名外，同时匹配拨号所用名称与嗅探到的名称（SNI 需开启嗅探）。MITM 引擎逐个路由请求时，还匹配请求的 `Host` 头。任一命中即匹配。
 
 ### requires-resolve
 

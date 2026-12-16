@@ -40,7 +40,9 @@ proxies:
 
 ## port / ports
 
-`port` 为整数端口；`ports` 为端口跳跃范围字符串，如 `1000,2000-3000,4000`。两者至少填写一项；填写 `ports` 后按间隔在范围内跳跃端口（`protocol: wechat-video` 时不跳跃）。
+`port` 为整数端口，`ports` 为端口跳跃范围字符串，如 `1000,2000-3000,4000`。两者至少填写一项。
+
+填写 `ports` 后按间隔在范围内跳跃端口。`protocol: wechat-video` 时不跳跃。
 
 ## hop-interval
 
@@ -56,11 +58,11 @@ base64 编码的认证令牌；填写后优先于 `auth-str`。
 
 ## obfs
 
-混淆密钥；`protocol: udp` 时启用 XPlus 混淆，`wechat-video` 时作为其密钥。
+混淆密钥。`protocol: udp` 时启用 XPlus 混淆，`wechat-video` 时作为其密钥。
 
 ## protocol
 
-可选 `udp`/`wechat-video`，默认 `udp`。
+可选值 `udp`/`wechat-video`，默认 `udp`。
 
 ## obfs-protocol
 
@@ -68,11 +70,13 @@ base64 编码的认证令牌；填写后优先于 `auth-str`。
 
 ## up / down
 
-必须，上传/下载带宽，如 `"30 Mbps"`，不写单位时为 Mbps。即使填写 `up-speed`/`down-speed`，对应方向的 `up`/`down` 仍须填写。
+必须，上传/下载带宽，如 `"30 Mbps"`。不写单位时为 Mbps。
+
+即使填写 `up-speed`/`down-speed`，对应方向的 `up`/`down` 仍须填写。
 
 ## up-speed / down-speed
 
-填写非零值后覆盖 `up`/`down` 对应方向的带宽，单位为 Mbps；不填或为 `0` 时使用 `up`/`down`。
+填写非零值后覆盖 `up`/`down` 对应方向的带宽，单位为 Mbps。不填或为 `0` 时使用 `up`/`down`。
 
 ## recv-window-conn
 

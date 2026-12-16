@@ -73,30 +73,30 @@ proxies:
 
 ## private-key
 
-必须，base64 编码的 ECDSA 私钥
+必须，base64 编码的 ECDSA 私钥。
 
 ## public-key
 
-必须，base64 编码的 ECDSA 公钥（服务器端公钥）
+必须，base64 编码的 ECDSA 公钥（服务器端公钥）。
 
 !!! note
     注意去掉 PEM 格式中的头尾标识符，如 `-----BEGIN PUBLIC KEY-----` ， `-----END PUBLIC KEY-----` 和 PEM 格式中的换行符 `\n`。
 
 ## ip
 
-本地 IPv4 地址，CIDR 或裸 IP 格式（如 `172.16.0.2/32`）。`quic`/`h2` 模式下 `ip` 与 `ipv6` 至少填写一项
+本地 IPv4 地址，CIDR 或裸 IP 格式，如 `172.16.0.2/32`。`quic`/`h2` 模式下 `ip` 与 `ipv6` 至少填写一项。
 
 ## ipv6
 
-本地 IPv6 地址，CIDR 或裸 IP 格式（如 `fd00::2/128`）
+本地 IPv6 地址，CIDR 或裸 IP 格式，如 `fd00::2/128`。
 
 ## mtu
 
-隧道 MTU，默认 `1280`，取值范围 40–65535
+隧道 MTU，默认 `1280`。取值范围 40–65535。
 
 ## udp
 
-支持 UDP，默认关闭
+支持 UDP，默认关闭。
 
 ## ip-stack
 
@@ -104,34 +104,36 @@ IP 协议栈配置。
 
 ### ip-stack.congestion-controller
 
-隧道内 TCP 拥塞控制算法，可选 `cubic`/`reno`/`bbr`，默认 `cubic`。
+隧道内 TCP 拥塞控制算法，可选值 `cubic`/`reno`/`bbr`，默认 `cubic`。填 `bbr3` 时按 `cubic` 运行。
 
 ## remote-dns-resolve
 
-启用后目标域名经隧道内的 `dns` 服务器解析，默认关闭
+启用后目标域名经隧道内的 `dns` 服务器解析，默认关闭。
 
 ## dns
 
-远程解析使用的 DNS 服务器（字符串数组），`remote-dns-resolve: true` 时生效，仅接受字面 UDP/TCP 服务器地址（`h3-l4proxy` 模式须为 `tcp://` 地址）
+远程解析使用的 DNS 服务器（字符串数组），`remote-dns-resolve: true` 时生效。
+
+仅接受字面 UDP/TCP 服务器地址。`h3-l4proxy` 模式须为 `tcp://` 地址。
 
 ## congestion-controller
 
-QUIC 拥塞控制算法，可选 `cubic`/`new_reno`/`bbr`/`bbr_meta_v1`/`bbr_meta_v2`，不填时使用默认 Cubic
+QUIC 拥塞控制算法，可选值 `cubic`/`new_reno`/`bbr`/`bbr_meta_v1`/`bbr_meta_v2`。不填时使用默认 Cubic。
 
 ## network
 
-可选 `quic`（CONNECT-IP over HTTP/3）/`h2`（CONNECT-IP over HTTP/2 capsule）/`h3-l4proxy`（仅 TCP 的 L4 代理），默认 `quic`
+可选值 `quic`（CONNECT-IP over HTTP/3）/`h2`（CONNECT-IP over HTTP/2 capsule）/`h3-l4proxy`（仅 TCP 的 L4 代理），默认 `quic`。
 
 !!! note
     `h3-l4proxy` 模式仅支持 TCP；其余模式的 UDP 需同时设置通用字段 `udp: true`。
 
 ## handshake-timeout
 
-握手超时时间；`0` 表示仅使用外层连接超时，默认 `0` 秒
+握手超时时间，默认 `0` 秒。`0` 表示仅使用外层连接超时。
 
 ## uri
 
-CONNECT-IP 请求的固定 URI，须为带主机名的 `http`/`https` URI，默认 `https://cloudflareaccess.com`。
+CONNECT-IP 请求的固定 URI，默认 `https://cloudflareaccess.com`。须为带主机名的 `http`/`https` URI。
 
 ## sni
 
@@ -143,7 +145,7 @@ TLS SNI；不填时按模式使用 Cloudflare MASQUE 的默认名称。
 
 ## bbr-profile
 
-BBR 激进程度，可选 `standard`/`conservative`/`aggressive`，拥塞控制为 BBR 系时生效，默认 `standard`。
+BBR 激进程度，可选值 `standard`/`conservative`/`aggressive`，默认 `standard`。拥塞控制为 BBR 系时生效。
 
 ## cwnd
 

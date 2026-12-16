@@ -51,7 +51,8 @@ listeners:
 
 ### password
 
-密码。AEAD 2022 方法的密码为对应长度密钥的 base64 编码（`2022-blake3-aes-128-gcm` 为 16 字节，其余 AEAD 2022 方法为 32 字节），可用 `openssl rand --base64 <字节数>` 生成；其他方法为任意字符串。
+密码。AEAD 2022 方法的密码为对应长度密钥的 base64 编码，可用 `openssl rand --base64 <字节数>` 生成。
+`2022-blake3-aes-128-gcm` 为 16 字节，其余 AEAD 2022 方法为 32 字节。其他方法为任意字符串。
 
 ### udp
 
@@ -59,11 +60,13 @@ listeners:
 
 ### users
 
-多用户配置，格式为 `用户名: 密码`。匹配到的用户名可用于 `IN-USER` 规则。仅 AEAD 与 `2022-blake3-aes-*` 加密可使用多用户：
+多用户配置，格式为 `用户名: 密码`。匹配到的用户名可用于 `IN-USER` 规则。
+仅 AEAD 与 `2022-blake3-aes-*` 加密可使用多用户：
 
 * `2022-blake3-aes-*`：上方 `password` 为服务端 PSK，此处为用户 PSK，客户端密码填写 `服务端PSK:用户PSK`。
-* AEAD 加密：上方 `password` 需留空，客户端密码直接填写此处的密码。AEAD 数据包不含用户标识，服务端需逐个尝试所有用户的密码，用户较多时请使用 `2022-blake3-aes-*`。
+* AEAD 加密：上方 `password` 需留空，客户端密码直接填写此处的密码。
+  AEAD 数据包不含用户标识，服务端需逐个尝试所有用户的密码。用户较多时请使用 `2022-blake3-aes-*`。
 
 ### simple-obfs
 
-TCP simple-obfs 混淆，`enable: true` 时开启，`mode` 可选 `http/tls`。
+TCP simple-obfs 混淆，`enable: true` 时开启，`mode` 可选值 `http`/`tls`。

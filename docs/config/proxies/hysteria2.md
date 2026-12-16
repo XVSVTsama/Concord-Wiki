@@ -52,39 +52,41 @@ proxies:
 
 ## ports
 
-配置后启用端口跳跃，格式为逗号分隔的端口与范围，如 `443,20000-30000`。`port` 与 `ports` 至少填写一项
+配置后启用端口跳跃。格式为逗号分隔的端口与范围，如 `443,20000-30000`。`port` 与 `ports` 至少填写一项。
 
 ## hop-interval
 
-端口跳跃间隔（字符串或整数），默认 `30` 秒，最小 `5`。可填写 `"15-30"`，每次在范围内随机选取切换间隔，仅支持一个范围（不允许逗号）
+端口跳跃间隔（字符串或整数），默认 `30` 秒，最小 `5`。
+
+可填写 `"15-30"`，每次在范围内随机选取切换间隔。仅支持一个范围，不允许逗号。
 
 ## password
 
-认证密码
+认证密码。
 
 ## up/down
 
-Brutal 速率控制，不写单位时为 Mbps
+Brutal 速率控制。不写单位时为 Mbps。
 
 ## obfs
 
-QUIC 流量混淆器类型，可选 `salamander`/`gecko`，为空则禁用
+QUIC 流量混淆器类型，可选值 `salamander`/`gecko`。为空则禁用。
 
 ## obfs-password
 
-QUIC 流量混淆器密码
+QUIC 流量混淆器密码。
 
 ## obfs-min-packet-size
 
-最小线上数据包大小（字节）。仅限 `gecko`。
+最小线上数据包大小，单位为字节。仅 `gecko` 时填写。
 
 ## obfs-max-packet-size
 
-最大线上数据包大小（字节）。仅限 `gecko`。
+最大线上数据包大小，单位为字节。仅 `gecko` 时填写。
 
 ## bbr-profile
 
-BBR 激进程度，可选 `standard`/`conservative`/`aggressive`，默认 `standard`。`up`/`down` 填写后使用 Brutal 速率控制。
+BBR 激进程度，可选值 `standard`/`conservative`/`aggressive`，默认 `standard`。`up`/`down` 填写后使用 Brutal 速率控制。
 
 ## cwnd
 
@@ -124,12 +126,14 @@ STUN 服务器列表（字符串数组），如 `stun.nextcloud.com:3478`。
 
 ## initial-stream-receive-window / max-stream-receive-window
 
-单条流接收窗口的初始值与最大值；实际窗口取两者较大者，`0` 或不填时使用默认值，单位为字节。
+单条流接收窗口的初始值与最大值，单位为字节。实际窗口取两者较大者，`0` 或不填时使用默认值。
 
 ## initial-connection-receive-window / max-connection-receive-window
 
-连接级接收窗口的初始值与最大值；实际窗口取两者较大者，`0` 或不填时使用默认值，单位为字节。
+连接级接收窗口的初始值与最大值，单位为字节。实际窗口取两者较大者，`0` 或不填时使用默认值。
 
 ## handshake-timeout
 
-握手超时时间，单位为秒，默认 `0`。配置后握手不受外层连接超时影响，`0` 表示仅使用外层连接超时。
+握手超时时间，单位为秒，默认 `0`。
+
+配置后握手不受外层连接超时影响。`0` 表示仅使用外层连接超时。

@@ -34,7 +34,9 @@ allow-lan: true
 bind-address: "*"
 ```
 
-允许连接的 IP 地址段，仅作用于 `allow-lan` 为 `true` 时。默认值为 `0.0.0.0/0` 和 `::/0`。
+允许连接的 IP 地址段，仅作用于 `allow-lan` 为 `true` 时。
+
+默认值为 `0.0.0.0/0` 和 `::/0`。写为空列表时，不允许任何地址连接。
 
 ```{.yaml linenums="1"}
 lan-allowed-ips:
@@ -51,7 +53,9 @@ lan-disallowed-ips:
 
 ### 用户验证
 
-`http(s)`/`socks`/`mixed` 代理的用户验证。每项为 `用户名:密码`，密码可含冒号，默认空。
+`http(s)`/`socks`/`mixed` 代理的用户验证，默认空。
+
+每项为 `用户名:密码`，密码可含冒号。没有冒号的项会被忽略。
 
 ```{.yaml linenums="1"}
 authentication:
@@ -59,7 +63,9 @@ authentication:
 - "user2:pass2"
 ```
 
-设置允许跳过验证的 IP 段，默认空。每项必须带前缀长度。
+设置允许跳过验证的 IP 段，默认空。
+
+每项必须带前缀长度。
 
 ```{.yaml linenums="1"}
 skip-auth-prefixes:
@@ -105,7 +111,9 @@ ipv6: true
 
 ## TCP Keep Alive 设置
 
-作用于拨出与接受的 TCP 连接。`keep-alive-idle` 与 `keep-alive-interval` 默认 `0`，`disable-keep-alive` 默认 `false`；Android 上 keep-alive 固定关闭。
+作用于拨出与接受的 TCP 连接。
+
+`keep-alive-idle` 与 `keep-alive-interval` 默认 `0`，`0` 按 15 秒处理。`disable-keep-alive` 默认 `false`。Android 上 keep-alive 固定关闭。
 
 TCP Keep Alive 的最大空闲时间，单位为秒：
 
@@ -139,9 +147,13 @@ find-process-mode: strict
 
 ## 外部控制 (API)
 
-外部控制器，可以使用 RESTful API 来控制 Concord 内核，接口见 [API](../api.md)。独立运行（`concord run`）时从配置文件读取本节字段；嵌入 Concord 的应用自行设置这些值。
+外部控制器，可以使用 RESTful API 来控制 Concord 内核，接口见 [API](../api.md)。
 
-API 监听地址，可以将 127.0.0.1 修改为 0.0.0.0 来监听所有 IP，默认空（不监听）。
+独立运行（`concord run`）时，从配置文件读取本节字段。嵌入 Concord 的应用自行设置这些值。
+
+API 监听地址，默认空（不监听）。
+
+可以将 127.0.0.1 修改为 0.0.0.0，来监听所有 IP。
 
 ```{.yaml linenums="1"}
 external-controller: 127.0.0.1:9090
@@ -153,7 +165,9 @@ API 的访问密钥，请求以 `Authorization: Bearer <secret>` 携带，默认
 secret: ""
 ```
 
-API CORS 标头配置。`allow-origins` 默认 `['*']`，空列表同样按 `*` 处理；`allow-private-network` 默认 `true`。
+API CORS 标头配置。
+
+`allow-origins` 默认 `['*']`，空列表同样按 `*` 处理。`allow-private-network` 默认 `true`。
 
 ```{.yaml linenums="1"}
 external-controller-cors:
@@ -164,6 +178,8 @@ external-controller-cors:
 
 ## 缓存
 
+两项可选值均为 `true/false`。
+
 ```{.yaml linenums="1"}
 profile:
   store-selected: true
@@ -172,7 +188,11 @@ profile:
   # 储存 fake-ip 映射表，域名再次发生连接时使用原有映射地址，默认 false
 ```
 
-独立运行时，`store-selected` 的选择在控制 API 回复前同步写入主目录的 `selected.bin`，启动或重载时按组名恢复（所选节点仍为成员时）；设为 `false` 时既不读也不写选择记录。`store-fake-ip` 的映射保存在主目录的 `fake-ip.cache` / `fake-ip6.cache`。
+独立运行时，`store-selected` 的选择写入主目录的 `selected.bin`。写入在控制 API 回复前同步完成。
+
+启动或重载时按组名恢复，所选节点仍为成员时才恢复。设为 `false` 时，既不读也不写选择记录。
+
+`store-fake-ip` 的映射保存在主目录的 `fake-ip.cache` / `fake-ip6.cache`。
 
 ## 统一延迟
 
@@ -212,7 +232,11 @@ routing-mark: 6666
 
 ## TLS
 
-`tls` 段的自定义 CA 证书列表，并入出站 TLS 校验的信任根，默认空。每项为 PEM 证书文本。字段名 `custom-certificates` 与拼写变体 `custom-certifactes` 均可使用，两者同时出现时合并。
+`tls` 段的自定义 CA 证书列表，默认空。
+
+证书并入出站 TLS 校验的信任根。每项为 PEM 证书文本。
+
+字段名 `custom-certificates` 与拼写变体 `custom-certifactes` 均可使用。两者同时出现时合并。
 
 ```{.yaml linenums="1"}
 tls:
@@ -225,15 +249,21 @@ tls:
 
 ## Geo 数据
 
-`GEOIP` 读取主目录的 `Country.mmdb`（或 `geoip.metadb`），`IP-ASN` 读取 `ASN.mmdb`，`GEOSITE` 读取 `GeoSite.dat`。规则需要而主目录缺少的文件，会按 `geox-url` 下载；预先放入主目录的文件直接使用。
+`GEOIP` 读取主目录的 `Country.mmdb`，也可使用 `geoip.db`、`geoip.metadb`、`GEOIP.metadb`。
 
-自动更新 Geo 数据，默认 `false`：
+`IP-ASN` 读取 `ASN.mmdb`。`GEOSITE` 读取 `GeoSite.dat`，也可使用 `GEOSITE.dat`。
+
+规则需要而主目录缺少的文件，会按 `geox-url` 下载。预先放入主目录的文件直接使用。
+
+自动更新 Geo 数据，默认 `false`。
+
+可选值 `true/false`
 
 ```{.yaml linenums="1"}
 geo-auto-update: false
 ```
 
-更新间隔，单位为小时，默认 `24`：
+更新间隔，单位为小时，默认 `24`。填 `0` 时不自动更新。
 
 ```{.yaml linenums="1"}
 geo-update-interval: 24
@@ -258,7 +288,9 @@ global-ua: clash.meta/1.10.0
 
 ## 内存看门狗
 
-进程级内存看门狗，默认关闭。以下任一条件成立时启用：`memory-watchdog: true`、`memory-report-only: true`、`memory-limit > 0` 或 `memory-safety-margin > 0`。
+进程级内存看门狗，默认关闭。
+
+以下任一条件成立时启用：`memory-watchdog: true`、`memory-report-only: true`、`memory-limit > 0`、`memory-safety-margin > 0`。
 
 ```{.yaml linenums="1"}
 memory-watchdog: false
@@ -271,6 +303,10 @@ memory-report-only: false
 # 仅报告模式，默认 false
 ```
 
-* `memory-limit` 为正数时按固定上限模式运行；否则按系统可用内存模式运行（Linux/Android 的 cgroup 或 `/proc/meminfo`、Windows 的 `GlobalMemoryStatusEx` 等）。读不到可用内存数值时（如未设上限的 macOS 桌面），看门狗保持关闭并在应用配置时记录警告。
-* `memory-report-only: true` 时仍发布内存压力并做无损的池/分配器释放，仅跳过关闭连接与重置会话/DNS。
-* 优先级：宿主通过 RPC `config.apply`/`config.patch` 的 `options` 显式设置 > `concord run` 命令行参数（`--memory-watchdog`、`--memory-limit`、`--memory-safety-margin`、`--memory-report-only`）> 配置文件。SIGHUP 与控制 API 的 `PUT /configs` 重载配置文件时，宿主与命令行覆盖保持不变。
+* `memory-limit` 为正数时，按固定上限模式运行。否则按系统可用内存模式运行，如 Linux/Android 的 cgroup 或 `/proc/meminfo`、Windows 的 `GlobalMemoryStatusEx`。
+
+    读不到可用内存数值时，看门狗保持关闭，并在应用配置时记录警告。如未设上限的 macOS 桌面。
+* `memory-report-only: true` 时，仍发布内存压力，并做无损的池/分配器释放。仅跳过关闭连接与重置会话/DNS。
+* 优先级：宿主通过 RPC `config.apply`/`config.patch` 的 `options` 显式设置 > `concord run` 命令行参数 > 配置文件。
+
+    命令行参数为 `--memory-watchdog`、`--memory-limit`、`--memory-safety-margin`、`--memory-report-only`。SIGHUP 与控制 API 的 `PUT /configs` 重载配置文件时，宿主与命令行覆盖保持不变。

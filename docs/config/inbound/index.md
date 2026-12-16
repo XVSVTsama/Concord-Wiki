@@ -2,21 +2,25 @@
 
 Concord 通过代理端口、TUN 和 Listeners 接收流量。入站是否能从公网访问取决于监听地址、系统路由和防火墙配置。
 
-`listeners`、`tunnels` 以及下文的快捷入口由宿主启动和停止；使用 `concord run` 独立运行时，启动时即打开。Android 上，配置中的 1–1023 特权端口会被跳过。
+`listeners`、`tunnels` 和下文的快捷入口由宿主启动和停止。
+使用 `concord run` 独立运行时，启动时即打开。
+
+Android 上，配置中的 1–1023 特权端口会被跳过。
 
 ## 配置方式
 
 ### 代理端口
 
-顶层的 `port`、`socks-port`、`mixed-port`、`redir-port` 和 `tproxy-port` 适合只需要一组固定代理端口的配置，参阅[代理端口](./port.md)。
+顶层的 `port`、`socks-port`、`mixed-port`、`redir-port` 和 `tproxy-port` 适合只需要一组固定代理端口的配置。
+参阅[代理端口](./port.md)。
 
 ### TUN
 
-顶层 `tun` 配置用于接管系统流量，适合需要自动路由和 DNS 劫持的场景，参阅 [TUN](./tun.md)。
+顶层 `tun` 配置用于接管系统流量，参阅 [TUN](./tun.md)。
 
 ### Listeners
 
-`listeners` 可以同时创建多个不同类型、监听地址和端口的入站，并为每个入站单独设置 `rule`、`proxy` 等通用字段。
+`listeners` 可以同时创建多个入站。每个入站可单独设置类型、监听地址、端口和 `rule`、`proxy` 等通用字段。
 
 ```{.yaml linenums="1"}
 listeners:
@@ -50,7 +54,9 @@ listeners:
 
 `ss-config`、`vmess-config` 和 `tuic-server` 可用于快速创建对应入站，传入流量与其他入站一样按照配置的 `mode` 处理。
 
-`ss-config` 和 `vmess-config` 的格式为 `scheme://用户:密钥@监听地址:端口`，监听地址可写多个，以逗号分隔。前者的用户为加密方法、密钥为密码，后者的用户为用户名、密钥为 UUID。
+`ss-config` 和 `vmess-config` 的格式为 `scheme://用户:密钥@监听地址:端口`。监听地址可写多个，以逗号分隔。
+
+`ss-config` 的用户为加密方法，密钥为密码。`vmess-config` 的用户为用户名，密钥为 UUID。
 
 ```{.yaml linenums="1"}
 ss-config: ss://2022-blake3-aes-256-gcm:vlmpIPSyHH6f4S8WVPdRIHIlzmB+GIRfoH3aNJ/t9Gg=@:23456
@@ -67,6 +73,7 @@ tuic-server:
   certificate: ./server.crt
   private-key: ./server.key
   congestion-controller: bbr
+  # cwnd: 0 # BBR 初始拥塞窗口（包数），0 表示使用默认值 32
   max-idle-time: 15000
   authentication-timeout: 1000
   alpn:
@@ -74,7 +81,10 @@ tuic-server:
   max-udp-relay-packet-size: 1500
 ```
 
-`tuic-server` 的字段与 [TUIC v4](./listeners/tuic-v4.md) / [TUIC v5](./listeners/tuic-v5.md) 相同，另有 `enable` 和 `listen`；`enable` 为 `false` 或未填写时不打开。
+`tuic-server` 另有 `enable` 和 `listen`，其余字段同 [TUIC v4](./listeners/tuic-v4.md) / [TUIC v5](./listeners/tuic-v5.md)。
+但它没有 `client-auth-type`、`client-auth-cert`、`bbr-profile` 和 `mux-option`。
+
+`enable` 为 `false` 或未填写时不打开。
 
 !!! note
     快捷入口适合简单场景。需要更多协议选项或独立路由时，使用 `listeners`。

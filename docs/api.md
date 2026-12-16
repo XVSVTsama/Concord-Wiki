@@ -62,6 +62,9 @@ RPC 类（rpc）由 RPC 层自身应答，只有 `core.hello` 一个。
 ### 方法组
 
 共 81 个方法，按组列出。参数与结果类型见 `schema/api.json`。
+其中流方法 10 个：`proxy.watch`、`delay.run`、`traffic.watch`、`connection.watch`、
+`dns.watch`、`log.watch`、`route.watch`、`events.watch`、`engine.state`、`mesh.watch`；
+其余为普通调用，`core.hello` 为 RPC 类。
 
 | 组 | 方法 | 用途 |
 | --- | --- | --- |
@@ -90,7 +93,8 @@ RPC 类（rpc）由 RPC 层自身应答，只有 `core.hello` 一个。
 
 配置的 `external-controller`（监听地址）与 `secret` 提供 Clash REST 与 WebSocket API。
 metacubexd、zashboard、yacd 等面板按连接其他 Clash 核心的方式连接。
-请求以 `Authorization: Bearer <secret>` 鉴权，支持 CORS。
+请求以 `Authorization: Bearer <secret>` 鉴权，`secret` 为空时不鉴权。
+WebSocket 连接也可把 secret 放在查询参数 `token` 中。支持 CORS，见 `external-controller-cors`。
 
 独立运行（`concord run`）时两者从配置读取。嵌入宿主时由宿主设置，
 配置中的值被忽略，并在加载报告中以 `info` 指出。
@@ -108,20 +112,28 @@ secret: "your-secret"
 | `GET /version` | 版本，带 `meta: true` |
 | `GET /traffic`、`GET /memory`、`GET /logs` | 流量、内存与日志流 |
 | `GET /configs`、`PUT /configs`、`PATCH /configs` | 读取、替换与局部修改配置 |
+| `POST /configs/geo` | 更新 Geo 数据（MMDB、ASN、GEOSITE），全部完成后回答 |
 | `GET /proxies`、`GET /proxies/:name`、`PUT /proxies/:name`、`DELETE /proxies/:name`、`GET /proxies/:name/delay` | 节点与策略组、选择与延迟测试 |
-| `GET /group/:name`、`GET /group/:name/delay` | 策略组与组内延迟测试 |
+| `GET /group`、`GET /group/:name`、`GET /group/:name/delay` | 策略组列表、单个策略组与组内延迟测试 |
 | `GET /rules`、`PATCH /rules/disable` | 规则列表与禁用 |
 | `GET /connections`、`DELETE /connections`、`DELETE /connections/:id` | 连接列表与关闭 |
-| `GET /providers/proxies`、`GET /providers/rules` 及其子路径 | 提供者查看与更新 |
+| `GET /providers/proxies`、`GET /providers/proxies/:name`、`PUT /providers/proxies/:name`、`GET /providers/proxies/:name/healthcheck` | 代理提供者查看、更新与健康检查 |
+| `GET /providers/proxies/:name/:proxy`、`GET /providers/proxies/:name/:proxy/healthcheck` | 提供者内节点查看与延迟测试；`:name` 可为 `default` |
+| `GET /providers/rules`、`PUT /providers/rules/:name` | 规则提供者列表与更新 |
 | `POST /cache/fakeip/flush`、`POST /cache/dns/flush` | 清空 fake-ip 与 DNS 缓存 |
 | `GET /dns/query` | DNS 查询 |
 
 `PATCH /configs` 可实时修改：`mode`、`log-level`、`ipv6`、`allow-lan`、`bind-address`、
 `lan-allowed-ips`、`lan-disallowed-ips`、`mixed-port`、`tcp-concurrent`、
-`find-process-mode`。独立运行时还可修改 `tun`。
-请求中出现其他设置时整单以 400 拒绝，并指出设置名。
+`find-process-mode`。独立运行时还可修改 `tun` 的 `enable`、`device`、`auto-route`
+（`tun.stack` 忽略）。
+`port`、`socks-port`、`redir-port`、`tproxy-port`、`tuic-server`、`ss-config`、
+`vmess-config`、`tcptun-config`、`udptun-config`、`skip-auth-prefixes`、
+`interface-name`、`sniffing` 不能这样改：请求中出现时整单以 400 拒绝，并指出设置名。
+其他未知设置忽略。
 
-`PUT /configs` 的 `path` 只接受主目录内的文件。
+`PUT /configs` 的正文可带 `path`（只接受主目录内的文件）或 `payload`（配置全文），
+两者都空时重读启动时的配置。嵌入宿主时拒绝，配置由宿主重载。
 新配置安装后替换工作副本 `config.yaml`，该文件写不了时不安装。
 
 `/restart`、`/upgrade`、`/debug`、`/storage`、`/ui` 不提供服务，回答 501。
@@ -159,10 +171,12 @@ Ctrl-C 或 SIGTERM 停止。macOS 与 Linux 上 SIGHUP 重新读取配置。
 ### concord -t
 
 只加载不运行，打印应用该配置会报告的内容（JSON）。
-加载成功打印 `{"warnings": [{"level", "code", "path", "message"}]}`。
+`-c`/`--config <文件>` 必填（不接受 `-f`）。`--android` 按 Android 构建的加载方式校验。
+加载成功打印 `{"warnings": [{"level", "code", "path", "message"}]}`，状态码 0。
 `level` 为 `warning` 表示改变行为的问题，`info` 为其余。
+关于某个配置键的条目另带 `key`（DNS 上游带其序号）；
+关于某个节点或监听的条目另带 `subject`（`{"kind", "name"}`）。
 加载失败打印 `{"error": "..."}`，并以状态码 1 退出。
-`--android` 按 Android 构建的加载方式校验。
 
 MITM 开启时，读不懂的 MITM 行逐行跳过并报告（`mitm_line`，带配置行号）。
 jq 与 cron 表达式、脚本及其引用的文件在该段应用时校验。

@@ -1,9 +1,8 @@
 # MITM
 
 `mitm` 开启 HTTPS 拦截。`hostname` 命中的主机解密 TLS，读取 HTTP 请求与响应。
-请求依次经过请求头重写、URL 重写与 Map Local、请求体 mock、请求体重写与请求脚本；
-响应依次经过响应头重写、响应体重写与响应脚本。
 明文 HTTP 同样处理。未命中的连接原样转发，不解密。
+各阶段的先后见下文「重写行」。
 
 解密需要设备信任 Concord 的 CA。CA 不受信任时 HTTPS 原样转发，只处理明文 HTTP
 （见下文 `decrypt-tls`）。伪造的叶子证书有效期 45 天，提前 1 小时生效，
@@ -31,6 +30,8 @@ mitm:
 
 各列表的每一项是一行规则，空行与 `#` 开头的行忽略。读不懂的行跳过，
 并在加载报告中以 `mitm_line` 警告指出行号与原因，其余行照常生效。
+`hostname` 一行中读不懂的条目只跳过该条目，其余条目照常生效；
+`client-source-address` 保留出错条目之前的条目，其后的不再读。
 整个 `mitm` 段读不懂时 MITM 关闭。
 
 ## 字段
@@ -38,6 +39,8 @@ mitm:
 ### enable
 
 开启 MITM，默认关闭。
+
+可选值 `true/false`，默认 `false`
 
 ### hostname
 
@@ -56,6 +59,8 @@ mitm:
 ### skip-server-cert-verify
 
 不校验上游服务器证书，默认关闭。
+
+可选值 `true/false`，默认 `false`
 
 ### skip-server-cert-verify-hostname
 
@@ -138,6 +143,8 @@ mitm:
 
 对客户端提供 HTTP/2，默认关闭。对服务器始终提供。
 
+可选值 `true/false`，默认 `false`
+
 ### limits
 
 资源上限，默认为空。见下文。
@@ -167,7 +174,9 @@ mitm:
 - `:端口` 后缀把条目限定到该端口，如 `api.example.com:8443`，IPv6 地址用方括号；
 - `<ip-address>`、`<ipv4-address>`、`<ipv6-address>` 表示以 IP 地址直连、无 SNI 名称的服务器；
 - `<simple-hostname>` 表示不带点的名称；
-- 令牌条目不带端口，同样可用 `-` 排除。
+- 令牌条目不带端口，同样可用 `-` 排除；
+- 末尾的 `.` 忽略，如 `api.example.com.` 与 `api.example.com` 相同；
+- 裸写的 IPv6 地址（多个 `:`）不限定端口，限定端口时用方括号，如 `[fd7a::1]:8443`。
 
 `client-source-address` 每行是逗号分隔的地址或 CIDR，`-` 前缀排除。
 在 TUN 下本机应用的来源是 TUN 地址，只列其他客户端的列表不会解密本机流量。
@@ -189,8 +198,14 @@ mitm:
 ```text
 <URL 正则> <替换 URL> [header|302|307]
 <URL 正则> [替换 URL] <reject 类动作>
+<URL 正则> <reject 类动作> _
+<URL 正则> url <动作> [替换 URL]
 <URL 正则> <头部正则> url-and-header <动作> [替换 URL]
 ```
+
+`header`、`302`、`307` 必须给出替换 URL。reject 类动作不需要替换 URL，
+写 `_` 占位也可以。替换 URL 可引用捕获组：`$1`、`${name}`、`$&`（整个命中）、
+`$$`（字面 `$`）。
 
 - ***`header`*** 缺省动作，改写请求 URL 后继续发送
 - ***`302`***、***`307`*** 以该状态码重定向到替换 URL
@@ -218,6 +233,8 @@ mitm:
   不可改。替换结果不是合法头部时保持原样
 
 `Content-Length` 与 `Transfer-Encoding` 不能用单头部动作重写。
+`header-add` 与 `header-replace` 的值取行尾余下全部文本，可含空格。
+动作名与 `http-request`/`http-response` 不区分大小写。
 
 ### body-rewrite
 
@@ -244,7 +261,8 @@ http-request-jq|http-response-jq <URL 正则> [头部条件…] <jq 表达式>
 - ***`file`*** 缺省值，资源目录中的文件名。`Content-Type` 按扩展名推断，
   未知为 `application/octet-stream`
 
-`status-code` 缺省 200。`header` 给出应答头部：含 `:` 时以 `|` 分隔多条
+不写 `data-type` 时按 `file` 读。`status-code` 缺省 200，可选值 200–999。
+`header` 给出应答头部：含 `:` 时以 `|` 分隔多条
 `Name: value`，否则按 base64 解码后以换行分隔。
 头部未给出 `Content-Type` 时用上面的缺省值。
 
@@ -257,20 +275,23 @@ http-request-jq|http-response-jq <URL 正则> [头部条件…] <jq 表达式>
 脚本由 QuickJS 执行。每行形式为 `名称 = 参数,参数,…`，参数为 `key=value`：
 
 - ***`type`*** 脚本类型，见下。缺省 `generic`
-- ***`script-path`*** 脚本路径，相对资源目录（主目录下 `mitm/resources/`）。
+- ***`script-path`*** 脚本路径，必填，相对资源目录（主目录下 `mitm/resources/`）。
   配置自身行写远程 URL 不抓取，该行不生效；
   模块行中的远程 URL 由模块资源机制抓取保存（见下文模块）
 - ***`pattern`*** HTTP 类脚本的 URL 正则，必填
 - ***`request-head` / `response-head`*** 头部条件正则。`response-head` 只用于 `http-response`
-- ***`requires-body`*** 脚本需要完整正文
+- ***`requires-body`*** 脚本需要完整正文。可选值 `true/1/yes` 与 `false/0/no`，
+  `binary-body-mode`、`full-header-mode` 同
 - ***`binary-body-mode`*** 正文以字节形式交给脚本
 - ***`full-header-mode`*** 头部以 `{field, value}` 条目形式交给脚本
-- ***`max-size`*** 脚本可读正文上限（字节）。`-1` 为取满 `limits.body-buffer`，
-  未写时为 `limits.max-body-size`
+- ***`max-size`*** 脚本可读正文上限（字节），只用于 HTTP 类。`-1` 为取满
+  `limits.body-buffer`，未写或写 `0` 时为 `limits.max-body-size`
 - ***`cronexp`*** `cron` 类的 cron 表达式，必填
 - ***`event-name`*** `event` 类的事件名，必填
-- ***`timeout`*** 超时秒数。HTTP 类缺省 5 秒、上限 60 秒，任务类上限 3600 秒
-- ***`argument` / `argument-json`*** 传给脚本的参数，字符串或 JSON
+- ***`timeout`*** 超时秒数，可带小数，须为正数。HTTP 类缺省 5 秒、上限 60 秒，
+  任务类上限 3600 秒
+- ***`argument` / `argument-json`*** 传给脚本的参数，字符串或 JSON。
+  两者都写时以 `argument-json` 为准
 
 `type` 可选值：
 
@@ -281,6 +302,20 @@ http-request-jq|http-response-jq <URL 正则> [头部条件…] <jq 表达式>
 - ***`cron`*** 按 `cronexp` 定时运行
 - ***`event`*** 事件发生时：`network-changed`、`engine-started`、`profile-reloaded`
 - ***`generic`*** 由宿主手动运行
+
+名称可省略（` = type=…,script-path=…`），此时以脚本文件名作名称。
+也接受 Loon 的旧式行：类型写在行首，其后是该类型的值，
+再跟逗号分隔的参数，`tag` 给出名称：
+
+```text
+http-request ^https://api\.example\.com/ script-path=clean.js,tag=clean,requires-body=true
+cron 0 9 * * * script-path=daily.js,tag=daily
+network-changed script-path=net.js,tag=net
+```
+
+旧式行的值依次是 HTTP 类的 `pattern`、`cron` 的 `cronexp`、`event` 的事件名；
+`network-changed` 等同 `event` 类的 `network-changed` 事件。
+旧式 HTTP 行的 URL 正则不区分大小写。
 
 第一条 URL 与头部条件都命中的 HTTP 脚本运行，条件不合的让给下一条。
 正文超过脚本上限时正文原样通过，脚本不运行。
@@ -318,8 +353,32 @@ mitm:
 - ***`attachments`*** 模块引用的相对路径到资源目录中文件的映射，默认为空
 - ***`enabled`*** 默认开启。关闭时模块只被读取以保留其文件，不生效、不抓取远程文件
 
+模块内按原格式的段读取。Surge 与 Loon 读 `[General]`、`[Host]`、`[Rule]`、
+`[IP Rewrite]`、`[URL Rewrite]`、`[Header Rewrite]`、`[Body Rewrite]`、
+`[Map Local]`、`[MITM]`、`[Script]`、`[Ruleset <名称>]`，
+Loon 另有 `[Rewrite]`、`[Argument]`、`[Remote Rule]`；
+Quantumult X 读 `[rewrite_local]`、`[filter_local]`、`[task_local]` 与无段的裸行；
+Stash 读顶层 `http`、`cron`、`rules`、`dns`、`hosts`、`rule-providers`、
+`script-providers`、`arguments`。`[Proxy]`、`[Proxy Group]` 等代理段、
+面板等应用专属段与未列出的段不生效。
+
+`[MITM]` 段只读 `hostname`、`hostname-disabled`、`h2`、
+`skip-server-cert-verify`、`client-source-address`
+（Quantumult X 的 `skip_validating_cert`、`skip_src_ip` 同义）；
+CA 相关的键由宿主管理，不读。`hostname` 的 `%INSERT%` 行排在前部，
+`%APPEND%` 与不带标记的行跟在配置自身行之后。
+`[General]` 段只读 `force-http-engine-hosts`（命中的明文 HTTP 过 HTTP 引擎，TLS 不解密）、`dns-server`、
+`encrypted-dns-server`（`doh-server`/`doh3-server`/`doq-server`）、`skip-proxy`、
+`tun-excluded-routes`（`bypass-tun`）、`tun-included-routes`（`include-tun`）、
+`always-real-ip`（`real-ip`），其余键不生效。
+
+`#!name`、`#!desc`、`#!author`、`#!icon`、`#!homepage`、`#!category`、
+`#!system`、`#!arguments-desc` 只作展示；`#!requirement` 不成立或读不懂时
+整个模块不生效，`#!arguments` 声明 Surge 参数（Loon 用 `[Argument]` 段）。
+`module-language` 供需求判定读取语言。
+
 模块的规则排在配置自身规则之前，按模块顺序。模块的规则集成为规则提供者。
-模块的 DNS 与 hosts 条目改写配置的对应项。模块的 MITM 行跟在配置自身行之后。
+模块的 DNS 与 hosts 条目改写配置的对应项。模块的 `skip-server-cert-verify` 只免校验它自己 `hostname` 命中的主机，覆盖全部主机时不生效。模块的 MITM 行跟在配置自身行之后。
 模块的 `%INSERT%` 主机名排在主机列表前部。
 
 `module-policy` 把模块的策略名映射到配置出站。未映射的名字按同名出站取，
@@ -337,9 +396,11 @@ MITM 关闭时不抓取，也没有定时重抓。
 - ***`script-concurrency`*** 默认 `4`。引擎级脚本并发，HTTP、任务与钩子脚本共享
 - ***`max-body-size`*** 默认 `10 MiB`。正文处理上限（字节）。
   超限响应原样通过，模块行自带 `max-size` 时除外
-- ***`body-buffer`*** 默认 `80 MiB`。请求/响应正文共享缓冲池
+- ***`body-buffer`*** 默认 `80 MiB`。请求/响应正文共享缓冲池。
+  未写时按 `2 × script-concurrency × max-body-size` 取，且不小于 `max-body-size`
 - ***`script-memory`*** 默认 `480 MiB`。QuickJS 堆总量，
-  单槽上限为其除以 `script-concurrency`
+  单槽上限为其除以 `script-concurrency`。
+  未写时按 `12 × script-concurrency × max-body-size` 取
 - ***`capture-entries`*** 默认 `2000`。保留的 HTTP 捕获记录数上限
 - ***`capture-bytes`*** 默认 `64 MiB`。捕获正文字节上限
 - ***`certificate-cache`*** 默认 `1024`。伪造叶子证书 LRU 容量

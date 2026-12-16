@@ -64,7 +64,8 @@ listeners:
 
 ## [通用字段](./index.md)
 
-TLS 字段见[通用字段](./index.md#tls)；`reality-config`、`shadow-tls`、`jls-config` 与普通 TLS 互斥，只能启用一种，完整字段见[通用字段](./index.md#security)。
+TLS 字段见[通用字段](./index.md#tls)。
+`reality-config`、`shadow-tls`、`jls-config` 与普通 TLS 互斥，只能启用一种，完整字段见[通用字段](./index.md#security)。
 
 !!! warning ""
     `allow-insecure` 不为 `true` 时，至少需要填写 `certificate` 和 `private-key`、`shadow-tls`、`jls-config`、`reality-config`、`ss-option` 中的一项。
@@ -77,7 +78,8 @@ TLS 字段见[通用字段](./index.md#tls)；`reality-config`、`shadow-tls`、
 
 ### ss-option
 
-在 Trojan 之外再套一层 Shadowsocks。`enabled: true` 时开启，`password` 必填；`method` 可选 `aes-128-gcm`、`aes-256-gcm`、`aes-128-ccm`、`aes-256-ccm`、`chacha20-ietf-poly1305`、`xchacha20-ietf-poly1305` 等，也可写 `AEAD_AES_128_GCM` 形式的名称，留空为 `aes-128-gcm`。
+在 Trojan 之外再套一层 Shadowsocks。`enabled: true` 时开启，`password` 必填。
+`method` 可选值 `aes-128-gcm`、`aes-256-gcm`、`aes-128-ccm`、`aes-256-ccm`、`chacha20-ietf-poly1305`、`xchacha20-ietf-poly1305` 等，也可写 `AEAD_AES_128_GCM` 形式的名称。留空为 `aes-128-gcm`。
 
 ### ws-path / grpc-service-name
 

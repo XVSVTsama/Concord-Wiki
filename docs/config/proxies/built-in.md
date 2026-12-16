@@ -1,6 +1,6 @@
 # 预置出站
 
-以下名称无需在 `proxies` 中定义，可直接在规则和策略组中使用。
+以下名称无需在 `proxies` 中定义，可直接在规则和策略组中使用。`direct`、`reject` 也可写在 `proxies` 中，见[通用字段](./index.md#节点类型)。
 
 ## DIRECT
 
@@ -12,7 +12,7 @@
 
 ## REJECT-DROP
 
-拒绝，静默抛弃请求。
+拒绝。与 `REJECT` 不同，该策略将静默抛弃请求。
 
 ## REJECT-NO-DROP
 
@@ -36,13 +36,13 @@
 
 ## PASS
 
-绕过。匹配到 `PASS` 时视为已命中出站并跳过当前命中的规则分支，继续匹配后续规则。
+绕过。匹配到 `PASS` 时，会将其视为已命中出站并跳过当前命中的规则分支，继续匹配后续规则。
 
 若在 `SUB-RULE` 中命中 `PASS`，会跳出当前子规则并回到主规则继续匹配，不会继续匹配同一 `sub-rules` 内的后续规则。
 
 ## PASS-RULE
 
-绕过，与 `PASS` 类似，区别是：在 `SUB-RULE` 中命中 `PASS-RULE` 时不会跳出子规则，仅跳过当前命中规则分支，继续在 `sub-rules` 中向后匹配规则。
+绕过。与 `PASS` 类似，区别是：在 `SUB-RULE` 中命中 `PASS-RULE` 时不会跳出子规则，仅跳过当前命中规则分支，继续在 `sub-rules` 中向后匹配规则。
 
 ## COMPATIBLE
 
@@ -54,4 +54,4 @@
 
 ## TAILSCALE
 
-启用 `mesh.tailscale` 后出现，流量经加入的 tailnet 发出，配置见 [mesh](../mesh.md)；未启用时该名称不存在。
+启用 `mesh.tailscale` 后出现，流量经加入的 tailnet 发出，配置见 [mesh](../mesh.md)。未启用时该名称不存在。

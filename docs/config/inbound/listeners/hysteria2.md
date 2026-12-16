@@ -54,7 +54,8 @@ TLS 字段见[通用字段](./index.md#tls)。未填写 `certificate` 和 `priva
 
 ### users
 
-用户及认证密码，格式为 `用户名: 密码`。用户名不参与认证，仅用于[入站规则](../../rules/index.md#in-user)匹配。
+用户及认证密码，格式为 `用户名: 密码`。
+用户名不参与认证，仅用于[入站规则](../../rules/index.md#in-user)匹配。
 
 ### up / down
 
@@ -66,7 +67,8 @@ TLS 字段见[通用字段](./index.md#tls)。未填写 `certificate` 和 `priva
 
 ### obfs / obfs-password
 
-QUIC 流量混淆，可选 `salamander/gecko`，留空禁用。启用时 `obfs-password` 必填；`gecko` 还可设置 `obfs-min-packet-size` 和 `obfs-max-packet-size`。
+QUIC 流量混淆，可选值 `salamander`/`gecko`，留空禁用。
+启用时 `obfs-password` 必填。`gecko` 还可设置 `obfs-min-packet-size` 和 `obfs-max-packet-size`。
 
 !!! warning ""
     启用混淆将使服务器与标准的 QUIC 连接不兼容，失去 HTTP/3 伪装的能力。
@@ -82,7 +84,10 @@ QUIC 流量混淆，可选 `salamander/gecko`，留空禁用。启用时 `obfs-p
 
 ### realm-opts
 
-NAT 打洞配置，配合 [Hysteria2 Realm](./hysteria2-realm.md) 使用。`enable: true` 时开启，`server-url`、`realm-id` 和至少一个 `stun-servers` 必填；`token` 为 Realm 服务令牌，`proxy` 指定连接 `server-url` 的出站，其余字段为针对 `server-url` 的 TLS 配置。
+NAT 打洞配置，配合 [Hysteria2 Realm](./hysteria2-realm.md) 使用。
+`enable: true` 时开启，`server-url`、`realm-id` 和至少一个 `stun-servers` 必填。
+`token` 为 Realm 服务令牌，`proxy` 指定连接 `server-url` 的出站。
+其余字段为针对 `server-url` 的 TLS 配置。
 
 ### alpn
 
@@ -94,7 +99,8 @@ UDP MTU，`0` 表示使用默认值 `1197`。
 
 ### cwnd / bbr-profile
 
-`cwnd` 为 BBR 初始拥塞窗口（包数），`0` 表示使用默认值 `32`。`bbr-profile` 可选 `standard/conservative/aggressive`，默认 `standard`。
+`cwnd` 为 BBR 初始拥塞窗口（包数），`0` 表示使用默认值 `32`。
+`bbr-profile` 可选值 `standard`/`conservative`/`aggressive`，默认 `standard`。
 
 ### initial-stream-receive-window / max-stream-receive-window / initial-connection-receive-window / max-connection-receive-window
 

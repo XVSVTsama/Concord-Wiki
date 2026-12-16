@@ -61,7 +61,7 @@ trojan-go 的 Shadowsocks AEAD 加密层。
 
 ### ss-opts.method
 
-加密方法，可选 `aes-128-gcm`/`aes-256-gcm`/`chacha20-ietf-poly1305`。
+加密方法，可选值 `aes-128-gcm`/`aes-256-gcm`/`chacha20-ietf-poly1305`。
 
 ### ss-opts.password
 
@@ -69,4 +69,4 @@ trojan-go 的 Shadowsocks AEAD 加密层。
 
 ## network
 
-传输层，默认 `tcp`，可选 `tcp`/`ws`/`httpupgrade`/`grpc`/`xhttp`，见[传输层配置](./transport.md)。
+传输层，默认 `tcp`。可选值 `tcp`/`ws`/`httpupgrade`/`grpc`/`xhttp`，见[传输层配置](./transport.md)。

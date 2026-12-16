@@ -25,7 +25,9 @@ proxies:
 
 [通用字段](./index.md)
 
-服务端需开启 `nodelay: true`，使 CONNECT 在应用数据之前得到应答。启用 `mux` 时，服务端需设置 `mux.version: 1`。
+服务端需开启 `nodelay: true`，使 CONNECT 在应用数据之前得到应答。
+
+启用 `mux` 时，服务端需设置 `mux.version: 1`。
 
 ## username / password
 
@@ -41,7 +43,9 @@ relay 认证的用户名与密码。
 
 ## tls
 
-在 relay 连接外层启用 TLS，默认关闭。TLS 字段见 [TLS 配置](./tls.md)：`sni`、`skip-cert-verify`、`name-cert-verify`、`fingerprint`、`certificate`、`private-key`、`client-fingerprint`。
+在 relay 连接外层启用 TLS，默认关闭。
+
+TLS 字段见 [TLS 配置](./tls.md)：`sni`、`skip-cert-verify`、`name-cert-verify`、`fingerprint`、`certificate`、`private-key`、`client-fingerprint`。
 
 ## udp
 

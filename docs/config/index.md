@@ -1,6 +1,8 @@
 # 配置
 
-配置文件为 YAML 格式的 Clash profile，顶层字段分为全局标量（端口、模式、日志等）与配置段（`dns`、`tun`、`proxies`、`rules` 等）。
+配置文件为 YAML 格式的 Clash profile。
+
+顶层字段分为全局标量与配置段。全局标量如端口、模式、日志。配置段如 `dns`、`tun`、`proxies`、`rules`。
 
 <div class="grid cards" markdown>
 
@@ -59,7 +61,9 @@ rules:
 - MATCH,DIRECT
 ```
 
-启动前可用 `concord -t -c config.yaml` 校验。无法构建的节点会被搁置并列在输出的 JSON 警告中，其余部分照常加载。
+启动前可用 `concord -t -c config.yaml` 校验。
+
+无法构建的节点会被搁置，并列在输出的 JSON 警告中。其余部分照常加载。
 
 ## 顶层结构
 
@@ -67,7 +71,9 @@ rules:
 |---|---|---|
 | `mixed-port`、`port`、`socks-port`、`redir-port`、`tproxy-port` | 代理入站端口，`0` 表示关闭 | [入站](inbound/index.md) |
 | `allow-lan`、`bind-address`、`lan-allowed-ips`、`lan-disallowed-ips`、`authentication`、`skip-auth-prefixes` | 局域网访问与入站认证 | [全局配置](general.md) |
-| `mode`、`log-level`、`ipv6`、`find-process-mode` 等 | 运行模式与全局行为 | [全局配置](general.md) |
+| `mode`、`log-level`、`ipv6`、`find-process-mode` | 运行模式、日志与进程匹配 | [全局配置](general.md) |
+| `unified-delay`、`tcp-concurrent`、`keep-alive-idle`、`keep-alive-interval`、`disable-keep-alive` | 延迟测速、TCP 并发与 Keep Alive | [全局配置](general.md) |
+| `interface-name`、`routing-mark`、`global-ua` | 出站接口、路由标记与下载 UA | [全局配置](general.md) |
 | `external-controller`、`secret`、`external-controller-cors` | Clash REST API 监听与访问控制 | [全局配置](general.md)、[API](../api.md) |
 | `dns`、`hosts` | DNS 解析与静态主机映射 | [DNS](dns/index.md)、[hosts](dns/hosts.md) |
 | `tun` | TUN 入站 | [Tun](inbound/tun.md) |

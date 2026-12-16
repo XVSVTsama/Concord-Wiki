@@ -10,15 +10,15 @@ proxies:
 
 [通用字段](./index.md)
 
-无需 `server`/`port`，`target-rematch-name` 与 `target-sub-rule` 至少填写一项。
+无需 `server`/`port`。`target-rematch-name` 与 `target-sub-rule` 至少填写一项。
 
 ## target-rematch-name
 
-覆盖原始 metadata 中的 rematch-name，可用 [REMATCH-NAME](../rules/index.md#rematch-name) 规则匹配。填写空字符串会清除已有的 rematch-name。
+覆盖原始 metadata 中的 rematch-name，可使用 [REMATCH-NAME](../rules/index.md#rematch-name) 规则匹配。填写空字符串会清除已有的 rematch-name。
 
 ## target-sub-rule
 
-填写后直接使用指定的 [sub-rule](../sub-rule.md) 匹配，名称不存在或为空时回退到主 `rules`。
+如果填写，后续会直接使用指定的 [sub-rule](../sub-rule.md) 匹配。如果名称不存在或为空，则回退到主 `rules`。
 
 ## 使用示例
 
@@ -43,7 +43,7 @@ rules:
   - MATCH,DIRECT
 ```
 
-请求首次匹配 `DOMAIN-SUFFIX,netflix.com,mark-streaming` 时，`mark-streaming` 写入 `rematch-name: streaming` 并重新匹配，优先命中 `REMATCH-NAME,streaming,Streaming`。
+当请求首次匹配 `DOMAIN-SUFFIX,netflix.com,mark-streaming` 时，`mark-streaming` 会写入 `rematch-name: streaming` 并重新进入规则匹配。重新匹配时会优先命中 `REMATCH-NAME,streaming,Streaming`。
 
 !!! note
     `REMATCH-NAME` 规则应放在触发 rematch 的规则之前，避免重新匹配时再次命中同一个 rematch 出站形成循环。

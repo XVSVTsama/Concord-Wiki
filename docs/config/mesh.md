@@ -28,6 +28,8 @@ mesh:
 
 加入 tailnet，默认关闭。
 
+可选值 `true/false`，默认 `false`
+
 ### hostname
 
 节点在 tailnet 中的主机名，默认为空。空时用设备系统主机名。
@@ -39,7 +41,7 @@ mesh:
 ### control-url
 
 控制服务地址，默认为空。空时用 Tailscale 的控制服务，自建控制服务时填写。
-须为 `http://` 或 `https://` 开头的 URL，校验只看协议、主机与端口。
+须为 `http://` 或 `https://` 开头的 URL，只写协议、主机与可选端口、路径；带用户名密码的 URL 不接受。
 
 ```{.yaml linenums="1"}
 mesh:
@@ -62,6 +64,8 @@ mesh:
 
 临时节点，状态只保存在内存中。默认关闭。
 
+可选值 `true/false`，默认 `false`
+
 ```{.yaml linenums="1"}
 mesh:
   tailscale:
@@ -72,9 +76,11 @@ mesh:
 
 接受 tailnet 的子网路由，默认关闭。
 
+可选值 `true/false`，默认 `false`
+
 ### exit-node
 
-出口节点，填节点 IP 或名称，或 `auto:any` 自动选择。默认为空，空为不用出口节点。
+出口节点，填节点 IP 或名称，或 `auto:any` 自动选择。默认为空，空为不用出口节点。首尾空白忽略。
 
 ```{.yaml linenums="1"}
 mesh:
@@ -85,6 +91,8 @@ mesh:
 ### exit-node-allow-lan-access
 
 使用出口节点时仍允许访问本地局域网，默认关闭。
+
+可选值 `true/false`，默认 `false`
 
 ```{.yaml linenums="1"}
 mesh:
@@ -124,7 +132,7 @@ mesh:
 ```
 
 字段类型或取值不合要求时配置加载失败，例如 `control-url` 缺 `http://`/`https://` 前缀、
-`dialer-proxy` 填 `TAILSCALE`。
+`dialer-proxy` 填 `TAILSCALE`。即使 `enable: false`，已写的字段也照样校验。
 
 ## 路由与名称
 
