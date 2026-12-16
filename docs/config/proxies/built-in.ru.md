@@ -14,23 +14,25 @@
 
 Отклонение. В отличие от `REJECT`, эта политика молча отбрасывает запрос.
 
-## REJECT-NO-DROP
+Следующие семь вариантов REJECT происходят от имён политик Surge и Loon. В обычных соединениях они отклоняют так же, как `REJECT`; на HTTP-запросы, перехваченные MITM, отвечают в соответствии с именем. `REJECT-IMG` — название `REJECT-TINYGIF` в Loon, а `REJECT-VIDEO` — название `REJECT-200` в Loon.
+
+## <span class="concord-new-field">REJECT-NO-DROP</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#reject-no-drop}
 
 Отклонение; поведение то же, что у `REJECT`.
 
-## REJECT-TINYGIF / REJECT-IMG
+## <span class="concord-new-field">REJECT-TINYGIF / REJECT-IMG</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#reject-tinygif-reject-img}
 
 Отклонение; HTTP-запросы MITM возвращают крошечное изображение GIF.
 
-## REJECT-DICT
+## <span class="concord-new-field">REJECT-DICT</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#reject-dict}
 
 Отклонение; HTTP-запросы MITM возвращают пустой объект JSON `{}`.
 
-## REJECT-ARRAY
+## <span class="concord-new-field">REJECT-ARRAY</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#reject-array}
 
 Отклонение; HTTP-запросы MITM возвращают пустой массив JSON `[]`.
 
-## REJECT-200 / REJECT-VIDEO
+## <span class="concord-new-field">REJECT-200 / REJECT-VIDEO</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#reject-200-reject-video}
 
 Отклонение; HTTP-запросы MITM возвращают пустой ответ с кодом состояния 200.
 

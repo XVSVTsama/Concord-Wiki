@@ -14,23 +14,25 @@ Reject; blocks data from going out.
 
 Reject. Unlike `REJECT`, this policy silently drops the request.
 
-## REJECT-NO-DROP
+The following seven REJECT variants come from Surge and Loon policy names. On ordinary connections they reject just like `REJECT`; HTTP requests intercepted by MITM are answered according to the name. `REJECT-IMG` is Loon's name for `REJECT-TINYGIF`, and `REJECT-VIDEO` is Loon's name for `REJECT-200`.
+
+## <span class="concord-new-field">REJECT-NO-DROP</span> <span class="concord-new-badge">✦ New in Concord</span> {#reject-no-drop}
 
 Reject; behaves the same as `REJECT`.
 
-## REJECT-TINYGIF / REJECT-IMG
+## <span class="concord-new-field">REJECT-TINYGIF / REJECT-IMG</span> <span class="concord-new-badge">✦ New in Concord</span> {#reject-tinygif-reject-img}
 
 Reject; MITM HTTP requests return a tiny GIF image.
 
-## REJECT-DICT
+## <span class="concord-new-field">REJECT-DICT</span> <span class="concord-new-badge">✦ New in Concord</span> {#reject-dict}
 
 Reject; MITM HTTP requests return an empty JSON object `{}`.
 
-## REJECT-ARRAY
+## <span class="concord-new-field">REJECT-ARRAY</span> <span class="concord-new-badge">✦ New in Concord</span> {#reject-array}
 
 Reject; MITM HTTP requests return an empty JSON array `[]`.
 
-## REJECT-200 / REJECT-VIDEO
+## <span class="concord-new-field">REJECT-200 / REJECT-VIDEO</span> <span class="concord-new-badge">✦ New in Concord</span> {#reject-200-reject-video}
 
 Reject; MITM HTTP requests return an empty response with status code 200.
 

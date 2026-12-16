@@ -14,23 +14,25 @@
 
 拒绝。与 `REJECT` 不同，该策略将静默抛弃请求。
 
-## REJECT-NO-DROP
+以下七个 REJECT 变体源自 Surge 与 Loon 的策略名。普通连接上与 `REJECT` 一样拒绝；MITM 拦截的 HTTP 请求按名字回答对应内容。`REJECT-IMG` 是 Loon 对 `REJECT-TINYGIF` 的叫法，`REJECT-VIDEO` 是 Loon 对 `REJECT-200` 的叫法。
+
+## <span class="concord-new-field">REJECT-NO-DROP</span> <span class="concord-new-badge">✦ Concord 新增</span> {#reject-no-drop}
 
 拒绝，行为与 `REJECT` 相同。
 
-## REJECT-TINYGIF / REJECT-IMG
+## <span class="concord-new-field">REJECT-TINYGIF / REJECT-IMG</span> <span class="concord-new-badge">✦ Concord 新增</span> {#reject-tinygif-reject-img}
 
 拒绝，MITM 的 HTTP 请求返回一张极小的 GIF 图片。
 
-## REJECT-DICT
+## <span class="concord-new-field">REJECT-DICT</span> <span class="concord-new-badge">✦ Concord 新增</span> {#reject-dict}
 
 拒绝，MITM 的 HTTP 请求返回空 JSON 对象 `{}`。
 
-## REJECT-ARRAY
+## <span class="concord-new-field">REJECT-ARRAY</span> <span class="concord-new-badge">✦ Concord 新增</span> {#reject-array}
 
 拒绝，MITM 的 HTTP 请求返回空 JSON 数组 `[]`。
 
-## REJECT-200 / REJECT-VIDEO
+## <span class="concord-new-field">REJECT-200 / REJECT-VIDEO</span> <span class="concord-new-badge">✦ Concord 新增</span> {#reject-200-reject-video}
 
 拒绝，MITM 的 HTTP 请求返回状态码 200 的空响应。
 
