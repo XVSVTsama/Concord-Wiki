@@ -1278,15 +1278,31 @@
   {% endif %}
   <button class="announce-close" type="button" aria-label="Close">✕</button>
   <script>
+  /* Unofficial-notice banner: shown on first landing, dismissed for good
+     either by the close button or by navigating to another page of this
+     site (same internal-link test as the nav-loading spinner below).
+     Dismissal is persisted in localStorage, shared across languages. */
   (function () {
     var KEY = 'concord-announce-dismissed';
     var btn = document.currentScript.parentElement.querySelector('.announce-close');
     var banner = btn.closest('.md-banner');
     try { if (localStorage.getItem(KEY)) banner.style.display = 'none'; } catch (e) {}
-    btn.addEventListener('click', function () {
+    function dismiss() {
       banner.style.display = 'none';
       try { localStorage.setItem(KEY, '1'); } catch (e) {}
-    });
+    }
+    btn.addEventListener('click', dismiss);
+    document.addEventListener('click', function (e) {
+      if (e.defaultPrevented || e.button !== 0 ||
+          e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var a = e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a || a.target === '_blank' || a.hasAttribute('download')) return;
+      var url;
+      try { url = new URL(a.href, location.href); } catch (err) { return; }
+      if (url.origin !== location.origin) return;
+      if (url.pathname === location.pathname && url.search === location.search) return;
+      dismiss();
+    }, true);
   })();
   </script>
 {% endblock %}
