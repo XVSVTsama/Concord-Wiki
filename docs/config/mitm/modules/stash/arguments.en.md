@@ -1,4 +1,4 @@
-# <span class="concord-new-title">arguments</span> <span class="concord-new-badge">✦ New in Concord</span> {#arguments}
+# <span class="concord-new-title">Override parameters (arguments)</span> <span class="concord-new-badge">✦ New in Concord</span> {#arguments}
 
 `arguments` maps argument names to declarations; argument
 values are chosen when the override is enabled:
@@ -22,7 +22,9 @@ arguments:
 ```
 
 The example contains the three `type` values `select`, `input`
-and `switch`.
+and `switch`. Each argument name is a key of `arguments`,
+and its value is a mapping with the keys below; references
+are covered in [Filling ${args.<name>}](#args-fill).
 
 | Name | Values | Default | Notes |
 |---|---|---|---|
@@ -33,10 +35,96 @@ and `switch`.
 | `options` | List | Empty | The `select` choices |
 | `value-type` | `integer` | — | With `integer`, the argument value is a number |
 
-- Each `options` entry is written as `{value, label}` or as a
-  bare value; in `{value, label}`, `value` is the option value.
-- When all options are integers, the argument value is a
-  number.
+## <span class="concord-new-field">type</span> {#type}
+
+```yaml
+    type: select
+```
+
+- Values: `input`, `select`, `switch`.
+- Omitted: `input`.
+
+`type` sits inside each argument declaration and sets the
+control form and the value's type: `input` is text entry,
+`select` picks one of [`options`](#options), and `switch`
+has a boolean value. A `switch` and a number argument keep
+their boolean/number type at a whole-string reference (see
+[Filling](#args-fill)); other arguments have string values.
+
+## <span class="concord-new-field">title</span> {#title}
+
+```yaml
+    title: Region
+```
+
+- Type: string.
+- Omitted: empty.
+
+`title` is the argument's title, independent of the argument
+name (the key under `arguments`): references write the
+argument name, and `title` only accompanies the declaration;
+it takes no part in matching `${args.<name>}`.
+
+## <span class="concord-new-field">description</span> {#description}
+
+```yaml
+    description: Region code
+```
+
+- Type: string.
+- Omitted: empty.
+
+`description` is the argument's descriptive text, in the same
+declaration as `title`. It changes neither the argument value
+nor reference matching.
+
+## <span class="concord-new-field">default</span> {#default}
+
+```yaml
+    default: HK
+```
+
+- Type: any scalar (string, number, boolean).
+- Omitted: empty; `false` when `type: switch`.
+
+`default` is the argument's value when none is chosen; a
+chosen value takes precedence. A `switch` default is written
+`true` / `false`; a number argument's default is a number,
+as `3` for `retries` above.
+
+## <span class="concord-new-field">options</span> {#options}
+
+```yaml
+    options:
+      - value: HK
+        label: Hong Kong
+      - JP
+```
+
+- Type: list.
+- Omitted: empty.
+
+`options` gives the choices for `type: select`, in order.
+Each entry is written as `{value, label}` or as a bare value;
+in `{value, label}`, `value` is the option value and `label`
+its label text. When all options are integers, the argument
+value is a number, of number type at a whole-string reference.
+
+## <span class="concord-new-field">value-type</span> {#value-type}
+
+```yaml
+    value-type: integer
+```
+
+- Values: `integer`.
+- Omitted: the value is a string (except a `select` whose
+  `options` are all integers).
+
+`value-type: integer` makes the argument's value a number:
+a whole-string reference ends as a number, and a reference
+inside a string as the number's text. It sits beside `type`
+in the same declaration, commonly with `input`, as in
+`retries` above.
 
 ## Filling ${args.<name>} {#args-fill}
 
@@ -54,12 +142,17 @@ http:
       argument: "region=${args.region}"
 ```
 
+References occur in mapping values and in list items'
+strings, including nested mappings and lists; mapping keys
+are not filled. One string may contain several references,
+each replaced in place.
+
 | Form | Notes |
 |---|---|
 | The whole string is one reference, as in `timeout: "${args.retries}"` | The final value keeps the argument's type: a `switch` is a boolean, a number argument a number, the rest a string |
 | A reference inside a string, as in `https://${args.region}.example.com/` | That place is the value as text |
-| `${args.<name>\|json}` | That place is the value's JSON form |
-| `$${args.<name>}` | The final content is literal text |
+| `${args.<name>\|json}` | That place is the value's JSON form: a quoted string, or the boolean/number as JSON |
+| `$${args.<name>}` | The final content is the literal text `${args.<name>}` |
 | An undeclared reference | The final content remains the reference text |
 
 ## YAML anchors and merge keys {#yaml-anchors}
@@ -79,8 +172,8 @@ http:
       name: clean-copy
 ```
 
-The second entry above finally is `name: clean-copy`,
-`type: response` and the anchored entry's `match`. A merge
-key's value is a mapping or a list of mappings; a same-named
-key finally has the explicitly written value, or, with a list
-of mappings, the earlier mapping's value.
+The second entry above ends as `name: clean-copy`,
+`type: response` and the anchor entry's `match`. A merge
+key's value is a mapping or a list of mappings; a key written
+explicitly wins, and with a list of mappings the earlier
+mapping's value wins.

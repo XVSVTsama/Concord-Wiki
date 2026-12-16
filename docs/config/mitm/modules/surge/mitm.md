@@ -1,14 +1,13 @@
-# <span class="concord-new-title">`[MITM]`</span> <span class="concord-new-badge">✦ Concord 新增</span> {#mitm}
+# <span class="concord-new-title">HTTPS 解密（`[MITM]`）</span> <span class="concord-new-badge">✦ Concord 新增</span> {#mitm}
 
-`hostname` 为要求解密的 HTTPS 主机。省略的键对应的配置设置保持不变。
+`hostname` 为要求解密的 HTTPS 主机。
+省略的键对应的配置设置保持不变。键名不区分大小写。
 
 ```text
 [MITM]
 hostname = %APPEND% *.example.com, -ads.example.com
 skip-server-cert-verify = true
 ```
-
-键如下：
 
 | 键（值类型） | 说明 |
 |---|---|
@@ -18,17 +17,85 @@ skip-server-cert-verify = true
 | `skip-server-cert-verify`（`true`） | 不校验本模块 `hostname` 命中的上游服务器证书 |
 | `client-source-address`（地址/CIDR 列表） | 只为这些来源的客户端解密 |
 
-`hostname` 的主机语法同配置的 `hostname`（[MITM](../../index.md)）。
-标记与 `hostname` 在最终列表中的位置：
+## <span class="concord-new-title">hostname</span> {#hostname}
+
+```text
+[MITM]
+hostname = %APPEND% *.example.com, -ads.example.com
+hostname = %INSERT% api.example.com
+```
+
+主机列表，主机语法同配置的 `hostname`
+（[MITM](../../index.md#hostname-语法)），含 `*`、`?` 通配、
+`-` 排除与 `:端口` 后缀。条目进入配置 `mitm.hostname`，
+位置由值首标记决定：
 
 | 标记 | 位置 |
 |---|---|
 | `%INSERT%` | 配置 `hostname` 之后、其他模块的追加行之前 |
 | `%APPEND%` 或不带标记 | 配置 `hostname` 与全部 `%INSERT%` 行之后 |
 
-`hostname-disabled` 与 `client-source-address` 不分标记，
-一律跟在配置对应列表之后。
+同标记的行按模块顺序与行序排列。省略时配置
+`mitm.hostname` 保持不变。本键条目同时决定
+`skip-server-cert-verify` 适用的主机范围。
 
-`h2` 与 `skip-server-cert-verify` 的值为 `true`（不区分大小写）。
-`skip-server-cert-verify` 适用的主机为本模块 `hostname` 中
-排除条目与 `*` 条目之外的条目命中的主机。
+## <span class="concord-new-title">hostname-disabled</span> {#hostname-disabled}
+
+```text
+[MITM]
+hostname-disabled = ads.example.com
+```
+
+主机列表，主机语法同 [`hostname`](#hostname)。
+条目跟在配置 `mitm.hostname-disabled` 之后，
+值首的 `%INSERT%`、`%APPEND%` 不改变位置，
+同键多行的条目按行序累积。与最终 `hostname`
+中完全相同的条目（包括 `-` 排除标记与端口）
+不再生效。省略时配置 `mitm.hostname-disabled`
+保持不变。
+
+## <span class="concord-new-title">h2</span> {#h2}
+
+```text
+[MITM]
+h2 = true
+```
+
+值为 `true`（不区分大小写）时，合并结果的
+`mitm.h2` 开启，对客户端提供 HTTP/2；
+任一模块写 `h2 = true` 时结果相同。
+值为其他内容或省略本键时，配置 `mitm.h2`
+保持不变。`h2` 与 `hostname` 相互独立：
+本键不增删要求解密的主机。
+
+## <span class="concord-new-title">skip-server-cert-verify</span> {#skip-server-cert-verify}
+
+```text
+[MITM]
+hostname = %APPEND% *.example.com, -ads.example.com
+skip-server-cert-verify = true
+```
+
+值为 `true`（不区分大小写）时，本模块
+[`hostname`](#hostname) 中排除条目与 `*` 条目
+之外的条目命中的主机，其上游服务器证书不校验；
+这些主机进入配置 `mitm.skip-server-cert-verify-hostname`，
+跟在配置对应列表之后。值为其他内容或省略本键时，
+不新增免校验主机，配置对应列表保持不变。
+本键的范围只及本模块 `hostname` 的条目，
+不改变配置 `mitm.skip-server-cert-verify` 本身。
+
+## <span class="concord-new-title">client-source-address</span> {#client-source-address}
+
+```text
+[MITM]
+client-source-address = 192.168.1.0/24, -192.168.1.10
+```
+
+地址/CIDR 列表，每一项为地址或 CIDR，
+`-` 前缀表示排除。条目跟在配置
+`mitm.client-source-address` 之后，值首的
+`%INSERT%`、`%APPEND%` 不改变位置，
+同键多行的条目按行序累积。最终列表非空时，
+只为这些来源的客户端解密。省略本键时配置
+`mitm.client-source-address` 保持不变。

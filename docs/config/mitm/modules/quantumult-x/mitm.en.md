@@ -1,40 +1,151 @@
 # <span class="concord-new-title">MITM keys</span> <span class="concord-new-badge">✦ New in Concord</span> {#mitm-keys}
 
-Key names are case-insensitive. The bare-line MITM keys are below;
-`hostname` also takes effect inside the `[mitm]` section:
+Key names are case-insensitive, in `key = value` form. `hostname`,
+`skip_validating_cert`, and `skip_src_ip` sit as bare lines or in
+the `[mitm]` section; the other keys sit in the `[mitm]` section.
+A key that is omitted leaves the corresponding profile setting
+unchanged.
 
-| Key | Values | Default |
-|---|---|---|
-| `hostname` | Comma-separated host list | Empty |
-| `skip_validating_cert` | `true` / other | Verify |
-| `skip_src_ip` | Comma-separated IP list | Empty |
+| Key | Position | Values | Default |
+|---|---|---|---|
+| `hostname` | Bare line, `[mitm]` | Comma-separated host list | Empty |
+| `skip_validating_cert` | Bare line, `[mitm]` | `true` / other | Verify |
+| `skip_src_ip` | Bare line, `[mitm]` | Comma-separated IP list | Empty |
+| `hostname-disabled` | `[mitm]` | Comma-separated host list | Empty |
+| `h2` | `[mitm]` | `true` / other | Off |
+| `skip-server-cert-verify` | `[mitm]` | `true` / other | Verify |
+| `client-source-address` | `[mitm]` | Comma-separated source list | Empty (all) |
+
+## <span class="concord-new-title">`hostname`</span> {#hostname}
 
 ```text
-hostname = *.example.com, api.example.org
-skip_validating_cert = true
-skip_src_ip = 192.168.1.10
+hostname = *.example.com, api.example.org, -ads.example.com
 ```
 
-- `hostname` lists the hosts to decrypt.
-- With `skip_validating_cert = true`, only hosts matched by this
-  snippet's `hostname` are exempt from verification, and `*` entries
-  do not count; any other value keeps verification on.
-- Clients from the sources listed in `skip_src_ip` are not
-  decrypted.
+- Values: a comma-separated host list. Entry syntax is as in the
+  profile's [`hostname`](../../index.md#hostname): `*` and `?`
+  wildcards, a `-` prefix to exclude, a `:port` suffix to limit
+  the entry to that port.
+- Default: empty; the snippet adds no hosts to decrypt.
 
-The keys below sit inside the `[mitm]` section:
+The entries land in `mitm.hostname` and merge with the profile's
+own entries; HTTPS hosts written here are decrypted. A mark at
+the start of the value decides where the entries sit in the
+merged list: `%INSERT%` entries sit after the profile's
+`hostname` and before other modules' appended lines; `%APPEND%`
+or unmarked entries sit after the profile's `hostname` and all
+`%INSERT%` lines. Entries from several `hostname` lines
+accumulate in line order. This key's entries are also the host
+range that `skip_validating_cert` and
+`skip-server-cert-verify` exempt from verification.
 
-| Key | Values | Default |
-|---|---|---|
-| `hostname-disabled` | Comma-separated host list | Empty |
-| `h2` | `true` / other | Off |
-| `skip-server-cert-verify` | `true` / other | Verify |
-| `client-source-address` | Comma-separated source list | Empty (all) |
+## <span class="concord-new-title">`skip_validating_cert`</span> {#skip-validating-cert}
 
-- The merged `hostname` does not contain the entries in
-  `hostname-disabled`.
-- With `h2 = true`, HTTP/2 is offered to clients.
-- `skip-server-cert-verify` has the same effect as
-  `skip_validating_cert`.
-- `client-source-address` decrypts only for clients from these
-  sources; a `-` prefix excludes.
+```text
+skip_validating_cert = true
+```
+
+- Values: `true` (case-insensitive) exempts from verification;
+  any other value does not.
+- Default: verification stays on; upstream server certificates
+  are verified as the profile's settings say.
+
+With `true`, the hosts matched by this snippet's `hostname`
+entries other than exclusion entries and all-`*` entries land in
+`mitm.skip-server-cert-verify-hostname`, and those hosts'
+upstream server certificates are not verified; a `*` entry by
+itself produces no exempt hosts. This is the same switch as
+`skip-server-cert-verify`: `true` in either key exempts, and
+another value in the other key does not cancel it.
+
+## <span class="concord-new-title">`skip_src_ip`</span> {#skip-src-ip}
+
+```text
+skip_src_ip = 192.168.1.10, 192.168.1.11
+```
+
+- Values: a comma-separated IP list; empty entries do not count.
+- Default: empty; no source is excluded by this key.
+
+Each listed address lands in `mitm.client-source-address` as a
+`-` exclusion entry, merged with the `client-source-address`
+key's entries in line order. Clients from a listed address are
+not decrypted; other sources are judged as under
+`client-source-address`.
+
+## <span class="concord-new-title">`hostname-disabled`</span> {#hostname-disabled}
+
+```text
+[mitm]
+hostname-disabled = ads.example.com
+```
+
+- Values: a comma-separated host list; entry syntax as in
+  `hostname`.
+- Default: empty; no entry is disabled.
+
+The entries land in `mitm.hostname-disabled`, after the
+profile's corresponding list; a leading `%APPEND%` or `%INSERT%`
+mark does not change their position. In the merged `hostname`,
+an entry identical to one here — including the `-` exclusion
+mark and the port — no longer takes effect; a `hostname` entry
+that is only covered by an entry here but written differently
+still takes effect. Entries from several lines of this key
+accumulate in line order.
+
+## <span class="concord-new-title">`h2`</span> {#h2}
+
+```text
+[mitm]
+h2 = true
+```
+
+- Values: `true` (case-insensitive) turns it on; any other value
+  does not.
+- Default: the snippet does not turn it on; `mitm.h2` keeps the
+  profile's setting.
+
+With `true` it lands in `mitm.h2`, and HTTP/2 is offered to
+clients; HTTP/2 is always offered to servers. This key only
+decides whether the snippet turns it on; it does not turn off an
+`h2` the profile already has on.
+
+## <span class="concord-new-title">`skip-server-cert-verify`</span> {#skip-server-cert-verify}
+
+```text
+[mitm]
+skip-server-cert-verify = true
+```
+
+- Values: `true` (case-insensitive) exempts from verification;
+  any other value does not.
+- Default: verification stays on; upstream server certificates
+  are verified as the profile's settings say.
+
+The same effect and the same switch as `skip_validating_cert`:
+with `true`, the hosts matched by this snippet's `hostname`
+entries other than exclusion entries and all-`*` entries land in
+`mitm.skip-server-cert-verify-hostname`, and those hosts'
+upstream server certificates are not verified. `true` in either
+of the two keys exempts; another value in the other does not
+cancel it.
+
+## <span class="concord-new-title">`client-source-address`</span> {#client-source-address}
+
+```text
+[mitm]
+client-source-address = 192.168.1.0/24, -192.168.1.10
+```
+
+- Values: a comma-separated list of source addresses or CIDRs;
+  a `-` prefix excludes.
+- Default: empty; clients from all sources can be decrypted.
+
+The entries land in `mitm.client-source-address`, after the
+profile's corresponding list; a leading `%APPEND%` or `%INSERT%`
+mark does not change their position, and an empty-value line adds
+no entries. When the list is non-empty, only clients from a
+matched source are decrypted, and sources matched by a `-` entry
+are not. The addresses in `skip_src_ip` join the same list as
+exclusion entries, merged in the order of the lines in the
+snippet.

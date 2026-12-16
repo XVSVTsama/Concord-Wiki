@@ -1,8 +1,9 @@
-# <span class="concord-new-title">`[General]`</span> <span class="concord-new-badge">✦ New in Concord</span> {#general}
+# <span class="concord-new-title">General settings (`[General]`)</span> <span class="concord-new-badge">✦ New in Concord</span> {#general}
 
-This section contains network setting keys such as DNS servers, proxy
-bypass, and TUN routes. Omitting a key leaves the corresponding
-configuration list unchanged.
+This section contains network setting keys such as DNS
+servers, proxy bypass, and TUN routes. Omitting a key leaves
+the corresponding configuration list unchanged. Key names are
+case-insensitive, and values are comma-separated lists.
 
 ```text
 [General]
@@ -10,8 +11,6 @@ always-real-ip = %APPEND% *.example.com
 skip-proxy = %INSERT% localhost, *.local
 dns-server = 223.5.5.5, system
 ```
-
-The keys are as follows; values are comma-separated lists:
 
 | Key (value type) | Notes |
 |---|---|
@@ -23,8 +22,10 @@ The keys are as follows; values are comma-separated lists:
 | `tun-included-routes` (CIDR list) | Routes put into the TUN |
 | `always-real-ip` (domain list) | Fake-ip filter list; matched domains return real IPs |
 
-The marker at the start of the value and the position of the module list
-relative to the corresponding configuration list:
+Except for `force-http-engine-hosts` and
+`tun-included-routes`, the marker at the start of the value
+decides where the module list sits in the corresponding
+configuration list:
 
 | Marker | Position |
 |---|---|
@@ -32,17 +33,14 @@ relative to the corresponding configuration list:
 | `%APPEND%` | After the corresponding configuration list |
 | No marker | Replaces the corresponding configuration list |
 
-`force-http-engine-hosts` and `tun-included-routes` entries always
-follow the corresponding configuration list, regardless of marker.
-For other keys written on multiple lines, a later `%INSERT%` line's
-entries go before earlier entries, and with a later unmarked line
-the final list is that line's entries.
+For a key written on multiple lines, a later `%INSERT%`
+line's entries go before earlier entries and a later
+`%APPEND%` line's entries go after them; with a later
+unmarked line, the final list is that line's entries and
+earlier entries no longer appear.
 
-Host syntax in `force-http-engine-hosts` is as in `[MITM]`'s `hostname`.
-`tun-excluded-routes` and `tun-included-routes` are written as CIDRs
-or single IPs.
-
-Each entry of `dns-server` and `encrypted-dns-server` has these forms:
+Each entry of `dns-server` and `encrypted-dns-server` has
+the same forms:
 
 | Form | Notes |
 |---|---|
@@ -51,10 +49,118 @@ Each entry of `dns-server` and `encrypted-dns-server` has these forms:
 | `system`, `syslib` | System DNS |
 | `udp://…`, `tcp://…`, `tls://…`, `https://…`, `http://…`, `quic://…`, `system://…`, `dhcp://…`, `rcode://…` | A URL with that scheme |
 
-Where the two keys land:
+## <span class="concord-new-title">force-http-engine-hosts</span> {#force-http-engine-hosts}
 
-- when both are given, the final `dns.nameserver` holds the
-  `encrypted-dns-server` servers, and the `dns-server` entries in
-  `dns.default-nameserver` are plaintext IPs and `system`;
-- when only one is given, the final `dns.nameserver` holds that
-  key's servers.
+```text
+[General]
+force-http-engine-hosts = *.example.com, -ads.example.com
+```
+
+A host list with the host syntax of the configuration's
+`hostname` ([MITM](../../index.md#hostname-语法)), including
+`*` and `?` wildcards, `-` exclusions, and `:port` suffixes.
+Matched plaintext HTTP goes through the HTTP engine and TLS
+is not decrypted; this list is independent of `[MITM]`'s
+`hostname`. Omitting the key means no host goes through the
+HTTP engine on its account. A leading `%INSERT%` or
+`%APPEND%` does not change the position; entries accumulate
+in line order, and entries from multiple lines are all kept.
+
+## <span class="concord-new-title">dns-server</span> {#dns-server}
+
+```text
+[General]
+dns-server = 223.5.5.5, system
+```
+
+A DNS server list; each entry has the forms in the table at
+the head of this page. Given on its own, the entries land in
+the configuration's `dns.nameserver` by their marker:
+`%INSERT%` before the configuration list, `%APPEND%` after
+it, and no marker replacing it. Omitting the key leaves both
+`dns.nameserver` and `dns.default-nameserver` unchanged.
+
+Given together with `encrypted-dns-server`, the final
+`dns.nameserver` holds the `encrypted-dns-server` servers,
+and this key's plaintext IP and `system` entries land in
+`dns.default-nameserver`, their marker deciding the position
+relative to the configuration's `dns.default-nameserver`;
+entries in URL form do not enter that list.
+
+## <span class="concord-new-title">encrypted-dns-server</span> {#encrypted-dns-server}
+
+```text
+[General]
+encrypted-dns-server = https://dns.example.com/dns-query
+```
+
+A DNS server list; each entry has the same forms as
+[`dns-server`](#dns-server). The entries land in the
+configuration's `dns.nameserver` by their marker: `%INSERT%`
+before the configuration list, `%APPEND%` after it, and no
+marker replacing it. Omitting the key leaves
+`dns.nameserver` unchanged. Given together with
+`dns-server`, `dns.nameserver` holds this key's servers and
+the plaintext IP and `system` entries of `dns-server` land
+in `dns.default-nameserver`.
+
+## <span class="concord-new-title">skip-proxy</span> {#skip-proxy}
+
+```text
+[General]
+skip-proxy = %INSERT% localhost, *.local
+```
+
+A domain list: entries of the proxy bypass list. The entries
+go before or after the configuration's proxy bypass list by
+their marker, and with no marker they replace that list.
+Omitting the key leaves the configuration's proxy bypass list
+unchanged. This key and `always-real-ip` are independent
+lists: this one decides which domains bypass the proxy,
+`always-real-ip` which domains return real IPs.
+
+## <span class="concord-new-title">tun-excluded-routes</span> {#tun-excluded-routes}
+
+```text
+[General]
+tun-excluded-routes = %APPEND% 192.168.0.0/16, 10.0.0.1
+```
+
+A CIDR list; each entry is a CIDR or a single IP, a single
+IP counting as that address's host route. The entries land
+in the configuration's `tun.route-exclude-address`, before
+or after the configuration list by their marker, and with no
+marker they replace it. Omitting the key leaves
+`tun.route-exclude-address` unchanged. Given together with
+`tun-included-routes`, the two keys' entries enter their own
+configuration lists.
+
+## <span class="concord-new-title">tun-included-routes</span> {#tun-included-routes}
+
+```text
+[General]
+tun-included-routes = 192.168.1.100/32
+```
+
+A CIDR list; each entry is a CIDR or a single IP, a single
+IP counting as that address's host route. The entries follow
+the configuration's `tun.route-address`; a leading
+`%INSERT%` or `%APPEND%` does not change the position, and
+entries from multiple lines accumulate in line order.
+Omitting the key leaves `tun.route-address` unchanged.
+
+## <span class="concord-new-title">always-real-ip</span> {#always-real-ip}
+
+```text
+[General]
+always-real-ip = %APPEND% *.example.com
+```
+
+A domain list whose entries land in the configuration's
+`dns.fake-ip-filter`: matched domains return real IPs. The
+entries go before or after the configuration's
+`dns.fake-ip-filter` by their marker, and with no marker
+they replace it. Omitting the key leaves
+`dns.fake-ip-filter` unchanged. This key decides only the
+fake-ip filter; it does not change the servers in
+`dns.nameserver`.

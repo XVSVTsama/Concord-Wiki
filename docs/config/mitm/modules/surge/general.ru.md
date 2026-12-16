@@ -1,8 +1,10 @@
-# <span class="concord-new-title">`[General]`</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#general}
+# <span class="concord-new-title">Общие настройки (`[General]`)</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#general}
 
-Этот раздел содержит ключи сетевых настроек, такие как DNS-серверы,
-обход прокси и маршруты TUN. Пропуск ключа оставляет соответствующий
-список конфигурации неизменным.
+Этот раздел содержит ключи сетевых настроек, такие как
+DNS-серверы, обход прокси и маршруты TUN. Пропуск ключа
+оставляет соответствующий список конфигурации неизменным.
+Имена ключей не зависят от регистра, значения — списки через
+запятую.
 
 ```text
 [General]
@@ -10,8 +12,6 @@ always-real-ip = %APPEND% *.example.com
 skip-proxy = %INSERT% localhost, *.local
 dns-server = 223.5.5.5, system
 ```
-
-Ключи следующие; значения — списки через запятую:
 
 | Ключ (тип значения) | Примечание |
 |---|---|
@@ -23,8 +23,9 @@ dns-server = 223.5.5.5, system
 | `tun-included-routes` (список CIDR) | Маршруты в TUN |
 | `always-real-ip` (список доменов) | Список фильтра fake-ip; совпадающие домены возвращают настоящие IP |
 
-Маркер в начале значения и позиция списка модуля относительно
-соответствующего списка конфигурации:
+Кроме `force-http-engine-hosts` и `tun-included-routes`,
+маркер в начале значения определяет позицию списка модуля в
+соответствующем списке конфигурации:
 
 | Маркер | Позиция |
 |---|---|
@@ -32,17 +33,14 @@ dns-server = 223.5.5.5, system
 | `%APPEND%` | После соответствующего списка конфигурации |
 | Без маркера | Заменяет соответствующий список конфигурации |
 
-Записи `force-http-engine-hosts` и `tun-included-routes` всегда
-встают после соответствующего списка конфигурации, независимо от
-маркера. Для остальных ключей в нескольких строках записи поздней
-строки `%INSERT%` встают перед ранними записями, а при поздней строке
-без маркера итоговый список — записи этой строки.
+Для ключа в нескольких строках записи поздней строки
+`%INSERT%` встают перед ранними записями, а записи поздней
+строки `%APPEND%` — после них; при поздней строке без
+маркера итоговый список — записи этой строки, а ранние записи
+больше не появляются.
 
-Синтаксис хостов в `force-http-engine-hosts` — как у `hostname` в
-`[MITM]`. `tun-excluded-routes` и `tun-included-routes` записываются
-как CIDR или отдельные IP.
-
-Каждая запись `dns-server` и `encrypted-dns-server` имеет такие формы:
+Каждая запись `dns-server` и `encrypted-dns-server` имеет
+одинаковые формы:
 
 | Форма | Примечание |
 |---|---|
@@ -51,10 +49,117 @@ dns-server = 223.5.5.5, system
 | `system`, `syslib` | Системный DNS |
 | `udp://…`, `tcp://…`, `tls://…`, `https://…`, `http://…`, `quic://…`, `system://…`, `dhcp://…`, `rcode://…` | URL с этой схемой |
 
-Куда встают два ключа:
+## <span class="concord-new-title">force-http-engine-hosts</span> {#force-http-engine-hosts}
 
-- когда даны оба, итоговый `dns.nameserver` содержит серверы
-  `encrypted-dns-server`, а записи `dns-server` в
-  `dns.default-nameserver` — открытые IP и `system`;
-- когда дан только один, итоговый `dns.nameserver` содержит серверы
-  этого ключа.
+```text
+[General]
+force-http-engine-hosts = *.example.com, -ads.example.com
+```
+
+Список хостов с синтаксисом хостов `hostname` конфигурации
+([MITM](../../index.md#hostname-语法)), включая подстановочные
+знаки `*` и `?`, исключения с `-` и суффиксы `:порт`.
+Совпадающий открытый HTTP идёт через HTTP-движок, TLS не
+расшифровывается; этот список независим от `hostname` в
+`[MITM]`. Пропуск ключа означает, что ни один хост не идёт
+через HTTP-движок по его основанию. Начальные `%INSERT%` и
+`%APPEND%` не меняют позицию; записи накапливаются по порядку
+строк, и записи из нескольких строк сохраняются все.
+
+## <span class="concord-new-title">dns-server</span> {#dns-server}
+
+```text
+[General]
+dns-server = 223.5.5.5, system
+```
+
+Список DNS-серверов; каждая запись имеет формы из таблицы в
+начале страницы. Сам по себе ключ вносит записи в
+`dns.nameserver` конфигурации по их маркеру: `%INSERT%` —
+перед списком конфигурации, `%APPEND%` — после него, без
+маркера — заменяя его. Пропуск ключа оставляет и
+`dns.nameserver`, и `dns.default-nameserver` неизменными.
+
+Вместе с `encrypted-dns-server` итоговый `dns.nameserver`
+содержит серверы `encrypted-dns-server`, а записи этого ключа
+в виде открытых IP и `system` попадают в
+`dns.default-nameserver`, причём их маркер определяет позицию
+относительно `dns.default-nameserver` конфигурации; записи в
+форме URL в этот список не входят.
+
+## <span class="concord-new-title">encrypted-dns-server</span> {#encrypted-dns-server}
+
+```text
+[General]
+encrypted-dns-server = https://dns.example.com/dns-query
+```
+
+Список DNS-серверов; каждая запись имеет те же формы, что и
+[`dns-server`](#dns-server). Записи попадают в
+`dns.nameserver` конфигурации по их маркеру: `%INSERT%` —
+перед списком конфигурации, `%APPEND%` — после него, без
+маркера — заменяя его. Пропуск ключа оставляет
+`dns.nameserver` неизменным. Вместе с `dns-server`
+`dns.nameserver` содержит серверы этого ключа, а записи
+`dns-server` в виде открытых IP и `system` попадают в
+`dns.default-nameserver`.
+
+## <span class="concord-new-title">skip-proxy</span> {#skip-proxy}
+
+```text
+[General]
+skip-proxy = %INSERT% localhost, *.local
+```
+
+Список доменов: записи списка обхода прокси. Записи встают
+перед списком обхода прокси конфигурации или после него по их
+маркеру, а без маркера заменяют этот список. Пропуск ключа
+оставляет список обхода прокси конфигурации неизменным. Этот
+ключ и `always-real-ip` — независимые списки: этот определяет,
+какие домены обходят прокси, `always-real-ip` — какие домены
+возвращают настоящие IP.
+
+## <span class="concord-new-title">tun-excluded-routes</span> {#tun-excluded-routes}
+
+```text
+[General]
+tun-excluded-routes = %APPEND% 192.168.0.0/16, 10.0.0.1
+```
+
+Список CIDR; каждая запись — CIDR или отдельный IP, отдельный
+IP считается хостовым маршрутом этого адреса. Записи попадают
+в `tun.route-exclude-address` конфигурации, перед списком
+конфигурации или после него по их маркеру, а без маркера
+заменяют его. Пропуск ключа оставляет
+`tun.route-exclude-address` неизменным. Вместе с
+`tun-included-routes` записи двух ключей входят в свои списки
+конфигурации.
+
+## <span class="concord-new-title">tun-included-routes</span> {#tun-included-routes}
+
+```text
+[General]
+tun-included-routes = 192.168.1.100/32
+```
+
+Список CIDR; каждая запись — CIDR или отдельный IP, отдельный
+IP считается хостовым маршрутом этого адреса. Записи следуют
+за `tun.route-address` конфигурации; начальные `%INSERT%` и
+`%APPEND%` не меняют позицию, а записи из нескольких строк
+накапливаются по порядку строк. Пропуск ключа оставляет
+`tun.route-address` неизменным.
+
+## <span class="concord-new-title">always-real-ip</span> {#always-real-ip}
+
+```text
+[General]
+always-real-ip = %APPEND% *.example.com
+```
+
+Список доменов, записи которого попадают в
+`dns.fake-ip-filter` конфигурации: совпадающие домены
+возвращают настоящие IP. Записи встают перед
+`dns.fake-ip-filter` конфигурации или после него по их
+маркеру, а без маркера заменяют его. Пропуск ключа оставляет
+`dns.fake-ip-filter` неизменным. Этот ключ определяет только
+фильтр fake-ip; он не меняет серверы в `dns.nameserver`.
