@@ -14,64 +14,28 @@ network-changed then script("<路径>"[, <参数>]) [with <选项…>]
 
 ```text
 request if ${url} ~= /^https:\/\/api\.example\.com\// then script("clean.js")
-```
-
-#### <span class="concord-new-title">条件对象</span>
-
-```text
-request if ${url} ~= /^https:\/\/api\.example\.com\// then script("clean.js")
-```
-
-条件对象是 URL、请求方法、 请求头与参数。
-
-#### <span class="concord-new-title">requires_body / binary_body_mode</span>
-
-```text
 request if ${url} ~= /api/ then script("clean.js") with requires_body=true, binary_body_mode=true
 ```
+
+条件对象是 URL、请求方法、请求头与参数。
 
 ### <span class="concord-new-title">response</span> {#response}
 
 ```text
 response if ${url} ~= /^https:\/\/api\.example\.com\// && ${response.status} == 200 then script("clean.js")
-```
-
-#### <span class="concord-new-title">条件对象</span>
-
-```text
-response if ${url} ~= /^https:\/\/api\.example\.com\// && ${response.status} == 200 then script("clean.js")
-```
-
-条件对象除 URL、请求方法、 请求头与参数外，还有响应状态与响应头。条件中
-含 URL 测试。
-
-#### <span class="concord-new-title">requires_body / binary_body_mode</span>
-
-```text
 response if ${url} ~= /api/ then script("clean.js") with requires_body=true, binary_body_mode=true
 ```
+
+条件对象除 URL、请求方法、请求头与参数外，还有响应状态与响应头；条件中含 URL 测试。
 
 ### <span class="concord-new-title">cron</span> {#cron}
 
 ```text
 cron "0 9 * * *" then script("daily.js")
-```
-
-按 cron 表达式定时运行脚本。
-
-#### <span class="concord-new-title">${schedule}</span>
-
-```text
 cron ${schedule} then script("daily.js")
 ```
 
-#### <span class="concord-new-title">任务脚本</span>
-
-```text
-cron "0 9 * * *" then script("daily.js")
-```
-
-这类脚本是任务脚本，`timeout` 缺省为 300 秒。
+按 cron 表达式定时运行脚本。
 
 ### <span class="concord-new-title">generic</span> {#generic}
 
@@ -79,7 +43,7 @@ cron "0 9 * * *" then script("daily.js")
 generic then script("tool.js")
 ```
 
-由界面手动运行，不按条件或时间自动运行。这类脚本是任务脚本，`timeout` 缺省为 300 秒。
+由界面手动运行，不按条件或时间自动运行。
 
 ### <span class="concord-new-title">network-changed</span> {#network-changed}
 
@@ -87,8 +51,7 @@ generic then script("tool.js")
 network-changed then script("on-network.js")
 ```
 
-`network-changed` 在网络变化时运行脚本。这类脚本是
-任务脚本，`timeout` 缺省为 300 秒。
+`network-changed` 在网络变化时运行脚本。
 
 ### <span class="concord-new-title">script</span> {#script}
 
@@ -109,43 +72,19 @@ cron "0 9 * * *" then script("daily.js")
 ```text
 cron "0 9 * * *" then script("daily.js", {${host}, ${enabled}})
 generic then script("tool.js", "arg")
-```
-
-已声明参数按名对应、类型保留。无值的参数为 `null`。
-
-#### <span class="concord-new-title">缺省</span>
-
-```text
 cron "0 9 * * *" then script("daily.js")
 ```
 
-省略参数时脚本没有参数。
+已声明参数按名对应、类型保留，无值的参数为 `null`；省略参数时脚本没有参数。
 
 ### <span class="concord-new-title">enable</span> {#enable}
-
-```text
-cron "0 9 * * *" then script("daily.js") with enable=${enabled}
-```
-
-`enable` 取 `true`/`false` 或开关参数 `${名}`，
-缺省 `true`。为假时该行不启用，脚本不进入脚本列表。
-
-#### <span class="concord-new-title">开关参数无值</span>
-
-```text
-cron "0 9 * * *" then script("daily.js") with enable=${enabled}
-```
-
-开关参数无值时按 `true`。
-
-#### <span class="concord-new-title">位置</span>
 
 ```text
 cron "0 9 * * *" then script("daily.js") with enable=${enabled}, tag="Daily"
 cron "0 9 * * *" then script("daily.js") with tag="Daily", enable=${enabled}
 ```
 
-与其余选项的先后不限。
+`enable` 取 `true`/`false` 或开关参数 `${名}`，缺省 `true`，为假时该行不启用、脚本不进入脚本列表；开关参数无值时按 `true`，与其余选项的先后不限。
 
 ### <span class="concord-new-title">debug</span> {#debug}
 
@@ -153,8 +92,7 @@ cron "0 9 * * *" then script("daily.js") with tag="Daily", enable=${enabled}
 generic then script("tool.js") with debug=true
 ```
 
-`debug` 取 `true`/`false` 或开关参数 `${名}`，
-缺省 `false`。开关参数无值时按 `false`。
+`debug` 取 `true`/`false` 或开关参数 `${名}`，缺省 `false`，开关参数无值时按 `false`。
 
 ### <span class="concord-new-title">tag</span> {#tag}
 
@@ -162,7 +100,7 @@ generic then script("tool.js") with debug=true
 cron "0 9 * * *" then script("daily.js") with tag="Daily"
 ```
 
-`tag` 是脚本名称，内容按字面值使用。省略时名称是脚本路径的文件名部分。
+`tag` 是脚本名称，内容按字面值使用，省略时名称是脚本路径的文件名部分。
 
 ### <span class="concord-new-title">img_url</span> {#img-url}
 
@@ -176,32 +114,10 @@ generic then script("tool.js") with img_url="icon.png"
 
 ```text
 request if ${url} ~= /api/ then script("clean.js") with timeout=10
-```
-
-`timeout` 是超时秒数，取正数，或数字参数、数字字符串参数
-`${名}`。
-
-#### <span class="concord-new-title">缺省</span>
-
-```text
-request if ${url} ~= /api/ then script("clean.js") with timeout=20
-response if ${url} ~= /api/ then script("clean.js") with timeout=20
 cron "0 9 * * *" then script("daily.js") with timeout=300
-generic then script("tool.js") with timeout=300
-network-changed then script("on-network.js") with timeout=300
 ```
 
-缺省按触发分：HTTP 脚本（`request`、 `response`）2
-0 秒，任务脚本（`cron`、`generic`、
-`network-changed`）300 秒。
-
-#### <span class="concord-new-title">参数无值</span>
-
-```text
-request if ${url} ~= /api/ then script("clean.js") with timeout=10
-```
-
-参数无值时保留缺省。
+`timeout` 是超时秒数，取正数，或数字参数、数字字符串参数 `${名}`；缺省按触发分，HTTP 脚本（`request`、`response`）20 秒，任务脚本（`cron`、`generic`、`network-changed`）300 秒，参数无值时保留缺省。
 
 ### <span class="concord-new-title">requires_body</span> {#requires-body}
 
@@ -209,9 +125,7 @@ request if ${url} ~= /api/ then script("clean.js") with timeout=10
 response if ${url} ~= /api/ then script("clean.js") with requires_body=true
 ```
 
-`requires_body` 取 `true`/`false`，缺省 `false`，
-用于 HTTP 脚本。`true` 表示脚本需要正文，正文随
-请求或响应一同交给脚本。
+`requires_body` 取 `true`/`false`，缺省 `false`，用于 HTTP 脚本；`true` 表示脚本需要正文，正文随请求或响应一同交给脚本。
 
 ### <span class="concord-new-title">binary_body_mode</span> {#binary-body-mode}
 
@@ -219,20 +133,17 @@ response if ${url} ~= /api/ then script("clean.js") with requires_body=true
 response if ${url} ~= /api/ then script("clean.js") with requires_body=true, binary_body_mode=true
 ```
 
-`binary_body_mode` 取
-`true`/`false`，缺省 `false`，
-用于 HTTP 脚本。`true` 表示正文按二进制传递；
-与 `requires_body` 同写时，正文以二进制形式交给脚本。
+`binary_body_mode` 取 `true`/`false`，缺省 `false`，用于 HTTP 脚本；`true` 表示正文按二进制传递，与 `requires_body` 同写时正文以二进制形式交给脚本。
 
-#### <span class="concord-new-title">旧式脚本行</span>
+### <span class="concord-new-title">旧式脚本行</span>
 
 旧式脚本行同[脚本](../../script.md)的 Loon 旧式行。
 
-#### <span class="concord-new-title">argument=[{host},{enabled}] / argument={host,enabled}</span>
+### <span class="concord-new-title">argument=[{host},{enabled}] / argument={host,enabled}</span>
 
 ```text
 argument=[{host},{enabled}]
 argument={host,enabled}
 ```
 
-参数按名对应、类型保留。无值的参数为 `null`。
+参数按名对应、类型保留，无值的参数为 `null`。

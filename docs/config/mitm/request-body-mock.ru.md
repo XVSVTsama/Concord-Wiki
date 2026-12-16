@@ -23,11 +23,7 @@ description: "Строка перезаписи request-body-mock MITM в Concor
 
 ### <span class="concord-new-field">Заголовки, которых больше нет</span> {#request-body-mock-removed-headers}
 
-- `Content-Encoding`
-- `Transfer-Encoding`
-- `Trailer`
-
-Заголовков выше больше нет. Длина соответствует новому телу.
+`Content-Encoding`, `Transfer-Encoding`, `Trailer`. Заголовков выше больше нет. Длина соответствует новому телу.
 
 ## <span class="concord-new-field">Последующие этапы</span> {#request-body-mock-later-stages}
 

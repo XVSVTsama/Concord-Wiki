@@ -8,19 +8,7 @@
 192.168.1.10 = drop
 ```
 
-前缀长度可省，单个地址按主机路由计。
-
-### <span class="concord-new-title">位置</span>
-
-行排在配置自身规则之前，与 `[Rule]` 行同属模块规则。
-
-### <span class="concord-new-title">动作的大小写</span>
-
-动作不区分大小写。
-
-### <span class="concord-new-title">省略</span>
-
-省略本段时没有这类规则。
+前缀长度可省、单个地址按主机路由计，动作不区分大小写；行排在配置自身规则之前，与 `[Rule]` 行同属模块规则，省略本段时没有这类规则。
 
 ## <span class="concord-new-title">reject</span> {#ip-rewrite-reject}
 

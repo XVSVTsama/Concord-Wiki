@@ -29,10 +29,6 @@ http-request ^https://api\.example\.com/login "password":"[^"]*" "password":""
 
 ### <span class="concord-new-field">Pairs</span> {#body-regex-pairs}
 
-```text
-http-response ^https://api\.example\.com/ "vip":false "vip":true "level":0 "level":9
-```
-
 Body patterns and replacements come in pairs, and there may be several pairs. Pairs run in order, and a later pair sees the result of the earlier one.
 
 ### <span class="concord-new-field">^ and $</span> {#body-regex-line-anchors}

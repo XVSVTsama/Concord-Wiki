@@ -1,9 +1,5 @@
 # <span class="concord-new-title">Map Local</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#map-local-page}
 
-Строки каждого раздела следуют за собственными строками конфигурации в соответствующем списке, в порядке модулей, затем в порядке строк.
-
-Пропуск раздела оставляет соответствующий список конфигурации неизменным.
-
 ## <span class="concord-new-title">`[Map Local]`</span> {#map-local}
 
 ```text
@@ -13,31 +9,4 @@
 ^https://cdn\.example\.com/lib\.js data=https://cdn.test/lib.js
 ```
 
-- `data-type`
-- `data`
-- `status-code`
-- `header`
-
-### <span class="concord-new-title">Параметры пропущены</span>
-
-Пропущенный `data-type` — `file`.
-
-Пропущенный `status-code` — 200.
-
-### <span class="concord-new-title">Позиция и выполнение</span>
-
-Строки входят в `mitm.map-local` конфигурации после её собственных строк.
-
-Выполняется только первая совпавшая строка; запрос не идёт выше.
-
-### <span class="concord-new-title">Источник файловых данных</span>
-
-```text
-[Map Local]
-^https://cdn\.example\.com/lib\.js data=https://cdn.test/lib.js
-^https://cdn\.example\.com/app\.js data=app.js
-```
-
-Когда данные — файл, `data`, записанный как URL, берёт содержимое из этого URL, загружаемое в фоне.
-
-`data`, записанный как относительный путь, берёт соответствующий файл в `attachments`.
+Параметры: `data-type`, `data`, `status-code`, `header`; пропущенный `data-type` означает `file`, пропущенный `status-code` — 200, а для файловых данных `data` в виде URL берёт содержимое по этому URL с фоновой загрузкой, `data` в виде относительного пути — соответствующий файл в `attachments`; строки попадают в `mitm.map-local` конфигурации после её собственных строк (модули по порядку модулей, строки по порядку строк, при пропуске раздела список не меняется), выполняется только первая совпавшая строка, запрос выше по цепочке не отправляется.

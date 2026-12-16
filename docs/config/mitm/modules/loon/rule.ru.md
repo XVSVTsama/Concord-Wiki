@@ -1,13 +1,6 @@
-# <span class="concord-new-title">Правила</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#rule-remote-rule}
+# <span class="concord-new-title">Правила</span> <span class="concord-new-badge">✦ Введено в Concord</span> {#rule-remote-rule}
 
-Базовая форма `[Rule]` — как в Surge, её строки находятся перед собственными правилами конфигурации.
-
-```text
-DOMAIN-SUFFIX,example.com
-DOMAIN-SUFFIX,example.com,no-resolve
-https://cdn.test/rules.txt,Proxy
-https://cdn.test/rules.txt
-```
+Базовая форма `[Rule]` — как в Surge, а строки находятся перед собственными правилами конфигурации.
 
 ### <span class="concord-new-title">DOMAIN-SUFFIX,example.com,no-resolve</span> {#payload-form}
 
@@ -16,16 +9,17 @@ DOMAIN-SUFFIX,example.com,no-resolve
 DOMAIN-SUFFIX,example.com
 ```
 
-В строке, где третий сегмент — параметр или пуст, политика — `DIRECT`.
+В третьем сегменте записан параметр или он оставлен пустым.
 
 ### <span class="concord-new-title">https://cdn.test/rules.txt,Proxy</span> {#url-form}
 
 ```text
 https://cdn.test/rules.txt,Proxy
 https://cdn.test/rules.txt
+https://cdn.test/rules.txt,Proxy,tag=Пример
 ```
 
-Ссылается на удалённый набор правил; политика по умолчанию — `DIRECT`.
+Ссылается на удалённый набор правил.
 
 ### <span class="concord-new-title">DIRECT</span> {#direct}
 
@@ -34,35 +28,14 @@ DOMAIN-SUFFIX,example.com
 https://cdn.test/rules.txt
 ```
 
-Без политики политика — `DIRECT`.
+При пропущенной политике политика — `DIRECT`.
 
 ### <span class="concord-new-title">update-interval</span> {#update-interval}
 
 ```text
 https://cdn.test/rules.txt,Proxy,update-interval=86400
-```
-
-`update-interval` — интервал обновления в секундах.
-
-#### <span class="concord-new-title">Отрицательное значение и пропуск</span>
-
-```text
 https://cdn.test/rules.txt,Proxy,update-interval=-1
-https://cdn.test/rules.txt,Proxy
-```
-
-Отрицательное значение означает отсутствие обновлений. Без него интервал
-обновления — значение хоста по умолчанию.
-
-#### <span class="concord-new-title">no-resolve</span>
-
-```text
 https://cdn.test/rules.txt,Proxy,no-resolve
 ```
 
-`no-resolve` в той же строке означает, что совпадение не запускает
-разрешение DNS.
-
-```text
-https://cdn.test/rules.txt,Proxy,tag=Пример
-```
+`update-interval` — интервал обновления в секундах; отрицательное значение означает отсутствие обновления, а при пропуске — значение хоста по умолчанию. `no-resolve` в той же строке означает, что совпадение не вызывает разрешение DNS.

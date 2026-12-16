@@ -1,8 +1,6 @@
-# <span class="concord-new-title">Rule sets</span> <span class="concord-new-badge">✦ New in Concord</span> {#rule-providers}
+# <span class="concord-new-title">Rule sets</span> <span class="concord-new-badge">✦ Introduced in Concord</span> {#rule-providers}
 
-`rule-providers` declares rule sets by name, for
-[`rules`](rules.md#rules) to reference. A rule set's contents are
-written inline or given by a URL:
+`rule-providers` declares rule sets by name for [`rules`](rules.md#rules) to reference, with contents written inline or given by URL:
 
 ```yaml
 rule-providers:
@@ -21,130 +19,31 @@ rule-providers:
 
 ## <span class="concord-new-field">behavior</span> {#behavior}
 
-Values: `domain`, `ipcidr`, `classical`; required.
-
 ```yaml
     behavior: domain
 ```
 
-`behavior` declares the shape of the rule set's contents, inside each rule-set declaration, and decides how each entry of [`payload`](#payload) and of the remote contents is read.
+Values: `domain`, `ipcidr`, `classical`, required; it declares the contents' form, deciding how each [`payload`](#payload) item and remote item is read, beside [`format`](#format), which governs the file format.
 
-### <span class="concord-new-title">Division with `format`</span> {#behavior-vs-format}
-
-```yaml
-    behavior: domain
-    format: mrs
-```
-
-It sits beside [`format`](#format): `behavior` is the content shape, `format` the file format.
-
-### <span class="concord-new-title">domain</span> {#behavior-domain}
-
-```yaml
-    behavior: domain
-    type: inline
-    payload:
-      - ads.example.com
-```
-
-### <span class="concord-new-title">ipcidr</span> {#behavior-ipcidr}
-
-```yaml
-    behavior: ipcidr
-    type: inline
-    payload:
-      - 203.0.113.0/24
-```
-
-### <span class="concord-new-title">classical</span> {#behavior-classical}
-
-```yaml
-    behavior: classical
-    type: inline
-    payload:
-      - DOMAIN,x.test
-```
-
-Each entry is one policy-less rule, written as a `rules` line without a policy.
-
-#### <span class="concord-new-title">Policy of the referencing line</span> {#behavior-classical-policy}
-
-```yaml
-rules:
-  - RULE-SET,extra,DIRECT
-```
-
-The outbound for a match is decided by the policy of the referencing `RULE-SET` line.
+Each `classical` item is a policy-less rule written like a `rules` line without its policy, the outbound on a match being decided by the referencing `RULE-SET` line's policy.
 
 ## <span class="concord-new-field">format</span> {#format}
 
-Values: `yaml`, `text`, `mrs`. Omitted: `yaml`.
-
 ```yaml
     format: mrs
 ```
 
-### <span class="concord-new-title">Remote and inline</span> {#format-remote-inline}
-
-```yaml
-    format: mrs
-    url: https://cdn.test/remote.mrs
-```
-
-It applies to the remote contents from `url` and the inline contents alike.
-
-### <span class="concord-new-title">yaml</span> {#format-yaml}
-
-```yaml
-    format: yaml
-```
-
-With `behavior: classical` the format is `yaml` or `text`.
-
-### <span class="concord-new-title">text</span> {#format-text}
-
-```yaml
-    format: text
-```
-
-With `behavior: classical` the format is `yaml` or `text`.
-
-### <span class="concord-new-title">mrs</span> {#format-mrs}
-
-```yaml
-    format: mrs
-```
+Values: `yaml`, `text`, `mrs`, omitted meaning `yaml`; it applies equally to remote contents from `url` and inline contents, and with `behavior: classical` the format is `yaml` or `text`.
 
 ## <span class="concord-new-field">type</span> {#type}
 
-Values: `inline`, `http`. Omitted: `http`.
-
 ```yaml
     type: inline
 ```
 
-### <span class="concord-new-title">inline</span> {#type-inline}
-
-```yaml
-    type: inline
-    payload:
-      - ads.example.com
-```
-
-The contents are written in the same entry's `payload`.
-
-### <span class="concord-new-title">http</span> {#type-http}
-
-```yaml
-    type: http
-    url: https://cdn.test/remote.mrs
-```
-
-The contents are given by the same entry's `url`; omitting `type` is the same as `http`.
+Values: `inline`, `http`, omitted meaning `http`; `inline` contents are written in the item's `payload`, `http` contents given by its `url`.
 
 ## <span class="concord-new-field">payload</span> {#payload}
-
-Type: list. Omitted: a `type: inline` rule set has no inline contents.
 
 ```yaml
     payload:
@@ -152,49 +51,20 @@ Type: list. Omitted: a `type: inline` rule set has no inline contents.
       - tracker.example.net
 ```
 
-`payload` is the rule set's contents with `type: inline`; the shape of each entry by `behavior` is in the sections under [`behavior`](#behavior).
+Type: list; the rule-set contents under `type: inline`, each item in the `behavior` form, omitted meaning the set has no inline contents.
 
 ## <span class="concord-new-field">url</span> {#url}
 
-Type: string. Omitted: a rule set with `type: http` or `type` omitted has no remote contents.
-
 ```yaml
     url: https://cdn.test/remote.mrs
 ```
 
-### <span class="concord-new-title">How contents are read</span> {#rule-provider-url-reading}
-
-```yaml
-    behavior: ipcidr
-    format: mrs
-    url: https://cdn.test/remote.mrs
-```
-
-The contents are read by `format` and interpreted by `behavior`.
-
-### <span class="concord-new-title">`interval`</span> {#rule-provider-url-interval}
-
-```yaml
-    url: https://cdn.test/remote.mrs
-    interval: 86400
-```
-
-The update interval is the same entry's [`interval`](#interval). Required with `type: http` or `type` omitted.
+Type: string; contents are read per `format` and interpreted per `behavior`, the update interval given by the item's [`interval`](#interval), required under `type: http` or omitted `type`, and omitted meaning the set has no remote contents.
 
 ## <span class="concord-new-field">interval</span> {#interval}
 
-Type: integer (seconds). Omitted: the host's default update interval; `0` means no updates.
-
 ```yaml
     interval: 86400
 ```
 
-### <span class="concord-new-title">What it acts on</span> {#interval-target}
-
-```yaml
-    url: https://cdn.test/remote.mrs
-    interval: 86400
-```
-
-It acts on the remote contents only.
-
+Type: integer (seconds), acting only on remote contents; omitted, the update interval is the host default, and `0` means no updates.

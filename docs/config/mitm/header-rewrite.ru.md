@@ -7,18 +7,10 @@ description: "Строка перезаписи header-rewrite MITM в Concord: 
 ```text
 ^https://api\.example\.com/ header-add X-Client concord
 http-response ^https://api\.example\.com/ header-del X-Powered-By
-```
-
-```text
 http-response ^https://api\.example\.com/ response-head "^HTTP/1\.1 200" header-add X-Seen yes
 ```
 
 ## <span class="concord-new-field">Префикс направления</span> {#header-rewrite-direction}
-
-```text
-^https://api\.example\.com/ header-add X-Client concord
-http-response ^https://api\.example\.com/ header-del X-Powered-By
-```
 
 Префикс направления по умолчанию — `http-request`. Префиксы и имена действий нечувствительны к регистру.
 
@@ -28,17 +20,9 @@ http-response ^https://api\.example\.com/ header-del X-Powered-By
 
 ## <span class="concord-new-field">Значение берёт остаток строки</span> {#header-rewrite-value-to-end}
 
-```text
-http-request ^https://api\.example\.com/ header-replace User-Agent MyApp/2.0 (iPhone)
-```
-
 Значение в `header-add` и `header-replace` берёт весь оставшийся текст до конца строки и может содержать пробелы.
 
 ## <span class="concord-new-field">Замена по регулярному выражению</span> {#header-rewrite-regex}
-
-```text
-http-request ^https://api\.example\.com/ header-replace-regex Cookie "session=([0-9a-f]+)" "session=$1; theme=dark"
-```
 
 Замена по регулярному выражению может ссылаться на группы захвата. Когда целевой заголовок `header-replace-regex` отсутствует или не совпадает, заголовки не меняются.
 
@@ -57,40 +41,40 @@ http-response ^https://api\.example\.com/ header-text-replace "^HTTP/1\.1 404" "
 
 ## <span class="concord-new-field">header-add</span> {#header-add}
 
-Добавить заголовок. Если заголовок с тем же именем уже есть, они сосуществуют, а не перекрывают друг друга
-
 ```text
 http-request ^https://api\.example\.com/ header-add X-Client concord
 ```
 
-## <span class="concord-new-field">header-replace</span> {#header-replace}
+Добавить заголовок. Если заголовок с тем же именем уже есть, они сосуществуют, а не перекрывают друг друга
 
-Заменить все значения одноимённого заголовка этим одним. Если такого заголовка изначально нет, заголовки остаются без изменений
+## <span class="concord-new-field">header-replace</span> {#header-replace}
 
 ```text
 http-request ^https://api\.example\.com/ header-replace User-Agent MyApp/2.0 (iPhone)
 ```
 
-## <span class="concord-new-field">header-del</span> {#header-del}
+Заменить все значения одноимённого заголовка этим одним. Если такого заголовка изначально нет, заголовки остаются без изменений
 
-Удалить все значения одноимённого заголовка. Если его изначально нет, заголовки остаются без изменений
+## <span class="concord-new-field">header-del</span> {#header-del}
 
 ```text
 http-response ^https://api\.example\.com/ header-del X-Powered-By
 ```
 
-## <span class="concord-new-field">header-replace-regex</span> {#header-replace-regex}
+Удалить все значения одноимённого заголовка. Если его изначально нет, заголовки остаются без изменений
 
-Выполнить замену по регулярному выражению в каждом значении одноимённого заголовка, заменяются все совпадения в значении
+## <span class="concord-new-field">header-replace-regex</span> {#header-replace-regex}
 
 ```text
 http-request ^https://api\.example\.com/ header-replace-regex Cookie "session=([0-9a-f]+)" "session=$1; theme=dark"
 ```
 
-## <span class="concord-new-field">header-text-replace</span> {#header-text-replace}
+Выполнить замену по регулярному выражению в каждом значении одноимённого заголовка, заменяются все совпадения в значении
 
-Выполнить замену по регулярному выражению во всём тексте заголовков, заменяются все совпадения, могут меняться метод, путь, код статуса и заголовки
+## <span class="concord-new-field">header-text-replace</span> {#header-text-replace}
 
 ```text
 http-request ^https://api\.example\.com/legacy header-text-replace "^GET " "POST "
 ```
+
+Выполнить замену по регулярному выражению во всём тексте заголовков, заменяются все совпадения, могут меняться метод, путь, код статуса и заголовки

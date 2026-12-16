@@ -24,59 +24,59 @@ description: "API времени выполнения скриптов MITM в C
 
 #### <span class="concord-new-field">url</span> {#request-url}
 
-Полный URL
-
 ```javascript
 $request.url
 ```
 
-#### <span class="concord-new-field">method</span> {#request-method}
+Полный URL
 
-Метод запроса
+#### <span class="concord-new-field">method</span> {#request-method}
 
 ```javascript
 $request.method
 ```
 
-#### <span class="concord-new-field">headers</span> {#request-headers}
+Метод запроса
 
-Заголовки запроса, форма — см. `full-header-mode`
+#### <span class="concord-new-field">headers</span> {#request-headers}
 
 ```javascript
 $request.headers
 ```
 
-#### <span class="concord-new-field">id</span> {#request-id}
+Заголовки запроса, форма — см. `full-header-mode`
 
-Идентификатор этого запроса
+#### <span class="concord-new-field">id</span> {#request-id}
 
 ```javascript
 $request.id
 ```
 
-#### <span class="concord-new-field">scheme</span> {#request-scheme}
+Идентификатор этого запроса
 
-Схема.
+#### <span class="concord-new-field">scheme</span> {#request-scheme}
 
 ```javascript
 $request.scheme
 ```
 
-#### <span class="concord-new-field">path</span> {#request-path}
+Схема.
 
-Путь со строкой запроса.
+#### <span class="concord-new-field">path</span> {#request-path}
 
 ```javascript
 $request.path
 ```
 
-#### <span class="concord-new-field">body</span> {#request-body}
+Путь со строкой запроса.
 
-Тело запроса, появляется только для `http-request` при `requires-body=true` и непустом теле
+#### <span class="concord-new-field">body</span> {#request-body}
 
 ```javascript
 $request.body
 ```
+
+Тело запроса, появляется только для `http-request` при `requires-body=true` и непустом теле
 
 ### <span class="concord-new-field">$response</span> {#response-object}
 
@@ -84,43 +84,43 @@ $request.body
 
 #### <span class="concord-new-field">status</span> {#response-status}
 
-Код статуса.
-
 ```javascript
 $response.status
 ```
 
-#### <span class="concord-new-field">statusCode</span> {#response-statuscode}
+Код статуса.
 
-Код статуса, одинаковый со `status`.
+#### <span class="concord-new-field">statusCode</span> {#response-statuscode}
 
 ```javascript
 $response.statusCode
 ```
 
-#### <span class="concord-new-field">headers</span> {#response-headers}
+Код статуса, одинаковый со `status`.
 
-Заголовки ответа, форма — см. `full-header-mode`
+#### <span class="concord-new-field">headers</span> {#response-headers}
 
 ```javascript
 $response.headers
 ```
 
-#### <span class="concord-new-field">body</span> {#response-body}
+Заголовки ответа, форма — см. `full-header-mode`
 
-Тело ответа, появляется только при `requires-body=true` и непустом теле
+#### <span class="concord-new-field">body</span> {#response-body}
 
 ```javascript
 $response.body
 ```
 
-#### <span class="concord-new-field">trailers</span> {#response-trailers}
+Тело ответа, появляется только при `requires-body=true` и непустом теле
 
-Хвосты ответа, появляются только когда полное тело прочитано и они есть
+#### <span class="concord-new-field">trailers</span> {#response-trailers}
 
 ```javascript
 $response.trailers
 ```
+
+Хвосты ответа, появляются только когда полное тело прочитано и они есть
 
 ### <span class="concord-new-field">$request</span> {#rule-request}
 
@@ -128,15 +128,11 @@ $response.trailers
 
 #### <span class="concord-new-field">hostname</span> {#rule-hostname}
 
-Поле сведений о соединении; недоступное — `null`.
-
 ```javascript
 $request.hostname
 ```
 
 #### <span class="concord-new-field">destPort</span> {#rule-destport}
-
-Поле сведений о соединении; недоступное — `null`.
 
 ```javascript
 $request.destPort
@@ -144,15 +140,11 @@ $request.destPort
 
 #### <span class="concord-new-field">protocol</span> {#rule-protocol}
 
-Поле сведений о соединении; недоступное — `null`.
-
 ```javascript
 $request.protocol
 ```
 
 #### <span class="concord-new-field">sourceIP</span> {#rule-sourceip}
-
-Поле сведений о соединении; недоступное — `null`.
 
 ```javascript
 $request.sourceIP
@@ -160,15 +152,11 @@ $request.sourceIP
 
 #### <span class="concord-new-field">sourcePort</span> {#rule-sourceport}
 
-Поле сведений о соединении; недоступное — `null`.
-
 ```javascript
 $request.sourcePort
 ```
 
 #### <span class="concord-new-field">listenPort</span> {#rule-listenport}
-
-Поле сведений о соединении; недоступное — `null`.
 
 ```javascript
 $request.listenPort
@@ -176,15 +164,11 @@ $request.listenPort
 
 #### <span class="concord-new-field">processPath</span> {#rule-processpath}
 
-Поле сведений о соединении; недоступное — `null`.
-
 ```javascript
 $request.processPath
 ```
 
 #### <span class="concord-new-field">userAgent</span> {#rule-useragent}
-
-Поле сведений о соединении; недоступное — `null`.
 
 ```javascript
 $request.userAgent
@@ -192,15 +176,11 @@ $request.userAgent
 
 #### <span class="concord-new-field">url</span> {#rule-url}
 
-Поле сведений о соединении; недоступное — `null`.
-
 ```javascript
 $request.url
 ```
 
 #### <span class="concord-new-field">dnsResult</span> {#rule-dnsresult}
-
-Поле сведений о соединении; недоступное — `null`.
 
 ```javascript
 $request.dnsResult
@@ -208,15 +188,11 @@ $request.dnsResult
 
 #### <span class="concord-new-field">v4Addresses</span> {#rule-v4addresses}
 
-Поле сведений о соединении; недоступное — `null`.
-
 ```javascript
 $request.dnsResult.v4Addresses
 ```
 
 #### <span class="concord-new-field">v6Addresses</span> {#rule-v6addresses}
-
-Поле сведений о соединении; недоступное — `null`.
 
 ```javascript
 $request.dnsResult.v6Addresses
@@ -228,9 +204,7 @@ $request.dnsResult.v6Addresses
 
 ### <span class="concord-new-field">Формы тела</span> {#done-body-forms}
 
-- строка
-- `ArrayBuffer` или его представление
-- объект, как тело JSON
+строка, `ArrayBuffer` или его представление, объект, как тело JSON
 
 ### <span class="concord-new-field">Не-HTTP типы</span> {#done-non-http}
 
@@ -238,113 +212,95 @@ $request.dnsResult.v6Addresses
 
 ### <span class="concord-new-field">Объекты во всех типах</span> {#done-common-objects}
 
-У всех типов скриптов есть эти объекты:
-
-- `$script`
-- `$environment`
-- `$argument`
-- `console`
-- `setTimeout`, `clearTimeout`
-- `$persistentStore`
-- `$notification.post`
-- `$httpClient`
-- `$utils.ungzip`
-- `URL`, `URLSearchParams`
-- `TextEncoder`, `TextDecoder`
-- `btoa`, `atob`
+У всех типов скриптов есть эти объекты: `$script`, `$environment`, `$argument`, `console`, `setTimeout`, `clearTimeout`, `$persistentStore`, `$notification.post`, `$httpClient`, `$utils.ungzip`, `URL`, `URLSearchParams`, `TextEncoder`, `TextDecoder`, `btoa`, `atob`
 
 ### <span class="concord-new-field">Объекты по типу</span> {#done-type-objects}
 
-- `$request`
-- `$response`
-- `$cronexp`
-- `$event`
-- `$trigger`, только ручные запуски
-- `$domain`, только `dns`
+`$request`, `$response`, `$cronexp`, `$event`, `$trigger`, только ручные запуски, `$domain`, только `dns`
 
 ### <span class="concord-new-field">http-request</span> {#done-http-request}
 
 #### <span class="concord-new-field">$done({})</span> {#done-request-empty}
 
-Без изменений, запрос отправляется как обычно
-
 ```javascript
 $done({})
 ```
 
-#### <span class="concord-new-field">$done({url, headers, body})</span> {#done-request-object}
+Без изменений, запрос отправляется как обычно
 
-Изменить URL, заголовки запроса, тело запроса; `path` может заменить `url` и изменить только путь
+#### <span class="concord-new-field">$done({url, headers, body})</span> {#done-request-object}
 
 ```javascript
 $done({url, headers, body})
 ```
 
-#### <span class="concord-new-field">$done("body")</span> {#done-request-body}
+Изменить URL, заголовки запроса, тело запроса; `path` может заменить `url` и изменить только путь
 
-Изменить только тело запроса
+#### <span class="concord-new-field">$done("body")</span> {#done-request-body}
 
 ```javascript
 $done("body")
 ```
 
-#### <span class="concord-new-field">$done({response: {status, headers, body}})</span> {#done-request-response}
+Изменить только тело запроса
 
-Не отправлять запрос, сразу ответить этим ответом; `status` и остальное можно также писать на верхнем уровне
+#### <span class="concord-new-field">$done({response: {status, headers, body}})</span> {#done-request-response}
 
 ```javascript
 $done({response: {status, headers, body}})
 ```
 
-#### <span class="concord-new-field">$done({abort: true})</span> {#done-request-abort}
+Не отправлять запрос, сразу ответить этим ответом; `status` и остальное можно также писать на верхнем уровне
 
-Прервать запрос
+#### <span class="concord-new-field">$done({abort: true})</span> {#done-request-abort}
 
 ```javascript
 $done({abort: true})
 ```
+
+Прервать запрос
 
 ### <span class="concord-new-field">http-response</span> {#done-http-response}
 
 #### <span class="concord-new-field">$done({})</span> {#done-response-empty}
 
-Без изменений, ответ как обычно передаётся клиенту
-
 ```javascript
 $done({})
 ```
 
-#### <span class="concord-new-field">$done({status, headers, body, trailers})</span> {#done-response-object}
+Без изменений, ответ как обычно передаётся клиенту
 
-Изменить код статуса, заголовки ответа, тело ответа, хвосты; `status` можно также писать строкой вида `"HTTP/1.1 404 Not Found"`
+#### <span class="concord-new-field">$done({status, headers, body, trailers})</span> {#done-response-object}
 
 ```javascript
 $done({status, headers, body, trailers})
 ```
 
-#### <span class="concord-new-field">$done("body")</span> {#done-response-body}
+Изменить код статуса, заголовки ответа, тело ответа, хвосты; `status` можно также писать строкой вида `"HTTP/1.1 404 Not Found"`
 
-Изменить только тело ответа
+#### <span class="concord-new-field">$done("body")</span> {#done-response-body}
 
 ```javascript
 $done("body")
 ```
 
-#### <span class="concord-new-field">$done({abort: true})</span> {#done-response-abort}
+Изменить только тело ответа
 
-Прервать ответ
+#### <span class="concord-new-field">$done({abort: true})</span> {#done-response-abort}
 
 ```javascript
 $done({abort: true})
 ```
 
-### <span class="concord-new-field">rule</span> {#done-rule}
+Прервать ответ
 
-`{matched: true/false}`
+### <span class="concord-new-field">rule</span> {#done-rule}
 
 ```javascript
 $done({matched: true})
 ```
+
+`{matched: true/false}`
 
 ### <span class="concord-new-field">dns</span> {#done-dns}
 
@@ -374,15 +330,11 @@ $done({address: "1.2.3.4"})
 
 ### <span class="concord-new-field">cron</span> {#done-cron}
 
-Любое значение, показывается при ручном запуске
-
 ```javascript
 $done("ok")
 ```
 
 ### <span class="concord-new-field">event</span> {#done-event}
-
-Любое значение, показывается при ручном запуске
 
 ```javascript
 $done("ok")
@@ -390,55 +342,51 @@ $done("ok")
 
 ### <span class="concord-new-field">generic</span> {#done-generic}
 
-Любое значение, показывается при ручном запуске
-
 ```javascript
 $done("ok")
 ```
 
 ## <span class="concord-new-field">$script</span> {#runtime-script}
 
-`{name, type, startTime, sessionID, binaryBodyMode}`; `startTime` — момент начала в секундах Unix
-
 ```javascript
 $script.name
 ```
 
-## <span class="concord-new-field">$environment</span> {#environment}
+`{name, type, startTime, sessionID, binaryBodyMode}`; `startTime` — момент начала в секундах Unix
 
-`{system, 'surge-version', 'surge-build', language, 'device-model'}`
+## <span class="concord-new-field">$environment</span> {#environment}
 
 ```javascript
 $environment.system
 ```
 
-## <span class="concord-new-field">$argument</span> {#runtime-argument}
+`{system, 'surge-version', 'surge-build', language, 'device-model'}`
 
-Значение `argument` или `argument-json` этой строки; при `argument-json=null` отсутствует
+## <span class="concord-new-field">$argument</span> {#runtime-argument}
 
 ```javascript
 $argument
 ```
 
-## <span class="concord-new-field">console</span> {#console}
+Значение `argument` или `argument-json` этой строки; при `argument-json=null` отсутствует
 
-`log/info/debug/warn/error`; при ручном запуске сохраняется не более 200 строк
+## <span class="concord-new-field">console</span> {#console}
 
 ```javascript
 console.log($script.name)
 ```
 
-## <span class="concord-new-field">setTimeout</span> {#settimeout}
+`log/info/debug/warn/error`; при ручном запуске сохраняется не более 200 строк
 
-Обратные вызовы по таймеру
+## <span class="concord-new-field">setTimeout</span> {#settimeout}
 
 ```javascript
 setTimeout(() => {}, 1000)
 ```
 
-## <span class="concord-new-field">clearTimeout</span> {#cleartimeout}
-
 Обратные вызовы по таймеру
+
+## <span class="concord-new-field">clearTimeout</span> {#cleartimeout}
 
 ```javascript
 clearTimeout(timer)
@@ -474,11 +422,11 @@ $persistentStore.write("value", "key")
 
 ## <span class="concord-new-field">$notification.post</span> {#notification-post}
 
-Отправляет уведомление.
-
 ```javascript
 $notification.post("title", "subtitle", "body")
 ```
+
+Отправляет уведомление.
 
 ### <span class="concord-new-field">options как строка URL</span> {#notification-options-url}
 
@@ -486,31 +434,19 @@ $notification.post("title", "subtitle", "body")
 
 ### <span class="concord-new-field">options как объект</span> {#notification-options-object}
 
-`options` может быть объектом с этими ключами:
-
-- `url`
-- `open-url`
-- `openUrl`
+`options` может быть объектом с этими ключами: `url`, `open-url`, `openUrl`
 
 ## <span class="concord-new-field">$httpClient</span> {#apis}
-
-Скрипт сам делает HTTP-запросы.
 
 ```javascript
 $httpClient.get("https://api.example.com/", (error, response, body) => {})
 ```
 
+Скрипт сам делает HTTP-запросы.
+
 ### <span class="concord-new-field">Методы</span> {#httpclient-methods}
 
-- `$httpClient.get`
-- `$httpClient.post`
-- `$httpClient.put`
-- `$httpClient.delete`
-- `$httpClient.head`
-- `$httpClient.options`
-- `$httpClient.patch`
-
-Все методы выше имеют форму `(options, callback)`.
+`$httpClient.get`, `$httpClient.post`, `$httpClient.put`, `$httpClient.delete`, `$httpClient.head`, `$httpClient.options`, `$httpClient.patch`. Все методы выше имеют форму `(options, callback)`.
 
 ### <span class="concord-new-field">options как строка URL</span> {#httpclient-options-url}
 
@@ -518,15 +454,7 @@ $httpClient.get("https://api.example.com/", (error, response, body) => {})
 
 ### <span class="concord-new-field">options как объект</span> {#httpclient-options-object}
 
-`options` — объект с этими ключами:
-
-- `url`
-- `headers`
-- `body`
-- `timeout`
-- `'auto-redirect'`
-- `'binary-mode'`
-- `insecure`
+`options` — объект с этими ключами: `url`, `headers`, `body`, `timeout`, `'auto-redirect'`, `'binary-mode'`, `insecure`
 
 ### <span class="concord-new-field">body как объект</span> {#httpclient-body-object}
 
@@ -550,23 +478,21 @@ $httpClient.get("https://api.example.com/", (error, response, body) => {})
 
 ## <span class="concord-new-field">$utils.ungzip</span> {#utils-ungzip}
 
-Распаковывает байты gzip
-
 ```javascript
 $utils.ungzip(data)
 ```
 
-## <span class="concord-new-field">URL</span> {#url-object}
+Распаковывает байты gzip
 
-Разбор URL и параметры запроса
+## <span class="concord-new-field">URL</span> {#url-object}
 
 ```javascript
 new URL("https://api.example.com/")
 ```
 
-## <span class="concord-new-field">URLSearchParams</span> {#urlsearchparams}
-
 Разбор URL и параметры запроса
+
+## <span class="concord-new-field">URLSearchParams</span> {#urlsearchparams}
 
 ```javascript
 new URLSearchParams("a=1")
@@ -574,15 +500,13 @@ new URLSearchParams("a=1")
 
 ## <span class="concord-new-field">TextEncoder</span> {#textencoder}
 
-Кодирование и декодирование UTF-8
-
 ```javascript
 new TextEncoder()
 ```
 
-## <span class="concord-new-field">TextDecoder</span> {#textdecoder}
-
 Кодирование и декодирование UTF-8
+
+## <span class="concord-new-field">TextDecoder</span> {#textdecoder}
 
 ```javascript
 new TextDecoder()
@@ -590,15 +514,13 @@ new TextDecoder()
 
 ## <span class="concord-new-field">btoa</span> {#btoa}
 
-Кодирование и декодирование Base64
-
 ```javascript
 btoa("text")
 ```
 
-## <span class="concord-new-field">atob</span> {#atob}
-
 Кодирование и декодирование Base64
+
+## <span class="concord-new-field">atob</span> {#atob}
 
 ```javascript
 atob("dGV4dA==")
@@ -606,17 +528,7 @@ atob("dGV4dA==")
 
 ## <span class="concord-new-field">Объекты совместимости Quantumult X</span> {#quantumult}
 
-Когда скрипт содержит любую из этих форм, у него также есть объекты формы Quantumult X:
-
-- `$task.fetch`
-- `$prefs.`
-- `$notify(`
-
-И он не содержит этих форм:
-
-- `$httpClient`
-- `$persistentStore`
-- `$notification`
+Когда скрипт содержит любую из этих форм, у него также есть объекты формы Quantumult X: `$task.fetch`, `$prefs.`, `$notify(`. И он не содержит этих форм: `$httpClient`, `$persistentStore`, `$notification`
 
 ### <span class="concord-new-field">$task.fetch</span> {#task-fetch}
 
@@ -628,19 +540,11 @@ $task.fetch("https://api.example.com/")
 
 #### <span class="concord-new-field">Результат</span> {#task-fetch-result}
 
-Результат содержит:
-
-- `statusCode`
-- `headers`
-- `body`
-- `bodyBytes`
+Результат содержит: `statusCode`, `headers`, `body`, `bodyBytes`
 
 #### <span class="concord-new-field">opts</span> {#task-fetch-opts}
 
-- `opts.redirection`
-- `opts['skip-cert-verify']`
-
-Опции выше действуют.
+`opts.redirection`, `opts['skip-cert-verify']`. Опции выше действуют.
 
 ### <span class="concord-new-field">$prefs.valueForKey</span> {#prefs-valueforkey}
 
@@ -668,8 +572,8 @@ $prefs.removeValueForKey("key")
 
 ### <span class="concord-new-field">$notify</span> {#notify}
 
-`$notify(title, subtitle, message, options)`: как `$notification.post`.
-
 ```javascript
 $notify("title", "subtitle", "message")
 ```
+
+`$notify(title, subtitle, message, options)`: как `$notification.post`.

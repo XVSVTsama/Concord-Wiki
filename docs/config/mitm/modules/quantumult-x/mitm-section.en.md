@@ -19,7 +19,7 @@ skip_validating_cert = true
 skip_src_ip = 192.168.1.10
 ```
 
-`hostname`, `skip_validating_cert`, and `skip_src_ip` may also sit as bare lines. The other keys sit in this section.
+`hostname`, `skip_validating_cert`, and `skip_src_ip` may also sit as bare lines; the other keys sit in this section.
 
 ### <span class="concord-new-title">As Surge `[MITM]`</span> {#mitm-surge}
 
@@ -27,15 +27,7 @@ skip_src_ip = 192.168.1.10
 
 ### <span class="concord-new-title">Where the keys land</span> {#mitm-targets}
 
-Its keys land in:
-
-- `mitm.hostname`
-- `mitm.hostname-disabled`
-- `mitm.h2`
-- `mitm.skip-server-cert-verify-hostname`
-- `mitm.client-source-address`
-
-The keys' values and defaults are in [MITM keys](mitm.md).
+Its keys land in `mitm.hostname`, `mitm.hostname-disabled`, `mitm.h2`, `mitm.skip-server-cert-verify-hostname`, and `mitm.client-source-address`; values and defaults are in [MITM keys](mitm.md).
 
 ### <span class="concord-new-title">Other sections</span> {#other-sections}
 

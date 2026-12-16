@@ -4,23 +4,7 @@ description: "Переопределения Stash MITM в Concord (.stoverride)
 
 # <span class="concord-new-title">Перезаписи Stash</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#stash}
 
-## <span class="concord-new-title">Документ YAML</span> {#yaml-document}
-
-```yaml
-name: Example
-```
-
-Один документ YAML может содержать ключи верхнего уровня ниже.
-
-## <span class="concord-new-title">Объявления `arguments`</span> {#arguments-declaration}
-
-```yaml
-arguments:
-  region:
-    type: select
-```
-
-Один документ YAML может содержать объявления `arguments`. Значения аргументов выбираются при включении переопределения.
+Один документ YAML может содержать все ключи верхнего уровня ниже, значения `arguments` выбираются при включении переопределения:
 
 ```yaml
 name: Example
@@ -46,63 +30,9 @@ rules:
   - DOMAIN-SUFFIX,ads.example.com,REJECT
 ```
 
-### <span class="concord-new-title">`region`</span> {#example-region}
+## <span class="concord-new-title">Форма вступления в силу</span> {#effective-form}
 
-```yaml
-arguments:
-  region:
-    type: select
-    default: HK
-    options: [HK, JP]
-```
-
-### <span class="concord-new-title">`*.example.com`</span> {#example-mitm-host}
-
-```yaml
-http:
-  mitm:
-    - "*.example.com"
-```
-
-### <span class="concord-new-title">`reject`</span> {#example-reject}
-
-```yaml
-http:
-  url-rewrite:
-    - ^https://ads\.example\.com/ - reject
-```
-
-### <span class="concord-new-title">`clean`</span> {#example-clean}
-
-```yaml
-http:
-  script:
-    - match: ^https://api\.example\.com/
-      name: clean
-      type: response
-      require-body: true
-script-providers:
-  clean:
-    url: https://cdn.test/clean.js
-```
-
-### <span class="concord-new-title">Правило `REJECT`</span> {#example-reject-rule}
-
-```yaml
-rules:
-  - DOMAIN-SUFFIX,ads.example.com,REJECT
-```
-
-## <span class="concord-new-title">Действующая форма</span> {#effective-form}
-
-```yaml
-http:
-rules:
-dns:
-hosts:
-```
-
-Файл без строк заголовков разделов, на верхнем уровне которого есть один из ключей `http`, `script-providers`, `cron`, `rules`, `tiles`, `dns`, `hosts`, действует как переопределение Stash.
+Файл без строк заголовков разделов вступает в силу как переопределение Stash, когда его верхний уровень содержит один из `http`, `script-providers`, `cron`, `rules`, `tiles`, `dns`, `hosts`.
 
 ## <span class="concord-new-field">Ключи верхнего уровня</span> {#top-level}
 
@@ -114,49 +44,17 @@ rule-providers:
 script-providers:
 dns:
 hosts:
-```
-
-```yaml
 rules:
   - DOMAIN-SUFFIX,ads.example.com,REJECT
 ```
 
-`rules` — список. Каждый ключ по умолчанию пуст.
+`rules` — список; каждый ключ по умолчанию пуст.
 
-## <span class="concord-new-title">Параметры переопределения</span> {#arguments}
-
-`arguments` содержит объявления аргументов, якоря YAML и ключи
-слияния. [Параметры переопределения](arguments.md)
-
-## <span class="concord-new-title">HTTP-движок</span> {#http}
-
-`http` содержит хосты, перезаписи, mock и скрипты.
-[mitm](mitm.md), [force-http-engine](force-http-engine.md),
-[url-rewrite](url-rewrite.md), [header-rewrite](header-rewrite.md),
-[body-rewrite](body-rewrite.md), [mock](mock.md), [script](script.md)
-
-## <span class="concord-new-title">Задачи по расписанию</span> {#cron}
-
-`cron` содержит скрипты по расписанию. [Задачи по расписанию](cron.md)
-
-## <span class="concord-new-title">Управление скриптами</span> {#script-providers}
-
-[`script-providers`](script-providers.md#script-providers) содержит
-источники скриптов. [Управление скриптами](script-providers.md)
-
-## <span class="concord-new-title">Правила</span> {#rules}
-
-`rules` содержит строки правил. [Правила](rules.md)
-
-## <span class="concord-new-title">Наборы правил</span> {#rule-providers}
-
-[`rule-providers`](rule-providers.md#rule-providers) содержит
-объявления наборов правил. [Наборы правил](rule-providers.md)
-
-## <span class="concord-new-title">Служба DNS</span> {#dns}
-
-`dns` содержит списки DNS. [Служба DNS](dns.md)
-
-## <span class="concord-new-title">Hosts</span> {#hosts}
-
-[`hosts`](hosts.md#hosts) содержит разрешение доменов. [Hosts](hosts.md)
+- [Параметры переопределения](arguments.md): объявления `arguments`, якоря YAML и ключи слияния
+- HTTP-движок: `http` содержит хосты, перезаписи, mock и скрипты, см. [mitm](mitm.md), [force-http-engine](force-http-engine.md), [url-rewrite](url-rewrite.md), [header-rewrite](header-rewrite.md), [body-rewrite](body-rewrite.md), [mock](mock.md), [script](script.md)
+- [Задачи по расписанию](cron.md): скрипты по расписанию `cron`
+- [Управление скриптами](script-providers.md): источники скриптов [`script-providers`](script-providers.md#script-providers)
+- [Правила](rules.md): строки правил `rules`
+- [Наборы правил](rule-providers.md): объявления наборов правил [`rule-providers`](rule-providers.md#rule-providers)
+- [Служба DNS](dns.md): списки DNS `dns`
+- [Hosts](hosts.md): разрешение доменов [`hosts`](hosts.md#hosts)

@@ -29,10 +29,6 @@ http-request ^https://api\.example\.com/login "password":"[^"]*" "password":""
 
 ### <span class="concord-new-field">成对出现</span> {#body-regex-pairs}
 
-```text
-http-response ^https://api\.example\.com/ "vip":false "vip":true "level":0 "level":9
-```
-
 正文正则与替换成对出现，可有多对。按顺序逐对执行，后一对看到前一对的结果。
 
 ### <span class="concord-new-field">^ 与 $</span> {#body-regex-line-anchors}

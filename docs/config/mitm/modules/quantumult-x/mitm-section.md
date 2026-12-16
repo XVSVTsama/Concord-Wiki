@@ -19,7 +19,7 @@ skip_validating_cert = true
 skip_src_ip = 192.168.1.10
 ```
 
-`hostname`、`skip_validating_cert` 与 `skip_src_ip` 也可以写成裸行。其余键位于本段内。
+`hostname`、`skip_validating_cert` 与 `skip_src_ip` 也可以写成裸行，其余键位于本段内。
 
 ### <span class="concord-new-title">同 Surge `[MITM]`</span> {#mitm-surge}
 
@@ -27,15 +27,7 @@ skip_src_ip = 192.168.1.10
 
 ### <span class="concord-new-title">落入位置</span> {#mitm-targets}
 
-各键分别落入：
-
-- `mitm.hostname`
-- `mitm.hostname-disabled`
-- `mitm.h2`
-- `mitm.skip-server-cert-verify-hostname`
-- `mitm.client-source-address`
-
-键的取值与默认见 [MITM 键](mitm.md)。
+各键落入 `mitm.hostname`、`mitm.hostname-disabled`、`mitm.h2`、`mitm.skip-server-cert-verify-hostname`、`mitm.client-source-address`；取值与默认见 [MITM 键](mitm.md)。
 
 ### <span class="concord-new-title">其他段</span> {#other-sections}
 

@@ -1,4 +1,4 @@
-# <span class="concord-new-title">Remote rule sets</span> <span class="concord-new-badge">✦ New in Concord</span> {#remote-rule}
+# <span class="concord-new-title">Remote rule sets</span> <span class="concord-new-badge">✦ Introduced in Concord</span> {#remote-rule}
 
 ### <span class="concord-new-title">URL</span> {#url}
 
@@ -6,48 +6,18 @@
 https://cdn.test/rules.txt,Proxy,tag=Example
 ```
 
-The URL is the rule-set address, required.
+The URL is the rule set address and is required.
 
 ### <span class="concord-new-title">policy</span> {#policy}
 
 ```text
 https://cdn.test/rules.txt,policy=Proxy
-```
-
-`policy` is the policy of the remote rule set. The value is a policy
-name.
-
-#### <span class="concord-new-title">Positional form</span>
-
-```text
 https://cdn.test/rules.txt,Proxy
-```
-
-#### <span class="concord-new-title">Default</span>
-
-```text
 https://cdn.test/rules.txt
-```
-
-Omitted, the policy is `DIRECT`.
-
-#### <span class="concord-new-title">policy=</span>
-
-```text
 https://cdn.test/rules.txt,Proxy,policy=DIRECT
 ```
 
-The positional form holds only in the first segment after the URL.
-`policy=` can be written in any segment after the URL, and written after
-the positional form it prevails.
-
-#### <span class="concord-new-title">On a match</span>
-
-```text
-https://cdn.test/rules.txt,policy=Proxy
-```
-
-Rules in the set that match use this policy.
+`policy` is the policy of the remote rule set, its value is a policy name, and a match inside the set uses that policy; the positional form holds only in the first segment after the URL, `policy=` can be written in any segment after the URL and written after the positional form its value prevails, and omitted the policy is `DIRECT`.
 
 ### <span class="concord-new-title">tag</span> {#tag}
 
@@ -55,22 +25,13 @@ Rules in the set that match use this policy.
 https://cdn.test/rules.txt,Proxy,tag=Example
 ```
 
-`tag` is the name of the remote rule set, with no name when omitted. Its order relative to `policy` and `enabled` is free.
+`tag` is the name of the remote rule set, omitted there is no name, and its order relative to `policy` and `enabled` is unrestricted.
 
 ### <span class="concord-new-title">enabled</span> {#enabled}
 
 ```text
 https://cdn.test/rules.txt,Proxy,enabled=false
-```
-
-`enabled` decides whether the line is enabled. A line with
-`enabled=false` is not enabled and the rule set does not enter the
-rules. Omitted, it is enabled.
-
-#### <span class="concord-new-title">Case</span>
-
-```text
 https://cdn.test/rules.txt,Proxy,ENABLED=FALSE
 ```
 
-The name and `false` are case-insensitive.
+`enabled` decides whether the line is enabled; an `enabled=false` line is not enabled and the rule set does not enter the rules, and omitted the line is enabled. The name and `false` are case-insensitive.

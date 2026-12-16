@@ -14,11 +14,7 @@ HTTPS 主机位于 [`hostname`](index.md#hostname)，设备信任 CA。明文 HT
 
 ### <span class="concord-new-field">五个列表</span> {#five-lists}
 
-- `url-rewrite`
-- `header-rewrite`
-- `body-rewrite`
-- `map-local`
-- `request-body-mock`
+`url-rewrite`、`header-rewrite`、`body-rewrite`、`map-local`、`request-body-mock`
 
 ### <span class="concord-new-field">空行与注释行</span> {#blank-and-comment-lines}
 
@@ -29,152 +25,119 @@ HTTPS 主机位于 [`hostname`](index.md#hostname)，设备信任 CA。明文 HT
 
 ### <span class="concord-new-field">执行顺序</span> {#execution-order}
 
-**请求头重写 → URL 重写与 Map Local → 请求体 mock → 请求体重写 → 请求脚本**
-
-**响应头重写 → 响应体重写 → 响应脚本**
+**请求头重写 → URL 重写与 Map Local → 请求体 mock → 请求体重写 → 请求脚本**；**响应头重写 → 响应体重写 → 响应脚本**
 
 ### <span class="concord-new-field">第一条命中</span> {#first-match}
 
-- `url-rewrite`
-- `map-local`
-- `request-body-mock`
-
-以上三类只执行第一条命中的行。
+`url-rewrite`、`map-local`、`request-body-mock`。以上三类只执行第一条命中的行。
 
 ### <span class="concord-new-field">全部执行</span> {#all-matches}
 
-- `header-rewrite`
-- `body-rewrite`
-
-以上两类按列表顺序全部执行。后面的行看到前面改过的内容。
+`header-rewrite`、`body-rewrite`。以上两类按列表顺序全部执行。后面的行看到前面改过的内容。
 
 ## <span class="concord-new-field">通用语法</span> {#通用语法}
 
 ```text
 ^https://api\.example\.com/v1/ https://api.example.com/v2/ 307
-```
-
-```text
 http-response ^https://api\.example\.com/ "a b" "c d"
-```
-
-```text
 http-request ^https://api\.example\.com/\d+ header-add X-Id "a\"b"
-```
-
-```text
 ^https://api\.example\.com/config data-type=json data="{"k":1}"
-```
-
-```text
-^https://ads\.example\.com/ reject-dict
-```
-
-URL 正则命中完整 URL 中的任一段时，该行即命中；`^` 将命中位置限定在开头。
-
-```text
 ^(?i)https://ads\.example\.com/ reject-dict
 ```
 
-正则默认区分大小写。`(?i)` 表示不区分大小写。
+URL 正则命中完整 URL 中的任一段时，该行即命中；`^` 将命中位置限定在开头。正则默认区分大小写。`(?i)` 表示不区分大小写。
 
 ### <span class="concord-new-field">$1</span> {#ref-1}
-
-第 1 个捕获组；组未参与匹配时为空。
 
 ```text
 ^https://old\.example\.com/(.*)$ https://new.example.com/$1 header
 ```
 
-### <span class="concord-new-field">$2</span> {#ref-2}
+第 1 个捕获组；组未参与匹配时为空。
 
-第 2 个捕获组；组未参与匹配时为空。
+### <span class="concord-new-field">$2</span> {#ref-2}
 
 ```text
 ^https://old\.example\.com/([^/]+)/(.*)$ https://new.example.com/$2 header
 ```
 
-### <span class="concord-new-field">${host}</span> {#ref-name}
+第 2 个捕获组；组未参与匹配时为空。
 
-命名捕获组 `(?<host>…)` 的内容
+### <span class="concord-new-field">${host}</span> {#ref-name}
 
 ```text
 ^https://(?<host>[^.]+)\.example\.com/ https://example.com/${host} header
 ```
 
-### <span class="concord-new-field">$&</span> {#ref-amp}
+命名捕获组 `(?<host>…)` 的内容
 
-整个命中文本。
+### <span class="concord-new-field">$&</span> {#ref-amp}
 
 ```text
 ^https://api\.example\.com/.*$ https://new.example.com/$& header
 ```
 
-### <span class="concord-new-field">$0</span> {#ref-0}
-
 整个命中文本。
+
+### <span class="concord-new-field">$0</span> {#ref-0}
 
 ```text
 ^https://api\.example\.com/.*$ https://new.example.com/$0 header
 ```
 
-### <span class="concord-new-field">$`</span> {#ref-backtick}
+整个命中文本。
 
-命中之前的文本
+### <span class="concord-new-field">$`</span> {#ref-backtick}
 
 ```text
 ^https://api\.example\.com/.*$ https://new.example.com/$` header
 ```
 
-### <span class="concord-new-field">$'</span> {#ref-quote}
+命中之前的文本
 
-命中之后的文本
+### <span class="concord-new-field">$'</span> {#ref-quote}
 
 ```text
 ^https://api\.example\.com/.*$ https://new.example.com/$' header
 ```
 
-### <span class="concord-new-field">$_</span> {#ref-underscore}
+命中之后的文本
 
-整个被替换的文本
+### <span class="concord-new-field">$_</span> {#ref-underscore}
 
 ```text
 ^https://api\.example\.com/.*$ https://new.example.com/$_ header
 ```
 
-### <span class="concord-new-field">$$</span> {#ref-dollar}
+整个被替换的文本
 
-字面 `$`
+### <span class="concord-new-field">$$</span> {#ref-dollar}
 
 ```text
 ^https://api\.example\.com/ https://new.example.com/$$ header
 ```
 
+字面 `$`
+
 ## <span class="concord-new-field">头部条件</span> {#头部条件}
 
-- `header-rewrite`
-- `body-rewrite`
-- `map-local`
-- `request-body-mock`
-- HTTP 脚本
-
-`url-rewrite` 的对应形式为 `url-and-header`。
+`header-rewrite`、`body-rewrite`、`map-local`、`request-body-mock`、HTTP 脚本`url-rewrite` 的对应形式为 `url-and-header`。
 
 ### <span class="concord-new-field">request-head</span> {#request-head}
-
-请求类与响应类规则均可带；按请求头文本判定。
 
 ```text
 http-request ^https://api\.example\.com/ request-head "(?i)^X-App-Version: 2\." header-add X-Seen yes
 ```
 
-### <span class="concord-new-field">response-head</span> {#response-head}
+请求类与响应类规则均可带；按请求头文本判定。
 
-响应类规则可带；按响应头文本判定。
+### <span class="concord-new-field">response-head</span> {#response-head}
 
 ```text
 http-response ^https://api\.example\.com/ response-head "^HTTP/1\.1 200" header-add X-Seen yes
 ```
+
+响应类规则可带；按响应头文本判定。
 
 ### <span class="concord-new-field">两个条件同时出现</span> {#both-head-conditions}
 

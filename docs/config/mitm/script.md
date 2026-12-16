@@ -4,8 +4,6 @@ description: "Concord MITM 脚本：脚本行参数、http-request/http-response
 
 # <span class="concord-new-title">脚本</span> <span class="concord-new-badge">✦ Concord 新增</span> {#script}
 
-脚本处理请求和响应。
-
 ```{.yaml linenums="1"}
 mitm:
   enable: true
@@ -14,8 +12,6 @@ mitm:
   script:
     - 'clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,script-path=clean.js'
 ```
-
-`clean.js` 位于资源目录（主目录下 `mitm/resources/`）：
 
 ```javascript
 if (!$response.body) {
@@ -27,23 +23,15 @@ if (!$response.body) {
 }
 ```
 
-HTTPS 主机名位于 [`hostname`](index.md#hostname) 列表中、设备信任 CA 时，脚本读取解密后的内容。
+脚本处理请求和响应。`clean.js` 位于资源目录（主目录下 `mitm/resources/`）。HTTPS 主机名位于 [`hostname`](index.md#hostname) 列表中、设备信任 CA 时，脚本读取解密后的内容。
 
 ## <span class="concord-new-field">正文与结果</span> {#body-and-result}
 
 ### <span class="concord-new-field">requires-body=true</span> {#intro-requires-body-true}
 
-```text
-clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,script-path=clean.js
-```
-
 脚本在完整响应体到达后运行。
 
 ### <span class="concord-new-field">requires-body=false</span> {#intro-requires-body-false}
-
-```text
-clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=false,script-path=clean.js
-```
 
 脚本在响应头到达时运行。`$response.body` 不出现。
 
@@ -72,9 +60,7 @@ daily = type=cron,cronexp="0 9 * * *",script-path=daily.js
 
 ### <span class="concord-new-field">引号</span> {#script-line-quotes}
 
-```text
-daily = type=cron,cronexp="0 9 * * *",script-path=daily.js
-```
+含空格的值以引号括起。
 
 ### <span class="concord-new-field">逗号分隔</span> {#script-line-commas}
 
@@ -89,60 +75,39 @@ clean = type=http-response,pattern=^https://api\.example\.com/,script-path=clean
 
 ## <span class="concord-new-field">type</span> {#type}
 
-`type` 决定脚本何时运行、拿到什么、以什么回答。
-不写或写空为 `generic`，取值不区分大小写。
+`type` 决定脚本何时运行、拿到什么、以什么回答。不写或写空为 `generic`，取值不区分大小写。
 
 ### <span class="concord-new-field">http-request</span> {#type-http-request}
-
-请求发出前运行。`pattern` 与头部条件都命中的第一条运行，其余不运行。
 
 ```text
 clean = type=http-request,pattern=^https://api\.example\.com/,requires-body=true,script-path=clean.js
 ```
 
-`requires-body=true` 时等待完整请求体；`false` 时在请求头到达时运行。
-
-`$done` 的结果可改 URL、请求头与（读过时）请求体，也可直接给出响应或中止请求。
-
-脚本中 `$request` 为该请求。
+请求发出前运行。`pattern` 与头部条件都命中的第一条运行，其余不运行。`requires-body=true` 时等待完整请求体；`false` 时在请求头到达时运行。`$done` 的结果可改 URL、请求头与（读过时）请求体，也可直接给出响应或中止请求。脚本中 `$request` 为该请求。
 
 ### <span class="concord-new-field">http-response</span> {#type-http-response}
-
-响应返回后、交给客户端前运行。`pattern` 与头部条件都命中的第一条运行。
 
 ```text
 clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,script-path=clean.js
 ```
 
-`requires-body=true` 时等待完整响应体；`false` 时在响应头到达时运行。
-
-`$done` 的结果可改状态码、响应头与（读过时）响应体，也可中止响应。
-
-脚本中同时有 `$request`（原请求，无正文）与 `$response`。
+响应返回后、交给客户端前运行。`pattern` 与头部条件都命中的第一条运行。`requires-body=true` 时等待完整响应体；`false` 时在响应头到达时运行。`$done` 的结果可改状态码、响应头与（读过时）响应体，也可中止响应。脚本中同时有 `$request`（原请求，无正文）与 `$response`。
 
 ### <span class="concord-new-field">rule</span> {#type-rule}
-
-规则 `SCRIPT,pick,DIRECT` 引用时运行，回答该规则是否命中。
-
-`$request` 是连接信息对象，字段见[运行时 API](runtime.md#request-response)。
-
-以 `$done({matched: true})` 或 `$done({matched: false})` 回答。
 
 ```text
 pick = type=rule,script-path=pick.js
 ```
 
+规则 `SCRIPT,pick,DIRECT` 引用时运行，回答该规则是否命中。`$request` 是连接信息对象，字段见[运行时 API](runtime.md#request-response)。以 `$done({matched: true})` 或 `$done({matched: false})` 回答。
+
 ### <span class="concord-new-field">dns</span> {#type-dns}
-
-`hosts` 条目以 `script:resolve` 引用该域名时运行，回答该域名的解析。
-
-`$domain` 是待解析的域名。
-
-以 `$done({address: "1.2.3.4"})` 一类对象回答，形式见[运行时 API](runtime.md#done)。
 
 ```text
 resolve = type=dns,script-path=resolve.js
 ```
+
+`hosts` 条目以 `script:resolve` 引用该域名时运行，回答该域名的解析。`$domain` 是待解析的域名。以 `$done({address: "1.2.3.4"})` 一类对象回答，形式见[运行时 API](runtime.md#done)。
 
 ### <span class="concord-new-field">cron</span> {#type-cron}
 
@@ -174,27 +139,27 @@ daily = type=cron,cronexp="0 9 * * *",script-path=daily.js
 
 #### <span class="concord-new-field">network-changed</span> {#event-network-changed}
 
-网络变化。
-
 ```text
 net = type=event,event-name=network-changed,script-path=net.js
 ```
 
-#### <span class="concord-new-field">engine-started</span> {#event-engine-started}
+网络变化。
 
-引擎启动。
+#### <span class="concord-new-field">engine-started</span> {#event-engine-started}
 
 ```text
 net = type=event,event-name=engine-started,script-path=net.js
 ```
 
-#### <span class="concord-new-field">profile-reloaded</span> {#event-profile-reloaded}
+引擎启动。
 
-配置重载。
+#### <span class="concord-new-field">profile-reloaded</span> {#event-profile-reloaded}
 
 ```text
 net = type=event,event-name=profile-reloaded,script-path=net.js
 ```
+
+配置重载。
 
 ### <span class="concord-new-field">generic</span> {#type-generic}
 
@@ -214,22 +179,17 @@ clean = type=generic,script-path=clean.js
 
 ## <span class="concord-new-field">script-path</span> {#script-path}
 
-该行运行时运行的脚本文件路径，必填，
-相对资源目录（主目录下 `mitm/resources/`）。
-模块行中此处可写远程 URL，见[模块](modules/index.md)。
-
 ```text
 clean = type=http-response,pattern=^https://api\.example\.com/,script-path=clean.js
 ```
 
+该行运行时运行的脚本文件路径，必填，相对资源目录（主目录下 `mitm/resources/`）。模块行中此处可写远程 URL，见[模块](modules/index.md)。
+
 ## <span class="concord-new-field">timeout</span> {#timeout}
 
-单次运行的超时秒数，可带小数，取值为正数，默认 `5` 秒。
-所有类型脚本的运行都受此值限制。
+单次运行的超时秒数，可带小数，取值为正数，默认 `5` 秒。所有类型脚本的运行都受此值限制。HTTP 类、`rule`、`dns` 最长 `60` 秒，`cron`、`event`、`generic` 最长 `3600` 秒，写得更大按上限计；运行前的等待计入超时。
 
 #### <span class="concord-new-field">http-request</span> {#timeout-http-request}
-
-HTTP 类、`rule`、`dns`：最长 `60` 秒，写得更大按 `60` 秒计。
 
 ```text
 a = type=http-request,pattern=^https://api\.example\.com/,timeout=60,script-path=a.js
@@ -237,15 +197,11 @@ a = type=http-request,pattern=^https://api\.example\.com/,timeout=60,script-path
 
 #### <span class="concord-new-field">http-response</span> {#timeout-http-response}
 
-HTTP 类、`rule`、`dns`：最长 `60` 秒，写得更大按 `60` 秒计。
-
 ```text
 a = type=http-response,pattern=^https://api\.example\.com/,timeout=60,script-path=a.js
 ```
 
 #### <span class="concord-new-field">rule</span> {#timeout-rule}
-
-HTTP 类、`rule`、`dns`：最长 `60` 秒，写得更大按 `60` 秒计。
 
 ```text
 pick = type=rule,timeout=60,script-path=pick.js
@@ -253,15 +209,11 @@ pick = type=rule,timeout=60,script-path=pick.js
 
 #### <span class="concord-new-field">dns</span> {#timeout-dns}
 
-HTTP 类、`rule`、`dns`：最长 `60` 秒，写得更大按 `60` 秒计。
-
 ```text
 resolve = type=dns,timeout=60,script-path=resolve.js
 ```
 
 #### <span class="concord-new-field">cron</span> {#timeout-cron}
-
-`cron`、`event`、`generic`：最长 `3600` 秒，写得更大按 `3600` 秒计。
 
 ```text
 daily = type=cron,cronexp="0 9 * * *",timeout=3600,script-path=daily.js
@@ -269,51 +221,35 @@ daily = type=cron,cronexp="0 9 * * *",timeout=3600,script-path=daily.js
 
 #### <span class="concord-new-field">event</span> {#timeout-event}
 
-`cron`、`event`、`generic`：最长 `3600` 秒，写得更大按 `3600` 秒计。
-
 ```text
 net = type=event,event-name=network-changed,timeout=3600,script-path=net.js
 ```
 
 #### <span class="concord-new-field">generic</span> {#timeout-generic}
 
-`cron`、`event`、`generic`：最长 `3600` 秒，写得更大按 `3600` 秒计。
-
 ```text
 a = type=generic,timeout=3600,script-path=a.js
 ```
 
-运行前的等待时间计入超时。
-
-```text
-slow = type=cron,cronexp="0 9 * * *",timeout=120,script-path=slow.js
-```
-
 ## <span class="concord-new-field">argument</span> {#argument}
-
-传给脚本的字符串参数，脚本以 `$argument` 读取。
 
 ```text
 clean = type=http-response,pattern=^https://api\.example\.com/,script-path=clean.js,argument="region=CN,level=2"
 ```
 
-## <span class="concord-new-field">argument-json</span> {#argument-json}
+传给脚本的字符串参数，脚本以 `$argument` 读取。
 
-传给脚本的 JSON 参数，脚本以 `$argument` 读取。
+## <span class="concord-new-field">argument-json</span> {#argument-json}
 
 ```text
 clean = type=http-response,pattern=^https://api\.example\.com/,script-path=clean.js,argument-json="{\"region\":\"CN\"}"
 ```
 
+传给脚本的 JSON 参数，脚本以 `$argument` 读取。
+
 ### <span class="concord-new-field">类型</span> {#argument-json-types}
 
-`$argument` 的类型与 JSON 一致：
-
-- 对象
-- 数组
-- 数字
-- 布尔
-- 字符串
+`$argument` 的类型与 JSON 一致：对象、数组、数字、布尔、字符串
 
 ### <span class="concord-new-field">与 argument 都写</span> {#argument-json-with-argument}
 
@@ -325,11 +261,11 @@ clean = type=http-response,pattern=^https://api\.example\.com/,script-path=clean
 
 ## <span class="concord-new-field">pattern</span> {#pattern}
 
-HTTP 类脚本的 URL 正则，必填。
-
 ```text
 clean = type=http-response,pattern=^https://api\.example\.com/v1/,script-path=clean.js
 ```
+
+HTTP 类脚本的 URL 正则，必填。
 
 ### <span class="concord-new-field">搜索匹配</span> {#pattern-search}
 
@@ -345,11 +281,11 @@ clean = type=http-response,pattern=^https://api\.example\.com/v1/,script-path=cl
 
 ## <span class="concord-new-field">request-head</span> {#request-head}
 
-请求头的条件正则，可选。
-
 ```text
 clean = type=http-request,pattern=^https://api\.example\.com/,request-head="^POST ",script-path=clean.js
 ```
+
+请求头的条件正则，可选。
 
 ### <span class="concord-new-field">命中条件</span> {#request-head-match}
 
@@ -376,11 +312,11 @@ Content-Type: application/json
 
 ## <span class="concord-new-field">response-head</span> {#response-head}
 
-响应头的条件正则，可选，用于 `http-response`。
-
 ```text
 clean = type=http-response,pattern=^https://api\.example\.com/,response-head=" 200\r\n",script-path=clean.js
 ```
+
+响应头的条件正则，可选，用于 `http-response`。
 
 ### <span class="concord-new-field">命中条件</span> {#response-head-match}
 
@@ -422,10 +358,7 @@ clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=fal
 
 ### <span class="concord-new-field">取值写法</span> {#requires-body-spellings}
 
-- `true`、`1`、`yes`
-- `false`、`0`、`no`
-
-以上写法不区分大小写，写空为 `false`。`binary-body-mode` 与 `full-header-mode` 同此。
+`true`、`1`、`yes`、`false`、`0`、`no`。以上写法不区分大小写，写空为 `false`。`binary-body-mode` 与 `full-header-mode` 同此。
 
 ### <span class="concord-new-field">正文为空</span> {#requires-body-empty}
 
@@ -485,100 +418,60 @@ clean = type=http-response,pattern=^https://api\.example\.com/,full-header-mode=
 
 ## <span class="concord-new-field">max-size</span> {#max-size}
 
-脚本可读正文的上限，单位字节，默认值为 `limits.max-body-size`。
-用于 HTTP 类，且在 `requires-body=true` 时起作用。
+脚本可读正文的上限，单位字节，默认值为 `limits.max-body-size`。用于 HTTP 类，且在 `requires-body=true` 时起作用。
 
 #### <span class="concord-new-field">0</span> {#max-size-0}
-
-不写或写 `0`：上限为 `limits.max-body-size`。
 
 ```text
 big = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,max-size=0,script-path=big.js
 ```
 
-#### <span class="concord-new-field">max-size=1048576</span> {#max-size-positive}
+不写或写 `0`：上限为 `limits.max-body-size`。
 
-写正数：以该值为上限，但不超过 `limits.body-buffer`。
+#### <span class="concord-new-field">max-size=1048576</span> {#max-size-positive}
 
 ```text
 big = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,max-size=1048576,script-path=big.js
 ```
 
+写正数：以该值为上限，但不超过 `limits.body-buffer`。
+
 #### <span class="concord-new-field">-1</span> {#max-size-minus-1}
+
+```text
+big = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,max-size=-1,script-path=big.js
+```
 
 写 `-1`：取满 `limits.body-buffer`。
 
-```text
-big = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,max-size=-1,script-path=big.js
-```
-
-```text
-big = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,max-size=-1,script-path=big.js
-```
-
 ## <span class="concord-new-field">cronexp</span> {#cronexp}
-
-`cron` 类脚本的运行时刻表达式，必填。
 
 ```text
 daily = type=cron,cronexp="0 9 * * *",script-path=daily.js
 daily = type=cron,cronexp="0 0 9 * * *",script-path=daily.js
-```
-
-五段：分 时 日 月 周。六段时首段为秒。
-
-```text
 daily = type=cron,cronexp="0,30 9-17 * * mon-fri",script-path=daily.js
 daily = type=cron,cronexp="*/15 * * * *",script-path=daily.js
 daily = type=cron,cronexp="0 9 ? * mon",script-path=daily.js
-```
-
-- `*`
-- `?`
-- 单值
-- 逗号列表
-- `a-b` 范围
-- `/步长`
-
-```text
 daily = type=cron,cronexp="0 9 * jan mon",script-path=daily.js
 daily = type=cron,cronexp="0 9 * * 0",script-path=daily.js
 daily = type=cron,cronexp="0 9 * * 7",script-path=daily.js
-```
-
-月可写 `jan` 至 `dec`，周可写 `sun` 至 `sat`；周的 `0` 与 `7` 都是周日。
-
-```text
 daily = type=cron,cronexp="0 9 1 * mon",script-path=daily.js
-```
-
-日与周都限定时，任一命中即运行。
-
-运行时刻按设备本地时间。
-
-```text
 daily = type=cron,cronexp="0 9 * * mon-fri",script-path=daily.js
 ```
 
+`cron` 类脚本的运行时刻表达式，必填。五段：分 时 日 月 周。六段时首段为秒。`*`、`?`、单值、逗号列表、`a-b` 范围、`/步长`。月可写 `jan` 至 `dec`，周可写 `sun` 至 `sat`；周的 `0` 与 `7` 都是周日。日与周都限定时，任一命中即运行。运行时刻按设备本地时间。
+
 ## <span class="concord-new-field">event-name</span> {#event-name}
 
-`event` 类脚本运行的事件名，必填。
-
-- `network-changed`
-- `engine-started`
-- `profile-reloaded`
-
-```text
-net = type=event,event-name=network-changed,script-path=net.js
-```
+`event` 类脚本运行的事件名，必填。`network-changed`、`engine-started`、`profile-reloaded`
 
 ## <span class="concord-new-field">tag</span> {#tag}
-
-旧式行的名称。
 
 ```text
 http-request ^https://api\.example\.com/ script-path=clean.js,tag=clean,requires-body=true
 ```
+
+旧式行的名称。
 
 ### <span class="concord-new-field">命名行</span> {#tag-named-line}
 
@@ -588,35 +481,21 @@ clean = type=http-response,pattern=^https://api\.example\.com/,script-path=clean
 
 ### <span class="concord-new-field">旧式行不写 tag</span> {#tag-legacy-omitted}
 
-不写时，名称为脚本文件名或类型后的值，见下。
+不写时，名称为脚本文件名或类型后的值，见下。HTTP 类、`cron`、`event` 以脚本文件名作名称；`generic`、`rule`、`dns` 以类型后的值作名称，值也没有时用文件名。
 
 #### <span class="concord-new-field">http-request</span> {#tag-legacy-http-request}
 
-HTTP 类以脚本文件名作名称。
-
 #### <span class="concord-new-field">http-response</span> {#tag-legacy-http-response}
-
-HTTP 类以脚本文件名作名称。
 
 #### <span class="concord-new-field">cron</span> {#tag-legacy-cron}
 
-`cron` 类以脚本文件名作名称。
-
 #### <span class="concord-new-field">event</span> {#tag-legacy-event}
-
-`event` 类以脚本文件名作名称。
 
 #### <span class="concord-new-field">generic</span> {#tag-legacy-generic}
 
-`generic` 类以类型后的值作名称。值也没有时用文件名。
-
 #### <span class="concord-new-field">rule</span> {#tag-legacy-rule}
 
-`rule` 类以类型后的值作名称。值也没有时用文件名。
-
 #### <span class="concord-new-field">dns</span> {#tag-legacy-dns}
-
-`dns` 类以类型后的值作名称。值也没有时用文件名。
 
 ## <span class="concord-new-field">旧式行</span> {#legacy}
 
@@ -641,10 +520,6 @@ HTTP 类的值是 `pattern`。
 `event` 的值是事件名。
 
 ### <span class="concord-new-field">network-changed</span> {#legacy-network-changed}
-
-```text
-network-changed script-path=net.js,tag=net
-```
 
 行首 `network-changed` 等同 `event` 类的 `network-changed` 事件。
 

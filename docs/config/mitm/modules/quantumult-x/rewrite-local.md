@@ -8,11 +8,9 @@ host-suffix, ads.example.com, reject
 
 ### <span class="concord-new-title">行形判定</span> {#rewrite-local-forms}
 
-段内各行按过滤规则、重写、任务三种行形判定。
-
 ### <span class="concord-new-title">省略时</span> {#rewrite-local-omitted}
 
-重写行也可以写成裸行，或写在另外两个 `_local` 段内。作用相同。
+重写行也可以写成裸行，或写在另外两个 `_local` 段内，作用相同。
 
 ### <span class="concord-new-title">段名不限定行形</span> {#rewrite-local-name}
 
@@ -23,7 +21,7 @@ host-suffix, ads.example.com, reject
 host-suffix, ads.example.com, reject
 ```
 
-过滤规则行进入规则表。位置排在配置规则之前。
+过滤规则行进入规则表，位置排在配置规则之前。
 
 ### <span class="concord-new-title">重写行</span> {#rewrite-local-rewrite}
 
@@ -35,5 +33,3 @@ host-suffix, ads.example.com, reject
 重写行进入 `mitm.url-rewrite`。
 
 ### <span class="concord-new-title">MITM 键行</span> {#rewrite-local-mitm-key}
-
-MITM 键行写在裸行或 `[mitm]` 段中判定。

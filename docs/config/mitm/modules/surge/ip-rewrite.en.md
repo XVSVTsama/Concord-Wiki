@@ -8,19 +8,7 @@
 192.168.1.10 = drop
 ```
 
-The prefix length may be omitted, and a single address counts as a host route.
-
-### <span class="concord-new-title">Position</span>
-
-The lines go before the configuration's own rules, together with the `[Rule]` lines as module rules.
-
-### <span class="concord-new-title">Case of actions</span>
-
-Actions are case-insensitive.
-
-### <span class="concord-new-title">Omitted</span>
-
-Omitting this section means no such rules.
+The prefix length may be omitted, a single address counting as a host route, and the action is case-insensitive; lines come before the configuration's own rules as module rules together with `[Rule]` lines, and omitting this section means no such rules.
 
 ## <span class="concord-new-title">reject</span> {#ip-rewrite-reject}
 
@@ -39,4 +27,4 @@ Reject, corresponding to the `REJECT` policy.
 192.168.1.10 = drop
 ```
 
-Silently dropped, corresponding to the `REJECT-DROP` policy.
+Silently drop, corresponding to the `REJECT-DROP` policy.

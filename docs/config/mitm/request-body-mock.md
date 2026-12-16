@@ -23,11 +23,7 @@ description: "Concord MITM 重写行 request-body-mock：以固定数据作为�
 
 ### <span class="concord-new-field">不再出现的头部</span> {#request-body-mock-removed-headers}
 
-- `Content-Encoding`
-- `Transfer-Encoding`
-- `Trailer`
-
-以上头部不再出现。长度与新正文一致。
+`Content-Encoding`、`Transfer-Encoding`、`Trailer`。以上头部不再出现。长度与新正文一致。
 
 ## <span class="concord-new-field">后续阶段</span> {#request-body-mock-later-stages}
 

@@ -1,6 +1,5 @@
 ---
-description: "Плагины Loon MITM в Concord: объявления [Argument],
-устаревшие и новые строки [Rewrite], новые строки скриптов."
+description: "Плагины Loon MITM в Concord: объявления [Argument], устаревшие и новые строки [Rewrite], новые строки скриптов."
 ---
 
 # <span class="concord-new-title">Плагины Loon</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#loon}
@@ -22,69 +21,7 @@ cron "0 9 * * *" then script("https://cdn.test/daily.js") with tag="Daily"
 hostname = api.example.com, ads.example.com
 ```
 
-### <span class="concord-new-title">[Argument]</span>
-
-```text
-enabled = switch,true
-host = input,api.example.com
-```
-
-Их значения можно менять в настройках модуля.
-
-### <span class="concord-new-title">[Rule]</span>
-
-```text
-DOMAIN-SUFFIX,example.com
-```
-
-В строке `[Rule]` политика не указана. Политика — `DIRECT`.
-
-### <span class="concord-new-title">[Rewrite]: устаревшие строки</span>
-
-```text
-^https://ads\.example\.com/ reject
-^https://api\.example\.com/ header-add X-Host {host}
-```
-
-`{host}` заменяется значением аргумента `host`.
-
-### <span class="concord-new-title">[Rewrite]: новая строка</span>
-
-```text
-response if ${enabled} == true && ${url} ~= /^https:\/\/api\.example\.com\// then response.json.delete("data.ads")
-```
-
-### <span class="concord-new-title">[Script]</span>
-
-```text
-cron "0 9 * * *" then script("https://cdn.test/daily.js") with tag="Daily"
-```
-
-### <span class="concord-new-title">[MITM]</span>
-
-```text
-hostname = api.example.com, ads.example.com
-```
-
-### <span class="concord-new-title">Общие разделы</span>
-
-```text
-[General]
-[Rule]
-[Script]
-```
-
-Ключи Surge в `[General]`, базовая форма `[Rule]` и устаревшие строки
-`[Script]` находятся в разделе [Модули Surge](../surge/index.md).
-
-### <span class="concord-new-title">#!tag</span>
-
-```text
-#!tag=<категория>
-```
-
-В метаданных `#!tag` — текст отображения категории, когда нет
-`#!category`.
+Значения аргументов можно менять в настройках модуля, а `{host}` заменяется значением аргумента `host`; у строки `[Rule]` без политики политика — `DIRECT`. Ключи Surge в `[General]`, базовая форма `[Rule]` и устаревшие строки `[Script]` находятся в разделе [Модули Surge](../surge/index.md); в метаданных `#!tag=<категория>` — текст отображения категории, когда нет `#!category`.
 
 ## <span class="concord-new-title">Аргументы</span> {#argument}
 

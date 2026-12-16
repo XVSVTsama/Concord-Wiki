@@ -14,11 +14,7 @@ description: "Строки перезаписи MITM в Concord: списки и
 
 ### <span class="concord-new-field">Пять списков</span> {#five-lists}
 
-- `url-rewrite`
-- `header-rewrite`
-- `body-rewrite`
-- `map-local`
-- `request-body-mock`
+`url-rewrite`, `header-rewrite`, `body-rewrite`, `map-local`, `request-body-mock`
 
 ### <span class="concord-new-field">Пустые строки и комментарии</span> {#blank-and-comment-lines}
 
@@ -29,152 +25,119 @@ description: "Строки перезаписи MITM в Concord: списки и
 
 ### <span class="concord-new-field">Порядок выполнения</span> {#execution-order}
 
-**перезапись заголовков запроса → перезапись URL и Map Local → подмена тела запроса → перезапись тела запроса → скрипты запроса**
-
-**перезапись заголовков ответа → перезапись тела ответа → скрипты ответа**
+**перезапись заголовков запроса → перезапись URL и Map Local → подмена тела запроса → перезапись тела запроса → скрипты запроса**; **перезапись заголовков ответа → перезапись тела ответа → скрипты ответа**
 
 ### <span class="concord-new-field">Первое совпадение</span> {#first-match}
 
-- `url-rewrite`
-- `map-local`
-- `request-body-mock`
-
-Три вида выше выполняют только первую совпавшую строку.
+`url-rewrite`, `map-local`, `request-body-mock`. Три вида выше выполняют только первую совпавшую строку.
 
 ### <span class="concord-new-field">Все совпадения</span> {#all-matches}
 
-- `header-rewrite`
-- `body-rewrite`
-
-Два вида выше выполняют все строки в порядке списка. Последующие строки видят то, что изменили предыдущие.
+`header-rewrite`, `body-rewrite`. Два вида выше выполняют все строки в порядке списка. Последующие строки видят то, что изменили предыдущие.
 
 ## <span class="concord-new-field">Общий синтаксис</span> {#通用语法}
 
 ```text
 ^https://api\.example\.com/v1/ https://api.example.com/v2/ 307
-```
-
-```text
 http-response ^https://api\.example\.com/ "a b" "c d"
-```
-
-```text
 http-request ^https://api\.example\.com/\d+ header-add X-Id "a\"b"
-```
-
-```text
 ^https://api\.example\.com/config data-type=json data="{"k":1}"
-```
-
-```text
-^https://ads\.example\.com/ reject-dict
-```
-
-Строка совпадает, когда её регулярное выражение URL совпадает с любой частью всего URL; `^` ограничивает совпадение началом.
-
-```text
 ^(?i)https://ads\.example\.com/ reject-dict
 ```
 
-Регулярные выражения по умолчанию чувствительны к регистру. `(?i)` означает нечувствительность к регистру.
+Строка совпадает, когда её регулярное выражение URL совпадает с любой частью всего URL; `^` ограничивает совпадение началом. Регулярные выражения по умолчанию чувствительны к регистру. `(?i)` означает нечувствительность к регистру.
 
 ### <span class="concord-new-field">$1</span> {#ref-1}
-
-Группа захвата 1; пусто, если группа не участвовала в совпадении.
 
 ```text
 ^https://old\.example\.com/(.*)$ https://new.example.com/$1 header
 ```
 
-### <span class="concord-new-field">$2</span> {#ref-2}
+Группа захвата 1; пусто, если группа не участвовала в совпадении.
 
-Группа захвата 2; пусто, если группа не участвовала в совпадении.
+### <span class="concord-new-field">$2</span> {#ref-2}
 
 ```text
 ^https://old\.example\.com/([^/]+)/(.*)$ https://new.example.com/$2 header
 ```
 
-### <span class="concord-new-field">${host}</span> {#ref-name}
+Группа захвата 2; пусто, если группа не участвовала в совпадении.
 
-Содержимое именованной группы захвата `(?<host>…)`
+### <span class="concord-new-field">${host}</span> {#ref-name}
 
 ```text
 ^https://(?<host>[^.]+)\.example\.com/ https://example.com/${host} header
 ```
 
-### <span class="concord-new-field">$&</span> {#ref-amp}
+Содержимое именованной группы захвата `(?<host>…)`
 
-Весь совпавший текст.
+### <span class="concord-new-field">$&</span> {#ref-amp}
 
 ```text
 ^https://api\.example\.com/.*$ https://new.example.com/$& header
 ```
 
-### <span class="concord-new-field">$0</span> {#ref-0}
-
 Весь совпавший текст.
+
+### <span class="concord-new-field">$0</span> {#ref-0}
 
 ```text
 ^https://api\.example\.com/.*$ https://new.example.com/$0 header
 ```
 
-### <span class="concord-new-field">$`</span> {#ref-backtick}
+Весь совпавший текст.
 
-Текст перед совпадением
+### <span class="concord-new-field">$`</span> {#ref-backtick}
 
 ```text
 ^https://api\.example\.com/.*$ https://new.example.com/$` header
 ```
 
-### <span class="concord-new-field">$'</span> {#ref-quote}
+Текст перед совпадением
 
-Текст после совпадения
+### <span class="concord-new-field">$'</span> {#ref-quote}
 
 ```text
 ^https://api\.example\.com/.*$ https://new.example.com/$' header
 ```
 
-### <span class="concord-new-field">$_</span> {#ref-underscore}
+Текст после совпадения
 
-Весь заменяемый текст
+### <span class="concord-new-field">$_</span> {#ref-underscore}
 
 ```text
 ^https://api\.example\.com/.*$ https://new.example.com/$_ header
 ```
 
-### <span class="concord-new-field">$$</span> {#ref-dollar}
+Весь заменяемый текст
 
-Буквальный `$`
+### <span class="concord-new-field">$$</span> {#ref-dollar}
 
 ```text
 ^https://api\.example\.com/ https://new.example.com/$$ header
 ```
 
+Буквальный `$`
+
 ## <span class="concord-new-field">Условия по заголовкам</span> {#头部条件}
 
-- `header-rewrite`
-- `body-rewrite`
-- `map-local`
-- `request-body-mock`
-- HTTP-скрипты
-
-Соответствующая форма в `url-rewrite` — `url-and-header`.
+`header-rewrite`, `body-rewrite`, `map-local`, `request-body-mock`, HTTP-скрипты Соответствующая форма в `url-rewrite` — `url-and-header`.
 
 ### <span class="concord-new-field">request-head</span> {#request-head}
-
-Могут нести правила запроса и ответа; проверяется по тексту заголовков запроса.
 
 ```text
 http-request ^https://api\.example\.com/ request-head "(?i)^X-App-Version: 2\." header-add X-Seen yes
 ```
 
-### <span class="concord-new-field">response-head</span> {#response-head}
+Могут нести правила запроса и ответа; проверяется по тексту заголовков запроса.
 
-Могут нести правила ответа; проверяется по тексту заголовков ответа.
+### <span class="concord-new-field">response-head</span> {#response-head}
 
 ```text
 http-response ^https://api\.example\.com/ response-head "^HTTP/1\.1 200" header-add X-Seen yes
 ```
+
+Могут нести правила ответа; проверяется по тексту заголовков ответа.
 
 ### <span class="concord-new-field">Оба условия вместе</span> {#both-head-conditions}
 

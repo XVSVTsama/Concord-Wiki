@@ -1,7 +1,5 @@
 # <span class="concord-new-title">Tasks</span> <span class="concord-new-badge">✦ New in Concord</span> {#task}
 
-A task runs a script on a schedule, when the network changes, or manually.
-
 ```text
 <cron expression> <script>[,parameters…]
 event-network <script>[,parameters…]
@@ -10,7 +8,7 @@ event-interaction <script>[,parameters…]
 
 ### <span class="concord-new-title">Script</span> {#script}
 
-The script is a remote URL or a relative path (a module attachment). It is taken as the part before the first comma.
+The script is a remote URL or a relative path (a module attachment); it is taken as the part before the first comma.
 
 ### <span class="concord-new-title">Parameters</span> {#parameters}
 
@@ -18,11 +16,11 @@ The script is a remote URL or a relative path (a module attachment). It is taken
 0 9 * * * https://cdn.test/daily.js, tag=Daily, enabled=false
 ```
 
-Parameters after the script are comma-separated `name=value` pairs. Parameter names are case-insensitive and are judged in the order they appear.
+Parameters after the script are comma-separated `name=value` pairs; parameter names are case-insensitive and are judged in the order they appear.
 
 ### <span class="concord-new-title">`mitm.script`</span> {#task-target}
 
-Tasks land in `mitm.script`. The run timeout is 60 seconds.
+Tasks land in `mitm.script`; the run timeout is 60 seconds.
 
 ## <span class="concord-new-title">`cron`</span> {#cron}
 
@@ -49,14 +47,7 @@ Fields consist only of letters, digits, and `*?/,-#`.
 
 ### <span class="concord-new-title">Field forms</span> {#cron-forms}
 
-A field may be:
-
-- `*`
-- `?`
-- a single value
-- a comma list
-- an `a-b` range
-- a `/step`
+A field may be `*`, `?`, a single value, a comma list, an `a-b` range, or a `/step`.
 
 ### <span class="concord-new-title">Month and weekday names</span> {#cron-names}
 
@@ -65,7 +56,7 @@ A field may be:
 0 9 * * mon-fri https://cdn.test/weekday.js
 ```
 
-Months may be written `jan` to `dec`. Weekdays may be written `sun` to `sat`.
+Months may be written `jan` to `dec`; weekdays may be written `sun` to `sat`.
 
 ### <span class="concord-new-title">Weekday `0` and `7`</span> {#cron-sunday}
 
@@ -77,11 +68,11 @@ The script contains `.js` or `://`.
 
 ### <span class="concord-new-title">When omitted</span> {#cron-omitted}
 
-The expression and the script are required. There is no default time.
+The expression and the script are required; there is no default time.
 
 ### <span class="concord-new-title">`cron` kind</span> {#cron-kind}
 
-It lands in the `cron` kind of `mitm.script`. It runs on schedule in the device's local time.
+It lands in the `cron` kind of `mitm.script`; it runs on schedule in the device's local time.
 
 ### <span class="concord-new-title">Day and weekday both limited</span> {#cron-day-weekday}
 
@@ -119,15 +110,15 @@ The script is required.
 
 ### <span class="concord-new-title">`event` kind</span> {#event-network-kind}
 
-It lands in the `event` kind of `mitm.script`. The event is `network-changed`.
+It lands in the `event` kind of `mitm.script`; the event is `network-changed`.
 
 ### <span class="concord-new-title">On a network change</span> {#event-network-run}
 
-It runs when the network changes. `$event.name` in the script is the event name.
+It runs when the network changes; `$event.name` in the script is the event name.
 
 ### <span class="concord-new-title">Manual runs</span> {#event-network-manual}
 
-Tasks of this kind can also be run manually. On a manual run, `$event.name` is `"manually"`.
+Tasks of this kind can also be run manually; on a manual run, `$event.name` is `"manually"`.
 
 ## <span class="concord-new-title">`event-interaction`</span> {#event-interaction}
 
@@ -149,11 +140,11 @@ It lands in the `generic` kind of `mitm.script`.
 
 ### <span class="concord-new-title">Manual runs</span> {#event-interaction-run}
 
-It runs when run manually by task name. On a manual run, `$trigger` is `"button"`.
+It runs when run manually by task name; on a manual run, `$trigger` is `"button"`.
 
 ### <span class="concord-new-title">Task name</span> {#event-interaction-name}
 
-The task name comes from the `tag` parameter. Without one, it is the script file name.
+The task name comes from the `tag` parameter; without one, it is the script file name.
 
 ## <span class="concord-new-title">`tag`</span> {#tag}
 
@@ -163,15 +154,13 @@ The task name comes from the `tag` parameter. Without one, it is the script file
 
 ### <span class="concord-new-title">Value</span> {#tag-value}
 
-The value is the task's display name, the text after `tag=` up to the next comma. The value may contain `=`.
+The value is the task's display name, the text after `tag=` up to the next comma; the value may contain `=`.
 
 ### <span class="concord-new-title">Default</span> {#tag-default}
 
-The default is the script file name, the file-name part of the script path. Anything after `?` or `#` in the path does not count into the name.
+The default is the script file name, the file-name part of the script path; anything after `?` or `#` in the path does not count into the name.
 
 ### <span class="concord-new-title">Use of the name</span> {#tag-use}
-
-`tag` is the task's name in lists and for manual runs.
 
 ### <span class="concord-new-title">Written empty</span> {#tag-empty}
 
@@ -183,8 +172,6 @@ Written several times, the last non-empty value counts.
 
 ### <span class="concord-new-title">Parameter-name case</span> {#tag-case}
 
-Parameter names are case-insensitive.
-
 ## <span class="concord-new-title">`enabled`</span> {#enabled}
 
 ```text
@@ -193,7 +180,7 @@ Parameter names are case-insensitive.
 
 ### <span class="concord-new-title">`false`</span> {#enabled-false}
 
-`false` is case-insensitive and disables. Other values correspond to the enabled state.
+`false` is case-insensitive and disables; other values correspond to the enabled state.
 
 ### <span class="concord-new-title">Default</span> {#enabled-default}
 
@@ -201,7 +188,7 @@ The default is enabled.
 
 ### <span class="concord-new-title">When disabled</span> {#enabled-disabled}
 
-With `enabled=false` the line's task is disabled. It does not enter the run list of `mitm.script`.
+With `enabled=false` the line's task is disabled; it does not enter the run list of `mitm.script`.
 
 ### <span class="concord-new-title">Position relative to `tag`</span> {#enabled-position}
 
@@ -210,8 +197,6 @@ With `enabled=false` the line's task is disabled. It does not enter the run list
 0 9 * * * https://cdn.test/daily.js, tag=Daily, enabled=false
 ```
 
-Parameters are judged in the order they appear. This parameter acts the same before or after `tag`.
+Parameters are judged in the order they appear; this parameter acts the same before or after `tag`.
 
 ### <span class="concord-new-title">Parameter-name case</span> {#enabled-case}
-
-Parameter names are case-insensitive.

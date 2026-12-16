@@ -4,9 +4,6 @@ description: "Concord MITM 模块：Surge、Loon、Quantumult X、Stash 四种�
 
 # <span class="concord-new-title">模块</span> <span class="concord-new-badge">✦ Concord 新增</span> {#index}
 
-`mitm.modules` 列出模块。Concord 读取 Surge、Loon、
-Quantumult X 与 Stash 四种格式的模块。
-
 ```{.yaml linenums="1"}
 mitm:
   enable: true
@@ -25,13 +22,11 @@ mitm:
         hostname = %APPEND% *.example.com
 ```
 
-`path` 与 `text` 二选一。
+`mitm.modules` 列出模块。Concord 读取 Surge、Loon、Quantumult X 与 Stash 四种格式的模块。`path` 与 `text` 二选一。
 
 ## <span class="concord-new-title">四种格式</span> {#formats}
 
 ### <span class="concord-new-field">Surge</span> {#format-surge}
-
-`.sgmodule`，段式文本，`#!arguments` 声明参数。[Surge 模块](surge/index.md)
 
 ```text
 #!name=example
@@ -39,55 +34,47 @@ mitm:
 hostname = %APPEND% *.example.com
 ```
 
-### <span class="concord-new-field">Loon</span> {#format-loon}
+`.sgmodule`，段式文本，`#!arguments` 声明参数。[Surge 模块](surge/index.md)
 
-插件：Surge 段之外还有 `[Rewrite]`、`[Argument]` 与新式行。[Loon 插件](loon/index.md)
+### <span class="concord-new-field">Loon</span> {#format-loon}
 
 ```text
 [Rewrite]
 ```
 
-### <span class="concord-new-field">Quantumult X</span> {#format-quantumult-x}
+插件：Surge 段之外还有 `[Rewrite]`、`[Argument]` 与新式行。[Loon 插件](loon/index.md)
 
-片段：裸行与 `[rewrite_local]` 等段。[Quantumult X 片段](quantumult-x/index.md)
+### <span class="concord-new-field">Quantumult X</span> {#format-quantumult-x}
 
 ```text
 [rewrite_local]
 ```
 
-### <span class="concord-new-field">Stash</span> {#format-stash}
+片段：裸行与 `[rewrite_local]` 等段。[Quantumult X 片段](quantumult-x/index.md)
 
-`.stoverride`，YAML 覆写。[Stash 覆写](stash/index.md)
+### <span class="concord-new-field">Stash</span> {#format-stash}
 
 ```text
 http:
 ```
 
-格式按内容识别，见[格式识别](#recognition)。
+`.stoverride`，YAML 覆写。[Stash 覆写](stash/index.md)。格式按内容识别，见[格式识别](#recognition)。
 
 ## <span class="concord-new-field">name</span> {#name}
-
-模块名，字符串，默认为空，模块间唯一。
 
 ```yaml
 modules:
   - name: example
     path: example.sgmodule
 ```
+
+模块名，字符串，默认为空，模块间唯一。
 
 ## <span class="concord-new-field">path</span> {#path}
 
 模块文件路径，字符串，无默认值，相对主目录下的 `mitm/` 目录。
 
-```yaml
-modules:
-  - name: example
-    path: example.sgmodule
-```
-
 ## <span class="concord-new-field">text</span> {#text}
-
-模块全文，字符串，无默认值，直接写在配置里。
 
 ```yaml
 modules:
@@ -97,11 +84,9 @@ modules:
       hostname = %APPEND% *.example.com
 ```
 
-与 `path` 二选一；两者都给时以 `text` 为准。
+模块全文，字符串，无默认值，直接写在配置里。与 `path` 二选一；两者都给时以 `text` 为准。
 
 ## <span class="concord-new-field">enabled</span> {#enabled}
-
-是否启用，布尔值，默认开启（`true`）。
 
 ```yaml
 modules:
@@ -110,11 +95,9 @@ modules:
     enabled: false
 ```
 
-关闭（`false`）时模块内容不合并进来，它引用的远程文件也不抓取。
+是否启用，布尔值，默认开启（`true`）。关闭（`false`）时模块内容不合并进来，它引用的远程文件也不抓取。
 
 ## <span class="concord-new-field">arguments</span> {#arguments}
-
-传给模块的参数值，映射，默认为空。键是参数名，值是给该参数的值。
 
 ```{.yaml linenums="1"}
 mitm:
@@ -125,6 +108,8 @@ mitm:
         host: api.example.com
         on: true
 ```
+
+传给模块的参数值，映射，默认为空。键是参数名，值是给该参数的值。
 
 ### <span class="concord-new-field">标量值</span> {#arguments-scalars}
 
@@ -144,8 +129,6 @@ mitm:
 
 ## <span class="concord-new-field">attachments</span> {#attachments}
 
-模块引用的相对路径到资源目录中文件的映射，默认为空。键是模块里写的相对路径，值是主目录下 `mitm/resources/` 中的文件名。
-
 ```yaml
 modules:
   - name: example
@@ -154,14 +137,11 @@ modules:
       clean.js: clean.js
 ```
 
+模块引用的相对路径到资源目录中文件的映射，默认为空。键是模块里写的相对路径，值是主目录下 `mitm/resources/` 中的文件名。
+
 ### <span class="concord-new-field">相对路径引用</span> {#attachments-references}
 
-- 脚本
-- Map Local 文件
-- jq 文件
-- 规则集
-
-以上相对路径引用经此映射对应到实际文件。
+脚本、Map Local 文件、jq 文件、规则集以上相对路径引用经此映射对应到实际文件。
 
 ### <span class="concord-new-field">URL 引用</span> {#attachments-url-references}
 
@@ -169,13 +149,13 @@ modules:
 
 ## <span class="concord-new-field">module-policy</span> {#module-policy}
 
-`module-policy` 写在 `mitm` 下，对全部模块起作用。模块策略名到配置出站名的映射，默认为空。
-
 ```{.yaml linenums="1"}
 mitm:
   module-policy:
     Proxy: 节点组名
 ```
+
+`module-policy` 写在 `mitm` 下，对全部模块起作用。模块策略名到配置出站名的映射，默认为空。
 
 ### <span class="concord-new-field">已映射的名字</span> {#module-policy-mapped}
 
@@ -187,75 +167,32 @@ mitm:
 
 ### <span class="concord-new-field">内建策略</span> {#module-policy-builtins}
 
-- `DIRECT`
-- `REJECT`
-
-以上内建策略不经映射。
+`DIRECT`、`REJECT`。以上内建策略不经映射。
 
 ## <span class="concord-new-field">module-language</span> {#module-language}
-
-`module-language` 写在 `mitm` 下，对全部模块起作用。
-字符串，默认为空。需求表达式的 `LANGUAGE` 变量取此值，
-见[需求表达式](#requirement)。
 
 ```{.yaml linenums="1"}
 mitm:
   module-language: zh-Hans
 ```
 
+`module-language` 写在 `mitm` 下，对全部模块起作用。字符串，默认为空。需求表达式的 `LANGUAGE` 变量取此值，见[需求表达式](#requirement)。
+
 ## <span class="concord-new-field">格式识别</span> {#recognition}
 
 ### <span class="concord-new-field">Stash</span> {#recognition-stash}
 
-```text
-http:
-```
-
-没有形如 `[…]` 的行、能按 YAML 读，且顶层含以下任一键：
-
-- `http`
-- `script-providers`
-- `cron`
-- `rules`
-- `tiles`
-- `dns`
-- `hosts`
+没有形如 `[…]` 的行、能按 YAML 读，且顶层含以下任一键：`http`、`script-providers`、`cron`、`rules`、`tiles`、`dns`、`hosts`
 
 ### <span class="concord-new-field">Loon</span> {#recognition-loon}
 
-```text
-[Rewrite]
-```
-
-出现以下任一段：
-
-- `[Rewrite]`
-- `[Argument]`
-- `[Remote Rule]`
-- `[Plugin]`
+出现以下任一段：`[Rewrite]`、`[Argument]`、`[Remote Rule]`、`[Plugin]`
 
 ### <span class="concord-new-field">Quantumult X</span> {#recognition-quantumult-x}
 
-```text
-[rewrite_local]
-```
-
-出现以下任一段：
-
-- `[rewrite_local]`
-- `[filter_local]`
-- `[task_local]`
-- `[rewrite_remote]`
-- `[filter_remote]`
-- `[server_remote]`
-
-或第一个段之前有可识别的 Quantumult X 裸行。
+出现以下任一段：`[rewrite_local]`、`[filter_local]`、`[task_local]`、`[rewrite_remote]`、`[filter_remote]`、`[server_remote]`。或第一个段之前有可识别的 Quantumult X 裸行。
 
 ### <span class="concord-new-field">Surge</span> {#recognition-surge}
-
-```text
-[MITM]
-```
 
 其余段式文本的缺省。
 
@@ -276,81 +213,41 @@ Surge 的段在 Loon 插件里同样生效。`[MITM]` 在 Quantumult X 片段里
 
 ### <span class="concord-new-field">#! 声明行</span> {#meta-declarations}
 
-```text
-#!name=example
-```
-
 ### <span class="concord-new-field">#!name=example</span> {#meta-name}
 
 模块名。
-
-```text
-#!name=example
-```
 
 ### <span class="concord-new-field">#!desc=example</span> {#meta-desc}
 
 说明。
 
-```text
-#!desc=example
-```
-
 ### <span class="concord-new-field">#!author=example</span> {#meta-author}
 
 作者。
-
-```text
-#!author=example
-```
 
 ### <span class="concord-new-field">#!icon=https://example.com/icon.png</span> {#meta-icon}
 
 图标。
 
-```text
-#!icon=https://example.com/icon.png
-```
-
 ### <span class="concord-new-field">#!homepage=https://example.com/</span> {#meta-homepage}
 
 主页。
-
-```text
-#!homepage=https://example.com/
-```
 
 ### <span class="concord-new-field">#!category=example</span> {#meta-category}
 
 分类。
 
-```text
-#!category=example
-```
-
 ### <span class="concord-new-field">#!arguments-desc=example</span> {#meta-arguments-desc}
 
 参数说明。
-
-```text
-#!arguments-desc=example
-```
 
 ### <span class="concord-new-field">#!system=iOS</span> {#meta-system}
 
 适用系统
 
-```text
-#!system=iOS
-```
-
 ### <span class="concord-new-field">#!tag=example</span> {#meta-tag}
 
 Loon 的分类，`#!category` 未给时作分类
-
-```text
-#!tag=example
-```
 
 ### <span class="concord-new-field">键的值</span> {#meta-values}
 
@@ -492,19 +389,19 @@ LANGUAGE ENDSWITH 'Hans'
 
 ### <span class="concord-new-field">LIKE</span> {#requirement-op-20}
 
-`*`、`?` 为通配。
-
 ```text
 LANGUAGE LIKE 'zh*'
 ```
 
-### <span class="concord-new-field">MATCHES</span> {#requirement-op-21}
+`*`、`?` 为通配。
 
-正则，整串匹配。
+### <span class="concord-new-field">MATCHES</span> {#requirement-op-21}
 
 ```text
 LANGUAGE MATCHES 'zh.*'
 ```
+
+正则，整串匹配。
 
 ### <span class="concord-new-field">SYSTEM</span> {#system}
 
@@ -512,49 +409,39 @@ LANGUAGE MATCHES 'zh.*'
 SYSTEM == 'iOS'
 ```
 
-在以下系统上为相应系统名：
-
-- macOS
-- iOS
-- tvOS
-
-其他系统上与这三个系统名的相等比较均不成立。
+在以下系统上为相应系统名：macOS、iOS、tvOS其他系统上与这三个系统名的相等比较均不成立。
 
 ### <span class="concord-new-field">LANGUAGE</span> {#language}
-
-`module-language` 的值
 
 ```text
 LANGUAGE == 'zh-Hans'
 ```
 
-### <span class="concord-new-field">CORE_VERSION</span> {#core-version}
+`module-language` 的值
 
-参与数值比较，比较结果参与决定模块或行是否保留
+### <span class="concord-new-field">CORE_VERSION</span> {#core-version}
 
 ```text
 CORE_VERSION >= 20
 ```
 
-### <span class="concord-new-field">SYSTEM_VERSION</span> {#system-version}
+参与数值比较，比较结果参与决定模块或行是否保留
 
-与非空字符串的相等比较均不成立
+### <span class="concord-new-field">SYSTEM_VERSION</span> {#system-version}
 
 ```text
 SYSTEM_VERSION == '17'
 ```
 
-### <span class="concord-new-field">DEVICE_MODEL</span> {#device-model}
-
 与非空字符串的相等比较均不成立
+
+### <span class="concord-new-field">DEVICE_MODEL</span> {#device-model}
 
 ```text
 DEVICE_MODEL == 'example'
 ```
 
 ### <span class="concord-new-field">DEVICE_NAME</span> {#device-name}
-
-与非空字符串的相等比较均不成立
 
 ```text
 DEVICE_NAME == 'example'
@@ -572,15 +459,13 @@ DEVICE_NAME == 'example'
 
 #### <span class="concord-new-field">hostname = %APPEND% *.example.com #!REQUIREMENT SYSTEM == 'iOS'</span> {#line-requirement-1}
 
-也可写 ` //!REQUIREMENT SYSTEM == 'iOS'`
-
 ```text
 hostname = %APPEND% *.example.com #!REQUIREMENT SYSTEM == 'iOS'
 ```
 
-#### <span class="concord-new-field">hostname = %APPEND% *.example.com #!IOS-ONLY</span> {#line-requirement-2}
+也可写 ` //!REQUIREMENT SYSTEM == 'iOS'`
 
-只在 iOS 保留；`#!MACOS-ONLY`、`#!TVOS-ONLY` 同理，系统标记也可写 `//!` 开头
+#### <span class="concord-new-field">hostname = %APPEND% *.example.com #!IOS-ONLY</span> {#line-requirement-2}
 
 ```text
 hostname = %APPEND% *.example.com #!IOS-ONLY
@@ -588,32 +473,15 @@ hostname = %APPEND% *.example.com #!MACOS-ONLY
 hostname = %APPEND% *.example.com #!TVOS-ONLY
 ```
 
+只在 iOS 保留；`#!MACOS-ONLY`、`#!TVOS-ONLY` 同理，系统标记也可写 `//!` 开头
+
 ## <span class="concord-new-field">合并顺序</span> {#merge-order}
 
-合并结果中，模块之间按 `modules` 的顺序。
-
-- 模块规则排在配置自身规则之前；模块的规则集在合并结果中为规则提供者。
-- `hostname` 的 `%INSERT%` 行跟在配置 `hostname` 之后、
-  其他模块的追加行之前。
-- `hostname` 的 `%APPEND%` 行与不带标记的行跟在配置 `hostname`
-  与全部 `%INSERT%` 行之后。
-- `hostname-disabled`、`client-source-address`、免校验主机
-  跟在配置对应列表之后。
-- 重写行、Map Local、脚本行跟在配置自身行之后。
-- `nameserver-policy`、`hosts` 条目同域名覆盖配置条目，
-  模块间后者覆盖前者。
-- DNS 列表（`nameserver` 等）排在配置列表之前、之后，
-  或替换它，见各格式页。
-
-任一模块开启 `h2` 时，合并结果的 `h2` 开启。
+合并结果中，模块之间按 `modules` 的顺序。模块规则排在配置自身规则之前；模块的规则集在合并结果中为规则提供者。`hostname` 的 `%INSERT%` 行跟在配置 `hostname` 之后、其他模块的追加行之前。`hostname` 的 `%APPEND%` 行与不带标记的行跟在配置 `hostname`与全部 `%INSERT%` 行之后。`hostname-disabled`、`client-source-address`、免校验主机跟在配置对应列表之后。重写行、Map Local、脚本行跟在配置自身行之后。`nameserver-policy`、`hosts` 条目同域名覆盖配置条目，模块间后者覆盖前者。DNS 列表（`nameserver` 等）排在配置列表之前、之后，或替换它，见各格式页。任一模块开启 `h2` 时，合并结果的 `h2` 开启。
 
 ## <span class="concord-new-field">远程文件</span> {#remote-files}
 
-模块引用的远程文件包括：
-
-- 脚本
-- Map Local 文件
-- jq 文件
+脚本、Map Local 文件、jq 文件
 
 ### <span class="concord-new-field">就绪后</span> {#remote-files-ready}
 

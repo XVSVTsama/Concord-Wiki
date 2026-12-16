@@ -1,8 +1,4 @@
-# <span class="concord-new-title">Правила</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#rule}
-
-Строки встают перед собственными правилами конфигурации, по порядку модулей и затем строк.
-
-Пропуск этого раздела оставляет собственные правила конфигурации неизменными.
+# <span class="concord-new-title">Правила</span> <span class="concord-new-badge">✦ Введено в Concord</span> {#rule}
 
 ```text
 [Rule]
@@ -11,669 +7,360 @@ IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
 DEST-PORT,>=8000,Proxy
 ```
 
-### <span class="concord-new-title">Комментарии</span>
+Строки стоят перед собственными правилами конфигурации, модули по порядку модулей, строки по порядку строк, пропуск раздела оставляет собственные правила конфигурации без изменений; комментарии начинаются с `//`, `#` или `;`, нагрузка в двойных кавычках может содержать запятые, типы и опции без учёта регистра, пропущенная политика означает `DIRECT` (опция может идти сразу после нагрузки), а строка, начинающаяся с URL, также является правилом набора правил.
 
 ```text
 [Rule]
 DOMAIN-SUFFIX,ads.example.com,REJECT // комментарий
-DOMAIN-SUFFIX,ads.example.com,REJECT # комментарий
-DOMAIN-SUFFIX,ads.example.com,REJECT ; комментарий
-```
-
-### <span class="concord-new-title">Нагрузка в двойных кавычках</span>
-
-```text
-[Rule]
 URL-REGEX,"^https://ads\.example\.com/a,b",REJECT
-```
-
-Нагрузка в двойных кавычках может содержать запятые.
-
-### <span class="concord-new-title">Регистр типов и опций</span>
-
-```text
-[Rule]
 domain-suffix,example.com,Proxy,EXTENDED-MATCHING
-```
-
-Типы и опции не зависят от регистра.
-
-### <span class="concord-new-title">Нагрузки портов</span>
-
-```text
-[Rule]
-DEST-PORT,443,Proxy
-DEST-PORT,80-90,Proxy
-DEST-PORT,80/443,Proxy
-DEST-PORT,>=8000,Proxy
-DEST-PORT,>8000,Proxy
-DEST-PORT,<=8000,Proxy
-DEST-PORT,<8000,Proxy
-DEST-PORT,=>8000,Proxy
-DEST-PORT,=<8000,Proxy
-```
-
-`=>` и `=<` — синонимы `>=` и `<=`.
-
-### <span class="concord-new-title">Позиция политики и опций</span>
-
-```text
-[Rule]
-DOMAIN-SUFFIX,example.com
 IP-CIDR,10.0.0.0/8,no-resolve
-DOMAIN-SUFFIX,example.com,Proxy,extended-matching
-```
-
-Без политики действует `DIRECT`.
-
-### <span class="concord-new-title">Соответствие имён политик</span>
-
-```text
-[Rule]
-DOMAIN-SUFFIX,example.com,direct
-DOMAIN-SUFFIX,example.net,Proxy
-```
-
-Имена встроенных политик не зависят от регистра.
-
-Другие имена соответствуют `module-policy` и исходящим соединениям конфигурации как написаны.
-
-Итоговое исходящее соединение — исходящее соединение конфигурации, сопоставленное в `module-policy`, или исходящее соединение того же имени при отсутствии сопоставления.
-
-### <span class="concord-new-title">URL в начале строки</span>
-
-```text
-[Rule]
 https://cdn.test/rules.list,REJECT
 ```
 
-Строка, начинающаяся с URL, также является правилом набора правил.
+Нагрузка порта может быть отдельным портом, диапазоном (`80-90`), несколькими значениями (`80/443`) или сравнением (`>=8000`, `>8000`, `<=8000`, `<8000`, где `=>` и `=<` означают `>=` и `<=`); имена встроенных политик без учёта регистра, другие имена соответствуют `module-policy` и исходящим конфигурации буквально, а итоговое исходящее — исходящее конфигурации, сопоставленное в `module-policy`, или исходящее с тем же именем при отсутствии сопоставления.
 
 ## <span class="concord-new-title">DIRECT</span> {#direct}
 
 ```text
-[Rule]
 DOMAIN-SUFFIX,example.com,DIRECT
 ```
 
-Напрямую.
+Прямое соединение.
 
 ## <span class="concord-new-title">REJECT</span> {#reject}
 
 ```text
-[Rule]
 DOMAIN-SUFFIX,example.com,REJECT
 ```
 
-Отклонение.
+Отклонить.
 
 ## <span class="concord-new-title">REJECT-NO-DROP</span> {#reject-no-drop}
 
 ```text
-[Rule]
 DOMAIN-SUFFIX,example.com,REJECT-NO-DROP
 ```
 
-Отклонение.
+Отклонить.
 
 ## <span class="concord-new-title">REJECT-DROP</span> {#reject-drop}
 
 ```text
-[Rule]
 DOMAIN-SUFFIX,example.com,REJECT-DROP
 ```
 
-Отклонение, молча отбрасывается.
+Отклонить, молча отбрасывая.
 
 ## <span class="concord-new-title">REJECT-TINYGIF</span> {#reject-tinygif}
 
 ```text
-[Rule]
 DOMAIN-SUFFIX,example.com,REJECT-TINYGIF
 ```
 
-Отклонение; HTTP-запросам MITM отвечают крошечным GIF.
+Отклонить; на HTTP-запрос MITM отвечает крошечный GIF.
 
 ## <span class="concord-new-title">REJECT-IMG</span> {#reject-img}
 
 ```text
-[Rule]
 DOMAIN-SUFFIX,example.com,REJECT-IMG
 ```
 
-Отклонение; HTTP-запросам MITM отвечают крошечным GIF.
+Отклонить; на HTTP-запрос MITM отвечает крошечный GIF.
 
 ## <span class="concord-new-title">REJECT-DICT</span> {#reject-dict}
 
 ```text
-[Rule]
 DOMAIN-SUFFIX,example.com,REJECT-DICT
 ```
 
-Отклонение; HTTP-запросам MITM отвечают `{}`.
+Отклонить; на HTTP-запрос MITM отвечает `{}`.
 
 ## <span class="concord-new-title">REJECT-ARRAY</span> {#reject-array}
 
 ```text
-[Rule]
 DOMAIN-SUFFIX,example.com,REJECT-ARRAY
 ```
 
-Отклонение; HTTP-запросам MITM отвечают `[]`.
+Отклонить; на HTTP-запрос MITM отвечает `[]`.
 
 ## <span class="concord-new-title">REJECT-200</span> {#reject-200}
 
 ```text
-[Rule]
 DOMAIN-SUFFIX,example.com,REJECT-200
 ```
 
-Отклонение; HTTP-запросам MITM отвечают пустым ответом 200.
+Отклонить; на HTTP-запрос MITM отвечает пустой ответ 200.
 
 ## <span class="concord-new-title">REJECT-VIDEO</span> {#reject-video}
 
 ```text
-[Rule]
 DOMAIN-SUFFIX,example.com,REJECT-VIDEO
 ```
 
-Отклонение; HTTP-запросам MITM отвечают пустым ответом 200.
+Отклонить; на HTTP-запрос MITM отвечает пустой ответ 200.
 
 ## <span class="concord-new-title">DOMAIN</span> {#domain}
 
 ```text
-[Rule]
 DOMAIN,api.example.com,Proxy
 ```
 
-Полезная нагрузка — полное доменное имя; совпадение — сам этот домен.
-
-Строка встаёт перед собственными правилами конфигурации, по порядку модулей и затем строк.
-
-Без политики действует `DIRECT`.
+Нагрузка — полный домен, совпадает сам этот домен.
 
 ## <span class="concord-new-title">DOMAIN-SUFFIX</span> {#domain-suffix}
 
 ```text
-[Rule]
 DOMAIN-SUFFIX,example.com,Proxy
 ```
 
-Полезная нагрузка — суффикс домена; совпадают сам домен и его поддомены.
-
-Строка встаёт перед собственными правилами конфигурации, по порядку модулей и затем строк.
-
-Без политики действует `DIRECT`.
+Нагрузка — суффикс домена, совпадают этот домен и его поддомены.
 
 ## <span class="concord-new-title">DOMAIN-KEYWORD</span> {#domain-keyword}
 
 ```text
-[Rule]
 DOMAIN-KEYWORD,example,Proxy
 ```
 
-Полезная нагрузка — ключевое слово; совпадение, когда домен содержит эту подстроку.
-
-Строка встаёт перед собственными правилами конфигурации, по порядку модулей и затем строк.
-
-Без политики действует `DIRECT`.
+Нагрузка — ключевое слово, совпадение, когда домен содержит эту подстроку.
 
 ## <span class="concord-new-title">DOMAIN-WILDCARD</span> {#domain-wildcard}
 
 ```text
-[Rule]
 DOMAIN-WILDCARD,*.example.com,Proxy
 ```
 
-Полезная нагрузка — шаблон с подстановочным знаком `*`; домены совпадают по этому шаблону.
-
-Строка встаёт перед собственными правилами конфигурации, по порядку модулей и затем строк.
-
-Без политики действует `DIRECT`.
+Нагрузка — шаблон с подстановочным `*`, домены совпадают по шаблону.
 
 ## <span class="concord-new-title">DOMAIN-REGEX</span> {#domain-regex}
 
 ```text
-[Rule]
 DOMAIN-REGEX,^api\d+\.example\.com$,Proxy
 ```
 
-Полезная нагрузка — регулярное выражение, сопоставляемое с доменом.
-
-Строка встаёт перед собственными правилами конфигурации, по порядку модулей и затем строк.
-
-Без политики действует `DIRECT`.
+Нагрузка — регулярное выражение, совпадение, когда домен ему соответствует.
 
 ## <span class="concord-new-title">IP-CIDR</span> {#ip-cidr}
 
 ```text
-[Rule]
 IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
 ```
 
-Полезная нагрузка — адрес назначения или CIDR; длину префикса можно опустить, отдельный адрес считается хостовым маршрутом.
-
-К этому типу применим `no-resolve`.
-
-Строка встаёт перед собственными правилами конфигурации, по порядку модулей и затем строк.
-
-Без политики действует `DIRECT`.
+Нагрузка — адрес назначения или CIDR (длина префикса необязательна, отдельный адрес считается хост-маршрутом), `no-resolve` применима к этому типу.
 
 ## <span class="concord-new-title">IP-CIDR6</span> {#ip-cidr6}
 
 ```text
-[Rule]
 IP-CIDR6,fd7a::/16,DIRECT,no-resolve
 ```
 
-Полезная нагрузка — IPv6-адрес назначения или CIDR; длину префикса можно опустить, отдельный адрес считается хостовым маршрутом.
-
-К этому типу применим `no-resolve`.
-
-Строка встаёт перед собственными правилами конфигурации, по порядку модулей и затем строк.
-
-Без политики действует `DIRECT`.
+Нагрузка — IPv6-адрес назначения или CIDR (длина префикса необязательна, отдельный адрес считается хост-маршрутом), `no-resolve` применима к этому типу.
 
 ## <span class="concord-new-title">SRC-IP</span> {#src-ip}
 
 ```text
-[Rule]
 SRC-IP,192.168.1.10,DIRECT
 ```
 
-Полезная нагрузка — адрес источника или CIDR; длину префикса можно опустить, отдельный адрес считается хостовым маршрутом.
-
-Тип итогового правила — `SRC-IP-CIDR`.
-
-Строка встаёт перед собственными правилами конфигурации, по порядку модулей и затем строк.
-
-Без политики действует `DIRECT`.
+Нагрузка — адрес источника или CIDR (длина префикса необязательна, отдельный адрес считается хост-маршрутом), тип итогового правила — `SRC-IP-CIDR`.
 
 ## <span class="concord-new-title">SRC-IP-CIDR</span> {#src-ip-cidr}
 
 ```text
-[Rule]
 SRC-IP-CIDR,192.168.1.0/24,DIRECT
 ```
 
-Полезная нагрузка — адрес источника или CIDR; длину префикса можно опустить, отдельный адрес считается хостовым маршрутом.
-
-Тип итогового правила — `SRC-IP-CIDR`, как и у `SRC-IP`.
-
-Строка встаёт перед собственными правилами конфигурации, по порядку модулей и затем строк.
-
-Без политики действует `DIRECT`.
+Нагрузка — адрес источника или CIDR (длина префикса необязательна, отдельный адрес считается хост-маршрутом), тип итогового правила — `SRC-IP-CIDR`, как у `SRC-IP`.
 
 ## <span class="concord-new-title">DEST-PORT</span> {#dest-port}
 
 ```text
-[Rule]
 DEST-PORT,>=8000,Proxy
 ```
 
-Полезная нагрузка — порт назначения.
-
-Тип итогового правила — `DST-PORT`.
-
-Строка встаёт перед собственными правилами конфигурации, по порядку модулей и затем строк.
-
-Без политики действует `DIRECT`.
+Нагрузка — порт назначения, тип итогового правила — `DST-PORT`.
 
 ## <span class="concord-new-title">DST-PORT</span> {#dst-port}
 
 ```text
-[Rule]
 DST-PORT,443,Proxy
 ```
 
-Полезная нагрузка — порт назначения.
-
-Тип итогового правила — `DST-PORT`, как и у `DEST-PORT`.
-
-Строка встаёт перед собственными правилами конфигурации, по порядку модулей и затем строк.
-
-Без политики действует `DIRECT`.
+Нагрузка — порт назначения, тип итогового правила — `DST-PORT`, как у `DEST-PORT`.
 
 ## <span class="concord-new-title">SRC-PORT</span> {#src-port}
 
 ```text
-[Rule]
 SRC-PORT,1024-65535,DIRECT
 ```
 
-Полезная нагрузка — порт источника.
-
-Строка встаёт перед собственными правилами конфигурации, по порядку модулей и затем строк.
-
-Без политики действует `DIRECT`.
+Нагрузка — порт источника.
 
 ## <span class="concord-new-title">IN-PORT</span> {#in-port}
 
 ```text
-[Rule]
 IN-PORT,7890,DIRECT
 ```
 
-Полезная нагрузка — входящий порт.
-
-Строка встаёт перед собственными правилами конфигурации, по порядку модулей и затем строк.
-
-Без политики действует `DIRECT`.
+Нагрузка — входящий порт.
 
 ## <span class="concord-new-title">PROCESS-NAME</span> {#process-name}
 
 ```text
-[Rule]
 PROCESS-NAME,example-app,DIRECT
 ```
 
-Полезная нагрузка — имя процесса; совпадение по имени процесса.
-
-Строка встаёт перед собственными правилами конфигурации, по порядку модулей и затем строк.
-
-Без политики действует `DIRECT`.
+Нагрузка — имя процесса, совпадение по имени процесса.
 
 ## <span class="concord-new-title">PROCESS-PATH</span> {#process-path}
 
 ```text
-[Rule]
 PROCESS-PATH,/usr/bin/example-app,DIRECT
 ```
 
-Полезная нагрузка — путь процесса; совпадение по пути процесса.
-
-Строка встаёт перед собственными правилами конфигурации, по порядку модулей и затем строк.
-
-Без политики действует `DIRECT`.
+Нагрузка — путь процесса, совпадение по пути процесса.
 
 ## <span class="concord-new-title">GEOIP</span> {#geoip}
 
 ```text
-[Rule]
 GEOIP,CN,DIRECT,no-resolve
 ```
 
-Полезная нагрузка — код страны; совпадение по результату GeoIP для адреса назначения.
-
-К этому типу применим `no-resolve`.
-
-Строка встаёт перед собственными правилами конфигурации, по порядку модулей и затем строк.
-
-Без политики действует `DIRECT`.
+Нагрузка — код страны, совпадение по результату GeoIP для адреса назначения, `no-resolve` применима к этому типу.
 
 ## <span class="concord-new-title">IP-ASN</span> {#ip-asn}
 
 ```text
-[Rule]
 IP-ASN,13335,DIRECT,no-resolve
 ```
 
-Полезная нагрузка — номер ASN; совпадение по ASN, к которому относится адрес назначения.
-
-К этому типу применим `no-resolve`.
-
-Строка встаёт перед собственными правилами конфигурации, по порядку модулей и затем строк.
-
-Без политики действует `DIRECT`.
+Нагрузка — номер ASN, совпадение по ASN адреса назначения, `no-resolve` применима к этому типу.
 
 ## <span class="concord-new-title">GEOSITE</span> {#geosite}
 
 ```text
-[Rule]
 GEOSITE,cn,DIRECT
 ```
 
-Полезная нагрузка — имя geosite; домены совпадают по этому набору geosite.
-
-Строка встаёт перед собственными правилами конфигурации, по порядку модулей и затем строк.
-
-Без политики действует `DIRECT`.
+Нагрузка — имя geosite, домены совпадают по этому набору geosite.
 
 ## <span class="concord-new-title">NETWORK</span> {#network}
 
 ```text
-[Rule]
 NETWORK,UDP,DIRECT
 NETWORK,TCP,DIRECT
 ```
 
-Полезная нагрузка — `TCP` или `UDP`; совпадение по типу сети соединения.
-
-Строка встаёт перед собственными правилами конфигурации, по порядку модулей и затем строк.
-
-Без политики действует `DIRECT`.
+Нагрузка — `TCP` или `UDP`, совпадение по сетевому типу соединения.
 
 ## <span class="concord-new-title">PROTOCOL</span> {#protocol}
 
 ```text
-[Rule]
 PROTOCOL,UDP,DIRECT
 PROTOCOL,TCP,DIRECT
 AND,((PROTOCOL,QUIC),(DEST-PORT,443)),Proxy
 ```
 
-Полезная нагрузка — `TCP` или `UDP`; совпадение по типу сети соединения.
-
-Тип итогового правила — `NETWORK`.
-
-Внутри логического правила `PROTOCOL,QUIC` совпадает с тем же трафиком, что и `PROTOCOL,UDP`.
-
-Строка встаёт перед собственными правилами конфигурации, по порядку модулей и затем строк.
-
-Без политики действует `DIRECT`.
+Нагрузка — `TCP` или `UDP`, совпадение по сетевому типу соединения, тип итогового правила — `NETWORK`, а внутри логического правила `PROTOCOL,QUIC` совпадает с тем же трафиком, что и `PROTOCOL,UDP`.
 
 ## <span class="concord-new-title">URL-REGEX</span> {#url-regex}
 
 ```text
-[Rule]
 URL-REGEX,^https://ads\.example\.com/,REJECT
 ```
 
-Полезная нагрузка — регулярное выражение URL, сопоставляемое с URL запроса; нагрузка может содержать запятые.
-
-Строка встаёт перед собственными правилами конфигурации, по порядку модулей и затем строк.
-
-Без политики действует `DIRECT`.
+Нагрузка — регулярное выражение URL, совпадение по URL запроса, может содержать запятые.
 
 ## <span class="concord-new-title">USER-AGENT</span> {#user-agent}
 
 ```text
-[Rule]
 USER-AGENT,ExampleApp*,REJECT
 ```
 
-Полезная нагрузка — шаблон User-Agent, сопоставляемый с User-Agent запроса; нагрузка может содержать запятые.
-
-Строка встаёт перед собственными правилами конфигурации, по порядку модулей и затем строк.
-
-Без политики действует `DIRECT`.
+Нагрузка — шаблон User-Agent, совпадение по User-Agent запроса, может содержать запятые.
 
 ## <span class="concord-new-title">SCRIPT</span> {#script}
 
 ```text
-[Rule]
 SCRIPT,pick,Proxy,requires-resolve
 ```
 
-Полезная нагрузка — имя скрипта `rule`, который отвечает, совпадает ли правило; см.
-
-[Скрипты](script.md#rule).
-
-К этому типу применим `requires-resolve`.
-
-Строка встаёт перед собственными правилами конфигурации, по порядку модулей и затем строк.
-
-Без политики действует `DIRECT`.
+Нагрузка — имя скрипта `rule`, отвечающего, совпадает ли правило (см. [Скрипты](script.md#rule)), `requires-resolve` применима к этому типу.
 
 ## <span class="concord-new-title">RULE-SET</span> {#rule-set}
 
 ```text
-[Rule]
 RULE-SET,https://cdn.test/rules.list,REJECT,update-interval=86400
-```
-
-### <span class="concord-new-title">Формы нагрузки</span>
-
-- URL: удалённый набор правил
-- `LAN`, `SYSTEM`: встроенные наборы
-- `Mine`: встроенный набор, объявленный `[Ruleset Mine]`
-- Относительный путь: файл, заданный в `attachments`
-
-```text
-[Rule]
-RULE-SET,https://cdn.test/rules.list,REJECT
 RULE-SET,LAN,DIRECT
 RULE-SET,SYSTEM,DIRECT
 RULE-SET,Mine,REJECT
 RULE-SET,rules.list,REJECT
 ```
 
-Полезная нагрузка указывает источник набора правил; строка совпадает, когда совпадает правило из набора.
-
-К этому типу применимы `no-resolve` и, для URL-источников, `update-interval=<секунды>`.
-
-Итоговая форма — провайдер правил конфигурации и одно правило `RULE-SET`.
-
-Строка встаёт перед собственными правилами конфигурации, по порядку модулей и затем строк.
-
-Без политики действует `DIRECT`.
+Нагрузка — источник набора правил (URL — удалённый набор правил, `LAN` и `SYSTEM` — встроенные наборы, `Mine` — встроенный набор, объявленный `[Ruleset Mine]`, относительный путь — файл из `attachments`), строка совпадает, когда совпадает правило набора; `no-resolve` и для URL-источников `update-interval=<секунды>` применимы к этому типу, итоговое правило — провайдер правил конфигурации плюс одно правило `RULE-SET`.
 
 ## <span class="concord-new-title">DOMAIN-SET</span> {#domain-set}
 
 ```text
-[Rule]
 DOMAIN-SET,https://cdn.test/domains.list,REJECT
 ```
 
-Полезная нагрузка указывает источник набора доменов в тех же формах, что и `RULE-SET`; в файле один домен на строку.
-
-К этому типу применимы `no-resolve` и, для URL-источников, `update-interval=<секунды>`.
-
-Итоговая форма — провайдер правил конфигурации с поведением domain и одно правило `RULE-SET`.
-
-Строка встаёт перед собственными правилами конфигурации, по порядку модулей и затем строк.
-
-Без политики действует `DIRECT`.
+Нагрузка — источник набора доменов, пишется как в `RULE-SET`, файл содержит по одному домену в строке; `no-resolve` и для URL-источников `update-interval=<секунды>` применимы к этому типу, итоговое правило — провайдер правил конфигурации с поведением доменов плюс одно правило `RULE-SET`.
 
 ## <span class="concord-new-title">AND</span> {#and}
 
 ```text
-[Rule]
 AND,((DOMAIN-SUFFIX,example.com),(DEST-PORT,443)),Proxy
 ```
 
-Полезная нагрузка — группа подправил; строка совпадает, когда совпадают все подправила.
-
-Типы подправил — типы с этой страницы; у подправил нет политики.
-
-Строка встаёт перед собственными правилами конфигурации, по порядку модулей и затем строк.
-
-Без политики действует `DIRECT`.
+Нагрузка — группа подправил, строка совпадает, когда совпадают все подправила, типы подправил — типы этой страницы, политики у них нет.
 
 ## <span class="concord-new-title">OR</span> {#or}
 
 ```text
-[Rule]
 OR,((DOMAIN-SUFFIX,example.com),(DOMAIN-SUFFIX,example.net)),Proxy
 ```
 
-Полезная нагрузка — группа подправил; строка совпадает, когда совпадает любое подправило.
-
-Типы подправил — типы с этой страницы; у подправил нет политики.
-
-Строка встаёт перед собственными правилами конфигурации, по порядку модулей и затем строк.
-
-Без политики действует `DIRECT`.
+Нагрузка — группа подправил, строка совпадает, когда совпадает любое подправило, типы подправил — типы этой страницы, политики у них нет.
 
 ## <span class="concord-new-title">NOT</span> {#not}
 
 ```text
-[Rule]
 NOT,((DOMAIN-SUFFIX,example.com)),Proxy
 ```
 
-Полезная нагрузка — одно подправило; строка совпадает, когда это подправило не совпадает.
-
-Типы подправил — типы с этой страницы; у подправил нет политики.
-
-Строка встаёт перед собственными правилами конфигурации, по порядку модулей и затем строк.
-
-Без политики действует `DIRECT`.
+Нагрузка — одно подправило, строка совпадает, когда это подправило не совпадает, типы подправил — типы этой страницы, политики у них нет.
 
 ## <span class="concord-new-title">no-resolve</span> {#no-resolve}
 
 ```text
-[Rule]
 IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
 GEOIP,CN,DIRECT,no-resolve
 ```
 
-### <span class="concord-new-title">Применимые типы</span>
-
-- `IP-CIDR`
-- `IP-CIDR6`
-- `GEOIP`
-- `IP-ASN`
-- Правила наборов правил
-
-### <span class="concord-new-title">С этой опцией</span>
-
-С этой опцией проверка совпадения строки не запускает разрешение DNS.
-
-### <span class="concord-new-title">Без неё</span>
-
-Без неё проверка может запускать разрешение.
+Применима к `IP-CIDR`, `IP-CIDR6`, `GEOIP`, `IP-ASN` и правилам наборов правил; с этой опцией проверка совпадения строки не запускает разрешение DNS, без неё может запускать.
 
 ## <span class="concord-new-title">extended-matching</span> {#extended-matching}
 
 ```text
-[Rule]
 DOMAIN-SUFFIX,example.com,Proxy,extended-matching
 ```
 
-### <span class="concord-new-title">С этой опцией</span>
-
-С этой опцией домен совпадает и с SNI, и с заголовком Host.
-
-### <span class="concord-new-title">Без неё</span>
-
-Без неё домен сопоставляется обычным образом.
+С этой опцией домен сопоставляется и с SNI, и с заголовком Host, без неё — обычным сопоставлением доменов.
 
 ## <span class="concord-new-title">requires-resolve</span> {#requires-resolve}
 
 ```text
-[Rule]
 SCRIPT,pick,Proxy,requires-resolve
 ```
 
-### <span class="concord-new-title">Применимые типы</span>
-
-Применима к правилам [`SCRIPT`](#script).
-
-### <span class="concord-new-title">С этой опцией</span>
-
-С этой опцией скрипт может читать разрешённый адрес.
-
-### <span class="concord-new-title">Без неё</span>
-
-Без неё скрипт этот разрешённый адрес не получает.
+Применима к правилам [`SCRIPT`](#script); с этой опцией скрипт может читать разрешённый адрес, без неё не может.
 
 ## <span class="concord-new-title">update-interval</span> {#update-interval}
 
 ```text
-[Rule]
 RULE-SET,https://cdn.test/rules.list,REJECT,update-interval=86400
 RULE-SET,https://cdn.test/rules.list,REJECT,update-interval=-1
 ```
 
-### <span class="concord-new-title">Применимые типы</span>
-
-Применима к [`RULE-SET`](#rule-set) и [`DOMAIN-SET`](#domain-set) с URL-источником.
-
-### <span class="concord-new-title">Значение</span>
-
-Значение — интервал обновления в секундах.
-
-Отрицательное значение означает отсутствие обновлений.
-
-Без опции интервал — значение хоста по умолчанию.
+Применима к [`RULE-SET`](#rule-set) и [`DOMAIN-SET`](#domain-set) с URL-источником, значение — интервал обновления в секундах, отрицательное значение означает отсутствие обновлений, пропуск — значение хоста по умолчанию.

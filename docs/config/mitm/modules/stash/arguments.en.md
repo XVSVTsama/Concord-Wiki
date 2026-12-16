@@ -1,7 +1,6 @@
 # <span class="concord-new-title">Override parameters</span> <span class="concord-new-badge">✦ New in Concord</span> {#arguments}
 
-`arguments` maps argument names to declarations; argument
-values are chosen when the override is enabled:
+`arguments` maps argument names to declarations, each name a key whose value is a mapping of the keys below, values chosen when the override is enabled, references written as [`${args.region}`](#args-fill):
 
 ```yaml
 arguments:
@@ -20,131 +19,41 @@ arguments:
   verbose:
     type: switch
 ```
-
-## <span class="concord-new-title">Argument names</span> {#argument-name}
-
-```yaml
-arguments:
-  region:
-    type: select
-  retries:
-    type: input
-  verbose:
-    type: switch
-```
-
-Each argument name is a key of `arguments`, and its value is a mapping with the keys in the sections below.
-
-References are covered in [`${args.region}`](#args-fill).
 
 ## <span class="concord-new-field">type</span> {#type}
 
-Values: `input`, `select`, `switch`. Omitted: `input`.
-
 ```yaml
     type: select
 ```
 
-### <span class="concord-new-title">Type at a whole-string reference</span> {#type-whole-string}
-
-```yaml
-      timeout: "${args.retries}"
-```
-
-A `switch` and a number argument keep their boolean/number type at a whole-string reference (see [filling](#args-fill)). Other arguments have string values.
-
-### <span class="concord-new-title">input</span> {#input}
-
-```yaml
-  retries:
-    type: input
-    value-type: integer
-    default: 3
-```
-
-### <span class="concord-new-title">select</span> {#select}
-
-```yaml
-  region:
-    type: select
-    default: HK
-    options: [HK, JP]
-```
-
-### <span class="concord-new-title">switch</span> {#switch}
-
-```yaml
-  verbose:
-    type: switch
-```
-
-`switch` has a boolean value.
+Values: `input`, `select`, `switch`, omitted meaning `input`; a `switch` value is boolean, and `switch` and numeric arguments keep their boolean/number type at whole-string references while other arguments are strings, see [fill](#args-fill).
 
 ## <span class="concord-new-field">title</span> {#title}
-
-Type: string. Omitted: empty.
 
 ```yaml
     title: Region
 ```
 
-`title` is the argument's title, independent of the argument name (the key under `arguments`).
-
-### <span class="concord-new-title">The argument name in `${args.region}`</span> {#title-reference-name}
-
-```yaml
-      argument: "region=${args.region}"
-```
-
-References write the argument name. `title` only accompanies the declaration; it takes no part in matching `${args.<name>}`.
+Type: string, omitted meaning empty; the argument's title, independent of the argument name, references writing the name and `title` taking no part in `${args.<name>}` matching.
 
 ## <span class="concord-new-field">description</span> {#description}
 
-Type: string. Omitted: empty.
-
 ```yaml
-    description: Region code
+    description: Region
 ```
 
-### <span class="concord-new-title">`description: Region code`</span> {#description-effect}
-
-```yaml
-    description: Region code
-```
-
-It changes neither the argument value nor reference matching.
+Type: string, omitted meaning empty; it changes neither the argument value nor reference matching.
 
 ## <span class="concord-new-field">default</span> {#default}
-
-Type: any scalar (string, number, boolean). Omitted: empty; `false` when `type: switch`.
 
 ```yaml
     default: HK
 ```
 
-`default` is the argument's value when none is chosen. A chosen value takes precedence.
-
-### <span class="concord-new-title">`default: true`</span> {#default-switch}
-
-```yaml
-  verbose:
-    type: switch
-    default: true
-```
-
-### <span class="concord-new-title">`default: 3`</span> {#default-number}
-
-```yaml
-  retries:
-    type: input
-    value-type: integer
-    default: 3
-```
+Type: any scalar (string, number, boolean), omitted meaning empty, or `false` under `type: switch`; the argument's value when none is chosen, a chosen value taking precedence.
 
 ## <span class="concord-new-field">options</span> {#options}
 
-Type: list. Omitted: empty.
-
 ```yaml
     options:
       - value: HK
@@ -152,82 +61,19 @@ Type: list. Omitted: empty.
       - JP
 ```
 
-`options` gives the choices for `type: select`, in order.
-
-### <span class="concord-new-title">`{value, label}`</span> {#options-entry-forms}
-
-```yaml
-    options:
-      - value: HK
-        label: Hong Kong
-      - JP
-```
-
-### <span class="concord-new-title">All-integer `options`</span> {#options-integer}
-
-```yaml
-    options: [1, 2]
-```
-
-When all options are integers, the argument value is a number. At a whole-string reference it is of number type.
-
-### <span class="concord-new-title">value</span> {#options-value}
-
-```yaml
-      - value: HK
-        label: Hong Kong
-```
-
-### <span class="concord-new-title">label</span> {#options-label}
-
-```yaml
-      - value: HK
-        label: Hong Kong
-```
+Type: list, omitted meaning empty; it gives the `type: select` options in option order, each item a scalar or `{value, label}`, and when all options are integers the argument value is a number, of number type at whole-string references.
 
 ## <span class="concord-new-field">value-type</span> {#value-type}
 
-Values: `integer`. Omitted: the value is a string (except a `select` whose `options` are all integers).
-
 ```yaml
     value-type: integer
 ```
 
-```yaml
-  retries:
-    type: input
-    value-type: integer
-```
-
-### <span class="concord-new-title">integer</span> {#integer}
-
-```yaml
-    value-type: integer
-```
-
-`value-type: integer` makes the argument's value a number.
-
-#### <span class="concord-new-title">Whole-string reference</span> {#integer-whole-string}
-
-```yaml
-      timeout: "${args.retries}"
-```
-
-A whole-string reference ends as a number.
-
-#### <span class="concord-new-title">Reference inside a string</span> {#integer-in-string}
-
-```yaml
-      argument: "retries=${args.retries}"
-```
-
-A reference inside a string ends as the number's text.
+Values: `integer`, omitted meaning the argument value is a string (except a `select` whose `options` are all integers); `value-type: integer` makes the value a number, a number at whole-string references and the number's text within a string.
 
 ## <span class="concord-new-field">${args.region}</span> {#args-fill}
 
-The final content at an `${args.<name>}` reference is the
-chosen value, or the declared `default` when no value is
-chosen:
+A `${args.<name>}` reference ends as the chosen value, or the declared `default` when none is chosen; references appear in strings in mapping values and list items, nested mappings and lists fill likewise, mapping key names do not fill, and one string may hold several references, substituted one by one:
 
 ```yaml
 http:
@@ -239,58 +85,21 @@ http:
       argument: "region=${args.region}"
 ```
 
-### <span class="concord-new-title">Mapping values and list items</span> {#args-fill-places}
-
-```yaml
-      argument: "region=${args.region}"
-```
-
-References occur in mapping values and in list items' strings. Nested mappings and lists are filled likewise.
-
-### <span class="concord-new-title">Mapping keys</span> {#args-fill-keys}
-
-```yaml
-  region:
-    type: select
-```
-
-Mapping keys are not filled.
-
-### <span class="concord-new-title">Several references in one string</span> {#args-fill-multiple}
-
-```yaml
-      argument: "${args.region}-${args.region}"
-```
-
-One string may contain several references, each replaced in place.
-
-### <span class="concord-new-title">`timeout: "${args.retries}"`</span> {#args-whole-string}
+### <span class="concord-new-title">Whole-string references</span> {#args-whole-string}
 
 ```yaml
       timeout: "${args.retries}"
 ```
 
-The final value keeps the argument's type.
+The final value keeps the argument type: boolean for `switch`, number for numeric arguments, string otherwise.
 
-```yaml
-  verbose:
-    type: switch
-  retries:
-    type: input
-    value-type: integer
-  region:
-    type: select
-```
-
-A `switch` is a boolean, a number argument a number, the rest a string.
-
-### <span class="concord-new-title">`argument: "region=${args.region}"`</span> {#args-in-string}
+### <span class="concord-new-title">In-string references</span> {#args-in-string}
 
 ```yaml
       argument: "region=${args.region}"
 ```
 
-That place is the value as text.
+That spot is the value's text.
 
 ### <span class="concord-new-title">`${args.region|json}`</span> {#args-json}
 
@@ -298,13 +107,7 @@ That place is the value as text.
       argument: "${args.region|json}"
 ```
 
-That place is the value's JSON form.
-
-```yaml
-      argument: "${args.region|json}"
-```
-
-A string is quoted. A boolean and a number take their JSON form.
+That spot is the value's JSON form: strings quoted, booleans and numbers in their JSON form.
 
 ### <span class="concord-new-title">`$${args.region}`</span> {#args-escaped}
 
@@ -312,7 +115,7 @@ A string is quoted. A boolean and a number take their JSON form.
       argument: "$${args.region}"
 ```
 
-The final content is the literal text `${args.region}`.
+It ends as the literal text `${args.region}`.
 
 ### <span class="concord-new-title">`${args.undeclared}`</span> {#args-undeclared}
 
@@ -320,13 +123,11 @@ The final content is the literal text `${args.region}`.
       argument: "${args.undeclared}"
 ```
 
-An undeclared reference remains the reference text.
+An undeclared reference ends as that reference text.
 
 ## YAML anchors and merge keys {#yaml-anchors}
 
-The final content at an alias (`*name`) is the content at its
-anchor (`&name`); a merge key (`<<`) brings the merged
-mapping's keys into the current mapping:
+An alias (`*name`) ends as the contents at the anchor (`&name`); a merge key (`<<`) brings the merged mapping's keys into the current mapping, its value a mapping or list of mappings:
 
 ```yaml
 http:
@@ -339,28 +140,4 @@ http:
       name: clean-copy
 ```
 
-### <span class="concord-new-title">Final form of `<<: *clean`</span> {#yaml-merge-result}
-
-```yaml
-    - name: clean-copy
-      type: response
-      match: ^https://api\.example\.com/
-```
-
-### <span class="concord-new-title">A merge key's value</span> {#yaml-merge-value}
-
-```yaml
-    - <<: *clean
-      name: clean-copy
-```
-
-A merge key's value is a mapping or a list of mappings.
-
-### <span class="concord-new-title">Same-name keys</span> {#yaml-merge-same-key}
-
-```yaml
-    - <<: *clean
-      name: clean-copy
-```
-
-A key written explicitly wins. With a list of mappings, the earlier mapping's value wins.
+The second item above ends as `name: clean-copy` plus the anchor's `type` and `match`; a same-named key takes the explicitly written value, and with a list of mappings the earlier mapping's value.

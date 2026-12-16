@@ -4,9 +4,6 @@ description: "Модули MITM в Concord: распознавание четы�
 
 # <span class="concord-new-title">Модули</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#index}
 
-`mitm.modules` перечисляет модули. Concord читает модули форматов Surge,
-Loon, Quantumult X и Stash.
-
 ```{.yaml linenums="1"}
 mitm:
   enable: true
@@ -25,13 +22,11 @@ mitm:
         hostname = %APPEND% *.example.com
 ```
 
-Даётся одно из `path` и `text`.
+`mitm.modules` перечисляет модули. Concord читает модули форматов Surge, Loon, Quantumult X и Stash. Даётся одно из `path` и `text`.
 
 ## <span class="concord-new-title">Четыре формата</span> {#formats}
 
 ### <span class="concord-new-field">Surge</span> {#format-surge}
-
-`.sgmodule`, текст с разделами, `#!arguments` объявляет аргументы. [Модули Surge](surge/index.md)
 
 ```text
 #!name=example
@@ -39,58 +34,47 @@ mitm:
 hostname = %APPEND% *.example.com
 ```
 
-### <span class="concord-new-field">Loon</span> {#format-loon}
+`.sgmodule`, текст с разделами, `#!arguments` объявляет аргументы. [Модули Surge](surge/index.md)
 
-Плагин: разделы Surge плюс `[Rewrite]`, `[Argument]` и строки нового стиля. [Плагины Loon](loon/index.md)
+### <span class="concord-new-field">Loon</span> {#format-loon}
 
 ```text
 [Rewrite]
 ```
 
-### <span class="concord-new-field">Quantumult X</span> {#format-quantumult-x}
+Плагин: разделы Surge плюс `[Rewrite]`, `[Argument]` и строки нового стиля. [Плагины Loon](loon/index.md)
 
-Фрагмент: голые строки и разделы вида `[rewrite_local]`. [Фрагменты Quantumult X](quantumult-x/index.md)
+### <span class="concord-new-field">Quantumult X</span> {#format-quantumult-x}
 
 ```text
 [rewrite_local]
 ```
 
-### <span class="concord-new-field">Stash</span> {#format-stash}
+Фрагмент: голые строки и разделы вида `[rewrite_local]`. [Фрагменты Quantumult X](quantumult-x/index.md)
 
-`.stoverride`, YAML-переопределение. [Переопределения Stash](stash/index.md)
+### <span class="concord-new-field">Stash</span> {#format-stash}
 
 ```text
 http:
 ```
 
-Формат распознаётся по содержимому, см.
-[Распознавание формата](#recognition).
+`.stoverride`, YAML-переопределение. [Переопределения Stash](stash/index.md). Формат распознаётся по содержимому, см. [Распознавание формата](#recognition).
 
 ## <span class="concord-new-field">name</span> {#name}
 
-Имя модуля, строка, по умолчанию пусто, уникально среди модулей.
-
 ```yaml
 modules:
   - name: example
     path: example.sgmodule
 ```
+
+Имя модуля, строка, по умолчанию пусто, уникально среди модулей.
 
 ## <span class="concord-new-field">path</span> {#path}
 
-Путь файла модуля, строка без значения по умолчанию, относительно
-каталога `mitm/` в домашнем каталоге.
-
-```yaml
-modules:
-  - name: example
-    path: example.sgmodule
-```
+Путь файла модуля, строка без значения по умолчанию, относительно каталога `mitm/` в домашнем каталоге.
 
 ## <span class="concord-new-field">text</span> {#text}
-
-Полный текст модуля, строка без значения по умолчанию, записанный прямо
-в конфигурации.
 
 ```yaml
 modules:
@@ -100,11 +84,9 @@ modules:
       hostname = %APPEND% *.example.com
 ```
 
-Альтернатива `path`; если даны оба, `text` имеет приоритет.
+Полный текст модуля, строка без значения по умолчанию, записанный прямо в конфигурации. Альтернатива `path`; если даны оба, `text` имеет приоритет.
 
 ## <span class="concord-new-field">enabled</span> {#enabled}
-
-Включён ли модуль, логическое значение, по умолчанию включён (`true`).
 
 ```yaml
 modules:
@@ -113,12 +95,9 @@ modules:
     enabled: false
 ```
 
-Когда выключен (`false`), содержимое модуля не сливается, а удалённые
-файлы, на которые он ссылается, не загружаются.
+Включён ли модуль, логическое значение, по умолчанию включён (`true`). Когда выключен (`false`), содержимое модуля не сливается, а удалённые файлы, на которые он ссылается, не загружаются.
 
 ## <span class="concord-new-field">arguments</span> {#arguments}
-
-Значения параметров, передаваемые модулю, сопоставление, по умолчанию пусто. Ключи — имена параметров, значения — значения, заданные этим параметрам.
 
 ```{.yaml linenums="1"}
 mitm:
@@ -129,6 +108,8 @@ mitm:
         host: api.example.com
         on: true
 ```
+
+Значения параметров, передаваемые модулю, сопоставление, по умолчанию пусто. Ключи — имена параметров, значения — значения, заданные этим параметрам.
 
 ### <span class="concord-new-field">Скалярные значения</span> {#arguments-scalars}
 
@@ -148,8 +129,6 @@ mitm:
 
 ## <span class="concord-new-field">attachments</span> {#attachments}
 
-Сопоставление относительных путей, на которые ссылается модуль, с файлами в каталоге ресурсов, по умолчанию пусто. Ключи — относительные пути, записанные в модуле, значения — имена файлов в `mitm/resources/` под домашним каталогом.
-
 ```yaml
 modules:
   - name: example
@@ -158,14 +137,11 @@ modules:
       clean.js: clean.js
 ```
 
+Сопоставление относительных путей, на которые ссылается модуль, с файлами в каталоге ресурсов, по умолчанию пусто. Ключи — относительные пути, записанные в модуле, значения — имена файлов в `mitm/resources/` под домашним каталогом.
+
 ### <span class="concord-new-field">Ссылки по относительному пути</span> {#attachments-references}
 
-- скрипты
-- файлы Map Local
-- файлы jq
-- наборы правил
-
-Ссылки по относительному пути, такие как выше, через это сопоставление соответствуют действительным файлам.
+скрипты, файлы Map Local, файлы jq, наборы правил Ссылки по относительному пути, такие как выше, через это сопоставление соответствуют действительным файлам.
 
 ### <span class="concord-new-field">Ссылки URL</span> {#attachments-url-references}
 
@@ -173,13 +149,13 @@ modules:
 
 ## <span class="concord-new-field">module-policy</span> {#module-policy}
 
-`module-policy` пишется под `mitm` и действует на все модули. Сопоставление имён политик модулей с именами исходящих конфигурации, по умолчанию пусто.
-
 ```{.yaml linenums="1"}
 mitm:
   module-policy:
     Proxy: имя-группы-прокси
 ```
+
+`module-policy` пишется под `mitm` и действует на все модули. Сопоставление имён политик модулей с именами исходящих конфигурации, по умолчанию пусто.
 
 ### <span class="concord-new-field">Сопоставленные имена</span> {#module-policy-mapped}
 
@@ -191,75 +167,32 @@ mitm:
 
 ### <span class="concord-new-field">Встроенные политики</span> {#module-policy-builtins}
 
-- `DIRECT`
-- `REJECT`
-
-Встроенные политики, такие как выше, не сопоставляются.
+`DIRECT`, `REJECT`. Встроенные политики, такие как выше, не сопоставляются.
 
 ## <span class="concord-new-field">module-language</span> {#module-language}
-
-`module-language` пишется под `mitm` и действует на все модули.
-Строка, по умолчанию пусто. Переменная `LANGUAGE` выражений требования
-принимает это значение; см. [Выражения требования](#requirement).
 
 ```{.yaml linenums="1"}
 mitm:
   module-language: zh-Hans
 ```
 
+`module-language` пишется под `mitm` и действует на все модули. Строка, по умолчанию пусто. Переменная `LANGUAGE` выражений требования принимает это значение; см. [Выражения требования](#requirement).
+
 ## <span class="concord-new-field">Распознавание формата</span> {#recognition}
 
 ### <span class="concord-new-field">Stash</span> {#recognition-stash}
 
-```text
-http:
-```
-
-Нет строки вида `[…]`, читается как YAML, а верхний уровень содержит один из этих ключей:
-
-- `http`
-- `script-providers`
-- `cron`
-- `rules`
-- `tiles`
-- `dns`
-- `hosts`
+Нет строки вида `[…]`, читается как YAML, а верхний уровень содержит один из этих ключей: `http`, `script-providers`, `cron`, `rules`, `tiles`, `dns`, `hosts`
 
 ### <span class="concord-new-field">Loon</span> {#recognition-loon}
 
-```text
-[Rewrite]
-```
-
-Присутствует один из этих разделов:
-
-- `[Rewrite]`
-- `[Argument]`
-- `[Remote Rule]`
-- `[Plugin]`
+Присутствует один из этих разделов: `[Rewrite]`, `[Argument]`, `[Remote Rule]`, `[Plugin]`
 
 ### <span class="concord-new-field">Quantumult X</span> {#recognition-quantumult-x}
 
-```text
-[rewrite_local]
-```
-
-Присутствует один из этих разделов:
-
-- `[rewrite_local]`
-- `[filter_local]`
-- `[task_local]`
-- `[rewrite_remote]`
-- `[filter_remote]`
-- `[server_remote]`
-
-Или распознаваемая голая строка Quantumult X перед первым разделом.
+Присутствует один из этих разделов: `[rewrite_local]`, `[filter_local]`, `[task_local]`, `[rewrite_remote]`, `[filter_remote]`, `[server_remote]`. Или распознаваемая голая строка Quantumult X перед первым разделом.
 
 ### <span class="concord-new-field">Surge</span> {#recognition-surge}
-
-```text
-[MITM]
-```
 
 Значение по умолчанию для остального текста с разделами.
 
@@ -280,81 +213,41 @@ http:
 
 ### <span class="concord-new-field">Строки объявлений #!</span> {#meta-declarations}
 
-```text
-#!name=example
-```
-
 ### <span class="concord-new-field">#!name=example</span> {#meta-name}
 
 Имя модуля.
-
-```text
-#!name=example
-```
 
 ### <span class="concord-new-field">#!desc=example</span> {#meta-desc}
 
 Описание.
 
-```text
-#!desc=example
-```
-
 ### <span class="concord-new-field">#!author=example</span> {#meta-author}
 
 Автор.
-
-```text
-#!author=example
-```
 
 ### <span class="concord-new-field">#!icon=https://example.com/icon.png</span> {#meta-icon}
 
 Значок.
 
-```text
-#!icon=https://example.com/icon.png
-```
-
 ### <span class="concord-new-field">#!homepage=https://example.com/</span> {#meta-homepage}
 
 Домашняя страница.
-
-```text
-#!homepage=https://example.com/
-```
 
 ### <span class="concord-new-field">#!category=example</span> {#meta-category}
 
 Категория.
 
-```text
-#!category=example
-```
-
 ### <span class="concord-new-field">#!arguments-desc=example</span> {#meta-arguments-desc}
 
 Описание аргументов.
-
-```text
-#!arguments-desc=example
-```
 
 ### <span class="concord-new-field">#!system=iOS</span> {#meta-system}
 
 Целевые системы
 
-```text
-#!system=iOS
-```
-
 ### <span class="concord-new-field">#!tag=example</span> {#meta-tag}
 
 Категория Loon; категория, когда `#!category` не дан
-
-```text
-#!tag=example
-```
 
 ### <span class="concord-new-field">Значения ключей</span> {#meta-values}
 
@@ -496,19 +389,19 @@ LANGUAGE ENDSWITH 'Hans'
 
 ### <span class="concord-new-field">LIKE</span> {#requirement-op-20}
 
-`*` и `?` — подстановочные знаки.
-
 ```text
 LANGUAGE LIKE 'zh*'
 ```
 
-### <span class="concord-new-field">MATCHES</span> {#requirement-op-21}
+`*` и `?` — подстановочные знаки.
 
-Регулярное выражение, совпадение всей строки.
+### <span class="concord-new-field">MATCHES</span> {#requirement-op-21}
 
 ```text
 LANGUAGE MATCHES 'zh.*'
 ```
+
+Регулярное выражение, совпадение всей строки.
 
 ### <span class="concord-new-field">SYSTEM</span> {#system}
 
@@ -516,41 +409,33 @@ LANGUAGE MATCHES 'zh.*'
 SYSTEM == 'iOS'
 ```
 
-В этих системах это соответствующее имя системы:
-
-- macOS
-- iOS
-- tvOS
-
-В других системах сравнения на равенство с этими тремя именами систем никогда не выполняются.
+В этих системах это соответствующее имя системы: macOS, iOS, tvOS В других системах сравнения на равенство с этими тремя именами систем никогда не выполняются.
 
 ### <span class="concord-new-field">LANGUAGE</span> {#language}
-
-Значение `module-language`
 
 ```text
 LANGUAGE == 'zh-Hans'
 ```
 
-### <span class="concord-new-field">CORE_VERSION</span> {#core-version}
+Значение `module-language`
 
-Участвует в числовых сравнениях; результат сравнения участвует в решении, сохраняется ли модуль или строка
+### <span class="concord-new-field">CORE_VERSION</span> {#core-version}
 
 ```text
 CORE_VERSION >= 20
 ```
 
-### <span class="concord-new-field">SYSTEM_VERSION</span> {#system-version}
+Участвует в числовых сравнениях; результат сравнения участвует в решении, сохраняется ли модуль или строка
 
-Сравнения на равенство с непустыми строками не выполняются
+### <span class="concord-new-field">SYSTEM_VERSION</span> {#system-version}
 
 ```text
 SYSTEM_VERSION == '17'
 ```
 
-### <span class="concord-new-field">DEVICE_MODEL</span> {#device-model}
-
 Сравнения на равенство с непустыми строками не выполняются
+
+### <span class="concord-new-field">DEVICE_MODEL</span> {#device-model}
 
 ```text
 DEVICE_MODEL == 'example'
@@ -558,16 +443,13 @@ DEVICE_MODEL == 'example'
 
 ### <span class="concord-new-field">DEVICE_NAME</span> {#device-name}
 
-Сравнения на равенство с непустыми строками не выполняются
-
 ```text
 DEVICE_NAME == 'example'
 ```
 
 ### <span class="concord-new-field">Требования строки</span> {#line-requirement}
 
-Требование строки решает, сохраняется ли эта строка: сохраняется,
-когда условие выполняется, и пропускается, когда не выполняется.
+Требование строки решает, сохраняется ли эта строка: сохраняется, когда условие выполняется, и пропускается, когда не выполняется.
 
 #### <span class="concord-new-field">#!REQUIREMENT SYSTEM == 'iOS' hostname = %APPEND% *.example.com</span> {#line-requirement-0}
 
@@ -577,15 +459,13 @@ DEVICE_NAME == 'example'
 
 #### <span class="concord-new-field">hostname = %APPEND% *.example.com #!REQUIREMENT SYSTEM == 'iOS'</span> {#line-requirement-1}
 
-` //!REQUIREMENT SYSTEM == 'iOS'` — также форма
-
 ```text
 hostname = %APPEND% *.example.com #!REQUIREMENT SYSTEM == 'iOS'
 ```
 
-#### <span class="concord-new-field">hostname = %APPEND% *.example.com #!IOS-ONLY</span> {#line-requirement-2}
+` //!REQUIREMENT SYSTEM == 'iOS'` — также форма
 
-Сохраняется только на iOS; `#!MACOS-ONLY` и `#!TVOS-ONLY` аналогично, а системные маркеры могут также начинаться с `//!`
+#### <span class="concord-new-field">hostname = %APPEND% *.example.com #!IOS-ONLY</span> {#line-requirement-2}
 
 ```text
 hostname = %APPEND% *.example.com #!IOS-ONLY
@@ -593,35 +473,15 @@ hostname = %APPEND% *.example.com #!MACOS-ONLY
 hostname = %APPEND% *.example.com #!TVOS-ONLY
 ```
 
+Сохраняется только на iOS; `#!MACOS-ONLY` и `#!TVOS-ONLY` аналогично, а системные маркеры могут также начинаться с `//!`
+
 ## <span class="concord-new-field">Порядок слияния</span> {#merge-order}
 
-В объединённом результате модули следуют порядку `modules`.
-
-- Правила модулей стоят перед собственными правилами конфигурации;
-  наборы правил модулей в объединённом результате — провайдеры правил.
-- Строки `%INSERT%` у `hostname` стоят после `hostname` конфигурации,
-  перед добавленными строками других модулей.
-- Строки `%APPEND%` и без маркера у `hostname` стоят после `hostname`
-  конфигурации и всех строк `%INSERT%`.
-- `hostname-disabled`, `client-source-address` и хосты, освобождённые
-  от проверки, стоят после соответствующих списков конфигурации.
-- Строки перезаписи, Map Local и строки скриптов стоят после
-  собственных строк конфигурации.
-- Записи `nameserver-policy` и `hosts` перекрывают записи
-  конфигурации для того же домена; между модулями поздние перекрывают
-  ранние.
-- Списки DNS (`nameserver` и подобное) стоят перед списком
-  конфигурации, после него или заменяют его; см. страницы форматов.
-
-Если какой-либо модуль включает `h2`, объединённый `h2` включён.
+В объединённом результате модули следуют порядку `modules`. Правила модулей стоят перед собственными правилами конфигурации; наборы правил модулей в объединённом результате — провайдеры правил. Строки `%INSERT%` у `hostname` стоят после `hostname` конфигурации, перед добавленными строками других модулей. Строки `%APPEND%` и без маркера у `hostname` стоят после `hostname` конфигурации и всех строк `%INSERT%`. `hostname-disabled`, `client-source-address` и хосты, освобождённые от проверки, стоят после соответствующих списков конфигурации. Строки перезаписи, Map Local и строки скриптов стоят после собственных строк конфигурации. Записи `nameserver-policy` и `hosts` перекрывают записи конфигурации для того же домена; между модулями поздние перекрывают ранние. Списки DNS (`nameserver` и подобное) стоят перед списком конфигурации, после него или заменяют его; см. страницы форматов. Если какой-либо модуль включает `h2`, объединённый `h2` включён.
 
 ## <span class="concord-new-field">Удалённые файлы</span> {#remote-files}
 
-Удалённые файлы, на которые ссылаются модули, включают:
-
-- скрипты
-- файлы Map Local
-- файлы jq
+скрипты, файлы Map Local, файлы jq
 
 ### <span class="concord-new-field">Когда готов</span> {#remote-files-ready}
 

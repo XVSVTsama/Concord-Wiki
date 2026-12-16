@@ -4,9 +4,6 @@ description: "Concord MITM modules: recognition, merge order and module-policy f
 
 # <span class="concord-new-title">Modules</span> <span class="concord-new-badge">✦ New in Concord</span> {#index}
 
-`mitm.modules` lists modules. Concord reads modules in the Surge, Loon,
-Quantumult X and Stash formats.
-
 ```{.yaml linenums="1"}
 mitm:
   enable: true
@@ -25,13 +22,11 @@ mitm:
         hostname = %APPEND% *.example.com
 ```
 
-One of `path` and `text` is given.
+`mitm.modules` lists modules. Concord reads modules in the Surge, Loon, Quantumult X and Stash formats. One of `path` and `text` is given.
 
 ## <span class="concord-new-title">Four formats</span> {#formats}
 
 ### <span class="concord-new-field">Surge</span> {#format-surge}
-
-`.sgmodule`, sectioned text, `#!arguments` declares arguments. [Surge modules](surge/index.md)
 
 ```text
 #!name=example
@@ -39,58 +34,47 @@ One of `path` and `text` is given.
 hostname = %APPEND% *.example.com
 ```
 
-### <span class="concord-new-field">Loon</span> {#format-loon}
+`.sgmodule`, sectioned text, `#!arguments` declares arguments. [Surge modules](surge/index.md)
 
-Plugin: Surge sections plus `[Rewrite]`, `[Argument]` and new-style lines. [Loon plugins](loon/index.md)
+### <span class="concord-new-field">Loon</span> {#format-loon}
 
 ```text
 [Rewrite]
 ```
 
-### <span class="concord-new-field">Quantumult X</span> {#format-quantumult-x}
+Plugin: Surge sections plus `[Rewrite]`, `[Argument]` and new-style lines. [Loon plugins](loon/index.md)
 
-Snippet: bare lines and sections such as `[rewrite_local]`. [Quantumult X snippets](quantumult-x/index.md)
+### <span class="concord-new-field">Quantumult X</span> {#format-quantumult-x}
 
 ```text
 [rewrite_local]
 ```
 
-### <span class="concord-new-field">Stash</span> {#format-stash}
+Snippet: bare lines and sections such as `[rewrite_local]`. [Quantumult X snippets](quantumult-x/index.md)
 
-`.stoverride`, YAML override. [Stash overrides](stash/index.md)
+### <span class="concord-new-field">Stash</span> {#format-stash}
 
 ```text
 http:
 ```
 
-The format is recognized from the content; see
-[Format recognition](#recognition).
+`.stoverride`, YAML override. [Stash overrides](stash/index.md). The format is recognized from the content; see [Format recognition](#recognition).
 
 ## <span class="concord-new-field">name</span> {#name}
 
-The module name, a string, empty by default, unique among modules.
-
 ```yaml
 modules:
   - name: example
     path: example.sgmodule
 ```
+
+The module name, a string, empty by default, unique among modules.
 
 ## <span class="concord-new-field">path</span> {#path}
 
-The module file path, a string with no default, relative to the `mitm/`
-directory under the home directory.
-
-```yaml
-modules:
-  - name: example
-    path: example.sgmodule
-```
+The module file path, a string with no default, relative to the `mitm/` directory under the home directory.
 
 ## <span class="concord-new-field">text</span> {#text}
-
-The module's full text, a string with no default, written directly in the
-configuration.
 
 ```yaml
 modules:
@@ -100,11 +84,9 @@ modules:
       hostname = %APPEND% *.example.com
 ```
 
-An alternative to `path`; if both are given, `text` takes precedence.
+The module's full text, a string with no default, written directly in the configuration. An alternative to `path`; if both are given, `text` takes precedence.
 
 ## <span class="concord-new-field">enabled</span> {#enabled}
-
-Whether the module is enabled, a boolean, on by default (`true`).
 
 ```yaml
 modules:
@@ -113,12 +95,9 @@ modules:
     enabled: false
 ```
 
-When off (`false`), the module's content is not merged in, and remote
-files it references are not fetched.
+Whether the module is enabled, a boolean, on by default (`true`). When off (`false`), the module's content is not merged in, and remote files it references are not fetched.
 
 ## <span class="concord-new-field">arguments</span> {#arguments}
-
-Parameter values passed to the module, a mapping, empty by default. Keys are parameter names and values are the values given to those parameters.
 
 ```{.yaml linenums="1"}
 mitm:
@@ -129,6 +108,8 @@ mitm:
         host: api.example.com
         on: true
 ```
+
+Parameter values passed to the module, a mapping, empty by default. Keys are parameter names and values are the values given to those parameters.
 
 ### <span class="concord-new-field">Scalar values</span> {#arguments-scalars}
 
@@ -148,8 +129,6 @@ Declared parameters not given here take the declaration's default value.
 
 ## <span class="concord-new-field">attachments</span> {#attachments}
 
-A mapping from relative paths referenced by the module to files in the resource directory, empty by default. Keys are the relative paths written in the module, and values are file names in `mitm/resources/` under the home directory.
-
 ```yaml
 modules:
   - name: example
@@ -158,14 +137,11 @@ modules:
       clean.js: clean.js
 ```
 
+A mapping from relative paths referenced by the module to files in the resource directory, empty by default. Keys are the relative paths written in the module, and values are file names in `mitm/resources/` under the home directory.
+
 ### <span class="concord-new-field">Relative path references</span> {#attachments-references}
 
-- scripts
-- Map Local files
-- jq files
-- rule sets
-
-Relative path references such as the above are mapped to actual files through this mapping.
+scripts, Map Local files, jq files, rule sets Relative path references such as the above are mapped to actual files through this mapping.
 
 ### <span class="concord-new-field">URL references</span> {#attachments-url-references}
 
@@ -173,13 +149,13 @@ For `http://`/`https://` URL references, see [Remote files](#remote-files).
 
 ## <span class="concord-new-field">module-policy</span> {#module-policy}
 
-`module-policy` is written under `mitm` and applies to all modules. A mapping from module policy names to configuration outbound names, empty by default.
-
 ```{.yaml linenums="1"}
 mitm:
   module-policy:
     Proxy: proxy-group-name
 ```
+
+`module-policy` is written under `mitm` and applies to all modules. A mapping from module policy names to configuration outbound names, empty by default.
 
 ### <span class="concord-new-field">Mapped names</span> {#module-policy-mapped}
 
@@ -191,76 +167,32 @@ Unmapped names correspond to outbounds of the same name.
 
 ### <span class="concord-new-field">Built-in policies</span> {#module-policy-builtins}
 
-- `DIRECT`
-- `REJECT`
-
-Built-in policies such as the above are not mapped.
+`DIRECT`, `REJECT`. Built-in policies such as the above are not mapped.
 
 ## <span class="concord-new-field">module-language</span> {#module-language}
-
-`module-language` sits under `mitm` and applies to all modules.
-A string, empty by default. The `LANGUAGE` variable of requirement
-expressions takes this value; see
-[Requirement expressions](#requirement).
 
 ```{.yaml linenums="1"}
 mitm:
   module-language: zh-Hans
 ```
 
+`module-language` sits under `mitm` and applies to all modules. A string, empty by default. The `LANGUAGE` variable of requirement expressions takes this value; see [Requirement expressions](#requirement).
+
 ## <span class="concord-new-field">Format recognition</span> {#recognition}
 
 ### <span class="concord-new-field">Stash</span> {#recognition-stash}
 
-```text
-http:
-```
-
-No line of the form `[…]`, readable as YAML, and the top level holds one of these keys:
-
-- `http`
-- `script-providers`
-- `cron`
-- `rules`
-- `tiles`
-- `dns`
-- `hosts`
+No line of the form `[…]`, readable as YAML, and the top level holds one of these keys: `http`, `script-providers`, `cron`, `rules`, `tiles`, `dns`, `hosts`
 
 ### <span class="concord-new-field">Loon</span> {#recognition-loon}
 
-```text
-[Rewrite]
-```
-
-One of these sections appears:
-
-- `[Rewrite]`
-- `[Argument]`
-- `[Remote Rule]`
-- `[Plugin]`
+One of these sections appears: `[Rewrite]`, `[Argument]`, `[Remote Rule]`, `[Plugin]`
 
 ### <span class="concord-new-field">Quantumult X</span> {#recognition-quantumult-x}
 
-```text
-[rewrite_local]
-```
-
-One of these sections appears:
-
-- `[rewrite_local]`
-- `[filter_local]`
-- `[task_local]`
-- `[rewrite_remote]`
-- `[filter_remote]`
-- `[server_remote]`
-
-Or a recognizable Quantumult X bare line appears before the first section.
+One of these sections appears: `[rewrite_local]`, `[filter_local]`, `[task_local]`, `[rewrite_remote]`, `[filter_remote]`, `[server_remote]`. Or a recognizable Quantumult X bare line appears before the first section.
 
 ### <span class="concord-new-field">Surge</span> {#recognition-surge}
-
-```text
-[MITM]
-```
 
 The default for other sectioned text.
 
@@ -281,81 +213,41 @@ Surge sections also take effect in Loon plugins. `[MITM]` also takes effect in Q
 
 ### <span class="concord-new-field">#! declaration lines</span> {#meta-declarations}
 
-```text
-#!name=example
-```
-
 ### <span class="concord-new-field">#!name=example</span> {#meta-name}
 
 Module name.
-
-```text
-#!name=example
-```
 
 ### <span class="concord-new-field">#!desc=example</span> {#meta-desc}
 
 Description.
 
-```text
-#!desc=example
-```
-
 ### <span class="concord-new-field">#!author=example</span> {#meta-author}
 
 Author.
-
-```text
-#!author=example
-```
 
 ### <span class="concord-new-field">#!icon=https://example.com/icon.png</span> {#meta-icon}
 
 Icon.
 
-```text
-#!icon=https://example.com/icon.png
-```
-
 ### <span class="concord-new-field">#!homepage=https://example.com/</span> {#meta-homepage}
 
 Homepage.
-
-```text
-#!homepage=https://example.com/
-```
 
 ### <span class="concord-new-field">#!category=example</span> {#meta-category}
 
 Category.
 
-```text
-#!category=example
-```
-
 ### <span class="concord-new-field">#!arguments-desc=example</span> {#meta-arguments-desc}
 
 Argument description.
-
-```text
-#!arguments-desc=example
-```
 
 ### <span class="concord-new-field">#!system=iOS</span> {#meta-system}
 
 Target systems
 
-```text
-#!system=iOS
-```
-
 ### <span class="concord-new-field">#!tag=example</span> {#meta-tag}
 
 Loon's category; the category when `#!category` is not given
-
-```text
-#!tag=example
-```
 
 ### <span class="concord-new-field">Key values</span> {#meta-values}
 
@@ -497,19 +389,19 @@ LANGUAGE ENDSWITH 'Hans'
 
 ### <span class="concord-new-field">LIKE</span> {#requirement-op-20}
 
-`*` and `?` are wildcards.
-
 ```text
 LANGUAGE LIKE 'zh*'
 ```
 
-### <span class="concord-new-field">MATCHES</span> {#requirement-op-21}
+`*` and `?` are wildcards.
 
-A regular expression, matching the whole string.
+### <span class="concord-new-field">MATCHES</span> {#requirement-op-21}
 
 ```text
 LANGUAGE MATCHES 'zh.*'
 ```
+
+A regular expression, matching the whole string.
 
 ### <span class="concord-new-field">SYSTEM</span> {#system}
 
@@ -517,41 +409,33 @@ LANGUAGE MATCHES 'zh.*'
 SYSTEM == 'iOS'
 ```
 
-On these systems it is the corresponding system name:
-
-- macOS
-- iOS
-- tvOS
-
-On other systems, equality comparisons against these three system names never hold.
+On these systems it is the corresponding system name: macOS, iOS, tvOS On other systems, equality comparisons against these three system names never hold.
 
 ### <span class="concord-new-field">LANGUAGE</span> {#language}
-
-The value of `module-language`
 
 ```text
 LANGUAGE == 'zh-Hans'
 ```
 
-### <span class="concord-new-field">CORE_VERSION</span> {#core-version}
+The value of `module-language`
 
-Takes part in numeric comparisons; the comparison result takes part in deciding whether the module or line is kept
+### <span class="concord-new-field">CORE_VERSION</span> {#core-version}
 
 ```text
 CORE_VERSION >= 20
 ```
 
-### <span class="concord-new-field">SYSTEM_VERSION</span> {#system-version}
+Takes part in numeric comparisons; the comparison result takes part in deciding whether the module or line is kept
 
-Equality comparisons against non-empty strings do not hold
+### <span class="concord-new-field">SYSTEM_VERSION</span> {#system-version}
 
 ```text
 SYSTEM_VERSION == '17'
 ```
 
-### <span class="concord-new-field">DEVICE_MODEL</span> {#device-model}
-
 Equality comparisons against non-empty strings do not hold
+
+### <span class="concord-new-field">DEVICE_MODEL</span> {#device-model}
 
 ```text
 DEVICE_MODEL == 'example'
@@ -559,16 +443,13 @@ DEVICE_MODEL == 'example'
 
 ### <span class="concord-new-field">DEVICE_NAME</span> {#device-name}
 
-Equality comparisons against non-empty strings do not hold
-
 ```text
 DEVICE_NAME == 'example'
 ```
 
 ### <span class="concord-new-field">Line requirements</span> {#line-requirement}
 
-A line requirement decides whether that line is kept: kept when the
-condition holds, skipped when it does not.
+A line requirement decides whether that line is kept: kept when the condition holds, skipped when it does not.
 
 #### <span class="concord-new-field">#!REQUIREMENT SYSTEM == 'iOS' hostname = %APPEND% *.example.com</span> {#line-requirement-0}
 
@@ -578,15 +459,13 @@ condition holds, skipped when it does not.
 
 #### <span class="concord-new-field">hostname = %APPEND% *.example.com #!REQUIREMENT SYSTEM == 'iOS'</span> {#line-requirement-1}
 
-` //!REQUIREMENT SYSTEM == 'iOS'` is also a form
-
 ```text
 hostname = %APPEND% *.example.com #!REQUIREMENT SYSTEM == 'iOS'
 ```
 
-#### <span class="concord-new-field">hostname = %APPEND% *.example.com #!IOS-ONLY</span> {#line-requirement-2}
+` //!REQUIREMENT SYSTEM == 'iOS'` is also a form
 
-Kept on iOS only; `#!MACOS-ONLY` and `#!TVOS-ONLY` likewise, and system markers can also start with `//!`
+#### <span class="concord-new-field">hostname = %APPEND% *.example.com #!IOS-ONLY</span> {#line-requirement-2}
 
 ```text
 hostname = %APPEND% *.example.com #!IOS-ONLY
@@ -594,34 +473,15 @@ hostname = %APPEND% *.example.com #!MACOS-ONLY
 hostname = %APPEND% *.example.com #!TVOS-ONLY
 ```
 
+Kept on iOS only; `#!MACOS-ONLY` and `#!TVOS-ONLY` likewise, and system markers can also start with `//!`
+
 ## <span class="concord-new-field">Merge order</span> {#merge-order}
 
-In the merged result, modules follow `modules` order.
-
-- Module rules come before the configuration's own rules; module rule
-  sets are rule providers in the merged result.
-- `%INSERT%` lines of `hostname` come after the configuration
-  `hostname`, before other modules' appended lines.
-- `%APPEND%` and unmarked lines of `hostname` come after the
-  configuration `hostname` and all `%INSERT%` lines.
-- `hostname-disabled`, `client-source-address`, and verification-exempt
-  hosts come after the corresponding configuration lists.
-- Rewrite lines, Map Local, and script lines come after the
-  configuration's own lines.
-- `nameserver-policy` and `hosts` entries override configuration entries
-  for the same domain; among modules, later ones override earlier ones.
-- DNS lists (`nameserver` and the like) come before or after the
-  configuration list, or replace it; see each format page.
-
-If any module turns on `h2`, the merged `h2` is on.
+In the merged result, modules follow `modules` order. Module rules come before the configuration's own rules; module rule sets are rule providers in the merged result. `%INSERT%` lines of `hostname` come after the configuration `hostname`, before other modules' appended lines. `%APPEND%` and unmarked lines of `hostname` come after the configuration `hostname` and all `%INSERT%` lines. `hostname-disabled`, `client-source-address`, and verification-exempt hosts come after the corresponding configuration lists. Rewrite lines, Map Local, and script lines come after the configuration's own lines. `nameserver-policy` and `hosts` entries override configuration entries for the same domain; among modules, later ones override earlier ones. DNS lists (`nameserver` and the like) come before or after the configuration list, or replace it; see each format page. If any module turns on `h2`, the merged `h2` is on.
 
 ## <span class="concord-new-field">Remote files</span> {#remote-files}
 
-Remote files referenced by modules include:
-
-- scripts
-- Map Local files
-- jq files
+scripts, Map Local files, jq files
 
 ### <span class="concord-new-field">Once ready</span> {#remote-files-ready}
 

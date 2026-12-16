@@ -23,11 +23,7 @@ Headers given by `header` replace original request headers of the same name. Whe
 
 ### <span class="concord-new-field">Headers no longer present</span> {#request-body-mock-removed-headers}
 
-- `Content-Encoding`
-- `Transfer-Encoding`
-- `Trailer`
-
-The headers above are no longer present. The length matches the new body.
+`Content-Encoding`, `Transfer-Encoding`, `Trailer`. The headers above are no longer present. The length matches the new body.
 
 ## <span class="concord-new-field">Later stages</span> {#request-body-mock-later-stages}
 

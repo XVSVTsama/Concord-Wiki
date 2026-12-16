@@ -14,67 +14,28 @@ Conditions are written as in [Rewrite, new syntax](rewrite-new.md#condition).
 
 ```text
 request if ${url} ~= /^https:\/\/api\.example\.com\// then script("clean.js")
-```
-
-#### <span class="concord-new-title">Condition objects</span>
-
-```text
-request if ${url} ~= /^https:\/\/api\.example\.com\// then script("clean.js")
-```
-
-The condition subjects are the URL, request method, request headers, and
-arguments.
-
-#### <span class="concord-new-title">requires_body / binary_body_mode</span>
-
-```text
 request if ${url} ~= /api/ then script("clean.js") with requires_body=true, binary_body_mode=true
 ```
+
+The condition objects are the URL, the request method, request headers, and arguments.
 
 ### <span class="concord-new-title">response</span> {#response}
 
 ```text
 response if ${url} ~= /^https:\/\/api\.example\.com\// && ${response.status} == 200 then script("clean.js")
-```
-
-#### <span class="concord-new-title">Condition objects</span>
-
-```text
-response if ${url} ~= /^https:\/\/api\.example\.com\// && ${response.status} == 200 then script("clean.js")
-```
-
-Besides the URL, request method, request headers, and arguments, the
-condition subjects include the response status and response headers. The
-condition contains a URL test.
-
-#### <span class="concord-new-title">requires_body / binary_body_mode</span>
-
-```text
 response if ${url} ~= /api/ then script("clean.js") with requires_body=true, binary_body_mode=true
 ```
+
+The condition objects also include the response status and response headers besides the URL, the request method, request headers, and arguments; the condition contains a URL test.
 
 ### <span class="concord-new-title">cron</span> {#cron}
 
 ```text
 cron "0 9 * * *" then script("daily.js")
-```
-
-Runs the script on a cron schedule.
-
-#### <span class="concord-new-title">${schedule}</span>
-
-```text
 cron ${schedule} then script("daily.js")
 ```
 
-#### <span class="concord-new-title">Task script</span>
-
-```text
-cron "0 9 * * *" then script("daily.js")
-```
-
-Scripts of this kind are task scripts, with a default `timeout` of 300
-seconds.
+Runs the script on schedule by the cron expression.
 
 ### <span class="concord-new-title">generic</span> {#generic}
 
@@ -82,7 +43,7 @@ seconds.
 generic then script("tool.js")
 ```
 
-Run manually from the UI, not automatically by condition or time. Scripts of this kind are task scripts, with a default `timeout` of 300 seconds.
+Run manually from the interface, not automatically by condition or time.
 
 ### <span class="concord-new-title">network-changed</span> {#network-changed}
 
@@ -90,9 +51,7 @@ Run manually from the UI, not automatically by condition or time. Scripts of thi
 network-changed then script("on-network.js")
 ```
 
-`network-changed` runs the script when the network changes. Scripts
-of this kind are task scripts, with a default `timeout` of 300
-seconds.
+`network-changed` runs the script when the network changes.
 
 ### <span class="concord-new-title">script</span> {#script}
 
@@ -106,51 +65,26 @@ cron "0 9 * * *" then script("daily.js", {${host}, ${enabled}})
 cron "0 9 * * *" then script("daily.js")
 ```
 
-The script path's content is used literally.
+The script path content is used literally.
 
 ### <span class="concord-new-title">{${host}, ${enabled}}</span> {#script-argument}
 
 ```text
 cron "0 9 * * *" then script("daily.js", {${host}, ${enabled}})
 generic then script("tool.js", "arg")
-```
-
-Declared arguments correspond by name, types preserved. An argument without a value is `null`.
-
-#### <span class="concord-new-title">Default</span>
-
-```text
 cron "0 9 * * *" then script("daily.js")
 ```
 
-With the argument omitted, the script has no argument.
+Declared arguments correspond by name and keep their type, and a valueless argument is `null`; with the argument omitted the script has no argument.
 
 ### <span class="concord-new-title">enable</span> {#enable}
-
-```text
-cron "0 9 * * *" then script("daily.js") with enable=${enabled}
-```
-
-`enable` takes `true` /`false` or a switch argument `${name}` and
-defaults to `true`. When false, the line is not enabled and the script
-does not enter the script list.
-
-#### <span class="concord-new-title">Valueless switch argument</span>
-
-```text
-cron "0 9 * * *" then script("daily.js") with enable=${enabled}
-```
-
-A switch argument without a value counts as `true`.
-
-#### <span class="concord-new-title">Position</span>
 
 ```text
 cron "0 9 * * *" then script("daily.js") with enable=${enabled}, tag="Daily"
 cron "0 9 * * *" then script("daily.js") with tag="Daily", enable=${enabled}
 ```
 
-In any order relative to the other options.
+`enable` takes `true`/`false` or a switch argument `${name}`, defaults to `true`, and when false the line is not enabled and the script does not enter the script list; a valueless switch argument counts as `true`, and its order relative to the other options is unrestricted.
 
 ### <span class="concord-new-title">debug</span> {#debug}
 
@@ -158,9 +92,7 @@ In any order relative to the other options.
 generic then script("tool.js") with debug=true
 ```
 
-`debug` takes `true`/`false` or a switch argument `${name}` and
-defaults to `false`. A switch argument without a value counts as
-`false`.
+`debug` takes `true`/`false` or a switch argument `${name}`, defaults to `false`, and a valueless switch argument counts as `false`.
 
 ### <span class="concord-new-title">tag</span> {#tag}
 
@@ -168,7 +100,7 @@ defaults to `false`. A switch argument without a value counts as
 cron "0 9 * * *" then script("daily.js") with tag="Daily"
 ```
 
-`tag` is the script's name, its content used literally. Omitted, the name is the file-name part of the script path.
+`tag` is the script name, its content is used literally, and omitted the name is the filename part of the script path.
 
 ### <span class="concord-new-title">img_url</span> {#img-url}
 
@@ -176,38 +108,16 @@ cron "0 9 * * *" then script("daily.js") with tag="Daily"
 generic then script("tool.js") with img_url="icon.png"
 ```
 
-The `img_url` content is used literally, with none when omitted.
+The content of `img_url` is used literally, and omitted there is none.
 
 ### <span class="concord-new-title">timeout</span> {#timeout}
 
 ```text
 request if ${url} ~= /api/ then script("clean.js") with timeout=10
-```
-
-`timeout` is the timeout in seconds: a positive number, or a numeric or
-numeric-string argument `${name}`.
-
-#### <span class="concord-new-title">Default</span>
-
-```text
-request if ${url} ~= /api/ then script("clean.js") with timeout=20
-response if ${url} ~= /api/ then script("clean.js") with timeout=20
 cron "0 9 * * *" then script("daily.js") with timeout=300
-generic then script("tool.js") with timeout=300
-network-changed then script("on-network.js") with timeout=300
 ```
 
-The default follows the trigger: 20 seconds for HTTP scripts (`request`,
-`response`), 300 seconds for task scripts (`cron`, `generic`,
-`network-changed`).
-
-#### <span class="concord-new-title">Valueless argument</span>
-
-```text
-request if ${url} ~= /api/ then script("clean.js") with timeout=10
-```
-
-An argument without a value leaves the default.
+`timeout` is the timeout in seconds, a positive number, or a number argument or numeric-string argument `${name}`; the default follows the trigger, 20 seconds for HTTP scripts (`request`, `response`) and 300 seconds for task scripts (`cron`, `generic`, `network-changed`), and a valueless argument keeps the default.
 
 ### <span class="concord-new-title">requires_body</span> {#requires-body}
 
@@ -215,9 +125,7 @@ An argument without a value leaves the default.
 response if ${url} ~= /api/ then script("clean.js") with requires_body=true
 ```
 
-`requires_body` takes `true`/`false`, defaults to `false`, and
-applies to HTTP scripts. `true` means the script needs the body,
-which is handed to the script together with the request or response.
+`requires_body` takes `true`/`false`, defaults to `false`, and is for HTTP scripts; `true` means the script needs the body, and the body is handed to the script together with the request or response.
 
 ### <span class="concord-new-title">binary_body_mode</span> {#binary-body-mode}
 
@@ -225,21 +133,17 @@ which is handed to the script together with the request or response.
 response if ${url} ~= /api/ then script("clean.js") with requires_body=true, binary_body_mode=true
 ```
 
-`binary_body_mode` takes `true`/`false`, defaults to `false`, and
-applies to HTTP scripts. `true` means the body is passed as binary;
-written together with `requires_body`, the body reaches the script
-in binary form.
+`binary_body_mode` takes `true`/`false`, defaults to `false`, and is for HTTP scripts; `true` means the body is passed in binary, and written together with `requires_body` the body is handed to the script in binary form.
 
-#### <span class="concord-new-title">Legacy script lines</span>
+### <span class="concord-new-title">Legacy script lines</span>
 
-Legacy script lines are as the Loon legacy lines in
-[Scripts](../../script.md).
+Legacy script lines are as in the Loon legacy lines of [Scripts](../../script.md).
 
-#### <span class="concord-new-title">argument=[{host},{enabled}] / argument={host,enabled}</span>
+### <span class="concord-new-title">argument=[{host},{enabled}] / argument={host,enabled}</span>
 
 ```text
 argument=[{host},{enabled}]
 argument={host,enabled}
 ```
 
-Arguments correspond by name with types preserved. A valueless argument is `null`.
+Arguments correspond by name and keep their type, and a valueless argument is `null`.

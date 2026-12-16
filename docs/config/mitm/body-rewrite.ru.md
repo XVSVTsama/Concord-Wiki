@@ -29,10 +29,6 @@ http-request ^https://api\.example\.com/login "password":"[^"]*" "password":""
 
 ### <span class="concord-new-field">Пары</span> {#body-regex-pairs}
 
-```text
-http-response ^https://api\.example\.com/ "vip":false "vip":true "level":0 "level":9
-```
-
 Шаблоны тела и замены идут парами, пар может быть несколько. Пары выполняются по порядку, и последующая пара видит результат предыдущей.
 
 ### <span class="concord-new-field">^ и $</span> {#body-regex-line-anchors}

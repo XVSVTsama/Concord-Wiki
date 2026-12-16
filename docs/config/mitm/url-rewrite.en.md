@@ -8,40 +8,14 @@ description: "Concord MITM rewrite line url-rewrite: URL replacement, redirects,
 ^https://old\.example\.com/(.*)$ https://new.example.com/$1 header
 ^https://api\.example\.com/v1/ https://api.example.com/v2/ 307
 ^https://ads\.example\.com/ reject-img
-```
-
-Only the first matching line runs. Action names are lowercase only.
-
-```text
-^https://old\.example\.com/(.*)$ https://new.example.com/$1
-```
-
-The default action `header`: rewrite the URL and keep sending
-
-```text
-^https://api\.example\.com/v1/ https://api.example.com/v2/ 307
-```
-
-```text
 ^https://ads\.example\.com/ reject-dict
-```
-
-```text
 ^https://tracker\.example\.com/ _ reject
 ^https://tracker\.example\.com/ reject _
-```
-
-`_` stands in for the replacement URL; same effect
-
-```text
 ^https://api\.example\.com/config url reject-dict
-```
-
-```text
 ^https://api\.example\.com/ "(?i)^User-Agent: .*OldApp" url-and-header reject-200
 ```
 
-Runs when both the URL and the request header text match
+Only the first matching line runs. Action names are lowercase only. The default action `header`: rewrite the URL and keep sending. `_` stands in for the replacement URL; same effect. Runs when both the URL and the request header text match.
 
 ## <span class="concord-new-field">Replacement scope</span> {#url-rewrite-replacement-scope}
 
@@ -53,17 +27,9 @@ The replacement URL replaces only the matched part; the unmatched text before an
 
 ## <span class="concord-new-field">Actions with a replacement URL</span> {#url-rewrite-with-replacement}
 
-- `header`
-- `302`
-- `307`
-
-The replacement URL is required and is not `_`.
+`header`, `302`, `307`. The replacement URL is required and is not `_`.
 
 ## <span class="concord-new-field">Reject actions</span> {#url-rewrite-reject-actions}
-
-```text
-^https://tracker\.example\.com/ _ reject
-```
 
 Reject actions carry no replacement URL.
 
@@ -75,80 +41,74 @@ After a `header` rewrite, Map Local matching is judged against the new URL. `url
 
 Rejects and redirects answer directly. Map Local and the later stages no longer run.
 
-```text
-^https://tracker\.example\.com/ _ reject
-^https://api\.example\.com/config url reject-dict
-^https://api\.example\.com/ "(?i)^User-Agent: .*OldApp" url-and-header reject-200
-```
-
 ## <span class="concord-new-field">header</span> {#header}
-
-Rewrite the request URL and keep sending, without telling the client
 
 ```text
 ^https://old\.example\.com/(.*)$ https://new.example.com/$1 header
 ```
 
-## <span class="concord-new-field">302</span> {#302}
+Rewrite the request URL and keep sending, without telling the client
 
-Answer 302, with `Location` set to the replacement URL and an empty body
+## <span class="concord-new-field">302</span> {#302}
 
 ```text
 ^https://api\.example\.com/v1/ https://api.example.com/v2/ 302
 ```
 
-## <span class="concord-new-field">307</span> {#307}
+Answer 302, with `Location` set to the replacement URL and an empty body
 
-Answer 307; otherwise the same as `302`
+## <span class="concord-new-field">307</span> {#307}
 
 ```text
 ^https://api\.example\.com/v1/ https://api.example.com/v2/ 307
 ```
 
-## <span class="concord-new-field">reject</span> {#reject}
+Answer 307; otherwise the same as `302`
 
-Answer with a 404 empty response; nothing goes upstream
+## <span class="concord-new-field">reject</span> {#reject}
 
 ```text
 ^https://tracker\.example\.com/ _ reject
 ```
 
-## <span class="concord-new-field">reject-200</span> {#reject-200}
+Answer with a 404 empty response; nothing goes upstream
 
-Answer with a 200 empty response
+## <span class="concord-new-field">reject-200</span> {#reject-200}
 
 ```text
 ^https://api\.example\.com/ _ reject-200
 ```
 
-## <span class="concord-new-field">reject-img</span> {#reject-img}
+Answer with a 200 empty response
 
-Answer 200 with a 1×1 GIF, `Content-Type: image/gif`
+## <span class="concord-new-field">reject-img</span> {#reject-img}
 
 ```text
 ^https://ads\.example\.com/banner reject-img
 ```
 
-## <span class="concord-new-field">reject-tinygif</span> {#reject-tinygif}
-
 Answer 200 with a 1×1 GIF, `Content-Type: image/gif`
+
+## <span class="concord-new-field">reject-tinygif</span> {#reject-tinygif}
 
 ```text
 ^https://ads\.example\.com/banner reject-tinygif
 ```
 
-## <span class="concord-new-field">reject-dict</span> {#reject-dict}
+Answer 200 with a 1×1 GIF, `Content-Type: image/gif`
 
-Answer 200 with `{}`, `Content-Type: application/json`
+## <span class="concord-new-field">reject-dict</span> {#reject-dict}
 
 ```text
 ^https://ads\.example\.com/ reject-dict
 ```
 
-## <span class="concord-new-field">reject-array</span> {#reject-array}
+Answer 200 with `{}`, `Content-Type: application/json`
 
-Answer 200 with `[]`, `Content-Type: application/json`
+## <span class="concord-new-field">reject-array</span> {#reject-array}
 
 ```text
 ^https://ads\.example\.com/list reject-array
 ```
+
+Answer 200 with `[]`, `Content-Type: application/json`

@@ -1,8 +1,6 @@
 # <span class="concord-new-title">Задачи по расписанию</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#cron}
 
-У `cron` один ключ — `script`, каждая запись — скрипт по
-расписанию; код скрипта даёт верхний уровень
-[`script-providers`](script-providers.md#script-providers) по имени:
+Под `cron` только ключ `script`, код скриптов задаётся по именам в [`script-providers`](script-providers.md#script-providers) верхнего уровня:
 
 ```yaml
 cron:
@@ -17,182 +15,40 @@ script-providers:
 
 ## <span class="concord-new-field">script</span> {#cron-script}
 
-Тип: список, каждая запись — сопоставление. Опущен: скриптов по расписанию нет.
-
-```yaml
-cron:
-  script:
-    - name: daily
-      cron: "0 9 * * *"
-```
-
-Каждая запись пишется, как в [`http.script`](script.md#http-script), с триггером в виде выражения [`cron`](#script-cron).
-
-### <span class="concord-new-title">Соответствие `name`</span> {#cron-script-name-match}
-
-```yaml
-cron:
-  script:
-    - name: daily
-script-providers:
-  daily:
-    url: https://cdn.test/daily.js
-```
-
-### <span class="concord-new-title">`timeout`, `argument`</span> {#cron-script-shared-fields}
-
-```yaml
-      timeout: 10
-      argument: "region=HK"
-```
-
-`timeout` и `argument` означают то же, что в `http.script`.
-
-### <span class="concord-new-title">Порядок списка</span> {#cron-script-order}
-
-```yaml
-cron:
-  script:
-    - name: daily
-      cron: "0 9 * * *"
-    - name: weekly
-      cron: "0 9 * * 1"
-```
-
-Порядок списка — порядок объявления. Записи отсчитываются независимо.
+Тип: список сопоставлений, без него скриптов по расписанию нет; каждый элемент пишется как одноимённые поля [`http.script`](script.md#http-script) с условием запуска в виде выражения `cron`, порядок списка — порядок объявления, элементы отсчитывают время независимо.
 
 ### <span class="concord-new-field">name</span> {#cron-name}
 
-Тип: строка, обязательно.
-
 ```yaml
     - name: daily
 ```
 
-`name` — имя скрипта и одновременно его ключ в `script-providers`.
-
-#### <span class="concord-new-title">Источник кода</span> {#cron-name-source}
-
-```yaml
-script-providers:
-  daily:
-    url: https://cdn.test/daily.js
-```
-
-Выполняется код одноимённой записи — `url`, `path` или `payload`, ниже.
+Тип: строка, обязательно; имя скрипта и ключ `script-providers`, код берётся из `url`, `path` или `payload` одноимённого элемента.
 
 ### <span class="concord-new-field">cron</span> {#script-cron}
 
-Тип: строка, обязательно.
-
 ```yaml
       cron: "0 9 * * *"
 ```
 
-`cron` — выражение cron для моментов запуска.
+Тип: строка, обязательно; выражение cron для момента запуска, пять полей — минута, час, день, месяц, день недели, шестое первое поле — секунды, время местное.
 
-#### <span class="concord-new-title">Пять полей</span> {#cron-five-fields}
+Каждое поле может быть `*`, одним значением, списком через запятую, диапазоном `a-b` или `/шаг`; месяцы — от `jan` до `dec`, дни недели — от `sun` до `sat`, причём `0` и `7` — воскресенье, а при ограничении и дня, и дня недели запуск — по любому совпадению.
 
-```yaml
-      cron: "0 9 * * *"
-```
-
-Пять полей — минута, час, день, месяц и день недели.
-
-#### <span class="concord-new-title">Шесть полей</span> {#cron-six-fields}
-
-```yaml
-      cron: "0 0 9 * * *"
-```
-
-При шести полях первое — секунды.
-
-#### <span class="concord-new-title">Формы каждого поля</span> {#cron-field-forms}
-
-```yaml
-      cron: "*/15 9-17 * * 1,3,5"
-```
-
-Каждое поле может быть:
-
-- `*`
-- одним значением
-- списком через запятую
-- диапазоном `a-b`
-- шагом `/шаг`
-
-#### <span class="concord-new-title">`jan`–`dec`</span> {#cron-month-names}
-
-```yaml
-      cron: "0 9 * jan *"
-```
-
-Месяцы можно писать `jan`–`dec`.
-
-#### <span class="concord-new-title">`sun`–`sat`</span> {#cron-weekday-names}
-
-```yaml
-      cron: "0 9 * * mon"
-```
-
-Дни недели можно писать `sun`–`sat`. `0` и `7` дня недели — оба воскресенье.
-
-#### <span class="concord-new-title">День и день недели ограничены</span> {#cron-day-weekday}
-
-```yaml
-      cron: "0 9 1 * mon"
-```
-
-Когда ограничены и день, и день недели, запуск — при совпадении любого из них. Время местное.
-
-#### <span class="concord-new-title">Пропущено во сне</span> {#cron-sleep-missed}
-
-```yaml
-      cron: "0 9 * * *"
-```
-
-Моменты, пропущенные во сне устройства, выполняются один раз при пробуждении.
-
-#### <span class="concord-new-title">Предыдущий ещё идёт</span> {#cron-still-running}
-
-```yaml
-      cron: "*/5 * * * *"
-```
-
-Запуск пропускается, пока предыдущий ещё идёт.
+Моменты, пропущенные во сне устройства, при пробуждении выполняются один раз; запуск пропускается, пока предыдущий ещё выполняется.
 
 ### <span class="concord-new-field">timeout</span> {#cron-timeout}
-
-Тип: число (секунды), допустимы дроби. Опущен: время ожидания скрипта по умолчанию, `5` секунд.
 
 ```yaml
       timeout: 10
 ```
 
-`timeout` — время ожидания одного запуска в секундах, с пределом `3600` секунд.
-
-#### <span class="concord-new-title">`timeout: 7200`</span> {#cron-timeout-cap}
-
-```yaml
-      timeout: 7200
-```
-
-Большее значение считается как `3600`. Значение то же, что у [`timeout` в `http.script`](script.md#script-timeout).
+Тип: число (секунды), допустимы десятичные, без него — тайм-аут скрипта по умолчанию `5` секунд; тайм-аут одного запуска с пределом `3600` секунд, большие значения считаются как `3600`, как у [`timeout` в `http.script`](script.md#script-timeout).
 
 ### <span class="concord-new-field">argument</span> {#cron-argument}
-
-Тип: строка. Опущен: пусто.
-
-```yaml
-      argument: "region=HK"
-```
-
-`argument` — аргумент, передаваемый скрипту, читается как `$argument`.
-
-#### <span class="concord-new-title">`${args.region}`</span> {#cron-argument-fill}
 
 ```yaml
       argument: "region=${args.region}"
 ```
 
-`${args.<имя>}` внутри него подставляется сначала, по [правилам подстановки](arguments.md#args-fill).
+Тип: строка, без него пустая; аргумент, передаваемый скрипту и читаемый как `$argument`, `${args.<имя>}` сначала подставляется по [правилам заполнения](arguments.md#args-fill).

@@ -24,59 +24,59 @@ The `$request` of an HTTP script.
 
 #### <span class="concord-new-field">url</span> {#request-url}
 
-The complete URL
-
 ```javascript
 $request.url
 ```
 
-#### <span class="concord-new-field">method</span> {#request-method}
+The complete URL
 
-The request method
+#### <span class="concord-new-field">method</span> {#request-method}
 
 ```javascript
 $request.method
 ```
 
-#### <span class="concord-new-field">headers</span> {#request-headers}
+The request method
 
-Request headers, in the `full-header-mode` form
+#### <span class="concord-new-field">headers</span> {#request-headers}
 
 ```javascript
 $request.headers
 ```
 
-#### <span class="concord-new-field">id</span> {#request-id}
+Request headers, in the `full-header-mode` form
 
-The identifier of this request
+#### <span class="concord-new-field">id</span> {#request-id}
 
 ```javascript
 $request.id
 ```
 
-#### <span class="concord-new-field">scheme</span> {#request-scheme}
+The identifier of this request
 
-The scheme.
+#### <span class="concord-new-field">scheme</span> {#request-scheme}
 
 ```javascript
 $request.scheme
 ```
 
-#### <span class="concord-new-field">path</span> {#request-path}
+The scheme.
 
-The path with query string.
+#### <span class="concord-new-field">path</span> {#request-path}
 
 ```javascript
 $request.path
 ```
 
-#### <span class="concord-new-field">body</span> {#request-body}
+The path with query string.
 
-The request body, appearing only for `http-request` with `requires-body=true` and a non-empty body
+#### <span class="concord-new-field">body</span> {#request-body}
 
 ```javascript
 $request.body
 ```
+
+The request body, appearing only for `http-request` with `requires-body=true` and a non-empty body
 
 ### <span class="concord-new-field">$response</span> {#response-object}
 
@@ -84,43 +84,43 @@ The `$response` of an `http-response` script.
 
 #### <span class="concord-new-field">status</span> {#response-status}
 
-The status code.
-
 ```javascript
 $response.status
 ```
 
-#### <span class="concord-new-field">statusCode</span> {#response-statuscode}
+The status code.
 
-The status code, the same as `status`.
+#### <span class="concord-new-field">statusCode</span> {#response-statuscode}
 
 ```javascript
 $response.statusCode
 ```
 
-#### <span class="concord-new-field">headers</span> {#response-headers}
+The status code, the same as `status`.
 
-Response headers, in the `full-header-mode` form
+#### <span class="concord-new-field">headers</span> {#response-headers}
 
 ```javascript
 $response.headers
 ```
 
-#### <span class="concord-new-field">body</span> {#response-body}
+Response headers, in the `full-header-mode` form
 
-The response body, appearing only with `requires-body=true` and a non-empty body
+#### <span class="concord-new-field">body</span> {#response-body}
 
 ```javascript
 $response.body
 ```
 
-#### <span class="concord-new-field">trailers</span> {#response-trailers}
+The response body, appearing only with `requires-body=true` and a non-empty body
 
-Response trailers, appearing only when the complete body was read and they exist
+#### <span class="concord-new-field">trailers</span> {#response-trailers}
 
 ```javascript
 $response.trailers
 ```
+
+Response trailers, appearing only when the complete body was read and they exist
 
 ### <span class="concord-new-field">$request</span> {#rule-request}
 
@@ -128,15 +128,11 @@ A `rule` script's `$request` is connection information. Unavailable items are `n
 
 #### <span class="concord-new-field">hostname</span> {#rule-hostname}
 
-A connection-information field; `null` when unavailable.
-
 ```javascript
 $request.hostname
 ```
 
 #### <span class="concord-new-field">destPort</span> {#rule-destport}
-
-A connection-information field; `null` when unavailable.
 
 ```javascript
 $request.destPort
@@ -144,15 +140,11 @@ $request.destPort
 
 #### <span class="concord-new-field">protocol</span> {#rule-protocol}
 
-A connection-information field; `null` when unavailable.
-
 ```javascript
 $request.protocol
 ```
 
 #### <span class="concord-new-field">sourceIP</span> {#rule-sourceip}
-
-A connection-information field; `null` when unavailable.
 
 ```javascript
 $request.sourceIP
@@ -160,15 +152,11 @@ $request.sourceIP
 
 #### <span class="concord-new-field">sourcePort</span> {#rule-sourceport}
 
-A connection-information field; `null` when unavailable.
-
 ```javascript
 $request.sourcePort
 ```
 
 #### <span class="concord-new-field">listenPort</span> {#rule-listenport}
-
-A connection-information field; `null` when unavailable.
 
 ```javascript
 $request.listenPort
@@ -176,15 +164,11 @@ $request.listenPort
 
 #### <span class="concord-new-field">processPath</span> {#rule-processpath}
 
-A connection-information field; `null` when unavailable.
-
 ```javascript
 $request.processPath
 ```
 
 #### <span class="concord-new-field">userAgent</span> {#rule-useragent}
-
-A connection-information field; `null` when unavailable.
 
 ```javascript
 $request.userAgent
@@ -192,15 +176,11 @@ $request.userAgent
 
 #### <span class="concord-new-field">url</span> {#rule-url}
 
-A connection-information field; `null` when unavailable.
-
 ```javascript
 $request.url
 ```
 
 #### <span class="concord-new-field">dnsResult</span> {#rule-dnsresult}
-
-A connection-information field; `null` when unavailable.
 
 ```javascript
 $request.dnsResult
@@ -208,15 +188,11 @@ $request.dnsResult
 
 #### <span class="concord-new-field">v4Addresses</span> {#rule-v4addresses}
 
-A connection-information field; `null` when unavailable.
-
 ```javascript
 $request.dnsResult.v4Addresses
 ```
 
 #### <span class="concord-new-field">v6Addresses</span> {#rule-v6addresses}
-
-A connection-information field; `null` when unavailable.
 
 ```javascript
 $request.dnsResult.v6Addresses
@@ -228,9 +204,7 @@ $request.dnsResult.v6Addresses
 
 ### <span class="concord-new-field">Body forms</span> {#done-body-forms}
 
-- a string
-- an `ArrayBuffer` or a view of one
-- an object, as a JSON body
+a string, an `ArrayBuffer` or a view of one, an object, as a JSON body
 
 ### <span class="concord-new-field">Non-HTTP types</span> {#done-non-http}
 
@@ -238,113 +212,95 @@ Non-HTTP types answer with any JSON value.
 
 ### <span class="concord-new-field">Objects in all types</span> {#done-common-objects}
 
-All script types have these objects:
-
-- `$script`
-- `$environment`
-- `$argument`
-- `console`
-- `setTimeout`, `clearTimeout`
-- `$persistentStore`
-- `$notification.post`
-- `$httpClient`
-- `$utils.ungzip`
-- `URL`, `URLSearchParams`
-- `TextEncoder`, `TextDecoder`
-- `btoa`, `atob`
+All script types have these objects: `$script`, `$environment`, `$argument`, `console`, `setTimeout`, `clearTimeout`, `$persistentStore`, `$notification.post`, `$httpClient`, `$utils.ungzip`, `URL`, `URLSearchParams`, `TextEncoder`, `TextDecoder`, `btoa`, `atob`
 
 ### <span class="concord-new-field">Objects by type</span> {#done-type-objects}
 
-- `$request`
-- `$response`
-- `$cronexp`
-- `$event`
-- `$trigger`, manual runs only
-- `$domain`, `dns` only
+`$request`, `$response`, `$cronexp`, `$event`, `$trigger`, manual runs only, `$domain`, `dns` only
 
 ### <span class="concord-new-field">http-request</span> {#done-http-request}
 
 #### <span class="concord-new-field">$done({})</span> {#done-request-empty}
 
-No change; the request is sent as usual
-
 ```javascript
 $done({})
 ```
 
-#### <span class="concord-new-field">$done({url, headers, body})</span> {#done-request-object}
+No change; the request is sent as usual
 
-Changes the URL, request headers, and request body; `path` may replace `url` to change only the path
+#### <span class="concord-new-field">$done({url, headers, body})</span> {#done-request-object}
 
 ```javascript
 $done({url, headers, body})
 ```
 
-#### <span class="concord-new-field">$done("body")</span> {#done-request-body}
+Changes the URL, request headers, and request body; `path` may replace `url` to change only the path
 
-Changes only the request body
+#### <span class="concord-new-field">$done("body")</span> {#done-request-body}
 
 ```javascript
 $done("body")
 ```
 
-#### <span class="concord-new-field">$done({response: {status, headers, body}})</span> {#done-request-response}
+Changes only the request body
 
-Answers with this response without sending the request; `status` and the rest may also stand directly at the top level
+#### <span class="concord-new-field">$done({response: {status, headers, body}})</span> {#done-request-response}
 
 ```javascript
 $done({response: {status, headers, body}})
 ```
 
-#### <span class="concord-new-field">$done({abort: true})</span> {#done-request-abort}
+Answers with this response without sending the request; `status` and the rest may also stand directly at the top level
 
-Aborts the request
+#### <span class="concord-new-field">$done({abort: true})</span> {#done-request-abort}
 
 ```javascript
 $done({abort: true})
 ```
+
+Aborts the request
 
 ### <span class="concord-new-field">http-response</span> {#done-http-response}
 
 #### <span class="concord-new-field">$done({})</span> {#done-response-empty}
 
-No change; the response reaches the client as usual
-
 ```javascript
 $done({})
 ```
 
-#### <span class="concord-new-field">$done({status, headers, body, trailers})</span> {#done-response-object}
+No change; the response reaches the client as usual
 
-Changes the status code, response headers, response body, and trailers; `status` may also be a string such as `"HTTP/1.1 404 Not Found"`
+#### <span class="concord-new-field">$done({status, headers, body, trailers})</span> {#done-response-object}
 
 ```javascript
 $done({status, headers, body, trailers})
 ```
 
-#### <span class="concord-new-field">$done("body")</span> {#done-response-body}
+Changes the status code, response headers, response body, and trailers; `status` may also be a string such as `"HTTP/1.1 404 Not Found"`
 
-Changes only the response body
+#### <span class="concord-new-field">$done("body")</span> {#done-response-body}
 
 ```javascript
 $done("body")
 ```
 
-#### <span class="concord-new-field">$done({abort: true})</span> {#done-response-abort}
+Changes only the response body
 
-Aborts the response
+#### <span class="concord-new-field">$done({abort: true})</span> {#done-response-abort}
 
 ```javascript
 $done({abort: true})
 ```
 
-### <span class="concord-new-field">rule</span> {#done-rule}
+Aborts the response
 
-`{matched: true/false}`
+### <span class="concord-new-field">rule</span> {#done-rule}
 
 ```javascript
 $done({matched: true})
 ```
+
+`{matched: true/false}`
 
 ### <span class="concord-new-field">dns</span> {#done-dns}
 
@@ -374,15 +330,11 @@ A `ttl` may be included, in seconds.
 
 ### <span class="concord-new-field">cron</span> {#done-cron}
 
-Any value, shown on a manual run
-
 ```javascript
 $done("ok")
 ```
 
 ### <span class="concord-new-field">event</span> {#done-event}
-
-Any value, shown on a manual run
 
 ```javascript
 $done("ok")
@@ -390,55 +342,51 @@ $done("ok")
 
 ### <span class="concord-new-field">generic</span> {#done-generic}
 
-Any value, shown on a manual run
-
 ```javascript
 $done("ok")
 ```
 
 ## <span class="concord-new-field">$script</span> {#runtime-script}
 
-`{name, type, startTime, sessionID, binaryBodyMode}`; `startTime` is the start moment in Unix seconds
-
 ```javascript
 $script.name
 ```
 
-## <span class="concord-new-field">$environment</span> {#environment}
+`{name, type, startTime, sessionID, binaryBodyMode}`; `startTime` is the start moment in Unix seconds
 
-`{system, 'surge-version', 'surge-build', language, 'device-model'}`
+## <span class="concord-new-field">$environment</span> {#environment}
 
 ```javascript
 $environment.system
 ```
 
-## <span class="concord-new-field">$argument</span> {#runtime-argument}
+`{system, 'surge-version', 'surge-build', language, 'device-model'}`
 
-The line's `argument` or `argument-json` value; absent with `argument-json=null`
+## <span class="concord-new-field">$argument</span> {#runtime-argument}
 
 ```javascript
 $argument
 ```
 
-## <span class="concord-new-field">console</span> {#console}
+The line's `argument` or `argument-json` value; absent with `argument-json=null`
 
-`log/info/debug/warn/error`; manual runs keep at most 200 lines
+## <span class="concord-new-field">console</span> {#console}
 
 ```javascript
 console.log($script.name)
 ```
 
-## <span class="concord-new-field">setTimeout</span> {#settimeout}
+`log/info/debug/warn/error`; manual runs keep at most 200 lines
 
-Timer callbacks
+## <span class="concord-new-field">setTimeout</span> {#settimeout}
 
 ```javascript
 setTimeout(() => {}, 1000)
 ```
 
-## <span class="concord-new-field">clearTimeout</span> {#cleartimeout}
-
 Timer callbacks
+
+## <span class="concord-new-field">clearTimeout</span> {#cleartimeout}
 
 ```javascript
 clearTimeout(timer)
@@ -474,11 +422,11 @@ Total limit 8 MiB. Single-value limit 4 MiB.
 
 ## <span class="concord-new-field">$notification.post</span> {#notification-post}
 
-Posts a notification.
-
 ```javascript
 $notification.post("title", "subtitle", "body")
 ```
+
+Posts a notification.
 
 ### <span class="concord-new-field">options as a URL string</span> {#notification-options-url}
 
@@ -486,31 +434,19 @@ $notification.post("title", "subtitle", "body")
 
 ### <span class="concord-new-field">options as an object</span> {#notification-options-object}
 
-`options` may be an object with these keys:
-
-- `url`
-- `open-url`
-- `openUrl`
+`options` may be an object with these keys: `url`, `open-url`, `openUrl`
 
 ## <span class="concord-new-field">$httpClient</span> {#apis}
-
-The script makes its own HTTP requests.
 
 ```javascript
 $httpClient.get("https://api.example.com/", (error, response, body) => {})
 ```
 
+The script makes its own HTTP requests.
+
 ### <span class="concord-new-field">Methods</span> {#httpclient-methods}
 
-- `$httpClient.get`
-- `$httpClient.post`
-- `$httpClient.put`
-- `$httpClient.delete`
-- `$httpClient.head`
-- `$httpClient.options`
-- `$httpClient.patch`
-
-All methods above have the form `(options, callback)`.
+`$httpClient.get`, `$httpClient.post`, `$httpClient.put`, `$httpClient.delete`, `$httpClient.head`, `$httpClient.options`, `$httpClient.patch`. All methods above have the form `(options, callback)`.
 
 ### <span class="concord-new-field">options as a URL string</span> {#httpclient-options-url}
 
@@ -518,15 +454,7 @@ All methods above have the form `(options, callback)`.
 
 ### <span class="concord-new-field">options as an object</span> {#httpclient-options-object}
 
-`options` is an object with these keys:
-
-- `url`
-- `headers`
-- `body`
-- `timeout`
-- `'auto-redirect'`
-- `'binary-mode'`
-- `insecure`
+`options` is an object with these keys: `url`, `headers`, `body`, `timeout`, `'auto-redirect'`, `'binary-mode'`, `insecure`
 
 ### <span class="concord-new-field">body as an object</span> {#httpclient-body-object}
 
@@ -550,23 +478,21 @@ At most 20 redirects are followed.
 
 ## <span class="concord-new-field">$utils.ungzip</span> {#utils-ungzip}
 
-Decompresses gzip bytes
-
 ```javascript
 $utils.ungzip(data)
 ```
 
-## <span class="concord-new-field">URL</span> {#url-object}
+Decompresses gzip bytes
 
-URL parsing and query parameters
+## <span class="concord-new-field">URL</span> {#url-object}
 
 ```javascript
 new URL("https://api.example.com/")
 ```
 
-## <span class="concord-new-field">URLSearchParams</span> {#urlsearchparams}
-
 URL parsing and query parameters
+
+## <span class="concord-new-field">URLSearchParams</span> {#urlsearchparams}
 
 ```javascript
 new URLSearchParams("a=1")
@@ -574,15 +500,13 @@ new URLSearchParams("a=1")
 
 ## <span class="concord-new-field">TextEncoder</span> {#textencoder}
 
-UTF-8 encoding and decoding
-
 ```javascript
 new TextEncoder()
 ```
 
-## <span class="concord-new-field">TextDecoder</span> {#textdecoder}
-
 UTF-8 encoding and decoding
+
+## <span class="concord-new-field">TextDecoder</span> {#textdecoder}
 
 ```javascript
 new TextDecoder()
@@ -590,15 +514,13 @@ new TextDecoder()
 
 ## <span class="concord-new-field">btoa</span> {#btoa}
 
-Base64 encoding and decoding
-
 ```javascript
 btoa("text")
 ```
 
-## <span class="concord-new-field">atob</span> {#atob}
-
 Base64 encoding and decoding
+
+## <span class="concord-new-field">atob</span> {#atob}
 
 ```javascript
 atob("dGV4dA==")
@@ -606,17 +528,7 @@ atob("dGV4dA==")
 
 ## <span class="concord-new-field">Quantumult X compatibility objects</span> {#quantumult}
 
-When a script contains any of these forms, it also has Quantumult X form objects:
-
-- `$task.fetch`
-- `$prefs.`
-- `$notify(`
-
-And it does not contain these forms:
-
-- `$httpClient`
-- `$persistentStore`
-- `$notification`
+When a script contains any of these forms, it also has Quantumult X form objects: `$task.fetch`, `$prefs.`, `$notify(`. And it does not contain these forms: `$httpClient`, `$persistentStore`, `$notification`
 
 ### <span class="concord-new-field">$task.fetch</span> {#task-fetch}
 
@@ -628,19 +540,11 @@ $task.fetch("https://api.example.com/")
 
 #### <span class="concord-new-field">Result</span> {#task-fetch-result}
 
-The result holds:
-
-- `statusCode`
-- `headers`
-- `body`
-- `bodyBytes`
+The result holds: `statusCode`, `headers`, `body`, `bodyBytes`
 
 #### <span class="concord-new-field">opts</span> {#task-fetch-opts}
 
-- `opts.redirection`
-- `opts['skip-cert-verify']`
-
-The options above take effect.
+`opts.redirection`, `opts['skip-cert-verify']`. The options above take effect.
 
 ### <span class="concord-new-field">$prefs.valueForKey</span> {#prefs-valueforkey}
 
@@ -668,8 +572,8 @@ The delete of `$prefs`, as `$persistentStore`.
 
 ### <span class="concord-new-field">$notify</span> {#notify}
 
-`$notify(title, subtitle, message, options)`: as `$notification.post`.
-
 ```javascript
 $notify("title", "subtitle", "message")
 ```
+
+`$notify(title, subtitle, message, options)`: as `$notification.post`.

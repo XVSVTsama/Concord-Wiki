@@ -4,14 +4,14 @@ description: "Concord MITM: HTTPS interception and decryption, rewrite lines, Ma
 
 # <span class="concord-new-title">MITM</span> <span class="concord-new-badge">✦ New in Concord</span> {#mitm}
 
-MITM inspects and modifies HTTP requests and responses.
-
 ```{.yaml linenums="1"}
 mitm:
   enable: true
   hostname:
     - "api.example.com"
 ```
+
+MITM inspects and modifies HTTP requests and responses.
 
 ## <span class="concord-new-field">Decryption scope</span> {#scope}
 
@@ -42,22 +42,13 @@ Other connections are forwarded as-is, without decryption.
 
 ## <span class="concord-new-field">Processing order</span> {#处理顺序}
 
-**Request header rewrite → URL rewrite and Map Local → request body mock →
-request body rewrite → request scripts**
-
-**Response header rewrite → response body rewrite → response scripts**
-
-Later steps therefore see what earlier steps already changed. For each
-kind of line, see [Rewrite lines](rewrite.md) and [Scripts](script.md).
+**Request header rewrite → URL rewrite and Map Local → request body mock → request body rewrite → request scripts**; **Response header rewrite → response body rewrite → response scripts** Later steps therefore see what earlier steps already changed. For each kind of line, see [Rewrite lines](rewrite.md) and [Scripts](script.md).
 
 ## enable {#enable}
 
 The switch that turns MITM on. A boolean, `true/false`, default `false`.
 
 ## <span class="concord-new-field">hostname</span> {#hostname}
-
-The list of hosts to decrypt, empty by default. HTTPS hosts not written
-here are not decrypted.
 
 ```{.yaml linenums="1"}
 mitm:
@@ -66,9 +57,9 @@ mitm:
     - "-ads.example.com"
 ```
 
-### <span class="concord-new-field">hostname syntax</span> {#hostname-语法}
+The list of hosts to decrypt, empty by default. HTTPS hosts not written here are not decrypted.
 
-Entries differing only in case are equivalent.
+### <span class="concord-new-field">hostname syntax</span> {#hostname-语法}
 
 ```yaml
 hostname:
@@ -76,84 +67,78 @@ hostname:
   - "API.EXAMPLE.COM"
 ```
 
-#### <span class="concord-new-field">-</span> {#hostname-exclude}
+Entries differing only in case are equivalent. Token entries carry no port.
 
-Exclusion.
+#### <span class="concord-new-field">-</span> {#hostname-exclude}
 
 ```yaml
 - "-ads.example.com"
 ```
 
-#### <span class="concord-new-field">:8443</span> {#hostname-port}
+Exclusion.
 
-Restricts the entry to that port.
+#### <span class="concord-new-field">:8443</span> {#hostname-port}
 
 ```yaml
 - "api.example.com:8443"
 - "[fd7a::1]:8443"
 ```
 
-#### <span class="concord-new-field">&lt;ip-address&gt;</span> {#hostname-ip-address}
+Restricts the entry to that port.
 
-`<ip-address>` means servers connected to directly by IP address, with no SNI name.
+#### <span class="concord-new-field">&lt;ip-address&gt;</span> {#hostname-ip-address}
 
 ```yaml
 - "<ip-address>"
 - "-<ip-address>"
 ```
 
-Token entries carry no port.
+`<ip-address>` means servers connected to directly by IP address, with no SNI name.
 
 #### <span class="concord-new-field">&lt;ipv4-address&gt;</span> {#hostname-ipv4-address}
-
-`<ipv4-address>` means servers connected to directly by IPv4 address, with no SNI name.
 
 ```yaml
 - "<ipv4-address>"
 - "-<ipv4-address>"
 ```
 
-Token entries carry no port.
+`<ipv4-address>` means servers connected to directly by IPv4 address, with no SNI name.
 
 #### <span class="concord-new-field">&lt;ipv6-address&gt;</span> {#hostname-ipv6-address}
-
-`<ipv6-address>` means servers connected to directly by IPv6 address, with no SNI name.
 
 ```yaml
 - "<ipv6-address>"
 - "-<ipv6-address>"
 ```
 
-Token entries carry no port.
+`<ipv6-address>` means servers connected to directly by IPv6 address, with no SNI name.
 
 #### <span class="concord-new-field">&lt;simple-hostname&gt;</span> {#hostname-simple-hostname}
-
-`<simple-hostname>` means a name without a dot.
 
 ```yaml
 - "<simple-hostname>"
 - "-<simple-hostname>"
 ```
 
-Token entries carry no port.
+`<simple-hostname>` means a name without a dot.
 
 #### <span class="concord-new-field">api.example.com.</span> {#hostname-trailing-dot}
-
-Equivalent to no trailing `.`.
 
 ```yaml
 - "api.example.com."
 - "api.example.com"
 ```
 
-#### <span class="concord-new-field">fd7a::1</span> {#hostname-bare-ipv6}
+Equivalent to no trailing `.`.
 
-Does not restrict the port.
+#### <span class="concord-new-field">fd7a::1</span> {#hostname-bare-ipv6}
 
 ```yaml
 - "fd7a::1"
 - "[fd7a::1]:8443"
 ```
+
+Does not restrict the port.
 
 ## <span class="concord-new-field">hostname-disabled</span> {#hostname-disabled}
 
@@ -183,22 +168,20 @@ hostname-disabled:
 
 ## skip-server-cert-verify {#skip-server-cert-verify}
 
-A boolean, `true/false`, default `false`. When on, upstream server
-certificates are not verified.
-
 ```yaml
 skip-server-cert-verify: true
 ```
 
-## <span class="concord-new-field">skip-server-cert-verify-hostname</span> {#skip-server-cert-verify-hostname}
+A boolean, `true/false`, default `false`. When on, upstream server certificates are not verified.
 
-A list, empty by default. When `skip-server-cert-verify` is off, this
-lists hosts individually exempted from verification.
+## <span class="concord-new-field">skip-server-cert-verify-hostname</span> {#skip-server-cert-verify-hostname}
 
 ```yaml
 skip-server-cert-verify-hostname:
   - "api.example.com"
 ```
+
+A list, empty by default. When `skip-server-cert-verify` is off, this lists hosts individually exempted from verification.
 
 ## <span class="concord-new-field">client-source-address</span> {#client-source-address}
 
@@ -228,11 +211,11 @@ Under TUN, local applications have the TUN address as their source. When only ot
 
 ## <span class="concord-new-field">auto-quic-block</span> {#auto-quic-block}
 
-A boolean, default `true`.
-
 ```yaml
 auto-quic-block: true
 ```
+
+A boolean, default `true`.
 
 ### <span class="concord-new-field">true</span> {#auto-quic-block-true}
 
@@ -240,91 +223,71 @@ When TLS can be decrypted and the source satisfies `client-source-address`, all 
 
 ### <span class="concord-new-field">hostname entries without a port</span> {#auto-quic-block-no-port}
 
-```yaml
-hostname:
-  - "api.example.com"
-```
-
 `hostname` entries without a port cover only ports 80 and 443.
 
 ## <span class="concord-new-field">h2</span> {#h2}
-
-A boolean, `true/false`, default `false`. When on, HTTP/2 is offered to
-clients; it is always offered to servers.
 
 ```yaml
 h2: true
 ```
 
-## <span class="concord-new-field">url-rewrite</span> {#url-rewrite}
+A boolean, `true/false`, default `false`. When on, HTTP/2 is offered to clients; it is always offered to servers.
 
-A list, empty by default. URL rewriting,
-redirection, and request rejection. For the syntax, see
-[Rewrite lines](url-rewrite.md#url-rewrite).
+## <span class="concord-new-field">url-rewrite</span> {#url-rewrite}
 
 ```yaml
 url-rewrite:
   - '^https://ads\.example\.com/ _ reject'
 ```
 
-## <span class="concord-new-field">header-rewrite</span> {#header-rewrite}
+A list, empty by default. URL rewriting, redirection, and request rejection. For the syntax, see [Rewrite lines](url-rewrite.md#url-rewrite).
 
-A list, empty by default. Addition, removal,
-and modification of request or response headers. For the syntax, see
-[Rewrite lines](header-rewrite.md#header-rewrite).
+## <span class="concord-new-field">header-rewrite</span> {#header-rewrite}
 
 ```yaml
 header-rewrite:
   - 'http-request ^https://api\.example\.com/ header-add X-Client concord'
 ```
 
-## <span class="concord-new-field">body-rewrite</span> {#body-rewrite}
+A list, empty by default. Addition, removal, and modification of request or response headers. For the syntax, see [Rewrite lines](header-rewrite.md#header-rewrite).
 
-A list, empty by default. Request or
-response body rewriting with regexes or jq. For the syntax, see
-[Rewrite lines](body-rewrite.md#body-rewrite).
+## <span class="concord-new-field">body-rewrite</span> {#body-rewrite}
 
 ```yaml
 body-rewrite:
   - 'http-response-jq ^https://api\.example\.com/ .data |= map(select(.ad != true))'
 ```
 
-## <span class="concord-new-field">map-local</span> {#map-local}
+A list, empty by default. Request or response body rewriting with regexes or jq. For the syntax, see [Rewrite lines](body-rewrite.md#body-rewrite).
 
-A list, empty by default. Requests are
-answered directly with local data, without going upstream. For the
-syntax, see [Rewrite lines](map-local.md#map-local).
+## <span class="concord-new-field">map-local</span> {#map-local}
 
 ```yaml
 map-local:
   - '^https://api\.example\.com/ping data-type=json data={"ok":true}'
 ```
 
-## <span class="concord-new-field">request-body-mock</span> {#request-body-mock}
+A list, empty by default. Requests are answered directly with local data, without going upstream. For the syntax, see [Rewrite lines](map-local.md#map-local).
 
-A list, empty by default. The request body
-is replaced with local data, then sent upstream. Same parameters as
-`map-local`, but without `status-code`. For the syntax, see
-[Rewrite lines](request-body-mock.md#request-body-mock).
+## <span class="concord-new-field">request-body-mock</span> {#request-body-mock}
 
 ```yaml
 request-body-mock:
   - '^https://api\.example\.com/ping data-type=json data={"ping":1}'
 ```
 
-## <span class="concord-new-field">script</span> {#script}
+A list, empty by default. The request body is replaced with local data, then sent upstream. Same parameters as `map-local`, but without `status-code`. For the syntax, see [Rewrite lines](request-body-mock.md#request-body-mock).
 
-A list, empty by default. QuickJS script
-lines. For the syntax and runtime API, see [Scripts](script.md).
+## <span class="concord-new-field">script</span> {#script}
 
 ```yaml
 script:
   - 'clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,script-path=clean.js'
 ```
 
-## <span class="concord-new-field">modules</span> {#modules}
+A list, empty by default. QuickJS script lines. For the syntax and runtime API, see [Scripts](script.md).
 
-A list, empty by default.
+## <span class="concord-new-field">modules</span> {#modules}
 
 ```yaml
 modules:
@@ -332,77 +295,46 @@ modules:
     path: example.sgmodule
 ```
 
-For module declaration, parameters, and policy mapping, see the [module overview](modules/index.md).
-
-- Surge
-- Loon
-- Quantumult X
-- Stash
+A list, empty by default. For module declaration, parameters, and policy mapping, see the [module overview](modules/index.md). Surge, Loon, Quantumult X, Stash
 
 ## <span class="concord-new-field">module-policy</span> {#module-policy}
-
-A mapping, empty by default. It maps policy names written in modules to
-outbound names in the configuration.
 
 ```yaml
 module-policy:
   Proxy: NodeGroupName
 ```
 
-## <span class="concord-new-field">decrypt-tls</span> {#decrypt-tls}
+A mapping, empty by default. It maps policy names written in modules to outbound names in the configuration.
 
-A boolean, unset by default. When off, HTTPS is forwarded as-is and only
-plaintext HTTP is handled. The host application writes this field
-according to the CA trust state.
+## <span class="concord-new-field">decrypt-tls</span> {#decrypt-tls}
 
 ```yaml
 decrypt-tls: true
 ```
 
-## <span class="concord-new-field">ca-fingerprint</span> {#ca-fingerprint}
+A boolean, unset by default. When off, HTTPS is forwarded as-is and only plaintext HTTP is handled. The host application writes this field according to the CA trust state.
 
-A string, empty by default. It records the CA fingerprint the host has
-verified; TLS is decrypted only with this CA. The host application
-writes this field.
+## <span class="concord-new-field">ca-fingerprint</span> {#ca-fingerprint}
 
 ```yaml
 ca-fingerprint: "<fingerprint>"
 ```
 
-## <span class="concord-new-field">module-language</span> {#module-language}
+A string, empty by default. It records the CA fingerprint the host has verified; TLS is decrypted only with this CA. The host application writes this field.
 
-A string, empty by default. Module requirements are evaluated in this
-language, such as `zh-Hans`.
+## <span class="concord-new-field">module-language</span> {#module-language}
 
 ```yaml
 module-language: zh-Hans
 ```
 
+A string, empty by default. Module requirements are evaluated in this language, such as `zh-Hans`.
+
 ## <span class="concord-new-field">Example</span> {#example}
 
-```{.yaml linenums="1"}
-mitm:
-  enable: true
-  hostname:
-    - "*.example.com"
-    - "-ads.example.com"
-  skip-server-cert-verify: false
-  h2: false
-  url-rewrite:
-    - '^https://ads\.example\.com/ _ reject'
-  header-rewrite:
-    - 'http-request ^https://api\.example\.com/ header-add X-Client concord'
-  body-rewrite:
-    - 'http-response-jq ^https://api\.example\.com/ .data |= map(select(.ad != true))'
-  map-local:
-    - '^https://api\.example\.com/ping data-type=json data={"ok":true}'
-  script:
-    - 'clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,script-path=clean.js'
-```
+See the field examples above.
 
 ## <span class="concord-new-field">limits</span> {#limits}
-
-A mapping, empty by default; its fields are MITM resource limits. The defaults are the same on all platforms.
 
 ```{.yaml linenums="1"}
 mitm:
@@ -412,19 +344,13 @@ mitm:
     max-sessions: 0
 ```
 
-### <span class="concord-new-field">Positive values</span> {#limits-positive}
+A mapping, empty by default; its fields are MITM resource limits. The defaults are the same on all platforms.
 
-```yaml
-script-concurrency: 4
-```
+### <span class="concord-new-field">Positive values</span> {#limits-positive}
 
 Positive fields override the defaults.
 
 ### <span class="concord-new-field">Zero or negative values</span> {#limits-non-positive}
-
-```yaml
-max-sessions: 0
-```
 
 Zero or negative values keep the defaults.
 
@@ -456,27 +382,27 @@ At most 20 redirects are followed. `timeout` defaults to 5 seconds; below 300 it
 
 ### <span class="concord-new-field">script-concurrency</span> {#script-concurrency}
 
-Upper limit of scripts running at once, counted across HTTP, task, and hook scripts. Default `4`.
-
 ```yaml
 script-concurrency: 4
 ```
 
-### <span class="concord-new-field">max-body-size</span> {#max-body-size}
+Upper limit of scripts running at once, counted across HTTP, task, and hook scripts. Default `4`.
 
-Body processing limit (bytes). Default `10 MiB`.
+### <span class="concord-new-field">max-body-size</span> {#max-body-size}
 
 ```yaml
 max-body-size: 10485760
 ```
 
-### <span class="concord-new-field">body-buffer</span> {#body-buffer}
+Body processing limit (bytes). Default `10 MiB`.
 
-The combined buffering limit for request and response bodies. Default `80 MiB`.
+### <span class="concord-new-field">body-buffer</span> {#body-buffer}
 
 ```yaml
 body-buffer: 83886080
 ```
+
+The combined buffering limit for request and response bodies. Default `80 MiB`.
 
 #### <span class="concord-new-field">body-buffer unset</span> {#body-buffer-unset}
 
@@ -484,11 +410,11 @@ The limit is `2 × script-concurrency × max-body-size`. It is also at least `ma
 
 ### <span class="concord-new-field">script-memory</span> {#script-memory}
 
-The total script memory limit. Default `480 MiB`.
-
 ```yaml
 script-memory: 503316480
 ```
+
+The total script memory limit. Default `480 MiB`.
 
 #### <span class="concord-new-field">Per concurrent script</span> {#script-memory-per-script}
 
@@ -500,33 +426,32 @@ The limit is `12 × script-concurrency × max-body-size`.
 
 ### <span class="concord-new-field">capture-entries</span> {#capture-entries}
 
-Upper limit of retained HTTP capture records. Default `2000`.
-
 ```yaml
 capture-entries: 2000
 ```
 
-### <span class="concord-new-field">capture-bytes</span> {#capture-bytes}
+Upper limit of retained HTTP capture records. Default `2000`.
 
-Upper limit of captured body bytes. Default `64 MiB`.
+### <span class="concord-new-field">capture-bytes</span> {#capture-bytes}
 
 ```yaml
 capture-bytes: 67108864
 ```
 
-### <span class="concord-new-field">certificate-cache</span> {#certificate-cache}
+Upper limit of captured body bytes. Default `64 MiB`.
 
-Upper limit of cached leaf certificates. Default `1024`.
+### <span class="concord-new-field">certificate-cache</span> {#certificate-cache}
 
 ```yaml
 certificate-cache: 1024
 ```
 
-### <span class="concord-new-field">max-sessions</span> {#max-sessions}
+Upper limit of cached leaf certificates. Default `1024`.
 
-Upper limit of concurrent decrypted TLS sessions. Default `0` (unlimited).
+### <span class="concord-new-field">max-sessions</span> {#max-sessions}
 
 ```yaml
 max-sessions: 0
 ```
 
+Upper limit of concurrent decrypted TLS sessions. Default `0` (unlimited).

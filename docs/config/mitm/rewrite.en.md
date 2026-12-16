@@ -14,11 +14,7 @@ The HTTPS host is in [`hostname`](index.md#hostname) and the device trusts the C
 
 ### <span class="concord-new-field">Five lists</span> {#five-lists}
 
-- `url-rewrite`
-- `header-rewrite`
-- `body-rewrite`
-- `map-local`
-- `request-body-mock`
+`url-rewrite`, `header-rewrite`, `body-rewrite`, `map-local`, `request-body-mock`
 
 ### <span class="concord-new-field">Blank and comment lines</span> {#blank-and-comment-lines}
 
@@ -29,152 +25,119 @@ The HTTPS host is in [`hostname`](index.md#hostname) and the device trusts the C
 
 ### <span class="concord-new-field">Execution order</span> {#execution-order}
 
-**Request header rewrite → URL rewrite and Map Local → request body mock → request body rewrite → request scripts**
-
-**Response header rewrite → response body rewrite → response scripts**
+**Request header rewrite → URL rewrite and Map Local → request body mock → request body rewrite → request scripts**; **Response header rewrite → response body rewrite → response scripts**
 
 ### <span class="concord-new-field">First match</span> {#first-match}
 
-- `url-rewrite`
-- `map-local`
-- `request-body-mock`
-
-The three kinds above run only the first matching line.
+`url-rewrite`, `map-local`, `request-body-mock`. The three kinds above run only the first matching line.
 
 ### <span class="concord-new-field">All matches</span> {#all-matches}
 
-- `header-rewrite`
-- `body-rewrite`
-
-The two kinds above run all lines in list order. Later lines see what earlier lines changed.
+`header-rewrite`, `body-rewrite`. The two kinds above run all lines in list order. Later lines see what earlier lines changed.
 
 ## <span class="concord-new-field">Common syntax</span> {#通用语法}
 
 ```text
 ^https://api\.example\.com/v1/ https://api.example.com/v2/ 307
-```
-
-```text
 http-response ^https://api\.example\.com/ "a b" "c d"
-```
-
-```text
 http-request ^https://api\.example\.com/\d+ header-add X-Id "a\"b"
-```
-
-```text
 ^https://api\.example\.com/config data-type=json data="{"k":1}"
-```
-
-```text
-^https://ads\.example\.com/ reject-dict
-```
-
-A line matches when its URL regex matches any part of the whole URL; `^` limits the match to the start.
-
-```text
 ^(?i)https://ads\.example\.com/ reject-dict
 ```
 
-Regexes are case-sensitive by default. `(?i)` means case-insensitive.
+A line matches when its URL regex matches any part of the whole URL; `^` limits the match to the start. Regexes are case-sensitive by default. `(?i)` means case-insensitive.
 
 ### <span class="concord-new-field">$1</span> {#ref-1}
-
-Capture group 1; empty when the group did not participate in the match.
 
 ```text
 ^https://old\.example\.com/(.*)$ https://new.example.com/$1 header
 ```
 
-### <span class="concord-new-field">$2</span> {#ref-2}
+Capture group 1; empty when the group did not participate in the match.
 
-Capture group 2; empty when the group did not participate in the match.
+### <span class="concord-new-field">$2</span> {#ref-2}
 
 ```text
 ^https://old\.example\.com/([^/]+)/(.*)$ https://new.example.com/$2 header
 ```
 
-### <span class="concord-new-field">${host}</span> {#ref-name}
+Capture group 2; empty when the group did not participate in the match.
 
-The content of the named capture group `(?<host>…)`
+### <span class="concord-new-field">${host}</span> {#ref-name}
 
 ```text
 ^https://(?<host>[^.]+)\.example\.com/ https://example.com/${host} header
 ```
 
-### <span class="concord-new-field">$&</span> {#ref-amp}
+The content of the named capture group `(?<host>…)`
 
-The whole matched text.
+### <span class="concord-new-field">$&</span> {#ref-amp}
 
 ```text
 ^https://api\.example\.com/.*$ https://new.example.com/$& header
 ```
 
-### <span class="concord-new-field">$0</span> {#ref-0}
-
 The whole matched text.
+
+### <span class="concord-new-field">$0</span> {#ref-0}
 
 ```text
 ^https://api\.example\.com/.*$ https://new.example.com/$0 header
 ```
 
-### <span class="concord-new-field">$`</span> {#ref-backtick}
+The whole matched text.
 
-The text before the match
+### <span class="concord-new-field">$`</span> {#ref-backtick}
 
 ```text
 ^https://api\.example\.com/.*$ https://new.example.com/$` header
 ```
 
-### <span class="concord-new-field">$'</span> {#ref-quote}
+The text before the match
 
-The text after the match
+### <span class="concord-new-field">$'</span> {#ref-quote}
 
 ```text
 ^https://api\.example\.com/.*$ https://new.example.com/$' header
 ```
 
-### <span class="concord-new-field">$_</span> {#ref-underscore}
+The text after the match
 
-The whole text being replaced
+### <span class="concord-new-field">$_</span> {#ref-underscore}
 
 ```text
 ^https://api\.example\.com/.*$ https://new.example.com/$_ header
 ```
 
-### <span class="concord-new-field">$$</span> {#ref-dollar}
+The whole text being replaced
 
-A literal `$`
+### <span class="concord-new-field">$$</span> {#ref-dollar}
 
 ```text
 ^https://api\.example\.com/ https://new.example.com/$$ header
 ```
 
+A literal `$`
+
 ## <span class="concord-new-field">Header conditions</span> {#头部条件}
 
-- `header-rewrite`
-- `body-rewrite`
-- `map-local`
-- `request-body-mock`
-- HTTP scripts
-
-The corresponding form in `url-rewrite` is `url-and-header`.
+`header-rewrite`, `body-rewrite`, `map-local`, `request-body-mock`, HTTP scripts The corresponding form in `url-rewrite` is `url-and-header`.
 
 ### <span class="concord-new-field">request-head</span> {#request-head}
-
-Both request and response rules may carry it; judged against the request head text.
 
 ```text
 http-request ^https://api\.example\.com/ request-head "(?i)^X-App-Version: 2\." header-add X-Seen yes
 ```
 
-### <span class="concord-new-field">response-head</span> {#response-head}
+Both request and response rules may carry it; judged against the request head text.
 
-Response rules may carry it; judged against the response head text.
+### <span class="concord-new-field">response-head</span> {#response-head}
 
 ```text
 http-response ^https://api\.example\.com/ response-head "^HTTP/1\.1 200" header-add X-Seen yes
 ```
+
+Response rules may carry it; judged against the response head text.
 
 ### <span class="concord-new-field">Both conditions together</span> {#both-head-conditions}
 

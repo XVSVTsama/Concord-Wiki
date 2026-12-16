@@ -8,11 +8,9 @@ host-suffix, ads.example.com, reject
 
 ### <span class="concord-new-title">Чтение по форме</span> {#rewrite-local-forms}
 
-Каждая строка раздела читается по своей форме как правило фильтрации, перезапись или задача.
-
 ### <span class="concord-new-title">Если опущено</span> {#rewrite-local-omitted}
 
-Строки перезаписей могут также стоять голыми строками или в любом из двух других разделов `_local`. Действие то же.
+Строки перезаписей могут также стоять голыми строками или в любом из двух других разделов `_local`; действие то же.
 
 ### <span class="concord-new-title">Имя не ограничивает формы</span> {#rewrite-local-name}
 
@@ -23,7 +21,7 @@ host-suffix, ads.example.com, reject
 host-suffix, ads.example.com, reject
 ```
 
-Строка правила фильтрации попадает в таблицу правил. Её место — перед правилами профиля.
+Строка правила фильтрации попадает в таблицу правил; её место — перед правилами профиля.
 
 ### <span class="concord-new-title">Строки перезаписей</span> {#rewrite-local-rewrite}
 
@@ -35,5 +33,3 @@ host-suffix, ads.example.com, reject
 Строка перезаписи попадает в `mitm.url-rewrite`.
 
 ### <span class="concord-new-title">Строки ключей MITM</span> {#rewrite-local-mitm-key}
-
-Строки ключей MITM читаются голыми строками или в разделе `[mitm]`.

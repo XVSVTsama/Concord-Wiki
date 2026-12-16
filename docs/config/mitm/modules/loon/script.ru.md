@@ -8,72 +8,34 @@ generic then script("<путь>"[, <аргумент>]) [with <параметр�
 network-changed then script("<путь>"[, <аргумент>]) [with <параметры…>]
 ```
 
-Условия записываются как в [перезаписи, новый
-синтаксис](rewrite-new.md#condition).
+Условия записываются как в [перезаписи, новый синтаксис](rewrite-new.md#condition).
 
 ### <span class="concord-new-title">request</span> {#request}
 
 ```text
 request if ${url} ~= /^https:\/\/api\.example\.com\// then script("clean.js")
-```
-
-#### <span class="concord-new-title">Объекты условия</span>
-
-```text
-request if ${url} ~= /^https:\/\/api\.example\.com\// then script("clean.js")
+request if ${url} ~= /api/ then script("clean.js") with requires_body=true, binary_body_mode=true
 ```
 
 Объекты условия — URL, метод запроса, заголовки запроса и аргументы.
-
-#### <span class="concord-new-title">requires_body / binary_body_mode</span>
-
-```text
-request if ${url} ~= /api/ then script("clean.js") with requires_body=true, binary_body_mode=true
-```
 
 ### <span class="concord-new-title">response</span> {#response}
 
 ```text
 response if ${url} ~= /^https:\/\/api\.example\.com\// && ${response.status} == 200 then script("clean.js")
-```
-
-#### <span class="concord-new-title">Объекты условия</span>
-
-```text
-response if ${url} ~= /^https:\/\/api\.example\.com\// && ${response.status} == 200 then script("clean.js")
-```
-
-Кроме URL, метода запроса, заголовков запроса и аргументов, объекты
-условия включают состояние ответа и заголовки ответа. Условие содержит
-тест URL.
-
-#### <span class="concord-new-title">requires_body / binary_body_mode</span>
-
-```text
 response if ${url} ~= /api/ then script("clean.js") with requires_body=true, binary_body_mode=true
 ```
+
+Объекты условия также включают статус ответа и заголовки ответа помимо URL, метода запроса, заголовков запроса и аргументов; условие содержит проверку URL.
 
 ### <span class="concord-new-title">cron</span> {#cron}
 
 ```text
 cron "0 9 * * *" then script("daily.js")
-```
-
-Запускает скрипт по расписанию cron.
-
-#### <span class="concord-new-title">${schedule}</span>
-
-```text
 cron ${schedule} then script("daily.js")
 ```
 
-#### <span class="concord-new-title">Задача-скрипт</span>
-
-```text
-cron "0 9 * * *" then script("daily.js")
-```
-
-Скрипты этого вида — скрипты задач, `timeout` по умолчанию — 300 секунд.
+Запускает скрипт по расписанию по выражению cron.
 
 ### <span class="concord-new-title">generic</span> {#generic}
 
@@ -81,7 +43,7 @@ cron "0 9 * * *" then script("daily.js")
 generic then script("tool.js")
 ```
 
-Запускается вручную из интерфейса, а не автоматически по условию или времени. Скрипты этого вида — скрипты задач, `timeout` по умолчанию — 300 секунд.
+Запускается вручную из интерфейса, а не автоматически по условию или времени.
 
 ### <span class="concord-new-title">network-changed</span> {#network-changed}
 
@@ -89,8 +51,7 @@ generic then script("tool.js")
 network-changed then script("on-network.js")
 ```
 
-`network-changed` запускает скрипт при изменении сети. Скрипты этого
-вида — скрипты задач, `timeout` по умолчанию — 300 секунд.
+`network-changed` запускает скрипт при изменении сети.
 
 ### <span class="concord-new-title">script</span> {#script}
 
@@ -111,44 +72,19 @@ cron "0 9 * * *" then script("daily.js")
 ```text
 cron "0 9 * * *" then script("daily.js", {${host}, ${enabled}})
 generic then script("tool.js", "arg")
-```
-
-Объявленные аргументы соответствуют по именам, типы сохраняются. Аргумент без значения равен `null`.
-
-#### <span class="concord-new-title">По умолчанию</span>
-
-```text
 cron "0 9 * * *" then script("daily.js")
 ```
 
-Без аргумента у скрипта нет аргумента.
+Объявленные аргументы соответствуют по имени и сохраняют тип, а аргумент без значения — `null`; при пропущенном аргументе у скрипта нет аргумента.
 
 ### <span class="concord-new-title">enable</span> {#enable}
-
-```text
-cron "0 9 * * *" then script("daily.js") with enable=${enabled}
-```
-
-`enable` принимает `true` /`false` или аргумент-переключатель `${имя}`,
-по умолчанию `true`. При ложном значении строка не включается, и скрипт
-не входит в список скриптов.
-
-#### <span class="concord-new-title">Переключатель без значения</span>
-
-```text
-cron "0 9 * * *" then script("daily.js") with enable=${enabled}
-```
-
-Аргумент-переключатель без значения считается `true`.
-
-#### <span class="concord-new-title">Позиция</span>
 
 ```text
 cron "0 9 * * *" then script("daily.js") with enable=${enabled}, tag="Daily"
 cron "0 9 * * *" then script("daily.js") with tag="Daily", enable=${enabled}
 ```
 
-В любом порядке относительно остальных параметров.
+`enable` принимает `true`/`false` или аргумент-переключатель `${имя}`, по умолчанию `true`, а при ложном значении строка не включена и скрипт не входит в список скриптов; аргумент-переключатель без значения считается `true`, а порядок относительно остальных параметров не ограничен.
 
 ### <span class="concord-new-title">debug</span> {#debug}
 
@@ -156,9 +92,7 @@ cron "0 9 * * *" then script("daily.js") with tag="Daily", enable=${enabled}
 generic then script("tool.js") with debug=true
 ```
 
-`debug` принимает `true`/`false` или аргумент-переключатель
-`${имя}`, по умолчанию `false`. Аргумент-переключатель без значения
-считается `false`.
+`debug` принимает `true`/`false` или аргумент-переключатель `${имя}`, по умолчанию `false`, а аргумент-переключатель без значения считается `false`.
 
 ### <span class="concord-new-title">tag</span> {#tag}
 
@@ -166,7 +100,7 @@ generic then script("tool.js") with debug=true
 cron "0 9 * * *" then script("daily.js") with tag="Daily"
 ```
 
-`tag` — имя скрипта, содержимое используется буквально. Без него имя — часть пути скрипта с именем файла.
+`tag` — имя скрипта, его содержимое используется буквально, а при пропуске имя — часть имени файла из пути скрипта.
 
 ### <span class="concord-new-title">img_url</span> {#img-url}
 
@@ -174,38 +108,16 @@ cron "0 9 * * *" then script("daily.js") with tag="Daily"
 generic then script("tool.js") with img_url="icon.png"
 ```
 
-Содержимое `img_url` используется буквально, без него значения нет.
+Содержимое `img_url` используется буквально, а при пропуске его нет.
 
 ### <span class="concord-new-title">timeout</span> {#timeout}
 
 ```text
 request if ${url} ~= /api/ then script("clean.js") with timeout=10
-```
-
-`timeout` — время ожидания в секундах: положительное число или числовой
-либо числово-строковый аргумент `${имя}`.
-
-#### <span class="concord-new-title">По умолчанию</span>
-
-```text
-request if ${url} ~= /api/ then script("clean.js") with timeout=20
-response if ${url} ~= /api/ then script("clean.js") with timeout=20
 cron "0 9 * * *" then script("daily.js") with timeout=300
-generic then script("tool.js") with timeout=300
-network-changed then script("on-network.js") with timeout=300
 ```
 
-Значение по умолчанию следует триггеру: 20 секунд для HTTP-скриптов
-(`request`, `response`), 300 секунд для скриптов задач (`cron`,
-`generic`, `network-changed`).
-
-#### <span class="concord-new-title">Аргумент без значения</span>
-
-```text
-request if ${url} ~= /api/ then script("clean.js") with timeout=10
-```
-
-Аргумент без значения сохраняет значение по умолчанию.
+`timeout` — время ожидания в секундах, положительное число либо числовой аргумент или аргумент числовой строки `${имя}`; значение по умолчанию следует триггеру — 20 секунд для скриптов HTTP (`request`, `response`) и 300 секунд для скриптов-задач (`cron`, `generic`, `network-changed`), а аргумент без значения сохраняет значение по умолчанию.
 
 ### <span class="concord-new-title">requires_body</span> {#requires-body}
 
@@ -213,9 +125,7 @@ request if ${url} ~= /api/ then script("clean.js") with timeout=10
 response if ${url} ~= /api/ then script("clean.js") with requires_body=true
 ```
 
-`requires_body` принимает `true`/`false`, по умолчанию `false`,
-применяется к HTTP-скриптам. `true` означает, что скрипту нужно
-тело, которое передаётся скрипту вместе с запросом или ответом.
+`requires_body` принимает `true`/`false`, по умолчанию `false`, и предназначен для скриптов HTTP; `true` означает, что скрипту нужно тело, и тело передаётся скрипту вместе с запросом или ответом.
 
 ### <span class="concord-new-title">binary_body_mode</span> {#binary-body-mode}
 
@@ -223,21 +133,17 @@ response if ${url} ~= /api/ then script("clean.js") with requires_body=true
 response if ${url} ~= /api/ then script("clean.js") with requires_body=true, binary_body_mode=true
 ```
 
-`binary_body_mode` принимает `true`/`false`, по умолчанию `false`,
-применяется к HTTP-скриптам. `true` означает, что тело передаётся
-как двоичное; вместе с `requires_body` тело достигает скрипта в
-двоичной форме.
+`binary_body_mode` принимает `true`/`false`, по умолчанию `false`, и предназначен для скриптов HTTP; `true` означает, что тело передаётся в двоичной форме, а при записи вместе с `requires_body` тело передаётся скрипту в двоичной форме.
 
-#### <span class="concord-new-title">Устаревшие строки скриптов</span>
+### <span class="concord-new-title">Устаревшие строки скриптов</span>
 
-Устаревшие строки скриптов — как устаревшие строки Loon в разделе
-[Скрипты](../../script.md).
+Устаревшие строки скриптов — как устаревшие строки Loon в разделе [Скрипты](../../script.md).
 
-#### <span class="concord-new-title">argument=[{host},{enabled}] / argument={host,enabled}</span>
+### <span class="concord-new-title">argument=[{host},{enabled}] / argument={host,enabled}</span>
 
 ```text
 argument=[{host},{enabled}]
 argument={host,enabled}
 ```
 
-Аргументы соответствуют по имени, типы сохраняются. Аргумент без значения — `null`.
+Аргументы соответствуют по имени и сохраняют тип, а аргумент без значения — `null`.

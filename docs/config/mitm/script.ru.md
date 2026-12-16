@@ -4,8 +4,6 @@ description: "Скрипты MITM в Concord: параметры строк ск
 
 # <span class="concord-new-title">Скрипты</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#script}
 
-Скрипты обрабатывают запросы и ответы.
-
 ```{.yaml linenums="1"}
 mitm:
   enable: true
@@ -14,8 +12,6 @@ mitm:
   script:
     - 'clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,script-path=clean.js'
 ```
-
-`clean.js` находится в каталоге ресурсов (`mitm/resources/` под домашним каталогом):
 
 ```javascript
 if (!$response.body) {
@@ -27,23 +23,15 @@ if (!$response.body) {
 }
 ```
 
-Когда имя хоста HTTPS находится в списке [`hostname`](index.md#hostname) и устройство доверяет CA, скрипт читает расшифрованное содержимое.
+Скрипты обрабатывают запросы и ответы. `clean.js` находится в каталоге ресурсов (`mitm/resources/` под домашним каталогом). Когда имя хоста HTTPS находится в списке [`hostname`](index.md#hostname) и устройство доверяет CA, скрипт читает расшифрованное содержимое.
 
 ## <span class="concord-new-field">Тело и результат</span> {#body-and-result}
 
 ### <span class="concord-new-field">requires-body=true</span> {#intro-requires-body-true}
 
-```text
-clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,script-path=clean.js
-```
-
 Скрипт выполняется после того, как придёт полное тело ответа.
 
 ### <span class="concord-new-field">requires-body=false</span> {#intro-requires-body-false}
-
-```text
-clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=false,script-path=clean.js
-```
 
 Скрипт выполняется, когда приходят заголовки ответа. `$response.body` не появляется.
 
@@ -72,9 +60,7 @@ daily = type=cron,cronexp="0 9 * * *",script-path=daily.js
 
 ### <span class="concord-new-field">Кавычки</span> {#script-line-quotes}
 
-```text
-daily = type=cron,cronexp="0 9 * * *",script-path=daily.js
-```
+Значения с пробелами заключаются в кавычки.
 
 ### <span class="concord-new-field">Разделение запятыми</span> {#script-line-commas}
 
@@ -89,65 +75,39 @@ clean = type=http-response,pattern=^https://api\.example\.com/,script-path=clean
 
 ## <span class="concord-new-field">type</span> {#type}
 
-`type` определяет, когда скрипт выполняется, что получает и чем отвечает.
-Отсутствие или пустое значение означает `generic`, значения нечувствительны
-к регистру.
+`type` определяет, когда скрипт выполняется, что получает и чем отвечает. Отсутствие или пустое значение означает `generic`, значения нечувствительны к регистру.
 
 ### <span class="concord-new-field">http-request</span> {#type-http-request}
-
-Выполняется перед отправкой запроса. Выполняется первая строка, у которой
-совпадают и `pattern`, и условия на заголовки, остальные не выполняются.
 
 ```text
 clean = type=http-request,pattern=^https://api\.example\.com/,requires-body=true,script-path=clean.js
 ```
 
-При `requires-body=true` ждёт полное тело запроса; при `false` выполняется, когда пришли заголовки запроса.
-
-Результат `$done` может изменить URL, заголовки запроса и (когда прочитано) тело запроса, а также сразу дать ответ или прервать запрос.
-
-В скрипте `$request` — этот запрос.
+Выполняется перед отправкой запроса. Выполняется первая строка, у которой совпадают и `pattern`, и условия на заголовки, остальные не выполняются. При `requires-body=true` ждёт полное тело запроса; при `false` выполняется, когда пришли заголовки запроса. Результат `$done` может изменить URL, заголовки запроса и (когда прочитано) тело запроса, а также сразу дать ответ или прервать запрос. В скрипте `$request` — этот запрос.
 
 ### <span class="concord-new-field">http-response</span> {#type-http-response}
-
-Выполняется после возврата ответа, до передачи клиенту. Выполняется первая
-строка, у которой совпадают и `pattern`, и условия на заголовки.
 
 ```text
 clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,script-path=clean.js
 ```
 
-При `requires-body=true` ждёт полное тело ответа; при `false` выполняется, когда пришли заголовки ответа.
-
-Результат `$done` может изменить код статуса, заголовки ответа и (когда прочитано) тело ответа, а также прервать ответ.
-
-В скрипте есть и `$request` (исходный запрос, без тела), и `$response`.
+Выполняется после возврата ответа, до передачи клиенту. Выполняется первая строка, у которой совпадают и `pattern`, и условия на заголовки. При `requires-body=true` ждёт полное тело ответа; при `false` выполняется, когда пришли заголовки ответа. Результат `$done` может изменить код статуса, заголовки ответа и (когда прочитано) тело ответа, а также прервать ответ. В скрипте есть и `$request` (исходный запрос, без тела), и `$response`.
 
 ### <span class="concord-new-field">rule</span> {#type-rule}
-
-Выполняется, когда правило `SCRIPT,pick,DIRECT` ссылается на скрипт,
-и отвечает, совпадает ли это правило.
-
-`$request` — объект сведений о соединении, поля см. в разделе [API времени выполнения](runtime.md#request-response).
-
-Отвечает через `$done({matched: true})` или `$done({matched: false})`.
 
 ```text
 pick = type=rule,script-path=pick.js
 ```
 
+Выполняется, когда правило `SCRIPT,pick,DIRECT` ссылается на скрипт, и отвечает, совпадает ли это правило. `$request` — объект сведений о соединении, поля см. в разделе [API времени выполнения](runtime.md#request-response). Отвечает через `$done({matched: true})` или `$done({matched: false})`.
+
 ### <span class="concord-new-field">dns</span> {#type-dns}
-
-Выполняется, когда запись `hosts` ссылается на домен как `script:resolve`,
-и отвечает разрешением этого домена.
-
-`$domain` — разрешаемый домен.
-
-Отвечает объектом вида `$done({address: "1.2.3.4"})`, формы см. в разделе [API времени выполнения](runtime.md#done).
 
 ```text
 resolve = type=dns,script-path=resolve.js
 ```
+
+Выполняется, когда запись `hosts` ссылается на домен как `script:resolve`, и отвечает разрешением этого домена. `$domain` — разрешаемый домен. Отвечает объектом вида `$done({address: "1.2.3.4"})`, формы см. в разделе [API времени выполнения](runtime.md#done).
 
 ### <span class="concord-new-field">cron</span> {#type-cron}
 
@@ -179,27 +139,27 @@ daily = type=cron,cronexp="0 9 * * *",script-path=daily.js
 
 #### <span class="concord-new-field">network-changed</span> {#event-network-changed}
 
-сеть изменилась.
-
 ```text
 net = type=event,event-name=network-changed,script-path=net.js
 ```
 
-#### <span class="concord-new-field">engine-started</span> {#event-engine-started}
+сеть изменилась.
 
-движок запустился.
+#### <span class="concord-new-field">engine-started</span> {#event-engine-started}
 
 ```text
 net = type=event,event-name=engine-started,script-path=net.js
 ```
 
-#### <span class="concord-new-field">profile-reloaded</span> {#event-profile-reloaded}
+движок запустился.
 
-конфигурация перезагружена.
+#### <span class="concord-new-field">profile-reloaded</span> {#event-profile-reloaded}
 
 ```text
 net = type=event,event-name=profile-reloaded,script-path=net.js
 ```
+
+конфигурация перезагружена.
 
 ### <span class="concord-new-field">generic</span> {#type-generic}
 
@@ -219,24 +179,17 @@ clean = type=generic,script-path=clean.js
 
 ## <span class="concord-new-field">script-path</span> {#script-path}
 
-Путь файла скрипта, выполняющегося при выполнении строки, обязателен,
-относительно каталога ресурсов (`mitm/resources/` под домашним
-каталогом). В строках модулей здесь можно записать удалённый URL,
-см. [модули](modules/index.md).
-
 ```text
 clean = type=http-response,pattern=^https://api\.example\.com/,script-path=clean.js
 ```
 
+Путь файла скрипта, выполняющегося при выполнении строки, обязателен, относительно каталога ресурсов (`mitm/resources/` под домашним каталогом). В строках модулей здесь можно записать удалённый URL, см. [модули](modules/index.md).
+
 ## <span class="concord-new-field">timeout</span> {#timeout}
 
-Время ожидания одного выполнения в секундах, допустима дробная часть, значение
-положительное, по умолчанию `5` секунд. Выполнения всех типов ограничены
-этим значением.
+Время ожидания одного выполнения в секундах, допустима дробная часть, значение положительное, по умолчанию `5` секунд. Выполнения всех типов ограничены этим значением. Типы HTTP, `rule` и `dns` — не более `60` секунд; `cron`, `event` и `generic` — не более `3600` секунд; большее считается как предел, ожидание перед запуском входит в тайм-аут.
 
 #### <span class="concord-new-field">http-request</span> {#timeout-http-request}
-
-Типы HTTP, `rule`, `dns`: не более `60` секунд, большее считается как `60` секунд.
 
 ```text
 a = type=http-request,pattern=^https://api\.example\.com/,timeout=60,script-path=a.js
@@ -244,15 +197,11 @@ a = type=http-request,pattern=^https://api\.example\.com/,timeout=60,script-path
 
 #### <span class="concord-new-field">http-response</span> {#timeout-http-response}
 
-Типы HTTP, `rule`, `dns`: не более `60` секунд, большее считается как `60` секунд.
-
 ```text
 a = type=http-response,pattern=^https://api\.example\.com/,timeout=60,script-path=a.js
 ```
 
 #### <span class="concord-new-field">rule</span> {#timeout-rule}
-
-Типы HTTP, `rule`, `dns`: не более `60` секунд, большее считается как `60` секунд.
 
 ```text
 pick = type=rule,timeout=60,script-path=pick.js
@@ -260,15 +209,11 @@ pick = type=rule,timeout=60,script-path=pick.js
 
 #### <span class="concord-new-field">dns</span> {#timeout-dns}
 
-Типы HTTP, `rule`, `dns`: не более `60` секунд, большее считается как `60` секунд.
-
 ```text
 resolve = type=dns,timeout=60,script-path=resolve.js
 ```
 
 #### <span class="concord-new-field">cron</span> {#timeout-cron}
-
-`cron`, `event`, `generic`: не более `3600` секунд, большее считается как `3600` секунд.
 
 ```text
 daily = type=cron,cronexp="0 9 * * *",timeout=3600,script-path=daily.js
@@ -276,51 +221,35 @@ daily = type=cron,cronexp="0 9 * * *",timeout=3600,script-path=daily.js
 
 #### <span class="concord-new-field">event</span> {#timeout-event}
 
-`cron`, `event`, `generic`: не более `3600` секунд, большее считается как `3600` секунд.
-
 ```text
 net = type=event,event-name=network-changed,timeout=3600,script-path=net.js
 ```
 
 #### <span class="concord-new-field">generic</span> {#timeout-generic}
 
-`cron`, `event`, `generic`: не более `3600` секунд, большее считается как `3600` секунд.
-
 ```text
 a = type=generic,timeout=3600,script-path=a.js
 ```
 
-Ожидание перед выполнением входит в этот срок.
-
-```text
-slow = type=cron,cronexp="0 9 * * *",timeout=120,script-path=slow.js
-```
-
 ## <span class="concord-new-field">argument</span> {#argument}
-
-Строковый аргумент, передаваемый скрипту, скрипт читает его как `$argument`.
 
 ```text
 clean = type=http-response,pattern=^https://api\.example\.com/,script-path=clean.js,argument="region=CN,level=2"
 ```
 
-## <span class="concord-new-field">argument-json</span> {#argument-json}
+Строковый аргумент, передаваемый скрипту, скрипт читает его как `$argument`.
 
-Параметр JSON, передаваемый скрипту и читаемый как `$argument`.
+## <span class="concord-new-field">argument-json</span> {#argument-json}
 
 ```text
 clean = type=http-response,pattern=^https://api\.example\.com/,script-path=clean.js,argument-json="{\"region\":\"CN\"}"
 ```
 
+Параметр JSON, передаваемый скрипту и читаемый как `$argument`.
+
 ### <span class="concord-new-field">Тип</span> {#argument-json-types}
 
-Тип `$argument` соответствует JSON:
-
-- объект
-- массив
-- число
-- логическое значение
-- строка
+Тип `$argument` соответствует JSON: объект, массив, число, логическое значение, строка
 
 ### <span class="concord-new-field">Записан вместе с argument</span> {#argument-json-with-argument}
 
@@ -332,11 +261,11 @@ clean = type=http-response,pattern=^https://api\.example\.com/,script-path=clean
 
 ## <span class="concord-new-field">pattern</span> {#pattern}
 
-Шаблон URL HTTP-скриптов, обязателен.
-
 ```text
 clean = type=http-response,pattern=^https://api\.example\.com/v1/,script-path=clean.js
 ```
+
+Шаблон URL HTTP-скриптов, обязателен.
 
 ### <span class="concord-new-field">Поиск совпадения</span> {#pattern-search}
 
@@ -352,11 +281,11 @@ clean = type=http-response,pattern=^https://api\.example\.com/v1/,script-path=cl
 
 ## <span class="concord-new-field">request-head</span> {#request-head}
 
-Шаблон условия для заголовков запроса, необязателен.
-
 ```text
 clean = type=http-request,pattern=^https://api\.example\.com/,request-head="^POST ",script-path=clean.js
 ```
+
+Шаблон условия для заголовков запроса, необязателен.
 
 ### <span class="concord-new-field">Условие совпадения</span> {#request-head-match}
 
@@ -383,11 +312,11 @@ Content-Type: application/json
 
 ## <span class="concord-new-field">response-head</span> {#response-head}
 
-Шаблон условия для заголовков ответа, необязателен, используется `http-response`.
-
 ```text
 clean = type=http-response,pattern=^https://api\.example\.com/,response-head=" 200\r\n",script-path=clean.js
 ```
+
+Шаблон условия для заголовков ответа, необязателен, используется `http-response`.
 
 ### <span class="concord-new-field">Условие совпадения</span> {#response-head-match}
 
@@ -429,10 +358,7 @@ clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=fal
 
 ### <span class="concord-new-field">Написания значения</span> {#requires-body-spellings}
 
-- `true`, `1`, `yes`
-- `false`, `0`, `no`
-
-Написания выше нечувствительны к регистру, а пустое значение — `false`. `binary-body-mode` и `full-header-mode` работают так же.
+`true`, `1`, `yes`, `false`, `0`, `no`. Написания выше нечувствительны к регистру, а пустое значение — `false`. `binary-body-mode` и `full-header-mode` работают так же.
 
 ### <span class="concord-new-field">Пустое тело</span> {#requires-body-empty}
 
@@ -492,100 +418,60 @@ clean = type=http-response,pattern=^https://api\.example\.com/,full-header-mode=
 
 ## <span class="concord-new-field">max-size</span> {#max-size}
 
-Верхний предел тела, которое может прочитать скрипт, в байтах, значение
-по умолчанию — `limits.max-body-size`. Для типов HTTP, действует при `requires-body=true`.
+Верхний предел тела, которое может прочитать скрипт, в байтах, значение по умолчанию — `limits.max-body-size`. Для типов HTTP, действует при `requires-body=true`.
 
 #### <span class="concord-new-field">0</span> {#max-size-0}
-
-Не записано или записано `0`: предел — `limits.max-body-size`.
 
 ```text
 big = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,max-size=0,script-path=big.js
 ```
 
-#### <span class="concord-new-field">max-size=1048576</span> {#max-size-positive}
+Не записано или записано `0`: предел — `limits.max-body-size`.
 
-Записано положительное число: пределом служит это значение, но не больше `limits.body-buffer`.
+#### <span class="concord-new-field">max-size=1048576</span> {#max-size-positive}
 
 ```text
 big = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,max-size=1048576,script-path=big.js
 ```
 
+Записано положительное число: пределом служит это значение, но не больше `limits.body-buffer`.
+
 #### <span class="concord-new-field">-1</span> {#max-size-minus-1}
+
+```text
+big = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,max-size=-1,script-path=big.js
+```
 
 Записано `-1`: берётся весь `limits.body-buffer`.
 
-```text
-big = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,max-size=-1,script-path=big.js
-```
-
-```text
-big = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,max-size=-1,script-path=big.js
-```
-
 ## <span class="concord-new-field">cronexp</span> {#cronexp}
-
-Выражение моментов выполнения для скриптов `cron`, обязательно.
 
 ```text
 daily = type=cron,cronexp="0 9 * * *",script-path=daily.js
 daily = type=cron,cronexp="0 0 9 * * *",script-path=daily.js
-```
-
-Пять полей: минута час день месяц день недели. При шести полях первое поле — секунды.
-
-```text
 daily = type=cron,cronexp="0,30 9-17 * * mon-fri",script-path=daily.js
 daily = type=cron,cronexp="*/15 * * * *",script-path=daily.js
 daily = type=cron,cronexp="0 9 ? * mon",script-path=daily.js
-```
-
-- `*`
-- `?`
-- одно значение
-- список через запятую
-- диапазон `a-b`
-- `/шаг`
-
-```text
 daily = type=cron,cronexp="0 9 * jan mon",script-path=daily.js
 daily = type=cron,cronexp="0 9 * * 0",script-path=daily.js
 daily = type=cron,cronexp="0 9 * * 7",script-path=daily.js
-```
-
-Месяцы можно писать от `jan` до `dec`, дни недели — от `sun` до `sat`; день недели `0` и `7` — оба воскресенье.
-
-```text
 daily = type=cron,cronexp="0 9 1 * mon",script-path=daily.js
-```
-
-Когда ограничены и день, и день недели, совпадение любого из них запускает выполнение.
-
-Моменты выполнения следуют местному времени устройства.
-
-```text
 daily = type=cron,cronexp="0 9 * * mon-fri",script-path=daily.js
 ```
 
+Выражение моментов выполнения для скриптов `cron`, обязательно. Пять полей: минута час день месяц день недели. При шести полях первое поле — секунды. `*`, `?`, одно значение, список через запятую, диапазон `a-b`, `/шаг`. Месяцы можно писать от `jan` до `dec`, дни недели — от `sun` до `sat`; день недели `0` и `7` — оба воскресенье. Когда ограничены и день, и день недели, совпадение любого из них запускает выполнение. Моменты выполнения следуют местному времени устройства.
+
 ## <span class="concord-new-field">event-name</span> {#event-name}
 
-Имя события, по которому выполняется скрипт `event`, обязательно.
-
-- `network-changed`
-- `engine-started`
-- `profile-reloaded`
-
-```text
-net = type=event,event-name=network-changed,script-path=net.js
-```
+Имя события, по которому выполняется скрипт `event`, обязательно. `network-changed`, `engine-started`, `profile-reloaded`
 
 ## <span class="concord-new-field">tag</span> {#tag}
-
-Имя старой строки.
 
 ```text
 http-request ^https://api\.example\.com/ script-path=clean.js,tag=clean,requires-body=true
 ```
+
+Имя старой строки.
 
 ### <span class="concord-new-field">Именованные строки</span> {#tag-named-line}
 
@@ -595,35 +481,21 @@ clean = type=http-response,pattern=^https://api\.example\.com/,script-path=clean
 
 ### <span class="concord-new-field">Старая строка без tag</span> {#tag-legacy-omitted}
 
-Когда опущен, имя — имя файла скрипта или значение после типа, как ниже.
+Когда опущен, имя — имя файла скрипта или значение после типа, как ниже. Типы HTTP, `cron` и `event` используют имя файла скрипта; `generic`, `rule` и `dns` — значение после типа, а без значения — имя файла.
 
 #### <span class="concord-new-field">http-request</span> {#tag-legacy-http-request}
 
-HTTP-типы используют имя файла скрипта как имя.
-
 #### <span class="concord-new-field">http-response</span> {#tag-legacy-http-response}
-
-HTTP-типы используют имя файла скрипта как имя.
 
 #### <span class="concord-new-field">cron</span> {#tag-legacy-cron}
 
-Тип `cron` использует имя файла скрипта как имя.
-
 #### <span class="concord-new-field">event</span> {#tag-legacy-event}
-
-Тип `event` использует имя файла скрипта как имя.
 
 #### <span class="concord-new-field">generic</span> {#tag-legacy-generic}
 
-Тип `generic` использует значение после типа как имя. Без значения тоже используется имя файла.
-
 #### <span class="concord-new-field">rule</span> {#tag-legacy-rule}
 
-Тип `rule` использует значение после типа как имя. Без значения тоже используется имя файла.
-
 #### <span class="concord-new-field">dns</span> {#tag-legacy-dns}
-
-Тип `dns` использует значение после типа как имя. Без значения тоже используется имя файла.
 
 ## <span class="concord-new-field">Старые строки</span> {#legacy}
 
@@ -648,10 +520,6 @@ network-changed script-path=net.js,tag=net
 Значение `event` — имя события.
 
 ### <span class="concord-new-field">network-changed</span> {#legacy-network-changed}
-
-```text
-network-changed script-path=net.js,tag=net
-```
 
 `network-changed` в начале строки равен событию `network-changed` типа `event`.
 

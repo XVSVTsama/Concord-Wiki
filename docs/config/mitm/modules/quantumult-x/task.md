@@ -1,7 +1,5 @@
 # <span class="concord-new-title">任务</span> <span class="concord-new-badge">✦ Concord 新增</span> {#task}
 
-任务让脚本定时运行，或在网络变化时、手动触发时运行。
-
 ```text
 <cron 表达式> <脚本>[,参数…]
 event-network <脚本>[,参数…]
@@ -10,7 +8,7 @@ event-interaction <脚本>[,参数…]
 
 ### <span class="concord-new-title">脚本</span> {#script}
 
-脚本是远程 URL 或相对路径（模块附件）。取第一个逗号之前的部分。
+脚本是远程 URL 或相对路径（模块附件），取第一个逗号之前的部分。
 
 ### <span class="concord-new-title">参数</span> {#parameters}
 
@@ -18,11 +16,11 @@ event-interaction <脚本>[,参数…]
 0 9 * * * https://cdn.test/daily.js, tag=Daily, enabled=false
 ```
 
-脚本后的参数以逗号分隔，逐个 `名=值`。参数名不分大小写，按出现顺序判定。
+脚本后的参数以逗号分隔，逐个 `名=值`，参数名不分大小写，按出现顺序判定。
 
 ### <span class="concord-new-title">`mitm.script`</span> {#task-target}
 
-任务落入 `mitm.script`。运行超时为 60 秒。
+任务落入 `mitm.script`，运行超时为 60 秒。
 
 ## <span class="concord-new-title">`cron`</span> {#cron}
 
@@ -49,14 +47,7 @@ event-interaction <脚本>[,参数…]
 
 ### <span class="concord-new-title">段的写法</span> {#cron-forms}
 
-各段可写：
-
-- `*`
-- `?`
-- 单值
-- 逗号列表
-- `a-b` 范围
-- `/步长`
+各段可写 `*`、`?`、单值、逗号列表、`a-b` 范围与 `/步长`。
 
 ### <span class="concord-new-title">月与周的名称</span> {#cron-names}
 
@@ -65,7 +56,7 @@ event-interaction <脚本>[,参数…]
 0 9 * * mon-fri https://cdn.test/weekday.js
 ```
 
-月可写 `jan` 至 `dec`。周可写 `sun` 至 `sat`。
+月可写 `jan` 至 `dec`，周可写 `sun` 至 `sat`。
 
 ### <span class="concord-new-title">周的 `0` 与 `7`</span> {#cron-sunday}
 
@@ -77,11 +68,11 @@ event-interaction <脚本>[,参数…]
 
 ### <span class="concord-new-title">省略时</span> {#cron-omitted}
 
-表达式与脚本必填。无默认时刻。
+表达式与脚本必填，无默认时刻。
 
 ### <span class="concord-new-title">`cron` 类</span> {#cron-kind}
 
-落入 `mitm.script` 的 `cron` 类。按设备本地时间定时运行。
+落入 `mitm.script` 的 `cron` 类，按设备本地时间定时运行。
 
 ### <span class="concord-new-title">日与周都限定时</span> {#cron-day-weekday}
 
@@ -119,15 +110,15 @@ event-network https://cdn.test/on-network.js, tag=Network
 
 ### <span class="concord-new-title">`event` 类</span> {#event-network-kind}
 
-落入 `mitm.script` 的 `event` 类。事件为 `network-changed`。
+落入 `mitm.script` 的 `event` 类，事件为 `network-changed`。
 
 ### <span class="concord-new-title">网络变化时</span> {#event-network-run}
 
-网络变化时运行。脚本中 `$event.name` 是事件名。
+网络变化时运行，脚本中 `$event.name` 是事件名。
 
 ### <span class="concord-new-title">手动运行</span> {#event-network-manual}
 
-本类任务也可手动运行。手动运行时 `$event.name` 为 `"manually"`。
+本类任务也可手动运行，手动运行时 `$event.name` 为 `"manually"`。
 
 ## <span class="concord-new-title">`event-interaction`</span> {#event-interaction}
 
@@ -149,11 +140,11 @@ event-interaction https://cdn.test/manual.js, tag=Manual
 
 ### <span class="concord-new-title">手动运行</span> {#event-interaction-run}
 
-以任务名手动运行时运行。手动运行时 `$trigger` 为 `"button"`。
+以任务名手动运行时运行，手动运行时 `$trigger` 为 `"button"`。
 
 ### <span class="concord-new-title">任务名</span> {#event-interaction-name}
 
-任务名由 `tag` 参数给出。未给时为脚本文件名。
+任务名由 `tag` 参数给出，未给时为脚本文件名。
 
 ## <span class="concord-new-title">`tag`</span> {#tag}
 
@@ -163,15 +154,13 @@ event-interaction https://cdn.test/manual.js, tag=Manual
 
 ### <span class="concord-new-title">取值</span> {#tag-value}
 
-取值是任务显示名，取 `tag=` 之后到下一个逗号之前的文字。值中可含 `=`。
+取值是任务显示名，取 `tag=` 之后到下一个逗号之前的文字，值中可含 `=`。
 
 ### <span class="concord-new-title">默认</span> {#tag-default}
 
-默认是脚本文件名，即脚本路径的文件名部分。路径中的 `?`、`#` 之后部分不计入名字。
+默认是脚本文件名，即脚本路径的文件名部分，路径中的 `?`、`#` 之后部分不计入名字。
 
 ### <span class="concord-new-title">名字用途</span> {#tag-use}
-
-`tag` 是任务在列表与手动运行时的名字。
 
 ### <span class="concord-new-title">写空时</span> {#tag-empty}
 
@@ -183,8 +172,6 @@ event-interaction https://cdn.test/manual.js, tag=Manual
 
 ### <span class="concord-new-title">参数名大小写</span> {#tag-case}
 
-参数名不分大小写。
-
 ## <span class="concord-new-title">`enabled`</span> {#enabled}
 
 ```text
@@ -193,7 +180,7 @@ event-interaction https://cdn.test/manual.js, tag=Manual
 
 ### <span class="concord-new-title">`false`</span> {#enabled-false}
 
-`false` 不分大小写，为禁用。其他值对应启用状态。
+`false` 不分大小写，为禁用，其他值对应启用状态。
 
 ### <span class="concord-new-title">默认</span> {#enabled-default}
 
@@ -201,7 +188,7 @@ event-interaction https://cdn.test/manual.js, tag=Manual
 
 ### <span class="concord-new-title">禁用时</span> {#enabled-disabled}
 
-`enabled=false` 时本行任务处于禁用状态。不进入 `mitm.script` 的运行列表。
+`enabled=false` 时本行任务处于禁用状态，不进入 `mitm.script` 的运行列表。
 
 ### <span class="concord-new-title">与 `tag` 的位置</span> {#enabled-position}
 
@@ -210,8 +197,6 @@ event-interaction https://cdn.test/manual.js, tag=Manual
 0 9 * * * https://cdn.test/daily.js, tag=Daily, enabled=false
 ```
 
-参数按出现顺序判定。本参数位于 `tag` 之前或之后作用相同。
+参数按出现顺序判定，本参数位于 `tag` 之前或之后作用相同。
 
 ### <span class="concord-new-title">参数名大小写</span> {#enabled-case}
-
-参数名不分大小写。

@@ -8,11 +8,9 @@ host-suffix, ads.example.com, reject
 
 ### <span class="concord-new-title">Чтение по форме</span> {#filter-local-forms}
 
-Каждая строка раздела читается по своей форме как правило фильтрации, перезапись или задача.
-
 ### <span class="concord-new-title">Если опущено</span> {#filter-local-omitted}
 
-Строки правил фильтрации могут также стоять голыми строками или в любом из двух других разделов `_local`. Действие то же.
+Строки правил фильтрации могут также стоять голыми строками или в любом из двух других разделов `_local`; действие то же.
 
 ### <span class="concord-new-title">Строки правил фильтрации</span> {#filter-local-filter}
 
@@ -20,8 +18,6 @@ host-suffix, ads.example.com, reject
 
 ### <span class="concord-new-title">Строки перезаписей и задач</span> {#filter-local-other}
 
-Строки перезаписей в разделе попадают в списки перезаписей. Строки задач попадают в `mitm.script`.
+Строки перезаписей в разделе попадают в списки перезаписей; строки задач попадают в `mitm.script`.
 
 ### <span class="concord-new-title">Строки ключей MITM</span> {#filter-local-mitm-key}
-
-Строки ключей MITM читаются голыми строками или в разделе `[mitm]`.

@@ -1,8 +1,6 @@
-# <span class="concord-new-title">Наборы правил</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#rule-providers}
+# <span class="concord-new-title">Наборы правил</span> <span class="concord-new-badge">✦ Введено в Concord</span> {#rule-providers}
 
-`rule-providers` объявляет наборы правил по именам, чтобы на них
-ссылались [`rules`](rules.md#rules). Содержимое набора правил
-записывается inline или даётся по URL:
+`rule-providers` объявляет наборы правил по именам для ссылок из [`rules`](rules.md#rules), содержимое пишется встроенно или задаётся по URL:
 
 ```yaml
 rule-providers:
@@ -21,130 +19,31 @@ rule-providers:
 
 ## <span class="concord-new-field">behavior</span> {#behavior}
 
-Значения: `domain`, `ipcidr`, `classical`; обязательно.
-
 ```yaml
     behavior: domain
 ```
 
-`behavior` объявляет форму содержимого набора правил, внутри каждого объявления набора, и определяет, как читается каждая запись [`payload`](#payload) и удалённого содержимого.
+Значения: `domain`, `ipcidr`, `classical`, обязательно; объявляет форму содержимого, определяя чтение каждого элемента [`payload`](#payload) и удалённого содержимого, рядом с [`format`](#format), отвечающим за формат файла.
 
-### <span class="concord-new-title">Разделение с `format`</span> {#behavior-vs-format}
-
-```yaml
-    behavior: domain
-    format: mrs
-```
-
-Он находится рядом с [`format`](#format): `behavior` — форма содержимого, `format` — формат файла.
-
-### <span class="concord-new-title">domain</span> {#behavior-domain}
-
-```yaml
-    behavior: domain
-    type: inline
-    payload:
-      - ads.example.com
-```
-
-### <span class="concord-new-title">ipcidr</span> {#behavior-ipcidr}
-
-```yaml
-    behavior: ipcidr
-    type: inline
-    payload:
-      - 203.0.113.0/24
-```
-
-### <span class="concord-new-title">classical</span> {#behavior-classical}
-
-```yaml
-    behavior: classical
-    type: inline
-    payload:
-      - DOMAIN,x.test
-```
-
-Каждая запись — одно правило без политики, записывается как строка `rules` без политики.
-
-#### <span class="concord-new-title">Политика ссылающейся строки</span> {#behavior-classical-policy}
-
-```yaml
-rules:
-  - RULE-SET,extra,DIRECT
-```
-
-Исходящее направление для совпадения определяет политика ссылающейся строки `RULE-SET`.
+Каждый элемент `classical` — правило без политики, записанное как строка `rules` без политики, исходящий при совпадении задаёт политика ссылающейся строки `RULE-SET`.
 
 ## <span class="concord-new-field">format</span> {#format}
 
-Значения: `yaml`, `text`, `mrs`. Опущен: `yaml`.
-
 ```yaml
     format: mrs
 ```
 
-### <span class="concord-new-title">Удалённое и inline</span> {#format-remote-inline}
-
-```yaml
-    format: mrs
-    url: https://cdn.test/remote.mrs
-```
-
-Он одинаково применим к удалённому содержимому из `url` и inline-содержимому.
-
-### <span class="concord-new-title">yaml</span> {#format-yaml}
-
-```yaml
-    format: yaml
-```
-
-При `behavior: classical` формат — `yaml` или `text`.
-
-### <span class="concord-new-title">text</span> {#format-text}
-
-```yaml
-    format: text
-```
-
-При `behavior: classical` формат — `yaml` или `text`.
-
-### <span class="concord-new-title">mrs</span> {#format-mrs}
-
-```yaml
-    format: mrs
-```
+Значения: `yaml`, `text`, `mrs`, без него — `yaml`; применяется одинаково к удалённому содержимому по `url` и встроенному, при `behavior: classical` формат — `yaml` или `text`.
 
 ## <span class="concord-new-field">type</span> {#type}
 
-Значения: `inline`, `http`. Опущен: `http`.
-
 ```yaml
     type: inline
 ```
 
-### <span class="concord-new-title">inline</span> {#type-inline}
-
-```yaml
-    type: inline
-    payload:
-      - ads.example.com
-```
-
-Содержимое записывается в `payload` той же записи.
-
-### <span class="concord-new-title">http</span> {#type-http}
-
-```yaml
-    type: http
-    url: https://cdn.test/remote.mrs
-```
-
-Содержимое даётся через `url` той же записи; опущенный `type` — то же, что `http`.
+Значения: `inline`, `http`, без него — `http`; содержимое `inline` пишется в `payload` элемента, содержимое `http` задаётся его `url`.
 
 ## <span class="concord-new-field">payload</span> {#payload}
-
-Тип: список. Опущен: у набора правил с `type: inline` нет inline-содержимого.
 
 ```yaml
     payload:
@@ -152,49 +51,20 @@ rules:
       - tracker.example.net
 ```
 
-`payload` — содержимое набора правил при `type: inline`; форма каждой записи по `behavior` — в разделах под [`behavior`](#behavior).
+Тип: список; содержимое набора правил при `type: inline`, каждый элемент в форме `behavior`, без него встроенного содержимого у набора нет.
 
 ## <span class="concord-new-field">url</span> {#url}
 
-Тип: строка. Опущен: у набора правил с `type: http` или опущенным `type` нет удалённого содержимого.
-
 ```yaml
     url: https://cdn.test/remote.mrs
 ```
 
-### <span class="concord-new-title">Как читается содержимое</span> {#rule-provider-url-reading}
-
-```yaml
-    behavior: ipcidr
-    format: mrs
-    url: https://cdn.test/remote.mrs
-```
-
-Содержимое читается по `format` и толкуется по `behavior`.
-
-### <span class="concord-new-title">`interval`</span> {#rule-provider-url-interval}
-
-```yaml
-    url: https://cdn.test/remote.mrs
-    interval: 86400
-```
-
-Интервал обновления — [`interval`](#interval) той же записи. Обязателен при `type: http` или опущенном `type`.
+Тип: строка; содержимое читается по `format` и толкуется по `behavior`, интервал обновления задаёт [`interval`](#interval) элемента, обязательно при `type: http` или опущенном `type`, без него удалённого содержимого у набора нет.
 
 ## <span class="concord-new-field">interval</span> {#interval}
 
-Тип: целое число (секунды). Опущен: интервал обновления по умолчанию у хоста; `0` означает отсутствие обновлений.
-
 ```yaml
     interval: 86400
 ```
 
-### <span class="concord-new-title">На что он действует</span> {#interval-target}
-
-```yaml
-    url: https://cdn.test/remote.mrs
-    interval: 86400
-```
-
-Он действует только на удалённое содержимое.
-
+Тип: целое число (секунды), действует только на удалённое содержимое; без него интервал обновления — значение хоста по умолчанию, `0` — без обновлений.

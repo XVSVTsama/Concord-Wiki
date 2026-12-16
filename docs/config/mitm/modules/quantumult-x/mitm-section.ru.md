@@ -19,7 +19,7 @@ skip_validating_cert = true
 skip_src_ip = 192.168.1.10
 ```
 
-`hostname`, `skip_validating_cert` и `skip_src_ip` могут также стоять голыми строками. Остальные ключи стоят в этом разделе.
+`hostname`, `skip_validating_cert` и `skip_src_ip` могут также стоять голыми строками; остальные ключи стоят в этом разделе.
 
 ### <span class="concord-new-title">Как `[MITM]` Surge</span> {#mitm-surge}
 
@@ -27,15 +27,7 @@ skip_src_ip = 192.168.1.10
 
 ### <span class="concord-new-title">Куда попадают ключи</span> {#mitm-targets}
 
-Его ключи попадают в:
-
-- `mitm.hostname`
-- `mitm.hostname-disabled`
-- `mitm.h2`
-- `mitm.skip-server-cert-verify-hostname`
-- `mitm.client-source-address`
-
-Значения и умолчания ключей — в [Ключах MITM](mitm.md).
+Его ключи попадают в `mitm.hostname`, `mitm.hostname-disabled`, `mitm.h2`, `mitm.skip-server-cert-verify-hostname` и `mitm.client-source-address`; значения и умолчания — в [Ключах MITM](mitm.md).
 
 ### <span class="concord-new-title">Остальные разделы</span> {#other-sections}
 

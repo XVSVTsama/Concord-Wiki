@@ -24,59 +24,59 @@ HTTP 类脚本的 `$request`。
 
 #### <span class="concord-new-field">url</span> {#request-url}
 
-完整 URL
-
 ```javascript
 $request.url
 ```
 
-#### <span class="concord-new-field">method</span> {#request-method}
+完整 URL
 
-请求方法
+#### <span class="concord-new-field">method</span> {#request-method}
 
 ```javascript
 $request.method
 ```
 
-#### <span class="concord-new-field">headers</span> {#request-headers}
+请求方法
 
-请求头，形式见 `full-header-mode`
+#### <span class="concord-new-field">headers</span> {#request-headers}
 
 ```javascript
 $request.headers
 ```
 
-#### <span class="concord-new-field">id</span> {#request-id}
+请求头，形式见 `full-header-mode`
 
-本次请求的标识
+#### <span class="concord-new-field">id</span> {#request-id}
 
 ```javascript
 $request.id
 ```
 
-#### <span class="concord-new-field">scheme</span> {#request-scheme}
+本次请求的标识
 
-协议。
+#### <span class="concord-new-field">scheme</span> {#request-scheme}
 
 ```javascript
 $request.scheme
 ```
 
-#### <span class="concord-new-field">path</span> {#request-path}
+协议。
 
-路径加查询串。
+#### <span class="concord-new-field">path</span> {#request-path}
 
 ```javascript
 $request.path
 ```
 
-#### <span class="concord-new-field">body</span> {#request-body}
+路径加查询串。
 
-请求体，仅 `http-request` 且 `requires-body=true` 且正文非空时出现
+#### <span class="concord-new-field">body</span> {#request-body}
 
 ```javascript
 $request.body
 ```
+
+请求体，仅 `http-request` 且 `requires-body=true` 且正文非空时出现
 
 ### <span class="concord-new-field">$response</span> {#response-object}
 
@@ -84,43 +84,43 @@ $request.body
 
 #### <span class="concord-new-field">status</span> {#response-status}
 
-状态码。
-
 ```javascript
 $response.status
 ```
 
-#### <span class="concord-new-field">statusCode</span> {#response-statuscode}
+状态码。
 
-状态码，与 `status` 相同。
+#### <span class="concord-new-field">statusCode</span> {#response-statuscode}
 
 ```javascript
 $response.statusCode
 ```
 
-#### <span class="concord-new-field">headers</span> {#response-headers}
+状态码，与 `status` 相同。
 
-响应头，形式见 `full-header-mode`
+#### <span class="concord-new-field">headers</span> {#response-headers}
 
 ```javascript
 $response.headers
 ```
 
-#### <span class="concord-new-field">body</span> {#response-body}
+响应头，形式见 `full-header-mode`
 
-响应体，仅 `requires-body=true` 且正文非空时出现
+#### <span class="concord-new-field">body</span> {#response-body}
 
 ```javascript
 $response.body
 ```
 
-#### <span class="concord-new-field">trailers</span> {#response-trailers}
+响应体，仅 `requires-body=true` 且正文非空时出现
 
-响应尾部，仅读过完整正文且存在时出现
+#### <span class="concord-new-field">trailers</span> {#response-trailers}
 
 ```javascript
 $response.trailers
 ```
+
+响应尾部，仅读过完整正文且存在时出现
 
 ### <span class="concord-new-field">$request</span> {#rule-request}
 
@@ -128,15 +128,11 @@ $response.trailers
 
 #### <span class="concord-new-field">hostname</span> {#rule-hostname}
 
-连接信息字段；拿不到时为 `null`。
-
 ```javascript
 $request.hostname
 ```
 
 #### <span class="concord-new-field">destPort</span> {#rule-destport}
-
-连接信息字段；拿不到时为 `null`。
 
 ```javascript
 $request.destPort
@@ -144,15 +140,11 @@ $request.destPort
 
 #### <span class="concord-new-field">protocol</span> {#rule-protocol}
 
-连接信息字段；拿不到时为 `null`。
-
 ```javascript
 $request.protocol
 ```
 
 #### <span class="concord-new-field">sourceIP</span> {#rule-sourceip}
-
-连接信息字段；拿不到时为 `null`。
 
 ```javascript
 $request.sourceIP
@@ -160,15 +152,11 @@ $request.sourceIP
 
 #### <span class="concord-new-field">sourcePort</span> {#rule-sourceport}
 
-连接信息字段；拿不到时为 `null`。
-
 ```javascript
 $request.sourcePort
 ```
 
 #### <span class="concord-new-field">listenPort</span> {#rule-listenport}
-
-连接信息字段；拿不到时为 `null`。
 
 ```javascript
 $request.listenPort
@@ -176,15 +164,11 @@ $request.listenPort
 
 #### <span class="concord-new-field">processPath</span> {#rule-processpath}
 
-连接信息字段；拿不到时为 `null`。
-
 ```javascript
 $request.processPath
 ```
 
 #### <span class="concord-new-field">userAgent</span> {#rule-useragent}
-
-连接信息字段；拿不到时为 `null`。
 
 ```javascript
 $request.userAgent
@@ -192,15 +176,11 @@ $request.userAgent
 
 #### <span class="concord-new-field">url</span> {#rule-url}
 
-连接信息字段；拿不到时为 `null`。
-
 ```javascript
 $request.url
 ```
 
 #### <span class="concord-new-field">dnsResult</span> {#rule-dnsresult}
-
-连接信息字段；拿不到时为 `null`。
 
 ```javascript
 $request.dnsResult
@@ -208,15 +188,11 @@ $request.dnsResult
 
 #### <span class="concord-new-field">v4Addresses</span> {#rule-v4addresses}
 
-连接信息字段；拿不到时为 `null`。
-
 ```javascript
 $request.dnsResult.v4Addresses
 ```
 
 #### <span class="concord-new-field">v6Addresses</span> {#rule-v6addresses}
-
-连接信息字段；拿不到时为 `null`。
 
 ```javascript
 $request.dnsResult.v6Addresses
@@ -228,9 +204,7 @@ $request.dnsResult.v6Addresses
 
 ### <span class="concord-new-field">正文形式</span> {#done-body-forms}
 
-- 字符串
-- `ArrayBuffer` 或其视图
-- 对象，作为 JSON 正文
+字符串、`ArrayBuffer` 或其视图、对象，作为 JSON 正文
 
 ### <span class="concord-new-field">非 HTTP 类</span> {#done-non-http}
 
@@ -238,113 +212,95 @@ $request.dnsResult.v6Addresses
 
 ### <span class="concord-new-field">所有类型都有的对象</span> {#done-common-objects}
 
-所有类型脚本中都有以下对象：
-
-- `$script`
-- `$environment`
-- `$argument`
-- `console`
-- `setTimeout`、`clearTimeout`
-- `$persistentStore`
-- `$notification.post`
-- `$httpClient`
-- `$utils.ungzip`
-- `URL`、`URLSearchParams`
-- `TextEncoder`、`TextDecoder`
-- `btoa`、`atob`
+所有类型脚本中都有以下对象：`$script`、`$environment`、`$argument`、`console`、`setTimeout`、`clearTimeout`、`$persistentStore`、`$notification.post`、`$httpClient`、`$utils.ungzip`、`URL`、`URLSearchParams`、`TextEncoder`、`TextDecoder`、`btoa`、`atob`
 
 ### <span class="concord-new-field">按类型出现的对象</span> {#done-type-objects}
 
-- `$request`
-- `$response`
-- `$cronexp`
-- `$event`
-- `$trigger`，仅手动运行
-- `$domain`，仅 `dns`
+`$request`、`$response`、`$cronexp`、`$event`、`$trigger`，仅手动运行、`$domain`，仅 `dns`
 
 ### <span class="concord-new-field">http-request</span> {#done-http-request}
 
 #### <span class="concord-new-field">$done({})</span> {#done-request-empty}
 
-不改动，请求照常发出
-
 ```javascript
 $done({})
 ```
 
-#### <span class="concord-new-field">$done({url, headers, body})</span> {#done-request-object}
+不改动，请求照常发出
 
-改 URL、请求头、请求体；`path` 可代替 `url` 只改路径
+#### <span class="concord-new-field">$done({url, headers, body})</span> {#done-request-object}
 
 ```javascript
 $done({url, headers, body})
 ```
 
-#### <span class="concord-new-field">$done("body")</span> {#done-request-body}
+改 URL、请求头、请求体；`path` 可代替 `url` 只改路径
 
-只改请求体
+#### <span class="concord-new-field">$done("body")</span> {#done-request-body}
 
 ```javascript
 $done("body")
 ```
 
-#### <span class="concord-new-field">$done({response: {status, headers, body}})</span> {#done-request-response}
+只改请求体
 
-不发请求，直接以此响应回答；也可把 `status` 等直接写在顶层
+#### <span class="concord-new-field">$done({response: {status, headers, body}})</span> {#done-request-response}
 
 ```javascript
 $done({response: {status, headers, body}})
 ```
 
-#### <span class="concord-new-field">$done({abort: true})</span> {#done-request-abort}
+不发请求，直接以此响应回答；也可把 `status` 等直接写在顶层
 
-中止请求
+#### <span class="concord-new-field">$done({abort: true})</span> {#done-request-abort}
 
 ```javascript
 $done({abort: true})
 ```
+
+中止请求
 
 ### <span class="concord-new-field">http-response</span> {#done-http-response}
 
 #### <span class="concord-new-field">$done({})</span> {#done-response-empty}
 
-不改动，响应照常交给客户端
-
 ```javascript
 $done({})
 ```
 
-#### <span class="concord-new-field">$done({status, headers, body, trailers})</span> {#done-response-object}
+不改动，响应照常交给客户端
 
-改状态码、响应头、响应体、尾部；`status` 也可写 `"HTTP/1.1 404 Not Found"` 一类字符串
+#### <span class="concord-new-field">$done({status, headers, body, trailers})</span> {#done-response-object}
 
 ```javascript
 $done({status, headers, body, trailers})
 ```
 
-#### <span class="concord-new-field">$done("body")</span> {#done-response-body}
+改状态码、响应头、响应体、尾部；`status` 也可写 `"HTTP/1.1 404 Not Found"` 一类字符串
 
-只改响应体
+#### <span class="concord-new-field">$done("body")</span> {#done-response-body}
 
 ```javascript
 $done("body")
 ```
 
-#### <span class="concord-new-field">$done({abort: true})</span> {#done-response-abort}
+只改响应体
 
-中止响应
+#### <span class="concord-new-field">$done({abort: true})</span> {#done-response-abort}
 
 ```javascript
 $done({abort: true})
 ```
 
-### <span class="concord-new-field">rule</span> {#done-rule}
+中止响应
 
-`{matched: true/false}`
+### <span class="concord-new-field">rule</span> {#done-rule}
 
 ```javascript
 $done({matched: true})
 ```
+
+`{matched: true/false}`
 
 ### <span class="concord-new-field">dns</span> {#done-dns}
 
@@ -374,15 +330,11 @@ $done({address: "1.2.3.4"})
 
 ### <span class="concord-new-field">cron</span> {#done-cron}
 
-任意值，手动运行时展示
-
 ```javascript
 $done("ok")
 ```
 
 ### <span class="concord-new-field">event</span> {#done-event}
-
-任意值，手动运行时展示
 
 ```javascript
 $done("ok")
@@ -390,55 +342,51 @@ $done("ok")
 
 ### <span class="concord-new-field">generic</span> {#done-generic}
 
-任意值，手动运行时展示
-
 ```javascript
 $done("ok")
 ```
 
 ## <span class="concord-new-field">$script</span> {#runtime-script}
 
-`{name, type, startTime, sessionID, binaryBodyMode}`；`startTime` 为开始时刻的 Unix 秒
-
 ```javascript
 $script.name
 ```
 
-## <span class="concord-new-field">$environment</span> {#environment}
+`{name, type, startTime, sessionID, binaryBodyMode}`；`startTime` 为开始时刻的 Unix 秒
 
-`{system, 'surge-version', 'surge-build', language, 'device-model'}`
+## <span class="concord-new-field">$environment</span> {#environment}
 
 ```javascript
 $environment.system
 ```
 
-## <span class="concord-new-field">$argument</span> {#runtime-argument}
+`{system, 'surge-version', 'surge-build', language, 'device-model'}`
 
-该行 `argument` 或 `argument-json` 的值；`argument-json=null` 时不出现
+## <span class="concord-new-field">$argument</span> {#runtime-argument}
 
 ```javascript
 $argument
 ```
 
-## <span class="concord-new-field">console</span> {#console}
+该行 `argument` 或 `argument-json` 的值；`argument-json=null` 时不出现
 
-`log/info/debug/warn/error`；手动运行时保留至多 200 行
+## <span class="concord-new-field">console</span> {#console}
 
 ```javascript
 console.log($script.name)
 ```
 
-## <span class="concord-new-field">setTimeout</span> {#settimeout}
+`log/info/debug/warn/error`；手动运行时保留至多 200 行
 
-定时回调
+## <span class="concord-new-field">setTimeout</span> {#settimeout}
 
 ```javascript
 setTimeout(() => {}, 1000)
 ```
 
-## <span class="concord-new-field">clearTimeout</span> {#cleartimeout}
-
 定时回调
+
+## <span class="concord-new-field">clearTimeout</span> {#cleartimeout}
 
 ```javascript
 clearTimeout(timer)
@@ -474,11 +422,11 @@ $persistentStore.write("value", "key")
 
 ## <span class="concord-new-field">$notification.post</span> {#notification-post}
 
-发通知。
-
 ```javascript
 $notification.post("title", "subtitle", "body")
 ```
+
+发通知。
 
 ### <span class="concord-new-field">options 为 URL 字符串</span> {#notification-options-url}
 
@@ -486,31 +434,19 @@ $notification.post("title", "subtitle", "body")
 
 ### <span class="concord-new-field">options 为对象</span> {#notification-options-object}
 
-`options` 可给含以下键的对象：
-
-- `url`
-- `open-url`
-- `openUrl`
+`options` 可给含以下键的对象：`url`、`open-url`、`openUrl`
 
 ## <span class="concord-new-field">$httpClient</span> {#apis}
-
-脚本自己发 HTTP 请求。
 
 ```javascript
 $httpClient.get("https://api.example.com/", (error, response, body) => {})
 ```
 
+脚本自己发 HTTP 请求。
+
 ### <span class="concord-new-field">方法</span> {#httpclient-methods}
 
-- `$httpClient.get`
-- `$httpClient.post`
-- `$httpClient.put`
-- `$httpClient.delete`
-- `$httpClient.head`
-- `$httpClient.options`
-- `$httpClient.patch`
-
-以上方法形式均为 `(options, callback)`。
+`$httpClient.get`、`$httpClient.post`、`$httpClient.put`、`$httpClient.delete`、`$httpClient.head`、`$httpClient.options`、`$httpClient.patch`。以上方法形式均为 `(options, callback)`。
 
 ### <span class="concord-new-field">options 为 URL 字符串</span> {#httpclient-options-url}
 
@@ -518,15 +454,7 @@ $httpClient.get("https://api.example.com/", (error, response, body) => {})
 
 ### <span class="concord-new-field">options 为对象</span> {#httpclient-options-object}
 
-`options` 是含以下键的对象：
-
-- `url`
-- `headers`
-- `body`
-- `timeout`
-- `'auto-redirect'`
-- `'binary-mode'`
-- `insecure`
+`options` 是含以下键的对象：`url`、`headers`、`body`、`timeout`、`'auto-redirect'`、`'binary-mode'`、`insecure`
 
 ### <span class="concord-new-field">body 为对象</span> {#httpclient-body-object}
 
@@ -550,23 +478,21 @@ $httpClient.get("https://api.example.com/", (error, response, body) => {})
 
 ## <span class="concord-new-field">$utils.ungzip</span> {#utils-ungzip}
 
-解 gzip 字节
-
 ```javascript
 $utils.ungzip(data)
 ```
 
-## <span class="concord-new-field">URL</span> {#url-object}
+解 gzip 字节
 
-网址解析与查询参数
+## <span class="concord-new-field">URL</span> {#url-object}
 
 ```javascript
 new URL("https://api.example.com/")
 ```
 
-## <span class="concord-new-field">URLSearchParams</span> {#urlsearchparams}
-
 网址解析与查询参数
+
+## <span class="concord-new-field">URLSearchParams</span> {#urlsearchparams}
 
 ```javascript
 new URLSearchParams("a=1")
@@ -574,15 +500,13 @@ new URLSearchParams("a=1")
 
 ## <span class="concord-new-field">TextEncoder</span> {#textencoder}
 
-UTF-8 编解码
-
 ```javascript
 new TextEncoder()
 ```
 
-## <span class="concord-new-field">TextDecoder</span> {#textdecoder}
-
 UTF-8 编解码
+
+## <span class="concord-new-field">TextDecoder</span> {#textdecoder}
 
 ```javascript
 new TextDecoder()
@@ -590,15 +514,13 @@ new TextDecoder()
 
 ## <span class="concord-new-field">btoa</span> {#btoa}
 
-Base64 编解码
-
 ```javascript
 btoa("text")
 ```
 
-## <span class="concord-new-field">atob</span> {#atob}
-
 Base64 编解码
+
+## <span class="concord-new-field">atob</span> {#atob}
 
 ```javascript
 atob("dGV4dA==")
@@ -606,17 +528,7 @@ atob("dGV4dA==")
 
 ## <span class="concord-new-field">Quantumult X 兼容对象</span> {#quantumult}
 
-脚本中写有以下任一形式时，脚本中另有 Quantumult X 形式的对象：
-
-- `$task.fetch`
-- `$prefs.`
-- `$notify(`
-
-同时未写以下形式：
-
-- `$httpClient`
-- `$persistentStore`
-- `$notification`
+脚本中写有以下任一形式时，脚本中另有 Quantumult X 形式的对象：`$task.fetch`、`$prefs.`、`$notify(`。同时未写以下形式：`$httpClient`、`$persistentStore`、`$notification`
 
 ### <span class="concord-new-field">$task.fetch</span> {#task-fetch}
 
@@ -628,19 +540,11 @@ $task.fetch("https://api.example.com/")
 
 #### <span class="concord-new-field">结果</span> {#task-fetch-result}
 
-结果含：
-
-- `statusCode`
-- `headers`
-- `body`
-- `bodyBytes`
+结果含：`statusCode`、`headers`、`body`、`bodyBytes`
 
 #### <span class="concord-new-field">opts</span> {#task-fetch-opts}
 
-- `opts.redirection`
-- `opts['skip-cert-verify']`
-
-以上选项生效。
+`opts.redirection`、`opts['skip-cert-verify']`。以上选项生效。
 
 ### <span class="concord-new-field">$prefs.valueForKey</span> {#prefs-valueforkey}
 
@@ -668,8 +572,8 @@ $prefs.removeValueForKey("key")
 
 ### <span class="concord-new-field">$notify</span> {#notify}
 
-`$notify(title, subtitle, message, options)`：同 `$notification.post`。
-
 ```javascript
 $notify("title", "subtitle", "message")
 ```
+
+`$notify(title, subtitle, message, options)`：同 `$notification.post`。

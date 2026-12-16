@@ -4,8 +4,6 @@ description: "Concord MITM scripts: script line parameters, the http-request/htt
 
 # <span class="concord-new-title">Scripts</span> <span class="concord-new-badge">✦ New in Concord</span> {#script}
 
-Scripts handle requests and responses.
-
 ```{.yaml linenums="1"}
 mitm:
   enable: true
@@ -14,9 +12,6 @@ mitm:
   script:
     - 'clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,script-path=clean.js'
 ```
-
-`clean.js` sits in the resource directory (`mitm/resources/` under the
-home directory):
 
 ```javascript
 if (!$response.body) {
@@ -28,23 +23,15 @@ if (!$response.body) {
 }
 ```
 
-With the HTTPS host name in the [`hostname`](index.md#hostname) list and the device trusting the CA, a script reads the decrypted content.
+Scripts handle requests and responses. `clean.js` sits in the resource directory (`mitm/resources/` under the home directory). With the HTTPS host name in the [`hostname`](index.md#hostname) list and the device trusting the CA, a script reads the decrypted content.
 
 ## <span class="concord-new-field">Body and result</span> {#body-and-result}
 
 ### <span class="concord-new-field">requires-body=true</span> {#intro-requires-body-true}
 
-```text
-clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,script-path=clean.js
-```
-
 The script runs after the complete response body has arrived.
 
 ### <span class="concord-new-field">requires-body=false</span> {#intro-requires-body-false}
-
-```text
-clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=false,script-path=clean.js
-```
 
 The script runs when the response headers arrive. `$response.body` does not appear.
 
@@ -73,9 +60,7 @@ Parameter names are case-insensitive.
 
 ### <span class="concord-new-field">Quotes</span> {#script-line-quotes}
 
-```text
-daily = type=cron,cronexp="0 9 * * *",script-path=daily.js
-```
+Values containing spaces are quoted.
 
 ### <span class="concord-new-field">Comma separation</span> {#script-line-commas}
 
@@ -90,65 +75,39 @@ When the same parameter is written several times, the last one wins.
 
 ## <span class="concord-new-field">type</span> {#type}
 
-`type` decides when the script runs, what it receives, and how it
-answers. Unwritten or empty means `generic`, and values are
-case-insensitive.
+`type` decides when the script runs, what it receives, and how it answers. Unwritten or empty means `generic`, and values are case-insensitive.
 
 ### <span class="concord-new-field">http-request</span> {#type-http-request}
-
-Runs before the request is sent. The first script whose `pattern` and
-header conditions both match runs; the rest do not.
 
 ```text
 clean = type=http-request,pattern=^https://api\.example\.com/,requires-body=true,script-path=clean.js
 ```
 
-With `requires-body=true` it waits for the complete request body; with `false` it runs when the request headers arrive.
-
-The `$done` result can change the URL, request headers, and (when read) the request body, and can also answer with a response directly or abort the request.
-
-In the script, `$request` is that request.
+Runs before the request is sent. The first script whose `pattern` and header conditions both match runs; the rest do not. With `requires-body=true` it waits for the complete request body; with `false` it runs when the request headers arrive. The `$done` result can change the URL, request headers, and (when read) the request body, and can also answer with a response directly or abort the request. In the script, `$request` is that request.
 
 ### <span class="concord-new-field">http-response</span> {#type-http-response}
-
-Runs after the response returns, before it reaches the client. The first
-script whose `pattern` and header conditions both match runs.
 
 ```text
 clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,script-path=clean.js
 ```
 
-With `requires-body=true` it waits for the complete response body; with `false` it runs when the response headers arrive.
-
-The `$done` result can change the status code, response headers, and (when read) the response body, and can also abort the response.
-
-The script has both `$request` (the original request, without body) and `$response`.
+Runs after the response returns, before it reaches the client. The first script whose `pattern` and header conditions both match runs. With `requires-body=true` it waits for the complete response body; with `false` it runs when the response headers arrive. The `$done` result can change the status code, response headers, and (when read) the response body, and can also abort the response. The script has both `$request` (the original request, without body) and `$response`.
 
 ### <span class="concord-new-field">rule</span> {#type-rule}
-
-Runs when referenced by the rule `SCRIPT,pick,DIRECT`, answering
-whether that rule matches.
-
-`$request` is a connection information object; its fields are in the [runtime API](runtime.md#request-response).
-
-Answers with `$done({matched: true})` or `$done({matched: false})`.
 
 ```text
 pick = type=rule,script-path=pick.js
 ```
 
+Runs when referenced by the rule `SCRIPT,pick,DIRECT`, answering whether that rule matches. `$request` is a connection information object; its fields are in the [runtime API](runtime.md#request-response). Answers with `$done({matched: true})` or `$done({matched: false})`.
+
 ### <span class="concord-new-field">dns</span> {#type-dns}
-
-Runs when a `hosts` entry references the domain as `script:resolve`,
-answering that domain's resolution.
-
-`$domain` is the domain to resolve.
-
-Answers with an object such as `$done({address: "1.2.3.4"})`; see the forms in the [runtime API](runtime.md#done).
 
 ```text
 resolve = type=dns,script-path=resolve.js
 ```
+
+Runs when a `hosts` entry references the domain as `script:resolve`, answering that domain's resolution. `$domain` is the domain to resolve. Answers with an object such as `$done({address: "1.2.3.4"})`; see the forms in the [runtime API](runtime.md#done).
 
 ### <span class="concord-new-field">cron</span> {#type-cron}
 
@@ -176,32 +135,31 @@ The `$done` value is shown on manual runs.
 
 ### <span class="concord-new-field">event</span> {#type-event}
 
-Runs when the event named by `event-name` occurs. `$event.name` is the
-event name.
+Runs when the event named by `event-name` occurs. `$event.name` is the event name.
 
 #### <span class="concord-new-field">network-changed</span> {#event-network-changed}
-
-the network changed.
 
 ```text
 net = type=event,event-name=network-changed,script-path=net.js
 ```
 
-#### <span class="concord-new-field">engine-started</span> {#event-engine-started}
+the network changed.
 
-the engine started.
+#### <span class="concord-new-field">engine-started</span> {#event-engine-started}
 
 ```text
 net = type=event,event-name=engine-started,script-path=net.js
 ```
 
-#### <span class="concord-new-field">profile-reloaded</span> {#event-profile-reloaded}
+the engine started.
 
-the profile was reloaded.
+#### <span class="concord-new-field">profile-reloaded</span> {#event-profile-reloaded}
 
 ```text
 net = type=event,event-name=profile-reloaded,script-path=net.js
 ```
+
+the profile was reloaded.
 
 ### <span class="concord-new-field">generic</span> {#type-generic}
 
@@ -221,23 +179,17 @@ On manual runs of `event` scripts, `$event.name` is `"manually"`.
 
 ## <span class="concord-new-field">script-path</span> {#script-path}
 
-The path of the script file that runs when the line runs, required,
-relative to the resource directory (`mitm/resources/` under the home
-directory). In module lines a remote URL may stand here; see
-[modules](modules/index.md).
-
 ```text
 clean = type=http-response,pattern=^https://api\.example\.com/,script-path=clean.js
 ```
 
+The path of the script file that runs when the line runs, required, relative to the resource directory (`mitm/resources/` under the home directory). In module lines a remote URL may stand here; see [modules](modules/index.md).
+
 ## <span class="concord-new-field">timeout</span> {#timeout}
 
-The timeout of one run, in seconds, decimals allowed, a positive value,
-default `5` seconds. Runs of every type are limited by this value.
+The timeout of one run, in seconds, decimals allowed, a positive value, default `5` seconds. Runs of every type are limited by this value. HTTP types, `rule` and `dns` allow at most `60` seconds; `cron`, `event` and `generic` at most `3600` seconds; larger values count as the cap, and waiting before the run counts toward the timeout.
 
 #### <span class="concord-new-field">http-request</span> {#timeout-http-request}
-
-HTTP types, `rule`, `dns`: at most `60` seconds; anything larger counts as `60` seconds.
 
 ```text
 a = type=http-request,pattern=^https://api\.example\.com/,timeout=60,script-path=a.js
@@ -245,15 +197,11 @@ a = type=http-request,pattern=^https://api\.example\.com/,timeout=60,script-path
 
 #### <span class="concord-new-field">http-response</span> {#timeout-http-response}
 
-HTTP types, `rule`, `dns`: at most `60` seconds; anything larger counts as `60` seconds.
-
 ```text
 a = type=http-response,pattern=^https://api\.example\.com/,timeout=60,script-path=a.js
 ```
 
 #### <span class="concord-new-field">rule</span> {#timeout-rule}
-
-HTTP types, `rule`, `dns`: at most `60` seconds; anything larger counts as `60` seconds.
 
 ```text
 pick = type=rule,timeout=60,script-path=pick.js
@@ -261,15 +209,11 @@ pick = type=rule,timeout=60,script-path=pick.js
 
 #### <span class="concord-new-field">dns</span> {#timeout-dns}
 
-HTTP types, `rule`, `dns`: at most `60` seconds; anything larger counts as `60` seconds.
-
 ```text
 resolve = type=dns,timeout=60,script-path=resolve.js
 ```
 
 #### <span class="concord-new-field">cron</span> {#timeout-cron}
-
-`cron`, `event`, `generic`: at most `3600` seconds; anything larger counts as `3600` seconds.
 
 ```text
 daily = type=cron,cronexp="0 9 * * *",timeout=3600,script-path=daily.js
@@ -277,51 +221,35 @@ daily = type=cron,cronexp="0 9 * * *",timeout=3600,script-path=daily.js
 
 #### <span class="concord-new-field">event</span> {#timeout-event}
 
-`cron`, `event`, `generic`: at most `3600` seconds; anything larger counts as `3600` seconds.
-
 ```text
 net = type=event,event-name=network-changed,timeout=3600,script-path=net.js
 ```
 
 #### <span class="concord-new-field">generic</span> {#timeout-generic}
 
-`cron`, `event`, `generic`: at most `3600` seconds; anything larger counts as `3600` seconds.
-
 ```text
 a = type=generic,timeout=3600,script-path=a.js
 ```
 
-Waiting time before the run counts toward the timeout.
-
-```text
-slow = type=cron,cronexp="0 9 * * *",timeout=120,script-path=slow.js
-```
-
 ## <span class="concord-new-field">argument</span> {#argument}
-
-A string argument passed to the script, read as `$argument`.
 
 ```text
 clean = type=http-response,pattern=^https://api\.example\.com/,script-path=clean.js,argument="region=CN,level=2"
 ```
 
-## <span class="concord-new-field">argument-json</span> {#argument-json}
+A string argument passed to the script, read as `$argument`.
 
-A JSON parameter passed to the script, read as `$argument`.
+## <span class="concord-new-field">argument-json</span> {#argument-json}
 
 ```text
 clean = type=http-response,pattern=^https://api\.example\.com/,script-path=clean.js,argument-json="{\"region\":\"CN\"}"
 ```
 
+A JSON parameter passed to the script, read as `$argument`.
+
 ### <span class="concord-new-field">Type</span> {#argument-json-types}
 
-The type of `$argument` matches the JSON:
-
-- object
-- array
-- number
-- boolean
-- string
+The type of `$argument` matches the JSON: object, array, number, boolean, string
 
 ### <span class="concord-new-field">Written together with argument</span> {#argument-json-with-argument}
 
@@ -333,11 +261,11 @@ With `argument-json=null`, `$argument` does not appear.
 
 ## <span class="concord-new-field">pattern</span> {#pattern}
 
-The URL pattern of HTTP scripts, required.
-
 ```text
 clean = type=http-response,pattern=^https://api\.example\.com/v1/,script-path=clean.js
 ```
+
+The URL pattern of HTTP scripts, required.
 
 ### <span class="concord-new-field">Search matching</span> {#pattern-search}
 
@@ -353,11 +281,11 @@ Legacy lines in modules are the exception; see [Legacy lines](#legacy).
 
 ## <span class="concord-new-field">request-head</span> {#request-head}
 
-A condition pattern for the request head, optional.
-
 ```text
 clean = type=http-request,pattern=^https://api\.example\.com/,request-head="^POST ",script-path=clean.js
 ```
+
+A condition pattern for the request head, optional.
 
 ### <span class="concord-new-field">Match condition</span> {#request-head-match}
 
@@ -384,11 +312,11 @@ CRLF line endings, and a final blank line.
 
 ## <span class="concord-new-field">response-head</span> {#response-head}
 
-A condition pattern for the response head, optional, used by `http-response`.
-
 ```text
 clean = type=http-response,pattern=^https://api\.example\.com/,response-head=" 200\r\n",script-path=clean.js
 ```
+
+A condition pattern for the response head, optional, used by `http-response`.
 
 ### <span class="concord-new-field">Match condition</span> {#response-head-match}
 
@@ -430,10 +358,7 @@ Runs as soon as the head arrives. `$request.body` and `$response.body` do not ap
 
 ### <span class="concord-new-field">Value spellings</span> {#requires-body-spellings}
 
-- `true`, `1`, `yes`
-- `false`, `0`, `no`
-
-The spellings above are case-insensitive, and an empty value is `false`. `binary-body-mode` and `full-header-mode` work the same way.
+`true`, `1`, `yes`, `false`, `0`, `no`. The spellings above are case-insensitive, and an empty value is `false`. `binary-body-mode` and `full-header-mode` work the same way.
 
 ### <span class="concord-new-field">Empty body</span> {#requires-body-empty}
 
@@ -493,101 +418,60 @@ Response `trailers` take the same form. They appear when the complete body was r
 
 ## <span class="concord-new-field">max-size</span> {#max-size}
 
-The upper limit of the body the script can read, in bytes, with
-`limits.max-body-size` as its default value. For HTTP types, and effective with
-`requires-body=true`.
+The upper limit of the body the script can read, in bytes, with `limits.max-body-size` as its default value. For HTTP types, and effective with `requires-body=true`.
 
 #### <span class="concord-new-field">0</span> {#max-size-0}
-
-Unwritten or `0`: the limit is `limits.max-body-size`.
 
 ```text
 big = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,max-size=0,script-path=big.js
 ```
 
-#### <span class="concord-new-field">max-size=1048576</span> {#max-size-positive}
+Unwritten or `0`: the limit is `limits.max-body-size`.
 
-A positive number: that value is the limit, but no more than `limits.body-buffer`.
+#### <span class="concord-new-field">max-size=1048576</span> {#max-size-positive}
 
 ```text
 big = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,max-size=1048576,script-path=big.js
 ```
 
+A positive number: that value is the limit, but no more than `limits.body-buffer`.
+
 #### <span class="concord-new-field">-1</span> {#max-size-minus-1}
+
+```text
+big = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,max-size=-1,script-path=big.js
+```
 
 `-1`: the full `limits.body-buffer`.
 
-```text
-big = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,max-size=-1,script-path=big.js
-```
-
-```text
-big = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,max-size=-1,script-path=big.js
-```
-
 ## <span class="concord-new-field">cronexp</span> {#cronexp}
-
-The run-time expression for `cron` scripts, required.
 
 ```text
 daily = type=cron,cronexp="0 9 * * *",script-path=daily.js
 daily = type=cron,cronexp="0 0 9 * * *",script-path=daily.js
-```
-
-Five fields: minute hour day month weekday. With six fields, the first is seconds.
-
-```text
 daily = type=cron,cronexp="0,30 9-17 * * mon-fri",script-path=daily.js
 daily = type=cron,cronexp="*/15 * * * *",script-path=daily.js
 daily = type=cron,cronexp="0 9 ? * mon",script-path=daily.js
-```
-
-- `*`
-- `?`
-- a single value
-- a comma list
-- an `a-b` range
-- a `/step`
-
-```text
 daily = type=cron,cronexp="0 9 * jan mon",script-path=daily.js
 daily = type=cron,cronexp="0 9 * * 0",script-path=daily.js
 daily = type=cron,cronexp="0 9 * * 7",script-path=daily.js
-```
-
-Months may be `jan` to `dec`, weekdays `sun` to `sat`; weekday `0` and `7` are both Sunday.
-
-```text
 daily = type=cron,cronexp="0 9 1 * mon",script-path=daily.js
-```
-
-When both day and weekday are restricted, either one matching fires.
-
-Run times follow the device's local time.
-
-```text
 daily = type=cron,cronexp="0 9 * * mon-fri",script-path=daily.js
 ```
 
+The run-time expression for `cron` scripts, required. Five fields: minute hour day month weekday. With six fields, the first is seconds. `*`, `?`, a single value, a comma list, an `a-b` range, a `/step`. Months may be `jan` to `dec`, weekdays `sun` to `sat`; weekday `0` and `7` are both Sunday. When both day and weekday are restricted, either one matching fires. Run times follow the device's local time.
+
 ## <span class="concord-new-field">event-name</span> {#event-name}
 
-The event name an `event` script runs on, required.
-
-- `network-changed`
-- `engine-started`
-- `profile-reloaded`
-
-```text
-net = type=event,event-name=network-changed,script-path=net.js
-```
+The event name an `event` script runs on, required. `network-changed`, `engine-started`, `profile-reloaded`
 
 ## <span class="concord-new-field">tag</span> {#tag}
-
-The name of a legacy line.
 
 ```text
 http-request ^https://api\.example\.com/ script-path=clean.js,tag=clean,requires-body=true
 ```
+
+The name of a legacy line.
 
 ### <span class="concord-new-field">Named lines</span> {#tag-named-line}
 
@@ -597,35 +481,21 @@ clean = type=http-response,pattern=^https://api\.example\.com/,script-path=clean
 
 ### <span class="concord-new-field">Legacy line without tag</span> {#tag-legacy-omitted}
 
-When omitted, the name is the script file name or the value after the type, as below.
+When omitted, the name is the script file name or the value after the type, as below. HTTP types, `cron` and `event` use the script file name; `generic`, `rule` and `dns` use the value after the type, or the file name when there is no value.
 
 #### <span class="concord-new-field">http-request</span> {#tag-legacy-http-request}
 
-HTTP types use the script file name as the name.
-
 #### <span class="concord-new-field">http-response</span> {#tag-legacy-http-response}
-
-HTTP types use the script file name as the name.
 
 #### <span class="concord-new-field">cron</span> {#tag-legacy-cron}
 
-The `cron` type uses the script file name as the name.
-
 #### <span class="concord-new-field">event</span> {#tag-legacy-event}
-
-The `event` type uses the script file name as the name.
 
 #### <span class="concord-new-field">generic</span> {#tag-legacy-generic}
 
-The `generic` type uses the value after the type as the name. With no value either, the file name is used.
-
 #### <span class="concord-new-field">rule</span> {#tag-legacy-rule}
 
-The `rule` type uses the value after the type as the name. With no value either, the file name is used.
-
 #### <span class="concord-new-field">dns</span> {#tag-legacy-dns}
-
-The `dns` type uses the value after the type as the name. With no value either, the file name is used.
 
 ## <span class="concord-new-field">Legacy lines</span> {#legacy}
 
@@ -650,10 +520,6 @@ The several fields of a `cron` value together form `cronexp`.
 The `event` value is the event name.
 
 ### <span class="concord-new-field">network-changed</span> {#legacy-network-changed}
-
-```text
-network-changed script-path=net.js,tag=net
-```
 
 `network-changed` at the start of a line equals the `network-changed` event of the `event` type.
 

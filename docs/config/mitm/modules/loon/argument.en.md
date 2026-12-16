@@ -12,32 +12,12 @@ name = control[,values…][,type=string|number|boolean][,tag=<label>][,desc=<des
 
 ```text
 host = input,api.example.com,tag=API host
-```
-
-#### <span class="concord-new-title">Default</span>
-
-```text
 host = input
-```
-
-The value is any text and the first value is the default. With no value
-the default is empty and the argument has no value until one is filled
-in.
-
-#### <span class="concord-new-title">Type</span>
-
-```text
 price = input,9.99,type=number
-```
-
-Without `type` the argument value is a string. With `type=number` it is
-a number.
-
-#### <span class="concord-new-title">Position</span>
-
-```text
 host = input,"a,b"
 ```
+
+The value is arbitrary text and the first value is the default; with no value the default is empty and the argument has no value until filled in. Without a declared `type` the argument value is a string, and with `type=number` it is a number.
 
 ### <span class="concord-new-title">select</span> {#select}
 
@@ -45,66 +25,21 @@ host = input,"a,b"
 level = select,1,2,3,type=number,tag=Level
 ```
 
-At least one option.
-
-#### <span class="concord-new-title">Default</span>
-
-```text
-level = select,1,2,3,type=number,tag=Level
-```
-
-The first option is the default and the argument value is the chosen
-option.
-
-#### <span class="concord-new-title">Type</span>
-
-```text
-level = select,1,2,3,type=number,tag=Level
-```
-
-Without `type` the options are strings. With `type=number` every option
-is a number and so is the argument value.
+At least one option; the first option is the default and the argument value is the selected option. Without a declared `type` the options are strings, and with `type=number` every option is a number and the argument value is a number.
 
 ### <span class="concord-new-title">switch</span> {#switch}
 
 ```text
 enabled = switch,true,tag=Enable
-```
-
-The values are only `true` and `false`.
-
-#### <span class="concord-new-title">Default</span>
-
-```text
 enabled = switch
-```
-
-The first value is the default. With no value the default is `false`.
-
-#### <span class="concord-new-title">Type</span>
-
-```text
 enabled = switch,true,type=boolean
 ```
 
-The argument value is boolean, pairing with `type=boolean`, and is
-boolean without `type` as well.
+The value is only `true` or `false`, the first value is the default, and with no value the default is `false`; the argument value is a boolean, paired with `type=boolean`, and also a boolean without a declared `type`.
 
 ## <span class="concord-new-field">Named items</span>
 
 ### <span class="concord-new-title">type</span> {#type}
-
-```text
-price = input,9.99,type=number
-```
-
-The name and value are case-insensitive:
-
-- `string`
-- `number`
-- `boolean`
-
-#### <span class="concord-new-title">Pairing</span>
 
 ```text
 host = input,api.example.com,type=string
@@ -112,74 +47,26 @@ level = select,1,2,3,type=number
 enabled = switch,true,type=boolean
 ```
 
-`string` and `number` pair with `input` and `select`, `boolean` with
-`switch`.
-
-#### <span class="concord-new-title">Default</span>
-
-```text
-host = input,api.example.com
-level = select,1,2,3
-enabled = switch,true
-```
-
-Omitted, it follows the control: `string` for `input` and `select`,
-`boolean` for `switch`.
-
-#### <span class="concord-new-title">type=number</span>
-
-```text
-price = input,9.99,type=number
-```
-
-With `type=number` the declared values are numbers and the argument
-value enters new-style lines and script argument objects as a number. At
-a text substitution site it is the value's text.
+The name and value are case-insensitive, taking `string`, `number`, or `boolean`; `string` and `number` pair with `input` and `select`, `boolean` pairs with `switch`, and omitted it follows the control, `string` for `input` and `select` and `boolean` for `switch`. With `type=number` the declared values are all numbers, and the argument value enters new-style lines and the script argument object as a number, while text substitution still uses its text.
 
 ### <span class="concord-new-title">tag</span> {#tag}
 
 ```text
 host = input,api.example.com,tag=API host
-```
-
-`tag` is the label shown in the settings UI. The value is text and there
-is no label when it is omitted.
-
-#### <span class="concord-new-title">Commas in the value</span>
-
-```text
 host = input,api.example.com,tag=API,host
 ```
 
-#### <span class="concord-new-title">Displayed text</span>
-
-```text
-host = input,api.example.com,tag=API host
-```
+`tag` is the label shown in the settings interface, its value is text, and omitted there is no label.
 
 ### <span class="concord-new-title">desc</span> {#desc}
 
 ```text
 enabled = switch,true,tag=Enable,desc=Example description
-```
-
-`desc` is the description shown in the settings UI. The value is text
-and there is no description when it is omitted.
-
-#### <span class="concord-new-title">Commas in the value</span>
-
-```text
+enabled = switch,true,desc=Example description,tag=Enable
 enabled = switch,true,desc=Example,description
 ```
 
-#### <span class="concord-new-title">Display and order</span>
-
-```text
-enabled = switch,true,tag=Enable,desc=Example description
-enabled = switch,true,desc=Example description,tag=Enable
-```
-
-Its order relative to `tag` is free.
+`desc` is the description shown in the settings interface, its value is text, omitted there is no description, and its order relative to `tag` is unrestricted.
 
 ## <span class="concord-new-field">Using argument values</span>
 
@@ -189,17 +76,7 @@ Its order relative to `tag` is free.
 ^https://api\.example\.com/ header-add X-Host {host}
 ```
 
-In legacy lines and Surge section lines, `{name}` stands for the
-argument's text value. Numeric and boolean arguments appear in their
-text form as well.
-
-#### <span class="concord-new-title">Substitution timing</span>
-
-```text
-^https://api\.example\.com/ header-add X-Host {host}
-```
-
-The substitution happens before the line is read in its own syntax.
+In legacy lines and lines in Surge sections, `{name}` stands for the argument's text value, number and boolean arguments likewise in their text form; the substitution completes before the whole line is read by its syntax.
 
 ### <span class="concord-new-title">${host}</span> {#dollar-brace-name}
 
@@ -208,25 +85,7 @@ The substitution happens before the line is read in its own syntax.
 response if ${enabled} == true then response.header.set("X-Host", "${host}")
 ```
 
-#### <span class="concord-new-title">Legacy lines and Surge sections</span>
-
-```text
-^https://api\.example\.com/ header-add X-Host ${host}
-```
-
-In legacy lines and Surge section lines, `${name}` is the argument's
-text value, substituted before the line is read in its own syntax.
-
-#### <span class="concord-new-title">New-style condition</span>
-
-```text
-response if ${enabled} == true then response.header.set("X-Host", "${host}")
-```
-
-In new-style lines, `${name}` in a condition is the value of the
-declared type: `switch` is boolean, `type=number` is a number, the rest
-are strings. `${name}` in a double-quoted string is that value's text.
-Backtick strings are not substituted.
+In legacy lines and lines in Surge sections, `${name}` is the argument's text value and the substitution completes before the whole line is read by its syntax; in a new-style line, `${name}` in the condition is a value of the declared type (boolean for `switch`, number for `type=number`, string otherwise), `${name}` in a double-quoted string is the text of that value, and no substitution happens in a backtick string.
 
 ### <span class="concord-new-title">{{{host}}}</span> {#triple-brace-name}
 
@@ -234,8 +93,7 @@ Backtick strings are not substituted.
 ^https://api\.example\.com/ header-add X-Host {{{host}}}
 ```
 
-`{{{name}}}` is as in Surge, used in legacy lines and Surge section
-lines, standing for the argument's text value.
+`{{{name}}}` is as in Surge, used in legacy lines and lines in Surge sections, standing for the argument's text value.
 
 ### <span class="concord-new-title">{${host}, ${enabled}}</span> {#script-argument-object}
 
@@ -243,14 +101,7 @@ lines, standing for the argument's text value.
 cron "0 9 * * *" then script("daily.js", {${host}, ${enabled}})
 ```
 
-#### <span class="concord-new-title">Keys and values</span>
-
-```text
-cron "0 9 * * *" then script("daily.js", {${host}, ${enabled}})
-```
-
-Keys are argument names and values keep their declared types; see
-[new-style scripts](script.md#script-new).
+The keys are argument names and the values keep the declared type, see [new-style scripts](script.md#script-new); an `input`/`select` with no default and no filled value has no value and is recorded as `null` in the script argument object, and the effective value of a valueless argument in the `enable` and `timeout` options is in the corresponding options of [new-style scripts](script.md#script-new).
 
 ### <span class="concord-new-title">argument=[{host},{enabled}]</span> {#argument-list}
 
@@ -258,7 +109,7 @@ Keys are argument names and values keep their declared types; see
 argument=[{host},{enabled}]
 ```
 
-Arguments correspond by name, types preserved.
+Arguments correspond by name and keep their type.
 
 ### <span class="concord-new-title">argument={host,enabled}</span> {#argument-set}
 
@@ -266,23 +117,4 @@ Arguments correspond by name, types preserved.
 argument={host,enabled}
 ```
 
-Arguments correspond by name, types preserved.
-
-#### <span class="concord-new-title">Valueless argument</span>
-
-```text
-cron "0 9 * * *" then script("daily.js", {${host}, ${enabled}})
-```
-
-When an `input` /`select` has no default and no filled-in value, the
-argument has no value. In a script argument object it is `null`.
-
-#### <span class="concord-new-title">enable / timeout</span>
-
-```text
-cron "0 9 * * *" then script("daily.js") with enable=${enabled}
-```
-
-The effective value of a valueless argument in the `enable` and
-`timeout` options is stated for the corresponding option under
-[new-style scripts](script.md#script-new).
+Arguments correspond by name and keep their type.

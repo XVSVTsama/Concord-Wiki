@@ -1,9 +1,5 @@
 # <span class="concord-new-title">URL Rewrite</span> <span class="concord-new-badge">✦ New in Concord</span> {#url-rewrite-page}
 
-Each section's lines follow the configuration's own lines in the corresponding list, in module order and then line order.
-
-Omitting a section leaves the corresponding configuration list unchanged.
-
 ## <span class="concord-new-title">`[URL Rewrite]`</span> {#url-rewrite}
 
 ```text
@@ -13,33 +9,4 @@ Omitting a section leaves the corresponding configuration list unchanged.
 ^https://api\.example\.com/v1/ https://api.example.com/v2/
 ```
 
-### <span class="concord-new-title">Action omitted</span>
-
-```text
-[URL Rewrite]
-^https://api\.example\.com/v1/ https://api.example.com/v2/
-```
-
-The action omitted is `header`.
-
-### <span class="concord-new-title">Reject actions</span>
-
-```text
-[URL Rewrite]
-^https://ads\.example\.com/ _ reject
-```
-
-A reject action holds the replacement URL's place with `_`.
-
-### <span class="concord-new-title">Position and execution</span>
-
-The lines enter the configuration's `mitm.url-rewrite` after its own lines.
-
-Only the first matching line runs.
-
-### <span class="concord-new-title">After a `header` rewrite</span>
-
-After a `header` rewrite, `[Map Local]` judges the new URL.
-
-A rejection or redirect answers directly.
-
+An omitted action means `header`, and reject actions put `_` in place of the replacement URL; lines enter the configuration `mitm.url-rewrite` after the configuration's own lines (modules in module order, lines in line order, the list unchanged when this section is omitted), only the first matching line runs, the new URL after a `header` rewrite is then matched against `[Map Local]`, and rejects and redirects are answered directly.

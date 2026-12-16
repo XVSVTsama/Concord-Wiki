@@ -1,6 +1,6 @@
 # <span class="concord-new-title">覆写参数</span> <span class="concord-new-badge">✦ Concord 新增</span> {#arguments}
 
-`arguments` 是参数名到声明的映射，参数值在启用时选定：
+`arguments` 是参数名到声明的映射，每个参数名是一个键、其值是含下文各键的映射，参数值在启用时选定，引用写法见 [`${args.region}`](#args-fill)：
 
 ```yaml
 arguments:
@@ -19,131 +19,41 @@ arguments:
   verbose:
     type: switch
 ```
-
-## <span class="concord-new-title">参数名</span> {#argument-name}
-
-```yaml
-arguments:
-  region:
-    type: select
-  retries:
-    type: input
-  verbose:
-    type: switch
-```
-
-每个参数名是 `arguments` 的一个键，其值是含下文各键的映射。
-
-引用写法见 [`${args.region}`](#args-fill)。
 
 ## <span class="concord-new-field">type</span> {#type}
 
-取值：`input`、`select`、`switch`。省略时：按 `input`。
-
 ```yaml
     type: select
 ```
 
-### <span class="concord-new-title">整串引用处的类型</span> {#type-whole-string}
-
-```yaml
-      timeout: "${args.retries}"
-```
-
-`switch` 与数字参数在整串引用处保留布尔/数字类型，见[填充](#args-fill)。其余参数的值为字符串。
-
-### <span class="concord-new-title">input</span> {#input}
-
-```yaml
-  retries:
-    type: input
-    value-type: integer
-    default: 3
-```
-
-### <span class="concord-new-title">select</span> {#select}
-
-```yaml
-  region:
-    type: select
-    default: HK
-    options: [HK, JP]
-```
-
-### <span class="concord-new-title">switch</span> {#switch}
-
-```yaml
-  verbose:
-    type: switch
-```
-
-`switch` 的值为布尔。
+取值：`input`、`select`、`switch`，省略时按 `input`；`switch` 的值为布尔，`switch` 与数字参数在整串引用处保留布尔/数字类型、其余参数的值为字符串，见[填充](#args-fill)。
 
 ## <span class="concord-new-field">title</span> {#title}
-
-类型：字符串。省略时：空。
 
 ```yaml
     title: Region
 ```
 
-`title` 是该参数的标题，与参数名（`arguments` 的键）相互独立。
-
-### <span class="concord-new-title">`${args.region}` 中的参数名</span> {#title-reference-name}
-
-```yaml
-      argument: "region=${args.region}"
-```
-
-引用处写的是参数名。`title` 只随声明给出，不参与 `${args.<名>}` 的匹配。
+类型：字符串，省略时为空；该参数的标题，与参数名相互独立，引用处写的是参数名，`title` 不参与 `${args.<名>}` 的匹配。
 
 ## <span class="concord-new-field">description</span> {#description}
 
-类型：字符串。省略时：空。
-
 ```yaml
     description: 地区
 ```
 
-### <span class="concord-new-title">`description: 地区`</span> {#description-effect}
-
-```yaml
-    description: 地区
-```
-
-它不改变参数值，也不参与引用匹配。
+类型：字符串，省略时为空；不改变参数值，也不参与引用匹配。
 
 ## <span class="concord-new-field">default</span> {#default}
-
-类型：任意标量（字符串、数字、布尔）。省略时：空；`type: switch` 时为 `false`。
 
 ```yaml
     default: HK
 ```
 
-`default` 是未选定值时该参数的值。选定值存在时以选定值为准。
-
-### <span class="concord-new-title">`default: true`</span> {#default-switch}
-
-```yaml
-  verbose:
-    type: switch
-    default: true
-```
-
-### <span class="concord-new-title">`default: 3`</span> {#default-number}
-
-```yaml
-  retries:
-    type: input
-    value-type: integer
-    default: 3
-```
+类型：任意标量（字符串、数字、布尔），省略时为空、`type: switch` 时为 `false`；未选定值时该参数的值，选定值存在时以选定值为准。
 
 ## <span class="concord-new-field">options</span> {#options}
 
-类型：列表。省略时：空。
-
 ```yaml
     options:
       - value: HK
@@ -151,81 +61,19 @@ arguments:
       - JP
 ```
 
-`options` 给出 `type: select` 的选项，顺序即选项顺序。
-
-### <span class="concord-new-title">`{value, label}`</span> {#options-entry-forms}
-
-```yaml
-    options:
-      - value: HK
-        label: Hong Kong
-      - JP
-```
-
-### <span class="concord-new-title">全为整数的 `options`</span> {#options-integer}
-
-```yaml
-    options: [1, 2]
-```
-
-选项全为整数时，参数值为数字。整串引用处为数字类型。
-
-### <span class="concord-new-title">value</span> {#options-value}
-
-```yaml
-      - value: HK
-        label: Hong Kong
-```
-
-### <span class="concord-new-title">label</span> {#options-label}
-
-```yaml
-      - value: HK
-        label: Hong Kong
-```
+类型：列表，省略时为空；给出 `type: select` 的选项、顺序即选项顺序，每项写标量或 `{value, label}`，选项全为整数时参数值为数字、整串引用处为数字类型。
 
 ## <span class="concord-new-field">value-type</span> {#value-type}
 
-取值：`integer`。省略时：参数值按字符串（`options` 全为整数的 `select` 除外）。
-
 ```yaml
     value-type: integer
 ```
 
-```yaml
-  retries:
-    type: input
-    value-type: integer
-```
-
-### <span class="concord-new-title">integer</span> {#integer}
-
-```yaml
-    value-type: integer
-```
-
-`value-type: integer` 使该参数的值为数字。
-
-#### <span class="concord-new-title">整串引用</span> {#integer-whole-string}
-
-```yaml
-      timeout: "${args.retries}"
-```
-
-整串引用处最终为数字。
-
-#### <span class="concord-new-title">串内引用</span> {#integer-in-string}
-
-```yaml
-      argument: "retries=${args.retries}"
-```
-
-串内引用处为数字的文本。
+取值：`integer`，省略时参数值按字符串（`options` 全为整数的 `select` 除外）；`value-type: integer` 使该参数的值为数字，整串引用处最终为数字、串内引用处为数字的文本。
 
 ## <span class="concord-new-field">${args.region}</span> {#args-fill}
 
-`${args.<名>}` 引用处最终为选定值；未选定时为声明的
-`default`：
+`${args.<名>}` 引用处最终为选定值，未选定时为声明的 `default`；引用出现在映射的值与列表项的字符串中，嵌套的映射与列表中同样填充，映射的键名处不填充，同一字符串可含多处引用、逐处替换：
 
 ```yaml
 http:
@@ -237,52 +85,15 @@ http:
       argument: "region=${args.region}"
 ```
 
-### <span class="concord-new-title">映射值与列表项</span> {#args-fill-places}
-
-```yaml
-      argument: "region=${args.region}"
-```
-
-引用出现在映射的值与列表项的字符串中。嵌套的映射与列表中同样填充。
-
-### <span class="concord-new-title">映射的键名</span> {#args-fill-keys}
-
-```yaml
-  region:
-    type: select
-```
-
-映射的键名处不填充。
-
-### <span class="concord-new-title">同一字符串多处引用</span> {#args-fill-multiple}
-
-```yaml
-      argument: "${args.region}-${args.region}"
-```
-
-同一字符串可含多处引用，逐处替换。
-
-### <span class="concord-new-title">`timeout: "${args.retries}"`</span> {#args-whole-string}
+### <span class="concord-new-title">整串引用</span> {#args-whole-string}
 
 ```yaml
       timeout: "${args.retries}"
 ```
 
-最终值保留参数类型。
+最终值保留参数类型：`switch` 为布尔、数字参数为数字、其余为字符串。
 
-```yaml
-  verbose:
-    type: switch
-  retries:
-    type: input
-    value-type: integer
-  region:
-    type: select
-```
-
-`switch` 为布尔，数字参数为数字，其余为字符串。
-
-### <span class="concord-new-title">`argument: "region=${args.region}"`</span> {#args-in-string}
+### <span class="concord-new-title">串内引用</span> {#args-in-string}
 
 ```yaml
       argument: "region=${args.region}"
@@ -296,13 +107,7 @@ http:
       argument: "${args.region|json}"
 ```
 
-该处为该值的 JSON 写法。
-
-```yaml
-      argument: "${args.region|json}"
-```
-
-字符串带引号。布尔与数字为其 JSON 形式。
+该处为该值的 JSON 写法：字符串带引号，布尔与数字为其 JSON 形式。
 
 ### <span class="concord-new-title">`$${args.region}`</span> {#args-escaped}
 
@@ -322,8 +127,7 @@ http:
 
 ## YAML 锚点与合并键 {#yaml-anchors}
 
-别名（`*名`）处最终为锚点（`&名`）处的内容；合并键
-（`<<`）把被合并映射的键带入当前映射：
+别名（`*名`）处最终为锚点（`&名`）处的内容；合并键（`<<`）把被合并映射的键带入当前映射，其值是映射或映射列表：
 
 ```yaml
 http:
@@ -336,28 +140,4 @@ http:
       name: clean-copy
 ```
 
-### <span class="concord-new-title">`<<: *clean` 的最终形态</span> {#yaml-merge-result}
-
-```yaml
-    - name: clean-copy
-      type: response
-      match: ^https://api\.example\.com/
-```
-
-### <span class="concord-new-title">合并键的值</span> {#yaml-merge-value}
-
-```yaml
-    - <<: *clean
-      name: clean-copy
-```
-
-合并键的值是映射或映射列表。
-
-### <span class="concord-new-title">同名键</span> {#yaml-merge-same-key}
-
-```yaml
-    - <<: *clean
-      name: clean-copy
-```
-
-最终同名键取显式写的值。值为映射列表时取靠前映射的值。
+上例第二项最终为 `name: clean-copy` 加锚点的 `type` 与 `match`；同名键取显式写的值，值为映射列表时取靠前映射的值。
