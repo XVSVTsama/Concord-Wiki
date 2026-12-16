@@ -7,8 +7,6 @@ description: "Модули MITM в Concord: распознавание четы�
 `mitm.modules` перечисляет модули. Concord читает модули форматов Surge,
 Loon, Quantumult X и Stash.
 
-Пример `path`:
-
 ```{.yaml linenums="1"}
 mitm:
   enable: true
@@ -16,8 +14,6 @@ mitm:
     - name: example
       path: example.sgmodule
 ```
-
-Пример `text`:
 
 ```{.yaml linenums="1"}
 mitm:
@@ -94,7 +90,7 @@ modules:
 ## <span class="concord-new-field">text</span> {#text}
 
 Полный текст модуля, строка без значения по умолчанию, записанный прямо
-в конфигурации; пример — в начале страницы.
+в конфигурации.
 
 ```yaml
 modules:
@@ -213,8 +209,6 @@ mitm:
 
 ## <span class="concord-new-field">Распознавание формата</span> {#recognition}
 
-Форматы распознаются по содержимому:
-
 ### <span class="concord-new-field">Stash</span> {#recognition-stash}
 
 ```text
@@ -275,8 +269,6 @@ http:
 
 ## <span class="concord-new-field">Комментарии и ключи `#!`</span> {#meta}
 
-В тексте с разделами пустые строки не дают записей.
-
 ### <span class="concord-new-field">Строки комментариев</span> {#meta-comments}
 
 ```text
@@ -286,15 +278,11 @@ http:
 // …
 ```
 
-Строки, начинающиеся с `#`, `;` или `//`, — комментарии.
-
 ### <span class="concord-new-field">Строки объявлений #!</span> {#meta-declarations}
 
 ```text
 #!name=example
 ```
-
-Строки, начинающиеся с `#!`, — объявления; см. ниже и страницы форматов.
 
 ### <span class="concord-new-field">#!name=example</span> {#meta-name}
 
@@ -374,8 +362,6 @@ http:
 
 ## <span class="concord-new-field">Выражения требования</span> {#requirement}
 
-`#!requirement` — выражение требования.
-
 ```text
 #!requirement=SYSTEM == 'iOS' && CORE_VERSION >= 20
 ```
@@ -388,11 +374,7 @@ http:
 
 Когда условие не выполняется, весь модуль пропускается.
 
-Синтаксис выражения:
-
 ### <span class="concord-new-field">&&</span> {#requirement-op-0}
-
-Логический оператор.
 
 ```text
 SYSTEM == 'iOS' && CORE_VERSION >= 20
@@ -400,15 +382,11 @@ SYSTEM == 'iOS' && CORE_VERSION >= 20
 
 ### <span class="concord-new-field">AND</span> {#requirement-op-1}
 
-Логический оператор.
-
 ```text
 SYSTEM == 'iOS' AND CORE_VERSION >= 20
 ```
 
 ### <span class="concord-new-field">||</span> {#requirement-op-2}
-
-Логический оператор.
 
 ```text
 SYSTEM == 'iOS' || SYSTEM == 'macOS'
@@ -416,15 +394,11 @@ SYSTEM == 'iOS' || SYSTEM == 'macOS'
 
 ### <span class="concord-new-field">OR</span> {#requirement-op-3}
 
-Логический оператор.
-
 ```text
 SYSTEM == 'iOS' OR SYSTEM == 'macOS'
 ```
 
 ### <span class="concord-new-field">!</span> {#requirement-op-4}
-
-Логический оператор.
 
 ```text
 !(SYSTEM == 'iOS')
@@ -432,15 +406,11 @@ SYSTEM == 'iOS' OR SYSTEM == 'macOS'
 
 ### <span class="concord-new-field">NOT</span> {#requirement-op-5}
 
-Логический оператор.
-
 ```text
 NOT (SYSTEM == 'iOS')
 ```
 
 ### <span class="concord-new-field">()</span> {#requirement-op-6}
-
-Логический оператор.
 
 ```text
 (SYSTEM == 'iOS')
@@ -448,15 +418,11 @@ NOT (SYSTEM == 'iOS')
 
 ### <span class="concord-new-field">=</span> {#requirement-op-7}
 
-Оператор сравнения.
-
 ```text
 SYSTEM = 'iOS'
 ```
 
 ### <span class="concord-new-field">==</span> {#requirement-op-8}
-
-Оператор сравнения.
 
 ```text
 SYSTEM == 'iOS'
@@ -464,15 +430,11 @@ SYSTEM == 'iOS'
 
 ### <span class="concord-new-field">!=</span> {#requirement-op-9}
 
-Оператор сравнения.
-
 ```text
 SYSTEM != 'iOS'
 ```
 
 ### <span class="concord-new-field">&lt;&gt;</span> {#requirement-op-10}
-
-Оператор сравнения.
 
 ```text
 SYSTEM <> 'iOS'
@@ -480,15 +442,11 @@ SYSTEM <> 'iOS'
 
 ### <span class="concord-new-field">&gt;</span> {#requirement-op-11}
 
-Оператор сравнения.
-
 ```text
 CORE_VERSION > 20
 ```
 
 ### <span class="concord-new-field">&lt;</span> {#requirement-op-12}
-
-Оператор сравнения.
 
 ```text
 CORE_VERSION < 20
@@ -496,15 +454,11 @@ CORE_VERSION < 20
 
 ### <span class="concord-new-field">&gt;=</span> {#requirement-op-13}
 
-Оператор сравнения.
-
 ```text
 CORE_VERSION >= 20
 ```
 
 ### <span class="concord-new-field">=&gt;</span> {#requirement-op-14}
-
-Оператор сравнения.
 
 ```text
 CORE_VERSION => 20
@@ -512,15 +466,11 @@ CORE_VERSION => 20
 
 ### <span class="concord-new-field">&lt;=</span> {#requirement-op-15}
 
-Оператор сравнения.
-
 ```text
 CORE_VERSION <= 20
 ```
 
 ### <span class="concord-new-field">=&lt;</span> {#requirement-op-16}
-
-Оператор сравнения.
 
 ```text
 CORE_VERSION =< 20
@@ -528,15 +478,11 @@ CORE_VERSION =< 20
 
 ### <span class="concord-new-field">BEGINSWITH</span> {#requirement-op-17}
 
-Строковый оператор.
-
 ```text
 LANGUAGE BEGINSWITH 'zh'
 ```
 
 ### <span class="concord-new-field">CONTAINS</span> {#requirement-op-18}
-
-Строковый оператор.
 
 ```text
 LANGUAGE CONTAINS 'Hans'
@@ -544,15 +490,13 @@ LANGUAGE CONTAINS 'Hans'
 
 ### <span class="concord-new-field">ENDSWITH</span> {#requirement-op-19}
 
-Строковый оператор.
-
 ```text
 LANGUAGE ENDSWITH 'Hans'
 ```
 
 ### <span class="concord-new-field">LIKE</span> {#requirement-op-20}
 
-Строковый оператор. `*` и `?` — подстановочные знаки.
+`*` и `?` — подстановочные знаки.
 
 ```text
 LANGUAGE LIKE 'zh*'
@@ -560,13 +504,11 @@ LANGUAGE LIKE 'zh*'
 
 ### <span class="concord-new-field">MATCHES</span> {#requirement-op-21}
 
-Строковый оператор. Регулярное выражение, совпадение всей строки.
+Регулярное выражение, совпадение всей строки.
 
 ```text
 LANGUAGE MATCHES 'zh.*'
 ```
-
-Значения переменных в сравнениях таковы.
 
 ### <span class="concord-new-field">SYSTEM</span> {#system}
 
@@ -629,15 +571,13 @@ DEVICE_NAME == 'example'
 
 #### <span class="concord-new-field">#!REQUIREMENT SYSTEM == 'iOS' hostname = %APPEND% *.example.com</span> {#line-requirement-0}
 
-Форма в начале строки; выражение заключается в двойные кавычки, когда содержит пробелы
-
 ```text
 #!REQUIREMENT SYSTEM == 'iOS' hostname = %APPEND% *.example.com
 ```
 
 #### <span class="concord-new-field">hostname = %APPEND% *.example.com #!REQUIREMENT SYSTEM == 'iOS'</span> {#line-requirement-1}
 
-Форма в конце строки; ` //!REQUIREMENT SYSTEM == 'iOS'` — также форма
+` //!REQUIREMENT SYSTEM == 'iOS'` — также форма
 
 ```text
 hostname = %APPEND% *.example.com #!REQUIREMENT SYSTEM == 'iOS'
@@ -655,9 +595,7 @@ hostname = %APPEND% *.example.com #!TVOS-ONLY
 
 ## <span class="concord-new-field">Порядок слияния</span> {#merge-order}
 
-В объединённом результате модули следуют порядку `modules`. Итоговые
-позиции содержимого модулей относительно собственного содержимого
-конфигурации таковы:
+В объединённом результате модули следуют порядку `modules`.
 
 - Правила модулей стоят перед собственными правилами конфигурации;
   наборы правил модулей в объединённом результате — провайдеры правил.

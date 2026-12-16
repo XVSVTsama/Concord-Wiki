@@ -4,10 +4,6 @@ description: "Модули Surge MITM в Concord (.sgmodule): разделы, к
 
 # <span class="concord-new-title">Модули Surge</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#surge}
 
-Модуль Surge — текстовый файл с разделами, содержащий правила, перезаписи и скрипты.
-
-Строки `#!` объявляют имя, аргументы и подобное. Содержимое записывается построчно под каждым `[разделом]`.
-
 ```text
 #!name=Example
 #!arguments=host:api.example.com,on:true
@@ -100,8 +96,6 @@ clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=tru
 
 ## <span class="concord-new-title">Объявление параметров</span> {#arguments}
 
-`#!arguments` объявляет аргументы; строки ссылаются на аргумент как `{{{имя}}}`.
-
 См. [Объявление параметров](arguments.md#arguments).
 
 ## <span class="concord-new-title">Общие настройки</span> {#general}
@@ -133,7 +127,7 @@ api.example.com = script:resolve
 
 ## <span class="concord-new-title">Правила, наборы правил и IP Rewrite</span> {#rule}
 
-Строки `[Rule]` состоят из типа, нагрузки, политики и параметров; см. [Правила](rule.md#rule).
+См. [Правила](rule.md#rule).
 
 `[Ruleset <имя>]` — встроенный набор правил без политики; см. [Наборы правил](rule.md#ruleset).
 
@@ -157,8 +151,6 @@ api.example.com = script:resolve
 - `skip-server-cert-verify`
 - `client-source-address`
 
-`[MITM]` содержит ключи выше.
-
 См. [Расшифровка HTTPS](mitm.md#mitm).
 
 ## <span class="concord-new-title">Скрипты</span> {#script}
@@ -170,7 +162,5 @@ api.example.com = script:resolve
 - `generic`
 - `rule`
 - `dns`
-
-`[Script]` содержит строки скриптов типов выше.
 
 См. [Скрипты](script.md#script).

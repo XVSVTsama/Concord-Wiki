@@ -1,8 +1,5 @@
 # <span class="concord-new-title">Scripts (new syntax)</span> <span class="concord-new-badge">✦ New in Concord</span> {#script-new}
 
-The order of a new-style script line is trigger, `script(…)`, `with`
-options:
-
 ```text
 request if <condition> then script("<path>"[, <argument>]) [with <options…>]
 response if <condition> then script("<path>"[, <argument>]) [with <options…>]
@@ -19,9 +16,6 @@ Conditions are written as in [Rewrite, new syntax](rewrite-new.md#condition).
 request if ${url} ~= /^https:\/\/api\.example\.com\// then script("clean.js")
 ```
 
-`request if <condition>` is the request-phase HTTP script trigger: the
-script runs when a request matches the condition.
-
 #### <span class="concord-new-title">Condition objects</span>
 
 ```text
@@ -37,17 +31,11 @@ arguments.
 request if ${url} ~= /api/ then script("clean.js") with requires_body=true, binary_body_mode=true
 ```
 
-The `with` options `requires_body` and `binary_body_mode` apply to
-scripts of this kind.
-
 ### <span class="concord-new-title">response</span> {#response}
 
 ```text
 response if ${url} ~= /^https:\/\/api\.example\.com\// && ${response.status} == 200 then script("clean.js")
 ```
-
-`response if <condition>` is the response-phase HTTP script trigger: the
-script runs when a response matches the condition.
 
 #### <span class="concord-new-title">Condition objects</span>
 
@@ -65,25 +53,19 @@ condition contains a URL test.
 response if ${url} ~= /api/ then script("clean.js") with requires_body=true, binary_body_mode=true
 ```
 
-`requires_body` and `binary_body_mode` apply to scripts of this kind.
-
 ### <span class="concord-new-title">cron</span> {#cron}
 
 ```text
 cron "0 9 * * *" then script("daily.js")
 ```
 
-`cron "<expression>"` runs the script on a cron schedule. The expression
-is a double-quoted or backtick string.
+Runs the script on a cron schedule.
 
 #### <span class="concord-new-title">${schedule}</span>
 
 ```text
 cron ${schedule} then script("daily.js")
 ```
-
-The expression can also be given by a string argument, as in
-`cron ${schedule} then script("daily.js")`.
 
 #### <span class="concord-new-title">Task script</span>
 
@@ -100,9 +82,7 @@ seconds.
 generic then script("tool.js")
 ```
 
-`generic` is the generic script trigger, run manually from the UI
-and not automatically by condition or time. Scripts of this kind are
-task scripts, with a default `timeout` of 300 seconds.
+Run manually from the UI, not automatically by condition or time. Scripts of this kind are task scripts, with a default `timeout` of 300 seconds.
 
 ### <span class="concord-new-title">network-changed</span> {#network-changed}
 
@@ -120,18 +100,13 @@ seconds.
 cron "0 9 * * *" then script("daily.js", {${host}, ${enabled}})
 ```
 
-`script(…)` gives the script path and argument, after the trigger and
-before the `with` options.
-
 ### <span class="concord-new-title">"daily.js"</span> {#script-path}
 
 ```text
 cron "0 9 * * *" then script("daily.js")
 ```
 
-The first argument of `script(…)` is the script path. The path is a
-fixed string, a double-quoted or backtick string whose content is used
-literally.
+The script path's content is used literally.
 
 ### <span class="concord-new-title">{${host}, ${enabled}}</span> {#script-argument}
 
@@ -140,10 +115,7 @@ cron "0 9 * * *" then script("daily.js", {${host}, ${enabled}})
 generic then script("tool.js", "arg")
 ```
 
-The second argument of `script(…)` is the argument passed to the script.
-The argument is a string, or `{${name}, ${name}}`, with declared
-arguments corresponding by name and types preserved. An argument without
-a value is `null`.
+Declared arguments correspond by name, types preserved. An argument without a value is `null`.
 
 #### <span class="concord-new-title">Default</span>
 
@@ -152,9 +124,6 @@ cron "0 9 * * *" then script("daily.js")
 ```
 
 With the argument omitted, the script has no argument.
-
-Comma-separated options follow `with`, each written `option=value`,
-each option once per line.
 
 ### <span class="concord-new-title">enable</span> {#enable}
 
@@ -181,8 +150,7 @@ cron "0 9 * * *" then script("daily.js") with enable=${enabled}, tag="Daily"
 cron "0 9 * * *" then script("daily.js") with tag="Daily", enable=${enabled}
 ```
 
-`enable` sits among the `with` options, in any order relative to the
-rest.
+In any order relative to the other options.
 
 ### <span class="concord-new-title">debug</span> {#debug}
 
@@ -200,9 +168,7 @@ defaults to `false`. A switch argument without a value counts as
 cron "0 9 * * *" then script("daily.js") with tag="Daily"
 ```
 
-`tag` is the script's name; the value is a fixed string, a
-double-quoted or backtick string whose content is used literally.
-Omitted, the name is the file-name part of the script path.
+`tag` is the script's name, its content used literally. Omitted, the name is the file-name part of the script path.
 
 ### <span class="concord-new-title">img_url</span> {#img-url}
 
@@ -210,8 +176,7 @@ Omitted, the name is the file-name part of the script path.
 generic then script("tool.js") with img_url="icon.png"
 ```
 
-The `img_url` value is a fixed string, a double-quoted or backtick
-string whose content is used literally, with none when omitted.
+The `img_url` content is used literally, with none when omitted.
 
 ### <span class="concord-new-title">timeout</span> {#timeout}
 
@@ -277,5 +242,4 @@ argument=[{host},{enabled}]
 argument={host,enabled}
 ```
 
-In their `argument=[{name},{name}]` or `argument={name,name}`, arguments
-correspond by name with types preserved. A valueless argument is `null`.
+Arguments correspond by name with types preserved. A valueless argument is `null`.

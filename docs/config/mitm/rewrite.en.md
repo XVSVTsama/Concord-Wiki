@@ -4,9 +4,6 @@ description: "Concord MITM rewrite lines: url-rewrite, header-rewrite, body-rewr
 
 # <span class="concord-new-title">Rewrite lines</span> <span class="concord-new-badge">✦ New in Concord</span> {#rewrite}
 
-The following line in `mitm.url-rewrite` replaces an ad endpoint's
-response with an empty JSON object:
-
 ```text
 ^https://ads\.example\.com/ reject-dict
 ```
@@ -23,8 +20,6 @@ The HTTPS host is in [`hostname`](index.md#hostname) and the device trusts the C
 - `map-local`
 - `request-body-mock`
 
-The five kinds of rewrite live in five lists under `mitm`, one line each.
-
 ### <span class="concord-new-field">Blank and comment lines</span> {#blank-and-comment-lines}
 
 ```text
@@ -32,15 +27,11 @@ The five kinds of rewrite live in five lists under `mitm`, one line each.
 
 ```
 
-A list may contain blank lines and comment lines starting with `#`.
-
 ### <span class="concord-new-field">Execution order</span> {#execution-order}
 
 **Request header rewrite → URL rewrite and Map Local → request body mock → request body rewrite → request scripts**
 
 **Response header rewrite → response body rewrite → response scripts**
-
-Requests and responses pass through the stages in the orders above.
 
 ### <span class="concord-new-field">First match</span> {#first-match}
 
@@ -63,25 +54,17 @@ The two kinds above run all lines in list order. Later lines see what earlier li
 ^https://api\.example\.com/v1/ https://api.example.com/v2/ 307
 ```
 
-Fields are separated by spaces or tabs.
-
 ```text
 http-response ^https://api\.example\.com/ "a b" "c d"
 ```
-
-A fragment in double quotes is one field and may contain spaces; the quotes themselves are removed.
 
 ```text
 http-request ^https://api\.example\.com/\d+ header-add X-Id "a\"b"
 ```
 
-Inside quotes, only `\"` is unescaped to `"`; other backslashes stay as written, and a regex may contain `\d` directly.
-
 ```text
 ^https://api\.example\.com/config data-type=json data="{"k":1}"
 ```
-
-In the `data="…"` form, the quoted value after `=` may contain spaces and keeps the quotes inside it; JSON is written as `data="{"k":1}"`.
 
 ```text
 ^https://ads\.example\.com/ reject-dict
@@ -94,9 +77,6 @@ A line matches when its URL regex matches any part of the whole URL; `^` limits 
 ```
 
 Regexes are case-sensitive by default. `(?i)` means case-insensitive.
-
-URL replacement, header regex replacement, whole-head replacement, and
-body regex replacement use these references:
 
 ### <span class="concord-new-field">$1</span> {#ref-1}
 
@@ -172,8 +152,6 @@ A literal `$`
 
 ## <span class="concord-new-field">Header conditions</span> {#头部条件}
 
-These lines carry header conditions after the URL pattern and before the action:
-
 - `header-rewrite`
 - `body-rewrite`
 - `map-local`
@@ -206,8 +184,6 @@ http-response ^https://api\.example\.com/ request-head "(?i)^X-App-Version: 2\."
 
 The two conditions may appear together, and the line runs when both match. Each kind appears at most once, and condition names are case-insensitive.
 
-The example adds `X-Seen: yes` to the response when the request carries `X-App-Version: 2.x` and the response status is 200.
-
 ### <span class="concord-new-field">Head text</span> {#head-text}
 
 ```text
@@ -217,7 +193,7 @@ Content-Type: application/json
 
 ```
 
-Header conditions are judged against text in the form above. The first line is the request line or status line, each following line is one `Name: value`, lines end with CRLF, and a blank line ends the text.
+Lines end with CRLF, and a blank line ends the text.
 
 #### <span class="concord-new-field">Request line</span> {#head-text-request-line}
 
@@ -234,15 +210,13 @@ The request line holds only the method, path, and version, without the host. The
 HTTP/1.1 404 Not Found
 ```
 
-The first line of response head text is the status line.
-
 #### <span class="concord-new-field">Header name form</span> {#head-text-header-names}
 
 ```text
 Content-Type: application/json
 ```
 
-Header names in this text take capitalized form, such as `Content-Type`.
+Header names take capitalized form.
 
 ### <span class="concord-new-field">When judged</span> {#head-condition-timing}
 
@@ -256,10 +230,6 @@ Within a stage, every line's header conditions are judged against the head as it
 ^https://ads\.example\.com/ reject-img
 ```
 
-The first line rewrites the URL and keeps sending; the second answers
-with a 307 redirect; the third answers directly with a 1×1 GIF, without
-going upstream.
-
 Only the first matching line runs. Action names are lowercase only.
 
 ```text
@@ -272,13 +242,9 @@ The default action `header`: rewrite the URL and keep sending
 ^https://api\.example\.com/v1/ https://api.example.com/v2/ 307
 ```
 
-The same, with the action after the replacement URL
-
 ```text
 ^https://ads\.example\.com/ reject-dict
 ```
-
-A reject action, without a replacement URL
 
 ```text
 ^https://tracker\.example\.com/ _ reject
@@ -290,8 +256,6 @@ A reject action, without a replacement URL
 ```text
 ^https://api\.example\.com/config url reject-dict
 ```
-
-The action follows `url`
 
 ```text
 ^https://api\.example\.com/ "(?i)^User-Agent: .*OldApp" url-and-header reject-200
@@ -313,7 +277,7 @@ The replacement URL replaces only the matched part; the unmatched text before an
 - `302`
 - `307`
 
-The actions above carry a replacement URL. The replacement URL is required and is not `_`.
+The replacement URL is required and is not `_`.
 
 ### <span class="concord-new-field">Reject actions</span> {#url-rewrite-reject-actions}
 
@@ -411,8 +375,6 @@ Answer 200 with `[]`, `Content-Type: application/json`
 
 ## <span class="concord-new-field">header-rewrite</span> {#header-rewrite}
 
-The two lines below add `X-Client: concord` to the request and remove `X-Powered-By` from the response:
-
 ```text
 ^https://api\.example\.com/ header-add X-Client concord
 http-response ^https://api\.example\.com/ header-del X-Powered-By
@@ -506,8 +468,6 @@ http-request ^https://api\.example\.com/legacy header-text-replace "^GET " "POST
 
 ## <span class="concord-new-field">body-rewrite</span> {#body-rewrite}
 
-The line below sets `vip` to `true` and `level` to `9` in the response JSON:
-
 ```text
 http-response-jq ^https://api\.example\.com/user .vip = true | .level = 9
 ```
@@ -553,7 +513,9 @@ All matches in the body are replaced. Replacements may reference capture groups.
 
 #### <span class="concord-new-field">Patterns and replacements with spaces</span> {#body-regex-quoting}
 
-Patterns or replacements containing spaces are enclosed in double quotes.
+```text
+http-response ^https://api\.example\.com/ "vip": false "vip": true
+```
 
 ### <span class="concord-new-field">jq form</span> {#jq-形式}
 
@@ -584,8 +546,6 @@ Body JSON nesting is limited to 128 levels. The whole stage has a 5-second time 
 
 ## <span class="concord-new-field">map-local</span> {#map-local}
 
-The following line returns fixed JSON for a config endpoint:
-
 ```text
 ^https://api\.example\.com/config data-type=json data="{"maintenance":false}" status-code=200
 ```
@@ -602,7 +562,7 @@ Only the first matching line runs, and the request does not go upstream.
 ^https://api\.example\.com/config data-type=json data="{"maintenance":false}" status-code=200
 ```
 
-A parameter takes a form such as `data-type=json`. Parameters may be in any order, and parameter names are case-insensitive.
+Parameters may be in any order, and parameter names are case-insensitive.
 
 ### <span class="concord-new-field">Same parameter several times</span> {#map-local-duplicate-parameter}
 
@@ -697,19 +657,17 @@ The response headers. Without a `Content-Type` among them, the `data-type` defau
 ^https://api\.example\.com/notice data-type=text data="hello world" header="X-Source: local|Cache-Control: no-store"
 ```
 
-`header` has two forms:
-
 ```text
 ^https://api\.example\.com/notice data-type=text data="hello world" header="Name: value|Name2: value2"
 ```
 
-when the value contains a `:`, each `|`-separated part becomes one response header, as in `header="Name: value|Name2: value2"`;
+When the value contains a `:`, each `|`-separated part becomes one response header.
 
 ```text
 ^https://api\.example\.com/notice data-type=text data=hello header=<base64>
 ```
 
-when the value contains no `:`, each line of the base64-decoded result becomes one response header, as in `header=<base64>`.
+When the value contains no `:`, each line of the base64-decoded result becomes one response header.
 
 The same header name may appear several times, and all of them stay in
 the answer.

@@ -1,7 +1,5 @@
 # <span class="concord-new-title">URL, header and body rewrite and Map Local</span> <span class="concord-new-badge">✦ New in Concord</span> {#rewrite}
 
-The four sections on this page are each one kind of rewrite line, with the syntax of [Rewrite lines](../../rewrite.md).
-
 Each section's lines follow the configuration's own lines in the corresponding list, in module order and then line order.
 
 Omitting a section leaves the corresponding configuration list unchanged.
@@ -14,10 +12,6 @@ Omitting a section leaves the corresponding configuration list unchanged.
 ^https://api\.example\.com/v1/ https://api.example.com/v2/ 307
 ^https://api\.example\.com/v1/ https://api.example.com/v2/
 ```
-
-Each line has the syntax of `url-rewrite` in [Rewrite lines](../../rewrite.md#url-rewrite).
-
-A line is made of a URL regular expression, a replacement URL, and an action.
 
 ### <span class="concord-new-title">Action omitted</span>
 
@@ -58,10 +52,6 @@ http-response ^https://api\.example\.com/ header-del X-Powered-By
 ^https://api\.example\.com/ header-add X-Client concord
 ```
 
-Each line has the syntax of `header-rewrite` in [Rewrite lines](../../rewrite.md#header-rewrite).
-
-A line is made of a direction prefix, a URL regular expression, and a header action.
-
 ### <span class="concord-new-title">Direction prefix omitted</span>
 
 ```text
@@ -91,7 +81,7 @@ http-response-jq ^https://api\.example\.com/ .data |= map(select(.ad != true))
 http-request ^https://api\.example\.com/login "password":"[^"]*" "password":""
 ```
 
-Each line has the syntax of `body-rewrite` in [Rewrite lines](../../rewrite.md#body-rewrite), with the direction prefix required.
+The direction prefix is required.
 
 ### <span class="concord-new-title">Regular-expression form</span>
 
@@ -100,16 +90,12 @@ Each line has the syntax of `body-rewrite` in [Rewrite lines](../../rewrite.md#b
 http-request ^https://api\.example\.com/login "password":"[^"]*" "password":""
 ```
 
-In the regular-expression form, body expressions and replacements come in pairs.
-
 ### <span class="concord-new-title">jq form</span>
 
 ```text
 [Body Rewrite]
 http-response-jq ^https://api\.example\.com/ .data |= map(select(.ad != true))
 ```
-
-In the jq form, the direction prefix carries a `-jq` suffix followed by a jq expression.
 
 ### <span class="concord-new-title">Position and execution</span>
 
@@ -125,10 +111,6 @@ All matching lines run in order, later lines seeing the body earlier lines chang
 ^https://cdn\.example\.com/app\.js data=app.js
 ^https://cdn\.example\.com/lib\.js data=https://cdn.test/lib.js
 ```
-
-Each line has the syntax of `map-local` in [Rewrite lines](../../rewrite.md#map-local).
-
-A line is made of a URL regular expression and parameters:
 
 - `data-type`
 - `data`

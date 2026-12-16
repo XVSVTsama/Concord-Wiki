@@ -7,8 +7,6 @@ description: "Concord MITM 模块：Surge、Loon、Quantumult X、Stash 四种�
 `mitm.modules` 列出模块。Concord 读取 Surge、Loon、
 Quantumult X 与 Stash 四种格式的模块。
 
-`path` 示例：
-
 ```{.yaml linenums="1"}
 mitm:
   enable: true
@@ -16,8 +14,6 @@ mitm:
     - name: example
       path: example.sgmodule
 ```
-
-`text` 示例：
 
 ```{.yaml linenums="1"}
 mitm:
@@ -91,7 +87,7 @@ modules:
 
 ## <span class="concord-new-field">text</span> {#text}
 
-模块全文，字符串，无默认值，直接写在配置里，例子见页首。
+模块全文，字符串，无默认值，直接写在配置里。
 
 ```yaml
 modules:
@@ -209,8 +205,6 @@ mitm:
 
 ## <span class="concord-new-field">格式识别</span> {#recognition}
 
-格式按内容识别：
-
 ### <span class="concord-new-field">Stash</span> {#recognition-stash}
 
 ```text
@@ -271,8 +265,6 @@ Surge 的段在 Loon 插件里同样生效。`[MITM]` 在 Quantumult X 片段里
 
 ## <span class="concord-new-field">注释与 `#!` 键</span> {#meta}
 
-段式文本中，空行不产生条目。
-
 ### <span class="concord-new-field">注释行</span> {#meta-comments}
 
 ```text
@@ -282,15 +274,11 @@ Surge 的段在 Loon 插件里同样生效。`[MITM]` 在 Quantumult X 片段里
 // …
 ```
 
-以 `#`、`;`、`//` 开头的行是注释。
-
 ### <span class="concord-new-field">#! 声明行</span> {#meta-declarations}
 
 ```text
 #!name=example
 ```
-
-以 `#!` 开头的行是声明，见下与各格式页。
 
 ### <span class="concord-new-field">#!name=example</span> {#meta-name}
 
@@ -370,8 +358,6 @@ Loon 的分类，`#!category` 未给时作分类
 
 ## <span class="concord-new-field">需求表达式</span> {#requirement}
 
-`#!requirement` 是需求表达式。
-
 ```text
 #!requirement=SYSTEM == 'iOS' && CORE_VERSION >= 20
 ```
@@ -384,11 +370,7 @@ Loon 的分类，`#!category` 未给时作分类
 
 条件不成立时，整个模块被跳过。
 
-表达式语法：
-
 ### <span class="concord-new-field">&&</span> {#requirement-op-0}
-
-逻辑运算符。
 
 ```text
 SYSTEM == 'iOS' && CORE_VERSION >= 20
@@ -396,15 +378,11 @@ SYSTEM == 'iOS' && CORE_VERSION >= 20
 
 ### <span class="concord-new-field">AND</span> {#requirement-op-1}
 
-逻辑运算符。
-
 ```text
 SYSTEM == 'iOS' AND CORE_VERSION >= 20
 ```
 
 ### <span class="concord-new-field">||</span> {#requirement-op-2}
-
-逻辑运算符。
 
 ```text
 SYSTEM == 'iOS' || SYSTEM == 'macOS'
@@ -412,15 +390,11 @@ SYSTEM == 'iOS' || SYSTEM == 'macOS'
 
 ### <span class="concord-new-field">OR</span> {#requirement-op-3}
 
-逻辑运算符。
-
 ```text
 SYSTEM == 'iOS' OR SYSTEM == 'macOS'
 ```
 
 ### <span class="concord-new-field">!</span> {#requirement-op-4}
-
-逻辑运算符。
 
 ```text
 !(SYSTEM == 'iOS')
@@ -428,15 +402,11 @@ SYSTEM == 'iOS' OR SYSTEM == 'macOS'
 
 ### <span class="concord-new-field">NOT</span> {#requirement-op-5}
 
-逻辑运算符。
-
 ```text
 NOT (SYSTEM == 'iOS')
 ```
 
 ### <span class="concord-new-field">()</span> {#requirement-op-6}
-
-逻辑运算符。
 
 ```text
 (SYSTEM == 'iOS')
@@ -444,15 +414,11 @@ NOT (SYSTEM == 'iOS')
 
 ### <span class="concord-new-field">=</span> {#requirement-op-7}
 
-比较运算符。
-
 ```text
 SYSTEM = 'iOS'
 ```
 
 ### <span class="concord-new-field">==</span> {#requirement-op-8}
-
-比较运算符。
 
 ```text
 SYSTEM == 'iOS'
@@ -460,15 +426,11 @@ SYSTEM == 'iOS'
 
 ### <span class="concord-new-field">!=</span> {#requirement-op-9}
 
-比较运算符。
-
 ```text
 SYSTEM != 'iOS'
 ```
 
 ### <span class="concord-new-field">&lt;&gt;</span> {#requirement-op-10}
-
-比较运算符。
 
 ```text
 SYSTEM <> 'iOS'
@@ -476,15 +438,11 @@ SYSTEM <> 'iOS'
 
 ### <span class="concord-new-field">&gt;</span> {#requirement-op-11}
 
-比较运算符。
-
 ```text
 CORE_VERSION > 20
 ```
 
 ### <span class="concord-new-field">&lt;</span> {#requirement-op-12}
-
-比较运算符。
 
 ```text
 CORE_VERSION < 20
@@ -492,15 +450,11 @@ CORE_VERSION < 20
 
 ### <span class="concord-new-field">&gt;=</span> {#requirement-op-13}
 
-比较运算符。
-
 ```text
 CORE_VERSION >= 20
 ```
 
 ### <span class="concord-new-field">=&gt;</span> {#requirement-op-14}
-
-比较运算符。
 
 ```text
 CORE_VERSION => 20
@@ -508,15 +462,11 @@ CORE_VERSION => 20
 
 ### <span class="concord-new-field">&lt;=</span> {#requirement-op-15}
 
-比较运算符。
-
 ```text
 CORE_VERSION <= 20
 ```
 
 ### <span class="concord-new-field">=&lt;</span> {#requirement-op-16}
-
-比较运算符。
 
 ```text
 CORE_VERSION =< 20
@@ -524,15 +474,11 @@ CORE_VERSION =< 20
 
 ### <span class="concord-new-field">BEGINSWITH</span> {#requirement-op-17}
 
-字符串运算符。
-
 ```text
 LANGUAGE BEGINSWITH 'zh'
 ```
 
 ### <span class="concord-new-field">CONTAINS</span> {#requirement-op-18}
-
-字符串运算符。
 
 ```text
 LANGUAGE CONTAINS 'Hans'
@@ -540,15 +486,13 @@ LANGUAGE CONTAINS 'Hans'
 
 ### <span class="concord-new-field">ENDSWITH</span> {#requirement-op-19}
 
-字符串运算符。
-
 ```text
 LANGUAGE ENDSWITH 'Hans'
 ```
 
 ### <span class="concord-new-field">LIKE</span> {#requirement-op-20}
 
-字符串运算符。`*`、`?` 为通配。
+`*`、`?` 为通配。
 
 ```text
 LANGUAGE LIKE 'zh*'
@@ -556,13 +500,11 @@ LANGUAGE LIKE 'zh*'
 
 ### <span class="concord-new-field">MATCHES</span> {#requirement-op-21}
 
-字符串运算符。正则，整串匹配。
+正则，整串匹配。
 
 ```text
 LANGUAGE MATCHES 'zh.*'
 ```
-
-变量在比较中的取值如下。
 
 ### <span class="concord-new-field">SYSTEM</span> {#system}
 
@@ -624,15 +566,13 @@ DEVICE_NAME == 'example'
 
 #### <span class="concord-new-field">#!REQUIREMENT SYSTEM == 'iOS' hostname = %APPEND% *.example.com</span> {#line-requirement-0}
 
-行首形式；表达式含空格时以双引号括起
-
 ```text
 #!REQUIREMENT SYSTEM == 'iOS' hostname = %APPEND% *.example.com
 ```
 
 #### <span class="concord-new-field">hostname = %APPEND% *.example.com #!REQUIREMENT SYSTEM == 'iOS'</span> {#line-requirement-1}
 
-行尾形式，也可写 ` //!REQUIREMENT SYSTEM == 'iOS'`
+也可写 ` //!REQUIREMENT SYSTEM == 'iOS'`
 
 ```text
 hostname = %APPEND% *.example.com #!REQUIREMENT SYSTEM == 'iOS'
@@ -651,7 +591,6 @@ hostname = %APPEND% *.example.com #!TVOS-ONLY
 ## <span class="concord-new-field">合并顺序</span> {#merge-order}
 
 合并结果中，模块之间按 `modules` 的顺序。
-模块内容与配置自身内容的最终位置关系如下：
 
 - 模块规则排在配置自身规则之前；模块的规则集在合并结果中为规则提供者。
 - `hostname` 的 `%INSERT%` 行跟在配置 `hostname` 之后、

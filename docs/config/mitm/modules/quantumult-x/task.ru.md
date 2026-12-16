@@ -1,6 +1,6 @@
 # <span class="concord-new-title">Задачи</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#task}
 
-Задача запускает скрипт по расписанию, при изменении сети или вручную. Три формы строк:
+Задача запускает скрипт по расписанию, при изменении сети или вручную.
 
 ```text
 <выражение cron> <скрипт>[,параметры…]
@@ -37,15 +37,11 @@ event-interaction <скрипт>[,параметры…]
 <минута> <час> <день> <месяц> <день недели> <скрипт>
 ```
 
-Выражение cron из пяти полей стоит в начале строки, затем скрипт. Пять полей — минута, час, день, месяц, день недели.
-
 ### <span class="concord-new-title">Выражение из шести полей</span> {#cron-six}
 
 ```text
 <секунда> <минута> <час> <день> <месяц> <день недели> <скрипт>
 ```
-
-При шести полях первое поле — секунды. Далее идёт скрипт.
 
 ### <span class="concord-new-title">Символы полей</span> {#cron-chars}
 
@@ -115,7 +111,7 @@ event-network https://cdn.test/on-network.js, tag=Network
 
 ### <span class="concord-new-title">Начало строки</span> {#event-network-head}
 
-Буквальный `event-network` стоит в начале строки, без учёта регистра. Далее идёт скрипт.
+`event-network` без учёта регистра.
 
 ### <span class="concord-new-title">Если опущено</span> {#event-network-omitted}
 
@@ -141,7 +137,7 @@ event-interaction https://cdn.test/manual.js, tag=Manual
 
 ### <span class="concord-new-title">Начало строки</span> {#event-interaction-head}
 
-Буквальный `event-interaction` стоит в начале строки, без учёта регистра. Далее идёт скрипт.
+`event-interaction` без учёта регистра.
 
 ### <span class="concord-new-title">Если опущено</span> {#event-interaction-omitted}
 

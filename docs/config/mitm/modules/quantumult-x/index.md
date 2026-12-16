@@ -4,15 +4,11 @@ description: "Concord MITM Quantumult X 片段：段与裸行、MITM 键、过�
 
 # <span class="concord-new-title">Quantumult X 片段</span> <span class="concord-new-badge">✦ Concord 新增</span> {#quantumult-x}
 
-Quantumult X 片段包含四种行形。
-
 ### <span class="concord-new-title">MITM 键</span> {#form-mitm-key}
 
 ```text
 hostname = *.example.com
 ```
-
-要解密的主机。
 
 ### <span class="concord-new-title">重写</span> {#form-rewrite}
 
@@ -28,15 +24,11 @@ hostname = *.example.com
 host-suffix, ads.example.com, reject
 ```
 
-拒绝这个域名后缀。
-
 ### <span class="concord-new-title">任务</span> {#form-task}
 
 ```text
 0 9 * * * https://cdn.test/daily.js, tag=Daily
 ```
-
-每天 9 点运行一个脚本。
 
 ### <span class="concord-new-title">行形与段名</span> {#form-and-section}
 
@@ -45,7 +37,7 @@ host-suffix, ads.example.com, reject
 host-suffix, ads.example.com, reject
 ```
 
-行形的作用不随所在段名改变。上例的过滤规则行仍产生过滤作用。
+行形的作用不随所在段名改变。
 
 ## <span class="concord-new-title">段与裸行</span> {#sections}
 

@@ -4,9 +4,6 @@ description: "Строки перезаписи MITM в Concord: синтакс�
 
 # <span class="concord-new-title">Строки перезаписи</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#rewrite}
 
-Следующая строка в `mitm.url-rewrite` заменяет ответ рекламного интерфейса
-пустым объектом JSON:
-
 ```text
 ^https://ads\.example\.com/ reject-dict
 ```
@@ -23,8 +20,6 @@ description: "Строки перезаписи MITM в Concord: синтакс�
 - `map-local`
 - `request-body-mock`
 
-Пять видов перезаписи находятся в пяти списках под `mitm`, по одной строке.
-
 ### <span class="concord-new-field">Пустые строки и комментарии</span> {#blank-and-comment-lines}
 
 ```text
@@ -32,15 +27,11 @@ description: "Строки перезаписи MITM в Concord: синтакс�
 
 ```
 
-Список может содержать пустые строки и строки комментариев, начинающиеся с `#`.
-
 ### <span class="concord-new-field">Порядок выполнения</span> {#execution-order}
 
 **перезапись заголовков запроса → перезапись URL и Map Local → подмена тела запроса → перезапись тела запроса → скрипты запроса**
 
 **перезапись заголовков ответа → перезапись тела ответа → скрипты ответа**
-
-Запрос и ответ проходят этапы в порядках выше.
 
 ### <span class="concord-new-field">Первое совпадение</span> {#first-match}
 
@@ -63,25 +54,17 @@ description: "Строки перезаписи MITM в Concord: синтакс�
 ^https://api\.example\.com/v1/ https://api.example.com/v2/ 307
 ```
 
-Поля разделяются пробелами или табуляцией.
-
 ```text
 http-response ^https://api\.example\.com/ "a b" "c d"
 ```
-
-Фрагмент в двойных кавычках — одно поле, может содержать пробелы; сами кавычки убираются.
 
 ```text
 http-request ^https://api\.example\.com/\d+ header-add X-Id "a\"b"
 ```
 
-Внутри кавычек только `\"` раскрывается в `"`, остальные обратные косые черты остаются как написаны, а в регулярном выражении может прямо стоять `\d`.
-
 ```text
 ^https://api\.example\.com/config data-type=json data="{"k":1}"
 ```
-
-В записи `data="…"` значение в кавычках после `=` может содержать пробелы, а кавычки внутри значения сохраняются; JSON пишется как `data="{"k":1}"`.
 
 ```text
 ^https://ads\.example\.com/ reject-dict
@@ -94,9 +77,6 @@ http-request ^https://api\.example\.com/\d+ header-add X-Id "a\"b"
 ```
 
 Регулярные выражения по умолчанию чувствительны к регистру. `(?i)` означает нечувствительность к регистру.
-
-Замена URL, замена по регулярному выражению в заголовке, замена всего
-заголовка и замена по регулярному выражению в теле используют эти ссылки:
 
 ### <span class="concord-new-field">$1</span> {#ref-1}
 
@@ -172,8 +152,6 @@ http-request ^https://api\.example\.com/\d+ header-add X-Id "a\"b"
 
 ## <span class="concord-new-field">Условия по заголовкам</span> {#头部条件}
 
-Эти строки несут условия по заголовкам после шаблона URL и перед действием:
-
 - `header-rewrite`
 - `body-rewrite`
 - `map-local`
@@ -206,8 +184,6 @@ http-response ^https://api\.example\.com/ request-head "(?i)^X-App-Version: 2\."
 
 Оба условия могут появляться вместе, и строка выполняется, когда совпадают оба. Каждый вид появляется не более одного раза, имена условий нечувствительны к регистру.
 
-Пример добавляет `X-Seen: yes` к ответу, когда запрос несёт `X-App-Version: 2.x`, а статус ответа — 200.
-
 ### <span class="concord-new-field">Текст заголовков</span> {#head-text}
 
 ```text
@@ -217,7 +193,7 @@ Content-Type: application/json
 
 ```
 
-Условия по заголовкам проверяются по тексту формы выше. Первая строка — строка запроса или строка статуса, каждая следующая строка — один `Name: value`, строки оканчиваются CRLF, а пустая строка завершает текст.
+Строки оканчиваются CRLF, а пустая строка завершает текст.
 
 #### <span class="concord-new-field">Строка запроса</span> {#head-text-request-line}
 
@@ -234,15 +210,13 @@ Host: api.example.com
 HTTP/1.1 404 Not Found
 ```
 
-Первая строка текста заголовков ответа — строка статуса.
-
 #### <span class="concord-new-field">Форма имён заголовков</span> {#head-text-header-names}
 
 ```text
 Content-Type: application/json
 ```
 
-Имена заголовков в этом тексте имеют форму с заглавной буквы, например `Content-Type`.
+Имена заголовков имеют форму с заглавной буквы.
 
 ### <span class="concord-new-field">Момент проверки</span> {#head-condition-timing}
 
@@ -255,9 +229,6 @@ Content-Type: application/json
 ^https://api\.example\.com/v1/ https://api.example.com/v2/ 307
 ^https://ads\.example\.com/ reject-img
 ```
-
-Первая строка переписывает URL и продолжает отправку; вторая возвращает
-перенаправление 307; третья сразу возвращает GIF 1×1, не обращаясь наверх.
 
 Выполняется только первая совпавшая строка. Имена действий признаются
 только в нижнем регистре.
@@ -272,13 +243,9 @@ Content-Type: application/json
 ^https://api\.example\.com/v1/ https://api.example.com/v2/ 307
 ```
 
-То же, действие пишется после URL замены
-
 ```text
 ^https://ads\.example\.com/ reject-dict
 ```
-
-Действие отклонения, без URL замены
 
 ```text
 ^https://tracker\.example\.com/ _ reject
@@ -290,8 +257,6 @@ Content-Type: application/json
 ```text
 ^https://api\.example\.com/config url reject-dict
 ```
-
-Действие пишется после `url`
 
 ```text
 ^https://api\.example\.com/ "(?i)^User-Agent: .*OldApp" url-and-header reject-200
@@ -313,7 +278,7 @@ URL замены заменяет только совпавшую часть, н
 - `302`
 - `307`
 
-Действия выше несут URL замены. URL замены обязателен и не равен `_`.
+URL замены обязателен и не равен `_`.
 
 ### <span class="concord-new-field">Действия отклонения</span> {#url-rewrite-reject-actions}
 
@@ -411,8 +376,6 @@ URL замены заменяет только совпавшую часть, н
 
 ## <span class="concord-new-field">header-rewrite</span> {#header-rewrite}
 
-Две строки ниже добавляют `X-Client: concord` к запросу и удаляют `X-Powered-By` из ответа:
-
 ```text
 ^https://api\.example\.com/ header-add X-Client concord
 http-response ^https://api\.example\.com/ header-del X-Powered-By
@@ -506,8 +469,6 @@ http-request ^https://api\.example\.com/legacy header-text-replace "^GET " "POST
 
 ## <span class="concord-new-field">body-rewrite</span> {#body-rewrite}
 
-Строка ниже устанавливает `vip` в `true` и `level` в `9` в JSON ответа:
-
 ```text
 http-response-jq ^https://api\.example\.com/user .vip = true | .level = 9
 ```
@@ -553,7 +514,9 @@ http-response ^https://api\.example\.com/ "vip":false "vip":true "level":0 "leve
 
 #### <span class="concord-new-field">Шаблоны и замены с пробелами</span> {#body-regex-quoting}
 
-Шаблоны или замены, содержащие пробелы, заключаются в двойные кавычки.
+```text
+http-response ^https://api\.example\.com/ "vip": false "vip": true
+```
 
 ### <span class="concord-new-field">Форма jq</span> {#jq-形式}
 
@@ -584,8 +547,6 @@ http-response-jq ^https://api\.example\.com/ empty
 
 ## <span class="concord-new-field">map-local</span> {#map-local}
 
-Следующая строка возвращает интерфейсу конфигурации фиксированный JSON:
-
 ```text
 ^https://api\.example\.com/config data-type=json data="{"maintenance":false}" status-code=200
 ```
@@ -602,7 +563,7 @@ http-response-jq ^https://api\.example\.com/ empty
 ^https://api\.example\.com/config data-type=json data="{"maintenance":false}" status-code=200
 ```
 
-Параметр имеет форму вида `data-type=json`. Параметры могут идти в любом порядке, имена параметров нечувствительны к регистру.
+Параметры могут идти в любом порядке, имена параметров нечувствительны к регистру.
 
 ### <span class="concord-new-field">Один параметр несколько раз</span> {#map-local-duplicate-parameter}
 
@@ -697,19 +658,17 @@ http-response-jq ^https://api\.example\.com/ empty
 ^https://api\.example\.com/notice data-type=text data="hello world" header="X-Source: local|Cache-Control: no-store"
 ```
 
-У `header` две формы записи:
-
 ```text
 ^https://api\.example\.com/notice data-type=text data="hello world" header="Name: value|Name2: value2"
 ```
 
-когда значение содержит `:`, каждая часть, разделённая `|`, становится одним заголовком ответа, например `header="Name: value|Name2: value2"`;
+Когда значение содержит `:`, каждая часть, разделённая `|`, становится одним заголовком ответа.
 
 ```text
 ^https://api\.example\.com/notice data-type=text data=hello header=<base64>
 ```
 
-когда значение не содержит `:`, каждая строка результата декодирования base64 становится одним заголовком ответа, например `header=<base64>`.
+Когда значение не содержит `:`, каждая строка результата декодирования base64 становится одним заголовком ответа.
 
 Одно имя заголовка может появляться несколько раз, и все они сохраняются
 в ответе.

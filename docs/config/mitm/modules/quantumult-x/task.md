@@ -1,6 +1,6 @@
 # <span class="concord-new-title">任务</span> <span class="concord-new-badge">✦ Concord 新增</span> {#task}
 
-任务让脚本定时运行，或在网络变化时、手动触发时运行。三种行形：
+任务让脚本定时运行，或在网络变化时、手动触发时运行。
 
 ```text
 <cron 表达式> <脚本>[,参数…]
@@ -37,15 +37,11 @@ event-interaction <脚本>[,参数…]
 <分> <时> <日> <月> <周> <脚本>
 ```
 
-行首是五段的 cron 表达式，其后是脚本。五段依次为分、时、日、月、周。
-
 ### <span class="concord-new-title">六段表达式</span> {#cron-six}
 
 ```text
 <秒> <分> <时> <日> <月> <周> <脚本>
 ```
-
-六段时首段为秒。其后是脚本。
 
 ### <span class="concord-new-title">段的字符</span> {#cron-chars}
 
@@ -115,7 +111,7 @@ event-network https://cdn.test/on-network.js, tag=Network
 
 ### <span class="concord-new-title">行首</span> {#event-network-head}
 
-行首是字面 `event-network`，不分大小写。其后是脚本。
+`event-network` 不分大小写。
 
 ### <span class="concord-new-title">省略时</span> {#event-network-omitted}
 
@@ -141,7 +137,7 @@ event-interaction https://cdn.test/manual.js, tag=Manual
 
 ### <span class="concord-new-title">行首</span> {#event-interaction-head}
 
-行首是字面 `event-interaction`，不分大小写。其后是脚本。
+`event-interaction` 不分大小写。
 
 ### <span class="concord-new-title">省略时</span> {#event-interaction-omitted}
 

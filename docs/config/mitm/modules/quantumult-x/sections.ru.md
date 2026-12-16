@@ -6,7 +6,7 @@
 [rewrite_local]
 ```
 
-Заголовок раздела — отдельная строка `[имя]`. Имена разделов не зависят от регистра, пробелы вокруг имени не учитываются.
+Имена разделов не зависят от регистра, пробелы вокруг имени не учитываются.
 
 ### <span class="concord-new-title">Пустые строки и строки комментариев</span> {#empty-and-comment}
 
@@ -20,8 +20,6 @@ host-suffix, ads.example.com, reject
 ^https://ads\.example\.com/ url reject-dict
 0 9 * * * https://cdn.test/daily.js, tag=Daily
 ```
-
-Четыре формы — ключи MITM, правила фильтрации, перезаписи и задачи.
 
 ### <span class="concord-new-title">Форма определяет список</span> {#form-decides-list}
 
@@ -94,8 +92,6 @@ host-suffix, ads.example.com, reject
 Строки перезаписей могут также стоять голыми строками или в любом из двух других разделов `_local`. Действие то же.
 
 ### <span class="concord-new-title">Имя не ограничивает формы</span> {#rewrite-local-name}
-
-`rewrite` в имени раздела не ограничивает формы.
 
 ### <span class="concord-new-title">Строки правил фильтрации</span> {#rewrite-local-filter}
 
@@ -186,7 +182,7 @@ h2 = true
 
 ### <span class="concord-new-title">Форма строки</span> {#mitm-form}
 
-Каждая строка раздела — ключ MITM в форме `ключ = значение`. Имена ключей не зависят от регистра.
+Имена ключей не зависят от регистра.
 
 ### <span class="concord-new-title">Если опущено</span> {#mitm-omitted}
 

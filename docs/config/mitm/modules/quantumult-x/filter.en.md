@@ -1,6 +1,6 @@
 # <span class="concord-new-title">Filter rules</span> <span class="concord-new-badge">✦ New in Concord</span> {#filter}
 
-A filter rule decides which policy a connection takes, by domain, IP, and similar conditions. One per line:
+A filter rule decides which policy a connection takes, by domain, IP, and similar conditions.
 
 ```text
 host-suffix, ads.example.com, reject
@@ -39,8 +39,6 @@ ip-cidr, 203.0.113.0/24, proxy, no-resolve
 host-suffix, example.com, proxy, extended-matching
 ```
 
-Options sit after the policy. See the `no-resolve` and `extended-matching` sections below.
-
 ## <span class="concord-new-title">`host`</span> {#host}
 
 ```text
@@ -48,8 +46,6 @@ host, www.example.com, proxy
 ```
 
 ### <span class="concord-new-title">Payload</span> {#host-payload}
-
-The payload is one domain.
 
 ### <span class="concord-new-title">When omitted</span> {#host-omitted}
 
@@ -75,8 +71,6 @@ host-suffix, example.com, reject
 
 ### <span class="concord-new-title">Payload</span> {#host-suffix-payload}
 
-The payload is one domain suffix.
-
 ### <span class="concord-new-title">When omitted</span> {#host-suffix-omitted}
 
 The type part has no default. The policy part is required, with no default policy.
@@ -96,8 +90,6 @@ badexample.com
 The example matches `example.com` and `ads.example.com`. It does not match `badexample.com`.
 
 ### <span class="concord-new-title">`extended-matching`</span> {#host-suffix-extended-matching}
-
-The options may carry `extended-matching`. It is judged against the same names as in the `host` section.
 
 ## <span class="concord-new-title">`host-keyword`</span> {#host-keyword}
 
@@ -119,8 +111,6 @@ Matches as Surge's `DOMAIN-KEYWORD`. The target domain contains the payload text
 
 ### <span class="concord-new-title">`extended-matching`</span> {#host-keyword-extended-matching}
 
-The options may carry `extended-matching`. It is judged against the same names as in the `host` section.
-
 ## <span class="concord-new-title">`host-wildcard`</span> {#host-wildcard}
 
 ```text
@@ -128,8 +118,6 @@ host-wildcard, *.example.com, proxy
 ```
 
 ### <span class="concord-new-title">Payload</span> {#host-wildcard-payload}
-
-The payload is a domain with wildcards.
 
 ### <span class="concord-new-title">`*` and `?`</span> {#host-wildcard-chars}
 
@@ -144,8 +132,6 @@ The type part has no default. The policy part is required, with no default polic
 Matches as Surge's `DOMAIN-WILDCARD`. `*` can match across `.`.
 
 ### <span class="concord-new-title">`extended-matching`</span> {#host-wildcard-extended-matching}
-
-The options may carry `extended-matching`. It is judged against the same names as in the `host` section.
 
 ## <span class="concord-new-title">`ip-cidr`</span> {#ip-cidr}
 
@@ -168,8 +154,6 @@ Matches the target IP as Surge's `IP-CIDR`.
 
 ### <span class="concord-new-title">`no-resolve` option</span> {#ip-cidr-no-resolve}
 
-The `no-resolve` option may follow the policy. See its section below.
-
 ## <span class="concord-new-title">`ip6-cidr`</span> {#ip6-cidr}
 
 ```text
@@ -191,8 +175,6 @@ Matches the target IPv6 address as Surge's `IP-CIDR6`.
 
 ### <span class="concord-new-title">`no-resolve` option</span> {#ip6-cidr-no-resolve}
 
-The `no-resolve` option may follow the policy. See its section below.
-
 ## <span class="concord-new-title">`geoip`</span> {#geoip}
 
 ```text
@@ -212,8 +194,6 @@ Without `no-resolve`, a domain target is first resolved to an IP. It is then jud
 Matches as Surge's `GEOIP`. The target IP's country equals the payload.
 
 ### <span class="concord-new-title">`no-resolve` option</span> {#geoip-no-resolve}
-
-The `no-resolve` option may follow the policy. See its section below.
 
 ## <span class="concord-new-title">`ip-asn`</span> {#ip-asn}
 
@@ -238,8 +218,6 @@ Matches the target IP's ASN as Surge's `IP-ASN`. It is based on `ASN.mmdb`.
 While that file is not yet loaded, the line does not match.
 
 ### <span class="concord-new-title">`no-resolve` option</span> {#ip-asn-no-resolve}
-
-The `no-resolve` option may follow the policy. See its section below.
 
 ## <span class="concord-new-title">`user-agent`</span> {#user-agent}
 
@@ -275,8 +253,6 @@ ip-cidr, 203.0.113.0/24, proxy, no-resolve
 
 ### <span class="concord-new-title">Position</span> {#no-resolve-position}
 
-The value is the literal `no-resolve` among the options. It sits after the policy part.
-
 ### <span class="concord-new-title">When omitted</span> {#no-resolve-omitted}
 
 When omitted, four types trigger DNS resolution for a domain target and judge by the resolved IP:
@@ -305,8 +281,6 @@ host-suffix, example.com, proxy, extended-matching
 ```
 
 ### <span class="concord-new-title">Position</span> {#extended-matching-position}
-
-The value is the literal `extended-matching` among the options. It sits after the policy part.
 
 ### <span class="concord-new-title">When omitted</span> {#extended-matching-omitted}
 

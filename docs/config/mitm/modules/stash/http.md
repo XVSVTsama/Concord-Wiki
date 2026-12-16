@@ -1,7 +1,5 @@
 # <span class="concord-new-title">HTTP 引擎</span> <span class="concord-new-badge">✦ Concord 新增</span> {#http}
 
-`http` 下各键的值是列表，每项一条。
-
 ## <span class="concord-new-field">mitm</span> {#http-mitm}
 
 每项写一个要解密的主机。不写端口时按 443：
@@ -23,8 +21,6 @@ http:
   mitm:
     - "*.example.com"
 ```
-
-不带端口按 443。
 
 ### <span class="concord-new-title">`*.example.com:*`</span> {#mitm-host-all-ports}
 
@@ -109,8 +105,6 @@ http:
     - "*.example.com"
 ```
 
-`mitm` 决定哪些 HTTPS 解密。
-
 ### <span class="concord-new-title">`force-http-engine` 的分工</span> {#force-division}
 
 ```yaml
@@ -144,7 +138,7 @@ http:
     - ^http://example\.com/ https://example.com/ 302
 ```
 
-每项写成此形态。三段都以空格分隔、本身不含空格。
+三段都以空格分隔、本身不含空格。
 
 ### <span class="concord-new-title">正则匹配</span> {#url-rewrite-matching}
 
@@ -301,7 +295,7 @@ http:
     - ^https://api\.example\.com/ request-add X-Client stash
 ```
 
-每项写成此形态。阶段写 `request` 或 `response`，决定改请求头还是响应头。
+阶段写 `request` 或 `response`，决定改请求头还是响应头。
 
 ### <span class="concord-new-title">执行顺序</span> {#header-rewrite-order}
 
@@ -384,7 +378,7 @@ http:
     - ^https://api\.example\.com/ response-jq del(.ads)
 ```
 
-每项写成此形态。阶段写 `request` 或 `response`。
+阶段写 `request` 或 `response`。
 
 ### <span class="concord-new-title">执行顺序</span> {#body-rewrite-order}
 
@@ -513,8 +507,6 @@ http:
         Content-Type: application/json
 ```
 
-它与同项的 `text` / `base64`、`status-code`、`headers` 一起构成一条静态应答。
-
 ### <span class="concord-new-field">text</span> {#mock-text}
 
 类型：字符串。省略时：正文为空（同项给了 `base64` 时以 `base64` 为准）。
@@ -561,9 +553,6 @@ http:
       status-code: 201
 ```
 
-`status-code` 是应答的状态码，与正文来源
-（`text` / `base64`）相互独立。
-
 ### <span class="concord-new-field">headers</span> {#mock-headers}
 
 类型：映射，头名到值或值列表。省略时：只有缺省 `Content-Type`。
@@ -575,8 +564,6 @@ http:
           - a
           - b
 ```
-
-`headers` 给出应答头部。
 
 #### <span class="concord-new-title">值写列表</span> {#mock-headers-list}
 
@@ -723,7 +710,7 @@ http:
       max-size: 1048576
 ```
 
-它与 `binary-mode`、`max-size` 同属正文读取一侧。后两者只在读正文时起作用。
+后两者只在读正文时起作用。
 
 ### <span class="concord-new-field">binary-mode</span> {#script-binary-mode}
 
@@ -741,8 +728,6 @@ http:
       require-body: true
       binary-mode: true
 ```
-
-与 `require-body: true` 同用时，脚本读到的正文取此形式。
 
 ### <span class="concord-new-field">max-size</span> {#script-max-size}
 

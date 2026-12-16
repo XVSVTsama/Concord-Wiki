@@ -4,10 +4,6 @@ description: "Concord MITM Surge 模块（.sgmodule）：段、键与规则语�
 
 # <span class="concord-new-title">Surge 模块</span> <span class="concord-new-badge">✦ Concord 新增</span> {#surge}
 
-Surge 模块是分段文本文件，内容包括规则、重写与脚本。
-
-`#!` 行声明名称、参数等信息。`[段名]` 之下为逐行内容。
-
 ```text
 #!name=Example
 #!arguments=host:api.example.com,on:true
@@ -100,8 +96,6 @@ clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=tru
 
 ## <span class="concord-new-title">参数声明</span> {#arguments}
 
-`#!arguments` 声明参数，各行以 `{{{名}}}` 引用参数。
-
 见[参数声明](arguments.md#arguments)。
 
 ## <span class="concord-new-title">通用设置</span> {#general}
@@ -133,7 +127,7 @@ api.example.com = script:resolve
 
 ## <span class="concord-new-title">规则、规则集与 IP 重写</span> {#rule}
 
-`[Rule]` 为类型、载荷、策略与选项组成的规则行，见[规则](rule.md#rule)。
+见[规则](rule.md#rule)。
 
 `[Ruleset <名称>]` 为无策略规则组成的内联集，见[规则集](rule.md#ruleset)。
 
@@ -162,8 +156,6 @@ api.example.com = script:resolve
 - `skip-server-cert-verify`
 - `client-source-address`
 
-`[MITM]` 包含以上各键。
-
 见[HTTPS 解密](mitm.md#mitm)。
 
 ## <span class="concord-new-title">脚本</span> {#script}
@@ -175,7 +167,5 @@ api.example.com = script:resolve
 - `generic`
 - `rule`
 - `dns`
-
-`[Script]` 包含以上各类型的脚本行。
 
 见[脚本](script.md#script)。

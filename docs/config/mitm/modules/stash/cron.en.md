@@ -39,8 +39,6 @@ script-providers:
     url: https://cdn.test/daily.js
 ```
 
-`name` matches the same-named `script-providers` entry.
-
 ### <span class="concord-new-title">`timeout`, `argument`</span> {#cron-script-shared-fields}
 
 ```yaml
@@ -271,8 +269,6 @@ Type: string. Omitted: the same entry's `path`, else its `payload`.
     url: https://cdn.test/clean.js
 ```
 
-`url` is the remote address of the script code, under a script name in `script-providers`.
-
 ### <span class="concord-new-field">path</span> {#path}
 
 Type: string. Omitted: the same entry's `payload` (`url`, when given, takes precedence).
@@ -281,8 +277,6 @@ Type: string. Omitted: the same entry's `payload` (`url`, when given, takes prec
   clean:
     path: clean.js
 ```
-
-`path` is the path of the script code, beside `url` and `payload` under the same script name. The precedence among the three is as above.
 
 ### <span class="concord-new-field">payload</span> {#payload}
 
@@ -294,7 +288,7 @@ Type: string. Omitted: the code is the same entry's `url` or `path`.
       $done();
 ```
 
-`payload` is the script's full text, written in the override itself, commonly as a YAML block scalar (`|`) to keep line breaks.
+`payload` is the full script text.
 
 #### <span class="concord-new-title">Precedence</span> {#cron-payload-precedence}
 
@@ -303,5 +297,3 @@ Type: string. Omitted: the code is the same entry's `url` or `path`.
     payload: |
       $done();
 ```
-
-It is the lowest of the three in precedence. It takes effect only when neither `url` nor `path` is given.

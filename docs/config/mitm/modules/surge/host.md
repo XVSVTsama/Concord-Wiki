@@ -1,7 +1,5 @@
 # <span class="concord-new-title">本地 DNS 映射</span> <span class="concord-new-badge">✦ Concord 新增</span> {#host}
 
-每行形式为 `域名 = 目标`，域名可带 `*` 通配。
-
 省略本段时，配置的 `hosts` 与 `dns.nameserver-policy` 保持不变。
 
 ```text
@@ -34,7 +32,7 @@ api.example.com = 1.2.3.4
 api.example.com = 1.2.3.4, 5.6.7.8
 ```
 
-目标为一个或多个 IP，逗号分隔。
+目标为一个或多个 IP。
 
 按书写顺序成为配置 `hosts` 中该域名的条目值。
 
@@ -44,8 +42,6 @@ api.example.com = 1.2.3.4, 5.6.7.8
 [Host]
 *.cdn.example.com = 1.2.3.4
 ```
-
-域名可带 `*` 通配，如 `*.cdn.example.com`。
 
 ### <span class="concord-new-title">同域名后行</span>
 
@@ -58,7 +54,7 @@ api.example.com = 1.2.3.4, 5.6.7.8
 api.example.com = alias.example.com, 1.2.3.4
 ```
 
-目标为别名域名，可与 IP 在同一行混合，逗号分隔。
+目标为别名域名，可与 IP 在同一行混合。
 
 混合时按书写顺序成为配置 `hosts` 中该域名的条目值。
 
@@ -76,7 +72,7 @@ api.example.com = alias.example.com, 1.2.3.4
 api.example.com = server:223.5.5.5
 ```
 
-目标以 `server:` 开头，其后为单个 DNS 服务器。
+目标为单个 DNS 服务器。
 
 写法同 [`[General]`](general.md#dns-server) 的服务器项，含 IP、`system` 与各方案 URL。
 
@@ -99,7 +95,7 @@ api.example.com = script:resolve
 resolve = type=dns,script-path=https://cdn.test/resolve.js
 ```
 
-目标以 `script:` 开头，其后为 [`dns` 脚本](script.md#dns) 的名称。
+目标为 [`dns` 脚本](script.md#dns) 的名称。
 
 ### <span class="concord-new-title">落点</span>
 

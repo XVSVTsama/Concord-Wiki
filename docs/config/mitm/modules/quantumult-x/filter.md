@@ -1,6 +1,6 @@
 # <span class="concord-new-title">过滤规则</span> <span class="concord-new-badge">✦ Concord 新增</span> {#filter}
 
-过滤规则按域名、IP 等条件决定连接走哪条策略。一行一条：
+过滤规则按域名、IP 等条件决定连接走哪条策略。
 
 ```text
 host-suffix, ads.example.com, reject
@@ -39,8 +39,6 @@ ip-cidr, 203.0.113.0/24, proxy, no-resolve
 host-suffix, example.com, proxy, extended-matching
 ```
 
-选项段位于策略之后。见下文 `no-resolve` 与 `extended-matching` 两节。
-
 ## <span class="concord-new-title">`host`</span> {#host}
 
 ```text
@@ -48,8 +46,6 @@ host, www.example.com, proxy
 ```
 
 ### <span class="concord-new-title">载荷</span> {#host-payload}
-
-载荷是一个域名。
 
 ### <span class="concord-new-title">省略时</span> {#host-omitted}
 
@@ -75,8 +71,6 @@ host-suffix, example.com, reject
 
 ### <span class="concord-new-title">载荷</span> {#host-suffix-payload}
 
-载荷是一个域名后缀。
-
 ### <span class="concord-new-title">省略时</span> {#host-suffix-omitted}
 
 类型段无默认。策略段必填，无默认策略。
@@ -96,8 +90,6 @@ badexample.com
 上例命中 `example.com` 与 `ads.example.com`。不命中 `badexample.com`。
 
 ### <span class="concord-new-title">`extended-matching`</span> {#host-suffix-extended-matching}
-
-选项段可带 `extended-matching`。判定对象同 `host` 一节所述。
 
 ## <span class="concord-new-title">`host-keyword`</span> {#host-keyword}
 
@@ -119,8 +111,6 @@ host-keyword, ads, reject
 
 ### <span class="concord-new-title">`extended-matching`</span> {#host-keyword-extended-matching}
 
-选项段可带 `extended-matching`。判定对象同 `host` 一节所述。
-
 ## <span class="concord-new-title">`host-wildcard`</span> {#host-wildcard}
 
 ```text
@@ -128,8 +118,6 @@ host-wildcard, *.example.com, proxy
 ```
 
 ### <span class="concord-new-title">载荷</span> {#host-wildcard-payload}
-
-载荷是带通配符的域名。
 
 ### <span class="concord-new-title">`*` 与 `?`</span> {#host-wildcard-chars}
 
@@ -144,8 +132,6 @@ host-wildcard, *.example.com, proxy
 按 Surge 的 `DOMAIN-WILDCARD` 匹配。`*` 可以跨 `.` 匹配。
 
 ### <span class="concord-new-title">`extended-matching`</span> {#host-wildcard-extended-matching}
-
-选项段可带 `extended-matching`。判定对象同 `host` 一节所述。
 
 ## <span class="concord-new-title">`ip-cidr`</span> {#ip-cidr}
 
@@ -168,8 +154,6 @@ ip-cidr, 203.0.113.10, direct
 
 ### <span class="concord-new-title">`no-resolve` 选项</span> {#ip-cidr-no-resolve}
 
-策略之后可带 `no-resolve` 选项。见下文该节。
-
 ## <span class="concord-new-title">`ip6-cidr`</span> {#ip6-cidr}
 
 ```text
@@ -191,8 +175,6 @@ ip6-cidr, 2001:db8::1, direct
 
 ### <span class="concord-new-title">`no-resolve` 选项</span> {#ip6-cidr-no-resolve}
 
-策略之后可带 `no-resolve` 选项。见下文该节。
-
 ## <span class="concord-new-title">`geoip`</span> {#geoip}
 
 ```text
@@ -212,8 +194,6 @@ geoip, CN, direct
 按 Surge 的 `GEOIP` 匹配。目标 IP 所属国家与载荷相同时命中。
 
 ### <span class="concord-new-title">`no-resolve` 选项</span> {#geoip-no-resolve}
-
-策略之后可带 `no-resolve` 选项。见下文该节。
 
 ## <span class="concord-new-title">`ip-asn`</span> {#ip-asn}
 
@@ -238,8 +218,6 @@ ip-asn, 13335, proxy
 该文件尚未加载时，本行不命中。
 
 ### <span class="concord-new-title">`no-resolve` 选项</span> {#ip-asn-no-resolve}
-
-策略之后可带 `no-resolve` 选项。见下文该节。
 
 ## <span class="concord-new-title">`user-agent`</span> {#user-agent}
 
@@ -275,8 +253,6 @@ ip-cidr, 203.0.113.0/24, proxy, no-resolve
 
 ### <span class="concord-new-title">位置</span> {#no-resolve-position}
 
-取值是选项段中的字面 `no-resolve`。位于策略段之后。
-
 ### <span class="concord-new-title">省略时</span> {#no-resolve-omitted}
 
 省略时，四类行对域名目标触发 DNS 解析，以解析出的 IP 判定：
@@ -305,8 +281,6 @@ host-suffix, example.com, proxy, extended-matching
 ```
 
 ### <span class="concord-new-title">位置</span> {#extended-matching-position}
-
-取值是选项段中的字面 `extended-matching`。位于策略段之后。
 
 ### <span class="concord-new-title">省略时</span> {#extended-matching-omitted}
 

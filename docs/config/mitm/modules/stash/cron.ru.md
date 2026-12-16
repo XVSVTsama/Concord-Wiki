@@ -39,8 +39,6 @@ script-providers:
     url: https://cdn.test/daily.js
 ```
 
-`name` совпадает с одноимённой записью `script-providers`.
-
 ### <span class="concord-new-title">`timeout`, `argument`</span> {#cron-script-shared-fields}
 
 ```yaml
@@ -271,8 +269,6 @@ cron:
     url: https://cdn.test/clean.js
 ```
 
-`url` — удалённый адрес кода скрипта, под именем скрипта в `script-providers`.
-
 ### <span class="concord-new-field">path</span> {#path}
 
 Тип: строка. Опущен: `payload` той же записи (`url`, когда дан, имеет приоритет).
@@ -281,8 +277,6 @@ cron:
   clean:
     path: clean.js
 ```
-
-`path` — путь кода скрипта, рядом с `url` и `payload` под тем же именем скрипта. Приоритет между тремя — как выше.
 
 ### <span class="concord-new-field">payload</span> {#payload}
 
@@ -294,7 +288,7 @@ cron:
       $done();
 ```
 
-`payload` — полный текст скрипта, записанный в самом переопределении, обычно блочным скаляром YAML (`|`) для сохранения переводов строки.
+`payload` — полный текст скрипта.
 
 #### <span class="concord-new-title">Приоритет</span> {#cron-payload-precedence}
 
@@ -303,5 +297,3 @@ cron:
     payload: |
       $done();
 ```
-
-У него самый низкий приоритет из трёх. Он действует, только когда не даны ни `url`, ни `path`.

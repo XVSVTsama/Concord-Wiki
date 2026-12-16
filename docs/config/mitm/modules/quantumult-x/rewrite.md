@@ -1,6 +1,6 @@
 # <span class="concord-new-title">重写</span> <span class="concord-new-badge">✦ Concord 新增</span> {#rewrite}
 
-重写改 URL 命中的请求或响应。两种行形：
+重写改 URL 命中的请求或响应。
 
 ```text
 <URL 正则> url <类型> …
@@ -38,7 +38,7 @@ URL 重写与 Map Local
 请求脚本
 ```
 
-处理顺序同配置自身的行。请求依次经过上列阶段。
+处理顺序同配置自身的行。
 
 ### <span class="concord-new-title">响应处理顺序</span> {#response-order}
 
@@ -47,8 +47,6 @@ URL 重写与 Map Local
 响应体重写
 响应脚本
 ```
-
-响应依次经过上列阶段。
 
 ### <span class="concord-new-title">只执行第一条</span> {#first-only}
 
@@ -65,8 +63,6 @@ URL 重写与 Map Local
 ```
 
 ### <span class="concord-new-title">位置</span> {#url-position}
-
-取值是 URL 正则之后的字面 `url`。其后是类型与该类型的参数。
 
 ### <span class="concord-new-title">省略时</span> {#url-omitted}
 
@@ -87,8 +83,6 @@ URL 重写与 Map Local
 ```
 
 ### <span class="concord-new-title">位置</span> {#url-and-header-position}
-
-取值是 URL 正则与请求头正则之后的字面 `url-and-header`。其后是类型与该类型的参数。
 
 ### <span class="concord-new-title">请求头正则</span> {#url-and-header-regex}
 
@@ -279,8 +273,6 @@ Map Local 与后续阶段不再执行。
 
 ### <span class="concord-new-title">形式</span> {#request-header-form}
 
-取值是 `<正则> request-header <替换>`。类型在正则与替换之间重复出现。
-
 ### <span class="concord-new-title">空格</span> {#request-header-spaces}
 
 正则与替换都可含空格。正则以第一个 `request-header ` 分隔点之前为准。
@@ -313,8 +305,6 @@ Map Local 与后续阶段不再执行。
 
 ### <span class="concord-new-title">形式</span> {#response-header-form}
 
-取值是 `<正则> response-header <替换>`。类型在正则与替换之间重复出现。
-
 ### <span class="concord-new-title">空格</span> {#response-header-spaces}
 
 正则与替换都可含空格。
@@ -346,8 +336,6 @@ Map Local 与后续阶段不再执行。
 ```
 
 ### <span class="concord-new-title">形式</span> {#request-body-form}
-
-取值是 `<正则> request-body <替换>`。类型在正则与替换之间重复出现。
 
 ### <span class="concord-new-title">空格</span> {#request-body-spaces}
 
@@ -388,8 +376,6 @@ Map Local 与后续阶段不再执行。
 ```
 
 ### <span class="concord-new-title">形式</span> {#response-body-form}
-
-取值是 `<正则> response-body <替换>`。类型在正则与替换之间重复出现。
 
 ### <span class="concord-new-title">空格</span> {#response-body-spaces}
 
@@ -478,8 +464,6 @@ Map Local 与后续阶段不再执行。
 ```
 
 ### <span class="concord-new-title">形式</span> {#echo-response-form}
-
-取值是 `<Content-Type>[\r\n<名>: <值>…] echo-response <文件>`。类型在应答头与文件之间重复出现。
 
 ### <span class="concord-new-title">应答头第一段</span> {#echo-response-first}
 

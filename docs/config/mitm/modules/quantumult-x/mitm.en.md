@@ -6,7 +6,7 @@
 hostname = *.example.com
 ```
 
-The form is `key = value`. Key names are case-insensitive.
+Key names are case-insensitive.
 
 ### <span class="concord-new-title">Bare lines or the `[mitm]` section</span> {#bare-or-mitm}
 
@@ -35,7 +35,7 @@ hostname = api.example.org:8443
 
 ### <span class="concord-new-title">Host list</span> {#hostname-list}
 
-The value is a comma-separated host list. Entry syntax is as in the profile's [`hostname`](../../index.md#hostname).
+Entry syntax is as in the profile's [`hostname`](../../index.md#hostname).
 
 ### <span class="concord-new-title">`*` and `?` wildcards</span> {#hostname-wildcard}
 
@@ -43,8 +43,6 @@ The value is a comma-separated host list. Entry syntax is as in the profile's [`
 hostname = *.example.com
 hostname = api?.example.org
 ```
-
-`*` and `?` are wildcards.
 
 ### <span class="concord-new-title">`-` prefix</span> {#hostname-exclude}
 
@@ -132,7 +130,7 @@ skip_src_ip = 192.168.1.10, 192.168.1.11
 
 ### <span class="concord-new-title">IP list</span> {#skip-src-ip-list}
 
-The value is a comma-separated IP list. Empty entries do not count.
+Empty entries do not count.
 
 ### <span class="concord-new-title">Default</span> {#skip-src-ip-default}
 
@@ -155,7 +153,7 @@ hostname-disabled = ads.example.com
 
 ### <span class="concord-new-title">Host list</span> {#hostname-disabled-list}
 
-The value is a comma-separated host list. Entry syntax is as in `hostname`.
+Entry syntax is as in `hostname`.
 
 ### <span class="concord-new-title">Default</span> {#hostname-disabled-default}
 

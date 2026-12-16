@@ -6,8 +6,6 @@ description: "Concord MITM：HTTPS 拦截与解密、重写行、Map Local、脚
 
 MITM 查看和修改 HTTP 请求与响应。
 
-`mitm` 段示例：
-
 ```{.yaml linenums="1"}
 mitm:
   enable: true
@@ -24,7 +22,7 @@ hostname:
   - "api.example.com"
 ```
 
-写进 `hostname` 的 HTTPS 主机会被解密。CA 受信任时，上例只解密 `api.example.com`。
+写进 `hostname` 的 HTTPS 主机会被解密。
 
 ### <span class="concord-new-field">明文 HTTP</span> {#scope-http}
 
@@ -44,11 +42,7 @@ https://other.example.com/
 
 ## <span class="concord-new-field">处理顺序</span> {#处理顺序}
 
-请求从客户端发出时，依次经过：
-
 **请求头重写 → URL 重写与 Map Local → 请求体 mock → 请求体重写 → 请求脚本**
-
-响应返回客户端前，依次经过：
 
 **响应头重写 → 响应体重写 → 响应脚本**
 
@@ -70,12 +64,9 @@ mitm:
     - "-ads.example.com"
 ```
 
-上例解密 `example.com` 的子域名，但排除 `ads.example.com`。
-
 ### <span class="concord-new-field">hostname 语法</span> {#hostname-语法}
 
-每一项可以是逗号分隔的多个主机条目。条目支持通配模式（`*`、`?`）；
-仅大小写不同的写法等价：
+仅大小写不同的写法等价。
 
 ```yaml
 hostname:
@@ -85,7 +76,7 @@ hostname:
 
 #### <span class="concord-new-field">-</span> {#hostname-exclude}
 
-`-` 前缀表示排除，如 `-ads.example.com`；
+排除。
 
 ```yaml
 - "-ads.example.com"
@@ -93,7 +84,7 @@ hostname:
 
 #### <span class="concord-new-field">:8443</span> {#hostname-port}
 
-`:端口` 后缀把条目限定到该端口，如 `api.example.com:8443`；IPv6 地址用方括号；
+限定到该端口。
 
 ```yaml
 - "api.example.com:8443"
@@ -109,7 +100,7 @@ hostname:
 - "-<ip-address>"
 ```
 
-令牌条目不带端口。`-` 前缀表示排除。
+令牌条目不带端口。
 
 #### <span class="concord-new-field">&lt;ipv4-address&gt;</span> {#hostname-ipv4-address}
 
@@ -120,7 +111,7 @@ hostname:
 - "-<ipv4-address>"
 ```
 
-令牌条目不带端口。`-` 前缀表示排除。
+令牌条目不带端口。
 
 #### <span class="concord-new-field">&lt;ipv6-address&gt;</span> {#hostname-ipv6-address}
 
@@ -131,7 +122,7 @@ hostname:
 - "-<ipv6-address>"
 ```
 
-令牌条目不带端口。`-` 前缀表示排除。
+令牌条目不带端口。
 
 #### <span class="concord-new-field">&lt;simple-hostname&gt;</span> {#hostname-simple-hostname}
 
@@ -142,11 +133,11 @@ hostname:
 - "-<simple-hostname>"
 ```
 
-令牌条目不带端口。`-` 前缀表示排除。
+令牌条目不带端口。
 
 #### <span class="concord-new-field">api.example.com.</span> {#hostname-trailing-dot}
 
-末尾带 `.` 与不带 `.` 等价，如 `api.example.com.` 与 `api.example.com` 相同；
+与不带 `.` 等价。
 
 ```yaml
 - "api.example.com."
@@ -155,7 +146,7 @@ hostname:
 
 #### <span class="concord-new-field">fd7a::1</span> {#hostname-bare-ipv6}
 
-裸写的 IPv6 地址（多个 `:`）不限定端口；限定端口时用方括号，如 `[fd7a::1]:8443`。
+不限定端口。
 
 ```yaml
 - "fd7a::1"
@@ -199,7 +190,7 @@ skip-server-cert-verify: true
 ## <span class="concord-new-field">skip-server-cert-verify-hostname</span> {#skip-server-cert-verify-hostname}
 
 列表，默认为空。当 `skip-server-cert-verify` 关闭时，
-这里单独列出免校验的主机。语法同 [`hostname`](#hostname)。
+这里单独列出免校验的主机。
 
 ```yaml
 skip-server-cert-verify-hostname:
@@ -226,7 +217,7 @@ client-source-address:
   - "-192.168.1.10"
 ```
 
-填了以后，只为这些来源地址或 CIDR 的客户端解密。每项也可以是逗号分隔的多个地址或 CIDR，`-` 前缀表示排除。
+填了以后，只为这些来源地址或 CIDR 的客户端解密。
 
 ### <span class="concord-new-field">TUN 来源</span> {#client-source-address-tun}
 
@@ -264,7 +255,7 @@ h2: true
 
 ## <span class="concord-new-field">url-rewrite</span> {#url-rewrite}
 
-列表，默认为空，每一项是一行规则。改写 URL、重定向或拒绝请求。
+列表，默认为空。改写 URL、重定向或拒绝请求。
 语法见[重写行](rewrite.md#url-rewrite)。
 
 ```yaml
@@ -274,7 +265,7 @@ url-rewrite:
 
 ## <span class="concord-new-field">header-rewrite</span> {#header-rewrite}
 
-列表，默认为空，每一项是一行规则。增删改请求头或响应头。
+列表，默认为空。增删改请求头或响应头。
 语法见[重写行](rewrite.md#header-rewrite)。
 
 ```yaml
@@ -284,7 +275,7 @@ header-rewrite:
 
 ## <span class="concord-new-field">body-rewrite</span> {#body-rewrite}
 
-列表，默认为空，每一项是一行规则。用正则或 jq 改写请求体或响应体。
+列表，默认为空。用正则或 jq 改写请求体或响应体。
 语法见[重写行](rewrite.md#body-rewrite)。
 
 ```yaml
@@ -294,7 +285,7 @@ body-rewrite:
 
 ## <span class="concord-new-field">map-local</span> {#map-local}
 
-列表，默认为空，每一项是一行规则。用本地数据直接应答请求，不访问上游。
+列表，默认为空。用本地数据直接应答请求，不访问上游。
 语法见[重写行](rewrite.md#map-local)。
 
 ```yaml
@@ -304,7 +295,7 @@ map-local:
 
 ## <span class="concord-new-field">request-body-mock</span> {#request-body-mock}
 
-列表，默认为空，每一项是一行规则。用本地数据替换请求体，再发往上游。
+列表，默认为空。用本地数据替换请求体，再发往上游。
 参数同 `map-local`，但不带 `status-code`。
 语法见[重写行](rewrite.md#request-body-mock)。
 
@@ -315,7 +306,7 @@ request-body-mock:
 
 ## <span class="concord-new-field">script</span> {#script}
 
-列表，默认为空，每一项是一行规则。QuickJS 脚本行。
+列表，默认为空。QuickJS 脚本行。
 语法与运行时 API 见[脚本](script.md)。
 
 ```yaml
@@ -325,7 +316,7 @@ script:
 
 ## <span class="concord-new-field">modules</span> {#modules}
 
-列表，默认为空。要启用的模块列表。
+列表，默认为空。
 
 ```yaml
 modules:
@@ -340,12 +331,9 @@ modules:
 - Quantumult X
 - Stash
 
-支持以上四种模块格式。
-
 ## <span class="concord-new-field">module-policy</span> {#module-policy}
 
 映射，默认为空。把模块里写的策略名对应到配置中的出站名。
-示例见[模块总览](modules/index.md)。
 
 ```yaml
 module-policy:

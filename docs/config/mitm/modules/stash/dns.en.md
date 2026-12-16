@@ -12,8 +12,6 @@ dns:
     example.com: 8.8.8.8
 ```
 
-`dns` contains DNS servers, the fake-ip filter, and the server for particular domains.
-
 ## <span class="concord-new-title">`hosts`</span> {#hosts-key}
 
 ```yaml
@@ -45,8 +43,6 @@ dns:
     - 1.1.1.1
 ```
 
-A server may be an IP.
-
 ### <span class="concord-new-title">IP with port</span> {#server-ip-port}
 
 ```yaml
@@ -55,8 +51,6 @@ dns:
     - 1.1.1.1:5353
 ```
 
-An IP may carry a port.
-
 ### <span class="concord-new-title">IPv6</span> {#server-ipv6}
 
 ```yaml
@@ -64,8 +58,6 @@ dns:
   nameserver:
     - "[2606:4700:4700::1111]"
 ```
-
-IPv6 goes in brackets.
 
 ### <span class="concord-new-title">`system` / `syslib`</span> {#server-system}
 
@@ -86,8 +78,6 @@ dns:
     - udp://1.1.1.1
 ```
 
-A server may be a URL with scheme `udp`.
-
 ### <span class="concord-new-title">`tcp://`</span> {#server-tcp}
 
 ```yaml
@@ -95,8 +85,6 @@ dns:
   nameserver:
     - tcp://1.1.1.1
 ```
-
-A server may be a URL with scheme `tcp`.
 
 ### <span class="concord-new-title">`tls://`</span> {#server-tls}
 
@@ -106,8 +94,6 @@ dns:
     - tls://dns.example.com
 ```
 
-A server may be a URL with scheme `tls`.
-
 ### <span class="concord-new-title">`https://`</span> {#server-https}
 
 ```yaml
@@ -115,8 +101,6 @@ dns:
   nameserver:
     - https://dns.example.com/dns-query
 ```
-
-A server may be a URL with scheme `https`.
 
 ### <span class="concord-new-title">`http://`</span> {#server-http}
 
@@ -126,8 +110,6 @@ dns:
     - http://dns.example.com/dns-query
 ```
 
-A server may be a URL with scheme `http`.
-
 ### <span class="concord-new-title">`quic://`</span> {#server-quic}
 
 ```yaml
@@ -135,8 +117,6 @@ dns:
   nameserver:
     - quic://dns.example.com
 ```
-
-A server may be a URL with scheme `quic`.
 
 ### <span class="concord-new-title">`system://`</span> {#server-system-url}
 
@@ -146,8 +126,6 @@ dns:
     - system://
 ```
 
-A server may be a URL with scheme `system`.
-
 ### <span class="concord-new-title">`dhcp://`</span> {#server-dhcp}
 
 ```yaml
@@ -156,8 +134,6 @@ dns:
     - dhcp://
 ```
 
-A server may be a URL with scheme `dhcp`.
-
 ### <span class="concord-new-title">`rcode://`</span> {#server-rcode}
 
 ```yaml
@@ -165,8 +141,6 @@ dns:
   nameserver:
     - rcode://
 ```
-
-A server may be a URL with scheme `rcode`.
 
 ### <span class="concord-new-title">`h3://`</span> {#server-h3}
 
@@ -230,7 +204,7 @@ dns:
     - 1.1.1.1
 ```
 
-With `#!append`, the profile's list comes first and this list after it. The marker sits in the comment on the key's own line; above, that list goes after the profile's `nameserver`.
+With `#!append`, the profile's list comes first and this list after it.
 
 ## <span class="concord-new-title">`#!replace`</span> {#replace}
 

@@ -10,7 +10,7 @@ description: "Переопределения Stash MITM в Concord (.stoverride)
 name: Example
 ```
 
-Переопределение Stash — документ YAML. Один документ YAML может содержать ключи верхнего уровня ниже.
+Один документ YAML может содержать ключи верхнего уровня ниже.
 
 ## <span class="concord-new-title">Объявления `arguments`</span> {#arguments-declaration}
 
@@ -56,8 +56,6 @@ arguments:
     options: [HK, JP]
 ```
 
-В примере — аргумент `select` с именем `region`. Его `default` — `HK`.
-
 ### <span class="concord-new-title">`*.example.com`</span> {#example-mitm-host}
 
 ```yaml
@@ -66,8 +64,6 @@ http:
     - "*.example.com"
 ```
 
-Хост `mitm` в примере — `*.example.com`.
-
 ### <span class="concord-new-title">`reject`</span> {#example-reject}
 
 ```yaml
@@ -75,8 +71,6 @@ http:
   url-rewrite:
     - ^https://ads\.example\.com/ - reject
 ```
-
-`url-rewrite` в примере — `reject`.
 
 ### <span class="concord-new-title">`clean`</span> {#example-clean}
 
@@ -92,16 +86,12 @@ script-providers:
     url: https://cdn.test/clean.js
 ```
 
-Скрипт `clean` — на ответах API. У него задан `require-body: true`, а сам скрипт дан через `script-providers.clean.url`.
-
 ### <span class="concord-new-title">Правило `REJECT`</span> {#example-reject-rule}
 
 ```yaml
 rules:
   - DOMAIN-SUFFIX,ads.example.com,REJECT
 ```
-
-В примере одно правило `REJECT`.
 
 ## <span class="concord-new-title">Действующая форма</span> {#effective-form}
 
@@ -125,8 +115,6 @@ script-providers:
 dns:
 hosts:
 ```
-
-Ключи выше — сопоставления.
 
 ```yaml
 rules:

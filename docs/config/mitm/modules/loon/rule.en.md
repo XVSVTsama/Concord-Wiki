@@ -1,7 +1,6 @@
 # <span class="concord-new-title">Rules and remote rule sets</span> <span class="concord-new-badge">✦ New in Concord</span> {#rule-remote-rule}
 
-The basic form of `[Rule]` is as in Surge, and its lines sit before
-the configuration's own rules. The two additional Loon forms are:
+The basic form of `[Rule]` is as in Surge, and its lines sit before the configuration's own rules.
 
 ```text
 DOMAIN-SUFFIX,example.com
@@ -17,9 +16,7 @@ DOMAIN-SUFFIX,example.com,no-resolve
 DOMAIN-SUFFIX,example.com
 ```
 
-On a line whose third segment is an option or empty, the policy is
-`DIRECT`. Options follow the payload, in the Surge forms such as
-`no-resolve`.
+On a line whose third segment is an option or empty, the policy is `DIRECT`.
 
 ### <span class="concord-new-title">https://cdn.test/rules.txt,Proxy</span> {#url-form}
 
@@ -28,9 +25,7 @@ https://cdn.test/rules.txt,Proxy
 https://cdn.test/rules.txt
 ```
 
-A whole line written as `<rule-set URL>,<policy>[,options…]` references
-a remote rule set; the policy defaults to `DIRECT` and options follow
-the policy.
+References a remote rule set; the policy defaults to `DIRECT`.
 
 ### <span class="concord-new-title">DIRECT</span> {#direct}
 
@@ -47,8 +42,7 @@ With the policy omitted, the policy is `DIRECT`.
 https://cdn.test/rules.txt,Proxy,update-interval=86400
 ```
 
-`update-interval` is an option of a URL rule-set line in `[Rule]`. The
-value is the update interval in seconds, written after the policy.
+`update-interval` is the update interval in seconds.
 
 #### <span class="concord-new-title">Negative and omitted</span>
 
@@ -69,8 +63,6 @@ https://cdn.test/rules.txt,Proxy,no-resolve
 A `no-resolve` on the same line means a match does not trigger DNS
 resolution.
 
-`[Remote Rule]` holds one remote rule set per line:
-
 ```text
 https://cdn.test/rules.txt,Proxy,tag=Example
 ```
@@ -81,8 +73,7 @@ https://cdn.test/rules.txt,Proxy,tag=Example
 https://cdn.test/rules.txt,Proxy,tag=Example
 ```
 
-The URL is the rule-set address, required, at the start of the line;
-the policy and options follow it.
+The URL is the rule-set address, required.
 
 ### <span class="concord-new-title">policy</span> {#policy}
 
@@ -98,9 +89,6 @@ name.
 ```text
 https://cdn.test/rules.txt,Proxy
 ```
-
-The policy can also be the positional segment after the URL, as in
-`https://cdn.test/rules.txt,Proxy`.
 
 #### <span class="concord-new-title">Default</span>
 
@@ -134,10 +122,7 @@ Rules in the set that match use this policy.
 https://cdn.test/rules.txt,Proxy,tag=Example
 ```
 
-`tag` is the name of the remote rule set; the value is text, written
-in a comma segment after the URL, with no name when omitted. `tag`
-decides only the name and does not change the rule-set address or
-policy; its order relative to `policy` and `enabled` is free.
+`tag` is the name of the remote rule set, with no name when omitted. Its order relative to `policy` and `enabled` is free.
 
 ### <span class="concord-new-title">enabled</span> {#enabled}
 

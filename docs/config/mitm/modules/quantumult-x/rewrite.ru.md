@@ -1,6 +1,6 @@
 # <span class="concord-new-title">Перезаписи</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#rewrite}
 
-Перезапись меняет запрос или ответ, чей URL совпал. Две формы строк:
+Перезапись меняет запрос или ответ, чей URL совпал.
 
 ```text
 <регулярное выражение URL> url <тип> …
@@ -38,7 +38,7 @@
 скрипты запроса
 ```
 
-Порядок обработки — как у собственных строк профиля. Запрос проходит стадии выше по порядку.
+Порядок обработки — как у собственных строк профиля.
 
 ### <span class="concord-new-title">Порядок обработки ответа</span> {#response-order}
 
@@ -47,8 +47,6 @@
 перезапись тела ответа
 скрипты ответа
 ```
-
-Ответ проходит стадии выше по порядку.
 
 ### <span class="concord-new-title">Выполняется только первая</span> {#first-only}
 
@@ -65,8 +63,6 @@
 ```
 
 ### <span class="concord-new-title">Позиция</span> {#url-position}
-
-Значение — буквальный `url` после регулярного выражения URL. За ним тип и параметры этого типа.
 
 ### <span class="concord-new-title">Если опущено</span> {#url-omitted}
 
@@ -87,8 +83,6 @@
 ```
 
 ### <span class="concord-new-title">Позиция</span> {#url-and-header-position}
-
-Значение — буквальный `url-and-header` после регулярного выражения URL и выражения заголовков запроса. За ним тип и параметры этого типа.
 
 ### <span class="concord-new-title">Выражение заголовков запроса</span> {#url-and-header-regex}
 
@@ -279,8 +273,6 @@ Map Local и поздние стадии не выполняются.
 
 ### <span class="concord-new-title">Форма</span> {#request-header-form}
 
-Значение — `<выражение> request-header <замена>`. Тип повторяется между выражением и заменой.
-
 ### <span class="concord-new-title">Пробелы</span> {#request-header-spaces}
 
 Оба могут содержать пробелы. Выражение — текст перед первым разделителем `request-header `.
@@ -313,8 +305,6 @@ Map Local и поздние стадии не выполняются.
 
 ### <span class="concord-new-title">Форма</span> {#response-header-form}
 
-Значение — `<выражение> response-header <замена>`. Тип повторяется между выражением и заменой.
-
 ### <span class="concord-new-title">Пробелы</span> {#response-header-spaces}
 
 Оба могут содержать пробелы.
@@ -346,8 +336,6 @@ Map Local и поздние стадии не выполняются.
 ```
 
 ### <span class="concord-new-title">Форма</span> {#request-body-form}
-
-Значение — `<выражение> request-body <замена>`. Тип повторяется между выражением и заменой.
 
 ### <span class="concord-new-title">Пробелы</span> {#request-body-spaces}
 
@@ -388,8 +376,6 @@ Map Local и поздние стадии не выполняются.
 ```
 
 ### <span class="concord-new-title">Форма</span> {#response-body-form}
-
-Значение — `<выражение> response-body <замена>`. Тип повторяется между выражением и заменой.
 
 ### <span class="concord-new-title">Пробелы</span> {#response-body-spaces}
 
@@ -478,8 +464,6 @@ Map Local и поздние стадии не выполняются.
 ```
 
 ### <span class="concord-new-title">Форма</span> {#echo-response-form}
-
-Значение — `<Content-Type>[\r\n<имя>: <значение>…] echo-response <файл>`. Тип повторяется между заголовками ответа и файлом.
 
 ### <span class="concord-new-title">Первый сегмент заголовков</span> {#echo-response-first}
 

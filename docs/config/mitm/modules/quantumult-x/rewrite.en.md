@@ -1,6 +1,6 @@
 # <span class="concord-new-title">Rewrites</span> <span class="concord-new-badge">✦ New in Concord</span> {#rewrite}
 
-A rewrite changes a request or response whose URL matches. Two line forms:
+A rewrite changes a request or response whose URL matches.
 
 ```text
 <URL regex> url <type> …
@@ -38,7 +38,7 @@ request-body rewrite
 request scripts
 ```
 
-The processing order is as for the profile's own lines. A request passes through the stages above in order.
+The processing order is as for the profile's own lines.
 
 ### <span class="concord-new-title">Response processing order</span> {#response-order}
 
@@ -47,8 +47,6 @@ response-header rewrite
 response-body rewrite
 response scripts
 ```
-
-A response passes through the stages above in order.
 
 ### <span class="concord-new-title">Only the first runs</span> {#first-only}
 
@@ -65,8 +63,6 @@ A response passes through the stages above in order.
 ```
 
 ### <span class="concord-new-title">Position</span> {#url-position}
-
-The value is the literal `url` after the URL regex. The type and that type's parameters follow.
 
 ### <span class="concord-new-title">When omitted</span> {#url-omitted}
 
@@ -87,8 +83,6 @@ The type after `url` decides which list the line lands in and at which stage it 
 ```
 
 ### <span class="concord-new-title">Position</span> {#url-and-header-position}
-
-The value is the literal `url-and-header` after the URL regex and the request-header regex. The type and that type's parameters follow.
 
 ### <span class="concord-new-title">Request-header regex</span> {#url-and-header-regex}
 
@@ -279,8 +273,6 @@ On a match it answers 307. Otherwise as `302`.
 
 ### <span class="concord-new-title">Form</span> {#request-header-form}
 
-The value is `<regex> request-header <replacement>`. The type is repeated between the regex and the replacement.
-
 ### <span class="concord-new-title">Spaces</span> {#request-header-spaces}
 
 Both may contain spaces. The regex is the text before the first `request-header ` separator.
@@ -313,8 +305,6 @@ All matching lines run in list order. Later lines see the headers earlier ones c
 
 ### <span class="concord-new-title">Form</span> {#response-header-form}
 
-The value is `<regex> response-header <replacement>`. The type is repeated between the regex and the replacement.
-
 ### <span class="concord-new-title">Spaces</span> {#response-header-spaces}
 
 Both may contain spaces.
@@ -346,8 +336,6 @@ All matching lines run in list order.
 ```
 
 ### <span class="concord-new-title">Form</span> {#request-body-form}
-
-The value is `<regex> request-body <replacement>`. The type is repeated between the regex and the replacement.
 
 ### <span class="concord-new-title">Spaces</span> {#request-body-spaces}
 
@@ -388,8 +376,6 @@ All matching lines run in list order. Later lines see the body earlier ones chan
 ```
 
 ### <span class="concord-new-title">Form</span> {#response-body-form}
-
-The value is `<regex> response-body <replacement>`. The type is repeated between the regex and the replacement.
 
 ### <span class="concord-new-title">Spaces</span> {#response-body-spaces}
 
@@ -478,8 +464,6 @@ All matching lines run in list order.
 ```
 
 ### <span class="concord-new-title">Form</span> {#echo-response-form}
-
-The value is `<Content-Type>[\r\n<name>: <value>…] echo-response <file>`. The type is repeated between the response headers and the file.
 
 ### <span class="concord-new-title">First header segment</span> {#echo-response-first}
 

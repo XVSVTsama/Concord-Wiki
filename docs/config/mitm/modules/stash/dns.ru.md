@@ -12,8 +12,6 @@ dns:
     example.com: 8.8.8.8
 ```
 
-`dns` содержит серверы DNS, фильтр fake-ip и сервер для отдельных доменов.
-
 ## <span class="concord-new-title">`hosts`</span> {#hosts-key}
 
 ```yaml
@@ -45,8 +43,6 @@ dns:
     - 1.1.1.1
 ```
 
-Сервер можно записать как IP.
-
 ### <span class="concord-new-title">IP с портом</span> {#server-ip-port}
 
 ```yaml
@@ -55,8 +51,6 @@ dns:
     - 1.1.1.1:5353
 ```
 
-IP может нести порт.
-
 ### <span class="concord-new-title">IPv6</span> {#server-ipv6}
 
 ```yaml
@@ -64,8 +58,6 @@ dns:
   nameserver:
     - "[2606:4700:4700::1111]"
 ```
-
-IPv6 — в скобках.
 
 ### <span class="concord-new-title">`system` / `syslib`</span> {#server-system}
 
@@ -86,8 +78,6 @@ dns:
     - udp://1.1.1.1
 ```
 
-Сервер можно записать как URL со схемой `udp`.
-
 ### <span class="concord-new-title">`tcp://`</span> {#server-tcp}
 
 ```yaml
@@ -95,8 +85,6 @@ dns:
   nameserver:
     - tcp://1.1.1.1
 ```
-
-Сервер можно записать как URL со схемой `tcp`.
 
 ### <span class="concord-new-title">`tls://`</span> {#server-tls}
 
@@ -106,8 +94,6 @@ dns:
     - tls://dns.example.com
 ```
 
-Сервер можно записать как URL со схемой `tls`.
-
 ### <span class="concord-new-title">`https://`</span> {#server-https}
 
 ```yaml
@@ -115,8 +101,6 @@ dns:
   nameserver:
     - https://dns.example.com/dns-query
 ```
-
-Сервер можно записать как URL со схемой `https`.
 
 ### <span class="concord-new-title">`http://`</span> {#server-http}
 
@@ -126,8 +110,6 @@ dns:
     - http://dns.example.com/dns-query
 ```
 
-Сервер можно записать как URL со схемой `http`.
-
 ### <span class="concord-new-title">`quic://`</span> {#server-quic}
 
 ```yaml
@@ -135,8 +117,6 @@ dns:
   nameserver:
     - quic://dns.example.com
 ```
-
-Сервер можно записать как URL со схемой `quic`.
 
 ### <span class="concord-new-title">`system://`</span> {#server-system-url}
 
@@ -146,8 +126,6 @@ dns:
     - system://
 ```
 
-Сервер можно записать как URL со схемой `system`.
-
 ### <span class="concord-new-title">`dhcp://`</span> {#server-dhcp}
 
 ```yaml
@@ -156,8 +134,6 @@ dns:
     - dhcp://
 ```
 
-Сервер можно записать как URL со схемой `dhcp`.
-
 ### <span class="concord-new-title">`rcode://`</span> {#server-rcode}
 
 ```yaml
@@ -165,8 +141,6 @@ dns:
   nameserver:
     - rcode://
 ```
-
-Сервер можно записать как URL со схемой `rcode`.
 
 ### <span class="concord-new-title">`h3://`</span> {#server-h3}
 
@@ -230,7 +204,7 @@ dns:
     - 1.1.1.1
 ```
 
-При `#!append` список профиля первым, этот список после него. Метка находится в комментарии в строке самого ключа; выше этот список идёт после `nameserver` профиля.
+При `#!append` список профиля первым, этот список после него.
 
 ## <span class="concord-new-title">`#!replace`</span> {#replace}
 

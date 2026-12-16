@@ -4,15 +4,11 @@ description: "Фрагменты Quantumult X MITM в Concord: разделы и
 
 # <span class="concord-new-title">Фрагменты Quantumult X</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#quantumult-x}
 
-Фрагмент Quantumult X содержит четыре формы строк.
-
 ### <span class="concord-new-title">Ключ MITM</span> {#form-mitm-key}
 
 ```text
 hostname = *.example.com
 ```
-
-Хост для расшифровки.
 
 ### <span class="concord-new-title">Перезапись</span> {#form-rewrite}
 
@@ -28,15 +24,11 @@ hostname = *.example.com
 host-suffix, ads.example.com, reject
 ```
 
-Оно отклоняет этот суффикс домена.
-
 ### <span class="concord-new-title">Задача</span> {#form-task}
 
 ```text
 0 9 * * * https://cdn.test/daily.js, tag=Daily
 ```
-
-Она запускает скрипт каждый день в 9 часов.
 
 ### <span class="concord-new-title">Форма строки и имя раздела</span> {#form-and-section}
 
@@ -45,7 +37,7 @@ host-suffix, ads.example.com, reject
 host-suffix, ads.example.com, reject
 ```
 
-Действие формы строки не меняется от раздела, в котором она стоит. Строка правила фильтрации выше по-прежнему фильтрует.
+Действие формы строки не меняется от раздела, в котором она стоит.
 
 ## <span class="concord-new-title">Разделы и голые строки</span> {#sections}
 

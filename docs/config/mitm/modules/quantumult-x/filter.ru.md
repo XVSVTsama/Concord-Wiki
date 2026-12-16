@@ -1,6 +1,6 @@
 # <span class="concord-new-title">Правила фильтрации</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#filter}
 
-Правило фильтрации определяет, какую политику выберет соединение, — по домену, IP и подобным условиям. По одному в строке:
+Правило фильтрации определяет, какую политику выберет соединение, — по домену, IP и подобным условиям.
 
 ```text
 host-suffix, ads.example.com, reject
@@ -39,8 +39,6 @@ ip-cidr, 203.0.113.0/24, proxy, no-resolve
 host-suffix, example.com, proxy, extended-matching
 ```
 
-Параметры стоят после политики. См. разделы `no-resolve` и `extended-matching` ниже.
-
 ## <span class="concord-new-title">`host`</span> {#host}
 
 ```text
@@ -48,8 +46,6 @@ host, www.example.com, proxy
 ```
 
 ### <span class="concord-new-title">Нагрузка</span> {#host-payload}
-
-Нагрузка — один домен.
 
 ### <span class="concord-new-title">Если опущено</span> {#host-omitted}
 
@@ -75,8 +71,6 @@ host-suffix, example.com, reject
 
 ### <span class="concord-new-title">Нагрузка</span> {#host-suffix-payload}
 
-Нагрузка — один суффикс домена.
-
 ### <span class="concord-new-title">Если опущено</span> {#host-suffix-omitted}
 
 У части типа нет умолчания. Часть политики обязательна, политики по умолчанию нет.
@@ -96,8 +90,6 @@ badexample.com
 Пример совпадает с `example.com` и `ads.example.com`. Он не совпадает с `badexample.com`.
 
 ### <span class="concord-new-title">`extended-matching`</span> {#host-suffix-extended-matching}
-
-В параметрах может стоять `extended-matching`. Он оценивается по тем же именам, что в разделе `host`.
 
 ## <span class="concord-new-title">`host-keyword`</span> {#host-keyword}
 
@@ -119,8 +111,6 @@ host-keyword, ads, reject
 
 ### <span class="concord-new-title">`extended-matching`</span> {#host-keyword-extended-matching}
 
-В параметрах может стоять `extended-matching`. Он оценивается по тем же именам, что в разделе `host`.
-
 ## <span class="concord-new-title">`host-wildcard`</span> {#host-wildcard}
 
 ```text
@@ -128,8 +118,6 @@ host-wildcard, *.example.com, proxy
 ```
 
 ### <span class="concord-new-title">Нагрузка</span> {#host-wildcard-payload}
-
-Нагрузка — домен с подстановками.
 
 ### <span class="concord-new-title">`*` и `?`</span> {#host-wildcard-chars}
 
@@ -144,8 +132,6 @@ host-wildcard, *.example.com, proxy
 Совпадает как `DOMAIN-WILDCARD` Surge. `*` может совпадать через `.`.
 
 ### <span class="concord-new-title">`extended-matching`</span> {#host-wildcard-extended-matching}
-
-В параметрах может стоять `extended-matching`. Он оценивается по тем же именам, что в разделе `host`.
 
 ## <span class="concord-new-title">`ip-cidr`</span> {#ip-cidr}
 
@@ -168,8 +154,6 @@ ip-cidr, 203.0.113.10, direct
 
 ### <span class="concord-new-title">Параметр `no-resolve`</span> {#ip-cidr-no-resolve}
 
-После политики может стоять параметр `no-resolve`. См. его раздел ниже.
-
 ## <span class="concord-new-title">`ip6-cidr`</span> {#ip6-cidr}
 
 ```text
@@ -191,8 +175,6 @@ ip6-cidr, 2001:db8::1, direct
 
 ### <span class="concord-new-title">Параметр `no-resolve`</span> {#ip6-cidr-no-resolve}
 
-После политики может стоять параметр `no-resolve`. См. его раздел ниже.
-
 ## <span class="concord-new-title">`geoip`</span> {#geoip}
 
 ```text
@@ -212,8 +194,6 @@ geoip, CN, direct
 Совпадает как `GEOIP` Surge. Страна целевого IP равна нагрузке.
 
 ### <span class="concord-new-title">Параметр `no-resolve`</span> {#geoip-no-resolve}
-
-После политики может стоять параметр `no-resolve`. См. его раздел ниже.
 
 ## <span class="concord-new-title">`ip-asn`</span> {#ip-asn}
 
@@ -238,8 +218,6 @@ ip-asn, 13335, proxy
 Пока этот файл не загружен, строка не совпадает.
 
 ### <span class="concord-new-title">Параметр `no-resolve`</span> {#ip-asn-no-resolve}
-
-После политики может стоять параметр `no-resolve`. См. его раздел ниже.
 
 ## <span class="concord-new-title">`user-agent`</span> {#user-agent}
 
@@ -275,8 +253,6 @@ ip-cidr, 203.0.113.0/24, proxy, no-resolve
 
 ### <span class="concord-new-title">Позиция</span> {#no-resolve-position}
 
-Значение — буквальный `no-resolve` среди параметров. Он стоит после части политики.
-
 ### <span class="concord-new-title">Если опущено</span> {#no-resolve-omitted}
 
 Если опущено, четыре типа вызывают разрешение DNS для доменной цели и оценивают по разрешённому IP:
@@ -305,8 +281,6 @@ host-suffix, example.com, proxy, extended-matching
 ```
 
 ### <span class="concord-new-title">Позиция</span> {#extended-matching-position}
-
-Значение — буквальный `extended-matching` среди параметров. Он стоит после части политики.
 
 ### <span class="concord-new-title">Если опущено</span> {#extended-matching-omitted}
 

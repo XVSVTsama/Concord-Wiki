@@ -33,7 +33,7 @@ arguments:
     type: switch
 ```
 
-В примере — три значения `type`: `select`, `input` и `switch`. Каждое имя аргумента — ключ `arguments`, а его значение — сопоставление с ключами из разделов ниже.
+Каждое имя аргумента — ключ `arguments`, а его значение — сопоставление с ключами из разделов ниже.
 
 Ссылки описаны в разделе [`${args.region}`](#args-fill).
 
@@ -44,8 +44,6 @@ arguments:
 ```yaml
     type: select
 ```
-
-`type` находится внутри каждого объявления аргумента и задаёт форму элемента управления и тип значения.
 
 ### <span class="concord-new-title">Тип в ссылке, составляющей всю строку</span> {#type-whole-string}
 
@@ -64,8 +62,6 @@ arguments:
     default: 3
 ```
 
-`input` — ввод текста.
-
 ### <span class="concord-new-title">select</span> {#select}
 
 ```yaml
@@ -74,8 +70,6 @@ arguments:
     default: HK
     options: [HK, JP]
 ```
-
-`select` — выбор одного из [`options`](#options).
 
 ### <span class="concord-new-title">switch</span> {#switch}
 
@@ -112,8 +106,6 @@ arguments:
     description: Region code
 ```
 
-`description` — поясняющий текст аргумента, в том же объявлении, что и `title`.
-
 ### <span class="concord-new-title">`description: Region code`</span> {#description-effect}
 
 ```yaml
@@ -140,8 +132,6 @@ arguments:
     default: true
 ```
 
-Значение `switch` по умолчанию пишется `true` / `false`.
-
 ### <span class="concord-new-title">`default: 3`</span> {#default-number}
 
 ```yaml
@@ -150,8 +140,6 @@ arguments:
     value-type: integer
     default: 3
 ```
-
-У числового аргумента значение по умолчанию — число, как `3` у `retries` выше.
 
 ## <span class="concord-new-field">options</span> {#options}
 
@@ -175,8 +163,6 @@ arguments:
       - JP
 ```
 
-Каждая запись пишется как `{value, label}` или как голое значение.
-
 ### <span class="concord-new-title">`options` из целых чисел</span> {#options-integer}
 
 ```yaml
@@ -192,16 +178,12 @@ arguments:
         label: Hong Kong
 ```
 
-`value` — значение варианта.
-
 ### <span class="concord-new-title">label</span> {#options-label}
 
 ```yaml
       - value: HK
         label: Hong Kong
 ```
-
-`label` — текст подписи записи.
 
 ## <span class="concord-new-field">value-type</span> {#value-type}
 
@@ -216,8 +198,6 @@ arguments:
     type: input
     value-type: integer
 ```
-
-Он находится рядом с `type` в том же объявлении, обычно вместе с `input`, как у `retries` выше.
 
 ### <span class="concord-new-title">integer</span> {#integer}
 
@@ -366,8 +346,6 @@ http:
       type: response
       match: ^https://api\.example\.com/
 ```
-
-Вторая запись выше в итоге — `name: clean-copy`, `type: response` и `match` записи с якорем.
 
 ### <span class="concord-new-title">Значение ключа слияния</span> {#yaml-merge-value}
 

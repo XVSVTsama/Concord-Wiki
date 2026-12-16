@@ -1,16 +1,10 @@
 # <span class="concord-new-title">Arguments</span> <span class="concord-new-badge">✦ New in Concord</span> {#argument}
 
-One line declares one argument; argument values can be changed in the
-module settings:
+Argument values can be changed in the module settings:
 
 ```text
 name = control[,values…][,type=string|number|boolean][,tag=<label>][,desc=<description>]
 ```
-
-The argument name is left of `=`; the first item on the right is the
-control, followed by values and named items, separated by commas.
-A double-quoted value may contain commas; the quotes are not part of
-the value.
 
 ## <span class="concord-new-field">Controls</span>
 
@@ -19,8 +13,6 @@ the value.
 ```text
 host = input,api.example.com,tag=API host
 ```
-
-`input` is a text input control.
 
 #### <span class="concord-new-title">Default</span>
 
@@ -47,17 +39,13 @@ a number.
 host = input,"a,b"
 ```
 
-Values sit between the control and the named items, and a double-quoted
-value may contain commas.
-
 ### <span class="concord-new-title">select</span> {#select}
 
 ```text
 level = select,1,2,3,type=number,tag=Level
 ```
 
-`select` is a single-choice control. Each value after the control is an
-option, at least one.
+At least one option.
 
 #### <span class="concord-new-title">Default</span>
 
@@ -83,7 +71,7 @@ is a number and so is the argument value.
 enabled = switch,true,tag=Enable
 ```
 
-`switch` is a toggle control whose values are only `true` and `false`.
+The values are only `true` and `false`.
 
 #### <span class="concord-new-title">Default</span>
 
@@ -104,16 +92,13 @@ boolean without `type` as well.
 
 ## <span class="concord-new-field">Named items</span>
 
-Named items follow the values.
-
 ### <span class="concord-new-title">type</span> {#type}
 
 ```text
 price = input,9.99,type=number
 ```
 
-`type` declares the type of the argument value; the name and value are
-case-insensitive:
+The name and value are case-insensitive:
 
 - `string`
 - `number`
@@ -166,18 +151,11 @@ is no label when it is omitted.
 host = input,api.example.com,tag=API,host
 ```
 
-The `tag` value may contain commas: comma segments after it that carry
-no named-item name belong to the `tag` text, up to the next named item.
-The argument's values therefore come before `tag`.
-
 #### <span class="concord-new-title">Displayed text</span>
 
 ```text
 host = input,api.example.com,tag=API host
 ```
-
-`tag` decides only the displayed text and does not change the argument
-value.
 
 ### <span class="concord-new-title">desc</span> {#desc}
 
@@ -194,9 +172,6 @@ and there is no description when it is omitted.
 enabled = switch,true,desc=Example,description
 ```
 
-As with `tag`, the `desc` value may contain commas, and comma segments
-after it that carry no named-item name belong to the `desc` text.
-
 #### <span class="concord-new-title">Display and order</span>
 
 ```text
@@ -204,9 +179,7 @@ enabled = switch,true,tag=Enable,desc=Example description
 enabled = switch,true,desc=Example description,tag=Enable
 ```
 
-`desc` decides only the displayed text and does not change the argument
-value. Its order relative to `tag` is free, each starting with its
-named-item name.
+Its order relative to `tag` is free.
 
 ## <span class="concord-new-field">Using argument values</span>
 
@@ -226,8 +199,7 @@ text form as well.
 ^https://api\.example\.com/ header-add X-Host {host}
 ```
 
-The substitution happens before the line is read in its own syntax. The
-result is part of the line's text.
+The substitution happens before the line is read in its own syntax.
 
 ### <span class="concord-new-title">${host}</span> {#dollar-brace-name}
 
@@ -271,9 +243,6 @@ lines, standing for the argument's text value.
 cron "0 9 * * *" then script("daily.js", {${host}, ${enabled}})
 ```
 
-A new-style script's argument written `{${name}, ${name}}` forms an
-argument object.
-
 #### <span class="concord-new-title">Keys and values</span>
 
 ```text
@@ -289,8 +258,7 @@ Keys are argument names and values keep their declared types; see
 argument=[{host},{enabled}]
 ```
 
-A legacy script line's `argument=[{name},{name}]` forms an argument
-object: arguments correspond by name, types preserved.
+Arguments correspond by name, types preserved.
 
 ### <span class="concord-new-title">argument={host,enabled}</span> {#argument-set}
 
@@ -298,8 +266,7 @@ object: arguments correspond by name, types preserved.
 argument={host,enabled}
 ```
 
-A legacy script line's `argument={name,name}` forms an argument object:
-arguments correspond by name, types preserved.
+Arguments correspond by name, types preserved.
 
 #### <span class="concord-new-title">Valueless argument</span>
 

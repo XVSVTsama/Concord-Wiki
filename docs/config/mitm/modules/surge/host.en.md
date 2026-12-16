@@ -1,7 +1,5 @@
 # <span class="concord-new-title">Local DNS mapping</span> <span class="concord-new-badge">✦ New in Concord</span> {#host}
 
-Each line is `domain = target`; the domain may carry `*` wildcards.
-
 Omitting this section leaves the configuration's `hosts` and `dns.nameserver-policy` unchanged.
 
 ```text
@@ -34,7 +32,7 @@ The two landing places hold their own entries for a domain and do not overwrite 
 api.example.com = 1.2.3.4, 5.6.7.8
 ```
 
-The target is one or more IPs, comma-separated.
+The target is one or more IPs.
 
 They become that domain's entry value in the configuration's `hosts` in written order.
 
@@ -44,8 +42,6 @@ They become that domain's entry value in the configuration's `hosts` in written 
 [Host]
 *.cdn.example.com = 1.2.3.4
 ```
-
-The domain may carry `*` wildcards, as in `*.cdn.example.com`.
 
 ### <span class="concord-new-title">Later line for the same domain</span>
 
@@ -58,7 +54,7 @@ When a later line for the same domain writes an IP or alias target, the final en
 api.example.com = alias.example.com, 1.2.3.4
 ```
 
-The target is an alias domain, which may be mixed with IPs on one line, comma-separated.
+The target is an alias domain, which may be mixed with IPs on one line.
 
 Mixed, they become that domain's entry value in the configuration's `hosts` in written order.
 
@@ -76,7 +72,7 @@ For the same domain on multiple lines, the final entry is the later line's.
 api.example.com = server:223.5.5.5
 ```
 
-The target starts with `server:` followed by a single DNS server.
+The target is a single DNS server.
 
 Its forms are the server forms of [`[General]`](general.md#dns-server): an IP, `system`, or a URL of one of those schemes.
 
@@ -99,7 +95,7 @@ api.example.com = script:resolve
 resolve = type=dns,script-path=https://cdn.test/resolve.js
 ```
 
-The target starts with `script:` followed by the name of a [`dns` script](script.md#dns).
+The target is the name of a [`dns` script](script.md#dns).
 
 ### <span class="concord-new-title">Landing place</span>
 

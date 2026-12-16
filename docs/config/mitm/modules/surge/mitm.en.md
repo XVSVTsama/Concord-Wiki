@@ -21,8 +21,6 @@ hostname = %APPEND% cdn?.example.com, api.example.com:8443
 
 A host list with the host syntax of the configuration's `hostname` ([MITM](../../index.md#hostname-语法)).
 
-The host syntax includes `*` and `?` wildcards, `-` exclusions, and `:port` suffixes.
-
 ### <span class="concord-new-title">Landing place and order</span>
 
 The entries enter the configuration's `mitm.hostname`, their position decided by the marker at the start of the value.

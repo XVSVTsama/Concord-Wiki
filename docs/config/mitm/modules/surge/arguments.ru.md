@@ -1,14 +1,10 @@
 # <span class="concord-new-title">Объявление параметров</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#arguments}
 
-`#!arguments` объявляет аргументы; строки ссылаются на аргумент как `{{{имя}}}`.
-
 ```text
 #!arguments=host:api.example.com,on:true,note:"a, b"
 [Rule]
 DOMAIN-SUFFIX,{{{host}}},Proxy
 ```
-
-Форма — `#!arguments=host:api.example.com,on:true`, через запятую.
 
 ### <span class="concord-new-title">Объявления в нескольких строках</span>
 
@@ -55,8 +51,6 @@ hostname = %APPEND%
 
 Когда `arguments` конфигурации не задаёт `host`, итоговое содержимое `{{{host}}}` — пустая строка.
 
-Строка `hostname` выше в итоге — `hostname = %APPEND%`.
-
 ### <span class="concord-new-title">`host` задан</span>
 
 Когда `arguments` конфигурации задаёт `host`, итоговое содержимое — заданное значение.
@@ -82,8 +76,6 @@ DOMAIN-SUFFIX,{{{host}}},Proxy
 ```
 
 Содержимое по умолчанию — часть после первого двоеточия; последующие двоеточия входят в него.
-
-Значение по умолчанию выше — весь URL.
 
 ### <span class="concord-new-title">Пробелы вокруг значения по умолчанию</span>
 
@@ -139,7 +131,7 @@ DOMAIN-SUFFIX,{{{host}}},Proxy
 
 Когда содержимое по умолчанию в двойных кавычках, запятые внутри него не разделяют элементы объявления.
 
-Итоговое содержимое без внешних кавычек: значение `note` по умолчанию выше — `a, b`.
+Итоговое содержимое без внешних кавычек.
 
 ### <span class="concord-new-title">Одинарные кавычки</span>
 

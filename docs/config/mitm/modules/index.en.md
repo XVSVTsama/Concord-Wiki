@@ -7,8 +7,6 @@ description: "Concord MITM modules: recognition, merge order and module-policy f
 `mitm.modules` lists modules. Concord reads modules in the Surge, Loon,
 Quantumult X and Stash formats.
 
-`path` example:
-
 ```{.yaml linenums="1"}
 mitm:
   enable: true
@@ -16,8 +14,6 @@ mitm:
     - name: example
       path: example.sgmodule
 ```
-
-`text` example:
 
 ```{.yaml linenums="1"}
 mitm:
@@ -94,7 +90,7 @@ modules:
 ## <span class="concord-new-field">text</span> {#text}
 
 The module's full text, a string with no default, written directly in the
-configuration; see the example at the top of this page.
+configuration.
 
 ```yaml
 modules:
@@ -214,8 +210,6 @@ mitm:
 
 ## <span class="concord-new-field">Format recognition</span> {#recognition}
 
-Formats are recognized by content:
-
 ### <span class="concord-new-field">Stash</span> {#recognition-stash}
 
 ```text
@@ -276,8 +270,6 @@ Surge sections also take effect in Loon plugins. `[MITM]` also takes effect in Q
 
 ## <span class="concord-new-field">Comments and `#!` keys</span> {#meta}
 
-In sectioned text, blank lines produce no entries.
-
 ### <span class="concord-new-field">Comment lines</span> {#meta-comments}
 
 ```text
@@ -287,15 +279,11 @@ In sectioned text, blank lines produce no entries.
 // …
 ```
 
-Lines starting with `#`, `;`, or `//` are comments.
-
 ### <span class="concord-new-field">#! declaration lines</span> {#meta-declarations}
 
 ```text
 #!name=example
 ```
-
-Lines starting with `#!` are declarations; see below and the format pages.
 
 ### <span class="concord-new-field">#!name=example</span> {#meta-name}
 
@@ -375,8 +363,6 @@ For these keys, the first non-empty value is the value. `\n` in a value is a lin
 
 ## <span class="concord-new-field">Requirement expressions</span> {#requirement}
 
-`#!requirement` is a requirement expression.
-
 ```text
 #!requirement=SYSTEM == 'iOS' && CORE_VERSION >= 20
 ```
@@ -389,11 +375,7 @@ When the condition holds, the module is kept.
 
 When the condition does not hold, the whole module is skipped.
 
-Expression syntax:
-
 ### <span class="concord-new-field">&&</span> {#requirement-op-0}
-
-A logic operator.
 
 ```text
 SYSTEM == 'iOS' && CORE_VERSION >= 20
@@ -401,15 +383,11 @@ SYSTEM == 'iOS' && CORE_VERSION >= 20
 
 ### <span class="concord-new-field">AND</span> {#requirement-op-1}
 
-A logic operator.
-
 ```text
 SYSTEM == 'iOS' AND CORE_VERSION >= 20
 ```
 
 ### <span class="concord-new-field">||</span> {#requirement-op-2}
-
-A logic operator.
 
 ```text
 SYSTEM == 'iOS' || SYSTEM == 'macOS'
@@ -417,15 +395,11 @@ SYSTEM == 'iOS' || SYSTEM == 'macOS'
 
 ### <span class="concord-new-field">OR</span> {#requirement-op-3}
 
-A logic operator.
-
 ```text
 SYSTEM == 'iOS' OR SYSTEM == 'macOS'
 ```
 
 ### <span class="concord-new-field">!</span> {#requirement-op-4}
-
-A logic operator.
 
 ```text
 !(SYSTEM == 'iOS')
@@ -433,15 +407,11 @@ A logic operator.
 
 ### <span class="concord-new-field">NOT</span> {#requirement-op-5}
 
-A logic operator.
-
 ```text
 NOT (SYSTEM == 'iOS')
 ```
 
 ### <span class="concord-new-field">()</span> {#requirement-op-6}
-
-A logic operator.
 
 ```text
 (SYSTEM == 'iOS')
@@ -449,15 +419,11 @@ A logic operator.
 
 ### <span class="concord-new-field">=</span> {#requirement-op-7}
 
-A comparison operator.
-
 ```text
 SYSTEM = 'iOS'
 ```
 
 ### <span class="concord-new-field">==</span> {#requirement-op-8}
-
-A comparison operator.
 
 ```text
 SYSTEM == 'iOS'
@@ -465,15 +431,11 @@ SYSTEM == 'iOS'
 
 ### <span class="concord-new-field">!=</span> {#requirement-op-9}
 
-A comparison operator.
-
 ```text
 SYSTEM != 'iOS'
 ```
 
 ### <span class="concord-new-field">&lt;&gt;</span> {#requirement-op-10}
-
-A comparison operator.
 
 ```text
 SYSTEM <> 'iOS'
@@ -481,15 +443,11 @@ SYSTEM <> 'iOS'
 
 ### <span class="concord-new-field">&gt;</span> {#requirement-op-11}
 
-A comparison operator.
-
 ```text
 CORE_VERSION > 20
 ```
 
 ### <span class="concord-new-field">&lt;</span> {#requirement-op-12}
-
-A comparison operator.
 
 ```text
 CORE_VERSION < 20
@@ -497,15 +455,11 @@ CORE_VERSION < 20
 
 ### <span class="concord-new-field">&gt;=</span> {#requirement-op-13}
 
-A comparison operator.
-
 ```text
 CORE_VERSION >= 20
 ```
 
 ### <span class="concord-new-field">=&gt;</span> {#requirement-op-14}
-
-A comparison operator.
 
 ```text
 CORE_VERSION => 20
@@ -513,15 +467,11 @@ CORE_VERSION => 20
 
 ### <span class="concord-new-field">&lt;=</span> {#requirement-op-15}
 
-A comparison operator.
-
 ```text
 CORE_VERSION <= 20
 ```
 
 ### <span class="concord-new-field">=&lt;</span> {#requirement-op-16}
-
-A comparison operator.
 
 ```text
 CORE_VERSION =< 20
@@ -529,15 +479,11 @@ CORE_VERSION =< 20
 
 ### <span class="concord-new-field">BEGINSWITH</span> {#requirement-op-17}
 
-Strings: `BEGINSWITH`, `CONTAINS`, `ENDSWITH`, `LIKE` (`*`, `?` wildcards), `MATCHES` (regex, whole-string match)
-
 ```text
 LANGUAGE BEGINSWITH 'zh'
 ```
 
 ### <span class="concord-new-field">CONTAINS</span> {#requirement-op-18}
-
-Strings: `BEGINSWITH`, `CONTAINS`, `ENDSWITH`, `LIKE` (`*`, `?` wildcards), `MATCHES` (regex, whole-string match)
 
 ```text
 LANGUAGE CONTAINS 'Hans'
@@ -545,15 +491,13 @@ LANGUAGE CONTAINS 'Hans'
 
 ### <span class="concord-new-field">ENDSWITH</span> {#requirement-op-19}
 
-Strings: `BEGINSWITH`, `CONTAINS`, `ENDSWITH`, `LIKE` (`*`, `?` wildcards), `MATCHES` (regex, whole-string match)
-
 ```text
 LANGUAGE ENDSWITH 'Hans'
 ```
 
 ### <span class="concord-new-field">LIKE</span> {#requirement-op-20}
 
-A string operator. `*` and `?` are wildcards.
+`*` and `?` are wildcards.
 
 ```text
 LANGUAGE LIKE 'zh*'
@@ -561,13 +505,11 @@ LANGUAGE LIKE 'zh*'
 
 ### <span class="concord-new-field">MATCHES</span> {#requirement-op-21}
 
-A string operator. A regular expression, matching the whole string.
+A regular expression, matching the whole string.
 
 ```text
 LANGUAGE MATCHES 'zh.*'
 ```
-
-Variable values in comparisons are as follows.
 
 ### <span class="concord-new-field">SYSTEM</span> {#system}
 
@@ -630,15 +572,13 @@ condition holds, skipped when it does not.
 
 #### <span class="concord-new-field">#!REQUIREMENT SYSTEM == 'iOS' hostname = %APPEND% *.example.com</span> {#line-requirement-0}
 
-Start-of-line form; the expression is wrapped in double quotes when it contains spaces
-
 ```text
 #!REQUIREMENT SYSTEM == 'iOS' hostname = %APPEND% *.example.com
 ```
 
 #### <span class="concord-new-field">hostname = %APPEND% *.example.com #!REQUIREMENT SYSTEM == 'iOS'</span> {#line-requirement-1}
 
-End-of-line form; ` //!REQUIREMENT SYSTEM == 'iOS'` is also a form
+` //!REQUIREMENT SYSTEM == 'iOS'` is also a form
 
 ```text
 hostname = %APPEND% *.example.com #!REQUIREMENT SYSTEM == 'iOS'
@@ -656,9 +596,7 @@ hostname = %APPEND% *.example.com #!TVOS-ONLY
 
 ## <span class="concord-new-field">Merge order</span> {#merge-order}
 
-In the merged result, modules follow `modules` order. The final
-positions of module content relative to the configuration's own content
-are as follows:
+In the merged result, modules follow `modules` order.
 
 - Module rules come before the configuration's own rules; module rule
   sets are rule providers in the merged result.

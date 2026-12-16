@@ -6,7 +6,7 @@
 [rewrite_local]
 ```
 
-A section header is a line of its own, `[name]`. Section names are case-insensitive, and spaces around the name do not count.
+Section names are case-insensitive, and spaces around the name do not count.
 
 ### <span class="concord-new-title">Empty and comment lines</span> {#empty-and-comment}
 
@@ -20,8 +20,6 @@ host-suffix, ads.example.com, reject
 ^https://ads\.example\.com/ url reject-dict
 0 9 * * * https://cdn.test/daily.js, tag=Daily
 ```
-
-The four forms are MITM keys, filter rules, rewrites, and tasks.
 
 ### <span class="concord-new-title">The form decides the list</span> {#form-decides-list}
 
@@ -94,8 +92,6 @@ Each line in the section is read as a filter rule, a rewrite, or a task, by its 
 Rewrite lines may also sit as bare lines or in either of the other two `_local` sections. The effect is the same.
 
 ### <span class="concord-new-title">The name does not limit the forms</span> {#rewrite-local-name}
-
-The `rewrite` in the section name does not limit the forms.
 
 ### <span class="concord-new-title">Filter-rule lines</span> {#rewrite-local-filter}
 
@@ -186,7 +182,7 @@ h2 = true
 
 ### <span class="concord-new-title">Line form</span> {#mitm-form}
 
-Each line in the section is an MITM key in `key = value` form. Key names are case-insensitive.
+Key names are case-insensitive.
 
 ### <span class="concord-new-title">When omitted</span> {#mitm-omitted}
 

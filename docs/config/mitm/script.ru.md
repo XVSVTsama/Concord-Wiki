@@ -4,11 +4,7 @@ description: "Скрипты MITM в Concord: параметры строк ск
 
 # <span class="concord-new-title">Скрипты</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#script}
 
-Каждая строка списка `mitm.script` задаёт скрипт и условия его
-выполнения. Скрипты обрабатывают запросы и ответы.
-
-Скрипт в примере читает ответ JSON, удаляет поле `ads` и даёт
-изменённое тело через `$done`:
+Скрипты обрабатывают запросы и ответы.
 
 ```{.yaml linenums="1"}
 mitm:
@@ -66,8 +62,6 @@ clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=tru
 daily = type=cron,cronexp="0 9 * * *",script-path=daily.js
 ```
 
-Каждая строка имеет форму примера выше, с параметрами вида `type=http-response`.
-
 ### <span class="concord-new-field">Имя опущено</span> {#script-line-name-omitted}
 
 Имя можно опустить. Тогда именем служит имя файла скрипта.
@@ -82,11 +76,12 @@ daily = type=cron,cronexp="0 9 * * *",script-path=daily.js
 daily = type=cron,cronexp="0 9 * * *",script-path=daily.js
 ```
 
-Значения можно заключать в двойные кавычки. Внутри кавычек `\"` означает одну кавычку.
-
 ### <span class="concord-new-field">Разделение запятыми</span> {#script-line-commas}
 
-Запятые внутри кавычек, круглых скобок, фигурных скобок и символьных классов не разделяют параметры.
+```text
+clean = type=http-response,pattern=^https://api\.example\.com/.{1,2},script-path=clean.js
+clean = type=http-response,pattern=^https://api\.example\.com/,script-path=clean.js,argument="region=CN,level=2"
+```
 
 ### <span class="concord-new-field">Один параметр несколько раз</span> {#script-line-duplicate-parameters}
 
@@ -304,7 +299,6 @@ slow = type=cron,cronexp="0 9 * * *",timeout=120,script-path=slow.js
 ## <span class="concord-new-field">argument</span> {#argument}
 
 Строковый аргумент, передаваемый скрипту, скрипт читает его как `$argument`.
-Значение с запятыми заключается в двойные кавычки.
 
 ```text
 clean = type=http-response,pattern=^https://api\.example\.com/,script-path=clean.js,argument="region=CN,level=2"
@@ -385,7 +379,7 @@ Content-Type: application/json
 
 ```
 
-Текст заголовков запроса имеет форму выше: строка запроса, строка `Host:`, остальные заголовки по одному `Name: value` на строку, окончания строк CRLF и завершающая пустая строка.
+Окончания строк CRLF и завершающая пустая строка.
 
 ## <span class="concord-new-field">response-head</span> {#response-head}
 
@@ -407,7 +401,7 @@ Content-Type: application/json
 
 ```
 
-Текст заголовков ответа имеет форму выше: строка статуса, заголовки по одному `Name: value` на строку, окончания строк CRLF и завершающая пустая строка.
+Окончания строк CRLF и завершающая пустая строка.
 
 ## <span class="concord-new-field">requires-body</span> {#requires-body}
 
@@ -531,8 +525,7 @@ big = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,
 
 ## <span class="concord-new-field">cronexp</span> {#cronexp}
 
-Выражение моментов выполнения для скриптов `cron`, обязательно. Значение с пробелами
-заключается в двойные кавычки.
+Выражение моментов выполнения для скриптов `cron`, обязательно.
 
 ```text
 daily = type=cron,cronexp="0 9 * * *",script-path=daily.js
@@ -546,8 +539,6 @@ daily = type=cron,cronexp="0,30 9-17 * * mon-fri",script-path=daily.js
 daily = type=cron,cronexp="*/15 * * * *",script-path=daily.js
 daily = type=cron,cronexp="0 9 ? * mon",script-path=daily.js
 ```
-
-Каждое поле можно писать как:
 
 - `*`
 - `?`
@@ -602,8 +593,6 @@ http-request ^https://api\.example\.com/ script-path=clean.js,tag=clean,requires
 clean = type=http-response,pattern=^https://api\.example\.com/,script-path=clean.js
 ```
 
-Имя именованной строки (`имя = …`) — текст слева от знака равенства.
-
 ### <span class="concord-new-field">Старая строка без tag</span> {#tag-legacy-omitted}
 
 Когда опущен, имя — имя файла скрипта или значение после типа, как ниже.
@@ -651,8 +640,6 @@ HTTP-типы используют имя файла скрипта как им�
 `return` можно писать на верхнем уровне скрипта.
 
 ### <span class="concord-new-field">$request и $response</span> {#request-response}
-
-`$request` типов HTTP:
 
 #### <span class="concord-new-field">$request</span> {#request-object}
 
@@ -1318,7 +1305,7 @@ cron 0 9 * * * script-path=daily.js,tag=daily
 network-changed script-path=net.js,tag=net
 ```
 
-Старая строка Loon имеет эту форму: тип в начале строки, затем значение этого типа, затем параметры через запятую. `tag` даёт имя, а параметры те же, что в именованных строках.
+`tag` даёт имя, а параметры те же, что в именованных строках.
 
 ### <span class="concord-new-field">Значение HTTP-типа</span> {#legacy-http-value}
 

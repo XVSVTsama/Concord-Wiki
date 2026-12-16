@@ -1,8 +1,6 @@
 # <span class="concord-new-title">Правила и удалённые наборы правил</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#rule-remote-rule}
 
-Базовая форма `[Rule]` — как в Surge, её строки находятся перед
-собственными правилами конфигурации. Две дополнительные формы Loon
-таковы:
+Базовая форма `[Rule]` — как в Surge, её строки находятся перед собственными правилами конфигурации.
 
 ```text
 DOMAIN-SUFFIX,example.com
@@ -19,7 +17,6 @@ DOMAIN-SUFFIX,example.com
 ```
 
 В строке, где третий сегмент — параметр или пуст, политика — `DIRECT`.
-Параметры следуют за нагрузкой, в формах Surge, например `no-resolve`.
 
 ### <span class="concord-new-title">https://cdn.test/rules.txt,Proxy</span> {#url-form}
 
@@ -28,9 +25,7 @@ https://cdn.test/rules.txt,Proxy
 https://cdn.test/rules.txt
 ```
 
-Вся строка в виде `<URL набора правил>,<политика>[,параметры…]`
-ссылается на удалённый набор правил; политика по умолчанию — `DIRECT`,
-параметры следуют за политикой.
+Ссылается на удалённый набор правил; политика по умолчанию — `DIRECT`.
 
 ### <span class="concord-new-title">DIRECT</span> {#direct}
 
@@ -47,8 +42,7 @@ https://cdn.test/rules.txt
 https://cdn.test/rules.txt,Proxy,update-interval=86400
 ```
 
-`update-interval` — параметр строки URL-набора правил в `[Rule]`.
-Значение — интервал обновления в секундах, записывается после политики.
+`update-interval` — интервал обновления в секундах.
 
 #### <span class="concord-new-title">Отрицательное значение и пропуск</span>
 
@@ -69,8 +63,6 @@ https://cdn.test/rules.txt,Proxy,no-resolve
 `no-resolve` в той же строке означает, что совпадение не запускает
 разрешение DNS.
 
-В `[Remote Rule]` один удалённый набор правил на строку:
-
 ```text
 https://cdn.test/rules.txt,Proxy,tag=Пример
 ```
@@ -81,8 +73,7 @@ https://cdn.test/rules.txt,Proxy,tag=Пример
 https://cdn.test/rules.txt,Proxy,tag=Пример
 ```
 
-URL — адрес набора правил, обязателен, в начале строки; за ним
-следуют политика и параметры.
+URL — адрес набора правил, обязателен.
 
 ### <span class="concord-new-title">policy</span> {#policy}
 
@@ -97,9 +88,6 @@ https://cdn.test/rules.txt,policy=Proxy
 ```text
 https://cdn.test/rules.txt,Proxy
 ```
-
-Политика может также быть позиционным сегментом после URL, как в
-`https://cdn.test/rules.txt,Proxy`.
 
 #### <span class="concord-new-title">По умолчанию</span>
 
@@ -133,10 +121,7 @@ https://cdn.test/rules.txt,policy=Proxy
 https://cdn.test/rules.txt,Proxy,tag=Пример
 ```
 
-`tag` — имя удалённого набора правил; значение — текст,
-записывается в сегменте через запятую после URL, без него имени нет.
-`tag` определяет только имя и не меняет адрес набора правил или
-политику; порядок относительно `policy` и `enabled` свободен.
+`tag` — имя удалённого набора правил, без него имени нет. Порядок относительно `policy` и `enabled` свободен.
 
 ### <span class="concord-new-title">enabled</span> {#enabled}
 

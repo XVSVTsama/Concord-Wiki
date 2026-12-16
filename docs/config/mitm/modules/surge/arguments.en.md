@@ -1,14 +1,10 @@
 # <span class="concord-new-title">Arguments</span> <span class="concord-new-badge">✦ New in Concord</span> {#arguments}
 
-`#!arguments` declares arguments; lines refer to an argument as `{{{name}}}`.
-
 ```text
 #!arguments=host:api.example.com,on:true,note:"a, b"
 [Rule]
 DOMAIN-SUFFIX,{{{host}}},Proxy
 ```
-
-The form is `#!arguments=host:api.example.com,on:true`, comma-separated.
 
 ### <span class="concord-new-title">Declarations on multiple lines</span>
 
@@ -55,8 +51,6 @@ hostname = %APPEND%
 
 When the configuration's `arguments` does not give `host`, the final content of `{{{host}}}` is the empty string.
 
-The `hostname` line above ends as `hostname = %APPEND%`.
-
 ### <span class="concord-new-title">`host` given</span>
 
 When the configuration's `arguments` gives `host`, the final content is the given value.
@@ -82,8 +76,6 @@ The declaration item is a text argument.
 ```
 
 The default content is what follows the first colon; later colons belong to the default.
-
-The default above is the whole URL.
 
 ### <span class="concord-new-title">Spaces around the default</span>
 
@@ -139,7 +131,7 @@ DOMAIN-SUFFIX,{{{host}}},Proxy
 
 When the default content is in double quotes, commas inside it do not separate declaration items.
 
-The final content has no outer quotes: the default of `note` above is `a, b`.
+The final content has no outer quotes.
 
 ### <span class="concord-new-title">Single quotes</span>
 

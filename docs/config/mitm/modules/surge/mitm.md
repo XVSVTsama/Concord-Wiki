@@ -21,8 +21,6 @@ hostname = %APPEND% cdn?.example.com, api.example.com:8443
 
 主机列表，主机语法同配置的 `hostname`（[MITM](../../index.md#hostname-语法)）。
 
-主机语法含 `*`、`?` 通配、`-` 排除与 `:端口` 后缀。
-
 ### <span class="concord-new-title">落点与顺序</span>
 
 条目进入配置 `mitm.hostname`，位置由值首标记决定。

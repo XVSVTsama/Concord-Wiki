@@ -10,7 +10,7 @@ description: "Concord MITM Stash overrides (.stoverride): top-level keys, argume
 name: Example
 ```
 
-A Stash override is a YAML document. One YAML document can contain the top-level keys below.
+One YAML document can contain the top-level keys below.
 
 ## <span class="concord-new-title">`arguments` declarations</span> {#arguments-declaration}
 
@@ -56,8 +56,6 @@ arguments:
     options: [HK, JP]
 ```
 
-The example contains a `select` argument `region`. Its `default` is `HK`.
-
 ### <span class="concord-new-title">`*.example.com`</span> {#example-mitm-host}
 
 ```yaml
@@ -66,8 +64,6 @@ http:
     - "*.example.com"
 ```
 
-The example's `mitm` host is `*.example.com`.
-
 ### <span class="concord-new-title">`reject`</span> {#example-reject}
 
 ```yaml
@@ -75,8 +71,6 @@ http:
   url-rewrite:
     - ^https://ads\.example\.com/ - reject
 ```
-
-The example's `url-rewrite` is a `reject`.
 
 ### <span class="concord-new-title">`clean`</span> {#example-clean}
 
@@ -92,16 +86,12 @@ script-providers:
     url: https://cdn.test/clean.js
 ```
 
-The `clean` script is attached to API responses. It has `require-body: true`, and the script itself is given by `script-providers.clean.url`.
-
 ### <span class="concord-new-title">`REJECT` rule</span> {#example-reject-rule}
 
 ```yaml
 rules:
   - DOMAIN-SUFFIX,ads.example.com,REJECT
 ```
-
-The example contains one `REJECT` rule.
 
 ## <span class="concord-new-title">Effective form</span> {#effective-form}
 
@@ -125,8 +115,6 @@ script-providers:
 dns:
 hosts:
 ```
-
-The keys above are mappings.
 
 ```yaml
 rules:

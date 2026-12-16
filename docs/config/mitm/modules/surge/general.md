@@ -4,7 +4,7 @@
 
 省略的键对应的配置列表保持不变。
 
-键名不区分大小写，值都是逗号分隔的列表。
+键名不区分大小写。
 
 ```text
 [General]
@@ -75,8 +75,6 @@ force-http-engine-hosts = %APPEND% cdn?.example.com, api.example.com:8080
 
 主机列表，主机语法同配置的 `hostname`（[MITM](../../index.md#hostname-语法)）。
 
-主机语法含 `*`、`?` 通配、`-` 排除与 `:端口` 后缀。
-
 ### <span class="concord-new-title">命中</span>
 
 命中的明文 HTTP 过 HTTP 引擎，TLS 不解密。
@@ -119,8 +117,6 @@ dns-server = [fd7a::1]:5353
 dns-server = system, syslib
 dns-server = udp://…, tcp://…, tls://…, https://…, http://…, quic://…, system://…, dhcp://…, rcode://…
 ```
-
-IP 可带端口。IPv6 用方括号，可带端口。
 
 `system`、`syslib` 为系统 DNS。其余为对应方案的 URL。
 

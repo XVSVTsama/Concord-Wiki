@@ -4,10 +4,6 @@ description: "Concord MITM Surge modules (.sgmodule): sections, keys and rule sy
 
 # <span class="concord-new-title">Surge modules</span> <span class="concord-new-badge">✦ New in Concord</span> {#surge}
 
-A Surge module is a sectioned text file containing rules, rewrites, and scripts.
-
-`#!` lines declare the name, arguments, and the like. Content is written line by line under each `[section]`.
-
 ```text
 #!name=Example
 #!arguments=host:api.example.com,on:true
@@ -100,8 +96,6 @@ Display keys, requirement expressions, and the final position order of the secti
 
 ## <span class="concord-new-title">Arguments</span> {#arguments}
 
-`#!arguments` declares arguments; lines refer to an argument as `{{{name}}}`.
-
 See [Arguments](arguments.md#arguments).
 
 ## <span class="concord-new-title">General settings</span> {#general}
@@ -133,7 +127,7 @@ See [Local DNS mapping](host.md#host).
 
 ## <span class="concord-new-title">Rules, rule sets and IP Rewrite</span> {#rule}
 
-`[Rule]` lines are made of a type, payload, policy, and options; see [Rules](rule.md#rule).
+See [Rules](rule.md#rule).
 
 `[Ruleset <name>]` is an inline set of policy-less rules; see [Rule sets](rule.md#ruleset).
 
@@ -157,8 +151,6 @@ See [Local DNS mapping](host.md#host).
 - `skip-server-cert-verify`
 - `client-source-address`
 
-`[MITM]` contains the keys above.
-
 See [HTTPS decryption](mitm.md#mitm).
 
 ## <span class="concord-new-title">Scripts</span> {#script}
@@ -170,7 +162,5 @@ See [HTTPS decryption](mitm.md#mitm).
 - `generic`
 - `rule`
 - `dns`
-
-`[Script]` contains script lines of the types above.
 
 See [Scripts](script.md#script).

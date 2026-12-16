@@ -12,8 +12,6 @@ dns:
     example.com: 8.8.8.8
 ```
 
-`dns` 含 DNS 服务器、fake-ip 过滤与域名对应的服务器。
-
 ## <span class="concord-new-title">`hosts`</span> {#hosts-key}
 
 ```yaml
@@ -45,8 +43,6 @@ dns:
     - 1.1.1.1
 ```
 
-服务器可写 IP。
-
 ### <span class="concord-new-title">IP 与端口</span> {#server-ip-port}
 
 ```yaml
@@ -55,8 +51,6 @@ dns:
     - 1.1.1.1:5353
 ```
 
-IP 可带端口。
-
 ### <span class="concord-new-title">IPv6</span> {#server-ipv6}
 
 ```yaml
@@ -64,8 +58,6 @@ dns:
   nameserver:
     - "[2606:4700:4700::1111]"
 ```
-
-IPv6 用方括号。
 
 ### <span class="concord-new-title">`system` / `syslib`</span> {#server-system}
 
@@ -86,8 +78,6 @@ dns:
     - udp://1.1.1.1
 ```
 
-服务器可写 `udp` 方案的 URL。
-
 ### <span class="concord-new-title">`tcp://`</span> {#server-tcp}
 
 ```yaml
@@ -95,8 +85,6 @@ dns:
   nameserver:
     - tcp://1.1.1.1
 ```
-
-服务器可写 `tcp` 方案的 URL。
 
 ### <span class="concord-new-title">`tls://`</span> {#server-tls}
 
@@ -106,8 +94,6 @@ dns:
     - tls://dns.example.com
 ```
 
-服务器可写 `tls` 方案的 URL。
-
 ### <span class="concord-new-title">`https://`</span> {#server-https}
 
 ```yaml
@@ -115,8 +101,6 @@ dns:
   nameserver:
     - https://dns.example.com/dns-query
 ```
-
-服务器可写 `https` 方案的 URL。
 
 ### <span class="concord-new-title">`http://`</span> {#server-http}
 
@@ -126,8 +110,6 @@ dns:
     - http://dns.example.com/dns-query
 ```
 
-服务器可写 `http` 方案的 URL。
-
 ### <span class="concord-new-title">`quic://`</span> {#server-quic}
 
 ```yaml
@@ -135,8 +117,6 @@ dns:
   nameserver:
     - quic://dns.example.com
 ```
-
-服务器可写 `quic` 方案的 URL。
 
 ### <span class="concord-new-title">`system://`</span> {#server-system-url}
 
@@ -146,8 +126,6 @@ dns:
     - system://
 ```
 
-服务器可写 `system` 方案的 URL。
-
 ### <span class="concord-new-title">`dhcp://`</span> {#server-dhcp}
 
 ```yaml
@@ -156,8 +134,6 @@ dns:
     - dhcp://
 ```
 
-服务器可写 `dhcp` 方案的 URL。
-
 ### <span class="concord-new-title">`rcode://`</span> {#server-rcode}
 
 ```yaml
@@ -165,8 +141,6 @@ dns:
   nameserver:
     - rcode://
 ```
-
-服务器可写 `rcode` 方案的 URL。
 
 ### <span class="concord-new-title">`h3://`</span> {#server-h3}
 
@@ -230,7 +204,7 @@ dns:
     - 1.1.1.1
 ```
 
-`#!append` 时配置对应列表在前、本列表在后。标记写在键所在行的注释中，上例该列表排在配置的 `nameserver` 之后。
+`#!append` 时配置对应列表在前、本列表在后。
 
 ## <span class="concord-new-title">`#!replace`</span> {#replace}
 

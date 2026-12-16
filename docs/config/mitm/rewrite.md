@@ -4,8 +4,6 @@ description: "Concord MITM 重写行：url-rewrite、header-rewrite、body-rewri
 
 # <span class="concord-new-title">重写行</span> <span class="concord-new-badge">✦ Concord 新增</span> {#rewrite}
 
-`mitm.url-rewrite` 中的以下一行将广告接口的响应换成空 JSON 对象：
-
 ```text
 ^https://ads\.example\.com/ reject-dict
 ```
@@ -22,8 +20,6 @@ HTTPS 主机位于 [`hostname`](index.md#hostname)，设备信任 CA。明文 HT
 - `map-local`
 - `request-body-mock`
 
-五类重写分别位于 `mitm` 的五个列表，一行一条。
-
 ### <span class="concord-new-field">空行与注释行</span> {#blank-and-comment-lines}
 
 ```text
@@ -31,15 +27,11 @@ HTTPS 主机位于 [`hostname`](index.md#hostname)，设备信任 CA。明文 HT
 
 ```
 
-列表可含空行与以 `#` 开头的注释行。
-
 ### <span class="concord-new-field">执行顺序</span> {#execution-order}
 
 **请求头重写 → URL 重写与 Map Local → 请求体 mock → 请求体重写 → 请求脚本**
 
 **响应头重写 → 响应体重写 → 响应脚本**
-
-请求与响应分别按以上顺序经过各阶段。
 
 ### <span class="concord-new-field">第一条命中</span> {#first-match}
 
@@ -62,25 +54,17 @@ HTTPS 主机位于 [`hostname`](index.md#hostname)，设备信任 CA。明文 HT
 ^https://api\.example\.com/v1/ https://api.example.com/v2/ 307
 ```
 
-字段之间以空格或制表符分隔。
-
 ```text
 http-response ^https://api\.example\.com/ "a b" "c d"
 ```
-
-双引号括起的片段是一个字段，可含空格，引号本身去掉。
 
 ```text
 http-request ^https://api\.example\.com/\d+ header-add X-Id "a\"b"
 ```
 
-引号内只有 `\"` 转义为 `"`，其余反斜杠原样保留，正则中可直接写 `\d`。
-
 ```text
 ^https://api\.example\.com/config data-type=json data="{"k":1}"
 ```
-
-`data="…"` 写法中，`=` 后的引号值可含空格，值内部的引号保留，JSON 写作 `data="{"k":1}"`。
 
 ```text
 ^https://ads\.example\.com/ reject-dict
@@ -93,8 +77,6 @@ URL 正则命中完整 URL 中的任一段时，该行即命中；`^` 将命中�
 ```
 
 正则默认区分大小写。`(?i)` 表示不区分大小写。
-
-URL 替换、头部正则替换、整头替换和正文正则替换使用以下引用：
 
 ### <span class="concord-new-field">$1</span> {#ref-1}
 
@@ -170,8 +152,6 @@ URL 替换、头部正则替换、整头替换和正文正则替换使用以下�
 
 ## <span class="concord-new-field">头部条件</span> {#头部条件}
 
-以下行在 URL 正则后、动作前带头部条件：
-
 - `header-rewrite`
 - `body-rewrite`
 - `map-local`
@@ -204,8 +184,6 @@ http-response ^https://api\.example\.com/ request-head "(?i)^X-App-Version: 2\."
 
 两个条件可同时出现，两者都命中时执行。每种条件至多出现一次，条件名不区分大小写。
 
-上例在请求带 `X-App-Version: 2.x`、且响应状态为 200 时，给响应加 `X-Seen: yes`。
-
 ### <span class="concord-new-field">头部文本</span> {#head-text}
 
 ```text
@@ -215,7 +193,7 @@ Content-Type: application/json
 
 ```
 
-头部条件按以上形式的文本判定。第一行是请求行或状态行，其后每行一个 `Name: value`，行尾 CRLF，末尾一个空行。
+行尾 CRLF，末尾一个空行。
 
 #### <span class="concord-new-field">请求行</span> {#head-text-request-line}
 
@@ -232,15 +210,13 @@ Host: api.example.com
 HTTP/1.1 404 Not Found
 ```
 
-响应头部文本的第一行是状态行。
-
 #### <span class="concord-new-field">头部名形式</span> {#head-text-header-names}
 
 ```text
 Content-Type: application/json
 ```
 
-该文本中的头部名呈首字母大写形式，如 `Content-Type`。
+头部名呈首字母大写形式。
 
 ### <span class="concord-new-field">判定时刻</span> {#head-condition-timing}
 
@@ -254,9 +230,6 @@ Content-Type: application/json
 ^https://ads\.example\.com/ reject-img
 ```
 
-第一行改写 URL 后继续发送；第二行返回 307 重定向；
-第三行直接返回 1×1 GIF，不访问上游。
-
 只执行第一条命中的行。动作名只认小写。
 
 ```text
@@ -269,13 +242,9 @@ Content-Type: application/json
 ^https://api\.example\.com/v1/ https://api.example.com/v2/ 307
 ```
 
-同上，动作写在替换 URL 后
-
 ```text
 ^https://ads\.example\.com/ reject-dict
 ```
-
-拒绝类动作，不带替换 URL
 
 ```text
 ^https://tracker\.example\.com/ _ reject
@@ -287,8 +256,6 @@ Content-Type: application/json
 ```text
 ^https://api\.example\.com/config url reject-dict
 ```
-
-动作写在 `url` 后
 
 ```text
 ^https://api\.example\.com/ "(?i)^User-Agent: .*OldApp" url-and-header reject-200
@@ -310,7 +277,7 @@ URL 与请求头文本两者都命中时执行
 - `302`
 - `307`
 
-以上动作带替换 URL。替换 URL 必填且不为 `_`。
+替换 URL 必填且不为 `_`。
 
 ### <span class="concord-new-field">拒绝类动作</span> {#url-rewrite-reject-actions}
 
@@ -408,8 +375,6 @@ URL 与请求头文本两者都命中时执行
 
 ## <span class="concord-new-field">header-rewrite</span> {#header-rewrite}
 
-以下两行分别为请求添加 `X-Client: concord`、删除响应中的 `X-Powered-By`：
-
 ```text
 ^https://api\.example\.com/ header-add X-Client concord
 http-response ^https://api\.example\.com/ header-del X-Powered-By
@@ -503,8 +468,6 @@ http-request ^https://api\.example\.com/legacy header-text-replace "^GET " "POST
 
 ## <span class="concord-new-field">body-rewrite</span> {#body-rewrite}
 
-以下一行将响应 JSON 的 `vip` 设为 `true`、`level` 设为 `9`：
-
 ```text
 http-response-jq ^https://api\.example\.com/user .vip = true | .level = 9
 ```
@@ -550,7 +513,9 @@ http-response ^https://api\.example\.com/ "vip":false "vip":true "level":0 "leve
 
 #### <span class="concord-new-field">含空格的正则与替换</span> {#body-regex-quoting}
 
-含空格的正则或替换以双引号括起。
+```text
+http-response ^https://api\.example\.com/ "vip": false "vip": true
+```
 
 ### <span class="concord-new-field">jq 形式</span> {#jq-形式}
 
@@ -581,8 +546,6 @@ http-response-jq ^https://api\.example\.com/ empty
 
 ## <span class="concord-new-field">map-local</span> {#map-local}
 
-以下一行给配置接口返回固定 JSON：
-
 ```text
 ^https://api\.example\.com/config data-type=json data="{"maintenance":false}" status-code=200
 ```
@@ -599,7 +562,7 @@ http-response-jq ^https://api\.example\.com/ empty
 ^https://api\.example\.com/config data-type=json data="{"maintenance":false}" status-code=200
 ```
 
-参数取 `data-type=json` 一类形式。参数顺序任意，参数名不区分大小写。
+参数顺序任意，参数名不区分大小写。
 
 ### <span class="concord-new-field">同一参数出现多次</span> {#map-local-duplicate-parameter}
 
@@ -694,19 +657,17 @@ base64 编码的正文，解码后应答。缺省 `Content-Type`：`application/
 ^https://api\.example\.com/notice data-type=text data="hello world" header="X-Source: local|Cache-Control: no-store"
 ```
 
-`header` 有两种写法：
-
 ```text
 ^https://api\.example\.com/notice data-type=text data="hello world" header="Name: value|Name2: value2"
 ```
 
-值含 `:` 时，`|` 分隔的每一段成为一个应答头部，如`header="Name: value|Name2: value2"`；
+值含 `:` 时，`|` 分隔的每一段成为一个应答头部。
 
 ```text
 ^https://api\.example\.com/notice data-type=text data=hello header=<base64>
 ```
 
-值不含 `:` 时，base64 解码结果的每一行成为一个应答头部，如 `header=<base64>`。
+值不含 `:` 时，base64 解码结果的每一行成为一个应答头部。
 
 同名头部可出现多条，应答中全部保留。
 

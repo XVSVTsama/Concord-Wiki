@@ -1,7 +1,5 @@
 # <span class="concord-new-title">HTTP engine</span> <span class="concord-new-badge">✦ New in Concord</span> {#http}
 
-Each key under `http` holds a list, one entry per item.
-
 ## <span class="concord-new-field">mitm</span> {#http-mitm}
 
 Each entry is one host to decrypt. With no port, 443 is meant:
@@ -23,8 +21,6 @@ http:
   mitm:
     - "*.example.com"
 ```
-
-No port means 443.
 
 ### <span class="concord-new-title">`*.example.com:*`</span> {#mitm-host-all-ports}
 
@@ -109,8 +105,6 @@ http:
     - "*.example.com"
 ```
 
-`mitm` decides which HTTPS is decrypted.
-
 ### <span class="concord-new-title">Division of `force-http-engine`</span> {#force-division}
 
 ```yaml
@@ -144,7 +138,7 @@ http:
     - ^http://example\.com/ https://example.com/ 302
 ```
 
-Each entry takes this form. The parts are space-separated, with no spaces inside a part.
+The parts are space-separated, with no spaces inside a part.
 
 ### <span class="concord-new-title">Regex matching</span> {#url-rewrite-matching}
 
@@ -301,7 +295,7 @@ http:
     - ^https://api\.example\.com/ request-add X-Client stash
 ```
 
-Each entry takes this form. The phase is `request` or `response`, deciding whether request or response headers are edited.
+The phase is `request` or `response`, deciding whether request or response headers are edited.
 
 ### <span class="concord-new-title">Execution order</span> {#header-rewrite-order}
 
@@ -384,7 +378,7 @@ http:
     - ^https://api\.example\.com/ response-jq del(.ads)
 ```
 
-Each entry takes this form. The phase is `request` or `response`.
+The phase is `request` or `response`.
 
 ### <span class="concord-new-title">Execution order</span> {#body-rewrite-order}
 
@@ -514,8 +508,6 @@ http:
         Content-Type: application/json
 ```
 
-With the same entry's `text` / `base64`, `status-code` and `headers` it forms one static response.
-
 ### <span class="concord-new-field">text</span> {#mock-text}
 
 Type: string. Omitted: the body is empty (with `base64` in the same entry, `base64` wins).
@@ -562,9 +554,6 @@ Type: integer. Omitted: `200`.
       status-code: 201
 ```
 
-`status-code` is the response status, independent of the body
-source (`text` / `base64`).
-
 ### <span class="concord-new-field">headers</span> {#mock-headers}
 
 Type: mapping, header names to values or value lists. Omitted: only the default `Content-Type`.
@@ -576,8 +565,6 @@ Type: mapping, header names to values or value lists. Omitted: only the default 
           - a
           - b
 ```
-
-`headers` gives the response headers.
 
 #### <span class="concord-new-title">List value</span> {#mock-headers-list}
 
@@ -724,7 +711,7 @@ With `false` it runs when the headers arrive and `body` does not appear.
       max-size: 1048576
 ```
 
-It belongs with `binary-mode` and `max-size` on the body-reading side. Those two act only when a body is read.
+Those two act only when a body is read.
 
 ### <span class="concord-new-field">binary-mode</span> {#script-binary-mode}
 
@@ -742,8 +729,6 @@ Type: boolean. Omitted: `false`.
       require-body: true
       binary-mode: true
 ```
-
-Used with `require-body: true`, the body the script reads takes this form.
 
 ### <span class="concord-new-field">max-size</span> {#script-max-size}
 

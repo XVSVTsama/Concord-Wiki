@@ -1,7 +1,5 @@
 # <span class="concord-new-title">规则、规则集与 IP 重写</span> <span class="concord-new-badge">✦ Concord 新增</span> {#rule}
 
-每行形式为 `类型,载荷,策略[,选项…]`。
-
 行排在配置自身规则之前，模块间按模块顺序，段内按行序。
 
 省略本段时配置自身规则不变。
@@ -21,8 +19,6 @@ DOMAIN-SUFFIX,ads.example.com,REJECT // 注释
 DOMAIN-SUFFIX,ads.example.com,REJECT # 注释
 DOMAIN-SUFFIX,ads.example.com,REJECT ; 注释
 ```
-
-行尾空格后的 `//`、`#`、`;` 为注释。
 
 ### <span class="concord-new-title">双引号载荷</span>
 
@@ -57,8 +53,6 @@ DEST-PORT,=>8000,Proxy
 DEST-PORT,=<8000,Proxy
 ```
 
-端口载荷的形式如上。
-
 `=>`、`=<` 与 `>=`、`<=` 同义。
 
 ### <span class="concord-new-title">策略与选项的位置</span>
@@ -70,11 +64,7 @@ IP-CIDR,10.0.0.0/8,no-resolve
 DOMAIN-SUFFIX,example.com,Proxy,extended-matching
 ```
 
-策略位于载荷之后，省略时为 `DIRECT`。
-
-策略省略时，选项可直接跟在载荷之后。
-
-选项位于策略之后。
+策略省略时为 `DIRECT`。
 
 ### <span class="concord-new-title">策略名对应</span>
 
@@ -97,7 +87,7 @@ DOMAIN-SUFFIX,example.net,Proxy
 https://cdn.test/rules.list,REJECT
 ```
 
-行首写 URL 时，该行同样为规则集规则，策略跟在 URL 之后。
+行首写 URL 时，该行同样为规则集规则。
 
 ## <span class="concord-new-title">DIRECT</span> {#direct}
 
@@ -200,7 +190,7 @@ DOMAIN,api.example.com,Proxy
 
 行排在配置自身规则之前，模块间按模块顺序，段内按行序。
 
-策略省略时为 `DIRECT`，选项可直接跟在载荷之后。
+策略省略时为 `DIRECT`。
 
 ## <span class="concord-new-title">DOMAIN-SUFFIX</span> {#domain-suffix}
 
@@ -213,7 +203,7 @@ DOMAIN-SUFFIX,example.com,Proxy
 
 行排在配置自身规则之前，模块间按模块顺序，段内按行序。
 
-策略省略时为 `DIRECT`，选项可直接跟在载荷之后。
+策略省略时为 `DIRECT`。
 
 ## <span class="concord-new-title">DOMAIN-KEYWORD</span> {#domain-keyword}
 
@@ -226,7 +216,7 @@ DOMAIN-KEYWORD,example,Proxy
 
 行排在配置自身规则之前，模块间按模块顺序，段内按行序。
 
-策略省略时为 `DIRECT`，选项可直接跟在载荷之后。
+策略省略时为 `DIRECT`。
 
 ## <span class="concord-new-title">DOMAIN-WILDCARD</span> {#domain-wildcard}
 
@@ -239,7 +229,7 @@ DOMAIN-WILDCARD,*.example.com,Proxy
 
 行排在配置自身规则之前，模块间按模块顺序，段内按行序。
 
-策略省略时为 `DIRECT`，选项可直接跟在载荷之后。
+策略省略时为 `DIRECT`。
 
 ## <span class="concord-new-title">DOMAIN-REGEX</span> {#domain-regex}
 
@@ -252,7 +242,7 @@ DOMAIN-REGEX,^api\d+\.example\.com$,Proxy
 
 行排在配置自身规则之前，模块间按模块顺序，段内按行序。
 
-策略省略时为 `DIRECT`，选项可直接跟在载荷之后。
+策略省略时为 `DIRECT`。
 
 ## <span class="concord-new-title">IP-CIDR</span> {#ip-cidr}
 
@@ -267,7 +257,7 @@ IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
 
 行排在配置自身规则之前，模块间按模块顺序，段内按行序。
 
-策略省略时为 `DIRECT`，选项可直接跟在载荷之后。
+策略省略时为 `DIRECT`。
 
 ## <span class="concord-new-title">IP-CIDR6</span> {#ip-cidr6}
 
@@ -282,7 +272,7 @@ IP-CIDR6,fd7a::/16,DIRECT,no-resolve
 
 行排在配置自身规则之前，模块间按模块顺序，段内按行序。
 
-策略省略时为 `DIRECT`，选项可直接跟在载荷之后。
+策略省略时为 `DIRECT`。
 
 ## <span class="concord-new-title">SRC-IP</span> {#src-ip}
 
@@ -297,7 +287,7 @@ SRC-IP,192.168.1.10,DIRECT
 
 行排在配置自身规则之前，模块间按模块顺序，段内按行序。
 
-策略省略时为 `DIRECT`，选项可直接跟在载荷之后。
+策略省略时为 `DIRECT`。
 
 ## <span class="concord-new-title">SRC-IP-CIDR</span> {#src-ip-cidr}
 
@@ -312,7 +302,7 @@ SRC-IP-CIDR,192.168.1.0/24,DIRECT
 
 行排在配置自身规则之前，模块间按模块顺序，段内按行序。
 
-策略省略时为 `DIRECT`，选项可直接跟在载荷之后。
+策略省略时为 `DIRECT`。
 
 ## <span class="concord-new-title">DEST-PORT</span> {#dest-port}
 
@@ -321,13 +311,13 @@ SRC-IP-CIDR,192.168.1.0/24,DIRECT
 DEST-PORT,>=8000,Proxy
 ```
 
-载荷为目标端口，形式为单值、范围、多值或比较，见页首。
+载荷为目标端口。
 
 最终规则的类型为 `DST-PORT`。
 
 行排在配置自身规则之前，模块间按模块顺序，段内按行序。
 
-策略省略时为 `DIRECT`，选项可直接跟在载荷之后。
+策略省略时为 `DIRECT`。
 
 ## <span class="concord-new-title">DST-PORT</span> {#dst-port}
 
@@ -336,13 +326,13 @@ DEST-PORT,>=8000,Proxy
 DST-PORT,443,Proxy
 ```
 
-载荷为目标端口，形式为单值、范围、多值或比较，见页首。
+载荷为目标端口。
 
 最终规则的类型为 `DST-PORT`，与 `DEST-PORT` 相同。
 
 行排在配置自身规则之前，模块间按模块顺序，段内按行序。
 
-策略省略时为 `DIRECT`，选项可直接跟在载荷之后。
+策略省略时为 `DIRECT`。
 
 ## <span class="concord-new-title">SRC-PORT</span> {#src-port}
 
@@ -351,11 +341,11 @@ DST-PORT,443,Proxy
 SRC-PORT,1024-65535,DIRECT
 ```
 
-载荷为来源端口，形式为单值、范围、多值或比较，见页首。
+载荷为来源端口。
 
 行排在配置自身规则之前，模块间按模块顺序，段内按行序。
 
-策略省略时为 `DIRECT`，选项可直接跟在载荷之后。
+策略省略时为 `DIRECT`。
 
 ## <span class="concord-new-title">IN-PORT</span> {#in-port}
 
@@ -364,11 +354,11 @@ SRC-PORT,1024-65535,DIRECT
 IN-PORT,7890,DIRECT
 ```
 
-载荷为入站端口，形式为单值、范围、多值或比较，见页首。
+载荷为入站端口。
 
 行排在配置自身规则之前，模块间按模块顺序，段内按行序。
 
-策略省略时为 `DIRECT`，选项可直接跟在载荷之后。
+策略省略时为 `DIRECT`。
 
 ## <span class="concord-new-title">PROCESS-NAME</span> {#process-name}
 
@@ -381,7 +371,7 @@ PROCESS-NAME,example-app,DIRECT
 
 行排在配置自身规则之前，模块间按模块顺序，段内按行序。
 
-策略省略时为 `DIRECT`，选项可直接跟在载荷之后。
+策略省略时为 `DIRECT`。
 
 ## <span class="concord-new-title">PROCESS-PATH</span> {#process-path}
 
@@ -394,7 +384,7 @@ PROCESS-PATH,/usr/bin/example-app,DIRECT
 
 行排在配置自身规则之前，模块间按模块顺序，段内按行序。
 
-策略省略时为 `DIRECT`，选项可直接跟在载荷之后。
+策略省略时为 `DIRECT`。
 
 ## <span class="concord-new-title">GEOIP</span> {#geoip}
 
@@ -409,7 +399,7 @@ GEOIP,CN,DIRECT,no-resolve
 
 行排在配置自身规则之前，模块间按模块顺序，段内按行序。
 
-策略省略时为 `DIRECT`，选项可直接跟在载荷之后。
+策略省略时为 `DIRECT`。
 
 ## <span class="concord-new-title">IP-ASN</span> {#ip-asn}
 
@@ -424,7 +414,7 @@ IP-ASN,13335,DIRECT,no-resolve
 
 行排在配置自身规则之前，模块间按模块顺序，段内按行序。
 
-策略省略时为 `DIRECT`，选项可直接跟在载荷之后。
+策略省略时为 `DIRECT`。
 
 ## <span class="concord-new-title">GEOSITE</span> {#geosite}
 
@@ -437,7 +427,7 @@ GEOSITE,cn,DIRECT
 
 行排在配置自身规则之前，模块间按模块顺序，段内按行序。
 
-策略省略时为 `DIRECT`，选项可直接跟在载荷之后。
+策略省略时为 `DIRECT`。
 
 ## <span class="concord-new-title">NETWORK</span> {#network}
 
@@ -451,7 +441,7 @@ NETWORK,TCP,DIRECT
 
 行排在配置自身规则之前，模块间按模块顺序，段内按行序。
 
-策略省略时为 `DIRECT`，选项可直接跟在载荷之后。
+策略省略时为 `DIRECT`。
 
 ## <span class="concord-new-title">PROTOCOL</span> {#protocol}
 
@@ -470,7 +460,7 @@ AND,((PROTOCOL,QUIC),(DEST-PORT,443)),Proxy
 
 行排在配置自身规则之前，模块间按模块顺序，段内按行序。
 
-策略省略时为 `DIRECT`，选项可直接跟在载荷之后。
+策略省略时为 `DIRECT`。
 
 ## <span class="concord-new-title">URL-REGEX</span> {#url-regex}
 
@@ -483,7 +473,7 @@ URL-REGEX,^https://ads\.example\.com/,REJECT
 
 行排在配置自身规则之前，模块间按模块顺序，段内按行序。
 
-策略省略时为 `DIRECT`，选项可直接跟在载荷之后。
+策略省略时为 `DIRECT`。
 
 ## <span class="concord-new-title">USER-AGENT</span> {#user-agent}
 
@@ -496,7 +486,7 @@ USER-AGENT,ExampleApp*,REJECT
 
 行排在配置自身规则之前，模块间按模块顺序，段内按行序。
 
-策略省略时为 `DIRECT`，选项可直接跟在载荷之后。
+策略省略时为 `DIRECT`。
 
 ## <span class="concord-new-title">SCRIPT</span> {#script}
 
@@ -511,7 +501,7 @@ SCRIPT,pick,Proxy,requires-resolve
 
 行排在配置自身规则之前，模块间按模块顺序，段内按行序。
 
-策略省略时为 `DIRECT`，选项可直接跟在载荷之后。
+策略省略时为 `DIRECT`。
 
 ## <span class="concord-new-title">RULE-SET</span> {#rule-set}
 
@@ -544,7 +534,7 @@ RULE-SET,rules.list,REJECT
 
 行排在配置自身规则之前，模块间按模块顺序，段内按行序。
 
-策略省略时为 `DIRECT`，选项可直接跟在载荷之后。
+策略省略时为 `DIRECT`。
 
 ## <span class="concord-new-title">DOMAIN-SET</span> {#domain-set}
 
@@ -561,7 +551,7 @@ DOMAIN-SET,https://cdn.test/domains.list,REJECT
 
 行排在配置自身规则之前，模块间按模块顺序，段内按行序。
 
-策略省略时为 `DIRECT`，选项可直接跟在载荷之后。
+策略省略时为 `DIRECT`。
 
 ## <span class="concord-new-title">AND</span> {#and}
 
@@ -570,13 +560,13 @@ DOMAIN-SET,https://cdn.test/domains.list,REJECT
 AND,((DOMAIN-SUFFIX,example.com),(DEST-PORT,443)),Proxy
 ```
 
-载荷为括号括起的子规则组，形式 `((类型,载荷),(类型,载荷))`；全部子规则命中时本行命中。
+载荷为子规则组；全部子规则命中时本行命中。
 
 子规则类型同本页各类型，子规则不带策略。
 
 行排在配置自身规则之前，模块间按模块顺序，段内按行序。
 
-策略省略时为 `DIRECT`，选项可直接跟在载荷之后。
+策略省略时为 `DIRECT`。
 
 ## <span class="concord-new-title">OR</span> {#or}
 
@@ -585,13 +575,13 @@ AND,((DOMAIN-SUFFIX,example.com),(DEST-PORT,443)),Proxy
 OR,((DOMAIN-SUFFIX,example.com),(DOMAIN-SUFFIX,example.net)),Proxy
 ```
 
-载荷为括号括起的子规则组，形式 `((类型,载荷),(类型,载荷))`；任一子规则命中时本行命中。
+载荷为子规则组；任一子规则命中时本行命中。
 
 子规则类型同本页各类型，子规则不带策略。
 
 行排在配置自身规则之前，模块间按模块顺序，段内按行序。
 
-策略省略时为 `DIRECT`，选项可直接跟在载荷之后。
+策略省略时为 `DIRECT`。
 
 ## <span class="concord-new-title">NOT</span> {#not}
 
@@ -600,13 +590,13 @@ OR,((DOMAIN-SUFFIX,example.com),(DOMAIN-SUFFIX,example.net)),Proxy
 NOT,((DOMAIN-SUFFIX,example.com)),Proxy
 ```
 
-载荷为括号括起的一个子规则，形式 `((类型,载荷))`；该子规则不命中时本行命中。
+载荷为一个子规则；该子规则不命中时本行命中。
 
 子规则类型同本页各类型，子规则不带策略。
 
 行排在配置自身规则之前，模块间按模块顺序，段内按行序。
 
-策略省略时为 `DIRECT`，选项可直接跟在载荷之后。
+策略省略时为 `DIRECT`。
 
 ## <span class="concord-new-title">no-resolve</span> {#no-resolve}
 
@@ -615,8 +605,6 @@ NOT,((DOMAIN-SUFFIX,example.com)),Proxy
 IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
 GEOIP,CN,DIRECT,no-resolve
 ```
-
-选项，位于策略之后；策略省略时可直接跟在载荷之后。
 
 ### <span class="concord-new-title">适用类型</span>
 
@@ -641,8 +629,6 @@ GEOIP,CN,DIRECT,no-resolve
 DOMAIN-SUFFIX,example.com,Proxy,extended-matching
 ```
 
-选项，位于策略之后；策略省略时可直接跟在载荷之后。
-
 ### <span class="concord-new-title">带本选项</span>
 
 带本选项时，域名同时匹配 SNI 与 Host 头。
@@ -657,8 +643,6 @@ DOMAIN-SUFFIX,example.com,Proxy,extended-matching
 [Rule]
 SCRIPT,pick,Proxy,requires-resolve
 ```
-
-选项，位于策略之后；策略省略时可直接跟在载荷之后。
 
 ### <span class="concord-new-title">适用类型</span>
 
@@ -679,8 +663,6 @@ SCRIPT,pick,Proxy,requires-resolve
 RULE-SET,https://cdn.test/rules.list,REJECT,update-interval=86400
 RULE-SET,https://cdn.test/rules.list,REJECT,update-interval=-1
 ```
-
-选项，形式为 `update-interval=<秒>`，位于策略之后。
 
 ### <span class="concord-new-title">适用类型</span>
 
@@ -713,8 +695,6 @@ RULE-SET,Mine,REJECT
 RULE-SET,Mine,REJECT
 ```
 
-引用形式是 `RULE-SET,<名称>,<策略>`。
-
 策略决定集内规则命中后的出站。
 
 集内规则的 `no-resolve` 仍生效。
@@ -735,7 +715,7 @@ RULE-SET,Mine,REJECT
 192.168.1.10 = drop
 ```
 
-每行形式为 `地址[/前缀] = 动作`，前缀长度可省， 单个地址按主机路由计。
+前缀长度可省，单个地址按主机路由计。
 
 ### <span class="concord-new-title">位置</span>
 

@@ -1,7 +1,5 @@
 # <span class="concord-new-title">脚本</span> <span class="concord-new-badge">✦ Concord 新增</span> {#script}
 
-每行形式为 `名称 = 参数,参数,…`，语法同[脚本](../../script.md)。
-
 行进入配置 `mitm.script`，跟在配置自身行之后，模块间按模块顺序，段内按行序。
 
 省略本段时配置 `mitm.script` 保持不变。
@@ -146,8 +144,6 @@ SCRIPT,pick,Proxy
 [Rule]
 SCRIPT,pick,Proxy
 ```
-
-引用形式为 `SCRIPT,<名称>,<策略>`。
 
 规则的策略决定命中后的出站，脚本本身不带策略。
 

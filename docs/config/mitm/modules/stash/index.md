@@ -10,7 +10,7 @@ description: "Concord MITM Stash 覆写（.stoverride）：顶层键、arguments
 name: Example
 ```
 
-Stash 覆写是 YAML 文档。同一份 YAML 可含下文各顶层键。
+同一份 YAML 可含下文各顶层键。
 
 ## <span class="concord-new-title">`arguments` 参数声明</span> {#arguments-declaration}
 
@@ -56,8 +56,6 @@ arguments:
     options: [HK, JP]
 ```
 
-上例含 `select` 参数 `region`。其 `default` 为 `HK`。
-
 ### <span class="concord-new-title">`*.example.com`</span> {#example-mitm-host}
 
 ```yaml
@@ -66,8 +64,6 @@ http:
     - "*.example.com"
 ```
 
-上例的 `mitm` 主机为 `*.example.com`。
-
 ### <span class="concord-new-title">`reject`</span> {#example-reject}
 
 ```yaml
@@ -75,8 +71,6 @@ http:
   url-rewrite:
     - ^https://ads\.example\.com/ - reject
 ```
-
-上例的 `url-rewrite` 为 `reject`。
 
 ### <span class="concord-new-title">`clean`</span> {#example-clean}
 
@@ -92,16 +86,12 @@ script-providers:
     url: https://cdn.test/clean.js
 ```
 
-`clean` 脚本挂在 API 响应上。其 `require-body` 为 `true`，脚本本体由 `script-providers.clean.url` 给出。
-
 ### <span class="concord-new-title">`REJECT` 规则</span> {#example-reject-rule}
 
 ```yaml
 rules:
   - DOMAIN-SUFFIX,ads.example.com,REJECT
 ```
-
-上例含一条 `REJECT` 规则。
 
 ## <span class="concord-new-title">生效形态</span> {#effective-form}
 
@@ -125,8 +115,6 @@ script-providers:
 dns:
 hosts:
 ```
-
-以上各键是映射。
 
 ```yaml
 rules:

@@ -6,8 +6,6 @@ description: "Concord MITM: HTTPS interception and decryption, rewrite lines, Ma
 
 MITM inspects and modifies HTTP requests and responses.
 
-An example `mitm` section:
-
 ```{.yaml linenums="1"}
 mitm:
   enable: true
@@ -24,7 +22,7 @@ hostname:
   - "api.example.com"
 ```
 
-HTTPS hosts written into `hostname` are decrypted. When the CA is trusted, the example decrypts only `api.example.com`.
+HTTPS hosts written into `hostname` are decrypted.
 
 ### <span class="concord-new-field">Plaintext HTTP</span> {#scope-http}
 
@@ -44,12 +42,8 @@ Other connections are forwarded as-is, without decryption.
 
 ## <span class="concord-new-field">Processing order</span> {#处理顺序}
 
-As a request leaves the client, it passes through, in order:
-
 **Request header rewrite → URL rewrite and Map Local → request body mock →
 request body rewrite → request scripts**
-
-Before a response reaches the client, it passes through, in order:
 
 **Response header rewrite → response body rewrite → response scripts**
 
@@ -72,13 +66,9 @@ mitm:
     - "-ads.example.com"
 ```
 
-This example decrypts subdomains of `example.com`, but excludes
-`ads.example.com`.
-
 ### <span class="concord-new-field">hostname syntax</span> {#hostname-语法}
 
-Each item can hold several comma-separated host entries. Entries support
-wildcard patterns (`*`, `?`); entries differing only in case are equivalent:
+Entries differing only in case are equivalent.
 
 ```yaml
 hostname:
@@ -88,7 +78,7 @@ hostname:
 
 #### <span class="concord-new-field">-</span> {#hostname-exclude}
 
-a `-` prefix means exclusion, as in `-ads.example.com`;
+Exclusion.
 
 ```yaml
 - "-ads.example.com"
@@ -96,7 +86,7 @@ a `-` prefix means exclusion, as in `-ads.example.com`;
 
 #### <span class="concord-new-field">:8443</span> {#hostname-port}
 
-a `:port` suffix restricts the entry to that port, as in `api.example.com:8443`; IPv6 addresses use square brackets;
+Restricts the entry to that port.
 
 ```yaml
 - "api.example.com:8443"
@@ -112,7 +102,7 @@ a `:port` suffix restricts the entry to that port, as in `api.example.com:8443`;
 - "-<ip-address>"
 ```
 
-Token entries carry no port. A `-` prefix means exclusion.
+Token entries carry no port.
 
 #### <span class="concord-new-field">&lt;ipv4-address&gt;</span> {#hostname-ipv4-address}
 
@@ -123,7 +113,7 @@ Token entries carry no port. A `-` prefix means exclusion.
 - "-<ipv4-address>"
 ```
 
-Token entries carry no port. A `-` prefix means exclusion.
+Token entries carry no port.
 
 #### <span class="concord-new-field">&lt;ipv6-address&gt;</span> {#hostname-ipv6-address}
 
@@ -134,7 +124,7 @@ Token entries carry no port. A `-` prefix means exclusion.
 - "-<ipv6-address>"
 ```
 
-Token entries carry no port. A `-` prefix means exclusion.
+Token entries carry no port.
 
 #### <span class="concord-new-field">&lt;simple-hostname&gt;</span> {#hostname-simple-hostname}
 
@@ -145,11 +135,11 @@ Token entries carry no port. A `-` prefix means exclusion.
 - "-<simple-hostname>"
 ```
 
-Token entries carry no port. A `-` prefix means exclusion.
+Token entries carry no port.
 
 #### <span class="concord-new-field">api.example.com.</span> {#hostname-trailing-dot}
 
-a trailing `.` is equivalent to no trailing `.`, so `api.example.com.` is the same as `api.example.com`;
+Equivalent to no trailing `.`.
 
 ```yaml
 - "api.example.com."
@@ -158,7 +148,7 @@ a trailing `.` is equivalent to no trailing `.`, so `api.example.com.` is the sa
 
 #### <span class="concord-new-field">fd7a::1</span> {#hostname-bare-ipv6}
 
-a bare IPv6 address (several `:`) does not restrict the port; square brackets restrict it, as in `[fd7a::1]:8443`.
+Does not restrict the port.
 
 ```yaml
 - "fd7a::1"
@@ -203,8 +193,7 @@ skip-server-cert-verify: true
 ## <span class="concord-new-field">skip-server-cert-verify-hostname</span> {#skip-server-cert-verify-hostname}
 
 A list, empty by default. When `skip-server-cert-verify` is off, this
-lists hosts individually exempted from verification. Same syntax as
-[`hostname`](#hostname).
+lists hosts individually exempted from verification.
 
 ```yaml
 skip-server-cert-verify-hostname:
@@ -231,7 +220,7 @@ client-source-address:
   - "-192.168.1.10"
 ```
 
-Once filled in, only clients from these source addresses or CIDRs are decrypted for. Each item can also hold several comma-separated addresses or CIDRs, and a `-` prefix means exclusion.
+Once filled in, only clients from these source addresses or CIDRs are decrypted for.
 
 ### <span class="concord-new-field">TUN source</span> {#client-source-address-tun}
 
@@ -269,7 +258,7 @@ h2: true
 
 ## <span class="concord-new-field">url-rewrite</span> {#url-rewrite}
 
-A list, empty by default; each item is one rule line. URL rewriting,
+A list, empty by default. URL rewriting,
 redirection, and request rejection. For the syntax, see
 [Rewrite lines](rewrite.md#url-rewrite).
 
@@ -280,7 +269,7 @@ url-rewrite:
 
 ## <span class="concord-new-field">header-rewrite</span> {#header-rewrite}
 
-A list, empty by default; each item is one rule line. Addition, removal,
+A list, empty by default. Addition, removal,
 and modification of request or response headers. For the syntax, see
 [Rewrite lines](rewrite.md#header-rewrite).
 
@@ -291,7 +280,7 @@ header-rewrite:
 
 ## <span class="concord-new-field">body-rewrite</span> {#body-rewrite}
 
-A list, empty by default; each item is one rule line. Request or
+A list, empty by default. Request or
 response body rewriting with regexes or jq. For the syntax, see
 [Rewrite lines](rewrite.md#body-rewrite).
 
@@ -302,7 +291,7 @@ body-rewrite:
 
 ## <span class="concord-new-field">map-local</span> {#map-local}
 
-A list, empty by default; each item is one rule line. Requests are
+A list, empty by default. Requests are
 answered directly with local data, without going upstream. For the
 syntax, see [Rewrite lines](rewrite.md#map-local).
 
@@ -313,7 +302,7 @@ map-local:
 
 ## <span class="concord-new-field">request-body-mock</span> {#request-body-mock}
 
-A list, empty by default; each item is one rule line. The request body
+A list, empty by default. The request body
 is replaced with local data, then sent upstream. Same parameters as
 `map-local`, but without `status-code`. For the syntax, see
 [Rewrite lines](rewrite.md#request-body-mock).
@@ -325,7 +314,7 @@ request-body-mock:
 
 ## <span class="concord-new-field">script</span> {#script}
 
-A list, empty by default; each item is one rule line. QuickJS script
+A list, empty by default. QuickJS script
 lines. For the syntax and runtime API, see [Scripts](script.md).
 
 ```yaml
@@ -335,7 +324,7 @@ script:
 
 ## <span class="concord-new-field">modules</span> {#modules}
 
-A list, empty by default: the modules to enable.
+A list, empty by default.
 
 ```yaml
 modules:
@@ -350,13 +339,10 @@ For module declaration, parameters, and policy mapping, see the [module overview
 - Quantumult X
 - Stash
 
-The four module formats above are supported.
-
 ## <span class="concord-new-field">module-policy</span> {#module-policy}
 
 A mapping, empty by default. It maps policy names written in modules to
-outbound names in the configuration. See the example in the
-[module overview](modules/index.md).
+outbound names in the configuration.
 
 ```yaml
 module-policy:

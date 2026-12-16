@@ -38,8 +38,6 @@ script-providers:
     url: https://cdn.test/daily.js
 ```
 
-`name` 对应 `script-providers` 中同名项。
-
 ### <span class="concord-new-title">`timeout`、`argument`</span> {#cron-script-shared-fields}
 
 ```yaml
@@ -270,8 +268,6 @@ cron:
     url: https://cdn.test/clean.js
 ```
 
-`url` 是脚本本体的远程地址，位于 `script-providers` 的某个脚本名之下。
-
 ### <span class="concord-new-field">path</span> {#path}
 
 类型：字符串。省略时：取同项的 `payload`（`url` 已给时以 `url` 为准）。
@@ -280,8 +276,6 @@ cron:
   clean:
     path: clean.js
 ```
-
-`path` 是脚本本体的路径，与 `url`、`payload` 并列在同一脚本名之下。三者的优先顺序见上。
 
 ### <span class="concord-new-field">payload</span> {#payload}
 
@@ -293,7 +287,7 @@ cron:
       $done();
 ```
 
-`payload` 是脚本全文，直接写在覆写内，常用 YAML 块标量（`|`）保留换行。
+`payload` 是脚本全文。
 
 #### <span class="concord-new-title">优先级</span> {#cron-payload-precedence}
 
@@ -302,5 +296,3 @@ cron:
     payload: |
       $done();
 ```
-
-它是三者中优先级最低的一项。`url`、`path` 都不给时才生效。

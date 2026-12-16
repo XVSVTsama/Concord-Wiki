@@ -5,14 +5,6 @@ description: "Плагины Loon MITM в Concord: объявления [Argumen
 
 # <span class="concord-new-title">Плагины Loon</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#loon}
 
-Часть разделов у плагинов Loon общая с модулями Surge, а сверх того
-есть:
-
-- `[Argument]` настраиваемые аргументы
-- `[Remote Rule]` удалённые наборы правил
-- `[Rewrite]` устаревшие и новые строки
-- `[Script]` новые строки
-
 ```text
 #!name=Example
 [Argument]
@@ -37,8 +29,7 @@ enabled = switch,true
 host = input,api.example.com
 ```
 
-`[Argument]` объявляет переключатель `enabled` и текст `host`. Их
-значения можно менять в настройках модуля.
+Их значения можно менять в настройках модуля.
 
 ### <span class="concord-new-title">[Rule]</span>
 
@@ -55,9 +46,7 @@ DOMAIN-SUFFIX,example.com
 ^https://api\.example\.com/ header-add X-Host {host}
 ```
 
-Первые две строки `[Rewrite]` — устаревшие: отклонить запрос и добавить
-заголовок запроса, при этом `{host}` заменяется значением аргумента
-`host`.
+`{host}` заменяется значением аргумента `host`.
 
 ### <span class="concord-new-title">[Rewrite]: новая строка</span>
 
@@ -65,25 +54,17 @@ DOMAIN-SUFFIX,example.com
 response if ${enabled} == true && ${url} ~= /^https:\/\/api\.example\.com\// then response.json.delete("data.ads")
 ```
 
-Третья — строка нового стиля: когда переключатель истинен и URL
-совпадает, `data.ads` удаляется из JSON ответа.
-
 ### <span class="concord-new-title">[Script]</span>
 
 ```text
 cron "0 9 * * *" then script("https://cdn.test/daily.js") with tag="Daily"
 ```
 
-`[Script]` — строка скрипта нового стиля со временем запуска в 9 часов
-каждый день.
-
 ### <span class="concord-new-title">[MITM]</span>
 
 ```text
 hostname = api.example.com, ads.example.com
 ```
-
-`hostname` в `[MITM]` перечисляет `api.example.com` и `ads.example.com`.
 
 ### <span class="concord-new-title">Общие разделы</span>
 
@@ -107,38 +88,24 @@ hostname = api.example.com, ads.example.com
 
 ## <span class="concord-new-title">Аргументы</span> {#argument}
 
-Объявления аргументов в `[Argument]` и использование их значений — в
-разделе [Аргументы](argument.md).
+См. [Аргументы](argument.md).
 
 ## <span class="concord-new-title">Общая конфигурация: псевдонимы и отличия</span> {#general-aliases}
 
-Псевдонимы ключей Surge в `[General]` и отличия от Surge — в разделе
-[Общая конфигурация: псевдонимы и отличия](general.md).
+См. [Общая конфигурация: псевдонимы и отличия](general.md).
 
 ## <span class="concord-new-title">Правила и удалённые наборы правил</span> {#rule-remote-rule}
 
-Форма строк правил в `[Rule]` и удалённых наборов правил в
-`[Remote Rule]` — в разделе
-[Правила и удалённые наборы правил](rule.md).
+См. [Правила и удалённые наборы правил](rule.md).
 
 ## <span class="concord-new-title">Перезапись (устаревший синтаксис)</span> {#rewrite-legacy}
-
-Устаревшие строки `[Rewrite]` включают:
-
-- действия отказа
-- перезапись URL
-- действия с заголовками
-- действия с телом
-- подмену тела
 
 См. [Перезапись (устаревший синтаксис)](rewrite-legacy.md).
 
 ## <span class="concord-new-title">Перезапись (новый синтаксис)</span> {#rewrite-new}
 
-Строки нового стиля в `[Rewrite]` — условия, захваты, действия и
-строки — в разделе [Перезапись (новый синтаксис)](rewrite-new.md).
+См. [Перезапись (новый синтаксис)](rewrite-new.md).
 
 ## <span class="concord-new-title">Скрипты (новый синтаксис)</span> {#script-new}
 
-Строки скриптов нового стиля в `[Script]` — триггеры, аргументы и
-параметры `with` — в разделе [Скрипты (новый синтаксис)](script.md).
+См. [Скрипты (новый синтаксис)](script.md).

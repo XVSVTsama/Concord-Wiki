@@ -1,7 +1,5 @@
 # <span class="concord-new-title">Scripts</span> <span class="concord-new-badge">✦ New in Concord</span> {#script}
 
-Each line is `name = parameter,parameter,…`, with the syntax of [Scripts](../../script.md).
-
 The lines enter the configuration's `mitm.script` after its own lines, in module order and then line order.
 
 Omitting this section leaves the configuration's `mitm.script` unchanged.
@@ -146,8 +144,6 @@ It answers whether that rule matches.
 [Rule]
 SCRIPT,pick,Proxy
 ```
-
-The reference form is `SCRIPT,<name>,<policy>`.
 
 The rule's policy decides the outbound on a match, and the script itself carries no policy.
 

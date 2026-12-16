@@ -1,8 +1,5 @@
 # <span class="concord-new-title">HTTP-движок</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#http}
 
-Каждый ключ под `http` содержит список, по одной записи в
-элементе.
-
 ## <span class="concord-new-field">mitm</span> {#http-mitm}
 
 Каждая запись — один хост для расшифровки. Без порта имеется в
@@ -25,8 +22,6 @@ http:
   mitm:
     - "*.example.com"
 ```
-
-Без порта — 443.
 
 ### <span class="concord-new-title">`*.example.com:*`</span> {#mitm-host-all-ports}
 
@@ -111,8 +106,6 @@ http:
     - "*.example.com"
 ```
 
-`mitm` определяет, какой HTTPS расшифровывается.
-
 ### <span class="concord-new-title">Разделение `force-http-engine`</span> {#force-division}
 
 ```yaml
@@ -146,7 +139,7 @@ http:
     - ^http://example\.com/ https://example.com/ 302
 ```
 
-Каждая запись — эта форма. Части разделены пробелами и пробелов не содержат.
+Части разделены пробелами и пробелов не содержат.
 
 ### <span class="concord-new-title">Сопоставление регулярного выражения</span> {#url-rewrite-matching}
 
@@ -303,7 +296,7 @@ http:
     - ^https://api\.example\.com/ request-add X-Client stash
 ```
 
-Каждая запись — эта форма. Фаза — `request` или `response`, определяющая, заголовки запроса или ответа редактируются.
+Фаза — `request` или `response`, определяющая, заголовки запроса или ответа редактируются.
 
 ### <span class="concord-new-title">Порядок выполнения</span> {#header-rewrite-order}
 
@@ -386,7 +379,7 @@ http:
     - ^https://api\.example\.com/ response-jq del(.ads)
 ```
 
-Каждая запись — эта форма. Фаза — `request` или `response`.
+Фаза — `request` или `response`.
 
 ### <span class="concord-new-title">Порядок выполнения</span> {#body-rewrite-order}
 
@@ -516,8 +509,6 @@ http:
         Content-Type: application/json
 ```
 
-С `text` / `base64`, `status-code` и `headers` той же записи оно образует один статичный ответ.
-
 ### <span class="concord-new-field">text</span> {#mock-text}
 
 Тип: строка. Опущен: тело пустое (при `base64` в той же записи побеждает `base64`).
@@ -564,9 +555,6 @@ http:
       status-code: 201
 ```
 
-`status-code` — статус ответа, независимый от источника тела
-(`text` / `base64`).
-
 ### <span class="concord-new-field">headers</span> {#mock-headers}
 
 Тип: сопоставление, имена заголовков к значениям или спискам значений. Опущен: только `Content-Type` по умолчанию.
@@ -578,8 +566,6 @@ http:
           - a
           - b
 ```
-
-`headers` даёт заголовки ответа.
 
 #### <span class="concord-new-title">Значение-список</span> {#mock-headers-list}
 
@@ -726,7 +712,7 @@ http:
       max-size: 1048576
 ```
 
-Он принадлежит вместе с `binary-mode` и `max-size` к стороне чтения тела. Те два действуют, только когда тело читается.
+Те два действуют, только когда тело читается.
 
 ### <span class="concord-new-field">binary-mode</span> {#script-binary-mode}
 
@@ -744,8 +730,6 @@ http:
       require-body: true
       binary-mode: true
 ```
-
-При совместном использовании с `require-body: true` тело, которое читает скрипт, принимает эту форму.
 
 ### <span class="concord-new-field">max-size</span> {#script-max-size}
 

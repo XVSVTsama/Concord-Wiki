@@ -1,16 +1,10 @@
 # <span class="concord-new-title">Аргументы</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#argument}
 
-Одна строка объявляет один аргумент; значения аргументов можно менять в
-настройках модуля:
+Значения аргументов можно менять в настройках модуля:
 
 ```text
 имя = элемент[,значения…][,type=string|number|boolean][,tag=<метка>][,desc=<описание>]
 ```
-
-Имя аргумента стоит слева от `=`; первый пункт справа — элемент
-управления, за ним значения и именованные пункты, разделённые
-запятыми. Значение в двойных кавычках может содержать запятые;
-кавычки не входят в значение.
 
 ## <span class="concord-new-field">Элементы управления</span>
 
@@ -19,8 +13,6 @@
 ```text
 host = input,api.example.com,tag=Хост API
 ```
-
-`input` — элемент ввода текста.
 
 #### <span class="concord-new-title">По умолчанию</span>
 
@@ -46,17 +38,13 @@ price = input,9.99,type=number
 host = input,"a,b"
 ```
 
-Значения стоят между элементом и именованными пунктами, значение в
-двойных кавычках может содержать запятые.
-
 ### <span class="concord-new-title">select</span> {#select}
 
 ```text
 level = select,1,2,3,type=number,tag=Уровень
 ```
 
-`select` — элемент выбора одного варианта. Каждое значение после
-элемента — вариант, хотя бы один.
+Хотя бы один вариант.
 
 #### <span class="concord-new-title">По умолчанию</span>
 
@@ -82,7 +70,7 @@ level = select,1,2,3,type=number,tag=Уровень
 enabled = switch,true,tag=Включить
 ```
 
-`switch` — элемент-переключатель, значения — только `true` и `false`.
+Значения — только `true` и `false`.
 
 #### <span class="concord-new-title">По умолчанию</span>
 
@@ -104,16 +92,13 @@ enabled = switch,true,type=boolean
 
 ## <span class="concord-new-field">Именованные пункты</span>
 
-Именованные пункты идут после значений.
-
 ### <span class="concord-new-title">type</span> {#type}
 
 ```text
 price = input,9.99,type=number
 ```
 
-`type` объявляет тип значения аргумента; имя и значение без учёта
-регистра:
+Имя и значение без учёта регистра:
 
 - `string`
 - `number`
@@ -166,19 +151,11 @@ host = input,api.example.com,tag=Хост API
 host = input,api.example.com,tag=Хост,API
 ```
 
-Значение `tag` может содержать запятые: сегменты через запятую после
-него без имени именованного пункта принадлежат тексту `tag`, до
-следующего именованного пункта. Поэтому значения аргумента стоят перед
-`tag`.
-
 #### <span class="concord-new-title">Отображаемый текст</span>
 
 ```text
 host = input,api.example.com,tag=Хост API
 ```
-
-`tag` определяет только отображаемый текст и не меняет значение
-аргумента.
 
 ### <span class="concord-new-title">desc</span> {#desc}
 
@@ -195,10 +172,6 @@ enabled = switch,true,tag=Включить,desc=Пример описания
 enabled = switch,true,desc=Пример,описание
 ```
 
-Как и у `tag`, значение `desc` может содержать запятые, и сегменты через
-запятую после него без имени именованного пункта принадлежат тексту
-`desc`.
-
 #### <span class="concord-new-title">Отображение и порядок</span>
 
 ```text
@@ -206,9 +179,7 @@ enabled = switch,true,tag=Включить,desc=Пример описания
 enabled = switch,true,desc=Пример описания,tag=Включить
 ```
 
-`desc` определяет только отображаемый текст и не меняет значение
-аргумента. Порядок относительно `tag` свободен, каждый начинается со
-своего имени именованного пункта.
+Порядок относительно `tag` свободен.
 
 ## <span class="concord-new-field">Использование значений аргументов</span>
 
@@ -229,7 +200,6 @@ enabled = switch,true,desc=Пример описания,tag=Включить
 ```
 
 Подстановка выполняется до того, как строка читается по её синтаксису.
-Результат является частью текста строки.
 
 ### <span class="concord-new-title">${host}</span> {#dollar-brace-name}
 
@@ -274,9 +244,6 @@ response if ${enabled} == true then response.header.set("X-Host", "${host}")
 cron "0 9 * * *" then script("daily.js", {${host}, ${enabled}})
 ```
 
-Аргумент скрипта нового стиля, записанный `{${имя}, ${имя}}`, образует
-объект аргументов.
-
 #### <span class="concord-new-title">Ключи и значения</span>
 
 ```text
@@ -292,8 +259,7 @@ cron "0 9 * * *" then script("daily.js", {${host}, ${enabled}})
 argument=[{host},{enabled}]
 ```
 
-`argument=[{имя},{имя}]` устаревшей строки скрипта образует объект
-аргументов: аргументы соответствуют по именам, типы сохраняются.
+Аргументы соответствуют по именам, типы сохраняются.
 
 ### <span class="concord-new-title">argument={host,enabled}</span> {#argument-set}
 
@@ -301,8 +267,7 @@ argument=[{host},{enabled}]
 argument={host,enabled}
 ```
 
-`argument={имя,имя}` устаревшей строки скрипта образует объект
-аргументов: аргументы соответствуют по именам, типы сохраняются.
+Аргументы соответствуют по именам, типы сохраняются.
 
 #### <span class="concord-new-title">Аргумент без значения</span>
 

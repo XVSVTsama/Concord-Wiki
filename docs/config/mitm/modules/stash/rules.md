@@ -7,7 +7,7 @@ rules:
   - DOMAIN-SUFFIX,ads.example.com,REJECT
 ```
 
-`rules` 每项一行规则，语法同 Surge 的 `[Rule]`。形式为 `类型,载荷,策略[,选项…]`。
+`rules` 每项一行规则，语法同 Surge 的 `[Rule]`。
 
 ## <span class="concord-new-title">位置与顺序</span> {#rules-position-order}
 
@@ -25,8 +25,6 @@ rules:
 rules:
   - RULE-SET,extra,DIRECT
 ```
-
-引用 `rule-providers` 声明的规则集时，写此形态：
 
 ```yaml
 rules:
@@ -122,8 +120,6 @@ rule-providers:
       - ads.example.com
 ```
 
-每项是一个域名。
-
 #### <span class="concord-new-title">ipcidr</span> {#behavior-ipcidr}
 
 ```yaml
@@ -132,8 +128,6 @@ rule-providers:
     payload:
       - 203.0.113.0/24
 ```
-
-每项是一个 CIDR。
 
 #### <span class="concord-new-title">classical</span> {#behavior-classical}
 
@@ -163,8 +157,6 @@ rules:
     format: mrs
 ```
 
-`format` 是规则集内容的格式。
-
 #### <span class="concord-new-title">远程与内联</span> {#format-remote-inline}
 
 ```yaml
@@ -180,7 +172,7 @@ rules:
     format: yaml
 ```
 
-内容格式为 `yaml`。`behavior: classical` 时格式为 `yaml` 或 `text`。
+`behavior: classical` 时格式为 `yaml` 或 `text`。
 
 #### <span class="concord-new-title">text</span> {#format-text}
 
@@ -188,15 +180,13 @@ rules:
     format: text
 ```
 
-内容格式为 `text`。`behavior: classical` 时格式为 `yaml` 或 `text`。
+`behavior: classical` 时格式为 `yaml` 或 `text`。
 
 #### <span class="concord-new-title">mrs</span> {#format-mrs}
 
 ```yaml
     format: mrs
 ```
-
-内容格式为 `mrs`。
 
 ### <span class="concord-new-field">type</span> {#type}
 
@@ -205,8 +195,6 @@ rules:
 ```yaml
     type: inline
 ```
-
-`type` 决定规则集内容的来源。
 
 #### <span class="concord-new-title">inline</span> {#type-inline}
 
@@ -247,8 +235,6 @@ rules:
     url: https://cdn.test/remote.mrs
 ```
 
-`url` 是远程规则集的地址，与 `behavior`、`format` 并列。
-
 #### <span class="concord-new-title">内容读法</span> {#rule-provider-url-reading}
 
 ```yaml
@@ -275,8 +261,6 @@ rules:
 ```yaml
     interval: 86400
 ```
-
-`interval` 是 `url` 规则集的更新间隔，位于同一规则集声明内。
 
 #### <span class="concord-new-title">作用对象</span> {#interval-target}
 

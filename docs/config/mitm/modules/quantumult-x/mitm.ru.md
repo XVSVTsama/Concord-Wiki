@@ -6,7 +6,7 @@
 hostname = *.example.com
 ```
 
-Форма — `ключ = значение`. Имена ключей не зависят от регистра.
+Имена ключей не зависят от регистра.
 
 ### <span class="concord-new-title">Голые строки или раздел `[mitm]`</span> {#bare-or-mitm}
 
@@ -35,7 +35,7 @@ hostname = api.example.org:8443
 
 ### <span class="concord-new-title">Список хостов</span> {#hostname-list}
 
-Значение — список хостов через запятую. Синтаксис записей — как в [`hostname`](../../index.md#hostname) профиля.
+Синтаксис записей — как в [`hostname`](../../index.md#hostname) профиля.
 
 ### <span class="concord-new-title">Подстановки `*` и `?`</span> {#hostname-wildcard}
 
@@ -43,8 +43,6 @@ hostname = api.example.org:8443
 hostname = *.example.com
 hostname = api?.example.org
 ```
-
-`*` и `?` — подстановки.
 
 ### <span class="concord-new-title">Префикс `-`</span> {#hostname-exclude}
 
@@ -132,7 +130,7 @@ skip_src_ip = 192.168.1.10, 192.168.1.11
 
 ### <span class="concord-new-title">Список IP</span> {#skip-src-ip-list}
 
-Значение — список IP через запятую. Пустые записи не учитываются.
+Пустые записи не учитываются.
 
 ### <span class="concord-new-title">По умолчанию</span> {#skip-src-ip-default}
 
@@ -155,7 +153,7 @@ hostname-disabled = ads.example.com
 
 ### <span class="concord-new-title">Список хостов</span> {#hostname-disabled-list}
 
-Значение — список хостов через запятую. Синтаксис записей — как в `hostname`.
+Синтаксис записей — как в `hostname`.
 
 ### <span class="concord-new-title">По умолчанию</span> {#hostname-disabled-default}
 

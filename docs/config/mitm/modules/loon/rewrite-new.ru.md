@@ -1,16 +1,9 @@
 # <span class="concord-new-title">Перезапись (новый синтаксис)</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#rewrite-new}
 
-Порядок строки нового стиля — этап, условие, `then`, действия;
-действия соединены через `|` и выполняются в порядке записи.
-
 ```text
 request if <условие> then <действие>[ | <действие>…]
 response if <условие> then <действие>[ | <действие>…]
 ```
-
-Строка `request` выполняется на этапе запроса, строка `response` — на
-этапе ответа; когда условие выполняется, запускаются действия после
-`then`.
 
 ## <span class="concord-new-field">Условия</span> {#condition}
 
@@ -19,10 +12,6 @@ request if ${request.method} == "POST" then request.header.set("X-Env", "prod")
 request if ${url} ~= /api/ then reject(403)
 ```
 
-Одиночный тест — `${переменная} == <значение>` (равенство) или
-`${переменная} ~= /<регулярное выражение>/[ims]` (совпадение по
-регулярному выражению).
-
 ### <span class="concord-new-title">Комбинация</span>
 
 ```text
@@ -30,8 +19,7 @@ request if ${request.method} == "POST" && ${url} ~= /api/ then reject(403)
 request if ${url} ~= /api/ || ${url} ~= /cdn/ then reject(403)
 ```
 
-Тесты комбинируются через `&&`, `\|\|` и скобки. `&&` группируется
-раньше `\|\|`.
+`&&` группируется раньше `\|\|`.
 
 ```text
 request if ${request.method} == "POST" && ${url} ~= /^https:\/\/api\.example\.com\// then request.header.set("X-Env", "prod")
@@ -44,18 +32,11 @@ response if ${response.status} == 200 && ${response.header['Content-Type']} ~= /
 request if ${request.method} == "POST" && ${url} ~= /^https:\/\/api\.example\.com\// then request.header.set("X-Env", "prod")
 ```
 
-Условие первой строки — метод запроса `POST` и совпадение URL, действие
-— установка заголовка запроса `X-Env`.
-
 ### <span class="concord-new-title">Вторая строка</span>
 
 ```text
 response if ${response.status} == 200 && ${response.header['Content-Type']} ~= /^application\/json/ then response.json.delete("data.ads")
 ```
-
-Условие второй строки — код состояния 200 и заголовок ответа
-`Content-Type`, совпадающий с регулярным выражением JSON, действие —
-удаление `data.ads`.
 
 ### <span class="concord-new-title">==</span> {#equals}
 
@@ -63,8 +44,7 @@ response if ${response.status} == 200 && ${response.header['Content-Type']} ~= /
 request if ${request.method} == "POST" then request.header.set("X-Env", "prod")
 ```
 
-Одиночный тест записывается `${переменная} == <значение>` и выполняется,
-когда переменная равна значению.
+Выполняется, когда переменная равна значению.
 
 ### <span class="concord-new-title">~=</span> {#regex-match}
 
@@ -73,11 +53,7 @@ request if ${url} ~= /^https:\/\/api\.example\.com\// then reject(403)
 request if ${url} ~= ${pattern} then reject(403)
 ```
 
-Одиночный тест записывается `${переменная} ~= /<регулярное
-выражение>/[ims]` и выполняется при совпадении. Флаги регулярного
-выражения — `i`, `m` и `s`, записываются после него; регулярное
-выражение может также задаваться строковым аргументом, как в `${url} ~=
-${pattern}`.
+Флаги регулярного выражения — `i`, `m` и `s`, записываются после него; регулярное выражение может также задаваться строковым аргументом, как в `${url} ~= ${pattern}`.
 
 Объекты условия строки `request` не включают состояние ответа и
 заголовки ответа. Внутри `\|\|` или группы в скобках тесты URL и тесты
@@ -147,8 +123,7 @@ request if ${request.header['X-Env']} == null && ${url} ~= /api/ then request.he
 request if ${request.header['X-Env']} == null && ${url} ~= /api/ then request.header.set("X-Env", "prod")
 ```
 
-Значение `==` — строка, выполняется при равенстве целиком. `== null`
-означает, что заголовка нет.
+`== null` означает, что заголовка нет.
 
 #### <span class="concord-new-title">~=</span>
 
@@ -200,14 +175,9 @@ response if ${enabled} == true && ${url} ~= /api/ then response.json.delete("dat
 
 ## <span class="concord-new-field">Захваты</span> {#capture}
 
-`as <имя>` после `~=` захватывает группы регулярного выражения:
-
 ```text
 request if ${url} ~= /^https:\/\/old\.example\.com(\/.*)$/ as m then url.replace("https://new.example.com${m.1}")
 ```
-
-`${m.1}` — первая захватывающая группа регулярного выражения: часть пути
-старого URL.
 
 ### <span class="concord-new-title">as m</span> {#as-capture}
 
@@ -215,9 +185,7 @@ request if ${url} ~= /^https:\/\/old\.example\.com(\/.*)$/ as m then url.replace
 request if ${url} ~= /^https:\/\/old\.example\.com(\/.*)$/ as m then url.replace("https://new.example.com${m.1}")
 ```
 
-Захват записывается после одиночного теста URL по регулярному выражению.
-Имя захвата отличается от каждого имени аргумента, а имена захватов
-отличаются друг от друга.
+Имя захвата отличается от каждого имени аргумента, а имена захватов отличаются друг от друга.
 
 ### <span class="concord-new-title">${m.1}</span> {#capture-group}
 
@@ -236,7 +204,7 @@ request if ${url} ~= /^https:\/\/old\.example\.com(\/.*)$/ as m then url.replace
 response if ${url} ~= /api/ then response.header.set("X-Env", "prod") | response.json.delete("data.ads")
 ```
 
-Действия соединены через `|` и выполняются в порядке записи.
+Выполняются в порядке записи.
 
 ### <span class="concord-new-title">request.… / response.…</span>
 
@@ -254,10 +222,7 @@ response if ${url} ~= /api/ then response.header.set("X-Env", "prod")
 response if ${url} ~= /api/ then response.header.set(["X-A", "X-B"], ["1", "2"])
 ```
 
-Аргументы действий с заголовками, JSON и заменой тела записываются
-массивами равной длины, задавая несколько групп сразу. Каждый аргумент —
-массив, все — одной ненулевой длины, группы соответствуют в порядке
-массивов:.
+Каждый аргумент — массив, все — одной ненулевой длины, группы соответствуют в порядке массивов.
 
 ```text
 response if ${url} ~= /api/ then response.header.set(["X-A", "X-B"], ["1", "2"])
@@ -269,8 +234,6 @@ response if ${url} ~= /api/ then response.header.set(["X-A", "X-B"], ["1", "2"])
 response if ${url} ~= /api/ then response.json.add("data.vip", true)
 response if ${url} ~= /api/ then response.json.add("data.level", ${level})
 ```
-
-Значение действия JSON может быть:
 
 - строкой
 - числом
@@ -294,9 +257,6 @@ response if ${url} ~= /api/ then response.json.add("data.ads[0]", true)
 response if ${url} ~= /api/ then response.json.add("$.data.level", 3)
 ```
 
-Пути ключей разделяются точками, `[n]` — элемент массива, допустим
-префикс `$`, как в `data.ads[0]` или `$.data.ads`.
-
 ```text
 response if ${url} ~= /api/ then response.json.add("data.ads[0]", true)
 response if ${url} ~= /api/ then response.json.add("$.data.level", 3)
@@ -308,7 +268,7 @@ response if ${url} ~= /api/ then response.json.add("$.data.level", 3)
 request if ${url} ~= /^https:\/\/old\.example\.com(\/.*)$/ as m then url.replace("https://new.example.com${m.1}")
 ```
 
-`url.replace("<цель>")` переписывает URL запроса и отправляет дальше.
+Переписывает URL запроса и отправляет дальше.
 
 #### <span class="concord-new-title">Целевая строка</span>
 
@@ -316,9 +276,7 @@ request if ${url} ~= /^https:\/\/old\.example\.com(\/.*)$/ as m then url.replace
 request if ${url} ~= /^https:\/\/old\.example\.com(\/.*)$/ as m then url.replace("https://new.example.com${m.1}")
 ```
 
-Цель — строка в двойных кавычках. `${имя-аргумента}` в ней — текст
-значения аргумента, а `${<имя захвата>.<номер группы>}` — захватывающая
-группа.
+`${имя-аргумента}` — текст значения аргумента, а `${<имя захвата>.<номер группы>}` — захватывающая группа.
 
 #### <span class="concord-new-title">Позиция</span>
 
@@ -335,10 +293,7 @@ request if ${url} ~= /^https:\/\/old\.example\.com(\/.*)$/ as m then url.replace
 request if ${url} ~= /^https:\/\/old\.example\.com(\/.*)$/ as m then redirect(302, "https://new.example.com${m.1}")
 ```
 
-`redirect(302|307, "<цель>")` перенаправляет с этим кодом состояния
-на строку цели, ссылки на захваты и аргументы как в `url.replace`.
-Записывается после одиночного теста URL по регулярному выражению,
-объекты его условия не включают ответ.
+Перенаправляет с этим кодом состояния на строку цели, ссылки на захваты и аргументы как в `url.replace`. Записывается после одиночного теста URL по регулярному выражению, объекты его условия не включают ответ.
 
 ### <span class="concord-new-title">reject</span> {#reject}
 
@@ -346,8 +301,7 @@ request if ${url} ~= /^https:\/\/old\.example\.com(\/.*)$/ as m then redirect(30
 request if ${url} ~= /ads/ then reject(403, "blocked")
 ```
 
-`reject(<код состояния>[, "<тело>"])` отвечает этим кодом состояния,
-тело пусто, когда пропущено. Код состояния — 200–599.
+Отвечает этим кодом состояния, тело пусто, когда пропущено. Код состояния — 200–599.
 
 #### <span class="concord-new-title">Объект действия</span>
 
@@ -364,9 +318,7 @@ request if ${url} ~= /ads/ then reject(403, "blocked")
 request if ${url} ~= /ads/ then reject_img(200)
 ```
 
-`reject_img(<код состояния>)` отвечает GIF 1×1 с этим кодом
-состояния, 200–599, принимая код состояния единственным аргументом.
-Объекты его условия не включают ответ.
+Отвечает GIF 1×1 с этим кодом состояния, 200–599. Объекты его условия не включают ответ.
 
 ### <span class="concord-new-title">reject_dict</span> {#reject-dict}
 
@@ -374,9 +326,7 @@ request if ${url} ~= /ads/ then reject_img(200)
 request if ${url} ~= /ads/ then reject_dict(200)
 ```
 
-`reject_dict(<код состояния>)` отвечает `{}` с этим кодом состояния,
-200–599, принимая код состояния единственным аргументом. Объекты его
-условия не включают ответ.
+Отвечает `{}` с этим кодом состояния, 200–599. Объекты его условия не включают ответ.
 
 ### <span class="concord-new-title">reject_array</span> {#reject-array}
 
@@ -384,9 +334,7 @@ request if ${url} ~= /ads/ then reject_dict(200)
 request if ${url} ~= /ads/ then reject_array(200)
 ```
 
-`reject_array(<код состояния>)` отвечает `[]` с этим кодом
-состояния, 200–599, принимая код состояния единственным аргументом.
-Объекты его условия не включают ответ.
+Отвечает `[]` с этим кодом состояния, 200–599. Объекты его условия не включают ответ.
 
 ### <span class="concord-new-title">reject_video</span> {#reject-video}
 
@@ -394,9 +342,7 @@ request if ${url} ~= /ads/ then reject_array(200)
 request if ${url} ~= /ads/ then reject_video(200)
 ```
 
-`reject_video(<код состояния>)` отвечает пустым телом `video/mp4` с
-этим кодом состояния, 200–599, принимая код состояния единственным
-аргументом. Объекты его условия не включают ответ.
+Отвечает пустым телом `video/mp4` с этим кодом состояния, 200–599. Объекты его условия не включают ответ.
 
 ### <span class="concord-new-title">request.header.add / response.header.add</span> {#header-add}
 
@@ -404,10 +350,7 @@ request if ${url} ~= /ads/ then reject_video(200)
 request if ${url} ~= /api/ then request.header.add("X-Env", "prod")
 ```
 
-`request.header.add("<имя>", "<значение>")` добавляет заголовок в голову
-запроса, а `response.header.add("<имя>", "<значение>")` — в голову
-ответа. Когда заголовок с тем же именем уже существует, новое значение
-стоит рядом со старым.
+Добавляет заголовок в голову запроса или ответа. Когда заголовок с тем же именем уже существует, новое значение стоит рядом со старым.
 
 #### <span class="concord-new-title">Форма массива</span>
 
@@ -415,19 +358,13 @@ request if ${url} ~= /api/ then request.header.add("X-Env", "prod")
 request if ${url} ~= /api/ then request.header.add(["X-A", "X-B"], ["1", "2"])
 ```
 
-Аргументы могут быть массивами равной длины, добавляя несколько групп
-сразу.
-
 ### <span class="concord-new-title">request.header.set / response.header.set</span> {#header-set}
 
 ```text
 response if ${url} ~= /api/ then response.header.set("X-Env", "prod")
 ```
 
-`request.header.set("<имя>", "<значение>")` удаляет одноимённые
-заголовки запроса, затем добавляет.
-`response.header.set("<имя>", "<значение>")` делает то же в голове
-ответа. Результат — один заголовок с этим именем и данным значением.
+Удаляет одноимённые заголовки, затем добавляет; результат — один заголовок с этим именем и данным значением.
 
 #### <span class="concord-new-title">Форма массива</span>
 
@@ -435,18 +372,13 @@ response if ${url} ~= /api/ then response.header.set("X-Env", "prod")
 response if ${url} ~= /api/ then response.header.set(["X-A", "X-B"], ["1", "2"])
 ```
 
-Аргументы могут быть массивами равной длины, устанавливая несколько
-групп сразу.
-
 ### <span class="concord-new-title">request.header.del / response.header.del</span> {#header-del}
 
 ```text
 response if ${url} ~= /api/ then response.header.del("Server")
 ```
 
-`request.header.del("<имя>")` удаляет названный заголовок запроса, а
-`response.header.del("<имя>")` — названный заголовок ответа.
-Аргумент может быть массивом, удаляя несколько имён сразу.
+Удаляет названный заголовок запроса или ответа.
 
 ### <span class="concord-new-title">request.header.replace / response.header.replace</span> {#header-replace}
 
@@ -454,10 +386,7 @@ response if ${url} ~= /api/ then response.header.del("Server")
 response if ${url} ~= /api/ then response.header.replace("Server", /nginx/, "concord")
 ```
 
-`request.header.replace("<имя>", /<регулярное выражение>/, "<замена>")`
-заменяет по регулярному выражению внутри значения заголовка запроса, а
-`response.header.replace` делает то же в заголовке ответа. `$1` и
-подобное в замене — захватывающие группы этого регулярного выражения.
+Заменяет по регулярному выражению внутри значения заголовка запроса или ответа. `$1` и подобное в замене — захватывающие группы этого регулярного выражения.
 
 #### <span class="concord-new-title">Форма массива</span>
 
@@ -465,19 +394,13 @@ response if ${url} ~= /api/ then response.header.replace("Server", /nginx/, "con
 response if ${url} ~= /api/ then response.header.replace(["Server", "X-Env"], [/nginx/, /prod/], ["concord", "dev"])
 ```
 
-Аргументы могут быть массивами равной длины, задавая несколько групп
-сразу.
-
 ### <span class="concord-new-title">request.body.replace / response.body.replace</span> {#body-replace}
 
 ```text
 response if ${url} ~= /api/ then response.body.replace(/"ad":true/, "\"ad\":false")
 ```
 
-`request.body.replace(/<регулярное выражение>/, "<замена>")` заменяет по
-регулярному выражению внутри тела запроса, а `response.body.replace` —
-внутри тела ответа. `$1` и подобное в замене — захватывающие группы
-этого регулярного выражения.
+Заменяет по регулярному выражению внутри тела запроса или ответа. `$1` и подобное в замене — захватывающие группы этого регулярного выражения.
 
 #### <span class="concord-new-title">Форма массива</span>
 
@@ -485,8 +408,7 @@ response if ${url} ~= /api/ then response.body.replace(/"ad":true/, "\"ad\":fals
 response if ${url} ~= /api/ then response.body.replace([/"ad":true/, /"banner":true/], ["\"ad\":false", "\"banner\":false"])
 ```
 
-Аргументы могут быть массивами равной длины, пары действуют на то же
-тело по очереди.
+Пары действуют на то же тело по очереди.
 
 ### <span class="concord-new-title">request.json.add / response.json.add</span> {#json-add}
 
@@ -494,10 +416,7 @@ response if ${url} ~= /api/ then response.body.replace([/"ad":true/, /"banner":t
 response if ${url} ~= /api/ then response.json.add("data.vip", true)
 ```
 
-`request.json.add("<путь ключа>", <значение>)` записывает значение по
-пути ключа в JSON запроса, а `response.json.add` делает то же в JSON
-ответа. Записывает, даже если пути нет, и существующее значение
-перезаписывается новым.
+Записывает значение по пути ключа в JSON запроса или ответа. Записывает, даже если пути нет, и существующее значение перезаписывается новым.
 
 #### <span class="concord-new-title">Форма массива</span>
 
@@ -505,8 +424,7 @@ response if ${url} ~= /api/ then response.json.add("data.vip", true)
 response if ${url} ~= /api/ then response.json.add(["data.vip", "data.level"], [true, 3])
 ```
 
-Аргументы могут быть массивами равной длины, задавая несколько групп
-сразу и действуя на то же тело по очереди.
+Действуют на то же тело по очереди.
 
 ### <span class="concord-new-title">request.json.replace / response.json.replace</span> {#json-replace}
 
@@ -514,10 +432,7 @@ response if ${url} ~= /api/ then response.json.add(["data.vip", "data.level"], [
 response if ${url} ~= /api/ then response.json.replace("data.vip", true)
 ```
 
-`request.json.replace("<путь ключа>", <значение>)` записывает значение
-по пути ключа в JSON запроса, а `response.json.replace` делает то же в
-JSON ответа. Не записывает, если пути нет или его текущее значение
-`null`.
+Записывает значение по пути ключа в JSON запроса или ответа. Не записывает, если пути нет или его текущее значение `null`.
 
 #### <span class="concord-new-title">Форма массива</span>
 
@@ -525,18 +440,13 @@ JSON ответа. Не записывает, если пути нет или е
 response if ${url} ~= /api/ then response.json.replace(["data.vip", "data.level"], [true, 3])
 ```
 
-Аргументы могут быть массивами равной длины, задавая несколько групп
-сразу.
-
 ### <span class="concord-new-title">request.json.delete / response.json.delete</span> {#json-delete}
 
 ```text
 response if ${url} ~= /api/ then response.json.delete("data.ads")
 ```
 
-`request.json.delete("<путь ключа>")` удаляет этот путь в JSON
-запроса, а `response.json.delete` — в JSON ответа. Аргумент может
-быть массивом, удаляя несколько путей сразу.
+Удаляет этот путь в JSON запроса или ответа.
 
 ### <span class="concord-new-title">request.json.jq / response.json.jq</span> {#json-jq}
 
@@ -544,9 +454,7 @@ response if ${url} ~= /api/ then response.json.delete("data.ads")
 response if ${url} ~= /api/ then response.json.jq("del(.data.ads)")
 ```
 
-`request.json.jq("<выражение jq>")` преобразует тело JSON запроса
-выражением jq, а `response.json.jq` — тело JSON ответа. Выражение —
-строка; `${имя-аргумента}` в нём — текст значения аргумента.
+Преобразует тело JSON запроса или ответа выражением jq. `${имя-аргумента}` в нём — текст значения аргумента.
 
 ### <span class="concord-new-title">request.json.jq_file / response.json.jq_file</span> {#json-jq-file}
 
@@ -554,9 +462,7 @@ response if ${url} ~= /api/ then response.json.jq("del(.data.ads)")
 response if ${url} ~= /api/ then response.json.jq_file("clean.jq")
 ```
 
-В `request.json.jq_file("<файл jq>")` выражение — содержимое этого
-файла, действующее на тело JSON запроса; `response.json.jq_file`
-делает то же на теле JSON ответа. Путь файла — строка.
+Выражение — содержимое этого файла, действующее на тело JSON запроса или ответа.
 
 ### <span class="concord-new-title">request.body.mock / response.body.mock</span> {#body-mock}
 
@@ -570,8 +476,7 @@ response if ${url} ~= /api\/config/ then response.body.mock("json", "{\"ads\":fa
 request if ${url} ~= /api\/submit/ then request.body.mock("json", "{\"ok\":true}")
 ```
 
-`request.body.mock("<тип содержимого>", "<данные>"[, true|false])`
-подменяет тело запроса, отправляемое вверх.
+Подменяет тело запроса, отправляемое вверх, данными.
 
 #### <span class="concord-new-title">response.body.mock</span>
 
@@ -579,8 +484,7 @@ request if ${url} ~= /api\/submit/ then request.body.mock("json", "{\"ok\":true}
 response if ${url} ~= /api\/config/ then response.body.mock("json", "{\"ads\":false}", 200)
 ```
 
-`response.body.mock("<тип содержимого>", "<данные>"[, <код состояния>[, true|false]])`
-отвечает данными напрямую.
+Отвечает данными напрямую.
 
 #### <span class="concord-new-title">Тип содержимого</span>
 
@@ -626,9 +530,7 @@ response if ${url} ~= /api\/config/ then response.header.set("X-Env", "prod") | 
 response if ${url} ~= /api\/config/ then response.body.mock_file("json", "config.json")
 ```
 
-Порядок аргументов `request.body.mock_file(…)` и
-`response.body.mock_file(…)` как в `body.mock`, второй аргумент — путь
-файла, а данные — содержимое этого файла.
+Данные — содержимое этого файла.
 
 #### <span class="concord-new-title">Флаг base64</span>
 

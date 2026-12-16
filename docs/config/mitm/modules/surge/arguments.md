@@ -1,14 +1,10 @@
 # <span class="concord-new-title">参数声明</span> <span class="concord-new-badge">✦ Concord 新增</span> {#arguments}
 
-`#!arguments` 声明参数；各行以 `{{{名}}}` 引用参数。
-
 ```text
 #!arguments=host:api.example.com,on:true,note:"a, b"
 [Rule]
 DOMAIN-SUFFIX,{{{host}}},Proxy
 ```
-
-写法是 `#!arguments=host:api.example.com,on:true`，逗号分隔。
 
 ### <span class="concord-new-title">多行声明</span>
 
@@ -55,8 +51,6 @@ hostname = %APPEND%
 
 配置 `arguments` 未给出 `host` 时，`{{{host}}}` 的最终内容为空串。
 
-上例的 `hostname` 行最终为 `hostname = %APPEND%`。
-
 ### <span class="concord-new-title">给出 `host`</span>
 
 配置 `arguments` 给出 `host` 时，最终内容为给出的值。
@@ -82,8 +76,6 @@ DOMAIN-SUFFIX,{{{host}}},Proxy
 ```
 
 缺省内容为第一个冒号之后的部分，其后的冒号属于缺省内容。
-
-上例的缺省内容为完整的 URL。
 
 ### <span class="concord-new-title">缺省内容两侧的空格</span>
 
@@ -139,7 +131,7 @@ DOMAIN-SUFFIX,{{{host}}},Proxy
 
 缺省内容以双引号括起时，内容中的逗号不分隔声明项。
 
-最终内容不含外层引号，上例 `note` 的缺省内容为 `a, b`。
+最终内容不含外层引号。
 
 ### <span class="concord-new-title">单引号</span>
 

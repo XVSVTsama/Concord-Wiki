@@ -4,7 +4,7 @@ This section contains network setting keys such as DNS servers, proxy bypass, an
 
 Omitting a key leaves the corresponding configuration list unchanged.
 
-Key names are case-insensitive, and values are comma-separated lists.
+Key names are case-insensitive.
 
 ```text
 [General]
@@ -75,8 +75,6 @@ force-http-engine-hosts = %APPEND% cdn?.example.com, api.example.com:8080
 
 A host list with the host syntax of the configuration's `hostname` ([MITM](../../index.md#hostname-语法)).
 
-The host syntax includes `*` and `?` wildcards, `-` exclusions, and `:port` suffixes.
-
 ### <span class="concord-new-title">Matches</span>
 
 Matched plaintext HTTP goes through the HTTP engine and TLS is not decrypted.
@@ -119,8 +117,6 @@ dns-server = [fd7a::1]:5353
 dns-server = system, syslib
 dns-server = udp://…, tcp://…, tls://…, https://…, http://…, quic://…, system://…, dhcp://…, rcode://…
 ```
-
-An IP may carry a port. IPv6 goes in square brackets and may carry a port.
 
 `system` and `syslib` are the system DNS. The rest are URLs with that scheme.
 

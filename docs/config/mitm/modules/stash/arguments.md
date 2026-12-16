@@ -32,7 +32,7 @@ arguments:
     type: switch
 ```
 
-上例含 `select`、`input` 与 `switch` 三种 `type`。每个参数名是 `arguments` 的一个键，其值是含下文各键的映射。
+每个参数名是 `arguments` 的一个键，其值是含下文各键的映射。
 
 引用写法见 [`${args.region}`](#args-fill)。
 
@@ -43,8 +43,6 @@ arguments:
 ```yaml
     type: select
 ```
-
-`type` 位于每个参数声明内，决定该参数的控件形态与值的类型。
 
 ### <span class="concord-new-title">整串引用处的类型</span> {#type-whole-string}
 
@@ -63,8 +61,6 @@ arguments:
     default: 3
 ```
 
-`input` 为文本输入。
-
 ### <span class="concord-new-title">select</span> {#select}
 
 ```yaml
@@ -73,8 +69,6 @@ arguments:
     default: HK
     options: [HK, JP]
 ```
-
-`select` 在 [`options`](#options) 中选一。
 
 ### <span class="concord-new-title">switch</span> {#switch}
 
@@ -111,8 +105,6 @@ arguments:
     description: 地区
 ```
 
-`description` 是该参数的说明文字，位置与 `title` 相同，在同一参数声明内。
-
 ### <span class="concord-new-title">`description: 地区`</span> {#description-effect}
 
 ```yaml
@@ -139,8 +131,6 @@ arguments:
     default: true
 ```
 
-`switch` 的 `default` 写 `true` / `false`。
-
 ### <span class="concord-new-title">`default: 3`</span> {#default-number}
 
 ```yaml
@@ -149,8 +139,6 @@ arguments:
     value-type: integer
     default: 3
 ```
-
-数字参数的 `default` 写数字，如上例 `retries` 的 `3`。
 
 ## <span class="concord-new-field">options</span> {#options}
 
@@ -174,8 +162,6 @@ arguments:
       - JP
 ```
 
-每项写成 `{value, label}` 或直接写值。
-
 ### <span class="concord-new-title">全为整数的 `options`</span> {#options-integer}
 
 ```yaml
@@ -191,16 +177,12 @@ arguments:
         label: Hong Kong
 ```
 
-`value` 为选项值。
-
 ### <span class="concord-new-title">label</span> {#options-label}
 
 ```yaml
       - value: HK
         label: Hong Kong
 ```
-
-`label` 为该项的标签文字。
 
 ## <span class="concord-new-field">value-type</span> {#value-type}
 
@@ -215,8 +197,6 @@ arguments:
     type: input
     value-type: integer
 ```
-
-它与 `type` 并列写在同一声明内，常与 `input` 同用，如上例 `retries`。
 
 ### <span class="concord-new-title">integer</span> {#integer}
 
@@ -363,8 +343,6 @@ http:
       type: response
       match: ^https://api\.example\.com/
 ```
-
-上例第二项最终为 `name: clean-copy`、`type: response` 与锚点项的 `match`。
 
 ### <span class="concord-new-title">合并键的值</span> {#yaml-merge-value}
 

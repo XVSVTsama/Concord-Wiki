@@ -7,7 +7,7 @@ rules:
   - DOMAIN-SUFFIX,ads.example.com,REJECT
 ```
 
-Each `rules` entry is one rule line, with syntax as in Surge's `[Rule]`. The form is `type,payload,policy[,options…]`.
+Each `rules` entry is one rule line, with syntax as in Surge's `[Rule]`.
 
 ## <span class="concord-new-title">Position and order</span> {#rules-position-order}
 
@@ -25,8 +25,6 @@ The rules are placed before the profile's own rules and matched in list order.
 rules:
   - RULE-SET,extra,DIRECT
 ```
-
-A rule set declared in `rule-providers` is referenced in this form:
 
 ```yaml
 rules:
@@ -123,8 +121,6 @@ It sits beside [`format`](#format): `behavior` is the content shape, `format` th
       - ads.example.com
 ```
 
-Each entry is one domain.
-
 #### <span class="concord-new-title">ipcidr</span> {#behavior-ipcidr}
 
 ```yaml
@@ -133,8 +129,6 @@ Each entry is one domain.
     payload:
       - 203.0.113.0/24
 ```
-
-Each entry is one CIDR.
 
 #### <span class="concord-new-title">classical</span> {#behavior-classical}
 
@@ -164,8 +158,6 @@ Values: `yaml`, `text`, `mrs`. Omitted: `yaml`.
     format: mrs
 ```
 
-`format` is the format of the rule set's contents.
-
 #### <span class="concord-new-title">Remote and inline</span> {#format-remote-inline}
 
 ```yaml
@@ -181,7 +173,7 @@ It applies to the remote contents from `url` and the inline contents alike.
     format: yaml
 ```
 
-The content format is `yaml`. With `behavior: classical` the format is `yaml` or `text`.
+With `behavior: classical` the format is `yaml` or `text`.
 
 #### <span class="concord-new-title">text</span> {#format-text}
 
@@ -189,15 +181,13 @@ The content format is `yaml`. With `behavior: classical` the format is `yaml` or
     format: text
 ```
 
-The content format is `text`. With `behavior: classical` the format is `yaml` or `text`.
+With `behavior: classical` the format is `yaml` or `text`.
 
 #### <span class="concord-new-title">mrs</span> {#format-mrs}
 
 ```yaml
     format: mrs
 ```
-
-The content format is `mrs`.
 
 ### <span class="concord-new-field">type</span> {#type}
 
@@ -206,8 +196,6 @@ Values: `inline`, `http`. Omitted: `http`.
 ```yaml
     type: inline
 ```
-
-`type` decides where the contents come from.
 
 #### <span class="concord-new-title">inline</span> {#type-inline}
 
@@ -248,8 +236,6 @@ Type: string. Omitted: a rule set with `type: http` or `type` omitted has no rem
     url: https://cdn.test/remote.mrs
 ```
 
-`url` is the remote rule set's address, beside `behavior` and `format`.
-
 #### <span class="concord-new-title">How contents are read</span> {#rule-provider-url-reading}
 
 ```yaml
@@ -276,8 +262,6 @@ Type: integer (seconds). Omitted: the host's default update interval; `0` means 
 ```yaml
     interval: 86400
 ```
-
-`interval` is the update interval of a `url` rule set, in the same declaration.
 
 #### <span class="concord-new-title">What it acts on</span> {#interval-target}
 

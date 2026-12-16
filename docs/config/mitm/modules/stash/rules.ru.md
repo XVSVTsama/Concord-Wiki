@@ -7,7 +7,7 @@ rules:
   - DOMAIN-SUFFIX,ads.example.com,REJECT
 ```
 
-Каждая запись `rules` — одна строка правила, синтаксис как в `[Rule]` Surge. Форма — `тип,нагрузка,политика[,опции…]`.
+Каждая запись `rules` — одна строка правила, синтаксис как в `[Rule]` Surge.
 
 ## <span class="concord-new-title">Позиция и порядок</span> {#rules-position-order}
 
@@ -25,8 +25,6 @@ rules:
 rules:
   - RULE-SET,extra,DIRECT
 ```
-
-Набор правил, объявленный в `rule-providers`, упоминается в этой форме:
 
 ```yaml
 rules:
@@ -123,8 +121,6 @@ rule-providers:
       - ads.example.com
 ```
 
-Каждая запись — один домен.
-
 #### <span class="concord-new-title">ipcidr</span> {#behavior-ipcidr}
 
 ```yaml
@@ -133,8 +129,6 @@ rule-providers:
     payload:
       - 203.0.113.0/24
 ```
-
-Каждая запись — один CIDR.
 
 #### <span class="concord-new-title">classical</span> {#behavior-classical}
 
@@ -164,8 +158,6 @@ rules:
     format: mrs
 ```
 
-`format` — формат содержимого набора правил.
-
 #### <span class="concord-new-title">Удалённое и inline</span> {#format-remote-inline}
 
 ```yaml
@@ -181,7 +173,7 @@ rules:
     format: yaml
 ```
 
-Формат содержимого — `yaml`. При `behavior: classical` формат — `yaml` или `text`.
+При `behavior: classical` формат — `yaml` или `text`.
 
 #### <span class="concord-new-title">text</span> {#format-text}
 
@@ -189,15 +181,13 @@ rules:
     format: text
 ```
 
-Формат содержимого — `text`. При `behavior: classical` формат — `yaml` или `text`.
+При `behavior: classical` формат — `yaml` или `text`.
 
 #### <span class="concord-new-title">mrs</span> {#format-mrs}
 
 ```yaml
     format: mrs
 ```
-
-Формат содержимого — `mrs`.
 
 ### <span class="concord-new-field">type</span> {#type}
 
@@ -206,8 +196,6 @@ rules:
 ```yaml
     type: inline
 ```
-
-`type` определяет, откуда берётся содержимое.
 
 #### <span class="concord-new-title">inline</span> {#type-inline}
 
@@ -248,8 +236,6 @@ rules:
     url: https://cdn.test/remote.mrs
 ```
 
-`url` — адрес удалённого набора правил, рядом с `behavior` и `format`.
-
 #### <span class="concord-new-title">Как читается содержимое</span> {#rule-provider-url-reading}
 
 ```yaml
@@ -276,8 +262,6 @@ rules:
 ```yaml
     interval: 86400
 ```
-
-`interval` — интервал обновления набора правил из `url`, в том же объявлении.
 
 #### <span class="concord-new-title">На что он действует</span> {#interval-target}
 

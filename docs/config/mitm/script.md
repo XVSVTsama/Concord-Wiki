@@ -4,11 +4,7 @@ description: "Concord MITM 脚本：脚本行参数、http-request/http-response
 
 # <span class="concord-new-title">脚本</span> <span class="concord-new-badge">✦ Concord 新增</span> {#script}
 
-`mitm.script` 列表的每一行指定一个脚本及其运行条件。
 脚本处理请求和响应。
-
-示例中的脚本读取 JSON 响应，删除 `ads` 字段，
-再以 `$done` 给出改后的正文：
 
 ```{.yaml linenums="1"}
 mitm:
@@ -66,8 +62,6 @@ clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=tru
 daily = type=cron,cronexp="0 9 * * *",script-path=daily.js
 ```
 
-每行形式如上例，参数为 `type=http-response` 一类写法。
-
 ### <span class="concord-new-field">名称省略</span> {#script-line-name-omitted}
 
 名称可以省略。此时以脚本文件名作名称。
@@ -82,11 +76,12 @@ daily = type=cron,cronexp="0 9 * * *",script-path=daily.js
 daily = type=cron,cronexp="0 9 * * *",script-path=daily.js
 ```
 
-值可用双引号包住。引号内 `\"` 表示一个引号。
-
 ### <span class="concord-new-field">逗号分隔</span> {#script-line-commas}
 
-引号、括号、花括号与字符类内的逗号不分隔参数。
+```text
+clean = type=http-response,pattern=^https://api\.example\.com/.{1,2},script-path=clean.js
+clean = type=http-response,pattern=^https://api\.example\.com/,script-path=clean.js,argument="region=CN,level=2"
+```
 
 ### <span class="concord-new-field">同名参数</span> {#script-line-duplicate-parameters}
 
@@ -297,7 +292,6 @@ slow = type=cron,cronexp="0 9 * * *",timeout=120,script-path=slow.js
 ## <span class="concord-new-field">argument</span> {#argument}
 
 传给脚本的字符串参数，脚本以 `$argument` 读取。
-含逗号的值以双引号包住。
 
 ```text
 clean = type=http-response,pattern=^https://api\.example\.com/,script-path=clean.js,argument="region=CN,level=2"
@@ -378,7 +372,7 @@ Content-Type: application/json
 
 ```
 
-请求头文本形如上例：请求行、`Host:` 行、其余头部逐行 `名称: 值`，行尾为 CRLF，最后一个空行。
+行尾为 CRLF，最后一个空行。
 
 ## <span class="concord-new-field">response-head</span> {#response-head}
 
@@ -400,7 +394,7 @@ Content-Type: application/json
 
 ```
 
-响应头文本形如上例：状态行、头部逐行 `名称: 值`，行尾为 CRLF，最后一个空行。
+行尾为 CRLF，最后一个空行。
 
 ## <span class="concord-new-field">requires-body</span> {#requires-body}
 
@@ -524,7 +518,7 @@ big = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,
 
 ## <span class="concord-new-field">cronexp</span> {#cronexp}
 
-`cron` 类脚本的运行时刻表达式，必填。含空格的值以双引号包住。
+`cron` 类脚本的运行时刻表达式，必填。
 
 ```text
 daily = type=cron,cronexp="0 9 * * *",script-path=daily.js
@@ -538,8 +532,6 @@ daily = type=cron,cronexp="0,30 9-17 * * mon-fri",script-path=daily.js
 daily = type=cron,cronexp="*/15 * * * *",script-path=daily.js
 daily = type=cron,cronexp="0 9 ? * mon",script-path=daily.js
 ```
-
-每段可写：
 
 - `*`
 - `?`
@@ -593,8 +585,6 @@ http-request ^https://api\.example\.com/ script-path=clean.js,tag=clean,requires
 ```text
 clean = type=http-response,pattern=^https://api\.example\.com/,script-path=clean.js
 ```
-
-命名行（`名称 = …`）的名称为等号左侧的文字。
 
 ### <span class="concord-new-field">旧式行不写 tag</span> {#tag-legacy-omitted}
 
@@ -1308,7 +1298,7 @@ cron 0 9 * * * script-path=daily.js,tag=daily
 network-changed script-path=net.js,tag=net
 ```
 
-Loon 旧式行的形式为：类型写在行首，其后是该类型的值，再跟逗号分隔的参数。`tag` 给出名称，参数与命名行相同。
+`tag` 给出名称，参数与命名行相同。
 
 ### <span class="concord-new-field">HTTP 类的值</span> {#legacy-http-value}
 

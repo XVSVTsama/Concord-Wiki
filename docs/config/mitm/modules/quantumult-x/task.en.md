@@ -1,6 +1,6 @@
 # <span class="concord-new-title">Tasks</span> <span class="concord-new-badge">✦ New in Concord</span> {#task}
 
-A task runs a script on a schedule, when the network changes, or manually. Three line forms:
+A task runs a script on a schedule, when the network changes, or manually.
 
 ```text
 <cron expression> <script>[,parameters…]
@@ -37,15 +37,11 @@ Tasks land in `mitm.script`. The run timeout is 60 seconds.
 <minute> <hour> <day> <month> <weekday> <script>
 ```
 
-A five-field cron expression stands at the start of the line, then the script. The five fields are minute, hour, day, month, weekday.
-
 ### <span class="concord-new-title">Six-field expression</span> {#cron-six}
 
 ```text
 <second> <minute> <hour> <day> <month> <weekday> <script>
 ```
-
-With six fields, the first field is seconds. The script follows.
 
 ### <span class="concord-new-title">Field characters</span> {#cron-chars}
 
@@ -115,7 +111,7 @@ event-network https://cdn.test/on-network.js, tag=Network
 
 ### <span class="concord-new-title">Line start</span> {#event-network-head}
 
-The literal `event-network` stands at the start of the line, case-insensitively. The script follows.
+`event-network` is case-insensitive.
 
 ### <span class="concord-new-title">When omitted</span> {#event-network-omitted}
 
@@ -141,7 +137,7 @@ event-interaction https://cdn.test/manual.js, tag=Manual
 
 ### <span class="concord-new-title">Line start</span> {#event-interaction-head}
 
-The literal `event-interaction` stands at the start of the line, case-insensitively. The script follows.
+`event-interaction` is case-insensitive.
 
 ### <span class="concord-new-title">When omitted</span> {#event-interaction-omitted}
 

@@ -1,13 +1,10 @@
 # <span class="concord-new-title">参数</span> <span class="concord-new-badge">✦ Concord 新增</span> {#argument}
 
-一行声明一个参数，参数值可在模块设置中更改：
+参数值可在模块设置中更改：
 
 ```text
 名 = 控件[,值…][,type=string|number|boolean][,tag=<标签>][,desc=<说明>]
 ```
-
-等号左侧是参数名，右侧第一项是控件，其后是值与命名项，
-各项以逗号分隔。双引号括起的值可含逗号，引号不属于值。
 
 ## <span class="concord-new-field">控件</span>
 
@@ -16,8 +13,6 @@
 ```text
 host = input,api.example.com,tag=接口域名
 ```
-
-`input` 是文本输入控件。
 
 #### <span class="concord-new-title">缺省</span>
 
@@ -41,15 +36,13 @@ price = input,9.99,type=number
 host = input,"a,b"
 ```
 
-值位于控件与命名项之间，双引号括起的值可含逗号。
-
 ### <span class="concord-new-title">select</span> {#select}
 
 ```text
 level = select,1,2,3,type=number,tag=等级
 ```
 
-`select` 是单选控件，控件之后的每个值是一个选项， 至少一个。
+至少一个选项。
 
 #### <span class="concord-new-title">缺省</span>
 
@@ -74,7 +67,7 @@ level = select,1,2,3,type=number,tag=等级
 enabled = switch,true,tag=启用
 ```
 
-`switch` 是开关控件，值只取 `true` 与 `false`。
+值只取 `true` 与 `false`。
 
 #### <span class="concord-new-title">缺省</span>
 
@@ -95,15 +88,13 @@ enabled = switch,true,type=boolean
 
 ## <span class="concord-new-field">命名项</span>
 
-值之后是命名项。
-
 ### <span class="concord-new-title">type</span> {#type}
 
 ```text
 price = input,9.99,type=number
 ```
 
-`type` 声明参数值的类型，名称与取值不区分大小写：
+名称与取值不区分大小写：
 
 - `string`
 - `number`
@@ -154,16 +145,11 @@ host = input,api.example.com,tag=接口域名
 host = input,api.example.com,tag=接口,域名
 ```
 
-`tag` 的值可含逗号：其后不带命名项名称的逗号分段都属于 `tag` 的
-文本，直到下一个命名项为止。因此参数的值写在 `tag` 之前。
-
 #### <span class="concord-new-title">显示文字</span>
 
 ```text
 host = input,api.example.com,tag=接口域名
 ```
-
-`tag` 只决定显示文字，不改变参数值。
 
 ### <span class="concord-new-title">desc</span> {#desc}
 
@@ -179,9 +165,6 @@ enabled = switch,true,tag=启用,desc=示例说明
 enabled = switch,true,desc=示例,说明
 ```
 
-与 `tag` 相同，`desc` 的值可含逗号，其后不带命名项名称的逗号分
-段都属于 `desc` 的文本。
-
 #### <span class="concord-new-title">显示与顺序</span>
 
 ```text
@@ -189,8 +172,7 @@ enabled = switch,true,tag=启用,desc=示例说明
 enabled = switch,true,desc=示例说明,tag=启用
 ```
 
-`desc` 只决定显示文字， 不改变参数值。与 `tag` 的先后不限，两
-者各自以命名项名称开始。
+与 `tag` 的先后不限。
 
 ## <span class="concord-new-field">参数值的使用</span>
 
@@ -209,7 +191,7 @@ enabled = switch,true,desc=示例说明,tag=启用
 ^https://api\.example\.com/ header-add X-Host {host}
 ```
 
-该替换在整行按其语法读取之前完成。替换结果是行文本的一部分。
+该替换在整行按其语法读取之前完成。
 
 ### <span class="concord-new-title">${host}</span> {#dollar-brace-name}
 
@@ -252,8 +234,6 @@ response if ${enabled} == true then response.header.set("X-Host", "${host}")
 cron "0 9 * * *" then script("daily.js", {${host}, ${enabled}})
 ```
 
-新式脚本的参数写 `{${名}, ${名}}` 时形成一个参数对象。
-
 #### <span class="concord-new-title">键与值</span>
 
 ```text
@@ -269,8 +249,7 @@ cron "0 9 * * *" then script("daily.js", {${host}, ${enabled}})
 argument=[{host},{enabled}]
 ```
 
-旧式脚本行的 `argument=[{名},{名}]`
-形成一个参数对象：参数按名对应，类型保留。
+参数按名对应，类型保留。
 
 ### <span class="concord-new-title">argument={host,enabled}</span> {#argument-set}
 
@@ -278,8 +257,7 @@ argument=[{host},{enabled}]
 argument={host,enabled}
 ```
 
-旧式脚本行的 `argument={名,名}`
-形成一个参数对象：参数按名对应，类型保留。
+参数按名对应，类型保留。
 
 #### <span class="concord-new-title">无值参数</span>
 

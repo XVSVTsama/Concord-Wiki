@@ -6,7 +6,7 @@
 hostname = *.example.com
 ```
 
-形式为 `键 = 值`。键名不分大小写。
+键名不分大小写。
 
 ### <span class="concord-new-title">裸行或 `[mitm]` 段</span> {#bare-or-mitm}
 
@@ -35,7 +35,7 @@ hostname = api.example.org:8443
 
 ### <span class="concord-new-title">主机列表</span> {#hostname-list}
 
-取值是逗号分隔的主机列表。条目语法同配置的 [`hostname`](../../index.md#hostname)。
+条目语法同配置的 [`hostname`](../../index.md#hostname)。
 
 ### <span class="concord-new-title">`*`、`?` 通配</span> {#hostname-wildcard}
 
@@ -43,8 +43,6 @@ hostname = api.example.org:8443
 hostname = *.example.com
 hostname = api?.example.org
 ```
-
-`*` 与 `?` 是通配符。
 
 ### <span class="concord-new-title">`-` 前缀</span> {#hostname-exclude}
 
@@ -132,7 +130,7 @@ skip_src_ip = 192.168.1.10, 192.168.1.11
 
 ### <span class="concord-new-title">IP 列表</span> {#skip-src-ip-list}
 
-取值是逗号分隔的 IP 列表。空条目不计。
+空条目不计。
 
 ### <span class="concord-new-title">默认</span> {#skip-src-ip-default}
 
@@ -155,7 +153,7 @@ hostname-disabled = ads.example.com
 
 ### <span class="concord-new-title">主机列表</span> {#hostname-disabled-list}
 
-取值是逗号分隔的主机列表。条目语法同 `hostname`。
+条目语法同 `hostname`。
 
 ### <span class="concord-new-title">默认</span> {#hostname-disabled-default}
 

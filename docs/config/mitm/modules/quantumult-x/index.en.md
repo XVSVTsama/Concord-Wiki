@@ -4,15 +4,11 @@ description: "Concord MITM Quantumult X snippets: sections and bare lines, MITM 
 
 # <span class="concord-new-title">Quantumult X snippets</span> <span class="concord-new-badge">✦ New in Concord</span> {#quantumult-x}
 
-A Quantumult X snippet contains four line forms.
-
 ### <span class="concord-new-title">MITM key</span> {#form-mitm-key}
 
 ```text
 hostname = *.example.com
 ```
-
-A host to decrypt.
 
 ### <span class="concord-new-title">Rewrite</span> {#form-rewrite}
 
@@ -28,15 +24,11 @@ It replaces the ad endpoint's response with an empty JSON object.
 host-suffix, ads.example.com, reject
 ```
 
-It rejects this domain suffix.
-
 ### <span class="concord-new-title">Task</span> {#form-task}
 
 ```text
 0 9 * * * https://cdn.test/daily.js, tag=Daily
 ```
-
-It runs a script every day at 9.
 
 ### <span class="concord-new-title">Line form and section name</span> {#form-and-section}
 
@@ -45,7 +37,7 @@ It runs a script every day at 9.
 host-suffix, ads.example.com, reject
 ```
 
-The effect of a line form does not change with the section it sits in. The filter-rule line above still filters.
+The effect of a line form does not change with the section it sits in.
 
 ## <span class="concord-new-title">Sections and bare lines</span> {#sections}
 

@@ -33,7 +33,7 @@ arguments:
     type: switch
 ```
 
-The example contains the three `type` values `select`, `input` and `switch`. Each argument name is a key of `arguments`, and its value is a mapping with the keys in the sections below.
+Each argument name is a key of `arguments`, and its value is a mapping with the keys in the sections below.
 
 References are covered in [`${args.region}`](#args-fill).
 
@@ -44,8 +44,6 @@ Values: `input`, `select`, `switch`. Omitted: `input`.
 ```yaml
     type: select
 ```
-
-`type` sits inside each argument declaration and sets the control form and the value's type.
 
 ### <span class="concord-new-title">Type at a whole-string reference</span> {#type-whole-string}
 
@@ -64,8 +62,6 @@ A `switch` and a number argument keep their boolean/number type at a whole-strin
     default: 3
 ```
 
-`input` is text entry.
-
 ### <span class="concord-new-title">select</span> {#select}
 
 ```yaml
@@ -74,8 +70,6 @@ A `switch` and a number argument keep their boolean/number type at a whole-strin
     default: HK
     options: [HK, JP]
 ```
-
-`select` picks one of [`options`](#options).
 
 ### <span class="concord-new-title">switch</span> {#switch}
 
@@ -112,8 +106,6 @@ Type: string. Omitted: empty.
     description: Region code
 ```
 
-`description` is the argument's descriptive text, in the same declaration as `title`.
-
 ### <span class="concord-new-title">`description: Region code`</span> {#description-effect}
 
 ```yaml
@@ -140,8 +132,6 @@ Type: any scalar (string, number, boolean). Omitted: empty; `false` when `type: 
     default: true
 ```
 
-A `switch` default is written `true` / `false`.
-
 ### <span class="concord-new-title">`default: 3`</span> {#default-number}
 
 ```yaml
@@ -150,8 +140,6 @@ A `switch` default is written `true` / `false`.
     value-type: integer
     default: 3
 ```
-
-A number argument's default is a number, as `3` for `retries` above.
 
 ## <span class="concord-new-field">options</span> {#options}
 
@@ -175,8 +163,6 @@ Type: list. Omitted: empty.
       - JP
 ```
 
-Each entry is written as `{value, label}` or as a bare value.
-
 ### <span class="concord-new-title">All-integer `options`</span> {#options-integer}
 
 ```yaml
@@ -192,16 +178,12 @@ When all options are integers, the argument value is a number. At a whole-string
         label: Hong Kong
 ```
 
-`value` is the option value.
-
 ### <span class="concord-new-title">label</span> {#options-label}
 
 ```yaml
       - value: HK
         label: Hong Kong
 ```
-
-`label` is the entry's label text.
 
 ## <span class="concord-new-field">value-type</span> {#value-type}
 
@@ -216,8 +198,6 @@ Values: `integer`. Omitted: the value is a string (except a `select` whose `opti
     type: input
     value-type: integer
 ```
-
-It sits beside `type` in the same declaration, commonly with `input`, as in `retries` above.
 
 ### <span class="concord-new-title">integer</span> {#integer}
 
@@ -366,8 +346,6 @@ http:
       type: response
       match: ^https://api\.example\.com/
 ```
-
-The second entry above ends as `name: clean-copy`, `type: response` and the anchor entry's `match`.
 
 ### <span class="concord-new-title">A merge key's value</span> {#yaml-merge-value}
 

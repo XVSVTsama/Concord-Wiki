@@ -6,7 +6,7 @@
 [rewrite_local]
 ```
 
-段头为单独一行的 `[段名]`。段名不分大小写，段名两侧的空格不计。
+段名不分大小写，段名两侧的空格不计。
 
 ### <span class="concord-new-title">空行与注释行</span> {#empty-and-comment}
 
@@ -20,8 +20,6 @@ host-suffix, ads.example.com, reject
 ^https://ads\.example\.com/ url reject-dict
 0 9 * * * https://cdn.test/daily.js, tag=Daily
 ```
-
-四种行形是 MITM 键、过滤规则、重写与任务。
 
 ### <span class="concord-new-title">行形决定列表</span> {#form-decides-list}
 
@@ -94,8 +92,6 @@ host-suffix, ads.example.com, reject
 重写行也可以写成裸行，或写在另外两个 `_local` 段内。作用相同。
 
 ### <span class="concord-new-title">段名不限定行形</span> {#rewrite-local-name}
-
-段名中的 `rewrite` 不限定行形。
 
 ### <span class="concord-new-title">过滤规则行</span> {#rewrite-local-filter}
 
@@ -186,7 +182,7 @@ h2 = true
 
 ### <span class="concord-new-title">行形</span> {#mitm-form}
 
-段内各行是 `键 = 值` 形式的 MITM 键。键名不分大小写。
+键名不分大小写。
 
 ### <span class="concord-new-title">省略时</span> {#mitm-omitted}
 

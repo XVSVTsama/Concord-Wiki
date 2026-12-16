@@ -4,11 +4,7 @@ description: "Concord MITM scripts: script line parameters, the http-request/htt
 
 # <span class="concord-new-title">Scripts</span> <span class="concord-new-badge">✦ New in Concord</span> {#script}
 
-Each line of the `mitm.script` list names a script and the conditions
-under which it runs. Scripts handle requests and responses.
-
-The script in the example reads a JSON response, deletes its `ads`
-field, and gives the changed body through `$done`:
+Scripts handle requests and responses.
 
 ```{.yaml linenums="1"}
 mitm:
@@ -67,8 +63,6 @@ clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=tru
 daily = type=cron,cronexp="0 9 * * *",script-path=daily.js
 ```
 
-Each line has the form in the example above, with parameters written as `type=http-response`.
-
 ### <span class="concord-new-field">Name omitted</span> {#script-line-name-omitted}
 
 The name may be omitted. The script file name is then used as the name.
@@ -83,11 +77,12 @@ Parameter names are case-insensitive.
 daily = type=cron,cronexp="0 9 * * *",script-path=daily.js
 ```
 
-Values may be enclosed in double quotes. Inside quotes, `\"` stands for one quote.
-
 ### <span class="concord-new-field">Comma separation</span> {#script-line-commas}
 
-Commas inside quotes, parentheses, braces, and character classes do not separate parameters.
+```text
+clean = type=http-response,pattern=^https://api\.example\.com/.{1,2},script-path=clean.js
+clean = type=http-response,pattern=^https://api\.example\.com/,script-path=clean.js,argument="region=CN,level=2"
+```
 
 ### <span class="concord-new-field">Same parameter several times</span> {#script-line-duplicate-parameters}
 
@@ -304,8 +299,7 @@ slow = type=cron,cronexp="0 9 * * *",timeout=120,script-path=slow.js
 
 ## <span class="concord-new-field">argument</span> {#argument}
 
-A string argument passed to the script, read as `$argument`. A value
-containing commas is wrapped in double quotes.
+A string argument passed to the script, read as `$argument`.
 
 ```text
 clean = type=http-response,pattern=^https://api\.example\.com/,script-path=clean.js,argument="region=CN,level=2"
@@ -386,7 +380,7 @@ Content-Type: application/json
 
 ```
 
-The request head text has the form above: the request line, the `Host:` line, the remaining headers one `Name: value` per line, CRLF line endings, and a final blank line.
+CRLF line endings, and a final blank line.
 
 ## <span class="concord-new-field">response-head</span> {#response-head}
 
@@ -408,7 +402,7 @@ Content-Type: application/json
 
 ```
 
-The response head text has the form above: the status line, headers one `Name: value` per line, CRLF line endings, and a final blank line.
+CRLF line endings, and a final blank line.
 
 ## <span class="concord-new-field">requires-body</span> {#requires-body}
 
@@ -533,8 +527,7 @@ big = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,
 
 ## <span class="concord-new-field">cronexp</span> {#cronexp}
 
-The run-time expression for `cron` scripts, required. A value
-containing spaces is wrapped in double quotes.
+The run-time expression for `cron` scripts, required.
 
 ```text
 daily = type=cron,cronexp="0 9 * * *",script-path=daily.js
@@ -548,8 +541,6 @@ daily = type=cron,cronexp="0,30 9-17 * * mon-fri",script-path=daily.js
 daily = type=cron,cronexp="*/15 * * * *",script-path=daily.js
 daily = type=cron,cronexp="0 9 ? * mon",script-path=daily.js
 ```
-
-Each field may be:
 
 - `*`
 - `?`
@@ -603,8 +594,6 @@ http-request ^https://api\.example\.com/ script-path=clean.js,tag=clean,requires
 ```text
 clean = type=http-response,pattern=^https://api\.example\.com/,script-path=clean.js
 ```
-
-The name of a named line (`name = …`) is the text left of the equals sign.
 
 ### <span class="concord-new-field">Legacy line without tag</span> {#tag-legacy-omitted}
 
@@ -1318,7 +1307,7 @@ cron 0 9 * * * script-path=daily.js,tag=daily
 network-changed script-path=net.js,tag=net
 ```
 
-A Loon legacy line has this form: the type at the start of the line, then that type's value, then comma-separated parameters. `tag` gives the name, and the parameters are the same as in named lines.
+`tag` gives the name, and the parameters are the same as in named lines.
 
 ### <span class="concord-new-field">HTTP type value</span> {#legacy-http-value}
 
