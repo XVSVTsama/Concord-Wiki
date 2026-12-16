@@ -1,21 +1,13 @@
 ---
-description: "Concord MITM Stash overrides (.stoverride): the http, cron, rules, dns and other top-level keys."
+description: "Concord MITM Stash overrides (.stoverride): top-level keys, arguments, http, cron, rules, dns and hosts."
 ---
 
 # <span class="concord-new-title">Stash overrides (.stoverride)</span> <span class="concord-new-badge">✦ New in Concord</span> {#stash}
 
-Top-level display keys read: `name`, `desc`, `icon`, `category`, `author`, `homepage`;
-`openUrl`, `manual`, `date`, and `version` are not saved, and `arguments-version` has no effect.
-
-`arguments` is a mapping from argument names to declarations: `type` is written `input`, `select`, or `switch`
-(other values or omission are read as `input`), along with `title`, `description`, `default`,
-`options` (each entry written `{value, label}` or directly as a value), and `value-type: integer`.
-When all options are integers or `value-type: integer` is set, the argument is read as a number;
-a `switch` without `default` defaults to `false`. Arguments whose declaration is not a mapping are skipped.
-Except in display keys, `${args.<name>}` in all values is filled in before reading:
-when the whole string is a single reference, the argument's type is preserved; references inside a string are filled as text;
-`${args.<name>|json}` fills JSON, and `$${args.<name>}` is literal text;
-undeclared references are kept as-is. Mapping keys are not filled.
+A Stash override is a YAML document. With no section-header lines and
+one of `http`, `script-providers`, `cron`, `rules`, `tiles`, `dns`,
+`hosts` at the top level, it is read as a Stash override;
+otherwise it is not read as this page describes.
 
 ```yaml
 name: Example
@@ -41,48 +33,385 @@ rules:
   - DOMAIN-SUFFIX,ads.example.com,REJECT
 ```
 
-At the top level, only `http`, `cron`, `rules`, `rule-providers`, `script-providers`,
-`dns`, `hosts`, and `arguments` are read. `proxies`, `proxy-groups`, and `proxy-providers`
-do not take effect, `tiles` does not take effect, and unlisted top-level keys do not take effect.
+## Top-level keys {#top-level}
 
-- ***`http`*** each key's value is a list. Each `mitm` entry is one host:
-  without a port it is 443, `:*` means all ports, and `:<port>` restricts the port.
-  Each `force-http-engine` entry is one host, as in `force-http-engine-hosts`.
-  Each `url-rewrite` (or `rewrite`) entry is `<URL regex> [<replacement>] <type>`;
-  types read: `reject`, `reject-200`, `reject-img`, `reject-dict`,
-  `reject-array` (the replacement may be omitted or written `-`), `302`, `307`,
-  `transparent`, `header` (the latter four require a replacement).
-  Each `header-rewrite` entry is
-  `<URL regex> request-add|request-del|request-replace|request-replace-regex <name> [value]`,
-  or the same form with `response-…`; the value of `add`/`replace` takes the remaining text to the end of the line,
-  and `replace-regex` is followed by `<regex> <replacement>`.
-  Each `body-rewrite` entry is `<URL regex> request-<action> …` or `response-<action> …`;
-  actions read: `replace-regex` (regex and replacement in pairs), `jq` (followed by a jq expression),
-  `json-add`, `json-replace` (key paths and values in pairs), `json-del` (key paths);
-  key paths are as in Loon. `json-add` writes only paths that are missing or `null`;
-  `json-replace` and `json-del` touch only paths that are neither `null` nor `false`.
-  Each `mock` entry is a mapping: `match` (URL regex, required), `text` or `base64`
-  (if both are given, `base64` is taken), `status-code` (default 200),
-  `headers` (names to values or value lists, overriding the default `Content-Type`).
-  Each `script` entry is a mapping: `name` (required), `type` (`request`/`response`;
-  other values do not take effect), `match` (URL regex, required), `require-body`, `binary-mode`,
-  `max-size`, `timeout`, `argument` (a string).
-  Non-list values under `http` do not take effect; among them, `ca` and `ca-passphrase` are managed by the host and are not read;
-  each entry of unlisted list keys does not take effect.
-- ***`cron`*** reads only the `script` list; each entry is as in `http.script`,
-  with the expression given by `cron` (required); `type` and `match` are not read.
-  Other keys under `cron` do not take effect.
-- ***`script-providers`*** gives sources by script name: `url` or `path`
-  (if both are given, `url` is taken), or `payload` (the script's full text);
-  other keys such as `interval` are not read. A script that finds no provider of the same name does not take effect.
-- ***`rules`*** each entry is one rule line, with syntax as in Surge's `[Rule]`.
-- ***`rule-providers`*** declares rule providers by name, referenced in `rules` as
-  `RULE-SET,<name>,<policy>`. `behavior` is required and reads `domain`, `ipcidr`,
-  `classical`; `format` reads `yaml` (the default), `text`, `mrs`
-  (`classical` cannot be paired with `mrs`). With `type: inline`, `payload` is a list:
-  for `classical`, each entry is one policy-less rule; for `domain`, each entry is one domain;
-  for `ipcidr`, each entry is one CIDR. With `type: http` or `type` omitted, `url` must be given;
-  `interval` is the update interval in seconds. `type: file` and other types do not take effect.
-- ***`dns`*** reads only `nameserver`, `default-nameserver`, `fake-ip-filter`
-  (a list or a single value), and `nameserver-policy` (domains to a server or server list);
-  other keys do not take effect. Server forms are as in Surge's `[General]`.
+| Name | Type | Default | Notes |
+|---|---|---|---|
+| `name` | String | Empty | Display name |
+| `desc` | String | Empty | Display description |
+| `icon` | String | Empty | Display icon |
+| `category` | String | Empty | Display category |
+| `author` | String | Empty | Display author |
+| `homepage` | String | Empty | Display homepage |
+| `openUrl`, `manual`, `date`, `version` | — | — | Not saved |
+| `arguments-version` | — | — | No effect |
+| `arguments` | Mapping | Empty | Argument declarations; see the next section |
+| `http` | Mapping | Empty | Hosts, rewrites, mocks and scripts; see the `http` section |
+| `cron` | Mapping | Empty | Scheduled scripts; see the `cron` section |
+| `rules` | List | Empty | Rule lines; see the `rules` section |
+| `rule-providers` | Mapping | Empty | Rule-set declarations; see the `rule-providers` section |
+| `script-providers` | Mapping | Empty | Script sources; see the `script-providers` section |
+| `dns` | Mapping | Empty | DNS lists; see the `dns` section |
+| `hosts` | Mapping | Empty | Domain resolution; see the `hosts` section |
+| `proxies`, `proxy-groups`, `proxy-providers` | — | — | Do not take effect: servers are not changed by an override |
+| `tiles` | — | — | Does not take effect |
+| Unlisted top-level keys | — | — | Do not take effect |
+
+Display values are trimmed before saving, and empty values are not
+saved; `${args.<name>}` references are not filled into display keys.
+
+## arguments {#arguments}
+
+`arguments` maps argument names to declarations.
+Arguments whose declaration is not a mapping are skipped.
+
+| Name | Values | Default | Notes |
+|---|---|---|---|
+| `type` | `input` / `select` / `switch` | `input` | Control form; other values or omission are read as `input` |
+| `title` | String | Empty | Display name |
+| `description` | String | Empty | Display description |
+| `default` | Any scalar | Empty; `false` for `switch` | The value when the user gives none |
+| `options` | List | Empty | The `select` choices; each entry is `{value, label}` or a bare value — only `value` is taken, `label` is not saved |
+| `value-type` | `integer` | — | With `integer`, the argument is read as a number |
+
+When all options are integers, the argument is also read as a number.
+A `switch` without `default` defaults to `false`;
+`input` and `select` without `default` default to empty.
+
+```yaml
+arguments:
+  region:
+    type: select
+    title: Region
+    default: HK
+    options:
+      - value: HK
+        label: Hong Kong
+      - JP
+  retries:
+    type: input
+    value-type: integer
+    default: 3
+  verbose:
+    type: switch
+```
+
+### Filling ${args.<name>} {#args-fill}
+
+Except in display keys, `${args.<name>}` in all values is filled in
+before reading, with the user's value or the declared default.
+Mapping keys are not filled; references inside `arguments`
+declarations do not take effect.
+
+| Form | Notes |
+|---|---|
+| The whole string is one reference, as in `timeout: "${args.retries}"` | The argument's type is preserved: a `switch` fills a boolean, a number argument a number, the rest a string |
+| A reference inside a string, as in `https://${args.region}.example.com/` | Filled as text |
+| `${args.<name>\|json}` | Fills the value's JSON form |
+| `$${args.<name>}` | Literal text, not filled |
+| An undeclared reference | Kept as-is |
+
+## YAML anchors and merge keys {#yaml-anchors}
+
+Anchors (`&name`), aliases (`*name`), and merge keys (`<<`) are
+expanded as YAML before reading. A merge key's value is a mapping or
+a list of mappings; an explicitly written key wins over a merged one,
+and in a list merge the earlier mapping wins.
+
+```yaml
+http:
+  script:
+    - &clean
+      name: clean
+      type: response
+      match: ^https://api\.example\.com/
+    - <<: *clean
+      name: clean-copy
+```
+
+A reference to an undefined anchor, a duplicated explicit key, or a
+merge value that is not a mapping makes the whole document not be
+read as a Stash override.
+
+## http {#http}
+
+Each key under `http` holds a list, one entry per item.
+Keys whose value is not a list do not take effect;
+among them, `ca` and `ca-passphrase` are managed by the host and
+are not read. Every entry of an unlisted list key does not take effect.
+
+### mitm {#http-mitm}
+
+Each entry is one host to decrypt.
+
+| Form | Notes |
+|---|---|
+| `*.example.com` | No port means 443 |
+| `*.example.com:*` | All ports |
+| `*.example.com:8443` | Only that port |
+
+### force-http-engine {#http-force-http-engine}
+
+Each entry is one host, as in Surge `[General]`'s
+`force-http-engine-hosts`: matching plain HTTP goes through the
+HTTP engine, and its TLS is not decrypted.
+
+```yaml
+http:
+  mitm:
+    - "*.example.com"
+    - "api.example.org:8443"
+  force-http-engine:
+    - "plain.example.net"
+```
+
+### url-rewrite {#http-url-rewrite}
+
+The alias `rewrite` does the same. Each entry is
+`<URL regex> [<replacement>] <type>`, space-separated, no spaces
+inside a part.
+
+| Type | Replacement | Notes |
+|---|---|---|
+| `reject`, `reject-200`, `reject-img`, `reject-dict`, `reject-array` | Optional, or `-` | Answers with a rejection, in five shapes; a written replacement is discarded |
+| `302`, `307` | Required | Redirects to the replacement target |
+| `transparent`, `header` | Required | Rewrites the URL to the replacement and forwards |
+
+```yaml
+http:
+  url-rewrite:
+    - ^https://ads\.example\.com/ - reject
+    - ^http://example\.com/ https://example.com/ 302
+```
+
+Unlisted types void the whole entry.
+
+### header-rewrite {#http-header-rewrite}
+
+Each entry is `<URL regex> <phase>-<action> <header name> [value]`.
+The phase is `request` or `response`.
+
+| Action | Value | Notes |
+|---|---|---|
+| `add` | The remaining text to the end of the line, spaces allowed | Adds a header |
+| `del` | None | Deletes the header |
+| `replace` | The remaining text to the end of the line, spaces allowed | Replaces the header's value |
+| `replace-regex` | `<regex> <replacement>` | Regex-replaces in the header's value; the replacement may contain spaces |
+
+```yaml
+http:
+  header-rewrite:
+    - ^https://api\.example\.com/ request-add X-Client stash
+    - ^https://api\.example\.com/ response-del X-Ad
+    - ^https://api\.example\.com/ response-replace-regex Server nginx concord
+```
+
+### body-rewrite {#http-body-rewrite}
+
+Each entry is `<URL regex> <phase>-<action> …`, with phase
+`request` or `response`.
+
+| Action | Parameters | Notes |
+|---|---|---|
+| `replace-regex` | Regex and replacement in pairs | Regex-replaces in the body; neither part of a pair contains spaces |
+| `jq` | jq expression | Runs jq on the body; the expression is the remaining text |
+| `json-add` | Key paths and values in pairs | Writes only paths that are missing or `null` |
+| `json-replace` | Key paths and values in pairs | Touches only paths that are neither `null` nor `false` |
+| `json-del` | Key paths | Deletes only paths that are neither `null` nor `false` |
+
+Key paths are as in Loon: `data.ads[0].id`, with an optional `$`
+or `$.` prefix. `json-add` and `json-replace` values are read as
+JSON, or as a string when they do not parse as JSON.
+
+```yaml
+http:
+  body-rewrite:
+    - ^https://api\.example\.com/ response-jq del(.ads)
+    - ^https://api\.example\.com/ response-json-del data.ads
+    - ^https://api\.example\.com/ response-replace-regex "ad":true "ad":false
+```
+
+### mock {#http-mock}
+
+Each entry is a mapping answering directly with local data.
+
+| Name | Type | Default | Notes |
+|---|---|---|---|
+| `match` | URL regex | Required | The requests matched; without it the entry does not take effect |
+| `text` | String | Empty | The response body; the default `Content-Type` is `text/plain; charset=utf-8` |
+| `base64` | String | — | The response body in base64; if both are given, `base64` is taken, and the default `Content-Type` is `application/octet-stream`; undecodable base64 voids the entry |
+| `status-code` | Integer | `200` | The response status; an invalid status code voids the entry |
+| `headers` | Mapping | Empty | Header names to values or value lists; a same-named header overrides the default `Content-Type` |
+
+With neither `text` nor `base64`, the body is empty.
+
+```yaml
+http:
+  mock:
+    - match: ^https://api\.example\.com/ping
+      text: '{"ok":true}'
+      headers:
+        Content-Type: application/json
+```
+
+### script {#http-script}
+
+Each entry is a mapping. The script itself is found by `name` in
+`script-providers`; with no provider of that name, the entry does
+not take effect.
+
+| Name | Type | Default | Notes |
+|---|---|---|---|
+| `name` | String | Required | The script name, also its `script-providers` key |
+| `type` | `request` / `response` | Required | The phase; other values void the entry |
+| `match` | URL regex | Required | The requests matched; without it the entry does not take effect |
+| `require-body` | Boolean | `false` | With `true`, waits for the complete body |
+| `binary-mode` | Boolean | `false` | With `true`, the body is handed to the script as bytes |
+| `max-size` | Integer | `0` | Body size limit; a non-integer reads as `0` |
+| `timeout` | Number (seconds) | Unset | Script timeout; non-positive values are not read |
+| `argument` | String | Empty | The argument handed to the script |
+
+```yaml
+http:
+  script:
+    - match: ^https://api\.example\.com/
+      name: clean
+      type: response
+      require-body: true
+      timeout: 10
+```
+
+## cron {#cron}
+
+`cron` reads only the `script` list; other keys do not take effect,
+and a non-list `script` does not take effect.
+Each entry is as in `http.script`, with three differences:
+
+| Name | Notes |
+|---|---|
+| `cron` | The cron expression, required; without it the entry does not take effect |
+| `type` | Not read |
+| `match` | Not read |
+
+```yaml
+cron:
+  script:
+    - name: daily
+      cron: "0 9 * * *"
+script-providers:
+  daily:
+    url: https://cdn.test/daily.js
+```
+
+## script-providers {#script-providers}
+
+Sources by script name; the key matches the `name` in `http.script`
+and `cron.script`.
+
+| Name | Type | Default | Notes |
+|---|---|---|---|
+| `url` | String | — | The script URL |
+| `path` | String | — | The script path; if both are given, `url` is taken |
+| `payload` | String | — | The script's full text; read only when neither `url` nor `path` is given |
+| `interval` and other unlisted keys | — | — | Not read |
+
+## rules {#rules}
+
+Each entry is one rule line, with syntax as in Surge's `[Rule]`.
+A rule set declared in `rule-providers` is referenced as
+`RULE-SET,<name>,<policy>`.
+
+```yaml
+rules:
+  - DOMAIN-SUFFIX,ads.example.com,REJECT
+  - RULE-SET,extra,DIRECT
+```
+
+## rule-providers {#rule-providers}
+
+Rule sets declared by name. An unreadable declaration voids the
+whole rule set.
+
+| Name | Values | Default | Notes |
+|---|---|---|---|
+| `behavior` | `domain` / `ipcidr` / `classical` | Required | The shape of the contents; other values do not take effect |
+| `format` | `yaml` / `text` / `mrs` | `yaml` | The content format; `classical` cannot be paired with `mrs` |
+| `type` | `inline` / `http` | `http` | The source; `file` and other types do not take effect |
+| `payload` | List | — | The contents with `type: inline`; see below |
+| `url` | String | — | Required with `type: http` or `type` omitted |
+| `interval` | Integer (seconds) | — | The update interval |
+
+With `type: inline`, each `payload` entry reads by `behavior`:
+
+| `behavior` | Each entry |
+|---|---|
+| `domain` | One domain |
+| `ipcidr` | One CIDR; one bad entry voids the whole rule set |
+| `classical` | One policy-less rule |
+
+```yaml
+rule-providers:
+  extra:
+    behavior: domain
+    type: inline
+    payload:
+      - ads.example.com
+      - tracker.example.net
+  remote:
+    behavior: ipcidr
+    format: mrs
+    url: https://cdn.test/remote.mrs
+    interval: 86400
+```
+
+## dns {#dns}
+
+| Name | Type | Default | Notes |
+|---|---|---|---|
+| `nameserver` | Server list or single value | Empty | DNS servers |
+| `default-nameserver` | Server list or single value | Empty | Default DNS servers |
+| `fake-ip-filter` | List or single value | Empty | The fake-ip filter list |
+| `nameserver-policy` | Mapping | Empty | Domains to a server or server list |
+| Unlisted keys | — | — | Do not take effect |
+
+Server forms are as in Surge's `[General]`: an IP (with optional
+port, IPv6 in brackets), `system` / `syslib`, or a URL with scheme
+`udp`, `tcp`, `tls`, `https`, `http`, `quic`, `system`, `dhcp`,
+or `rcode`. One unreadable entry voids the whole key.
+
+The three list keys go before the profile's corresponding list by
+default. A `#!append` comment on the key's line puts them after it,
+and `#!replace` replaces the profile's list:
+
+```yaml
+dns:
+  nameserver: #!append
+    - 1.1.1.1
+  fake-ip-filter:
+    - "*.example.com"
+  nameserver-policy:
+    example.com: 8.8.8.8
+```
+
+## hosts {#hosts}
+
+A mapping from domains to resolution targets.
+The value is one target or a list of targets.
+
+| Value | Notes |
+|---|---|
+| An IP or alias domain, or a list of them | The domain resolves to these targets |
+| `server:<DNS server>` | The domain's `nameserver-policy`; server forms as in `dns` |
+| `script:<script name>` | Resolved by that `dns` script |
+
+```yaml
+hosts:
+  api.example.com: 203.0.113.10
+  cdn.example.com:
+    - 203.0.113.11
+    - 203.0.113.12
+  internal.example.com: server:1.1.1.1
+```
+
+An entry whose target cannot be read does not take effect;
+the rest are read as usual.
