@@ -66,6 +66,6 @@ QUIC 会话接收窗口，单位为字节。`0` 或不填时使用默认值，�
 
 QUIC 拥塞控制算法，可选值 `bbr`/`cubic`/`reno`。不填时使用默认算法，仅 `quic: true` 时生效。
 
-## TLS 字段
+## TLS
 
 `sni`、`skip-cert-verify`、`name-cert-verify`、`fingerprint`、`ech-opts` 见 [TLS 配置](./tls.md)。

@@ -120,7 +120,7 @@ realm 标识。
 
 STUN 服务器列表（字符串数组），如 `stun.nextcloud.com:3478`。
 
-### realm-opts 的 TLS 字段
+### realm-opts TLS
 
 `server-url` 的 TLS 配置：`sni`、`skip-cert-verify`、`name-cert-verify`、`fingerprint`、`certificate`、`private-key`、`alpn`，含义见 [TLS 配置](./tls.md)。
 

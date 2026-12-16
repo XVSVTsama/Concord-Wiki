@@ -120,7 +120,7 @@ proxies:
 
 Список серверов STUN (массив строк), например `stun.nextcloud.com:3478`.
 
-### Поля TLS в realm-opts
+### TLS в realm-opts
 
 Настройки TLS для `server-url`: `sni`, `skip-cert-verify`, `name-cert-verify`, `fingerprint`, `certificate`, `private-key`, `alpn`. Их значения см. в разделе [Конфигурация TLS](./tls.md).
 

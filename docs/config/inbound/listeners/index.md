@@ -49,7 +49,7 @@ listeners:
 !!! warning ""
     当 `proxy` 不为空时，这里的 `proxy` 名称必须合法，否则会出错。
 
-## TLS 字段 {#tls}
+## TLS {#tls}
 
 VMess、VLESS、Trojan、AnyTLS、Hysteria2、Hysteria2 Realm、TUIC 可配置 TLS：
 
@@ -111,7 +111,7 @@ jls-config:
 
 `shadow-tls` 的 `wildcard-sni: all` 会让任何人借该入站转发到任意主机的 443 端口，建议使用 `authed`。
 
-## 传输层字段 {#carriers}
+## 传输层 {#carriers}
 
 VMess、VLESS、Trojan 可配置传输层：
 

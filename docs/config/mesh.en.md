@@ -26,23 +26,22 @@ The node runs in a separate Tailscale library (`libconcord_tsnet.so` / `libconco
 It is loaded only while `mesh.tailscale` is running. If the library is missing, startup records a failure,
 and dialing through `TAILSCALE` fails with the reason stated.
 
-## Fields
 
-### enable
+## enable
 
 Join the tailnet. Disabled by default.
 
 Allowed values: `true/false`. Default `false`
 
-### hostname
+## hostname
 
 The node's hostname in the tailnet. Default empty; when empty, the device's system hostname is used.
 
-### auth-key
+## auth-key
 
 The auth key used for login. Default empty.
 
-### control-url
+## control-url
 
 Control service address. Default empty; when empty, Tailscale's control service is used. Fill this in for a self-hosted control service.
 It must be a URL starting with `http://` or `https://`, containing only the scheme, host, and optional port and path; URLs with a username and password are not accepted.
@@ -53,7 +52,7 @@ mesh:
     control-url: ""
 ```
 
-### state-dir
+## state-dir
 
 Node state directory. Default empty; when empty, `tailscale` under the home directory is used.
 Resolved relative to the home directory, and it must lie within a subdirectory of the home directory.
@@ -64,7 +63,7 @@ mesh:
     state-dir: ""
 ```
 
-### ephemeral
+## ephemeral
 
 Ephemeral node; state is kept only in memory. Disabled by default.
 
@@ -76,13 +75,13 @@ mesh:
     ephemeral: false
 ```
 
-### accept-routes
+## accept-routes
 
 Accept the tailnet's subnet routes. Disabled by default.
 
 Allowed values: `true/false`. Default `false`
 
-### exit-node
+## exit-node
 
 Exit node: give a node IP or name, or `auto:any` to select automatically. Default empty; empty means no exit node is used. Leading and trailing whitespace is ignored.
 
@@ -92,7 +91,7 @@ mesh:
     exit-node: ""
 ```
 
-### exit-node-allow-lan-access
+## exit-node-allow-lan-access
 
 Still allow access to the local LAN while using an exit node. Disabled by default.
 
@@ -104,7 +103,7 @@ mesh:
     exit-node-allow-lan-access: false
 ```
 
-### dialer-proxy
+## dialer-proxy
 
 The node's own traffic (control, DERP, and WireGuard UDP) is dialed through this outbound. Default empty.
 It cannot be `TAILSCALE`.
@@ -115,7 +114,7 @@ mesh:
     dialer-proxy: ""
 ```
 
-### interface-name
+## interface-name
 
 Name of the network interface the node's own outbound traffic is bound to. Default empty; when empty, the top-level `interface-name` is used.
 
@@ -125,7 +124,7 @@ mesh:
     interface-name: ""
 ```
 
-### routing-mark
+## routing-mark
 
 Routing mark for the node's own outbound traffic. Default `0`; with `0`, the top-level `routing-mark` is used.
 

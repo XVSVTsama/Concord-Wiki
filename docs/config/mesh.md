@@ -26,23 +26,22 @@ mesh:
 只在 `mesh.tailscale` 运行时加载。库缺失时启动记录失败，
 经 `TAILSCALE` 的拨号失败并说明原因。
 
-## 字段
 
-### enable
+## enable
 
 加入 tailnet，默认关闭。
 
 可选值 `true/false`，默认 `false`
 
-### hostname
+## hostname
 
 节点在 tailnet 中的主机名，默认为空。空时用设备系统主机名。
 
-### auth-key
+## auth-key
 
 登录用的 auth key，默认为空。
 
-### control-url
+## control-url
 
 控制服务地址，默认为空。空时用 Tailscale 的控制服务，自建控制服务时填写。
 须为 `http://` 或 `https://` 开头的 URL，只写协议、主机与可选端口、路径；带用户名密码的 URL 不接受。
@@ -53,7 +52,7 @@ mesh:
     control-url: ""
 ```
 
-### state-dir
+## state-dir
 
 节点状态目录，默认为空。空时用主目录下的 `tailscale`。
 相对主目录解析，须位于主目录的子目录内。
@@ -64,7 +63,7 @@ mesh:
     state-dir: ""
 ```
 
-### ephemeral
+## ephemeral
 
 临时节点，状态只保存在内存中。默认关闭。
 
@@ -76,13 +75,13 @@ mesh:
     ephemeral: false
 ```
 
-### accept-routes
+## accept-routes
 
 接受 tailnet 的子网路由，默认关闭。
 
 可选值 `true/false`，默认 `false`
 
-### exit-node
+## exit-node
 
 出口节点，填节点 IP 或名称，或 `auto:any` 自动选择。默认为空，空为不用出口节点。首尾空白忽略。
 
@@ -92,7 +91,7 @@ mesh:
     exit-node: ""
 ```
 
-### exit-node-allow-lan-access
+## exit-node-allow-lan-access
 
 使用出口节点时仍允许访问本地局域网，默认关闭。
 
@@ -104,7 +103,7 @@ mesh:
     exit-node-allow-lan-access: false
 ```
 
-### dialer-proxy
+## dialer-proxy
 
 节点自身流量（控制、DERP 与 WireGuard UDP）经此出站拨出，默认为空。
 不能填 `TAILSCALE`。
@@ -115,7 +114,7 @@ mesh:
     dialer-proxy: ""
 ```
 
-### interface-name
+## interface-name
 
 节点自身出站绑定的网络接口名，默认为空。空时用顶层 `interface-name`。
 
@@ -125,7 +124,7 @@ mesh:
     interface-name: ""
 ```
 
-### routing-mark
+## routing-mark
 
 节点自身出站的路由标记，默认值为 `0`。`0` 时用顶层 `routing-mark`。
 

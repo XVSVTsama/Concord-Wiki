@@ -49,7 +49,7 @@ listeners:
 !!! warning ""
     Если `proxy` не пусто, имя `proxy` здесь должно быть допустимым, иначе возникает ошибка.
 
-## Поля TLS {#tls}
+## TLS {#tls}
 
 Для VMess, VLESS, Trojan, AnyTLS, Hysteria2, Hysteria2 Realm и TUIC можно настроить TLS: 
 
@@ -111,7 +111,7 @@ jls-config:
 
 `wildcard-sni: all` в `shadow-tls` позволяет любому пересылать через это входящее подключение на порт 443 любого хоста; рекомендуется `authed`.
 
-## Поля транспорта {#carriers}
+## Транспорт {#carriers}
 
 Для VMess, VLESS и Trojan можно настроить транспорт: 
 

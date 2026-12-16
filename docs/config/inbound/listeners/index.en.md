@@ -49,7 +49,7 @@ When empty, matching follows `rules` (or the sub-rule named by `rule`).
 !!! warning ""
     When `proxy` is non-empty, the `proxy` name here must be valid, otherwise an error occurs.
 
-## TLS Fields {#tls}
+## TLS {#tls}
 
 VMess, VLESS, Trojan, AnyTLS, Hysteria2, Hysteria2 Realm and TUIC can be configured with TLS: 
 
@@ -111,7 +111,7 @@ jls-config:
 
 `wildcard-sni: all` in `shadow-tls` lets anyone forward through this inbound to port 443 of any host; `authed` is recommended.
 
-## Transport Fields {#carriers}
+## Transport {#carriers}
 
 VMess, VLESS and Trojan can be configured with a transport: 
 

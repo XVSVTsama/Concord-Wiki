@@ -120,7 +120,7 @@ Realm identifier.
 
 List of STUN servers (array of strings), e.g. `stun.nextcloud.com:3478`.
 
-### TLS fields of realm-opts
+### realm-opts TLS
 
 TLS settings for `server-url`: `sni`, `skip-cert-verify`, `name-cert-verify`, `fingerprint`, `certificate`, `private-key`, `alpn`. See [TLS configuration](./tls.md) for their meanings.
 
