@@ -1,4 +1,4 @@
-# <span class="concord-new-title">Gost relay</span> <span class="concord-new-badge">✦ New in Concord</span> {#gost-relay}
+# Gost relay
 
 Supports TCP and destination-bound UDP.
 
@@ -33,11 +33,11 @@ When `mux` is enabled, the server must set `mux.version: 1`.
 
 Username and password for relay authentication.
 
-## <span class="concord-new-field">forward</span>
+## forward
 
 Forwarding mode, disabled by default. When enabled, the connection carries no destination address; the server decides the destination according to its forwarding configuration.
 
-## <span class="concord-new-field">mux</span>
+## mux
 
 Enables smux v1 multiplexing on each connection. Disabled by default.
 

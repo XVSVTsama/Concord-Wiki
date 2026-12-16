@@ -1,4 +1,4 @@
-# <span class="concord-new-title">Gost relay</span> <span class="concord-new-badge">✦ Concord 新增</span> {#gost-relay}
+# Gost relay
 
 支持 TCP 和目标绑定的 UDP。
 
@@ -33,11 +33,11 @@ proxies:
 
 relay 认证的用户名与密码。
 
-## <span class="concord-new-field">forward</span>
+## forward
 
 转发模式，默认关闭。启用后连接不携带目标地址，由服务端按其转发配置决定去向。
 
-## <span class="concord-new-field">mux</span>
+## mux
 
 在每条连接上启用 smux v1 多路复用，默认关闭。
 

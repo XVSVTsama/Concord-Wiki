@@ -1,4 +1,4 @@
-# <span class="concord-new-title">Gost relay</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#gost-relay}
+# Gost relay
 
 Поддерживает TCP и UDP с привязкой к назначению.
 
@@ -33,11 +33,11 @@ proxies:
 
 Имя пользователя и пароль для аутентификации relay.
 
-## <span class="concord-new-field">forward</span>
+## forward
 
 Режим пересылки, по умолчанию отключён. Когда он включён, соединение не несёт адреса назначения; сервер определяет назначение по своей конфигурации пересылки.
 
-## <span class="concord-new-field">mux</span>
+## mux
 
 Включает мультиплексирование smux v1 на каждом соединении. По умолчанию отключено.
 
