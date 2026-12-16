@@ -49,7 +49,7 @@ When empty, matching follows `rules` (or the sub-rule named by `rule`).
 !!! warning ""
     When `proxy` is non-empty, the `proxy` name here must be valid, otherwise an error occurs.
 
-## TLS {#tls}
+## TLS Fields {#tls}
 
 VMess, VLESS, Trojan, AnyTLS, Hysteria2, Hysteria2 Realm and TUIC can be configured with TLS: 
 

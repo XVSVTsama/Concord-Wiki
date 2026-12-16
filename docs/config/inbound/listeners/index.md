@@ -49,7 +49,7 @@ listeners:
 !!! warning ""
     当 `proxy` 不为空时，这里的 `proxy` 名称必须合法，否则会出错。
 
-## TLS {#tls}
+## TLS 字段 {#tls}
 
 VMess、VLESS、Trojan、AnyTLS、Hysteria2、Hysteria2 Realm、TUIC 可配置 TLS：
 

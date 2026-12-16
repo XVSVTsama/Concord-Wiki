@@ -49,7 +49,7 @@ listeners:
 !!! warning ""
     Если `proxy` не пусто, имя `proxy` здесь должно быть допустимым, иначе возникает ошибка.
 
-## TLS {#tls}
+## Поля TLS {#tls}
 
 Для VMess, VLESS, Trojan, AnyTLS, Hysteria2, Hysteria2 Realm и TUIC можно настроить TLS: 
 

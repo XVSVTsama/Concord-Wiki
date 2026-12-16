@@ -66,6 +66,6 @@ QUIC session receive window, in bytes. `0` or unset uses the default. Effective 
 
 QUIC congestion control algorithm: `bbr`, `cubic`, or `reno`. If unset, the default algorithm is used. Effective only with `quic: true`.
 
-## TLS
+## TLS fields
 
 See [TLS configuration](./tls.md) for `sni`, `skip-cert-verify`, `name-cert-verify`, `fingerprint`, and `ech-opts`.
