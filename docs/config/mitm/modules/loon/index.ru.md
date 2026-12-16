@@ -94,9 +94,13 @@ hostname = api.example.com, ads.example.com
 
 См. [Общая конфигурация: псевдонимы и отличия](general.md).
 
-## <span class="concord-new-title">Правила и удалённые наборы правил</span> {#rule-remote-rule}
+## <span class="concord-new-title">Правила</span> {#rule-remote-rule}
 
-См. [Правила и удалённые наборы правил](rule.md).
+См. [Правила](rule.md).
+
+## <span class="concord-new-title">Удалённые наборы правил</span> {#remote-rule}
+
+См. [Удалённые наборы правил](remote-rule.md).
 
 ## <span class="concord-new-title">Перезапись (устаревший синтаксис)</span> {#rewrite-legacy}
 

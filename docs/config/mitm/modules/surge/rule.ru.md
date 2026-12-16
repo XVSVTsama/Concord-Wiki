@@ -1,4 +1,4 @@
-# <span class="concord-new-title">Правила, наборы правил и IP Rewrite</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#rule}
+# <span class="concord-new-title">Правила</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#rule}
 
 Строки встают перед собственными правилами конфигурации, по порядку модулей и затем строк.
 
@@ -677,75 +677,3 @@ RULE-SET,https://cdn.test/rules.list,REJECT,update-interval=-1
 Отрицательное значение означает отсутствие обновлений.
 
 Без опции интервал — значение хоста по умолчанию.
-
-## <span class="concord-new-title">`[Ruleset Mine]`</span> {#ruleset}
-
-```text
-[Ruleset Mine]
-DOMAIN-SUFFIX,ads.example.com
-IP-CIDR,10.0.0.0/8,no-resolve
-[Rule]
-RULE-SET,Mine,REJECT
-```
-
-Каждая строка раздела — правило без политики, типов из `[Rule]`; строка может оканчиваться на `no-resolve`.
-
-### <span class="concord-new-title">Форма ссылки</span>
-
-```text
-[Rule]
-RULE-SET,Mine,REJECT
-```
-
-Политика определяет исходящий при совпадении правила из набора.
-
-`no-resolve` у строк набора продолжает действовать.
-
-### <span class="concord-new-title">Разделы с одним именем</span>
-
-Когда разделы с одним именем есть в нескольких модулях, итоговый набор один и содержит строки всех модулей.
-
-### <span class="concord-new-title">Пропуск</span>
-
-Пропуск раздела означает отсутствие встроенного набора.
-
-## <span class="concord-new-title">`[IP Rewrite]`</span> {#ip-rewrite}
-
-```text
-[IP Rewrite]
-10.0.0.0/8 = reject
-192.168.1.10 = drop
-```
-
-Длину префикса можно опустить, отдельный адрес считается хостовым маршрутом.
-
-### <span class="concord-new-title">Позиция</span>
-
-Строки встают перед собственными правилами конфигурации, вместе со строками `[Rule]` как правила модуля.
-
-### <span class="concord-new-title">Регистр действий</span>
-
-Действия не зависят от регистра.
-
-### <span class="concord-new-title">Пропуск</span>
-
-Пропуск раздела означает отсутствие таких правил.
-
-## <span class="concord-new-title">reject</span> {#ip-rewrite-reject}
-
-```text
-[IP Rewrite]
-10.0.0.0/8 = reject
-10.1.0.0/8 = REJECT
-```
-
-Отклонение, соответствует политике `REJECT`.
-
-## <span class="concord-new-title">drop</span> {#ip-rewrite-drop}
-
-```text
-[IP Rewrite]
-192.168.1.10 = drop
-```
-
-Молча отбрасывается, соответствует политике `REJECT-DROP`.

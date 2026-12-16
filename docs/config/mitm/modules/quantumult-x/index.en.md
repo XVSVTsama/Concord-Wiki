@@ -52,6 +52,22 @@ In each section, and as bare lines before the first section, each line acts by i
 
 [Sections and bare lines](sections.md)
 
+## <span class="concord-new-title">`[rewrite_local]`</span> {#rewrite-local}
+
+[`[rewrite_local]`](rewrite-local.md)
+
+## <span class="concord-new-title">`[filter_local]`</span> {#filter-local}
+
+[`[filter_local]`](filter-local.md)
+
+## <span class="concord-new-title">`[task_local]`</span> {#task-local}
+
+[`[task_local]`](task-local.md)
+
+## <span class="concord-new-title">MitM section</span> {#mitm-section}
+
+[MitM section](mitm-section.md)
+
 ## <span class="concord-new-title">MitM keys</span> {#mitm-keys}
 
 MITM keys as bare lines and inside the `[mitm]` section:

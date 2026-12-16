@@ -171,7 +171,7 @@
 ^https://old\.example\.com/(.*) url header https://new.example.com/$1
 ```
 
-Форма и действие — как у формы `url` в разделе [Строки перезаписи](../../rewrite.md#url-rewrite).
+Форма и действие — как у формы `url` в разделе [Строки перезаписи](../../url-rewrite.md#url-rewrite).
 
 ## <span class="concord-new-field">Действия с заголовками</span>
 

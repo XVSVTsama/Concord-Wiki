@@ -95,9 +95,13 @@ hostname = api.example.com, ads.example.com
 
 见[通用配置别名与差异](general.md)。
 
-## <span class="concord-new-title">规则与远程规则集</span> {#rule-remote-rule}
+## <span class="concord-new-title">规则</span> {#rule-remote-rule}
 
-见[规则与远程规则集](rule.md)。
+见[规则](rule.md)。
+
+## <span class="concord-new-title">远程规则集</span> {#remote-rule}
+
+见[远程规则集](remote-rule.md)。
 
 ## <span class="concord-new-title">复写（旧版语法）</span> {#rewrite-legacy}
 

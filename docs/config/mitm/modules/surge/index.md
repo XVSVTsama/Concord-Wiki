@@ -125,28 +125,38 @@ api.example.com = script:resolve
 
 见[本地 DNS 映射](host.md#host)。
 
-## <span class="concord-new-title">规则、规则集与 IP 重写</span> {#rule}
+## <span class="concord-new-title">规则</span> {#rule}
 
 见[规则](rule.md#rule)。
 
-`[Ruleset <名称>]` 为无策略规则组成的内联集，见[规则集](rule.md#ruleset)。
+## <span class="concord-new-title">规则集</span> {#ruleset}
+
+`[Ruleset <名称>]` 为无策略规则组成的内联集，见[规则集](ruleset.md#ruleset)。
+
+## <span class="concord-new-title">IP 重写</span> {#ip-rewrite}
 
 `[IP Rewrite]` 为地址或前缀的 `reject`、`drop` 动作，
-见[IP 重写](rule.md#ip-rewrite)。
+见[IP 重写](ip-rewrite.md#ip-rewrite)。
 
-## <span class="concord-new-title">URL、头部与正文重写及本地文件映射</span> {#rewrite}
+## <span class="concord-new-title">URL 重写</span> {#url-rewrite}
 
 `[URL Rewrite]` 为 URL 改写、重定向与拒绝动作行，
-见[URL 重写](rewrite.md#url-rewrite)。
+见[URL 重写](url-rewrite.md#url-rewrite)。
+
+## <span class="concord-new-title">头部重写</span> {#header-rewrite}
 
 `[Header Rewrite]` 为请求与响应头部改写行，
-见[头部重写](rewrite.md#header-rewrite)。
+见[头部重写](header-rewrite.md#header-rewrite)。
+
+## <span class="concord-new-title">正文重写</span> {#body-rewrite}
 
 `[Body Rewrite]` 为请求与响应正文改写行，
-见[正文重写](rewrite.md#body-rewrite)。
+见[正文重写](body-rewrite.md#body-rewrite)。
+
+## <span class="concord-new-title">本地文件映射</span> {#map-local}
 
 `[Map Local]` 为 URL 命中时返回固定数据的行，
-见[本地文件映射](rewrite.md#map-local)。
+见[本地文件映射](map-local.md#map-local)。
 
 ## <span class="concord-new-title">HTTPS 解密</span> {#mitm}
 

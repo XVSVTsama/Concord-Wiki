@@ -1,4 +1,4 @@
-# <span class="concord-new-title">Rules, rule sets and IP Rewrite</span> <span class="concord-new-badge">✦ New in Concord</span> {#rule}
+# <span class="concord-new-title">Rules</span> <span class="concord-new-badge">✦ New in Concord</span> {#rule}
 
 Lines go before the configuration's own rules, in module order and then line order.
 
@@ -675,75 +675,3 @@ The value is the update interval in seconds.
 A negative value means no updates.
 
 Omitted, the interval is the host default.
-
-## <span class="concord-new-title">`[Ruleset Mine]`</span> {#ruleset}
-
-```text
-[Ruleset Mine]
-DOMAIN-SUFFIX,ads.example.com
-IP-CIDR,10.0.0.0/8,no-resolve
-[Rule]
-RULE-SET,Mine,REJECT
-```
-
-Each line in the section is a rule without a policy, of the types in `[Rule]`; a line may end with `no-resolve`.
-
-### <span class="concord-new-title">Reference form</span>
-
-```text
-[Rule]
-RULE-SET,Mine,REJECT
-```
-
-The policy decides the outbound when a rule in the set matches.
-
-`no-resolve` on lines in the set still applies.
-
-### <span class="concord-new-title">Sections of the same name</span>
-
-When sections of the same name appear in several modules, the final set is one set holding every module's lines.
-
-### <span class="concord-new-title">Omitted</span>
-
-Omitting this section means no inline set.
-
-## <span class="concord-new-title">`[IP Rewrite]`</span> {#ip-rewrite}
-
-```text
-[IP Rewrite]
-10.0.0.0/8 = reject
-192.168.1.10 = drop
-```
-
-The prefix length may be omitted, and a single address counts as a host route.
-
-### <span class="concord-new-title">Position</span>
-
-The lines go before the configuration's own rules, together with the `[Rule]` lines as module rules.
-
-### <span class="concord-new-title">Case of actions</span>
-
-Actions are case-insensitive.
-
-### <span class="concord-new-title">Omitted</span>
-
-Omitting this section means no such rules.
-
-## <span class="concord-new-title">reject</span> {#ip-rewrite-reject}
-
-```text
-[IP Rewrite]
-10.0.0.0/8 = reject
-10.1.0.0/8 = REJECT
-```
-
-Reject, corresponding to the `REJECT` policy.
-
-## <span class="concord-new-title">drop</span> {#ip-rewrite-drop}
-
-```text
-[IP Rewrite]
-192.168.1.10 = drop
-```
-
-Silently dropped, corresponding to the `REJECT-DROP` policy.

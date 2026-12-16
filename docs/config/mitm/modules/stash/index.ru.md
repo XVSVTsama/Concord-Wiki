@@ -131,20 +131,32 @@ rules:
 ## <span class="concord-new-title">HTTP-движок</span> {#http}
 
 `http` содержит хосты, перезаписи, mock и скрипты.
-[HTTP-движок](http.md)
+[mitm](mitm.md), [force-http-engine](force-http-engine.md),
+[url-rewrite](url-rewrite.md), [header-rewrite](header-rewrite.md),
+[body-rewrite](body-rewrite.md), [mock](mock.md), [script](script.md)
 
-## <span class="concord-new-title">Задачи по расписанию и управление скриптами</span> {#cron}
+## <span class="concord-new-title">Задачи по расписанию</span> {#cron}
 
-`cron` содержит скрипты по расписанию; [`script-providers`](cron.md#script-providers)
-содержит источники скриптов.
-[Задачи по расписанию и управление скриптами](cron.md)
+`cron` содержит скрипты по расписанию. [Задачи по расписанию](cron.md)
 
-## <span class="concord-new-title">Правила и наборы правил</span> {#rules}
+## <span class="concord-new-title">Управление скриптами</span> {#script-providers}
 
-`rules` содержит строки правил; [`rule-providers`](rules.md#rule-providers) содержит
-объявления наборов правил. [Правила и наборы правил](rules.md)
+[`script-providers`](script-providers.md#script-providers) содержит
+источники скриптов. [Управление скриптами](script-providers.md)
 
-## <span class="concord-new-title">Служба DNS и hosts</span> {#dns}
+## <span class="concord-new-title">Правила</span> {#rules}
 
-`dns` содержит списки DNS; [`hosts`](dns.md#hosts) содержит разрешение доменов.
-[Служба DNS и hosts](dns.md)
+`rules` содержит строки правил. [Правила](rules.md)
+
+## <span class="concord-new-title">Наборы правил</span> {#rule-providers}
+
+[`rule-providers`](rule-providers.md#rule-providers) содержит
+объявления наборов правил. [Наборы правил](rule-providers.md)
+
+## <span class="concord-new-title">Служба DNS</span> {#dns}
+
+`dns` содержит списки DNS. [Служба DNS](dns.md)
+
+## <span class="concord-new-title">Hosts</span> {#hosts}
+
+[`hosts`](hosts.md#hosts) содержит разрешение доменов. [Hosts](hosts.md)

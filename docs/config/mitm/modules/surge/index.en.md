@@ -125,23 +125,33 @@ api.example.com = script:resolve
 
 See [Local DNS mapping](host.md#host).
 
-## <span class="concord-new-title">Rules, rule sets and IP Rewrite</span> {#rule}
+## <span class="concord-new-title">Rules</span> {#rule}
 
 See [Rules](rule.md#rule).
 
-`[Ruleset <name>]` is an inline set of policy-less rules; see [Rule sets](rule.md#ruleset).
+## <span class="concord-new-title">Rule sets</span> {#ruleset}
 
-`[IP Rewrite]` carries `reject` and `drop` actions for addresses or prefixes; see [IP Rewrite](rule.md#ip-rewrite).
+`[Ruleset <name>]` is an inline set of policy-less rules; see [Rule sets](ruleset.md#ruleset).
 
-## <span class="concord-new-title">URL, header and body rewrite and Map Local</span> {#rewrite}
+## <span class="concord-new-title">IP Rewrite</span> {#ip-rewrite}
 
-`[URL Rewrite]` lines rewrite URLs, redirect, or reject; see [URL rewrite](rewrite.md#url-rewrite).
+`[IP Rewrite]` carries `reject` and `drop` actions for addresses or prefixes; see [IP Rewrite](ip-rewrite.md#ip-rewrite).
 
-`[Header Rewrite]` lines rewrite request and response headers; see [Header rewrite](rewrite.md#header-rewrite).
+## <span class="concord-new-title">URL Rewrite</span> {#url-rewrite}
 
-`[Body Rewrite]` lines rewrite request and response bodies; see [Body rewrite](rewrite.md#body-rewrite).
+`[URL Rewrite]` lines rewrite URLs, redirect, or reject; see [URL rewrite](url-rewrite.md#url-rewrite).
 
-`[Map Local]` lines return fixed data when a URL matches; see [Map Local](rewrite.md#map-local).
+## <span class="concord-new-title">Header Rewrite</span> {#header-rewrite}
+
+`[Header Rewrite]` lines rewrite request and response headers; see [Header rewrite](header-rewrite.md#header-rewrite).
+
+## <span class="concord-new-title">Body Rewrite</span> {#body-rewrite}
+
+`[Body Rewrite]` lines rewrite request and response bodies; see [Body rewrite](body-rewrite.md#body-rewrite).
+
+## <span class="concord-new-title">Map Local</span> {#map-local}
+
+`[Map Local]` lines return fixed data when a URL matches; see [Map Local](map-local.md#map-local).
 
 ## <span class="concord-new-title">HTTPS decryption</span> {#mitm}
 

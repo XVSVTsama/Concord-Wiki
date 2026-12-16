@@ -170,7 +170,7 @@ URL 命中正则时拒绝请求，不向上游发送， 也不产生 HTTP 应答
 ^https://old\.example\.com/(.*) url header https://new.example.com/$1
 ```
 
-写法与效果同 [重写行](../../rewrite.md#url-rewrite)的 `url` 形式。
+写法与效果同 [重写行](../../url-rewrite.md#url-rewrite)的 `url` 形式。
 
 ## <span class="concord-new-field">头部动作</span>
 

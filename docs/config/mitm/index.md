@@ -256,7 +256,7 @@ h2: true
 ## <span class="concord-new-field">url-rewrite</span> {#url-rewrite}
 
 列表，默认为空。改写 URL、重定向或拒绝请求。
-语法见[重写行](rewrite.md#url-rewrite)。
+语法见[重写行](url-rewrite.md#url-rewrite)。
 
 ```yaml
 url-rewrite:
@@ -266,7 +266,7 @@ url-rewrite:
 ## <span class="concord-new-field">header-rewrite</span> {#header-rewrite}
 
 列表，默认为空。增删改请求头或响应头。
-语法见[重写行](rewrite.md#header-rewrite)。
+语法见[重写行](header-rewrite.md#header-rewrite)。
 
 ```yaml
 header-rewrite:
@@ -276,7 +276,7 @@ header-rewrite:
 ## <span class="concord-new-field">body-rewrite</span> {#body-rewrite}
 
 列表，默认为空。用正则或 jq 改写请求体或响应体。
-语法见[重写行](rewrite.md#body-rewrite)。
+语法见[重写行](body-rewrite.md#body-rewrite)。
 
 ```yaml
 body-rewrite:
@@ -286,7 +286,7 @@ body-rewrite:
 ## <span class="concord-new-field">map-local</span> {#map-local}
 
 列表，默认为空。用本地数据直接应答请求，不访问上游。
-语法见[重写行](rewrite.md#map-local)。
+语法见[重写行](map-local.md#map-local)。
 
 ```yaml
 map-local:
@@ -297,7 +297,7 @@ map-local:
 
 列表，默认为空。用本地数据替换请求体，再发往上游。
 参数同 `map-local`，但不带 `status-code`。
-语法见[重写行](rewrite.md#request-body-mock)。
+语法见[重写行](request-body-mock.md#request-body-mock)。
 
 ```yaml
 request-body-mock:

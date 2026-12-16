@@ -52,6 +52,22 @@ host-suffix, ads.example.com, reject
 
 [Разделы и голые строки](sections.md)
 
+## <span class="concord-new-title">`[rewrite_local]`</span> {#rewrite-local}
+
+[`[rewrite_local]`](rewrite-local.md)
+
+## <span class="concord-new-title">`[filter_local]`</span> {#filter-local}
+
+[`[filter_local]`](filter-local.md)
+
+## <span class="concord-new-title">`[task_local]`</span> {#task-local}
+
+[`[task_local]`](task-local.md)
+
+## <span class="concord-new-title">Раздел MitM</span> {#mitm-section}
+
+[Раздел MitM](mitm-section.md)
+
 ## <span class="concord-new-title">Ключи MitM</span> {#mitm-keys}
 
 Ключи MITM голых строк и внутри раздела `[mitm]`:

@@ -52,6 +52,22 @@ host-suffix, ads.example.com, reject
 
 [段与裸行](sections.md)
 
+## <span class="concord-new-title">`[rewrite_local]`</span> {#rewrite-local}
+
+[`[rewrite_local]`](rewrite-local.md)
+
+## <span class="concord-new-title">`[filter_local]`</span> {#filter-local}
+
+[`[filter_local]`](filter-local.md)
+
+## <span class="concord-new-title">`[task_local]`</span> {#task-local}
+
+[`[task_local]`](task-local.md)
+
+## <span class="concord-new-title">MitM 段</span> {#mitm-section}
+
+[MitM 段](mitm-section.md)
+
 ## <span class="concord-new-title">MitM 解密键</span> {#mitm-keys}
 
 裸行与 `[mitm]` 段内的 MITM 键：

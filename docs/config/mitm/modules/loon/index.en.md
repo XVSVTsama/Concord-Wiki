@@ -94,9 +94,13 @@ See [Arguments](argument.md).
 
 See [General aliases and differences](general.md).
 
-## <span class="concord-new-title">Rules and remote rule sets</span> {#rule-remote-rule}
+## <span class="concord-new-title">Rules</span> {#rule-remote-rule}
 
-See [Rules and remote rule sets](rule.md).
+See [Rules](rule.md).
+
+## <span class="concord-new-title">Remote rule sets</span> {#remote-rule}
+
+See [Remote rule sets](remote-rule.md).
 
 ## <span class="concord-new-title">Rewrite (legacy syntax)</span> {#rewrite-legacy}
 

@@ -1,4 +1,4 @@
-# <span class="concord-new-title">规则、规则集与 IP 重写</span> <span class="concord-new-badge">✦ Concord 新增</span> {#rule}
+# <span class="concord-new-title">规则</span> <span class="concord-new-badge">✦ Concord 新增</span> {#rule}
 
 行排在配置自身规则之前，模块间按模块顺序，段内按行序。
 
@@ -675,75 +675,3 @@ RULE-SET,https://cdn.test/rules.list,REJECT,update-interval=-1
 负数时不更新。
 
 省略时更新间隔为宿主缺省。
-
-## <span class="concord-new-title">`[Ruleset Mine]`</span> {#ruleset}
-
-```text
-[Ruleset Mine]
-DOMAIN-SUFFIX,ads.example.com
-IP-CIDR,10.0.0.0/8,no-resolve
-[Rule]
-RULE-SET,Mine,REJECT
-```
-
-段内每行一条无策略规则，类型同 `[Rule]` 各类型， 行尾可带 `no-resolve`。
-
-### <span class="concord-new-title">引用形式</span>
-
-```text
-[Rule]
-RULE-SET,Mine,REJECT
-```
-
-策略决定集内规则命中后的出站。
-
-集内规则的 `no-resolve` 仍生效。
-
-### <span class="concord-new-title">同名段</span>
-
-同名段在多个模块中出现时，最终为一个集，包含各模块的行。
-
-### <span class="concord-new-title">省略</span>
-
-省略本段时没有内联集。
-
-## <span class="concord-new-title">`[IP Rewrite]`</span> {#ip-rewrite}
-
-```text
-[IP Rewrite]
-10.0.0.0/8 = reject
-192.168.1.10 = drop
-```
-
-前缀长度可省，单个地址按主机路由计。
-
-### <span class="concord-new-title">位置</span>
-
-行排在配置自身规则之前，与 `[Rule]` 行同属模块规则。
-
-### <span class="concord-new-title">动作的大小写</span>
-
-动作不区分大小写。
-
-### <span class="concord-new-title">省略</span>
-
-省略本段时没有这类规则。
-
-## <span class="concord-new-title">reject</span> {#ip-rewrite-reject}
-
-```text
-[IP Rewrite]
-10.0.0.0/8 = reject
-10.1.0.0/8 = REJECT
-```
-
-拒绝，对应 `REJECT` 策略。
-
-## <span class="concord-new-title">drop</span> {#ip-rewrite-drop}
-
-```text
-[IP Rewrite]
-192.168.1.10 = drop
-```
-
-静默丢弃，对应 `REJECT-DROP` 策略。

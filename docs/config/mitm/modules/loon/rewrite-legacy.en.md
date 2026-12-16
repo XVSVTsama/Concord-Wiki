@@ -171,7 +171,7 @@ Writing the target alone, without an action, has the same effect.
 ^https://old\.example\.com/(.*) url header https://new.example.com/$1
 ```
 
-The form and effect are those of the `url` form in [Rewrite lines](../../rewrite.md#url-rewrite).
+The form and effect are those of the `url` form in [Rewrite lines](../../url-rewrite.md#url-rewrite).
 
 ## <span class="concord-new-field">Header actions</span>
 

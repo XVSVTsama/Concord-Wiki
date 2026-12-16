@@ -125,23 +125,33 @@ api.example.com = script:resolve
 
 См. [Локальное сопоставление DNS](host.md#host).
 
-## <span class="concord-new-title">Правила, наборы правил и IP Rewrite</span> {#rule}
+## <span class="concord-new-title">Правила</span> {#rule}
 
 См. [Правила](rule.md#rule).
 
-`[Ruleset <имя>]` — встроенный набор правил без политики; см. [Наборы правил](rule.md#ruleset).
+## <span class="concord-new-title">Наборы правил</span> {#ruleset}
 
-`[IP Rewrite]` содержит действия `reject` и `drop` для адресов или префиксов; см. [IP Rewrite](rule.md#ip-rewrite).
+`[Ruleset <имя>]` — встроенный набор правил без политики; см. [Наборы правил](ruleset.md#ruleset).
 
-## <span class="concord-new-title">Перезапись URL, заголовков и тела и Map Local</span> {#rewrite}
+## <span class="concord-new-title">IP Rewrite</span> {#ip-rewrite}
 
-Строки `[URL Rewrite]` перезаписывают URL, перенаправляют или отклоняют; см. [Перезапись URL](rewrite.md#url-rewrite).
+`[IP Rewrite]` содержит действия `reject` и `drop` для адресов или префиксов; см. [IP Rewrite](ip-rewrite.md#ip-rewrite).
 
-Строки `[Header Rewrite]` перезаписывают заголовки запросов и ответов; см. [Перезапись заголовков](rewrite.md#header-rewrite).
+## <span class="concord-new-title">Перезапись URL</span> {#url-rewrite}
 
-Строки `[Body Rewrite]` перезаписывают тело запросов и ответов; см. [Перезапись тела](rewrite.md#body-rewrite).
+Строки `[URL Rewrite]` перезаписывают URL, перенаправляют или отклоняют; см. [Перезапись URL](url-rewrite.md#url-rewrite).
 
-Строки `[Map Local]` возвращают фиксированные данные при совпадении URL; см. [Map Local](rewrite.md#map-local).
+## <span class="concord-new-title">Перезапись заголовков</span> {#header-rewrite}
+
+Строки `[Header Rewrite]` перезаписывают заголовки запросов и ответов; см. [Перезапись заголовков](header-rewrite.md#header-rewrite).
+
+## <span class="concord-new-title">Перезапись тела</span> {#body-rewrite}
+
+Строки `[Body Rewrite]` перезаписывают тело запросов и ответов; см. [Перезапись тела](body-rewrite.md#body-rewrite).
+
+## <span class="concord-new-title">Map Local</span> {#map-local}
+
+Строки `[Map Local]` возвращают фиксированные данные при совпадении URL; см. [Map Local](map-local.md#map-local).
 
 ## <span class="concord-new-title">Расшифровка HTTPS</span> {#mitm}
 

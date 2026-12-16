@@ -1,7 +1,7 @@
-# <span class="concord-new-title">定时任务与管理脚本</span> <span class="concord-new-badge">✦ Concord 新增</span> {#cron}
+# <span class="concord-new-title">定时任务</span> <span class="concord-new-badge">✦ Concord 新增</span> {#cron}
 
 `cron` 下只有 `script` 一个键，其每项是一个定时脚本；
-脚本本体由顶层 [`script-providers`](#script-providers) 按名给出：
+脚本本体由顶层 [`script-providers`](script-providers.md#script-providers) 按名给出：
 
 ```yaml
 cron:
@@ -25,7 +25,7 @@ cron:
       cron: "0 9 * * *"
 ```
 
-每项的写法同 [`http.script`](http.md#http-script) 的同名字段，触发条件换成 [`cron`](#script-cron) 表达式。
+每项的写法同 [`http.script`](script.md#http-script) 的同名字段，触发条件换成 [`cron`](#script-cron) 表达式。
 
 ### <span class="concord-new-title">`name` 对应</span> {#cron-script-name-match}
 
@@ -176,7 +176,7 @@ script-providers:
       timeout: 7200
 ```
 
-写得更大按 `3600` 秒计。含义与 [`http.script` 的 `timeout`](http.md#script-timeout) 相同。
+写得更大按 `3600` 秒计。含义与 [`http.script` 的 `timeout`](script.md#script-timeout) 相同。
 
 ### <span class="concord-new-field">argument</span> {#cron-argument}
 
@@ -195,104 +195,3 @@ script-providers:
 ```
 
 含 `${args.<名>}` 时先按[填充规则](arguments.md#args-fill)替换。
-
-## <span class="concord-new-field">script-providers</span> {#script-providers}
-
-`script-providers` 按脚本名给出脚本本体。键与
-`http.script`、`cron.script` 的 `name` 对应：
-
-```yaml
-script-providers:
-  clean:
-    url: https://cdn.test/clean.js
-  daily:
-    payload: |
-      $done();
-```
-
-### <span class="concord-new-title">`url`</span> {#script-providers-url-first}
-
-```yaml
-script-providers:
-  clean:
-    url: https://cdn.test/clean.js
-    path: clean.js
-    payload: |
-      $done();
-```
-
-三者都给时最终生效的是 `url` 的脚本。
-
-### <span class="concord-new-title">`path`</span> {#script-providers-path-next}
-
-```yaml
-script-providers:
-  clean:
-    path: clean.js
-    payload: |
-      $done();
-```
-
-不给 `url` 时为 `path` 的脚本。
-
-### <span class="concord-new-title">`payload`</span> {#script-providers-payload-last}
-
-```yaml
-script-providers:
-  daily:
-    payload: |
-      $done();
-```
-
-`url`、`path` 都不给时为 `payload`。
-
-### <span class="concord-new-title">同一 `name` 多处引用</span> {#script-providers-shared}
-
-```yaml
-http:
-  script:
-    - name: clean
-cron:
-  script:
-    - name: clean
-```
-
-同一 `script-providers` 项可被多个 `http.script` 与 `cron.script` 项以同一 `name` 引用。
-
-### <span class="concord-new-field">url</span> {#url}
-
-类型：字符串。省略时：取同项的 `path`，再无则取 `payload`。
-
-```yaml
-  clean:
-    url: https://cdn.test/clean.js
-```
-
-### <span class="concord-new-field">path</span> {#path}
-
-类型：字符串。省略时：取同项的 `payload`（`url` 已给时以 `url` 为准）。
-
-```yaml
-  clean:
-    path: clean.js
-```
-
-### <span class="concord-new-field">payload</span> {#payload}
-
-类型：字符串。省略时：脚本本体取同项的 `url` 或 `path`。
-
-```yaml
-  daily:
-    payload: |
-      $done();
-```
-
-`payload` 是脚本全文。
-
-#### <span class="concord-new-title">优先级</span> {#cron-payload-precedence}
-
-```yaml
-  daily:
-    payload: |
-      $done();
-```

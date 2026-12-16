@@ -260,7 +260,7 @@ h2: true
 
 A list, empty by default. URL rewriting,
 redirection, and request rejection. For the syntax, see
-[Rewrite lines](rewrite.md#url-rewrite).
+[Rewrite lines](url-rewrite.md#url-rewrite).
 
 ```yaml
 url-rewrite:
@@ -271,7 +271,7 @@ url-rewrite:
 
 A list, empty by default. Addition, removal,
 and modification of request or response headers. For the syntax, see
-[Rewrite lines](rewrite.md#header-rewrite).
+[Rewrite lines](header-rewrite.md#header-rewrite).
 
 ```yaml
 header-rewrite:
@@ -282,7 +282,7 @@ header-rewrite:
 
 A list, empty by default. Request or
 response body rewriting with regexes or jq. For the syntax, see
-[Rewrite lines](rewrite.md#body-rewrite).
+[Rewrite lines](body-rewrite.md#body-rewrite).
 
 ```yaml
 body-rewrite:
@@ -293,7 +293,7 @@ body-rewrite:
 
 A list, empty by default. Requests are
 answered directly with local data, without going upstream. For the
-syntax, see [Rewrite lines](rewrite.md#map-local).
+syntax, see [Rewrite lines](map-local.md#map-local).
 
 ```yaml
 map-local:
@@ -305,7 +305,7 @@ map-local:
 A list, empty by default. The request body
 is replaced with local data, then sent upstream. Same parameters as
 `map-local`, but without `status-code`. For the syntax, see
-[Rewrite lines](rewrite.md#request-body-mock).
+[Rewrite lines](request-body-mock.md#request-body-mock).
 
 ```yaml
 request-body-mock:
