@@ -14,7 +14,11 @@ host-suffix, ads.example.com, reject
 0 9 * * * https://cdn.test/daily.js, tag=Daily
 ```
 
-The first line is an **MITM key**: a host to decrypt. The second line is a **rewrite**: it replaces the ad endpoint's response with an empty JSON object. The third line is a **filter rule**: it rejects this domain suffix. The fourth line is a **task**: it runs a script every day at 9.
+- The first line is an **MITM key**: a host to decrypt.
+- The second line is a **rewrite**: it replaces the ad endpoint's
+  response with an empty JSON object.
+- The third line is a **filter rule**: it rejects this domain suffix.
+- The fourth line is a **task**: it runs a script every day at 9.
 
 The effect of each of the four line forms does not change with the
 section it sits in: a filter-rule line inside `[rewrite_local]`

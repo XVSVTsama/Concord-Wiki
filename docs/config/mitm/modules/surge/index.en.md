@@ -21,12 +21,13 @@ hostname = %APPEND% {{{host}}}
 clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,script-path=https://cdn.test/clean.js
 ```
 
-The final content of `{{{host}}}` is the value of the `host`
-argument (default `api.example.com`, [`#!arguments`](arguments.md#arguments)).
-The `[General]` list uses `%APPEND%` to follow the corresponding
-configuration list, the `[Rule]` rules go before the configuration's
-own rules, `[MITM]` asks to decrypt `api.example.com`, and the script
-file is fetched from its URL in the background.
+- The final content of `{{{host}}}` is the value of the `host`
+  argument (default `api.example.com`) ([`#!arguments`](arguments.md#arguments)).
+- The `[General]` list uses `%APPEND%` to follow the corresponding
+  configuration list.
+- The `[Rule]` rules go before the configuration's own rules.
+- `[MITM]` asks to decrypt `api.example.com`; the script file is fetched
+  from its URL in the background.
 
 Sections include `[General]`, `[Host]`, `[Rule]`, `[IP Rewrite]`,
 `[URL Rewrite]`, `[Header Rewrite]`, `[Body Rewrite]`, `[Map Local]`,
@@ -57,21 +58,23 @@ bypass, and TUN routes. See [General settings](general.md#general).
 
 ## <span class="concord-new-title">Rules, rule sets and IP Rewrite</span> {#rule}
 
-`[Rule]` lines are made of a type, payload, policy, and options
-(see [Rules](rule.md#rule)); `[Ruleset <name>]` is an inline set of
-policy-less rules (see [Rule sets](rule.md#ruleset)); `[IP Rewrite]`
-carries `reject` and `drop` actions for addresses or prefixes
-(see [IP Rewrite](rule.md#ip-rewrite)).
+- `[Rule]` lines are made of a type, payload, policy, and options;
+  see [Rules](rule.md#rule).
+- `[Ruleset <name>]` is an inline set of policy-less rules;
+  see [Rule sets](rule.md#ruleset).
+- `[IP Rewrite]` carries `reject` and `drop` actions for addresses or
+  prefixes; see [IP Rewrite](rule.md#ip-rewrite).
 
 ## <span class="concord-new-title">URL, header and body rewrite and Map Local</span> {#rewrite}
 
-`[URL Rewrite]` lines rewrite URLs, redirect, or reject
-(see [URL rewrite](rewrite.md#url-rewrite)); `[Header Rewrite]` lines
-rewrite request and response headers
-(see [Header rewrite](rewrite.md#header-rewrite)); `[Body Rewrite]`
-lines rewrite request and response bodies
-(see [Body rewrite](rewrite.md#body-rewrite)); `[Map Local]` lines
-return fixed data when a URL matches (see [Map Local](rewrite.md#map-local)).
+- `[URL Rewrite]` lines rewrite URLs, redirect, or reject;
+  see [URL rewrite](rewrite.md#url-rewrite).
+- `[Header Rewrite]` lines rewrite request and response headers;
+  see [Header rewrite](rewrite.md#header-rewrite).
+- `[Body Rewrite]` lines rewrite request and response bodies;
+  see [Body rewrite](rewrite.md#body-rewrite).
+- `[Map Local]` lines return fixed data when a URL matches;
+  see [Map Local](rewrite.md#map-local).
 
 ## <span class="concord-new-title">HTTPS decryption</span> {#mitm}
 

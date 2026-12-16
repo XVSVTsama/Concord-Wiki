@@ -17,7 +17,7 @@
 | `select` | 至少一个选项 | 首个选项 |
 | `switch` | 只取 `true` / `false` | 首个值；不给则 `false` |
 
-### <span class="concord-new-title">文本输入控件（input）</span> {#input}
+### <span class="concord-new-title">input</span> {#input}
 
 ```text
 host = input,api.example.com,tag=接口域名
@@ -28,7 +28,7 @@ host = input,api.example.com,tag=接口域名
 参数值是字符串，`type=number` 时是数字。值位于控件与命名项
 之间，双引号括起的值可含逗号。
 
-### <span class="concord-new-title">单选控件（select）</span> {#select}
+### <span class="concord-new-title">select</span> {#select}
 
 ```text
 level = select,1,2,3,type=number,tag=等级
@@ -39,7 +39,7 @@ level = select,1,2,3,type=number,tag=等级
 未声明 `type` 时选项是字符串，`type=number` 时每个选项
 都是数字，参数值也是数字。
 
-### <span class="concord-new-title">开关控件（switch）</span> {#switch}
+### <span class="concord-new-title">switch</span> {#switch}
 
 ```text
 enabled = switch,true,tag=启用
@@ -59,7 +59,7 @@ enabled = switch,true,tag=启用
 | `tag` | 文本，可含逗号 | 无 | 设置界面显示的标签 |
 | `desc` | 文本，可含逗号 | 无 | 设置界面显示的说明 |
 
-### <span class="concord-new-title">参数类型（type）</span> {#type}
+### <span class="concord-new-title">type</span> {#type}
 
 ```text
 price = input,9.99,type=number
@@ -73,7 +73,7 @@ price = input,9.99,type=number
 参数值以数字形式进入新式行与脚本参数对象；文本替换处
 仍是该值的文本。
 
-### <span class="concord-new-title">显示标签（tag）</span> {#tag}
+### <span class="concord-new-title">tag</span> {#tag}
 
 ```text
 host = input,api.example.com,tag=接口域名
@@ -84,7 +84,7 @@ host = input,api.example.com,tag=接口域名
 `tag` 的文本，直到下一个命名项为止。因此参数的值写在
 `tag` 之前。`tag` 只决定显示文字，不改变参数值。
 
-### <span class="concord-new-title">显示说明（desc）</span> {#desc}
+### <span class="concord-new-title">desc</span> {#desc}
 
 ```text
 enabled = switch,true,tag=启用,desc=示例说明
@@ -98,35 +98,22 @@ enabled = switch,true,tag=启用,desc=示例说明
 
 ## <span class="concord-new-field">参数值的使用</span>
 
-### <span class="concord-new-title">旧式行与 Surge 段中的文本替换</span>
+| 写法 | 用在 | 说明 |
+|---|---|---|
+| `{名}`、`${名}` | 旧式行、Surge 段的行 | 该写法对应参数的文本值 |
+| `{{{名}}}` | 同上 | 同 Surge |
+| `${名}`（条件、双引号串中） | 新式行 | 值是声明类型：`switch` 为布尔，`type=number` 为数字，其余为字符串 |
+| `{${名}, ${名}}` | 新式脚本的参数 | 多个参数按名对应，类型保留，[新式脚本](script.md#script-new) |
+| `argument=[{名},{名}]`、`argument={名,名}` | 旧式脚本行 | 参数按名对应，类型保留 |
 
-```text
-^https://api\.example\.com/ header-add X-Host {host}
-```
-
-旧式行与 Surge 段的行中，`{名}`、`${名}` 与 `{{{名}}}`（同 Surge）
+旧式行与 Surge 段的行中，`{名}`、`${名}` 与 `{{{名}}}`
 所在位置是参数的文本值，数字与布尔参数也是其文本写法；
-该替换在整行按其语法读取之前完成，替换结果是行文本的一部分。
-
-### <span class="concord-new-title">新式行中的参数值</span>
-
-```text
-response if ${enabled} == true && ${url} ~= /api/ then response.json.delete("data.ads")
-```
-
-新式行中，条件里的 `${名}` 是声明类型的值：`switch` 为布尔，
-`type=number` 为数字，其余为字符串；双引号串里的 `${名}` 是该值的
-文本。反引号串中不作替换。
-
-### <span class="concord-new-title">脚本参数对象</span>
-
-```text
-cron "0 9 * * *" then script("daily.js", {${host}, ${enabled}})
-```
-
-新式脚本的 `{${名}, ${名}}`（见[新式脚本](script.md#script-new)）与
-旧式脚本行的 `argument=[{名},{名}]`、`argument={名,名}` 都形成一个
-参数对象：多个参数按名对应，键是参数名，值保留声明类型。
+该替换在整行按其语法读取之前完成，替换结果是行文本的一
+部分。新式行中，条件里的 `${名}` 是声明类型的值，
+双引号串里的 `${名}` 是该值的文本；反引号串中不作替换。
+新式脚本的 `{${名}, ${名}}` 与旧式脚本行的
+`argument=[{名},{名}]`、`argument={名,名}` 都形成一个
+参数对象：键是参数名，值保留声明类型。
 
 `input`/`select` 没有缺省值且未填值时，参数没有值；
 脚本参数对象中记为 `null`。`enable`、`timeout` 选项中无值参数的

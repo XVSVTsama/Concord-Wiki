@@ -43,30 +43,30 @@ mitm:
 Формат распознаётся по содержимому, см.
 [Распознавание формата](#recognition).
 
-## <span class="concord-new-field">Имя модуля (name)</span> {#name}
+## <span class="concord-new-field">name</span> {#name}
 
 Имя модуля, строка, по умолчанию пусто, уникально среди модулей.
 
-## <span class="concord-new-field">Путь к файлу модуля (path)</span> {#path}
+## <span class="concord-new-field">path</span> {#path}
 
 Путь файла модуля, строка без значения по умолчанию, относительно
 каталога `mitm/` в домашнем каталоге.
 
-## <span class="concord-new-field">Текст модуля (text)</span> {#text}
+## <span class="concord-new-field">text</span> {#text}
 
 Полный текст модуля, строка без значения по умолчанию, записанный прямо
 в конфигурации; пример — в начале страницы.
 
 Альтернатива `path`; если даны оба, `text` имеет приоритет.
 
-## <span class="concord-new-field">Включение модуля (enabled)</span> {#enabled}
+## <span class="concord-new-field">enabled</span> {#enabled}
 
 Включён ли модуль, логическое значение, по умолчанию включён (`true`).
 
 Когда выключен (`false`), содержимое модуля не сливается, а удалённые
 файлы, на которые он ссылается, не загружаются.
 
-## <span class="concord-new-field">Аргументы модуля (arguments)</span> {#arguments}
+## <span class="concord-new-field">arguments</span> {#arguments}
 
 Значения аргументов, передаваемые модулю, отображение, по умолчанию
 пусто. Ключи — имена аргументов, значения — данные им значения.
@@ -88,7 +88,7 @@ mitm:
         on: true
 ```
 
-## <span class="concord-new-field">Сопоставление вложений (attachments)</span> {#attachments}
+## <span class="concord-new-field">attachments</span> {#attachments}
 
 Сопоставление относительных путей, на которые ссылается модуль, файлам в
 каталоге ресурсов, по умолчанию пусто. Ключи — относительные пути, как
@@ -100,7 +100,7 @@ mitm:
 сопоставление. Ссылки URL `http://`/`https://` описаны в разделе
 [Удалённые файлы](#remote-files).
 
-## <span class="concord-new-field">Сопоставление политик модулей (module-policy)</span> {#module-policy}
+## <span class="concord-new-field">module-policy</span> {#module-policy}
 
 `module-policy` пишется под `mitm` и действует на все модули.
 Сопоставление имён политик модулей именам исходящих подключений
@@ -117,7 +117,7 @@ mitm:
     Proxy: имя-группы-прокси
 ```
 
-## <span class="concord-new-field">Язык модулей (module-language)</span> {#module-language}
+## <span class="concord-new-field">module-language</span> {#module-language}
 
 `module-language` пишется под `mitm` и действует на все модули.
 Строка, по умолчанию пусто. Переменная `LANGUAGE` выражений требования

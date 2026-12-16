@@ -23,7 +23,7 @@ clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=tru
 | `rule` | Отвечает, совпадает ли, когда на него ссылается правило `SCRIPT` |
 | `dns` | Отвечает разрешением, когда на него ссылается `script:` в `[Host]` |
 
-## <span class="concord-new-field">Скрипты HTTP-запросов (http-request)</span> {#http-request}
+## <span class="concord-new-title">http-request</span> {#http-request}
 
 ```text
 [Script]
@@ -37,7 +37,7 @@ check = type=http-request,pattern=^https://api\.example\.com/,script-path=https:
 при прибытии заголовков запроса. Файл скрипта задаёт
 [`script-path`](#script-path) в той же строке.
 
-## <span class="concord-new-field">Скрипты HTTP-ответов (http-response)</span> {#http-response}
+## <span class="concord-new-title">http-response</span> {#http-response}
 
 ```text
 [Script]
@@ -52,7 +52,7 @@ clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=tru
 заголовков ответа. Файл скрипта задаёт
 [`script-path`](#script-path) в той же строке.
 
-## <span class="concord-new-field">Скрипты по расписанию (cron)</span> {#cron}
+## <span class="concord-new-title">cron</span> {#cron}
 
 ```text
 [Script]
@@ -66,7 +66,7 @@ daily = type=cron,cronexp="0 9 * * *",script-path=daily.js
 выполняется. Скрипт `cron` хост также может выполнить вручную
 по имени.
 
-## <span class="concord-new-field">Скрипты событий (event)</span> {#event}
+## <span class="concord-new-title">event</span> {#event}
 
 ```text
 [Script]
@@ -78,7 +78,7 @@ net = type=event,event-name=network-changed,script-path=net.js
 трафик его не запускает. Скрипт `event` хост также может
 выполнить вручную по имени.
 
-## <span class="concord-new-field">Универсальные скрипты (generic)</span> {#generic}
+## <span class="concord-new-title">generic</span> {#generic}
 
 ```text
 [Script]
@@ -90,7 +90,7 @@ tool = type=generic,script-path=tool.js
 `type` — также `generic`. Этот тип не несёт условия запуска
 от `pattern`, `cronexp` или `event-name`.
 
-## <span class="concord-new-field">Скрипты правил (rule)</span> {#rule}
+## <span class="concord-new-title">rule</span> {#rule}
 
 ```text
 [Script]
@@ -105,7 +105,7 @@ SCRIPT,pick,Proxy
 `SCRIPT,<имя>,<политика>`; политика правила определяет
 исходящий при совпадении, а сам скрипт политики не несёт.
 
-## <span class="concord-new-field">Скрипты разрешения DNS (dns)</span> {#dns}
+## <span class="concord-new-title">dns</span> {#dns}
 
 ```text
 [Script]
@@ -120,7 +120,7 @@ api.example.com = script:resolve
 определяет, какой домен разрешает скрипт; файл скрипта задаёт
 [`script-path`](#script-path) в той же строке.
 
-## <span class="concord-new-field">Имя события (event-name)</span> {#event-name}
+## <span class="concord-new-title">event-name</span> {#event-name}
 
 ```text
 [Script]
@@ -133,7 +133,7 @@ net = type=event,event-name=engine-started,script-path=net.js
 `event-name` определяет только событие запуска скриптов
 `event`; другие типы им не запускаются.
 
-## <span class="concord-new-field">Переключатель включения скрипта (enable)</span> {#enable}
+## <span class="concord-new-title">enable</span> {#enable}
 
 ```text
 [Script]
@@ -146,7 +146,7 @@ clean = type=http-response,pattern=^https://api\.example\.com/,enable=false,scri
 этот ключ или [`enabled`](#enabled) равен `false`, скрипт не
 выполняется.
 
-## <span class="concord-new-field">Переключатель включения скрипта (enabled)</span> {#enabled}
+## <span class="concord-new-title">enabled</span> {#enabled}
 
 ```text
 [Script]
@@ -159,7 +159,7 @@ clean = type=http-response,pattern=^https://api\.example\.com/,enabled=false,scr
 этот ключ или [`enable`](#enable) равен `false`, скрипт не
 выполняется.
 
-## <span class="concord-new-field">Путь к файлу скрипта (script-path)</span> {#script-path}
+## <span class="concord-new-title">script-path</span> {#script-path}
 
 ```text
 [Script]

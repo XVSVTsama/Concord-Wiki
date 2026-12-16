@@ -22,7 +22,7 @@ clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=tru
 | `rule` | 被 `SCRIPT` 规则引用时回答是否命中 |
 | `dns` | 被 `[Host]` 的 `script:` 引用时回答解析结果 |
 
-## <span class="concord-new-field">HTTP 请求脚本（http-request）</span> {#http-request}
+## <span class="concord-new-title">http-request</span> {#http-request}
 
 ```text
 [Script]
@@ -35,7 +35,7 @@ check = type=http-request,pattern=^https://api\.example\.com/,script-path=https:
 省略或为 `false` 时在请求头到达时运行。
 脚本文件由同一行的 [`script-path`](#script-path) 给出。
 
-## <span class="concord-new-field">HTTP 响应脚本（http-response）</span> {#http-response}
+## <span class="concord-new-title">http-response</span> {#http-response}
 
 ```text
 [Script]
@@ -49,7 +49,7 @@ clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=tru
 响应头到达时运行。脚本文件由同一行的
 [`script-path`](#script-path) 给出。
 
-## <span class="concord-new-field">定时脚本（cron）</span> {#cron}
+## <span class="concord-new-title">cron</span> {#cron}
 
 ```text
 [Script]
@@ -62,7 +62,7 @@ cron 表达式在本地时间定时运行，不由流量触发。
 决定运行的脚本文件。`cron` 脚本也可由宿主
 以名称手动运行。
 
-## <span class="concord-new-field">事件脚本（event）</span> {#event}
+## <span class="concord-new-title">event</span> {#event}
 
 ```text
 [Script]
@@ -74,7 +74,7 @@ net = type=event,event-name=network-changed,script-path=net.js
 不由流量触发。`event` 脚本也可由宿主
 以名称手动运行。
 
-## <span class="concord-new-field">通用脚本（generic）</span> {#generic}
+## <span class="concord-new-title">generic</span> {#generic}
 
 ```text
 [Script]
@@ -86,7 +86,7 @@ tool = type=generic,script-path=tool.js
 本类型不带 `pattern`、`cronexp` 与 `event-name`
 的触发条件。
 
-## <span class="concord-new-field">规则脚本（rule）</span> {#rule}
+## <span class="concord-new-title">rule</span> {#rule}
 
 ```text
 [Script]
@@ -101,7 +101,7 @@ SCRIPT,pick,Proxy
 规则的策略决定命中后的出站，脚本本身
 不带策略。
 
-## <span class="concord-new-field">DNS 解析脚本（dns）</span> {#dns}
+## <span class="concord-new-title">dns</span> {#dns}
 
 ```text
 [Script]
@@ -116,7 +116,7 @@ api.example.com = script:resolve
 由该脚本解析，脚本文件由同一行的
 [`script-path`](#script-path) 给出。
 
-## <span class="concord-new-field">事件名称（event-name）</span> {#event-name}
+## <span class="concord-new-title">event-name</span> {#event-name}
 
 ```text
 [Script]
@@ -129,7 +129,7 @@ net = type=event,event-name=engine-started,script-path=net.js
 配置重载。`event-name` 只决定 `event` 类
 脚本的触发事件，其他类型不以它触发。
 
-## <span class="concord-new-field">脚本启用开关（enable）</span> {#enable}
+## <span class="concord-new-title">enable</span> {#enable}
 
 ```text
 [Script]
@@ -141,7 +141,7 @@ clean = type=http-response,pattern=^https://api\.example\.com/,enable=false,scri
 脚本按其 `type` 运行。与 [`enabled`](#enabled)
 任一为 `false` 时，脚本不运行。
 
-## <span class="concord-new-field">脚本启用开关（enabled）</span> {#enabled}
+## <span class="concord-new-title">enabled</span> {#enabled}
 
 ```text
 [Script]
@@ -153,7 +153,7 @@ clean = type=http-response,pattern=^https://api\.example\.com/,enabled=false,scr
 脚本按其 `type` 运行。与 [`enable`](#enable)
 任一为 `false` 时，脚本不运行。
 
-## <span class="concord-new-field">脚本文件路径（script-path）</span> {#script-path}
+## <span class="concord-new-title">script-path</span> {#script-path}
 
 ```text
 [Script]

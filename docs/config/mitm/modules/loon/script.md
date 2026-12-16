@@ -20,7 +20,7 @@ network-changed then script("<路径>"[, <参数>]) [with <选项…>]
 
 条件写法同[复写新版语法](rewrite-new.md#condition)。
 
-### <span class="concord-new-title">请求阶段触发（request）</span> {#request}
+### <span class="concord-new-title">request</span> {#request}
 
 ```text
 request if ${url} ~= /^https:\/\/api\.example\.com\// then script("clean.js")
@@ -31,7 +31,7 @@ request if ${url} ~= /^https:\/\/api\.example\.com\// then script("clean.js")
 请求头与参数。`with` 选项中 `requires_body` 与
 `binary_body_mode` 用于这类脚本。
 
-### <span class="concord-new-title">响应阶段触发（response）</span> {#response}
+### <span class="concord-new-title">response</span> {#response}
 
 ```text
 response if ${url} ~= /^https:\/\/api\.example\.com\// && ${response.status} == 200 then script("clean.js")
@@ -43,7 +43,7 @@ response if ${url} ~= /^https:\/\/api\.example\.com\// && ${response.status} == 
 URL 测试。`requires_body` 与 `binary_body_mode`
 用于这类脚本。
 
-### <span class="concord-new-title">定时触发（cron）</span> {#cron}
+### <span class="concord-new-title">cron</span> {#cron}
 
 ```text
 cron "0 9 * * *" then script("daily.js")
@@ -54,7 +54,7 @@ cron "0 9 * * *" then script("daily.js")
 给出，如 `cron ${schedule} then script("daily.js")`。
 这类脚本是任务脚本，`timeout` 缺省为 300 秒。
 
-### <span class="concord-new-title">通用脚本触发（generic）</span> {#generic}
+### <span class="concord-new-title">generic</span> {#generic}
 
 ```text
 generic then script("tool.js")
@@ -64,7 +64,7 @@ generic then script("tool.js")
 或时间自动运行。这类脚本是任务脚本，`timeout` 缺省
 为 300 秒。
 
-### <span class="concord-new-title">网络变化触发（network-changed）</span> {#network-changed}
+### <span class="concord-new-title">network-changed</span> {#network-changed}
 
 ```text
 network-changed then script("on-network.js")
@@ -73,11 +73,12 @@ network-changed then script("on-network.js")
 `network-changed` 在网络变化时运行脚本。这类脚本是
 任务脚本，`timeout` 缺省为 300 秒。
 
-`script(…)` 的第一个参数是脚本路径，第二个参数是传给脚本的参数。
-路径是固定字符串，双引号串或反引号串，内容按字面值使用。
+`script(…)` 的第一个参数是脚本路径，第二个参数是传给
+脚本的参数：
 
-参数写字符串，或 `{${名}, ${名}}`，已声明参数按名对应、类型保留；
-无值的参数为 `null`。省略参数时脚本没有参数。
+- 路径是固定字符串，双引号串或反引号串，内容按字面值使用。
+- 参数写字符串，或 `{${名}, ${名}}`，已声明参数按名对应、类型保留；
+  无值的参数为 `null`。省略参数时脚本没有参数。
 
 `with` 之后是逗号分隔的选项，每项写 `选项=值`，
 同一选项在一行中写一次：
@@ -92,7 +93,7 @@ network-changed then script("on-network.js")
 | `requires_body` | `true`/`false` | `false` |
 | `binary_body_mode` | `true`/`false` | `false` |
 
-### <span class="concord-new-title">是否启用（enable）</span> {#enable}
+### <span class="concord-new-title">enable</span> {#enable}
 
 ```text
 cron "0 9 * * *" then script("daily.js") with enable=${enabled}
@@ -103,7 +104,7 @@ cron "0 9 * * *" then script("daily.js") with enable=${enabled}
 开关参数无值时按 `true`。`enable` 位于 `with` 选项中，
 与其余选项的先后不限。
 
-### <span class="concord-new-title">调试开关（debug）</span> {#debug}
+### <span class="concord-new-title">debug</span> {#debug}
 
 ```text
 generic then script("tool.js") with debug=true
@@ -112,7 +113,7 @@ generic then script("tool.js") with debug=true
 `debug` 取 `true`/`false` 或开关参数 `${名}`，
 缺省 `false`。开关参数无值时按 `false`。
 
-### <span class="concord-new-title">脚本名称（tag）</span> {#tag}
+### <span class="concord-new-title">tag</span> {#tag}
 
 ```text
 cron "0 9 * * *" then script("daily.js") with tag="Daily"
@@ -121,7 +122,7 @@ cron "0 9 * * *" then script("daily.js") with tag="Daily"
 `tag` 是脚本名称，值是固定字符串，双引号串或反引号串，
 内容按字面值使用。省略时名称是脚本路径的文件名部分。
 
-### <span class="concord-new-title">图标地址（img_url）</span> {#img-url}
+### <span class="concord-new-title">img_url</span> {#img-url}
 
 ```text
 generic then script("tool.js") with img_url="icon.png"
@@ -130,7 +131,7 @@ generic then script("tool.js") with img_url="icon.png"
 `img_url` 的值是固定字符串，双引号串或反引号串，
 内容按字面值使用，省略时无。
 
-### <span class="concord-new-title">超时秒数（timeout）</span> {#timeout}
+### <span class="concord-new-title">timeout</span> {#timeout}
 
 ```text
 request if ${url} ~= /api/ then script("clean.js") with timeout=10
@@ -141,7 +142,7 @@ request if ${url} ~= /api/ then script("clean.js") with timeout=10
 `response`）20 秒，任务脚本（`cron`、`generic`、
 `network-changed`）300 秒。参数无值时保留缺省。
 
-### <span class="concord-new-title">需要正文（requires_body）</span> {#requires-body}
+### <span class="concord-new-title">requires_body</span> {#requires-body}
 
 ```text
 response if ${url} ~= /api/ then script("clean.js") with requires_body=true
@@ -151,7 +152,7 @@ response if ${url} ~= /api/ then script("clean.js") with requires_body=true
 用于 HTTP 脚本。`true` 表示脚本需要正文，正文随
 请求或响应一同交给脚本。
 
-### <span class="concord-new-title">二进制正文模式（binary_body_mode）</span> {#binary-body-mode}
+### <span class="concord-new-title">binary_body_mode</span> {#binary-body-mode}
 
 ```text
 response if ${url} ~= /api/ then script("clean.js") with requires_body=true, binary_body_mode=true

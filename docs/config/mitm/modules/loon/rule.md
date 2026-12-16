@@ -8,13 +8,12 @@ DOMAIN-SUFFIX,example.com
 https://cdn.test/rules.txt,Proxy
 ```
 
-第三段写选项或留空的行，策略为 `DIRECT`。选项位于载荷之后，
-写法同 Surge 的选项，如 `no-resolve`。
+- 第三段写选项或留空的行，策略为 `DIRECT`。选项位于
+  载荷之后，写法同 Surge 的选项，如 `no-resolve`。
+- 整行写 `<规则集 URL>,<策略>[,选项…]`，引用一个远程
+  规则集；策略省略时为 `DIRECT`，选项位于策略之后。
 
-整行写 `<规则集 URL>,<策略>[,选项…]`，引用一个远程规则集；
-策略省略时为 `DIRECT`，选项位于策略之后。
-
-### <span class="concord-new-title">更新间隔（update-interval）</span> {#update-interval}
+### <span class="concord-new-title">update-interval</span> {#update-interval}
 
 ```text
 https://cdn.test/rules.txt,Proxy,update-interval=86400
@@ -38,7 +37,7 @@ https://cdn.test/rules.txt,Proxy,tag=示例
 | `tag` | 文本，名称 | 无 |
 | `enabled` | `false` | 启用 |
 
-### <span class="concord-new-title">策略（policy）</span> {#policy}
+### <span class="concord-new-title">policy</span> {#policy}
 
 ```text
 https://cdn.test/rules.txt,policy=Proxy
@@ -52,7 +51,7 @@ https://cdn.test/rules.txt,policy=Proxy
 之后时以 `policy=` 的值为准。集内规则命中时使用
 该策略。
 
-### <span class="concord-new-title">规则集名称（tag）</span> {#tag}
+### <span class="concord-new-title">tag</span> {#tag}
 
 ```text
 https://cdn.test/rules.txt,Proxy,tag=示例
@@ -63,7 +62,7 @@ https://cdn.test/rules.txt,Proxy,tag=示例
 不改变规则集地址与策略；与 `policy`、`enabled` 的
 先后不限。
 
-### <span class="concord-new-title">是否启用（enabled）</span> {#enabled}
+### <span class="concord-new-title">enabled</span> {#enabled}
 
 ```text
 https://cdn.test/rules.txt,Proxy,enabled=false

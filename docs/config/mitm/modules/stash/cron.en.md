@@ -15,9 +15,7 @@ script-providers:
     url: https://cdn.test/daily.js
 ```
 
-## <span class="concord-new-field">Scheduled scripts (script)</span> {#cron-script}
-
-Type: list, each entry a mapping. Omitted: no scheduled scripts.
+## <span class="concord-new-field">script</span> {#cron-script}
 
 ```yaml
 cron:
@@ -25,6 +23,9 @@ cron:
     - name: daily
       cron: "0 9 * * *"
 ```
+
+- Type: list, each entry a mapping.
+- Omitted: no scheduled scripts.
 
 Each entry is written as in
 [`http.script`](http.md#http-script), with the trigger
@@ -34,25 +35,25 @@ matches the same-named `script-providers` entry, and
 List order is declaration order; entries are timed
 independently.
 
-### <span class="concord-new-field">Script name (name)</span> {#cron-name}
-
-Type: string, required.
+### <span class="concord-new-field">name</span> {#cron-name}
 
 ```yaml
     - name: daily
 ```
 
+- Type: string, required.
+
 `name` is the script name and also its `script-providers`
 key: the code that runs is the same-named entry's `url`,
 `path` or `payload`, below.
 
-### <span class="concord-new-field">Trigger expression (cron)</span> {#script-cron}
-
-Type: string, required.
+### <span class="concord-new-field">cron</span> {#script-cron}
 
 ```yaml
       cron: "0 9 * * *"
 ```
+
+- Type: string, required.
 
 `cron` is the cron expression for the trigger times: five
 fields are minute, hour, day, month and weekday, and with
@@ -65,31 +66,33 @@ local. Times missed while the device sleeps run once on
 waking; a run is skipped while the previous one is still
 running.
 
-### <span class="concord-new-field">Timeout (timeout)</span> {#cron-timeout}
-
-Type: number (seconds), fractions allowed. Omitted: the script default timeout, `5` seconds.
+### <span class="concord-new-field">timeout</span> {#cron-timeout}
 
 ```yaml
       timeout: 10
 ```
 
+- Type: number (seconds), fractions allowed.
+- Omitted: the script default timeout, `5` seconds.
+
 `timeout` is the per-run timeout in seconds, capped at
 `3600` seconds; a larger value counts as `3600`. The meaning
 is the same as [`http.script`'s `timeout`](http.md#script-timeout).
 
-### <span class="concord-new-field">Script argument (argument)</span> {#cron-argument}
-
-Type: string. Omitted: empty.
+### <span class="concord-new-field">argument</span> {#cron-argument}
 
 ```yaml
       argument: "region=HK"
 ```
 
+- Type: string.
+- Omitted: empty.
+
 `argument` is the argument handed to the script, read as
 `$argument`; an `${args.<name>}` inside it is filled first,
 per the [filling rules](arguments.md#args-fill).
 
-## <span class="concord-new-field">Script providers (script-providers)</span> {#script-providers}
+## <span class="concord-new-field">script-providers</span> {#script-providers}
 
 `script-providers` gives each script's code by script name.
 The key matches the `name` in `http.script` and `cron.script`:
@@ -115,40 +118,44 @@ nor `path` it is `payload`. One `script-providers` entry may
 be referenced by several `http.script` and `cron.script`
 entries under the same `name`.
 
-### <span class="concord-new-field">Script URL (url)</span> {#url}
-
-Type: string. Omitted: the same entry's `path`, else its `payload`.
+### <span class="concord-new-field">url</span> {#url}
 
 ```yaml
   clean:
     url: https://cdn.test/clean.js
 ```
 
+- Type: string.
+- Omitted: the same entry's `path`, else its `payload`.
+
 `url` is the remote address of the script code, under a
 script name in `script-providers`.
 
-### <span class="concord-new-field">Script path (path)</span> {#path}
-
-Type: string. Omitted: the same entry's `payload` (`url`, when given, takes precedence).
+### <span class="concord-new-field">path</span> {#path}
 
 ```yaml
   clean:
     path: clean.js
 ```
 
+- Type: string.
+- Omitted: the same entry's `payload` (`url`, when given,
+  takes precedence).
+
 `path` is the path of the script code, beside `url` and
 `payload` under the same script name; the precedence among
 the three is as above.
 
-### <span class="concord-new-field">Script source (payload)</span> {#payload}
-
-Type: string. Omitted: the code is the same entry's `url` or `path`.
+### <span class="concord-new-field">payload</span> {#payload}
 
 ```yaml
   daily:
     payload: |
       $done();
 ```
+
+- Type: string.
+- Omitted: the code is the same entry's `url` or `path`.
 
 `payload` is the script's full text, written in the override
 itself, commonly as a YAML block scalar (`|`) to keep line

@@ -15,9 +15,7 @@ script-providers:
     url: https://cdn.test/daily.js
 ```
 
-## <span class="concord-new-field">Скрипты по расписанию (script)</span> {#cron-script}
-
-Тип: список, каждая запись — сопоставление. Опущен: скриптов по расписанию нет.
+## <span class="concord-new-field">script</span> {#cron-script}
 
 ```yaml
 cron:
@@ -26,6 +24,9 @@ cron:
       cron: "0 9 * * *"
 ```
 
+- Тип: список, каждая запись — сопоставление.
+- Опущен: скриптов по расписанию нет.
+
 Каждая запись пишется, как в
 [`http.script`](http.md#http-script), с триггером в виде
 выражения [`cron`](#script-cron): `name` совпадает с
@@ -33,25 +34,25 @@ cron:
 `argument` означают то же, что в `http.script`. Порядок
 списка — порядок объявления; записи отсчитываются независимо.
 
-### <span class="concord-new-field">Имя скрипта (name)</span> {#cron-name}
-
-Тип: строка, обязательно.
+### <span class="concord-new-field">name</span> {#cron-name}
 
 ```yaml
     - name: daily
 ```
 
+- Тип: строка, обязательно.
+
 `name` — имя скрипта и одновременно его ключ в
 `script-providers`: выполняется код одноимённой записи —
 `url`, `path` или `payload`, ниже.
 
-### <span class="concord-new-field">Выражение запуска (cron)</span> {#script-cron}
-
-Тип: строка, обязательно.
+### <span class="concord-new-field">cron</span> {#script-cron}
 
 ```yaml
       cron: "0 9 * * *"
 ```
+
+- Тип: строка, обязательно.
 
 `cron` — выражение cron для моментов запуска: пять полей —
 минута, час, день, месяц и день недели, а при шести полях
@@ -64,32 +65,34 @@ cron:
 пропущенные во сне устройства, выполняются один раз при
 пробуждении; запуск пропускается, пока предыдущий ещё идёт.
 
-### <span class="concord-new-field">Тайм-аут (timeout)</span> {#cron-timeout}
-
-Тип: число (секунды), допустимы дроби. Опущен: время ожидания скрипта по умолчанию, `5` секунд.
+### <span class="concord-new-field">timeout</span> {#cron-timeout}
 
 ```yaml
       timeout: 10
 ```
+
+- Тип: число (секунды), допустимы дроби.
+- Опущен: время ожидания скрипта по умолчанию, `5` секунд.
 
 `timeout` — время ожидания одного запуска в секундах, с
 пределом `3600` секунд; большее значение считается как
 `3600`. Значение то же, что у
 [`timeout` в `http.script`](http.md#script-timeout).
 
-### <span class="concord-new-field">Аргумент скрипта (argument)</span> {#cron-argument}
-
-Тип: строка. Опущен: пусто.
+### <span class="concord-new-field">argument</span> {#cron-argument}
 
 ```yaml
       argument: "region=HK"
 ```
 
+- Тип: строка.
+- Опущен: пусто.
+
 `argument` — аргумент, передаваемый скрипту, читается как
 `$argument`; `${args.<имя>}` внутри него подставляется
 сначала, по [правилам подстановки](arguments.md#args-fill).
 
-## <span class="concord-new-field">Поставщики скриптов (script-providers)</span> {#script-providers}
+## <span class="concord-new-field">script-providers</span> {#script-providers}
 
 `script-providers` даёт код каждого скрипта по имени скрипта.
 Ключ совпадает с `name` в `http.script` и `cron.script`:
@@ -114,39 +117,43 @@ script-providers:
 На одну запись `script-providers` могут ссылаться несколько
 записей `http.script` и `cron.script` с тем же `name`.
 
-### <span class="concord-new-field">URL скрипта (url)</span> {#url}
-
-Тип: строка. Опущен: `path` той же записи, иначе её `payload`.
+### <span class="concord-new-field">url</span> {#url}
 
 ```yaml
   clean:
     url: https://cdn.test/clean.js
 ```
 
+- Тип: строка.
+- Опущен: `path` той же записи, иначе её `payload`.
+
 `url` — удалённый адрес кода скрипта, под именем скрипта в
 `script-providers`.
 
-### <span class="concord-new-field">Путь к скрипту (path)</span> {#path}
-
-Тип: строка. Опущен: `payload` той же записи (`url`, когда дан, имеет приоритет).
+### <span class="concord-new-field">path</span> {#path}
 
 ```yaml
   clean:
     path: clean.js
 ```
 
+- Тип: строка.
+- Опущен: `payload` той же записи (`url`, когда дан, имеет
+  приоритет).
+
 `path` — путь кода скрипта, рядом с `url` и `payload` под
 тем же именем скрипта; приоритет между тремя — как выше.
 
-### <span class="concord-new-field">Исходный текст скрипта (payload)</span> {#payload}
-
-Тип: строка. Опущен: код — `url` или `path` той же записи.
+### <span class="concord-new-field">payload</span> {#payload}
 
 ```yaml
   daily:
     payload: |
       $done();
 ```
+
+- Тип: строка.
+- Опущен: код — `url` или `path` той же записи.
 
 `payload` — полный текст скрипта, записанный в самом
 переопределении, обычно блочным скаляром YAML (`|`) для

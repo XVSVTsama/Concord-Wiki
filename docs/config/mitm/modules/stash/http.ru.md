@@ -13,7 +13,7 @@
 | `mock` | Сопоставление | Статичные ответы |
 | `script` | Сопоставление | Скрипты запроса/ответа |
 
-## <span class="concord-new-field">Хосты для расшифровки (mitm)</span> {#http-mitm}
+## <span class="concord-new-field">mitm</span> {#http-mitm}
 
 Каждая запись — один хост для расшифровки. Без порта имеется в
 виду 443:
@@ -26,15 +26,16 @@ http:
     - "-ads.example.com"
 ```
 
-Тип: список, каждая запись — одна строка хоста, допустимы подстановочные знаки `*`. Опущен: хосты не присоединяются к списку расшифровки.
+- Тип: список, каждая запись — одна строка хоста, допустимы
+  подстановочные знаки `*`.
+- Опущен: хосты не присоединяются к списку расшифровки.
 
-`*.example.com`: Без порта означает 443.
-
-`*.example.com:*`: Все порты.
-
-`*.example.com:8443`: Только этот порт.
-
-`-ads.example.com`: Префикс `-` — запись-исключение; этот хост не расшифровывается.
+| Форма | Примечания |
+|---|---|
+| `*.example.com` | Без порта означает 443 |
+| `*.example.com:*` | Все порты |
+| `*.example.com:8443` | Только этот порт |
+| `-ads.example.com` | Префикс `-` — запись-исключение; этот хост не расшифровывается |
 
 Записи присоединяются к списку `hostname` MITM профиля.
 Совпадающий HTTPS расшифровывается и передаётся
@@ -42,7 +43,7 @@ HTTP-движку, где перезаписи, `mock` и `script` ниже де
 на его запросы и ответы; открытый HTTP от этого списка не
 зависит.
 
-## <span class="concord-new-field">Хосты, принудительно идущие через HTTP-движок (force-http-engine)</span> {#http-force-http-engine}
+## <span class="concord-new-field">force-http-engine</span> {#http-force-http-engine}
 
 Каждая запись — один хост, как `force-http-engine-hosts` в
 `[General]` Surge. Совпадающий открытый HTTP идёт через
@@ -55,14 +56,16 @@ http:
     - "*:4480"
 ```
 
-Тип: список, каждая запись — одна строка хоста, допустимы порты и подстановочные знаки `*`. Опущен: хосты не присоединяются к этому списку.
+- Тип: список, каждая запись — одна строка хоста, допустимы
+  порты и подстановочные знаки `*`.
+- Опущен: хосты не присоединяются к этому списку.
 
 Его разделение труда с `mitm` — по протоколу: `mitm`
 определяет, какой HTTPS расшифровывается, а
 `force-http-engine` — какие соединения открытого HTTP входят
 в HTTP-движок, чтобы на них действовали перезаписи и скрипты.
 
-## <span class="concord-new-field">Перезапись URL (url-rewrite)</span> {#http-url-rewrite}
+## <span class="concord-new-field">url-rewrite</span> {#http-url-rewrite}
 
 Псевдоним `rewrite` — то же, что `url-rewrite`; записи под
 двумя ключами имеют одну семантику списка:
@@ -75,7 +78,8 @@ http:
     - ^https://old\.example\.com/(.*)$ https://new.example.com/$1 header
 ```
 
-Тип: список, каждая запись — одна строка. Опущен: записей перезаписи URL нет.
+- Тип: список, каждая запись — одна строка.
+- Опущен: записей перезаписи URL нет.
 
 Каждая запись — `<регулярное выражение URL> [<замена>] <тип>`,
 части разделены пробелами и пробелов не содержат. Регулярное
@@ -98,9 +102,7 @@ http:
 не выполняются; после перезаписи `transparent` / `header`
 `mock` сопоставляется с новым URL.
 
-## <span class="concord-new-field">Перезапись заголовков (header-rewrite)</span> {#http-header-rewrite}
-
-Тип: список, каждая запись — одна строка. Опущен: записей перезаписи заголовков нет.
+## <span class="concord-new-field">header-rewrite</span> {#http-header-rewrite}
 
 ```yaml
 http:
@@ -109,6 +111,9 @@ http:
     - ^https://api\.example\.com/ response-del X-Ad
     - ^https://api\.example\.com/ response-replace-regex Server nginx concord
 ```
+
+- Тип: список, каждая запись — одна строка.
+- Опущен: записей перезаписи заголовков нет.
 
 Каждая запись — `<регулярное выражение URL> <фаза>-<действие> <имя заголовка> [значение]`,
 фаза — `request` или `response`, определяющая, заголовки
@@ -124,9 +129,7 @@ http:
 | `replace` | Остаток текста до конца строки, пробелы допустимы | Заменяет все значения заголовка этим одним |
 | `replace-regex` | `<регулярное выражение> <замена>` | Замена по регулярному выражению в каждом значении заголовка, все совпадения; замена может содержать пробелы и ссылки на группы захвата |
 
-## <span class="concord-new-field">Перезапись тела (body-rewrite)</span> {#http-body-rewrite}
-
-Тип: список, каждая запись — одна строка. Опущен: записей перезаписи тела нет.
+## <span class="concord-new-field">body-rewrite</span> {#http-body-rewrite}
 
 ```yaml
 http:
@@ -135,6 +138,9 @@ http:
     - ^https://api\.example\.com/ response-json-del data.ads
     - ^https://api\.example\.com/ response-replace-regex "ad":true "ad":false
 ```
+
+- Тип: список, каждая запись — одна строка.
+- Опущен: записей перезаписи тела нет.
 
 Каждая запись — `<регулярное выражение URL> <фаза>-<действие> …`,
 фаза — `request` или `response`. Все совпадающие записи
@@ -154,7 +160,7 @@ http:
 `json-replace`, — значение JSON, когда оно записано как JSON,
 и эта строка в противном случае.
 
-## <span class="concord-new-field">Статичный ответ (mock)</span> {#http-mock}
+## <span class="concord-new-field">mock</span> {#http-mock}
 
 Каждая запись — сопоставление, дающее совпадающим запросам
 статичный ответ; запрос не идёт вверх по потоку, и выполняется
@@ -177,58 +183,60 @@ http:
 | `status-code` | Целое число | `200` | Статус ответа |
 | `headers` | Сопоставление | Пусто | Имена заголовков к значениям или спискам значений |
 
-### <span class="concord-new-field">Сопоставляемые запросы (match)</span> {#mock-match}
-
-Тип: регулярное выражение URL, обязательно.
+### <span class="concord-new-field">match</span> {#mock-match}
 
 ```yaml
     - match: ^https://api\.example\.com/ping
 ```
+
+- Тип: регулярное выражение URL, обязательно.
 
 `match` определяет, на какие запросы отвечает запись:
 регулярное выражение ищет совпадение во всём URL, с учётом
 регистра. С `text` / `base64`, `status-code` и `headers` той
 же записи оно образует один статичный ответ.
 
-### <span class="concord-new-field">Текст тела ответа (text)</span> {#mock-text}
-
-Тип: строка. Опущен: тело пустое (при `base64` в той же записи побеждает `base64`).
+### <span class="concord-new-field">text</span> {#mock-text}
 
 ```yaml
       text: '{"ok":true}'
 ```
 
+- Тип: строка.
+- Опущен: тело пустое (при `base64` в той же записи побеждает
+  `base64`).
+
 `text` — тело ответа как текст, с `Content-Type` по
 умолчанию `text/plain; charset=utf-8`; `Content-Type` в
 `headers` занимает его место.
 
-### <span class="concord-new-field">Тело ответа в кодировке base64 (base64)</span> {#mock-base64}
-
-Тип: строка, в кодировке base64. Опущен: тело — `text` той же записи.
+### <span class="concord-new-field">base64</span> {#mock-base64}
 
 ```yaml
       base64: 'CgVUZXJyeQ=='
 ```
+
+- Тип: строка, в кодировке base64.
+- Опущен: тело — `text` той же записи.
 
 `base64` — тело ответа в base64, декодируется для ответа, с
 `Content-Type` по умолчанию `application/octet-stream`. Если
 даны и `text`, и `base64`, тело — содержимое `base64`; без
 обоих тело пустое.
 
-### <span class="concord-new-field">Код статуса ответа (status-code)</span> {#mock-status-code}
-
-Тип: целое число. Опущен: `200`.
+### <span class="concord-new-field">status-code</span> {#mock-status-code}
 
 ```yaml
       status-code: 201
 ```
 
+- Тип: целое число.
+- Опущен: `200`.
+
 `status-code` — статус ответа, независимый от источника тела
 (`text` / `base64`).
 
-### <span class="concord-new-field">Заголовки ответа (headers)</span> {#mock-headers}
-
-Тип: сопоставление, имена заголовков к значениям или спискам значений. Опущен: только `Content-Type` по умолчанию.
+### <span class="concord-new-field">headers</span> {#mock-headers}
 
 ```yaml
       headers:
@@ -238,13 +246,17 @@ http:
           - b
 ```
 
+- Тип: сопоставление, имена заголовков к значениям или спискам
+  значений.
+- Опущен: только `Content-Type` по умолчанию.
+
 `headers` даёт заголовки ответа: значение-список заставляет
 одноимённый заголовок появляться несколько раз, все
 сохраняются. При записи `Content-Type` итоговый
 `Content-Type` — её значение, заменяющее значение по
 умолчанию для `text` / `base64`.
 
-## <span class="concord-new-field">Скрипты запроса и ответа (script)</span> {#http-script}
+## <span class="concord-new-field">script</span> {#http-script}
 
 Каждая запись — сопоставление, а `name` соответствует скрипту
 в одноимённой записи [`script-providers`](cron.md#script-providers):
@@ -270,13 +282,13 @@ http:
 | `timeout` | Число (секунды) | По умолчанию у скрипта `5` | Время ожидания скрипта |
 | `argument` | Строка | Пусто | Аргумент, передаваемый скрипту |
 
-### <span class="concord-new-field">Имя скрипта (name)</span> {#script-name}
-
-Тип: строка, обязательно.
+### <span class="concord-new-field">name</span> {#script-name}
 
 ```yaml
       name: clean
 ```
+
+- Тип: строка, обязательно.
 
 `name` — имя скрипта и одновременно его ключ в
 `script-providers`: выполняется код одноимённой записи —
@@ -284,13 +296,13 @@ http:
 нескольких записях `script`, повешенное на разные значения
 `match` и `type`.
 
-### <span class="concord-new-field">Этап скрипта (type)</span> {#script-type}
-
-Значения: `request`, `response`; обязательно.
+### <span class="concord-new-field">type</span> {#script-type}
 
 ```yaml
       type: response
 ```
+
+- Значения: `request`, `response`; обязательно.
 
 `type` определяет фазу, в которой выполняется скрипт:
 `request` — до отправки запроса, `response` — после возврата
@@ -298,26 +310,27 @@ http:
 выполняется первая запись, чей `match` совпал; остальные не
 выполняются.
 
-### <span class="concord-new-field">Сопоставляемые запросы (match)</span> {#script-match}
-
-Тип: регулярное выражение URL, обязательно.
+### <span class="concord-new-field">match</span> {#script-match}
 
 ```yaml
       match: ^https://api\.example\.com/
 ```
+
+- Тип: регулярное выражение URL, обязательно.
 
 `match` определяет, на какие запросы повешена запись:
 регулярное выражение ищет совпадение во всём URL, с учётом
 регистра. При `type: response` оно по-прежнему
 сопоставляется с URL исходного запроса.
 
-### <span class="concord-new-field">Ожидание полного тела (require-body)</span> {#script-require-body}
-
-Тип: логическое. Опущен: `false`.
+### <span class="concord-new-field">require-body</span> {#script-require-body}
 
 ```yaml
       require-body: true
 ```
+
+- Тип: логическое.
+- Опущен: `false`.
 
 При `true` скрипт выполняется, когда полное тело прибыло,
 тело — в `$request.body` или `$response.body`; при `false`
@@ -326,39 +339,42 @@ http:
 `max-size` к стороне чтения тела: те два действуют, только
 когда тело читается.
 
-### <span class="concord-new-field">Двоичный режим тела (binary-mode)</span> {#script-binary-mode}
-
-Тип: логическое. Опущен: `false`.
+### <span class="concord-new-field">binary-mode</span> {#script-binary-mode}
 
 ```yaml
       binary-mode: true
 ```
+
+- Тип: логическое.
+- Опущен: `false`.
 
 `binary-mode` определяет форму `body`: строка при `false`,
 `ArrayBuffer` при `true`. При совместном использовании с
 `require-body: true` тело, которое читает скрипт, принимает
 эту форму.
 
-### <span class="concord-new-field">Предел размера тела (max-size)</span> {#script-max-size}
-
-Тип: целое число (байты). Опущен или `0`: предел — `limits.max-body-size` профиля.
+### <span class="concord-new-field">max-size</span> {#script-max-size}
 
 ```yaml
       max-size: 1048576
 ```
+
+- Тип: целое число (байты).
+- Опущен или `0`: предел — `limits.max-body-size` профиля.
 
 `max-size` — предел тела, которое может прочитать скрипт,
 действующий при `require-body: true`: положительное значение
 — предел (не выше `limits.body-buffer`), а `-1` берёт полный
 `limits.body-buffer`.
 
-### <span class="concord-new-field">Тайм-аут (timeout)</span> {#script-timeout}
-
-Тип: число (секунды), допустимы дроби. Опущен: время ожидания скрипта по умолчанию, `5` секунд.
+### <span class="concord-new-field">timeout</span> {#script-timeout}
 
 ```yaml
       timeout: 10
 ```
+
+- Тип: число (секунды), допустимы дроби.
+- Опущен: время ожидания скрипта по умолчанию, `5` секунд.
 
 `timeout` — время ожидания одного запуска в секундах, с
 пределом `60` секунд для HTTP-скриптов; большее значение
@@ -366,13 +382,14 @@ http:
 него. У скриптов по расписанию другой предел, см.
 [`timeout` в `cron`](cron.md#cron-timeout).
 
-### <span class="concord-new-field">Аргумент скрипта (argument)</span> {#script-argument}
-
-Тип: строка. Опущен: пусто.
+### <span class="concord-new-field">argument</span> {#script-argument}
 
 ```yaml
       argument: "region=${args.region}"
 ```
+
+- Тип: строка.
+- Опущен: пусто.
 
 `argument` — аргумент, передаваемый скрипту, читается как
 `$argument`. `${args.<имя>}` внутри него подставляется

@@ -23,7 +23,7 @@ is `generic`, and values are case-insensitive:
 | `rule` | Answers whether it matches when referenced by a `SCRIPT` rule |
 | `dns` | Answers resolution when referenced by `[Host]`'s `script:` |
 
-## <span class="concord-new-field">HTTP request scripts (http-request)</span> {#http-request}
+## <span class="concord-new-title">http-request</span> {#http-request}
 
 ```text
 [Script]
@@ -37,7 +37,7 @@ full request body; omitted or `false`, it runs when the
 request headers arrive. The script file is given by
 [`script-path`](#script-path) on the same line.
 
-## <span class="concord-new-field">HTTP response scripts (http-response)</span> {#http-response}
+## <span class="concord-new-title">http-response</span> {#http-response}
 
 ```text
 [Script]
@@ -52,7 +52,7 @@ omitted or `false`, it runs when the response headers
 arrive. The script file is given by
 [`script-path`](#script-path) on the same line.
 
-## <span class="concord-new-field">Scheduled scripts (cron)</span> {#cron}
+## <span class="concord-new-title">cron</span> {#cron}
 
 ```text
 [Script]
@@ -65,7 +65,7 @@ does not trigger it. `cronexp` decides when it runs and
 [`script-path`](#script-path) which script file runs. A
 `cron` script can also be run manually by name by the host.
 
-## <span class="concord-new-field">Event scripts (event)</span> {#event}
+## <span class="concord-new-title">event</span> {#event}
 
 ```text
 [Script]
@@ -77,7 +77,7 @@ A `type=event` script runs when the event named by
 traffic does not trigger it. An `event` script can also be
 run manually by name by the host.
 
-## <span class="concord-new-field">Generic scripts (generic)</span> {#generic}
+## <span class="concord-new-title">generic</span> {#generic}
 
 ```text
 [Script]
@@ -89,7 +89,7 @@ by name. A script line with `type` omitted or empty is
 likewise `generic`. This type carries no trigger condition
 from `pattern`, `cronexp`, or `event-name`.
 
-## <span class="concord-new-field">Rule scripts (rule)</span> {#rule}
+## <span class="concord-new-title">rule</span> {#rule}
 
 ```text
 [Script]
@@ -105,7 +105,7 @@ answers whether that rule matches. The reference form is
 outbound on a match, and the script itself carries no
 policy.
 
-## <span class="concord-new-field">DNS resolution scripts (dns)</span> {#dns}
+## <span class="concord-new-title">dns</span> {#dns}
 
 ```text
 [Script]
@@ -121,7 +121,7 @@ The reference decides which domain the script resolves; the
 script file is given by [`script-path`](#script-path) on the
 same line.
 
-## <span class="concord-new-field">Event name (event-name)</span> {#event-name}
+## <span class="concord-new-title">event-name</span> {#event-name}
 
 ```text
 [Script]
@@ -134,7 +134,7 @@ a network change, the engine starting, and a configuration
 reload. `event-name` decides only the trigger event of
 `event` scripts; other types are not triggered by it.
 
-## <span class="concord-new-field">Script enable switch (enable)</span> {#enable}
+## <span class="concord-new-title">enable</span> {#enable}
 
 ```text
 [Script]
@@ -147,7 +147,7 @@ on that line does not run. With any other value, or with
 this key or [`enabled`](#enabled) is `false`, the script
 does not run.
 
-## <span class="concord-new-field">Script enable switch (enabled)</span> {#enabled}
+## <span class="concord-new-title">enabled</span> {#enabled}
 
 ```text
 [Script]
@@ -160,7 +160,7 @@ on that line does not run. With any other value, or with
 either this key or [`enable`](#enable) is `false`, the
 script does not run.
 
-## <span class="concord-new-field">Script file path (script-path)</span> {#script-path}
+## <span class="concord-new-title">script-path</span> {#script-path}
 
 ```text
 [Script]

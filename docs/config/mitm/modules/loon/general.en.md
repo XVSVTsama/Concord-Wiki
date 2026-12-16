@@ -17,7 +17,7 @@ in the corresponding configuration list: `%INSERT%` before it,
 `%APPEND%` after it; a list without a marker sits after the
 corresponding configuration list.
 
-### <span class="concord-new-title">DoH servers (doh-server)</span> {#doh-server}
+### <span class="concord-new-title">doh-server</span> {#doh-server}
 
 ```text
 doh-server = https://dns.example.com/dns-query
@@ -31,7 +31,7 @@ server and enters `dns.nameserver` as an `https` entry with
 `h3=true`. The marker decides where the entries sit relative to the
 configuration's own entries in `dns.nameserver`.
 
-### <span class="concord-new-title">DoH3 servers (doh3-server)</span> {#doh3-server}
+### <span class="concord-new-title">doh3-server</span> {#doh3-server}
 
 ```text
 doh3-server = h3://dns.example.com/dns-query
@@ -43,7 +43,7 @@ list of encrypted DNS servers and the entries go into
 its server form; the `h3://…` form enters `dns.nameserver` as an
 `https` entry with `h3=true`.
 
-### <span class="concord-new-title">DoQ servers (doq-server)</span> {#doq-server}
+### <span class="concord-new-title">doq-server</span> {#doq-server}
 
 ```text
 doq-server = quic://dns.example.com
@@ -54,7 +54,7 @@ list of encrypted DNS servers and the entries go into
 `dns.nameserver`. As with `doh-server`, an entry's scheme follows
 its server form, such as `quic://…` for a DNS over QUIC server.
 
-### <span class="concord-new-title">Routes bypassing TUN (bypass-tun)</span> {#bypass-tun}
+### <span class="concord-new-title">bypass-tun</span> {#bypass-tun}
 
 ```text
 bypass-tun = 192.168.0.0/16
@@ -67,7 +67,7 @@ single IP counts as a route for that host. The marker decides where
 the entries sit relative to the configuration's own entries; without
 a marker they sit after them.
 
-### <span class="concord-new-title">Routes through TUN (include-tun)</span> {#include-tun}
+### <span class="concord-new-title">include-tun</span> {#include-tun}
 
 ```text
 include-tun = 10.0.0.0/8
@@ -79,7 +79,7 @@ list of CIDRs or single IPs and the entries go into
 a route for that host. The entries sit after the corresponding
 configuration list regardless of marker.
 
-### <span class="concord-new-title">Domains returning real IPs (real-ip)</span> {#real-ip}
+### <span class="concord-new-title">real-ip</span> {#real-ip}
 
 ```text
 real-ip = *.example.com
@@ -91,7 +91,7 @@ return real IPs. The marker decides where the entries sit relative
 to the configuration's own entries; without a marker they sit after
 them.
 
-### <span class="concord-new-title">Plain DNS servers (dns-server)</span> {#dns-server}
+### <span class="concord-new-title">dns-server</span> {#dns-server}
 
 ```text
 dns-server = 223.5.5.5, system

@@ -17,7 +17,7 @@ skip-server-cert-verify = true
 | `skip-server-cert-verify`（`true`） | 不校验本模块 `hostname` 命中的上游服务器证书 |
 | `client-source-address`（地址/CIDR 列表） | 只为这些来源的客户端解密 |
 
-## <span class="concord-new-field">要求解密的主机（hostname）</span> {#hostname}
+## <span class="concord-new-title">hostname</span> {#hostname}
 
 ```text
 [MITM]
@@ -30,14 +30,16 @@ hostname = %INSERT% api.example.com
 `-` 排除与 `:端口` 后缀。条目进入配置 `mitm.hostname`，
 位置由值首标记决定：
 
-`%INSERT%` 排在配置 `hostname` 之后、其他模块的追加行之前；
-`%APPEND%` 或不带标记时排在配置 `hostname` 与全部 `%INSERT%` 行之后。
+| 标记 | 位置 |
+|---|---|
+| `%INSERT%` | 配置 `hostname` 之后、其他模块的追加行之前 |
+| `%APPEND%` 或不带标记 | 配置 `hostname` 与全部 `%INSERT%` 行之后 |
 
 同标记的行按模块顺序与行序排列。省略时配置
 `mitm.hostname` 保持不变。本键条目同时决定
 `skip-server-cert-verify` 适用的主机范围。
 
-## <span class="concord-new-field">禁用解密的主机条目（hostname-disabled）</span> {#hostname-disabled}
+## <span class="concord-new-title">hostname-disabled</span> {#hostname-disabled}
 
 ```text
 [MITM]
@@ -52,7 +54,7 @@ hostname-disabled = ads.example.com
 不再生效。省略时配置 `mitm.hostname-disabled`
 保持不变。
 
-## <span class="concord-new-field">对客户端提供 HTTP/2（h2）</span> {#h2}
+## <span class="concord-new-title">h2</span> {#h2}
 
 ```text
 [MITM]
@@ -66,7 +68,7 @@ h2 = true
 保持不变。`h2` 与 `hostname` 相互独立：
 本键不增删要求解密的主机。
 
-## <span class="concord-new-field">跳过服务器证书校验（skip-server-cert-verify）</span> {#skip-server-cert-verify}
+## <span class="concord-new-title">skip-server-cert-verify</span> {#skip-server-cert-verify}
 
 ```text
 [MITM]
@@ -83,7 +85,7 @@ skip-server-cert-verify = true
 本键的范围只及本模块 `hostname` 的条目，
 不改变配置 `mitm.skip-server-cert-verify` 本身。
 
-## <span class="concord-new-field">客户端来源地址（client-source-address）</span> {#client-source-address}
+## <span class="concord-new-title">client-source-address</span> {#client-source-address}
 
 ```text
 [MITM]

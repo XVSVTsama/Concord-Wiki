@@ -42,27 +42,27 @@ mitm:
 
 格式按内容识别，见[格式识别](#recognition)。
 
-## <span class="concord-new-field">模块名（name）</span> {#name}
+## <span class="concord-new-field">name</span> {#name}
 
 模块名，字符串，默认为空，模块间唯一。
 
-## <span class="concord-new-field">模块文件路径（path）</span> {#path}
+## <span class="concord-new-field">path</span> {#path}
 
 模块文件路径，字符串，无默认值，相对主目录下的 `mitm/` 目录。
 
-## <span class="concord-new-field">模块全文（text）</span> {#text}
+## <span class="concord-new-field">text</span> {#text}
 
 模块全文，字符串，无默认值，直接写在配置里，例子见页首。
 
 与 `path` 二选一；两者都给时以 `text` 为准。
 
-## <span class="concord-new-field">是否启用（enabled）</span> {#enabled}
+## <span class="concord-new-field">enabled</span> {#enabled}
 
 是否启用，布尔值，默认开启（`true`）。
 
 关闭（`false`）时模块内容不合并进来，它引用的远程文件也不抓取。
 
-## <span class="concord-new-field">模块参数（arguments）</span> {#arguments}
+## <span class="concord-new-field">arguments</span> {#arguments}
 
 传给模块的参数值，映射，默认为空。键是参数名，值是给该参数的值。
 
@@ -80,7 +80,7 @@ mitm:
         on: true
 ```
 
-## <span class="concord-new-field">附件映射（attachments）</span> {#attachments}
+## <span class="concord-new-field">attachments</span> {#attachments}
 
 模块引用的相对路径到资源目录中文件的映射，默认为空。
 键是模块里写的相对路径，值是主目录下 `mitm/resources/` 中的文件名。
@@ -89,7 +89,7 @@ mitm:
 对应到实际文件。`http://`/`https://` URL 引用见
 [远程文件](#remote-files)。
 
-## <span class="concord-new-field">模块策略映射（module-policy）</span> {#module-policy}
+## <span class="concord-new-field">module-policy</span> {#module-policy}
 
 `module-policy` 写在 `mitm` 下，对全部模块起作用。
 模块策略名到配置出站名的映射，默认为空。
@@ -103,7 +103,7 @@ mitm:
     Proxy: 节点组名
 ```
 
-## <span class="concord-new-field">模块语言（module-language）</span> {#module-language}
+## <span class="concord-new-field">module-language</span> {#module-language}
 
 `module-language` 写在 `mitm` 下，对全部模块起作用。
 字符串，默认为空。需求表达式的 `LANGUAGE` 变量取此值，

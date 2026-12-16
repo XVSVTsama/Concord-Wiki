@@ -20,7 +20,7 @@ the value.
 | `select` | At least one option | First option |
 | `switch` | Only `true` / `false` | First value; `false` if none |
 
-### <span class="concord-new-title">Text input control (input)</span> {#input}
+### <span class="concord-new-title">input</span> {#input}
 
 ```text
 host = input,api.example.com,tag=API host
@@ -33,7 +33,7 @@ argument value is a string; with `type=number` it is a number.
 Values sit between the control and the named items, and a
 double-quoted value may contain commas.
 
-### <span class="concord-new-title">Single-choice control (select)</span> {#select}
+### <span class="concord-new-title">select</span> {#select}
 
 ```text
 level = select,1,2,3,type=number,tag=Level
@@ -45,7 +45,7 @@ argument value is the chosen option. Without `type` the options are
 strings; with `type=number` every option is a number and so is the
 argument value.
 
-### <span class="concord-new-title">Switch control (switch)</span> {#switch}
+### <span class="concord-new-title">switch</span> {#switch}
 
 ```text
 enabled = switch,true,tag=Enable
@@ -66,7 +66,7 @@ Named items follow the values:
 | `tag` | Text, may contain commas | None | Label shown in the settings UI |
 | `desc` | Text, may contain commas | None | Description shown in the settings UI |
 
-### <span class="concord-new-title">Argument type (type)</span> {#type}
+### <span class="concord-new-title">type</span> {#type}
 
 ```text
 price = input,9.99,type=number
@@ -81,7 +81,7 @@ numbers and the argument value enters new-style lines and script
 argument objects as a number; at a text substitution site it is the
 value's text.
 
-### <span class="concord-new-title">Display label (tag)</span> {#tag}
+### <span class="concord-new-title">tag</span> {#tag}
 
 ```text
 host = input,api.example.com,tag=API host
@@ -94,7 +94,7 @@ to the `tag` text, up to the next named item. The argument's values
 therefore come before `tag`. `tag` decides only the displayed text
 and does not change the argument value.
 
-### <span class="concord-new-title">Display description (desc)</span> {#desc}
+### <span class="concord-new-title">desc</span> {#desc}
 
 ```text
 enabled = switch,true,tag=Enable,desc=Example description
@@ -110,40 +110,25 @@ named-item name.
 
 ## <span class="concord-new-field">Using argument values</span>
 
-### <span class="concord-new-title">Text substitution in legacy lines and Surge sections</span>
-
-```text
-^https://api\.example\.com/ header-add X-Host {host}
-```
+| Form | Where | Meaning |
+|---|---|---|
+| `{name}`, `${name}` | Legacy lines, Surge section lines | This form corresponds to the argument's text value |
+| `{{{name}}}` | Same | As in Surge |
+| `${name}` in a condition or double-quoted string | New-style lines | The value has the declared type: `switch` is boolean, `type=number` is a number, the rest are strings |
+| `{${name}, ${name}}` | A new-style script's argument | Several arguments correspond by name, types preserved; [new-style scripts](script.md#script-new) |
+| `argument=[{name},{name}]`, `argument={name,name}` | Legacy script lines | Arguments correspond by name, types preserved |
 
 In legacy lines and Surge section lines, `{name}`, `${name}`, and
-`{{{name}}}` (as in Surge) stand for the argument's text value,
-numeric and boolean arguments in their text form as well; the
-substitution happens before the line is read in its own syntax, and
-the result is part of the line's text.
-
-### <span class="concord-new-title">Argument values in new-style lines</span>
-
-```text
-response if ${enabled} == true && ${url} ~= /api/ then response.json.delete("data.ads")
-```
-
-In new-style lines, `${name}` in a condition is the value of the
-declared type: `switch` is boolean, `type=number` is a number, and
-the rest are strings; `${name}` in a double-quoted string is that
-value's text. Backtick strings are not substituted.
-
-### <span class="concord-new-title">Script argument objects</span>
-
-```text
-cron "0 9 * * *" then script("daily.js", {${host}, ${enabled}})
-```
-
-A new-style script's `{${name}, ${name}}` (see
-[new-style scripts](script.md#script-new)) and a legacy script line's
-`argument=[{name},{name}]` or `argument={name,name}` both form an
-argument object: several arguments correspond by name, keys are
-argument names, and values keep their declared types.
+`{{{name}}}` stand for the argument's text value, numeric and
+boolean arguments in their text form as well; the substitution
+happens before the line is read in its own syntax, and the result is
+part of the line's text. In new-style lines, `${name}` in a
+condition is the value of the declared type and `${name}` in a
+double-quoted string is that value's text; backtick strings are not
+substituted. A new-style script's `{${name}, ${name}}` and a legacy
+script line's `argument=[{name},{name}]` or `argument={name,name}`
+both form an argument object: keys are argument names and values
+keep their declared types.
 
 When an `input`/`select` has no default and no filled-in value, the
 argument has no value; in a script argument object it is `null`. The

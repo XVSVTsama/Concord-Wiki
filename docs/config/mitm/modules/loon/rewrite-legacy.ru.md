@@ -7,12 +7,12 @@
 <регулярное выражение URL> [-|_] <действие> <значения…>
 ```
 
-Содержимое в двойных кавычках — одно поле; `\"` в нём — буквальная
-кавычка. Одинарные кавычки в начале поля или после `=` обрамляют
-содержимое; в остальных местах одинарная кавычка — обычный символ.
-
-`-` или `_` между регулярным выражением и действием — необязательный
-разделитель. Имена действий не чувствительны к регистру.
+- Содержимое в двойных кавычках — одно поле; `\"` в нём — буквальная кавычка.
+- Одинарные кавычки в начале поля или после `=` обрамляют содержимое;
+  в остальных местах одинарная кавычка — обычный символ.
+- `-` или `_` между регулярным выражением и действием — необязательный
+  разделитель.
+- Имена действий не чувствительны к регистру.
 
 ## <span class="concord-new-field">Действия отказа</span>
 
@@ -28,7 +28,7 @@
 | `reject-array` | `[]` |
 | `reject-video` | 200 с пустым телом `video/mp4` |
 
-### <span class="concord-new-title">Отклонение запроса (reject)</span> {#reject}
+### <span class="concord-new-title">reject</span> {#reject}
 
 ```text
 ^https://ads\.example\.com/ reject
@@ -38,7 +38,7 @@
 выражением, запрос отклоняется, ничего не отправляется вверх по
 цепочке и тела HTTP-ответа нет.
 
-### <span class="concord-new-title">Отклонение запроса (reject-drop)</span> {#reject-drop}
+### <span class="concord-new-title">reject-drop</span> {#reject-drop}
 
 ```text
 ^https://ads\.example\.com/ reject-drop
@@ -47,7 +47,7 @@
 `reject-drop` значений не принимает и отвечает как `reject`:
 запрос отклоняется, ничего не отправляется вверх по цепочке.
 
-### <span class="concord-new-title">Отклонение запроса (reject-no-drop)</span> {#reject-no-drop}
+### <span class="concord-new-title">reject-no-drop</span> {#reject-no-drop}
 
 ```text
 ^https://ads\.example\.com/ reject-no-drop
@@ -56,7 +56,7 @@
 `reject-no-drop` значений не принимает и отвечает как `reject`:
 запрос отклоняется, ничего не отправляется вверх по цепочке.
 
-### <span class="concord-new-title">Ответ 200 с пустым телом (reject-200)</span> {#reject-200}
+### <span class="concord-new-title">reject-200</span> {#reject-200}
 
 ```text
 ^https://ads\.example\.com/ reject-200
@@ -65,7 +65,7 @@
 `reject-200` значений не принимает. Совпадение получает ответ 200 с
 пустым телом; ничего не отправляется вверх по цепочке.
 
-### <span class="concord-new-title">Ответ с GIF 1×1 (reject-img)</span> {#reject-img}
+### <span class="concord-new-title">reject-img</span> {#reject-img}
 
 ```text
 ^https://ads\.example\.com/.*\.png reject-img
@@ -74,7 +74,7 @@
 `reject-img` значений не принимает. Совпадение получает ответ GIF
 1×1; ничего не отправляется вверх по цепочке.
 
-### <span class="concord-new-title">Ответ с GIF 1×1 (reject-tinygif)</span> {#reject-tinygif}
+### <span class="concord-new-title">reject-tinygif</span> {#reject-tinygif}
 
 ```text
 ^https://ads\.example\.com/.*\.png reject-tinygif
@@ -83,7 +83,7 @@
 `reject-tinygif` значений не принимает и отвечает как `reject-img`:
 GIF 1×1, ничего не отправляется вверх по цепочке.
 
-### <span class="concord-new-title">Ответ с пустым объектом (reject-dict)</span> {#reject-dict}
+### <span class="concord-new-title">reject-dict</span> {#reject-dict}
 
 ```text
 ^https://api\.example\.com/ads reject-dict
@@ -92,7 +92,7 @@ GIF 1×1, ничего не отправляется вверх по цепоч�
 `reject-dict` значений не принимает. Совпадение получает ответ
 `{}`; ничего не отправляется вверх по цепочке.
 
-### <span class="concord-new-title">Ответ с пустым массивом (reject-array)</span> {#reject-array}
+### <span class="concord-new-title">reject-array</span> {#reject-array}
 
 ```text
 ^https://api\.example\.com/list reject-array
@@ -101,7 +101,7 @@ GIF 1×1, ничего не отправляется вверх по цепоч�
 `reject-array` значений не принимает. Совпадение получает ответ
 `[]`; ничего не отправляется вверх по цепочке.
 
-### <span class="concord-new-title">Ответ с пустым видео (reject-video)</span> {#reject-video}
+### <span class="concord-new-title">reject-video</span> {#reject-video}
 
 ```text
 ^https://ads\.example\.com/.*\.mp4 reject-video
@@ -113,19 +113,19 @@ GIF 1×1, ничего не отправляется вверх по цепоч�
 
 ## <span class="concord-new-field">Перезапись URL</span>
 
-`302` и `307` перенаправляют на цель с этим кодом состояния, `header`
-переписывает URL запроса и отправляет дальше, а `url` имеет форму и
-действие формы `url` в разделе
-[Строки перезаписи](../../rewrite.md#url-rewrite). Действие может
-также следовать за целью, как в
-`<регулярное выражение> <цель> 302`, смысл тот же; строка остаётся
-тремя полями: регулярное выражение, цель, действие. Только цель, без
-действия, действует так же, как `header`.
+| Форма | Смысл |
+|---|---|
+| `<регулярное выражение> 302 <цель>`, `<регулярное выражение> 307 <цель>` | Перенаправление на цель с этим кодом состояния |
+| `<регулярное выражение> header <цель>` | Переписать URL запроса и отправить дальше |
+| `<регулярное выражение> <цель> 302\|307\|header` | Действие после цели; смысл тот же |
+| `<регулярное выражение> <цель>` | Только цель, с тем же действием, что `header` |
+| `<регулярное выражение> url …` | Форма и действие формы `url` в разделе [Строки перезаписи](../../rewrite.md#url-rewrite) |
 
 `$1` и подобное в строке цели — захватывающие группы регулярного
-выражения URL.
+выражения URL. Действие может также следовать за целью, строка
+остаётся тремя полями: регулярное выражение, цель, действие.
 
-### <span class="concord-new-title">Перенаправление (302)</span> {#status-302}
+### <span class="concord-new-title">302</span> {#status-302}
 
 ```text
 ^https://old\.example\.com/(.*) 302 https://new.example.com/$1
@@ -137,7 +137,7 @@ GIF 1×1, ничего не отправляется вверх по цепоч�
 С действием после цели строка имеет вид
 `<регулярное выражение> <цель> 302`, смысл тот же.
 
-### <span class="concord-new-title">Перенаправление (307)</span> {#status-307}
+### <span class="concord-new-title">307</span> {#status-307}
 
 ```text
 ^https://old\.example\.com/(.*) 307 https://new.example.com/$1
@@ -147,7 +147,7 @@ GIF 1×1, ничего не отправляется вверх по цепоч�
 состояния 307. С действием после цели строка имеет вид
 `<регулярное выражение> <цель> 307`.
 
-### <span class="concord-new-title">Перезапись URL запроса (header)</span> {#header}
+### <span class="concord-new-title">header</span> {#header}
 
 ```text
 ^https://old\.example\.com/(.*) header https://new.example.com/$1
@@ -159,7 +159,7 @@ GIF 1×1, ничего не отправляется вверх по цепоч�
 без действия даёт то же действие; с действием после цели строка
 имеет вид `<регулярное выражение> <цель> header`.
 
-### <span class="concord-new-title">Форма перезаписи URL (url)</span> {#url}
+### <span class="concord-new-title">url</span> {#url}
 
 ```text
 ^https://old\.example\.com/(.*) url header https://new.example.com/$1
@@ -184,7 +184,7 @@ GIF 1×1, ничего не отправляется вверх по цепоч�
 | `header-del` | `<имя>` | Удалить заголовок |
 | `header-replace-regex` | `<имя> <регулярное выражение> <замена>` | Замена по регулярному выражению внутри значения заголовка |
 
-### <span class="concord-new-title">Добавление заголовков (header-add)</span> {#header-add}
+### <span class="concord-new-title">header-add</span> {#header-add}
 
 ```text
 ^https://api\.example\.com/ header-add X-Env prod X-Trace on
@@ -197,7 +197,7 @@ GIF 1×1, ничего не отправляется вверх по цепоч�
 заголовки запроса. Когда заголовок с тем же именем уже существует,
 новое значение стоит рядом со старым.
 
-### <span class="concord-new-title">Замена значений заголовков (header-replace)</span> {#header-replace}
+### <span class="concord-new-title">header-replace</span> {#header-replace}
 
 ```text
 ^https://api\.example\.com/ response-header-replace Server concord
@@ -208,7 +208,7 @@ GIF 1×1, ничего не отправляется вверх по цепоч�
 заголовка заменяется данным значением. Префикс определяет заголовки
 запроса или ответа; без префикса — заголовки запроса.
 
-### <span class="concord-new-title">Удаление заголовков (header-del)</span> {#header-del}
+### <span class="concord-new-title">header-del</span> {#header-del}
 
 ```text
 ^https://api\.example\.com/ response-header-del Server
@@ -219,7 +219,7 @@ GIF 1×1, ничего не отправляется вверх по цепоч�
 Префикс определяет заголовки запроса или ответа; без префикса —
 заголовки запроса.
 
-### <span class="concord-new-title">Замена значений заголовков по регулярному выражению (header-replace-regex)</span> {#header-replace-regex}
+### <span class="concord-new-title">header-replace-regex</span> {#header-replace-regex}
 
 ```text
 ^https://api\.example\.com/ response-header-replace-regex Server nginx concord
@@ -252,7 +252,7 @@ JSON (число, булево, `null`, объект, массив или стр
 текст, не являющийся JSON, — строковое значение. В строке `\x20`
 обозначает пробел.
 
-### <span class="concord-new-title">Замена тела по регулярному выражению (body-replace-regex)</span> {#body-replace-regex}
+### <span class="concord-new-title">body-replace-regex</span> {#body-replace-regex}
 
 ```text
 ^https://api\.example\.com/ response-body-replace-regex "ad":true "ad":false
@@ -265,7 +265,7 @@ JSON (число, булево, `null`, объект, массив или стр
 пары. Префикс определяет тело запроса или ответа; без префикса —
 тело запроса.
 
-### <span class="concord-new-title">Преобразование JSON-тела через jq (body-json-jq)</span> {#body-json-jq}
+### <span class="concord-new-title">body-json-jq</span> {#body-json-jq}
 
 ```text
 ^https://api\.example\.com/ response-body-json-jq del(.data.ads)
@@ -277,7 +277,7 @@ JSON (число, булево, `null`, объект, массив или стр
 совпадении выражение преобразует тело JSON. Префикс определяет тело
 запроса или ответа; без префикса — тело запроса.
 
-### <span class="concord-new-title">Запись по путям ключей JSON (body-json-add)</span> {#body-json-add}
+### <span class="concord-new-title">body-json-add</span> {#body-json-add}
 
 ```text
 ^https://api\.example\.com/ response-body-json-add data.vip true data.level 3
@@ -290,7 +290,7 @@ JSON (число, булево, `null`, объект, массив или стр
 являющийся JSON, — строковое значение. Префикс определяет тело
 запроса или ответа.
 
-### <span class="concord-new-title">Замена существующих путей ключей JSON (body-json-replace)</span> {#body-json-replace}
+### <span class="concord-new-title">body-json-replace</span> {#body-json-replace}
 
 ```text
 ^https://api\.example\.com/ response-body-json-replace data.vip true
@@ -303,7 +303,7 @@ JSON (число, булево, `null`, объект, массив или стр
 значение JSON; текст, не являющийся JSON, — строковое значение.
 Префикс определяет тело запроса или ответа.
 
-### <span class="concord-new-title">Удаление путей ключей JSON (body-json-del)</span> {#body-json-del}
+### <span class="concord-new-title">body-json-del</span> {#body-json-del}
 
 ```text
 ^https://api\.example\.com/ response-body-json-del data.ads data.banner
@@ -328,7 +328,7 @@ JSON (число, булево, `null`, объект, массив или стр
 | `mock-data-is-base64` | `true` | Нет |
 | `status-code` | 200–599 | 200 |
 
-### <span class="concord-new-title">Подмена тела запроса (mock-request-body)</span> {#mock-request-body}
+### <span class="concord-new-title">mock-request-body</span> {#mock-request-body}
 
 ```text
 ^https://api\.example\.com/submit mock-request-body data-type=json data={"ok":true}
@@ -339,7 +339,7 @@ JSON (число, булево, `null`, объект, массив или стр
 запроса, его тип содержимого определяется `data-type`.
 `status-code` в подмене запроса не участвует.
 
-### <span class="concord-new-title">Подмена тела ответа (mock-response-body)</span> {#mock-response-body}
+### <span class="concord-new-title">mock-response-body</span> {#mock-response-body}
 
 ```text
 ^https://api\.example\.com/config mock-response-body data-type=json data={"ads":false}
@@ -350,7 +350,7 @@ JSON (число, булево, `null`, объект, массив или стр
 ничего не отправляется вверх; код состояния определяется
 `status-code`, тип содержимого — `data-type`.
 
-### <span class="concord-new-title">Тип содержимого тела (data-type)</span> {#data-type}
+### <span class="concord-new-title">data-type</span> {#data-type}
 
 ```text
 ^https://api\.example\.com/config mock-response-body data-type=json data={"ads":false}
@@ -364,7 +364,7 @@ JSON (число, булево, `null`, объект, массив или стр
 `application/json`, а `text` и `plain` —
 `text/plain; charset=utf-8`.
 
-### <span class="concord-new-title">Данные тела (data)</span> {#data}
+### <span class="concord-new-title">data</span> {#data}
 
 ```text
 ^https://api\.example\.com/config mock-response-body data-type=text data=hello
@@ -375,7 +375,7 @@ JSON (число, булево, `null`, объект, массив или стр
 `data="hello world"`. Когда задан `data-path`, тело — содержимое
 файла, и `data` не участвует.
 
-### <span class="concord-new-title">Путь к файлу тела (data-path)</span> {#data-path}
+### <span class="concord-new-title">data-path</span> {#data-path}
 
 ```text
 ^https://api\.example\.com/config mock-response-body data-type=json data-path=config.json
@@ -386,7 +386,7 @@ JSON (число, булево, `null`, объект, массив или стр
 `mock-data-is-base64=true` содержимое файла — тело, закодированное
 в base64.
 
-### <span class="concord-new-title">Данные в кодировке base64 (mock-data-is-base64)</span> {#mock-data-is-base64}
+### <span class="concord-new-title">mock-data-is-base64</span> {#mock-data-is-base64}
 
 ```text
 ^https://api\.example\.com/logo mock-response-body data-type=png data=iVBORw0KGgo= mock-data-is-base64=true
@@ -397,7 +397,7 @@ JSON (число, булево, `null`, объект, массив или стр
 форма — настоящее тело; любое другое значение соответствует «нет».
 Без него — нет.
 
-### <span class="concord-new-title">Код состояния ответа (status-code)</span> {#status-code}
+### <span class="concord-new-title">status-code</span> {#status-code}
 
 ```text
 ^https://api\.example\.com/config mock-response-body status-code=201 data=created

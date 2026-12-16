@@ -17,7 +17,7 @@
 `%APPEND%` — после него; список без маркера находится после
 соответствующего списка конфигурации.
 
-### <span class="concord-new-title">Серверы DoH (doh-server)</span> {#doh-server}
+### <span class="concord-new-title">doh-server</span> {#doh-server}
 
 ```text
 doh-server = https://dns.example.com/dns-query
@@ -30,7 +30,7 @@ doh-server = https://dns.example.com/dns-query
 `https` с `h3=true`. Маркер определяет, где записи находятся
 относительно собственных записей конфигурации в `dns.nameserver`.
 
-### <span class="concord-new-title">Серверы DoH3 (doh3-server)</span> {#doh3-server}
+### <span class="concord-new-title">doh3-server</span> {#doh3-server}
 
 ```text
 doh3-server = h3://dns.example.com/dns-query
@@ -41,7 +41,7 @@ doh3-server = h3://dns.example.com/dns-query
 Как и у `doh-server`, схема записи следует её форме сервера; форма
 `h3://…` входит в `dns.nameserver` как запись `https` с `h3=true`.
 
-### <span class="concord-new-title">Серверы DoQ (doq-server)</span> {#doq-server}
+### <span class="concord-new-title">doq-server</span> {#doq-server}
 
 ```text
 doq-server = quic://dns.example.com
@@ -52,7 +52,7 @@ doq-server = quic://dns.example.com
 `doh-server`, схема записи следует её форме сервера, например
 `quic://…` для сервера DNS over QUIC.
 
-### <span class="concord-new-title">Маршруты в обход TUN (bypass-tun)</span> {#bypass-tun}
+### <span class="concord-new-title">bypass-tun</span> {#bypass-tun}
 
 ```text
 bypass-tun = 192.168.0.0/16
@@ -65,7 +65,7 @@ CIDR или отдельных IP, записи входят в
 находятся относительно собственных записей конфигурации; без
 маркера они находятся после них.
 
-### <span class="concord-new-title">Маршруты через TUN (include-tun)</span> {#include-tun}
+### <span class="concord-new-title">include-tun</span> {#include-tun}
 
 ```text
 include-tun = 10.0.0.0/8
@@ -77,7 +77,7 @@ include-tun = 10.0.0.0/8
 Записи находятся после соответствующего списка конфигурации
 независимо от маркера.
 
-### <span class="concord-new-title">Домены с реальным IP (real-ip)</span> {#real-ip}
+### <span class="concord-new-title">real-ip</span> {#real-ip}
 
 ```text
 real-ip = *.example.com
@@ -89,7 +89,7 @@ real-ip = *.example.com
 собственных записей конфигурации; без маркера они находятся после
 них.
 
-### <span class="concord-new-title">Обычные DNS-серверы (dns-server)</span> {#dns-server}
+### <span class="concord-new-title">dns-server</span> {#dns-server}
 
 ```text
 dns-server = 223.5.5.5, system

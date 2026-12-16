@@ -27,8 +27,11 @@ dns-server = 223.5.5.5, system
 маркер в начале значения определяет позицию списка модуля в
 соответствующем списке конфигурации:
 
-`%INSERT%` встаёт перед соответствующим списком конфигурации,
-`%APPEND%` — после него, а без маркера список заменяет его.
+| Маркер | Позиция |
+|---|---|
+| `%INSERT%` | Перед соответствующим списком конфигурации |
+| `%APPEND%` | После соответствующего списка конфигурации |
+| Без маркера | Заменяет соответствующий список конфигурации |
 
 Для ключа в нескольких строках записи поздней строки
 `%INSERT%` встают перед ранними записями, а записи поздней
@@ -46,7 +49,7 @@ dns-server = 223.5.5.5, system
 | `system`, `syslib` | Системный DNS |
 | `udp://…`, `tcp://…`, `tls://…`, `https://…`, `http://…`, `quic://…`, `system://…`, `dhcp://…`, `rcode://…` | URL с этой схемой |
 
-## <span class="concord-new-field">Хосты, принудительно проходящие через HTTP-движок (force-http-engine-hosts)</span> {#force-http-engine-hosts}
+## <span class="concord-new-title">force-http-engine-hosts</span> {#force-http-engine-hosts}
 
 ```text
 [General]
@@ -63,7 +66,7 @@ force-http-engine-hosts = *.example.com, -ads.example.com
 `%APPEND%` не меняют позицию; записи накапливаются по порядку
 строк, и записи из нескольких строк сохраняются все.
 
-## <span class="concord-new-field">Обычные DNS-серверы (dns-server)</span> {#dns-server}
+## <span class="concord-new-title">dns-server</span> {#dns-server}
 
 ```text
 [General]
@@ -84,7 +87,7 @@ dns-server = 223.5.5.5, system
 относительно `dns.default-nameserver` конфигурации; записи в
 форме URL в этот список не входят.
 
-## <span class="concord-new-field">Зашифрованные DNS-серверы (encrypted-dns-server)</span> {#encrypted-dns-server}
+## <span class="concord-new-title">encrypted-dns-server</span> {#encrypted-dns-server}
 
 ```text
 [General]
@@ -101,7 +104,7 @@ encrypted-dns-server = https://dns.example.com/dns-query
 `dns-server` в виде открытых IP и `system` попадают в
 `dns.default-nameserver`.
 
-## <span class="concord-new-field">Список обхода прокси (skip-proxy)</span> {#skip-proxy}
+## <span class="concord-new-title">skip-proxy</span> {#skip-proxy}
 
 ```text
 [General]
@@ -116,7 +119,7 @@ skip-proxy = %INSERT% localhost, *.local
 какие домены обходят прокси, `always-real-ip` — какие домены
 возвращают настоящие IP.
 
-## <span class="concord-new-field">Маршруты вне TUN (tun-excluded-routes)</span> {#tun-excluded-routes}
+## <span class="concord-new-title">tun-excluded-routes</span> {#tun-excluded-routes}
 
 ```text
 [General]
@@ -132,7 +135,7 @@ IP считается хостовым маршрутом этого адрес�
 `tun-included-routes` записи двух ключей входят в свои списки
 конфигурации.
 
-## <span class="concord-new-field">Маршруты в TUN (tun-included-routes)</span> {#tun-included-routes}
+## <span class="concord-new-title">tun-included-routes</span> {#tun-included-routes}
 
 ```text
 [General]
@@ -146,7 +149,7 @@ IP считается хостовым маршрутом этого адрес�
 накапливаются по порядку строк. Пропуск ключа оставляет
 `tun.route-address` неизменным.
 
-## <span class="concord-new-field">Домены с реальными IP (always-real-ip)</span> {#always-real-ip}
+## <span class="concord-new-title">always-real-ip</span> {#always-real-ip}
 
 ```text
 [General]

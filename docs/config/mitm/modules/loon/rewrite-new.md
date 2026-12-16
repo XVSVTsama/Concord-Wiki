@@ -34,14 +34,13 @@ response if ${response.status} == 200 && ${response.header['Content-Type']} ~= /
 第二行的条件为状态码 200 与响应头 `Content-Type` 命中 JSON 正则，
 动作为删除 `data.ads`。
 
-`~=` 的正则也可由字符串参数给出：`${url} ~= ${pattern}`。
-正则标志为 `i`、`m`、`s`，写在正则之后。
+- `~=` 的正则也可由字符串参数给出：`${url} ~= ${pattern}`。
+  正则标志为 `i`、`m`、`s`，写在正则之后。
+- `request` 行的条件对象不含响应状态与响应头。
+- `\|\|` 与括号组内，URL 测试与头部测试分开，请求头测试与响应头
+  测试分开；顶层 `&&` 可连接不同对象。
 
-`request` 行的条件对象不含响应状态与响应头。`\|\|` 与括号组内，
-URL 测试与头部测试分开，请求头测试与响应头测试分开；顶层 `&&`
-可连接不同对象。
-
-### <span class="concord-new-title">请求 URL（${url}）</span> {#url}
+### <span class="concord-new-title">${url}</span> {#url}
 
 ```text
 request if ${url} ~= /^https:\/\/api\.example\.com\// then reject(403)
@@ -52,7 +51,7 @@ request if ${url} ~= /^https:\/\/api\.example\.com\// then reject(403)
 `url.replace` 与 `redirect` 写在单个 URL 正则测试之后，
 该测试的捕获供目标串引用。
 
-### <span class="concord-new-title">请求方法（${request.method}）</span> {#request-method}
+### <span class="concord-new-title">${request.method}</span> {#request-method}
 
 ```text
 request if ${request.method} == "POST" && ${url} ~= /api/ then request.header.set("X-Env", "prod")
@@ -62,7 +61,7 @@ request if ${request.method} == "POST" && ${url} ~= /api/ then request.header.se
 如 `"POST"`；`~=` 的值是正则，对方法文本判定。
 请求与响应行都可测请求方法。
 
-### <span class="concord-new-title">响应状态码（${response.status}）</span> {#response-status}
+### <span class="concord-new-title">${response.status}</span> {#response-status}
 
 ```text
 response if ${response.status} == 200 && ${url} ~= /api/ then response.json.delete("data.ads")
@@ -72,7 +71,7 @@ response if ${response.status} == 200 && ${url} ~= /api/ then response.json.dele
 行。`==` 的值是数字，如 `200`；`~=` 的值是正则，
 对状态码的数字文本判定。
 
-### <span class="concord-new-title">请求头（${request.header['<名>']}）</span> {#request-header}
+### <span class="concord-new-title">${request.header['<名>']}</span> {#request-header}
 
 ```text
 request if ${request.header['X-Env']} == null && ${url} ~= /api/ then request.header.set("X-Env", "prod")
@@ -83,7 +82,7 @@ request if ${request.header['X-Env']} == null && ${url} ~= /api/ then request.he
 该头不存在。`~=` 的值是正则，对头部值判定，
 正则中的 `^`、`$` 是头部值的首尾。
 
-### <span class="concord-new-title">响应头（${response.header['<名>']}）</span> {#response-header}
+### <span class="concord-new-title">${response.header['<名>']}</span> {#response-header}
 
 ```text
 response if ${response.header['Content-Type']} ~= /^application\/json/ && ${url} ~= /api/ then response.json.delete("data.ads")
@@ -93,7 +92,7 @@ response if ${response.header['Content-Type']} ~= /^application\/json/ && ${url}
 只用于 `response` 行。`==`、`== null` 与 `~=` 的含义
 同请求头。
 
-### <span class="concord-new-title">参数值（${参数名}）</span> {#argument-name}
+### <span class="concord-new-title">${参数名}</span> {#argument-name}
 
 ```text
 response if ${enabled} == true && ${url} ~= /api/ then response.json.delete("data.ads")
@@ -115,12 +114,11 @@ request if ${url} ~= /^https:\/\/old\.example\.com(\/.*)$/ as m then url.replace
 
 `${m.1}` 是正则第一个捕获组，即旧 URL 的路径部分。
 
-`${<名>.<组号>}` 用于 `url.replace` / `redirect` 的目标串。
-组号从 0 起：`0` 是整个命中，`1` 起是正则的捕获组；
-`(?:…)` 没有组号，命名组有组号。
-
-捕获写在单个 URL 正则测试之后。捕获名不同于参数名，
-各个捕获名互不相同。
+- `${<名>.<组号>}` 用于 `url.replace` / `redirect` 的目标串。
+- 组号从 0 起：`0` 是整个命中，`1` 起是正则的捕获组；
+  `(?:…)` 没有组号，命名组有组号。
+- 捕获写在单个 URL 正则测试之后。
+- 捕获名不同于参数名，各个捕获名互不相同。
 
 ## <span class="concord-new-field">动作</span> {#new-actions}
 
@@ -139,7 +137,7 @@ JSON 动作的值可写字符串、数字、`true`/`false`/`null`，
 键路径点分写，`[n]` 是数组项，可带 `$` 前缀，
 如 `data.ads[0]`、`$.data.ads`。
 
-### <span class="concord-new-title">改写请求 URL（url.replace）</span> {#url-replace}
+### <span class="concord-new-title">url.replace</span> {#url-replace}
 
 ```text
 request if ${url} ~= /^https:\/\/old\.example\.com(\/.*)$/ as m then url.replace("https://new.example.com${m.1}")
@@ -150,7 +148,7 @@ request if ${url} ~= /^https:\/\/old\.example\.com(\/.*)$/ as m then url.replace
 `${<捕获名>.<组号>}` 是捕获组。写在单个 URL 正则
 测试之后，条件对象不含响应。
 
-### <span class="concord-new-title">重定向（redirect）</span> {#redirect}
+### <span class="concord-new-title">redirect</span> {#redirect}
 
 ```text
 request if ${url} ~= /^https:\/\/old\.example\.com(\/.*)$/ as m then redirect(302, "https://new.example.com${m.1}")
@@ -160,7 +158,7 @@ request if ${url} ~= /^https:\/\/old\.example\.com(\/.*)$/ as m then redirect(30
 目标串，捕获与参数的引用同 `url.replace`。写在单个
 URL 正则测试之后，条件对象不含响应。
 
-### <span class="concord-new-title">以状态码应答拒绝（reject）</span> {#reject}
+### <span class="concord-new-title">reject</span> {#reject}
 
 ```text
 request if ${url} ~= /ads/ then reject(403, "blocked")
@@ -170,7 +168,7 @@ request if ${url} ~= /ads/ then reject(403, "blocked")
 正文省略时为空。状态码取 200–599。条件对象不含响应，
 命中即应答，不向上游发送。
 
-### <span class="concord-new-title">以状态码应答 1×1 GIF（reject_img）</span> {#reject-img}
+### <span class="concord-new-title">reject_img</span> {#reject-img}
 
 ```text
 request if ${url} ~= /ads/ then reject_img(200)
@@ -180,7 +178,7 @@ request if ${url} ~= /ads/ then reject_img(200)
 状态码取 200–599，只取状态码一个参数。
 条件对象不含响应。
 
-### <span class="concord-new-title">以状态码应答空对象（reject_dict）</span> {#reject-dict}
+### <span class="concord-new-title">reject_dict</span> {#reject-dict}
 
 ```text
 request if ${url} ~= /ads/ then reject_dict(200)
@@ -190,7 +188,7 @@ request if ${url} ~= /ads/ then reject_dict(200)
 状态码取 200–599，只取状态码一个参数。
 条件对象不含响应。
 
-### <span class="concord-new-title">以状态码应答空数组（reject_array）</span> {#reject-array}
+### <span class="concord-new-title">reject_array</span> {#reject-array}
 
 ```text
 request if ${url} ~= /ads/ then reject_array(200)
@@ -200,7 +198,7 @@ request if ${url} ~= /ads/ then reject_array(200)
 状态码取 200–599，只取状态码一个参数。
 条件对象不含响应。
 
-### <span class="concord-new-title">以状态码应答空视频（reject_video）</span> {#reject-video}
+### <span class="concord-new-title">reject_video</span> {#reject-video}
 
 ```text
 request if ${url} ~= /ads/ then reject_video(200)
@@ -210,7 +208,7 @@ request if ${url} ~= /ads/ then reject_video(200)
 `video/mp4` 正文，状态码取 200–599，只取状态码
 一个参数。条件对象不含响应。
 
-### <span class="concord-new-title">添加请求/响应头（request.header.add / response.header.add）</span> {#header-add}
+### <span class="concord-new-title">request.header.add / response.header.add</span> {#header-add}
 
 ```text
 request if ${url} ~= /api/ then request.header.add("X-Env", "prod")
@@ -221,7 +219,7 @@ request if ${url} ~= /api/ then request.header.add("X-Env", "prod")
 同名头部已存在时，新值与原值并存。参数可写等长数组
 一次添加多组。
 
-### <span class="concord-new-title">设置请求/响应头（request.header.set / response.header.set）</span> {#header-set}
+### <span class="concord-new-title">request.header.set / response.header.set</span> {#header-set}
 
 ```text
 response if ${url} ~= /api/ then response.header.set("X-Env", "prod")
@@ -232,7 +230,7 @@ response if ${url} ~= /api/ then response.header.set("X-Env", "prod")
 同理。结果是该名头部只有一个给出的值。参数可写等长
 数组一次设置多组。
 
-### <span class="concord-new-title">删除请求/响应头（request.header.del / response.header.del）</span> {#header-del}
+### <span class="concord-new-title">request.header.del / response.header.del</span> {#header-del}
 
 ```text
 response if ${url} ~= /api/ then response.header.del("Server")
@@ -242,7 +240,7 @@ response if ${url} ~= /api/ then response.header.del("Server")
 `response.header.del("<名>")` 删除该名响应头。
 参数可写数组一次删除多个名。
 
-### <span class="concord-new-title">正则替换请求/响应头值（request.header.replace / response.header.replace）</span> {#header-replace}
+### <span class="concord-new-title">request.header.replace / response.header.replace</span> {#header-replace}
 
 ```text
 response if ${url} ~= /api/ then response.header.replace("Server", /nginx/, "concord")
@@ -253,7 +251,7 @@ response if ${url} ~= /api/ then response.header.replace("Server", /nginx/, "con
 对响应头同理。替换串中的 `$1` 等是该正则的捕获组。
 参数可写等长数组一次写多组。
 
-### <span class="concord-new-title">正则替换请求/响应正文（request.body.replace / response.body.replace）</span> {#body-replace}
+### <span class="concord-new-title">request.body.replace / response.body.replace</span> {#body-replace}
 
 ```text
 response if ${url} ~= /api/ then response.body.replace(/"ad":true/, "\"ad\":false")
@@ -264,7 +262,7 @@ response if ${url} ~= /api/ then response.body.replace(/"ad":true/, "\"ad\":fals
 同理。替换串中的 `$1` 等是该正则的捕获组。参数可写
 等长数组，多对依次作用于同一正文。
 
-### <span class="concord-new-title">写入请求/响应 JSON 键路径（request.json.add / response.json.add）</span> {#json-add}
+### <span class="concord-new-title">request.json.add / response.json.add</span> {#json-add}
 
 ```text
 response if ${url} ~= /api/ then response.json.add("data.vip", true)
@@ -275,7 +273,7 @@ JSON 的键路径，`response.json.add` 对响应 JSON 同理。
 路径不存在也写入，已有值被新值覆盖。参数可写等长数组
 一次写多组，依次作用于同一正文。
 
-### <span class="concord-new-title">替换请求/响应 JSON 已有键路径（request.json.replace / response.json.replace）</span> {#json-replace}
+### <span class="concord-new-title">request.json.replace / response.json.replace</span> {#json-replace}
 
 ```text
 response if ${url} ~= /api/ then response.json.replace("data.vip", true)
@@ -286,7 +284,7 @@ response if ${url} ~= /api/ then response.json.replace("data.vip", true)
 JSON 同理。路径不存在或当前值为 `null` 时不写入。
 参数可写等长数组一次写多组。
 
-### <span class="concord-new-title">删除请求/响应 JSON 键路径（request.json.delete / response.json.delete）</span> {#json-delete}
+### <span class="concord-new-title">request.json.delete / response.json.delete</span> {#json-delete}
 
 ```text
 response if ${url} ~= /api/ then response.json.delete("data.ads")
@@ -296,7 +294,7 @@ response if ${url} ~= /api/ then response.json.delete("data.ads")
 该路径，`response.json.delete` 对响应 JSON 同理。
 参数可写数组一次删除多个路径。
 
-### <span class="concord-new-title">用 jq 变换请求/响应 JSON（request.json.jq / response.json.jq）</span> {#json-jq}
+### <span class="concord-new-title">request.json.jq / response.json.jq</span> {#json-jq}
 
 ```text
 response if ${url} ~= /api/ then response.json.jq("del(.data.ads)")
@@ -306,7 +304,7 @@ response if ${url} ~= /api/ then response.json.jq("del(.data.ads)")
 请求 JSON 正文，`response.json.jq` 对响应 JSON 同理。
 表达式是字符串，`${参数名}` 在其中是参数值的文本。
 
-### <span class="concord-new-title">用 jq 文件变换请求/响应 JSON（request.json.jq_file / response.json.jq_file）</span> {#json-jq-file}
+### <span class="concord-new-title">request.json.jq_file / response.json.jq_file</span> {#json-jq-file}
 
 ```text
 response if ${url} ~= /api/ then response.json.jq_file("clean.jq")
@@ -316,7 +314,7 @@ response if ${url} ~= /api/ then response.json.jq_file("clean.jq")
 的内容，作用于请求 JSON 正文；`response.json.jq_file`
 对响应 JSON 同理。文件路径是字符串。
 
-### <span class="concord-new-title">模拟请求/响应正文（request.body.mock / response.body.mock）</span> {#body-mock}
+### <span class="concord-new-title">request.body.mock / response.body.mock</span> {#body-mock}
 
 ```text
 response if ${url} ~= /api\/config/ then response.body.mock("json", "{\"ads\":false}", 200)
@@ -332,7 +330,7 @@ response if ${url} ~= /api\/config/ then response.body.mock("json", "{\"ads\":fa
 `response.header.…` 同行；一行一个响应 mock，
 条件对象不含响应。
 
-### <span class="concord-new-title">用文件模拟请求/响应正文（request.body.mock_file / response.body.mock_file）</span> {#body-mock-file}
+### <span class="concord-new-title">request.body.mock_file / response.body.mock_file</span> {#body-mock-file}
 
 ```text
 response if ${url} ~= /api\/config/ then response.body.mock_file("json", "config.json")
@@ -346,24 +344,14 @@ response if ${url} ~= /api\/config/ then response.body.mock_file("json", "config
 
 ## <span class="concord-new-field">字符串</span> {#strings}
 
-### <span class="concord-new-title">双引号串</span>
+| 写法 | 说明 |
+|---|---|
+| `"<文本>"` | `${参数名}` 对应参数值；`\n`、`\r`、`\t` 是转义写法，其他 `\x` 表示 `x`；`\${` 表示字面 `${` |
+| `` `<文本>` `` | 内容按字面值使用，`${}` 不是参数引用；两个反引号表示一个反引号 |
 
-```text
-response if ${url} ~= /api/ then response.header.set("X-Host", "${host}")
-```
-
-双引号串中，`${参数名}` 所在位置是参数值的文本，数字与布尔参数
-也是其文本写法；`\n`、`\r`、`\t` 是转义写法，其他 `\x` 表示
-`x`；`\${` 是字面 `${`，不作参数引用。
-
-### <span class="concord-new-title">反引号串</span>
-
-```text
-response if ${url} ~= /api/ then response.header.set(`X-Host`, `${host}`)
-```
-
-反引号串的内容按字面值使用，`${}` 不是参数引用，两个反引号
-表示一个反引号。
-
-脚本路径与 `tag`、`img_url` 的值是固定字符串，双引号串中不含
-参数引用时与反引号串相同。
+双引号串中，`${参数名}` 所在位置是参数值的文本，
+数字与布尔参数也是其文本写法；`\${` 是字面 `${`，
+不作参数引用。反引号串的内容按字面值使用，
+`${}` 不是参数引用，两个反引号表示一个反引号。
+脚本路径与 `tag`、`img_url` 的值是固定字符串，
+双引号串中不含参数引用时与反引号串相同。

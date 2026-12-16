@@ -35,13 +35,14 @@ are covered in [Filling ${args.<name>}](#args-fill).
 | `options` | List | Empty | The `select` choices |
 | `value-type` | `integer` | — | With `integer`, the argument value is a number |
 
-## <span class="concord-new-field">Control form (type)</span> {#type}
-
-Values: `input`, `select`, `switch`. Omitted: `input`.
+## <span class="concord-new-field">type</span> {#type}
 
 ```yaml
     type: select
 ```
+
+- Values: `input`, `select`, `switch`.
+- Omitted: `input`.
 
 `type` sits inside each argument declaration and sets the
 control form and the value's type: `input` is text entry,
@@ -50,47 +51,48 @@ has a boolean value. A `switch` and a number argument keep
 their boolean/number type at a whole-string reference (see
 [Filling](#args-fill)); other arguments have string values.
 
-## <span class="concord-new-field">Title (title)</span> {#title}
-
-Type: string. Omitted: empty.
+## <span class="concord-new-field">title</span> {#title}
 
 ```yaml
     title: Region
 ```
+
+- Type: string.
+- Omitted: empty.
 
 `title` is the argument's title, independent of the argument
 name (the key under `arguments`): references write the
 argument name, and `title` only accompanies the declaration;
 it takes no part in matching `${args.<name>}`.
 
-## <span class="concord-new-field">Description (description)</span> {#description}
-
-Type: string. Omitted: empty.
+## <span class="concord-new-field">description</span> {#description}
 
 ```yaml
     description: Region code
 ```
 
+- Type: string.
+- Omitted: empty.
+
 `description` is the argument's descriptive text, in the same
 declaration as `title`. It changes neither the argument value
 nor reference matching.
 
-## <span class="concord-new-field">Default value (default)</span> {#default}
-
-Type: any scalar (string, number, boolean). Omitted: empty; `false` when `type: switch`.
+## <span class="concord-new-field">default</span> {#default}
 
 ```yaml
     default: HK
 ```
+
+- Type: any scalar (string, number, boolean).
+- Omitted: empty; `false` when `type: switch`.
 
 `default` is the argument's value when none is chosen; a
 chosen value takes precedence. A `switch` default is written
 `true` / `false`; a number argument's default is a number,
 as `3` for `retries` above.
 
-## <span class="concord-new-field">Options (options)</span> {#options}
-
-Type: list. Omitted: empty.
+## <span class="concord-new-field">options</span> {#options}
 
 ```yaml
     options:
@@ -99,19 +101,24 @@ Type: list. Omitted: empty.
       - JP
 ```
 
+- Type: list.
+- Omitted: empty.
+
 `options` gives the choices for `type: select`, in order.
 Each entry is written as `{value, label}` or as a bare value;
 in `{value, label}`, `value` is the option value and `label`
 its label text. When all options are integers, the argument
 value is a number, of number type at a whole-string reference.
 
-## <span class="concord-new-field">Value type (value-type)</span> {#value-type}
-
-Values: `integer`. Omitted: the value is a string (except a `select` whose `options` are all integers).
+## <span class="concord-new-field">value-type</span> {#value-type}
 
 ```yaml
     value-type: integer
 ```
+
+- Values: `integer`.
+- Omitted: the value is a string (except a `select` whose
+  `options` are all integers).
 
 `value-type: integer` makes the argument's value a number:
 a whole-string reference ends as a number, and a reference
@@ -140,15 +147,13 @@ strings, including nested mappings and lists; mapping keys
 are not filled. One string may contain several references,
 each replaced in place.
 
-The whole string is one reference, as in `timeout: "${args.retries}"`: The final value keeps the argument's type: a `switch` is a boolean, a number argument a number, the rest a string.
-
-A reference inside a string, as in `https://${args.region}.example.com/`: That place is the value as text.
-
-`${args.<name>|json}`: that place is the value's JSON form: a quoted string, or the boolean/number as JSON.
-
-`$${args.<name>}`: The final content is the literal text `${args.<name>}`.
-
-An undeclared reference: The final content remains the reference text.
+| Form | Notes |
+|---|---|
+| The whole string is one reference, as in `timeout: "${args.retries}"` | The final value keeps the argument's type: a `switch` is a boolean, a number argument a number, the rest a string |
+| A reference inside a string, as in `https://${args.region}.example.com/` | That place is the value as text |
+| `${args.<name>\|json}` | That place is the value's JSON form: a quoted string, or the boolean/number as JSON |
+| `$${args.<name>}` | The final content is the literal text `${args.<name>}` |
+| An undeclared reference | The final content remains the reference text |
 
 ## YAML anchors and merge keys {#yaml-anchors}
 

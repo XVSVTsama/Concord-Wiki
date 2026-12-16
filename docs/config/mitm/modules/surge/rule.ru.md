@@ -56,7 +56,7 @@ DEST-PORT,>=8000,Proxy
 политика идёт после URL, как в
 `https://cdn.test/rules.list,REJECT`.
 
-## <span class="concord-new-field">Точное совпадение домена (DOMAIN)</span> {#domain}
+## <span class="concord-new-title">DOMAIN</span> {#domain}
 
 ```text
 [Rule]
@@ -65,7 +65,7 @@ DOMAIN,api.example.com,Proxy
 
 Полезная нагрузка — полное доменное имя; совпадение — сам этот домен. Строка встаёт перед собственными правилами конфигурации, по порядку модулей и затем строк. Без политики действует `DIRECT`, а опции могут идти сразу после нагрузки.
 
-## <span class="concord-new-field">Совпадение по суффиксу домена (DOMAIN-SUFFIX)</span> {#domain-suffix}
+## <span class="concord-new-title">DOMAIN-SUFFIX</span> {#domain-suffix}
 
 ```text
 [Rule]
@@ -74,7 +74,7 @@ DOMAIN-SUFFIX,example.com,Proxy
 
 Полезная нагрузка — суффикс домена; совпадают сам домен и его поддомены. Строка встаёт перед собственными правилами конфигурации, по порядку модулей и затем строк. Без политики действует `DIRECT`, а опции могут идти сразу после нагрузки.
 
-## <span class="concord-new-field">Совпадение по ключевому слову домена (DOMAIN-KEYWORD)</span> {#domain-keyword}
+## <span class="concord-new-title">DOMAIN-KEYWORD</span> {#domain-keyword}
 
 ```text
 [Rule]
@@ -83,7 +83,7 @@ DOMAIN-KEYWORD,example,Proxy
 
 Полезная нагрузка — ключевое слово; совпадение, когда домен содержит эту подстроку. Строка встаёт перед собственными правилами конфигурации, по порядку модулей и затем строк. Без политики действует `DIRECT`, а опции могут идти сразу после нагрузки.
 
-## <span class="concord-new-field">Совпадение домена по маске (DOMAIN-WILDCARD)</span> {#domain-wildcard}
+## <span class="concord-new-title">DOMAIN-WILDCARD</span> {#domain-wildcard}
 
 ```text
 [Rule]
@@ -92,7 +92,7 @@ DOMAIN-WILDCARD,*.example.com,Proxy
 
 Полезная нагрузка — шаблон с подстановочным знаком `*`; домены совпадают по этому шаблону. Строка встаёт перед собственными правилами конфигурации, по порядку модулей и затем строк. Без политики действует `DIRECT`, а опции могут идти сразу после нагрузки.
 
-## <span class="concord-new-field">Совпадение домена по регулярному выражению (DOMAIN-REGEX)</span> {#domain-regex}
+## <span class="concord-new-title">DOMAIN-REGEX</span> {#domain-regex}
 
 ```text
 [Rule]
@@ -101,7 +101,7 @@ DOMAIN-REGEX,^api\d+\.example\.com$,Proxy
 
 Полезная нагрузка — регулярное выражение, сопоставляемое с доменом. Строка встаёт перед собственными правилами конфигурации, по порядку модулей и затем строк. Без политики действует `DIRECT`, а опции могут идти сразу после нагрузки.
 
-## <span class="concord-new-field">Совпадение по диапазону адреса назначения (IP-CIDR)</span> {#ip-cidr}
+## <span class="concord-new-title">IP-CIDR</span> {#ip-cidr}
 
 ```text
 [Rule]
@@ -110,7 +110,7 @@ IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
 
 Полезная нагрузка — адрес назначения или CIDR; длину префикса можно опустить, отдельный адрес считается хостовым маршрутом. К этому типу применим `no-resolve`. Строка встаёт перед собственными правилами конфигурации, по порядку модулей и затем строк. Без политики действует `DIRECT`, а опции могут идти сразу после нагрузки.
 
-## <span class="concord-new-field">Совпадение по диапазону IPv6 назначения (IP-CIDR6)</span> {#ip-cidr6}
+## <span class="concord-new-title">IP-CIDR6</span> {#ip-cidr6}
 
 ```text
 [Rule]
@@ -119,7 +119,7 @@ IP-CIDR6,fd7a::/16,DIRECT,no-resolve
 
 Полезная нагрузка — IPv6-адрес назначения или CIDR; длину префикса можно опустить, отдельный адрес считается хостовым маршрутом. К этому типу применим `no-resolve`. Строка встаёт перед собственными правилами конфигурации, по порядку модулей и затем строк. Без политики действует `DIRECT`, а опции могут идти сразу после нагрузки.
 
-## <span class="concord-new-field">Совпадение по исходному IP (SRC-IP)</span> {#src-ip}
+## <span class="concord-new-title">SRC-IP</span> {#src-ip}
 
 ```text
 [Rule]
@@ -128,7 +128,7 @@ SRC-IP,192.168.1.10,DIRECT
 
 Полезная нагрузка — адрес источника или CIDR; длину префикса можно опустить, отдельный адрес считается хостовым маршрутом. Тип итогового правила — `SRC-IP-CIDR`. Строка встаёт перед собственными правилами конфигурации, по порядку модулей и затем строк. Без политики действует `DIRECT`, а опции могут идти сразу после нагрузки.
 
-## <span class="concord-new-field">Совпадение по диапазону исходных IP (SRC-IP-CIDR)</span> {#src-ip-cidr}
+## <span class="concord-new-title">SRC-IP-CIDR</span> {#src-ip-cidr}
 
 ```text
 [Rule]
@@ -137,7 +137,7 @@ SRC-IP-CIDR,192.168.1.0/24,DIRECT
 
 Полезная нагрузка — адрес источника или CIDR; длину префикса можно опустить, отдельный адрес считается хостовым маршрутом. Тип итогового правила — `SRC-IP-CIDR`, как и у `SRC-IP`. Строка встаёт перед собственными правилами конфигурации, по порядку модулей и затем строк. Без политики действует `DIRECT`, а опции могут идти сразу после нагрузки.
 
-## <span class="concord-new-field">Совпадение по порту назначения (DEST-PORT)</span> {#dest-port}
+## <span class="concord-new-title">DEST-PORT</span> {#dest-port}
 
 ```text
 [Rule]
@@ -146,7 +146,7 @@ DEST-PORT,>=8000,Proxy
 
 Полезная нагрузка — порт назначения: одно значение, диапазон, несколько значений или сравнение; см. начало страницы. Тип итогового правила — `DST-PORT`. Строка встаёт перед собственными правилами конфигурации, по порядку модулей и затем строк. Без политики действует `DIRECT`, а опции могут идти сразу после нагрузки.
 
-## <span class="concord-new-field">Совпадение по порту назначения (DST-PORT)</span> {#dst-port}
+## <span class="concord-new-title">DST-PORT</span> {#dst-port}
 
 ```text
 [Rule]
@@ -155,7 +155,7 @@ DST-PORT,443,Proxy
 
 Полезная нагрузка — порт назначения: одно значение, диапазон, несколько значений или сравнение; см. начало страницы. Тип итогового правила — `DST-PORT`, как и у `DEST-PORT`. Строка встаёт перед собственными правилами конфигурации, по порядку модулей и затем строк. Без политики действует `DIRECT`, а опции могут идти сразу после нагрузки.
 
-## <span class="concord-new-field">Совпадение по исходному порту (SRC-PORT)</span> {#src-port}
+## <span class="concord-new-title">SRC-PORT</span> {#src-port}
 
 ```text
 [Rule]
@@ -164,7 +164,7 @@ SRC-PORT,1024-65535,DIRECT
 
 Полезная нагрузка — порт источника: одно значение, диапазон, несколько значений или сравнение; см. начало страницы. Строка встаёт перед собственными правилами конфигурации, по порядку модулей и затем строк. Без политики действует `DIRECT`, а опции могут идти сразу после нагрузки.
 
-## <span class="concord-new-field">Совпадение по входящему порту (IN-PORT)</span> {#in-port}
+## <span class="concord-new-title">IN-PORT</span> {#in-port}
 
 ```text
 [Rule]
@@ -173,7 +173,7 @@ IN-PORT,7890,DIRECT
 
 Полезная нагрузка — входящий порт: одно значение, диапазон, несколько значений или сравнение; см. начало страницы. Строка встаёт перед собственными правилами конфигурации, по порядку модулей и затем строк. Без политики действует `DIRECT`, а опции могут идти сразу после нагрузки.
 
-## <span class="concord-new-field">Совпадение по имени процесса (PROCESS-NAME)</span> {#process-name}
+## <span class="concord-new-title">PROCESS-NAME</span> {#process-name}
 
 ```text
 [Rule]
@@ -182,7 +182,7 @@ PROCESS-NAME,example-app,DIRECT
 
 Полезная нагрузка — имя процесса; совпадение по имени процесса. Строка встаёт перед собственными правилами конфигурации, по порядку модулей и затем строк. Без политики действует `DIRECT`, а опции могут идти сразу после нагрузки.
 
-## <span class="concord-new-field">Совпадение по пути процесса (PROCESS-PATH)</span> {#process-path}
+## <span class="concord-new-title">PROCESS-PATH</span> {#process-path}
 
 ```text
 [Rule]
@@ -191,7 +191,7 @@ PROCESS-PATH,/usr/bin/example-app,DIRECT
 
 Полезная нагрузка — путь процесса; совпадение по пути процесса. Строка встаёт перед собственными правилами конфигурации, по порядку модулей и затем строк. Без политики действует `DIRECT`, а опции могут идти сразу после нагрузки.
 
-## <span class="concord-new-field">Совпадение по стране GeoIP (GEOIP)</span> {#geoip}
+## <span class="concord-new-title">GEOIP</span> {#geoip}
 
 ```text
 [Rule]
@@ -200,7 +200,7 @@ GEOIP,CN,DIRECT,no-resolve
 
 Полезная нагрузка — код страны; совпадение по результату GeoIP для адреса назначения. К этому типу применим `no-resolve`. Строка встаёт перед собственными правилами конфигурации, по порядку модулей и затем строк. Без политики действует `DIRECT`, а опции могут идти сразу после нагрузки.
 
-## <span class="concord-new-field">Совпадение по ASN IP назначения (IP-ASN)</span> {#ip-asn}
+## <span class="concord-new-title">IP-ASN</span> {#ip-asn}
 
 ```text
 [Rule]
@@ -209,7 +209,7 @@ IP-ASN,13335,DIRECT,no-resolve
 
 Полезная нагрузка — номер ASN; совпадение по ASN, к которому относится адрес назначения. К этому типу применим `no-resolve`. Строка встаёт перед собственными правилами конфигурации, по порядку модулей и затем строк. Без политики действует `DIRECT`, а опции могут идти сразу после нагрузки.
 
-## <span class="concord-new-field">Совпадение по набору доменов GeoSite (GEOSITE)</span> {#geosite}
+## <span class="concord-new-title">GEOSITE</span> {#geosite}
 
 ```text
 [Rule]
@@ -218,7 +218,7 @@ GEOSITE,cn,DIRECT
 
 Полезная нагрузка — имя geosite; домены совпадают по этому набору geosite. Строка встаёт перед собственными правилами конфигурации, по порядку модулей и затем строк. Без политики действует `DIRECT`, а опции могут идти сразу после нагрузки.
 
-## <span class="concord-new-field">Совпадение по типу сети (NETWORK)</span> {#network}
+## <span class="concord-new-title">NETWORK</span> {#network}
 
 ```text
 [Rule]
@@ -227,7 +227,7 @@ NETWORK,UDP,DIRECT
 
 Полезная нагрузка — `TCP` или `UDP`; совпадение по типу сети соединения. Строка встаёт перед собственными правилами конфигурации, по порядку модулей и затем строк. Без политики действует `DIRECT`, а опции могут идти сразу после нагрузки.
 
-## <span class="concord-new-field">Совпадение по типу протокола (PROTOCOL)</span> {#protocol}
+## <span class="concord-new-title">PROTOCOL</span> {#protocol}
 
 ```text
 [Rule]
@@ -236,7 +236,7 @@ PROTOCOL,UDP,DIRECT
 
 Полезная нагрузка — `TCP` или `UDP`; совпадение по типу сети соединения. Тип итогового правила — `NETWORK`. Внутри логического правила `PROTOCOL,QUIC` совпадает с тем же трафиком, что и `PROTOCOL,UDP`. Строка встаёт перед собственными правилами конфигурации, по порядку модулей и затем строк. Без политики действует `DIRECT`, а опции могут идти сразу после нагрузки.
 
-## <span class="concord-new-field">Совпадение URL по регулярному выражению (URL-REGEX)</span> {#url-regex}
+## <span class="concord-new-title">URL-REGEX</span> {#url-regex}
 
 ```text
 [Rule]
@@ -245,7 +245,7 @@ URL-REGEX,^https://ads\.example\.com/,REJECT
 
 Полезная нагрузка — регулярное выражение URL, сопоставляемое с URL запроса; нагрузка может содержать запятые. Строка встаёт перед собственными правилами конфигурации, по порядку модулей и затем строк. Без политики действует `DIRECT`, а опции могут идти сразу после нагрузки.
 
-## <span class="concord-new-field">Совпадение по User-Agent (USER-AGENT)</span> {#user-agent}
+## <span class="concord-new-title">USER-AGENT</span> {#user-agent}
 
 ```text
 [Rule]
@@ -254,7 +254,7 @@ USER-AGENT,ExampleApp*,REJECT
 
 Полезная нагрузка — шаблон User-Agent, сопоставляемый с User-Agent запроса; нагрузка может содержать запятые. Строка встаёт перед собственными правилами конфигурации, по порядку модулей и затем строк. Без политики действует `DIRECT`, а опции могут идти сразу после нагрузки.
 
-## <span class="concord-new-field">Правило по решению скрипта (SCRIPT)</span> {#script}
+## <span class="concord-new-title">SCRIPT</span> {#script}
 
 ```text
 [Rule]
@@ -263,7 +263,7 @@ SCRIPT,pick,Proxy,requires-resolve
 
 Полезная нагрузка — имя скрипта `rule`, который отвечает, совпадает ли правило; см. [Скрипты](script.md#rule). К этому типу применим `requires-resolve`. Строка встаёт перед собственными правилами конфигурации, по порядку модулей и затем строк. Без политики действует `DIRECT`, а опции могут идти сразу после нагрузки.
 
-## <span class="concord-new-field">Ссылка на набор правил (RULE-SET)</span> {#rule-set}
+## <span class="concord-new-title">RULE-SET</span> {#rule-set}
 
 ```text
 [Rule]
@@ -272,7 +272,7 @@ RULE-SET,https://cdn.test/rules.list,REJECT,update-interval=86400
 
 Полезная нагрузка указывает источник набора правил в формах из таблицы ниже; строка совпадает, когда совпадает правило из набора. К этому типу применимы `no-resolve` и, для URL-источников, `update-interval=<секунды>`. Итоговая форма — провайдер правил конфигурации и одно правило `RULE-SET`. Строка встаёт перед собственными правилами конфигурации, по порядку модулей и затем строк. Без политики действует `DIRECT`, а опции могут идти сразу после нагрузки.
 
-## <span class="concord-new-field">Ссылка на набор доменов (DOMAIN-SET)</span> {#domain-set}
+## <span class="concord-new-title">DOMAIN-SET</span> {#domain-set}
 
 ```text
 [Rule]
@@ -281,7 +281,7 @@ DOMAIN-SET,https://cdn.test/domains.list,REJECT
 
 Полезная нагрузка указывает источник набора доменов в тех же формах, что и `RULE-SET`; в файле один домен на строку. К этому типу применимы `no-resolve` и, для URL-источников, `update-interval=<секунды>`. Итоговая форма — провайдер правил конфигурации с поведением domain и одно правило `RULE-SET`. Строка встаёт перед собственными правилами конфигурации, по порядку модулей и затем строк. Без политики действует `DIRECT`, а опции могут идти сразу после нагрузки.
 
-## <span class="concord-new-field">Совпадение всех подправил (AND)</span> {#and}
+## <span class="concord-new-title">AND</span> {#and}
 
 ```text
 [Rule]
@@ -290,7 +290,7 @@ AND,((DOMAIN-SUFFIX,example.com),(DEST-PORT,443)),Proxy
 
 Полезная нагрузка — группа подправил в скобках, `((тип,нагрузка),(тип,нагрузка))`; строка совпадает, когда совпадают все подправила. Типы подправил — типы с этой страницы; у подправил нет политики. Строка встаёт перед собственными правилами конфигурации, по порядку модулей и затем строк. Без политики действует `DIRECT`, а опции могут идти сразу после нагрузки.
 
-## <span class="concord-new-field">Совпадение любого подправила (OR)</span> {#or}
+## <span class="concord-new-title">OR</span> {#or}
 
 ```text
 [Rule]
@@ -299,7 +299,7 @@ OR,((DOMAIN-SUFFIX,example.com),(DOMAIN-SUFFIX,example.net)),Proxy
 
 Полезная нагрузка — группа подправил в скобках, `((тип,нагрузка),(тип,нагрузка))`; строка совпадает, когда совпадает любое подправило. Типы подправил — типы с этой страницы; у подправил нет политики. Строка встаёт перед собственными правилами конфигурации, по порядку модулей и затем строк. Без политики действует `DIRECT`, а опции могут идти сразу после нагрузки.
 
-## <span class="concord-new-field">Несовпадение подправила (NOT)</span> {#not}
+## <span class="concord-new-title">NOT</span> {#not}
 
 ```text
 [Rule]
@@ -308,7 +308,7 @@ NOT,((DOMAIN-SUFFIX,example.com)),Proxy
 
 Полезная нагрузка — одно подправило в скобках, `((тип,нагрузка))`; строка совпадает, когда это подправило не совпадает. Типы подправил — типы с этой страницы; у подправил нет политики. Строка встаёт перед собственными правилами конфигурации, по порядку модулей и затем строк. Без политики действует `DIRECT`, а опции могут идти сразу после нагрузки.
 
-## <span class="concord-new-field">Без запуска разрешения DNS (no-resolve)</span> {#no-resolve}
+## <span class="concord-new-title">no-resolve</span> {#no-resolve}
 
 ```text
 [Rule]
@@ -322,7 +322,7 @@ GEOIP,CN,DIRECT,no-resolve
 совпадения строки не запускает разрешение DNS. Без неё
 проверка может запускать разрешение.
 
-## <span class="concord-new-field">Совпадение по SNI и заголовку Host (extended-matching)</span> {#extended-matching}
+## <span class="concord-new-title">extended-matching</span> {#extended-matching}
 
 ```text
 [Rule]
@@ -334,7 +334,7 @@ DOMAIN-SUFFIX,example.com,Proxy,extended-matching
 заголовком Host. Без неё домен сопоставляется обычным
 образом.
 
-## <span class="concord-new-field">Доступ скрипта к разрешённому адресу (requires-resolve)</span> {#requires-resolve}
+## <span class="concord-new-title">requires-resolve</span> {#requires-resolve}
 
 ```text
 [Rule]
@@ -346,7 +346,7 @@ SCRIPT,pick,Proxy,requires-resolve
 опцией скрипт может читать разрешённый адрес. Без неё скрипт
 этот разрешённый адрес не получает.
 
-## <span class="concord-new-field">Интервал обновления набора правил (update-interval)</span> {#update-interval}
+## <span class="concord-new-title">update-interval</span> {#update-interval}
 
 ```text
 [Rule]
@@ -360,7 +360,7 @@ RULE-SET,https://cdn.test/rules.list,REJECT,update-interval=86400
 означает отсутствие обновлений, а без опции интервал —
 значение хоста по умолчанию.
 
-## <span class="concord-new-field">Секция встроенного набора правил ([Ruleset <имя>])</span> {#ruleset}
+## <span class="concord-new-title">`[Ruleset <имя>]`</span> {#ruleset}
 
 ```text
 [Ruleset Mine]
@@ -379,7 +379,7 @@ RULE-SET,Mine,REJECT
 содержит строки всех модулей. Пропуск раздела означает
 отсутствие встроенного набора.
 
-## <span class="concord-new-field">Секция перезаписи IP ([IP Rewrite])</span> {#ip-rewrite}
+## <span class="concord-new-title">`[IP Rewrite]`</span> {#ip-rewrite}
 
 ```text
 [IP Rewrite]

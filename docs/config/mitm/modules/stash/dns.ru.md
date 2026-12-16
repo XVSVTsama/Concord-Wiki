@@ -38,9 +38,7 @@ dns:
 `nameserver-policy` такой семантики меток нет; его записи
 присоединяются к `nameserver-policy` профиля.
 
-## <span class="concord-new-field">DNS-серверы (nameserver)</span> {#nameserver}
-
-Тип: список серверов или одно значение. Опущен: `dns.nameserver` профиля не меняется.
+## <span class="concord-new-field">nameserver</span> {#nameserver}
 
 ```yaml
 dns:
@@ -49,13 +47,14 @@ dns:
     - https://dns.example.com/dns-query
 ```
 
+- Тип: список серверов или одно значение.
+- Опущен: `dns.nameserver` профиля не меняется.
+
 `nameserver` попадает в `dns.nameserver` профиля; его
 порядок относительно собственного списка профиля задаёт метка
 в строке ключа, как выше. Порядок внутри списка — как записан.
 
-## <span class="concord-new-field">DNS-серверы по умолчанию (default-nameserver)</span> {#default-nameserver}
-
-Тип: список серверов или одно значение. Опущен: `dns.default-nameserver` профиля не меняется.
+## <span class="concord-new-field">default-nameserver</span> {#default-nameserver}
 
 ```yaml
 dns:
@@ -63,14 +62,15 @@ dns:
     - 223.5.5.5
 ```
 
+- Тип: список серверов или одно значение.
+- Опущен: `dns.default-nameserver` профиля не меняется.
+
 `default-nameserver` попадает в `dns.default-nameserver`
 профиля — серверы по умолчанию, используемые для разрешения
 доменных имён других серверов DNS. Семантика меток и порядка
 — как у `nameserver`.
 
-## <span class="concord-new-field">Домены без fake-ip (fake-ip-filter)</span> {#fake-ip-filter}
-
-Тип: список или одно значение, каждая запись — шаблон домена. Опущен: `dns.fake-ip-filter` профиля не меняется.
+## <span class="concord-new-field">fake-ip-filter</span> {#fake-ip-filter}
 
 ```yaml
 dns:
@@ -78,15 +78,16 @@ dns:
     - "*.example.com"
 ```
 
+- Тип: список или одно значение, каждая запись — шаблон домена.
+- Опущен: `dns.fake-ip-filter` профиля не меняется.
+
 `fake-ip-filter` попадает в `dns.fake-ip-filter` профиля:
 совпадающие домены не идут через fake-ip. Семантика меток и
 порядка — как у `nameserver`; каждая запись присоединяется к
 списку как записана, в форме записей `fake-ip-filter`
 профиля.
 
-## <span class="concord-new-field">DNS-серверы по доменам (nameserver-policy)</span> {#nameserver-policy}
-
-Тип: сопоставление, домены к серверу или списку серверов. Опущен: записи серверов по доменам не присоединяются.
+## <span class="concord-new-field">nameserver-policy</span> {#nameserver-policy}
 
 ```yaml
 dns:
@@ -97,12 +98,15 @@ dns:
       - 10.0.0.54
 ```
 
+- Тип: сопоставление, домены к серверу или списку серверов.
+- Опущен: записи серверов по доменам не присоединяются.
+
 Каждая запись `nameserver-policy` называет серверы разрешения
 для этого домена и попадает в `dns.nameserver-policy`
 профиля; одно значение и список из одной записи — одно и то
 же. Форма `server:` под [`hosts`](#hosts) попадает туда же.
 
-## <span class="concord-new-field">Сопоставление разрешения доменов (hosts)</span> {#hosts}
+## <span class="concord-new-field">hosts</span> {#hosts}
 
 `hosts` — сопоставление доменов с целями разрешения, значение —
 одна цель или список целей:
@@ -116,13 +120,15 @@ hosts:
   internal.example.com: server:1.1.1.1
 ```
 
-Тип: сопоставление, домены (допустимы подстановочные знаки, такие как `*`) к цели или списку целей. Опущен: `hosts` профиля не меняется.
+- Тип: сопоставление, домены (допустимы подстановочные знаки,
+  такие как `*`) к цели или списку целей.
+- Опущен: `hosts` профиля не меняется.
 
-IP или домен-псевдоним, или их список: Домен разрешается в эти цели, в `hosts` профиля.
-
-`server:<сервер DNS>`: `nameserver-policy` этого домена; формы серверов как в `dns`.
-
-`script:<имя скрипта>`: Разрешается этим скриптом `dns`.
+| Значение | Примечания |
+|---|---|
+| IP или домен-псевдоним, или их список | Домен разрешается в эти цели, в `hosts` профиля |
+| `server:<сервер DNS>` | `nameserver-policy` этого домена; формы серверов как в `dns` |
+| `script:<имя скрипта>` | Разрешается этим скриптом `dns` |
 
 При значении-списке порядок списка — порядок целей. `server:`
 и `script:` — префиксы одного значения, не смешиваются со

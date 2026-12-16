@@ -21,7 +21,7 @@ network-changed then script("<path>"[, <argument>]) [with <options…>]
 
 Conditions are written as in [Rewrite, new syntax](rewrite-new.md#condition).
 
-### <span class="concord-new-title">Request-stage trigger (request)</span> {#request}
+### <span class="concord-new-title">request</span> {#request}
 
 ```text
 request if ${url} ~= /^https:\/\/api\.example\.com\// then script("clean.js")
@@ -33,7 +33,7 @@ subjects are the URL, request method, request headers, and
 arguments. The `with` options `requires_body` and
 `binary_body_mode` apply to scripts of this kind.
 
-### <span class="concord-new-title">Response-stage trigger (response)</span> {#response}
+### <span class="concord-new-title">response</span> {#response}
 
 ```text
 response if ${url} ~= /^https:\/\/api\.example\.com\// && ${response.status} == 200 then script("clean.js")
@@ -46,7 +46,7 @@ subjects include the response status and response headers; the
 condition contains a URL test. `requires_body` and
 `binary_body_mode` apply to scripts of this kind.
 
-### <span class="concord-new-title">Scheduled trigger (cron)</span> {#cron}
+### <span class="concord-new-title">cron</span> {#cron}
 
 ```text
 cron "0 9 * * *" then script("daily.js")
@@ -58,7 +58,7 @@ also be given by a string argument, as in
 `cron ${schedule} then script("daily.js")`. Scripts of this kind are
 task scripts, with a default `timeout` of 300 seconds.
 
-### <span class="concord-new-title">Generic script trigger (generic)</span> {#generic}
+### <span class="concord-new-title">generic</span> {#generic}
 
 ```text
 generic then script("tool.js")
@@ -68,7 +68,7 @@ generic then script("tool.js")
 and not automatically by condition or time. Scripts of this kind are
 task scripts, with a default `timeout` of 300 seconds.
 
-### <span class="concord-new-title">Network-change trigger (network-changed)</span> {#network-changed}
+### <span class="concord-new-title">network-changed</span> {#network-changed}
 
 ```text
 network-changed then script("on-network.js")
@@ -79,13 +79,14 @@ of this kind are task scripts, with a default `timeout` of 300
 seconds.
 
 The first argument of `script(…)` is the script path and the second
-is the argument passed to the script. The path is a fixed string, a
-double-quoted or backtick string whose content is used literally.
+is the argument passed to the script:
 
-The argument is a string, or `{${name}, ${name}}`, with declared
-arguments corresponding by name and types preserved; an argument
-without a value is `null`. With the argument omitted, the script has
-no argument.
+- The path is a fixed string, a double-quoted or backtick string
+  whose content is used literally.
+- The argument is a string, or `{${name}, ${name}}`, with declared
+  arguments corresponding by name and types preserved; an argument
+  without a value is `null`. With the argument omitted, the script
+  has no argument.
 
 Comma-separated options follow `with`, each written `option=value`,
 each option once per line:
@@ -100,7 +101,7 @@ each option once per line:
 | `requires_body` | `true`/`false` | `false` |
 | `binary_body_mode` | `true`/`false` | `false` |
 
-### <span class="concord-new-title">Enabled state (enable)</span> {#enable}
+### <span class="concord-new-title">enable</span> {#enable}
 
 ```text
 cron "0 9 * * *" then script("daily.js") with enable=${enabled}
@@ -112,7 +113,7 @@ script does not enter the script list. A switch argument without a
 value counts as `true`. `enable` sits among the `with` options, in
 any order relative to the rest.
 
-### <span class="concord-new-title">Debug switch (debug)</span> {#debug}
+### <span class="concord-new-title">debug</span> {#debug}
 
 ```text
 generic then script("tool.js") with debug=true
@@ -122,7 +123,7 @@ generic then script("tool.js") with debug=true
 defaults to `false`. A switch argument without a value counts as
 `false`.
 
-### <span class="concord-new-title">Script name (tag)</span> {#tag}
+### <span class="concord-new-title">tag</span> {#tag}
 
 ```text
 cron "0 9 * * *" then script("daily.js") with tag="Daily"
@@ -132,7 +133,7 @@ cron "0 9 * * *" then script("daily.js") with tag="Daily"
 double-quoted or backtick string whose content is used literally.
 Omitted, the name is the file-name part of the script path.
 
-### <span class="concord-new-title">Icon URL (img_url)</span> {#img-url}
+### <span class="concord-new-title">img_url</span> {#img-url}
 
 ```text
 generic then script("tool.js") with img_url="icon.png"
@@ -141,7 +142,7 @@ generic then script("tool.js") with img_url="icon.png"
 The `img_url` value is a fixed string, a double-quoted or backtick
 string whose content is used literally, with none when omitted.
 
-### <span class="concord-new-title">Timeout in seconds (timeout)</span> {#timeout}
+### <span class="concord-new-title">timeout</span> {#timeout}
 
 ```text
 request if ${url} ~= /api/ then script("clean.js") with timeout=10
@@ -153,7 +154,7 @@ the trigger: 20 seconds for HTTP scripts (`request`, `response`),
 300 seconds for task scripts (`cron`, `generic`,
 `network-changed`). An argument without a value leaves the default.
 
-### <span class="concord-new-title">Body required (requires_body)</span> {#requires-body}
+### <span class="concord-new-title">requires_body</span> {#requires-body}
 
 ```text
 response if ${url} ~= /api/ then script("clean.js") with requires_body=true
@@ -163,7 +164,7 @@ response if ${url} ~= /api/ then script("clean.js") with requires_body=true
 applies to HTTP scripts. `true` means the script needs the body,
 which is handed to the script together with the request or response.
 
-### <span class="concord-new-title">Binary body mode (binary_body_mode)</span> {#binary-body-mode}
+### <span class="concord-new-title">binary_body_mode</span> {#binary-body-mode}
 
 ```text
 response if ${url} ~= /api/ then script("clean.js") with requires_body=true, binary_body_mode=true

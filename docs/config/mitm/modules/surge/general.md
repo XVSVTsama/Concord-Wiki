@@ -24,8 +24,11 @@ dns-server = 223.5.5.5, system
 除 `force-http-engine-hosts` 与 `tun-included-routes` 外，
 值首的标记决定模块列表在配置对应列表中的位置：
 
-`%INSERT%` 排在配置对应列表之前，`%APPEND%` 排在配置对应列表之后，
-不带标记时替换配置对应列表。
+| 标记 | 位置 |
+|---|---|
+| `%INSERT%` | 排在配置对应列表之前 |
+| `%APPEND%` | 排在配置对应列表之后 |
+| 不带标记 | 替换配置对应列表 |
 
 同键多行时，后行的 `%INSERT%` 条目排在先行条目之前，
 后行的 `%APPEND%` 条目排在先行条目之后；
@@ -40,7 +43,7 @@ dns-server = 223.5.5.5, system
 | `system`、`syslib` | 系统 DNS |
 | `udp://…`、`tcp://…`、`tls://…`、`https://…`、`http://…`、`quic://…`、`system://…`、`dhcp://…`、`rcode://…` | 对应方案的 URL |
 
-## <span class="concord-new-field">强制过 HTTP 引擎的主机（force-http-engine-hosts）</span> {#force-http-engine-hosts}
+## <span class="concord-new-title">force-http-engine-hosts</span> {#force-http-engine-hosts}
 
 ```text
 [General]
@@ -55,7 +58,7 @@ TLS 不解密，与 `[MITM]` 的 `hostname` 是两个独立列表。
 `%INSERT%`、`%APPEND%` 不改变位置，条目按行序累积，
 同键多行的条目全部保留。
 
-## <span class="concord-new-field">明文 DNS 服务器（dns-server）</span> {#dns-server}
+## <span class="concord-new-title">dns-server</span> {#dns-server}
 
 ```text
 [General]
@@ -75,7 +78,7 @@ DNS 服务器列表，每一项的写法见页首表。
 `dns.default-nameserver` 的位置，URL 形式的条目
 不进入该列表。
 
-## <span class="concord-new-field">加密 DNS 服务器（encrypted-dns-server）</span> {#encrypted-dns-server}
+## <span class="concord-new-title">encrypted-dns-server</span> {#encrypted-dns-server}
 
 ```text
 [General]
@@ -90,7 +93,7 @@ DNS 服务器列表，每一项的写法与 [`dns-server`](#dns-server)
 `dns.nameserver` 为本键的服务器，`dns-server` 的
 明文 IP 与 `system` 条目落入 `dns.default-nameserver`。
 
-## <span class="concord-new-field">代理绕过列表（skip-proxy）</span> {#skip-proxy}
+## <span class="concord-new-title">skip-proxy</span> {#skip-proxy}
 
 ```text
 [General]
@@ -104,7 +107,7 @@ skip-proxy = %INSERT% localhost, *.local
 本键决定绕过代理的域名，`always-real-ip` 决定
 返回真实 IP 的域名。
 
-## <span class="concord-new-field">不进 TUN 的路由（tun-excluded-routes）</span> {#tun-excluded-routes}
+## <span class="concord-new-title">tun-excluded-routes</span> {#tun-excluded-routes}
 
 ```text
 [General]
@@ -119,7 +122,7 @@ CIDR 列表，每一项为 CIDR 或单个 IP，单个 IP
 与 `tun-included-routes` 同时给出时，两键条目
 分别进入各自的配置列表。
 
-## <span class="concord-new-field">进 TUN 的路由（tun-included-routes）</span> {#tun-included-routes}
+## <span class="concord-new-title">tun-included-routes</span> {#tun-included-routes}
 
 ```text
 [General]
@@ -132,7 +135,7 @@ CIDR 列表，每一项为 CIDR 或单个 IP，单个 IP
 `%APPEND%` 不改变位置，同键多行的条目按行序累积。
 省略时 `tun.route-address` 保持不变。
 
-## <span class="concord-new-field">返回真实 IP 的域名（always-real-ip）</span> {#always-real-ip}
+## <span class="concord-new-title">always-real-ip</span> {#always-real-ip}
 
 ```text
 [General]
