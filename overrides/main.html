@@ -125,6 +125,48 @@
     .dl-table{width:100%;border-collapse:collapse;margin-top:.7rem;font-size:.85rem}
     .dl-table th,.dl-table td{padding:.45rem .5rem;border-bottom:1px solid var(--md-default-fg-color--lightest);text-align:left;vertical-align:top}
     .dl-muted{color:var(--md-default-fg-color--light);font-size:.8rem}
+    /* 项目数据：首页宽屏双卡，窄屏自动降级为数据条；抽屉底部项目卡 */
+    .proj-hero{display:flex;flex-wrap:wrap;gap:.5rem 1.6rem;align-items:center;
+      border-top:1px solid var(--md-default-fg-color--lightest);
+      border-bottom:1px solid var(--md-default-fg-color--lightest);
+      padding:.7rem 0;margin:.8rem 0 1.2rem;font-size:.92rem}
+    .proj-hero a{text-decoration:none;color:inherit}
+    .proj-hero .ph-kind{opacity:.65}
+    .proj-hero .ph-forks{opacity:.65}
+    .proj-hero .ph-sep{opacity:.3}
+    .proj-hero .ph-go{display:none}
+    @media screen and (min-width:64em){
+      .proj-hero{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;border:none;padding:0;margin:1rem 0 1.4rem}
+      .proj-hero .ph-sep{display:none}
+      .proj-hero a{border-radius:1rem;padding:1.1rem 1.2rem;color:#f5f3ff;
+        box-shadow:0 10px 28px rgba(109,40,217,.22)}
+      .proj-hero a.ph-app{background:linear-gradient(135deg,#5b21b6,#7c3aed)}
+      .proj-hero a.ph-core{background:linear-gradient(135deg,#6d28d9,#9333ea)}
+      [data-md-color-scheme="slate"] .proj-hero a{color:#ede9fe;box-shadow:0 10px 28px rgba(76,29,149,.35)}
+      [data-md-color-scheme="slate"] .proj-hero a.ph-app{background:linear-gradient(135deg,#4c1d95,#6d28d9)}
+      [data-md-color-scheme="slate"] .proj-hero a.ph-core{background:linear-gradient(135deg,#581c87,#7e22ce)}
+      .proj-hero .ph-kind{opacity:.85}
+      .proj-hero .ph-head{display:block;font-size:.78rem;letter-spacing:.12em;opacity:.85;text-transform:uppercase}
+      .proj-hero .ph-stars{display:block;font-size:2rem;font-weight:800;line-height:1.15}
+      .proj-hero .ph-go{display:inline}
+    }
+    /* 低性能/省流量/减少动态：强制数据条形态 */
+    .proj-lowperf .proj-hero{display:flex!important;flex-wrap:wrap;gap:.5rem 1.6rem;align-items:center;
+      border-top:1px solid var(--md-default-fg-color--lightest);
+      border-bottom:1px solid var(--md-default-fg-color--lightest);
+      padding:.7rem 0;margin:.8rem 0 1.2rem}
+    .proj-lowperf .proj-hero a{background:none!important;box-shadow:none!important;color:inherit!important;
+      border-radius:0;padding:0}
+    .proj-lowperf .proj-hero .ph-sep{display:inline}
+    .proj-lowperf .proj-hero .ph-head{display:inline;font-size:.92rem;letter-spacing:0;text-transform:none;opacity:1}
+    .proj-lowperf .proj-hero .ph-stars{display:inline;font-size:.92rem;font-weight:700}
+    .proj-lowperf .proj-hero .ph-go{display:none}
+    .proj-hero.ph-wrapped a{flex:1 1 100%}
+    .proj-drawer{margin:1rem .8rem;padding:.9rem;border-radius:.9rem;
+      background:linear-gradient(160deg,rgba(124,58,237,.12),rgba(168,85,247,.12))}
+    .proj-drawer .pd-title{font-size:.72rem;letter-spacing:.14em;opacity:.65;margin-bottom:.5rem}
+    .proj-drawer a{display:flex;justify-content:space-between;color:inherit;text-decoration:none;padding:.3rem 0}
+    .proj-drawer .pd-kind{opacity:.65;font-size:.8rem}
   </style>
 {% endblock %}
 
@@ -184,6 +226,89 @@
         render(rel);
       })
       .catch(function () { if (cached) render(cached.data); });
+  })();
+  </script>
+
+  <script>
+  (function () {
+    document.querySelectorAll('.md-nav__source, .md-header__source').forEach(function (e) { e.remove(); });
+    var lang = (document.documentElement.lang || 'zh').slice(0, 2);
+    var lowPerf = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2) ||
+      (navigator.deviceMemory && navigator.deviceMemory <= 2) ||
+      (navigator.connection && (navigator.connection.saveData ||
+        /^(slow-)?2g$|^3g$/.test(navigator.connection.effectiveType || ''))) ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (lowPerf) document.documentElement.classList.add('proj-lowperf');
+    var L = {
+      zh: { app: '软件', core: '内核', go: '前往仓库', proj: '项目' },
+      en: { app: 'App', core: 'Core', go: 'View repository', proj: 'Projects' },
+      ru: { app: 'Приложение', core: 'Ядро', go: 'Открыть репозиторий', proj: 'Проекты' }
+    }[lang] || { app: 'App', core: 'Core', go: 'View repository', proj: 'Projects' };
+    var REPOS = [
+      { full: 'concord-net/FlClash', name: 'FlClash', kind: L.app, cls: 'ph-app' },
+      { full: 'concord-net/concord', name: 'Concord', kind: L.core, cls: 'ph-core' }
+    ];
+    var CACHE_KEY = 'concord-repo-stats';
+    var CACHE_MS = 60 * 60 * 1000;
+    function fmt(n) {
+      if (n == null) return '–';
+      return n >= 1000 ? (n / 1000).toFixed(1).replace(/\.0$/, '') + 'k' : String(n);
+    }
+    function render(stats) {
+      document.querySelectorAll('.proj-drawer').forEach(function (e) { e.remove(); });
+      var slot = document.getElementById('proj-hero-slot');
+      if (slot) {
+        var hero = document.createElement('div');
+        hero.className = 'proj-hero'; hero.id = 'proj-hero-slot';
+        hero.innerHTML = REPOS.map(function (r, i) {
+          var st = stats[r.full] || {};
+          return (i ? '<span class="ph-sep">|</span>' : '') +
+            '<a class="' + r.cls + '" href="https://github.com/' + r.full + '">' +
+            '<span class="ph-head"><b>' + r.name + '</b> <span class="ph-kind">' + r.kind + '</span></span> ' +
+            '<span class="ph-stars">★ ' + fmt(st.stars) + '</span> ' +
+            '<span class="ph-forks">⑂ ' + fmt(st.forks) + ' forks</span>' +
+            '<span class="ph-go"> · ' + L.go + ' →</span></a>';
+        }).join('');
+        slot.replaceWith(hero);
+      var links = hero.querySelectorAll('a');
+      var sep = hero.querySelector('.ph-sep');
+      function fitSep() {
+        if (!sep || links.length < 2) return;
+        var sameLine = links[0].offsetTop === links[1].offsetTop;
+        sep.style.display = sameLine ? '' : 'none';
+        hero.classList.toggle('ph-wrapped', !sameLine);
+      }
+      fitSep();
+      if (window.ResizeObserver) new ResizeObserver(fitSep).observe(hero);
+      window.addEventListener('resize', fitSep);
+
+      }
+      var nav = document.querySelector('.md-nav--primary');
+      if (nav) {
+        var card = document.createElement('div');
+        card.className = 'proj-drawer';
+        card.innerHTML = '<div class="pd-title">' + L.proj + '</div>' + REPOS.map(function (r) {
+          var st = stats[r.full] || {};
+          return '<a href="https://github.com/' + r.full + '"><span><b>' + r.name +
+            '</b> <span class="pd-kind">' + r.kind + '</span></span><span>★ ' + fmt(st.stars) + '</span></a>';
+        }).join('');
+        nav.appendChild(card);
+      }
+    }
+    var cached = null;
+    try { cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null'); } catch (e) {}
+    if (cached && Date.now() - cached.t < CACHE_MS) { render(cached.data); return; }
+    render(cached ? cached.data : {});
+    Promise.all(REPOS.map(function (r) {
+      return fetch('https://api.github.com/repos/' + r.full, { headers: { 'Accept': 'application/vnd.github+json' } })
+        .then(function (resp) { if (!resp.ok) throw new Error(resp.status); return resp.json(); })
+        .then(function (d) { return [r.full, { stars: d.stargazers_count, forks: d.forks_count }]; });
+    })).then(function (pairs) {
+      var stats = {};
+      pairs.forEach(function (p) { stats[p[0]] = p[1]; });
+      try { localStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), data: stats })); } catch (e) {}
+      render(stats);
+    }).catch(function () {});
   })();
   </script>
 {% endblock %}

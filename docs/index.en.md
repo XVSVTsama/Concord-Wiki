@@ -6,6 +6,8 @@ hide:
 
 # Concord Unofficial Documentation
 
+<div id="proj-hero-slot"></div>
+
 !!! warning "Unofficial notice"
     This is **third-party unofficial documentation**. It is not affiliated with or endorsed by the official [concord-net/concord](https://github.com/concord-net/concord) project. The content is compiled by a third party and may lag behind or contain errors; for fields and behaviour, the official repository and source code prevail.
 

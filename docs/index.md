@@ -6,6 +6,8 @@ hide:
 
 # Concord 非官方文档
 
+<div id="proj-hero-slot"></div>
+
 !!! warning "非官方声明"
     本站为**第三方非官方文档**，与 [concord-net/concord](https://github.com/concord-net/concord) 官方项目无隶属关系，未经其背书。内容由第三方整理，可能滞后或有误；字段与行为请以官方仓库与源码为准。
 
