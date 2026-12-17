@@ -15,12 +15,8 @@
   <meta name="twitter:title" content="{{ og_title }}">
   {% if og_desc %}<meta name="twitter:description" content="{{ og_desc }}">{% endif %}
   <script>
-  /* Visual-effects force switch, applied before first paint.
-     State lives on <html>: class "fx-force" + data-fx="force" when the user
-     forces full effects, data-fx="auto" otherwise (automatic performance
-     downgrade applies). Any effect can hook the switch from CSS via
-     "html.fx-force ..." selectors, or from JS via ConcordFX.register()
-     (see the registry in the scripts block). */
+  /* Set the visual-effects state before first paint. The automatic default is
+     selected from device capabilities; the header control can override it. */
   (function () {
     var lowPerf = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2) ||
       (navigator.deviceMemory && navigator.deviceMemory <= 2) ||
@@ -1164,7 +1160,6 @@
       background:linear-gradient(135deg,#5b21b6,#7c3aed)!important}
     :is(.proj-lowperf:not(.fx-force),.fx-off) .proj-hero a.ph-core{
       background:linear-gradient(135deg,#6d28d9,#9333ea)!important}
-    html:is(.proj-lowperf:not(.fx-force),.fx-off) body[data-md-color-scheme="slate"] .proj-hero a,
     html:is(.proj-lowperf:not(.fx-force),.fx-off) body[data-md-color-scheme="slate"] .proj-hero a{
       color:#ede9fe;box-shadow:0 10px 28px rgba(76,29,149,.35)}
     html:is(.proj-lowperf:not(.fx-force),.fx-off) body[data-md-color-scheme="slate"] .proj-hero a.ph-app{
@@ -1310,66 +1305,40 @@
 {% block scripts %}
   {{ super() }}
   <script>
-  /* Visual-effects force switch (header button next to the palette toggle).
-     One shared state for every decorative effect on the site:
-       - off (default): automatic performance downgrade applies
-         (.proj-lowperf detection below, prefers-reduced-motion, ...)
-       - on: full effects are forced, downgrade rules are bypassed
-     State: html.fx-force class + html[data-fx="force"|"auto"], persisted in
-     localStorage "concord-fx-force". The initial state is applied in
-     extrahead before first paint; this script owns toggling afterwards.
-
-     Extending: a CSS-only effect just scopes its full form under
-     "html.fx-force ..." and its downgraded form under
-     ":is(.proj-lowperf:not(.fx-force),.fx-off) ..." (see the badge sheen and the
-     project hero cards). A JS effect registers a callback:
-       ConcordFX.register('name', function (forced) { ... });
-     The callback runs once on registration and on every toggle. */
+  /* Keep the visual-effects toggle state in one place. Its initial value is set
+     in extrahead before first paint; this script handles user overrides. */
   window.ConcordFX = (function () {
     var KEY = 'concord-fx-force';
-    var effects = {};
     function mode() { return document.documentElement.dataset.fx; }
     function forced() { return mode() === 'force'; }
     function apply() {
       var root = document.documentElement;
       root.classList.toggle('fx-force', mode() === 'force');
       root.classList.toggle('fx-off', mode() === 'off');
-      Object.keys(effects).forEach(function (name) {
-        try { effects[name](forced()); } catch (e) {}
-      });
       var btn = document.querySelector('.fx-toggle');
       if (btn) {
         btn.setAttribute('aria-pressed', forced() ? 'true' : 'false');
-        if (btn._labels) {
-          btn.title = btn._labels[mode()];
-          btn.setAttribute('aria-label', btn._labels[mode()]);
+        var label = forced() ? btn.dataset.forceLabel : btn.dataset.offLabel;
+        if (label) {
+          btn.title = label;
+          btn.setAttribute('aria-label', label);
         }
       }
+    }
+    function set(nextMode) {
+      if (nextMode !== 'force' && nextMode !== 'off') return;
+      document.documentElement.dataset.fx = nextMode;
+      try { localStorage.setItem(KEY, nextMode); } catch (e) {}
+      apply();
     }
     return {
       forced: forced,
       mode: mode,
-      register: function (name, fn) {
-        effects[name] = fn;
-        try { fn(forced()); } catch (e) {}
-      },
-      set: function (m) {
-        document.documentElement.dataset.fx = m;
-        try { localStorage.setItem(KEY, m); } catch (e) {}
-        apply();
-      },
-      toggle: function () { this.set(mode() === 'force' ? 'off' : 'force'); }
+      set: set,
+      toggle: function () { set(mode() === 'force' ? 'off' : 'force'); }
     };
   })();
   (function () {
-    /* Badge sheen/glow, project hero cards and night glass tables are
-       CSS-only effects hooked on html.fx-force; registered here so the
-       effect list stays explicit. */
-    ConcordFX.register('badge-sheen', function () {});
-    ConcordFX.register('project-hero', function () {});
-    ConcordFX.register('glass-table', function () {});
-    ConcordFX.register('glass-chrome', function () {});
-
     var lang = (document.documentElement.lang || 'zh').slice(0, 2);
     var labels = {
       zh: { force: '强制渲染中（点击强制降级）',
@@ -1390,7 +1359,8 @@
     btn.className = 'md-header__button md-icon fx-toggle';
     btn.title = label;
     btn.setAttribute('aria-label', label);
-    btn._labels = labels;
+    btn.dataset.forceLabel = labels.force;
+    btn.dataset.offLabel = labels.off;
     btn.setAttribute('aria-pressed', ConcordFX.forced() ? 'true' : 'false');
     btn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">' +
       '<path d="M10.6 9.6 9 15 7.4 9.6 2 8l5.4-1.6L9 1l1.6 5.4L16 8zm6.4 4.6 4-2.2-2.2 4 2.2 4-4-2.2-4 2.2 2.2-4-2.2-4zM10 16l-1.7 3 1.7 3-3-1.7L4 22l1.7-3L4 16l3 1.7z"/></svg>';
@@ -1406,37 +1376,85 @@
     var API = 'https://api.github.com/repos/concord-net/concord/releases/latest';
     var CACHE_KEY = 'concord-latest-release';
     var CACHE_MS = 60 * 60 * 1000;
-    function esc(t) { return String(t).replace(/[&<>"']/g, function (c) {
-      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
-    function mb(n) { return n < 1048576 ? Math.max(1, Math.round(n / 1024)) + ' KB' : (n / 1048576).toFixed(1) + ' MB'; }
+    function githubURL(value) {
+      try {
+        var url = new URL(value);
+        if (url.protocol === 'https:' && url.hostname === 'github.com') return url.href;
+      } catch (e) {}
+      return '';
+    }
+    function validRelease(rel) {
+      return !!rel && typeof rel === 'object' && typeof rel.tag_name === 'string' && Array.isArray(rel.assets);
+    }
+    function mb(n) {
+      if (typeof n !== 'number' || !Number.isFinite(n) || n < 0) return '–';
+      return n < 1048576 ? Math.max(1, Math.round(n / 1024)) + ' KB' : (n / 1048576).toFixed(1) + ' MB';
+    }
     function render(rel) {
-      var date = (rel.published_at || '').slice(0, 10);
+      if (!validRelease(rel)) return;
+      var date = typeof rel.published_at === 'string' ? rel.published_at.slice(0, 10) : '';
       var lang = (document.documentElement.lang || 'zh').slice(0, 2);
       var L = { zh: ['最新版本 ', ' 发布', 'Release 页与更新日志', '文件', '大小'],
                 en: ['Latest release ', '', 'Release page & changelog', 'File', 'Size'],
                 ru: ['Последний релиз ', '', 'Страница релиза и журнал изменений', 'Файл', 'Размер'] }[lang] ||
               ['Latest release ', '', 'Release page & changelog', 'File', 'Size'];
-      var html = '<div class="dl-ver"><b>' + L[0] + esc(rel.tag_name || '') + '</b>' +
-        (date ? '<span class="dl-tag">' + esc(date) + L[1] + '</span>' : '') +
-        '<a href="' + esc(rel.html_url || 'https://github.com/concord-net/concord/releases') + '">' + L[2] + '</a></div>';
-      html += '<table class="dl-table"><tr><th>' + L[3] + '</th><th>' + L[4] + '</th></tr>';
-      (rel.assets || []).forEach(function (a) {
-        html += '<tr><td><a href="' + esc(a.browser_download_url) + '">' + esc(a.name) +
-          '</a></td><td class="dl-muted">' + mb(a.size) + '</td></tr>';
+      var version = document.createElement('div');
+      version.className = 'dl-ver';
+      var title = document.createElement('b');
+      title.textContent = L[0] + (rel.tag_name || '');
+      version.appendChild(title);
+      if (date) {
+        var dateTag = document.createElement('span');
+        dateTag.className = 'dl-tag';
+        dateTag.textContent = date + L[1];
+        version.appendChild(dateTag);
+      }
+      var releaseLink = document.createElement('a');
+      releaseLink.href = githubURL(rel.html_url) || 'https://github.com/concord-net/concord/releases';
+      releaseLink.textContent = L[2];
+      version.appendChild(releaseLink);
+
+      var table = document.createElement('table');
+      table.className = 'dl-table';
+      var header = table.createTHead().insertRow();
+      [L[3], L[4]].forEach(function (label) {
+        var cell = document.createElement('th');
+        cell.scope = 'col';
+        cell.textContent = label;
+        header.appendChild(cell);
       });
-      html += '</table>';
-      box.innerHTML = html;
+      var body = table.createTBody();
+      rel.assets.forEach(function (asset) {
+        if (!asset || typeof asset !== 'object') return;
+        var href = githubURL(asset.browser_download_url);
+        if (!href) return;
+        var row = body.insertRow();
+        var fileCell = row.insertCell();
+        var assetLink = document.createElement('a');
+        assetLink.href = href;
+        assetLink.textContent = asset.name || '';
+        fileCell.appendChild(assetLink);
+        var sizeCell = row.insertCell();
+        sizeCell.className = 'dl-muted';
+        sizeCell.textContent = mb(asset.size);
+      });
+      box.replaceChildren(version, table);
     }
     var cached = null;
     try { cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null'); } catch (e) {}
-    if (cached && Date.now() - cached.t < CACHE_MS) { render(cached.data); return; }
+    var now = Date.now();
+    if (cached && Number.isFinite(cached.t) && cached.t <= now && now - cached.t < CACHE_MS && validRelease(cached.data)) {
+      render(cached.data);
+      return;
+    }
     fetch(API, { headers: { 'Accept': 'application/vnd.github+json' } })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (rel) {
+        if (!validRelease(rel)) throw new Error('Invalid GitHub release response');
         try { localStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), data: rel })); } catch (e) {}
         render(rel);
       })
-      .catch(function () { if (cached) render(cached.data); });
+      .catch(function () { if (cached && validRelease(cached.data)) render(cached.data); });
   })();
   </script>
 
@@ -1457,11 +1475,28 @@
                      'concord-net/concord': { stars: 214, forks: 31 } };
     var CACHE_KEY = 'concord-repo-stats';
     var CACHE_MS = 60 * 60 * 1000;
+    var resizeObserver = null;
+    var resizeHandler = null;
+    function clearResizeWatch() {
+      if (resizeObserver) { resizeObserver.disconnect(); resizeObserver = null; }
+      if (resizeHandler) { window.removeEventListener('resize', resizeHandler); resizeHandler = null; }
+    }
     function fmt(n) {
-      if (n == null) return '–';
+      if (typeof n !== 'number' || !Number.isFinite(n) || n < 0) return '–';
       return n >= 1000 ? (n / 1000).toFixed(1).replace(/\.0$/, '') + 'k' : String(n);
     }
+    function validStats(stats) {
+      return !!stats && typeof stats === 'object' && REPOS.every(function (repo) {
+        return validRepoStats(stats[repo.full]);
+      });
+    }
+    function validRepoStats(stats) {
+      return !!stats && Number.isFinite(stats.stars) && stats.stars >= 0 &&
+        Number.isFinite(stats.forks) && stats.forks >= 0;
+    }
     function render(stats) {
+      stats = validStats(stats) ? stats : FALLBACK;
+      clearResizeWatch();
       document.querySelectorAll('.proj-drawer').forEach(function (e) { e.remove(); });
       var slot = document.getElementById('proj-hero-slot');
       if (slot) {
@@ -1486,8 +1521,13 @@
         hero.classList.toggle('ph-wrapped', !sameLine);
       }
       fitSep();
-      if (window.ResizeObserver) new ResizeObserver(fitSep).observe(hero);
-      window.addEventListener('resize', fitSep);
+      if (window.ResizeObserver) {
+        resizeObserver = new ResizeObserver(fitSep);
+        resizeObserver.observe(hero);
+      } else {
+        resizeHandler = fitSep;
+        window.addEventListener('resize', resizeHandler);
+      }
 
       }
       var nav = document.querySelector('.md-nav--primary');
@@ -1504,13 +1544,24 @@
     }
     var cached = null;
     try { cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null'); } catch (e) {}
-    if (cached && Date.now() - cached.t < CACHE_MS) { render(cached.data); return; }
-    render(cached ? cached.data : FALLBACK);
+    var now = Date.now();
+    if (cached && Number.isFinite(cached.t) && cached.t <= now && now - cached.t < CACHE_MS && validStats(cached.data)) {
+      render(cached.data);
+      return;
+    }
+    render(cached && validStats(cached.data) ? cached.data : FALLBACK);
     Promise.all(REPOS.map(function (r) {
       return fetch('https://api.github.com/repos/' + r.full, { headers: { 'Accept': 'application/vnd.github+json' } })
         .then(function (resp) { if (!resp.ok) throw new Error(resp.status); return resp.json(); })
-        .then(function (d) { return [r.full, { stars: d.stargazers_count, forks: d.forks_count }]; })
-        .catch(function () { return [r.full, (cached && cached.data[r.full]) || FALLBACK[r.full]]; });
+        .then(function (data) {
+          var stats = { stars: data.stargazers_count, forks: data.forks_count };
+          if (!validRepoStats(stats)) throw new Error('Invalid GitHub repository counts');
+          return [r.full, stats];
+        })
+        .catch(function () {
+          var stale = cached && validStats(cached.data) ? cached.data[r.full] : null;
+          return [r.full, stale || FALLBACK[r.full]];
+        });
     })).then(function (pairs) {
       var stats = {};
       pairs.forEach(function (p) { stats[p[0]] = p[1]; });
@@ -1524,16 +1575,13 @@
      No instant navigation on this site, so: show on internal-link click,
      the element simply goes away with the old page; pageshow hides it for
      bfcache restores. A short delay avoids a flash on fast navigations.
-     Hooked into the fx registry like the other decorative effects; the
-     visual downgrade itself is CSS (.proj-lowperf / reduced motion). */
+     Its visual downgrade is handled by CSS for low-performance and reduced-motion modes. */
   (function () {
     var el = document.createElement('div');
     el.className = 'nav-loading';
-    el.setAttribute('role', 'status');
     el.setAttribute('aria-hidden', 'true');
     el.innerHTML = '<div class="nl-ring"></div>';
     document.body.appendChild(el);
-    if (window.ConcordFX) ConcordFX.register('nav-loading', function () {});
     var showTimer = null, hideTimer = null;
     function hide() {
       clearTimeout(showTimer); clearTimeout(hideTimer);

@@ -34,18 +34,31 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           python3 - <<'PYEOF'
-          import json, pathlib, re, urllib.request
+          import json, os, pathlib, re, urllib.request
           p = pathlib.Path('overrides/main.html')
           s = p.read_text()
           for repo in ('concord-net/FlClash', 'concord-net/concord'):
-              req = urllib.request.Request(
-                  f'https://api.github.com/repos/{repo}',
-                  headers={'Accept': 'application/vnd.github+json',
-                           'Authorization': 'Bearer ' + __import__('os').environ['GH_TOKEN']})
-              d = json.load(urllib.request.urlopen(req, timeout=30))
-              s = re.sub(r"('" + re.escape(repo) + r"': \{ stars: )\d+(, forks: )\d+",
-                         rf"\g<1>{d['stargazers_count']}\g<2>{d['forks_count']}", s)
-              print(repo, d['stargazers_count'], d['forks_count'])
+              try:
+                  req = urllib.request.Request(
+                      f'https://api.github.com/repos/{repo}',
+                      headers={'Accept': 'application/vnd.github+json',
+                               'Authorization': 'Bearer ' + os.environ['GH_TOKEN']})
+                  with urllib.request.urlopen(req, timeout=30) as response:
+                      data = json.load(response)
+                  stars = data['stargazers_count']
+                  forks = data['forks_count']
+                  if any(type(value) is not int or value < 0 for value in (stars, forks)):
+                      raise ValueError('GitHub returned invalid repository counts')
+              except (OSError, ValueError, KeyError, TypeError) as exc:
+                  print(f'::warning::Could not refresh {repo} stats; keeping fallback: {exc}')
+                  continue
+              entry = f"'{repo}': {{ stars: "
+              pattern = re.escape(entry) + '[0-9]+, forks: [0-9]+'
+              updated, count = re.subn(pattern, lambda match: entry + str(stars) + ', forks: ' + str(forks), s)
+              if count != 1:
+                  raise SystemExit(f'Expected one stats fallback for {repo}, found {count}')
+              s = updated
+              print(repo, stars, forks)
           p.write_text(s)
           PYEOF
       - run: mkdocs build --strict
@@ -69,23 +82,29 @@ jobs:
         continue-on-error: true
         run: |
           python3 - <<'PYEOF'
-          import json, re, time, urllib.request
+          import json, time, urllib.request
+          from urllib.error import URLError
+          from xml.etree import ElementTree
           HOST = 'concord-wiki.xvsvt.dynv6.net'
           KEY = '749cb90997bfc7d1d02c8e69b733bcc8'
           urls = []
+          namespace = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
           for attempt in range(8):
               try:
                   req = urllib.request.Request(f'https://{HOST}/sitemap.xml',
                                                headers={'User-Agent': 'concord-wiki-indexnow'})
-                  xml = urllib.request.urlopen(req, timeout=30).read().decode()
-                  urls = re.findall(r'<loc>([^<]+)</loc>', xml)
+                  with urllib.request.urlopen(req, timeout=30) as response:
+                      sitemap = ElementTree.fromstring(response.read())
+                  urls = [node.text for node in sitemap.iter(namespace + 'loc') if node.text]
                   if urls:
                       break
-              except Exception as e:
-                  print('sitemap fetch failed:', e)
-              time.sleep(15)
+              except (OSError, URLError, ElementTree.ParseError, ValueError) as exc:
+                  print('sitemap fetch failed:', exc)
+              if attempt < 7:
+                  time.sleep(15)
           if not urls:
-              raise SystemExit('no sitemap URLs fetched, skipping IndexNow submission')
+              print('No sitemap URLs fetched; skipping IndexNow submission')
+              raise SystemExit(0)
           payload = json.dumps({
               'host': HOST,
               'key': KEY,
