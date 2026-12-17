@@ -68,7 +68,7 @@ UDP 包编码，可选值 `packetaddr`/`packet`（packet-addr 编码）/`xudp`�
 
 ## xudp
 
-使用 XUDP 编码，默认关闭。
+启用 XUDP 编码，默认关闭。未设置 `packet-encoding` 时，VLESS 默认使用 XUDP；设置 `packet-encoding: packetaddr` 或 `packet` 时改用 packet-addr，且优先于此字段。
 
 ## encryption
 

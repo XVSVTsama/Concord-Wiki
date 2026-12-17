@@ -2,7 +2,7 @@
 
 ### <span class="concord-new-field">URL-REGEX</span> <span class="concord-new-badge">✦ Concord 引入</span> {#url-regex}
 
-对 HTTP 请求的完整 URL 做正则匹配，任意位置命中即匹配。
+对 HTTP 请求的完整 URL 做正则匹配，任意位置命中即匹配，默认区分大小写。仅对 `\cX` 形式的大小写控制转义进行规范化。
 
 条件含逗号时用双引号括起整个条件，如 `URL-REGEX,"^https://a\.com/(x|y),?z",REJECT`。
 

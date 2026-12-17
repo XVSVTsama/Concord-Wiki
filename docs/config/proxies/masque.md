@@ -77,7 +77,7 @@ proxies:
 
 ## ip
 
-本地 IPv4 地址，CIDR 或裸 IP 格式，如 `172.16.0.2/32`。`quic`/`h2` 模式下 `ip` 与 `ipv6` 至少填写一项。
+本地 IPv4 地址，CIDR 或裸 IP 格式，如 `172.16.0.2/32`。`quic`/`h3`/`h2` 模式下 `ip` 与 `ipv6` 至少填写一项。
 
 ## ipv6
 
@@ -115,7 +115,7 @@ QUIC 拥塞控制算法，可选值 `cubic`/`new_reno`/`bbr`/`bbr_meta_v1`/`bbr_
 
 ## network
 
-可选值 `quic`/`h3`（CONNECT-IP over HTTP/3）/`h2`（CONNECT-IP over HTTP/2 capsule）/`h3-l4proxy`（仅 TCP 的 L4 代理），默认 `quic`。其余值按 `quic` 处理。
+可选值 `quic`/`h3`（CONNECT-IP over HTTP/3）/`h2`（CONNECT-IP over HTTP/2 capsule）/`h3-l4proxy`（仅 TCP 的 L4 代理），默认 `quic`。其余值按 `quic` 处理。`quic`、`h3` 和 `h2` 模式至少填写 `ip` 或 `ipv6`；`h3-l4proxy` 不需要这两个字段。
 
 !!! note
     其余模式的 UDP 需同时设置通用字段 `udp: true`。

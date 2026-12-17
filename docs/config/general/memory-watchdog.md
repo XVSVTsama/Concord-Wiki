@@ -30,6 +30,8 @@ memory-report-only: false
 
 ### 优先级
 
-优先级：宿主通过 RPC `config.apply`/`config.patch` 的 `options` 显式设置 > 配置文件。
+优先级：宿主通过 RPC `config.apply`/`config.patch` 的 `options` 显式设置的有效值 > 启动参数 > 配置文件。
+
+内存数值只有正数会覆盖下层值，布尔字段只有 `true` 会覆盖；`0` 和 `false` 不会覆盖下层设置。
 
 SIGHUP 与控制 API 的 `PUT /configs` 重载配置文件时，宿主覆盖保持不变。

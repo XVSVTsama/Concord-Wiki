@@ -74,6 +74,8 @@ rules:
 
 如请求为 UDP，而命中的出站不支持 UDP，则会继续向下匹配。
 
+没有规则命中时，默认使用 `DIRECT`。
+
 
 - [域名与 IP 规则](./domain-ip.md)
 - [入站与进程规则](./inbound-process.md)

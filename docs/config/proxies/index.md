@@ -134,6 +134,10 @@ proxies:
 
 [Gost relay](./gost-relay.md)
 
+### `easytier`
+
+EasyTier 网络代理。使用 `network-name`、`peers`、`listeners` 等字段配置网络，不使用通用的 `server` 和 `port` 字段。
+
 TLS 相关字段见 [TLS 配置](./tls.md)，`network` 传输层字段见[传输层配置](./transport.md)。
 
 ## name
@@ -146,15 +150,17 @@ TLS 相关字段见 [TLS 配置](./tls.md)，`network` 传输层字段见[传输
 
 ## server
 
-代理节点服务器（域名或 IP）。除 `direct`、`reject`、`dns`、`rematch` 外，各协议均须填写。
+代理节点服务器（域名或 IP）。除 `direct`、`reject`、`dns`、`rematch`、`easytier` 外，各协议均须填写。
 
 `wireguard` 使用 `peers` 写法时，改在每个 peer 中填写。
 
 ## port
 
-代理节点端口。除 `direct`、`reject`、`dns`、`rematch` 外，各协议均须填写。
+代理节点端口。除 `direct`、`reject`、`dns`、`rematch`、`easytier` 外，各协议均须填写。
 
 `hysteria`、`hysteria2` 可改用 `ports` 端口跳跃范围，`mieru` 可改用 `port-range`。`wireguard` 使用 `peers` 写法时，改在每个 peer 中填写。
+
+`easytier` 使用网络名称、节点列表和监听器等字段配置，不读取通用的 `server` 与 `port`。
 
 ## ip-version
 

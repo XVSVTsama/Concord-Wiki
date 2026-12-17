@@ -288,8 +288,8 @@ rules:
 # ===== 域名嗅探 =====
 sniffer:
   enable: false         # 启用嗅探，默认 false
-  force-dns-mapping: true # redir-host 流量强制嗅探，默认 true
-  parse-pure-ip: true   # 纯 IP 目标强制嗅探，默认 true
+  force-dns-mapping: true # redir-host 流量加入嗅探候选，默认 true
+  parse-pure-ip: true   # 纯 IP 目标加入嗅探候选，默认 true
   override-destination: true # 嗅探结果作实际目标，默认 true
   sniff:                # 按协议嗅探，键仅 HTTP/TLS/QUIC
     HTTP: {ports: [80, 8080-8880], override-destination: true}
@@ -297,7 +297,7 @@ sniffer:
     QUIC: {ports: [443, 8443]}
   # sniffing: [HTTP, TLS, QUIC]  # sniff 为空时的替代写法
   # port-whitelist: [80, 443]    # sniff 为空时各协议共用端口
-  force-domain: []      # 已知域名也强制嗅探
+  force-domain: []      # 已知域名也进入强制嗅探流程
   skip-domain: []       # 嗅探结果命中时不采用
   skip-src-address: []  # 跳过这些来源
   skip-dst-address: []  # 跳过这些目标
