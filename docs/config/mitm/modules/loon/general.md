@@ -1,6 +1,6 @@
 # <span class="concord-new-title">通用配置别名与差异</span> <span class="concord-new-badge">✦ Concord 引入</span> {#general-aliases}
 
-`[General]` 的键同 Surge，以下别名与所指键含义相同；省略的键对应的配置列表保持不变。
+插件中的 `[General]` 条目用于追加 Loon 的通用配置。Concord 还为部分 Loon 字段提供统一配置别名，并按下列标记决定列表插入位置；没有出现的字段保持当前配置不变。
 
 ### <span class="concord-new-title">%INSERT%</span> {#insert}
 

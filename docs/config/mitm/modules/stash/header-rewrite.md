@@ -1,6 +1,6 @@
 # <span class="concord-new-title">header-rewrite</span> <span class="concord-new-badge">✦ Concord 新增</span> {#http-header-rewrite}
 
-类型：列表，每项一个字符串。省略时：无头部重写条目。
+HTTP 头部改写允许增加、删除或替换请求头和响应头。类型为列表，每项一个字符串，按配置顺序执行。
 
 ```yaml
 http:

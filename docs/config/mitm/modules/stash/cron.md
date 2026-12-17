@@ -15,7 +15,7 @@ script-providers:
 
 ## <span class="concord-new-field">script</span> {#cron-script}
 
-类型：列表，每项是一个映射，省略时无定时脚本；每项写法同 [`http.script`](script.md#http-script) 的同名字段，触发条件换成 `cron` 表达式，列表顺序即声明顺序、各项独立计时。
+类型：列表，每项是一个映射，省略时无定时脚本。每项通过 `name` 引用 `script-providers` 中的脚本，使用五段或六段 cron 表达式触发；列表顺序即声明顺序，各项独立计时。
 
 ### <span class="concord-new-field">name</span> {#cron-name}
 
@@ -31,7 +31,7 @@ script-providers:
       cron: "0 9 * * *"
 ```
 
-类型：字符串，必填；触发时刻的 cron 表达式，五段依次为分、时、日、月、周，六段时首段为秒，时刻按本地时间。
+类型：字符串，必填；五段依次为分、时、日、月、周，六段时首段为秒，按本地时间触发。例如 `*/5 * * * *` 每 5 分钟运行一次。
 
 每段可写 `*`、`?`、单值、逗号列表、`a-b` 范围、`/步长`；月可写 `jan` 至 `dec`，周可写 `sun` 至 `sat` 且 `0` 与 `7` 都是周日，日与周都限定时任一命中即运行。
 

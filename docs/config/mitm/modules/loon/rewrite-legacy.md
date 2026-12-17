@@ -4,6 +4,8 @@
 <URL 正则> [-|_] <动作> <值…>
 ```
 
+旧式复写只处理 HTTP 或已经解密的 HTTPS，并在规则匹配前执行。URL 类型复写会继续发送修改后的请求；302、307 与 `reject` 系列会直接生成响应。
+
 ## <span class="concord-new-title">"hello world"</span> {#double-quotes}
 
 ```text

@@ -1,6 +1,6 @@
 # <span class="concord-new-title">Hosts</span> <span class="concord-new-badge">✦ Concord 引入</span> {#hosts-page}
 
-`hosts` 是与 `dns` 并列的顶层键，域名（可带 `*` 通配，也支持 `+.example.com` 后缀匹配）到解析目标的映射，省略时配置的 `hosts` 不变：
+`hosts` 是顶层域名映射，将域名映射到 IP 地址或另一个域名。支持通配域名；`+.example.com` 等价于 `*.example.com` 与 `example.com`。精确域名优先于通配域名：
 
 ```yaml
 hosts:
@@ -13,7 +13,7 @@ hosts:
 
 ## <span class="concord-new-field">hosts</span> {#hosts}
 
-值写 IP、别名域名、`lan` 或其列表，列表顺序即目标顺序，落到配置的 `hosts`；`lan` 表示使用局域网地址。
+值写 IP、别名域名或其列表；一个域名映射到多个 IP 时，Stash 会随机选择一个连接。域名别名等同于 CNAME，解析时会转换为 IP。
 
 ### <span class="concord-new-title">`server:1.1.1.1`</span> {#hosts-server}
 

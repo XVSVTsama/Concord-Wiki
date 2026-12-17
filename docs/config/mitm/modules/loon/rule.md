@@ -1,6 +1,6 @@
 # <span class="concord-new-title">规则</span> <span class="concord-new-badge">✦ Concord 引入</span> {#rule-remote-rule}
 
-`[Rule]` 的基本写法同 Surge，行排在配置自身规则之前。
+Loon 规则用于选择请求使用的策略。插件规则策略限于 `DIRECT`、`REJECT` 系列与 `PROXY`，未指定策略时默认 `DIRECT`。规则来源优先级为本地规则 > 插件规则 > 订阅规则；域名目标先匹配域名规则，未命中时再解析 DNS 并匹配 IP 规则。
 
 ### <span class="concord-new-title">DOMAIN-SUFFIX,example.com,no-resolve</span> {#payload-form}
 

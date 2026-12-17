@@ -1,6 +1,6 @@
 # <span class="concord-new-title">mitm</span> <span class="concord-new-badge">✦ Concord 新增</span> {#http-mitm}
 
-每项一个要解密的主机，可带 `*` 通配，不写端口时按 443；省略时无主机并入解密列表：
+启用 MitM 后，命中列表的 HTTPS 请求会用配置的 CA 证书解密，再交给 HTTP 引擎处理。每项一个主机，支持通配符和端口；省略端口时只匹配 443：
 
 ```yaml
 http:
@@ -18,4 +18,4 @@ http:
 
 ## <span class="concord-new-title">`-ads.example.com`</span> {#mitm-host-exclusion}
 
-`-` 前缀为排除条目，该主机不解密。
+主机名前缀 `-` 表示排除；排除规则优先于包含规则，例如 `-api.example.com`。端口写 `*`、`0` 或留空表示全部端口。

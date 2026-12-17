@@ -1,62 +1,37 @@
-# <span class="concord-new-title">参数声明</span> <span class="concord-new-badge">✦ Concord 新增</span> {#arguments}
+# <span class="concord-new-title">参数声明</span> {#arguments}
+
+Concord 模块可以用 `#!arguments` 声明可替换参数，并在任意段中用 `{{{name}}}` 引用。
 
 ```text
-#!arguments=host:api.example.com,on:true,note:"a, b"
+#!arguments=host:api.example.com,on:true
 [Rule]
 DOMAIN-SUFFIX,{{{host}}},Proxy
-```
-
-多行 `#!arguments` 声明的参数合在一起生效，引用行可位于声明之前，配置 `arguments` 中给出的值优先于缺省值（见[模块总览](../index.md#arguments)）。
-
-## <span class="concord-new-title">`#!arguments=host`</span> {#name}
-
-```text
-#!arguments=host
 [MITM]
-hostname = %APPEND% {{{host}}}
+hostname = {{{host}}}
 ```
 
-只有参数名的声明项为文本参数、缺省内容为空串（参数名两侧的空格不计入名称）；配置 `arguments` 未给出时 `{{{host}}}` 的最终内容为空串，给出时为给出的值。
-
-## <span class="concord-new-title">`#!arguments=host:api.example.com`</span> {#name-default}
+## 声明格式
+#declaration
 
 ```text
-#!arguments=host:api.example.com,path:/v1
-#!arguments=url:https://api.example.com
-[Rule]
-DOMAIN-SUFFIX,{{{host}}},Proxy
+#!arguments=name
+#!arguments=name:default value
+#!arguments=first:one,second:"two, two"
 ```
 
-文本参数，缺省内容为第一个冒号之后的部分（其后的冒号属于缺省内容，两侧的空格不计入内容）；配置 `arguments` 未给出时引用处为缺省内容，给出时为给出的值且不改变文本类型。
+只有名称时默认值为空字符串；冒号后的文本是默认值。双引号可以让默认值包含逗号，写入引用时不包含外层引号。名称和默认值两侧的空格会被去除。
 
-## <span class="concord-new-title">`#!arguments=on:true`, `#!arguments=on:false`</span> {#name-true-false}
+当默认值正好是 `true` 或 `false` 时，参数按开关参数声明；其他默认值按文本处理。模块配置传入的参数值会覆盖默认值，并按文本替换。
 
-```text
-#!arguments=on:true
-[MITM]
-hostname = %APPEND% {{{on}}}
-```
-
-缺省内容恰为 `true` 或 `false` 时为开关参数、缺省内容即该值，配置 `arguments` 给出的值同样以文本形式填入引用处；缺省内容为其他文本时为文本参数（见 [`#!arguments=host:api.example.com`](#name-default)）。
-
-## <span class="concord-new-title">`#!arguments=note:"a, b"`</span> {#name-quoted-default}
-
-```text
-#!arguments=note:"a, b",host:api.example.com
-#!arguments=label:'a b'
-#!arguments=on:"true"
-```
-
-双引号括起的缺省内容中逗号不分隔声明项，单引号括起时逗号仍分隔声明项，两者的最终内容均不含外层引号；引号内的缺省内容恰为 `true` 或 `false` 时为开关参数。
-
-## <span class="concord-new-title">`{{{host}}}`</span> {#argument-reference}
+## 引用参数
+#argument-reference
 
 ```text
 #!arguments=host:api.example.com
 [General]
-always-real-ip = %APPEND% {{{host}}}
-[MITM]
-hostname = %APPEND% {{{host}}}
+always-real-ip = {{{host}}}
+[Rule]
+DOMAIN-SUFFIX,{{{host}}},Proxy
 ```
 
-各段的行中，`{{{名}}}` 在该行按所在段语法读取之前替换为参数的最终内容（配置 `arguments` 给出的值，未给出时为声明的缺省内容）；名称按原文对应、大小写不同为不同的名称，未声明的占位符最终仍为原文，同名参数重复声明时取先声明一项的缺省内容，同一参数多处引用的最终内容相同。
+占位符按原文名称匹配，名称区分大小写。未声明的占位符保持原文；同名参数的多次引用使用同一个最终值。重复声明时使用第一次声明的默认值。

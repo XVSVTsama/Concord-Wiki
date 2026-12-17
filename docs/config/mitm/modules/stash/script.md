@@ -1,6 +1,6 @@
 # <span class="concord-new-title">script</span> <span class="concord-new-badge">✦ Concord 新增</span> {#http-script}
 
-每项是一个映射，`name` 对应 [`script-providers`](script-providers.md#script-providers) 中同名项的脚本本体：
+HTTP 脚本在请求或响应阶段运行 JavaScript。每项是一个映射，`name` 对应 `script-providers` 中同名脚本：
 
 ```yaml
 http:
@@ -26,7 +26,7 @@ http:
       type: response
 ```
 
-取值：`request`、`response`，必填；`request` 在请求发出前运行，`response` 在响应返回后、交给客户端前运行，同一阶段内 `match` 命中的第一条运行、其余不运行。
+取值为 `request` 或 `response`，必填。`request` 在请求发出前运行，`response` 在响应返回后、交给客户端前运行；同一阶段按列表顺序只运行第一条命中的脚本。
 
 ## <span class="concord-new-field">match</span> {#script-match}
 

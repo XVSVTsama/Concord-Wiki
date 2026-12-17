@@ -1,6 +1,6 @@
 # <span class="concord-new-title">规则集</span> <span class="concord-new-badge">✦ Concord 引入</span> {#rule-providers}
 
-`rule-providers` 按名声明规则集，供 [`rules`](rules.md#rules) 引用，内容或内联写、或由 URL 给出：
+规则集用于高效引用大量规则，并支持后台更新。`rule-providers` 按名声明规则集，之后在 `rules` 中用 `RULE-SET` 引用：
 
 ```yaml
 rule-providers:

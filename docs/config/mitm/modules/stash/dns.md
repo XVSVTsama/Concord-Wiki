@@ -14,7 +14,7 @@ dns:
 
 ## <span class="concord-new-title">`1.1.1.1` / `system` / `tls://dns.example.com`</span> {#server-forms}
 
-服务器写法同 Surge 的 `[General]`：
+服务器地址支持系统 DNS、UDP、TCP、TLS、HTTPS、HTTP/3、QUIC、DHCP 与本地响应码：
 
 ```yaml
 dns:
@@ -35,7 +35,7 @@ dns:
     - h3://dns.example.com/dns-query
 ```
 
-带协议的地址在 `://` 后须有非空参数，如 `dhcp://eth0`、`rcode://success`，不要直接写空的 `system://`、`dhcp://` 或 `rcode://`。裸写 `system` / `syslib` 会转为内部的 `system://`。`dhcp://` 地址按系统 DNS 处理，不启动 DHCP 客户端，也不绑定指定接口；`h3://` 地址按 HTTPS 处理，无片段时加 `#h3=true`，已有片段时追加 `&h3=true`。
+`system` 使用系统 DNS；DoH3 使用 HTTPS 地址并在末尾加 `#h3=true`（YAML 中请加引号）。`rcode://<code>` 直接返回 DNS 响应码，可用于 `nameserver-policy` 拦截域名。
 
 ## <span class="concord-new-title">`#!append` / `#!replace`</span> {#list-order}
 
@@ -91,4 +91,4 @@ dns:
       - 10.0.0.54
 ```
 
-类型：映射，键为域名、`geosite:` 或 `rule-set:` 匹配项，值为服务器或服务器列表，省略时无域名级服务器条目并入；键中逗号分隔的匹配项会展开。每项为该匹配项指定解析服务器并落到配置的 `dns.nameserver-policy`，值写单值与单项列表相同，[`hosts`](hosts.md#hosts) 中 `server:` 形式的值也落到同一处。
+类型：映射，键可写精确域名、通配域名、`geosite:` 或 `rule-set:`；值为一个 DNS 服务器或服务器列表。多个服务器会并发查询并采用最先成功的结果；同一键可用逗号列出多个集合。

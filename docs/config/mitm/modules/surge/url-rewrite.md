@@ -1,12 +1,35 @@
-# <span class="concord-new-title">URL 重写</span> <span class="concord-new-badge">✦ Concord 新增</span> {#url-rewrite-page}
+# <span class="concord-new-title">URL 重写</span> {#url-rewrite}
 
-## <span class="concord-new-title">`[URL Rewrite]`</span> {#url-rewrite}
+`[URL Rewrite]` 用正则匹配完整请求 URL，可原地改写、返回重定向，或拒绝请求。
 
 ```text
 [URL Rewrite]
-^https://ads\.example\.com/ _ reject
-^https://api\.example\.com/v1/ https://api.example.com/v2/ 307
-^https://api\.example\.com/v1/ https://api.example.com/v2/
+^http://www\.google\.cn http://www.google.com header
+^http://yachen\.com https://yach.me 302
+^http://ad\.com/ad\.png _ reject
 ```
 
-动作省略时为 `header`，`reject` 等动作以 `_` 占替换 URL 的位置；行进入配置 `mitm.url-rewrite`、跟在配置自身行之后（模块间按模块顺序、段内按行序，省略本段时该列表保持不变），只执行第一条命中的行，`header` 改写后的新 URL 再由 `[Map Local]` 判定命中，拒绝与重定向直接应答。
+每行依次是正则、替换值和类型；类型省略时为 `header`。替换值支持 `$1` 等捕获组引用。仅经过 HTTP 引擎的请求适用；HTTPS 必须先启用对应主机的 MITM。
+
+## `header`
+#header
+
+直接修改请求，并在需要时将请求发往新主机；客户端不会收到重定向响应。多个规则命中时只执行第一条。替换 URL 必须是有效的 `http`、`https` 或 `ws` URL。
+
+```text
+^http://www\.google\.cn http://www.google.com header
+```
+
+## `302` 和 `307`
+#redirect
+
+向客户端返回重定向响应，替换值作为 `Location`。`307` 会保留原请求方法和正文，`302` 不保证这一点。
+
+```text
+^http://api\.example\.com/v1 https://api.example.com/v2 307
+```
+
+## `reject`
+#reject
+
+匹配后拒绝请求；替换值会被忽略，使用 `_` 占位。

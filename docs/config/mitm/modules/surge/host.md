@@ -1,45 +1,55 @@
-# <span class="concord-new-title">本地 DNS 映射</span> <span class="concord-new-badge">✦ Concord 引入</span> {#host}
+# <span class="concord-new-title">本地 DNS 映射</span> {#host}
+
+`[Host]` 类似 `/etc/hosts`，支持固定 IP、别名、通配符、指定 DNS 服务器和 DNS 脚本。条目从上到下匹配，第一条命中生效。
 
 ```text
 [Host]
-api.example.com = 1.2.3.4
-*.cdn.example.com = server:https://dns.example.com/dns-query
-```
-
-IP、别名与 `script:` 目标落入配置 `hosts`，`server:` 目标落入配置 `dns.nameserver-policy`，两个落点各有自己的同域名条目、互不覆盖；域名键按字面值且区分大小写匹配。同一落点内同键多行时最终条目为后行条目，与配置同键时最终条目为模块条目，省略本段时两个列表保持不变。
-
-## <span class="concord-new-title">`api.example.com = 1.2.3.4`</span> {#ip-target}
-
-```text
 api.example.com = 1.2.3.4, 5.6.7.8
-*.cdn.example.com = 1.2.3.4
+*.dev.example.com = 10.0.0.10
+www.example.com = origin.example.com
+private.example.com = server:1.1.1.1
+dynamic.example.com = script:resolve
 ```
 
-目标为一个或多个 IP，按书写顺序成为配置 `hosts` 中该域名的条目值。
+## IP 映射
+#ip
 
-## <span class="concord-new-title">`api.example.com = alias.example.com`</span> {#alias-target}
+值可以是一个或多个 IPv4/IPv6 地址，多个地址用逗号分隔。
+
+## 通配符
+#wildcard
+
+`*` 匹配任意长度字符串，`?` 匹配单个字符。匹配针对完整主机名，例如 `*.example.com` 不匹配 `example.com`，而 `*example.com` 可以匹配两者。
+
+## 别名
+#alias
+
+值为另一个主机名时按别名解析；目标名不会再次匹配 `[Host]`。可附加 `server:` 指定解析服务器：
 
 ```text
-api.example.com = alias.example.com, 1.2.3.4
+api.example.com = origin.example.com, server:https://dns.example/dns-query
 ```
 
-目标为别名域名，可与 IP 在同一行混合，混合时按书写顺序成为配置 `hosts` 中该域名的条目值。
+## 指定 DNS 服务器
+#server
 
-## <span class="concord-new-title">`api.example.com = server:223.5.5.5`</span> {#server}
+`server:` 后可写 IP、`IP:端口`、加密 DNS URL、`system` 或 `syslib`。
 
 ```text
-*.cdn.example.com = server:https://dns.example.com/dns-query
-api.example.com = server:223.5.5.5
+example.com = server:8.8.8.8
+local-device = server:system
 ```
 
-目标为单个 DNS 服务器（写法同 [`[General]`](general.md#dns-server) 的服务器项，含 IP、`system` 与各方案 URL），条目落入配置 `dns.nameserver-policy`，该域名对应这一个服务器。
+## DNS 脚本
+#script
 
-## <span class="concord-new-title">`api.example.com = script:resolve`</span> {#script-target}
+`script:<name>` 引用 `[Script]` 中 `type=dns` 的脚本：
 
 ```text
+[Host]
 api.example.com = script:resolve
 [Script]
-resolve = type=dns,script-path=https://cdn.test/resolve.js
+resolve = type=dns,script-path=resolve.js
 ```
 
-目标为 [`dns` 脚本](script.md#dns) 的名称，条目落入配置 `hosts`、该域名由同名 `dns` 脚本回答解析结果；脚本可在本模块的 `[Script]` 段中声明，也可为配置自身声明的 `dns` 脚本。目标脚本未声明时，该目标被省略并记录警告；该行被拒绝，不写入最终 `hosts`。
+脚本名称必须对应已声明的 DNS 脚本。

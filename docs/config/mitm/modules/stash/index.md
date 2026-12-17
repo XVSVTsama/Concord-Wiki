@@ -4,7 +4,7 @@ description: "Concord MITM Stash 覆写（.stoverride）：顶层键、arguments
 
 # <span class="concord-new-title">Stash 覆写</span> <span class="concord-new-badge">✦ Concord 新增</span> {#stash}
 
-同一份 YAML 可含下文各顶层键，`arguments` 参数值在启用时选定；未声明的键不覆盖现有配置：
+Stash 覆写文件是一份 YAML。可以组合使用下列顶层键；未声明的键不覆盖现有配置，`arguments` 只用于生成当前覆写的参数表单：
 
 ```yaml
 name: Example

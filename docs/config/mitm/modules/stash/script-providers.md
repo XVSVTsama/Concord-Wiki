@@ -1,6 +1,6 @@
 # <span class="concord-new-title">管理脚本</span> <span class="concord-new-badge">✦ Concord 新增</span> {#script-providers}
 
-`script-providers` 按脚本名给出脚本本体，键与 `http.script`、`cron.script` 的 `name` 对应，同一项可被多处以同一 `name` 引用：
+`script-providers` 按脚本名给出脚本本体，键与 `http.script`、`cron.script` 的 `name` 对应；同一脚本可以被多处引用：
 
 ```yaml
 script-providers:
@@ -11,7 +11,7 @@ script-providers:
       $done();
 ```
 
-脚本本体取同项的 `url`、`path`、`payload` 之一，优先级即此序。
+脚本本体从同项的 `url`、`path`、`payload` 三者中取一个；模块按此顺序选择。
 
 ## <span class="concord-new-field">url</span> {#url}
 

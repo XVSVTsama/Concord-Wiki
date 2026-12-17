@@ -1,6 +1,6 @@
 # <span class="concord-new-title">覆写参数</span> <span class="concord-new-badge">✦ Concord 新增</span> {#arguments}
 
-`arguments` 是参数名到声明的映射，每个参数名是一个键、其值是含下文各键的映射，参数值在启用时选定，引用写法见 [`${args.region}`](#args-fill)：
+`arguments` 用于为覆写声明可填写的参数。参数只在当前覆写中生效，不会写入最终配置；正文中用 `${args.<参数名>}` 引用，声明顺序就是表单显示顺序：
 
 ```yaml
 arguments:
@@ -26,7 +26,7 @@ arguments:
     type: select
 ```
 
-取值：`input`、`select`、`switch`，省略时按 `input`；`switch` 的值为布尔，`switch` 与数字参数在整串引用处保留布尔/数字类型、其余参数的值为字符串，见[填充](#args-fill)。
+取值为 `input`、`select` 或 `switch`，省略时为 `input`。`input` 是输入框，`select` 是单选列表，`switch` 是开关；开关值为布尔值。
 
 ## <span class="concord-new-field">title</span> {#title}
 
@@ -61,7 +61,7 @@ arguments:
       - JP
 ```
 
-类型：列表，省略时为空；给出 `type: select` 的选项、顺序即选项顺序，每项写标量或 `{value, label}`；映射项只读取 `value`，`label` 不保留为选项值。选项全为整数时参数值为数字、整串引用处为数字类型。
+类型：列表，仅用于 `type: select`。每项可以是标量，也可以是 `{value, label}`；`value` 是写入配置的值，`label` 是表单显示文字。选项值须同为字符串或同为整数且不能重复；`default` 必须是其中一个值。
 
 ## <span class="concord-new-field">value-type</span> {#value-type}
 
@@ -69,11 +69,11 @@ arguments:
     value-type: integer
 ```
 
-取值：`integer`，省略时参数值按字符串（`options` 全为整数的 `select` 除外）；`value-type: integer` 使该参数的值接受 JSON Number，整串引用处最终为数字、串内引用处为数字的文本，不校验是否为整数。
+取值为 `integer`。用于 `input` 时把参数作为整数；省略时文本参数为字符串，`select` 的类型由其选项值决定。
 
 ## <span class="concord-new-field">${args.region}</span> {#args-fill}
 
-`${args.<名>}` 引用处最终为选定值，未选定时为声明的 `default`；引用出现在映射的值与列表项的字符串中，嵌套的映射与列表中同样填充，映射的键名处不填充，同一字符串可含多处引用、逐处替换：
+`${args.<名>}` 只能出现在覆写正文的值中，不能出现在键名、展示字段或参数声明中。引用会递归填充映射和列表中的字符串；用户填写的内容不会再次展开：
 
 ```yaml
 http:
@@ -91,7 +91,7 @@ http:
       timeout: "${args.retries}"
 ```
 
-最终值保留参数类型：`switch` 为布尔、数字参数为数字、其余为字符串。
+字符串只有一个引用时保留参数类型：开关为布尔、整数参数为数字，其余为字符串。
 
 ### <span class="concord-new-title">串内引用</span> {#args-in-string}
 
@@ -107,7 +107,7 @@ http:
       argument: "${args.region|json}"
 ```
 
-该处为该值的 JSON 写法：字符串带引号，布尔与数字为其 JSON 形式。
+`|json` 将值编码为 JSON：字符串带引号并转义特殊字符，布尔和数字按 JSON 原样输出，适合拼入脚本的 JSON 参数。
 
 ### <span class="concord-new-title">`$${args.region}`</span> {#args-escaped}
 

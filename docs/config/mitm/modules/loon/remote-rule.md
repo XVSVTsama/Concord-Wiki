@@ -1,5 +1,7 @@
 # <span class="concord-new-title">远程规则集</span> <span class="concord-new-badge">✦ Concord 引入</span> {#remote-rule}
 
+Loon 官方插件规则的策略限于 `DIRECT`、`REJECT` 系列与 `PROXY`，未指定时默认 `DIRECT`；`PROXY` 表示用户选择的策略组。以下 URL 规则集参数是 Concord 模块接受的输入格式。
+
 ### <span class="concord-new-title">URL</span> {#url}
 
 ```text
@@ -25,7 +27,7 @@ https://cdn.test/rules.txt,Proxy,policy=DIRECT
 https://cdn.test/rules.txt,Proxy,tag=示例
 ```
 
-`tag` 会被忽略；远程规则集名称由 URL 计算哈希生成。与 `policy`、`enabled` 的先后不限。
+`tag` 是远程规则集名称，省略时不设置名称；与 `policy`、`enabled` 的先后不限。
 
 ### <span class="concord-new-title">enabled</span> {#enabled}
 

@@ -1,6 +1,6 @@
 # <span class="concord-new-title">mock</span> <span class="concord-new-badge">✦ Concord 新增</span> {#http-mock}
 
-每项是一个映射，给命中的请求一个静态应答，请求不发往上游，只执行第一条命中的项：
+Mock 直接返回静态响应，请求不会发往上游；按列表顺序只执行第一条命中的项。需要动态响应时使用 JavaScript 脚本：
 
 ```yaml
 http:
@@ -18,7 +18,7 @@ http:
     - match: ^https://api\.example\.com/ping
 ```
 
-类型：URL 正则，必填。正则对完整 URL 做搜索匹配，区分大小写，决定该项应答哪些请求。
+类型：URL 正则，必填。正则对完整 URL 做搜索匹配，区分大小写。
 
 ## <span class="concord-new-field">text</span> {#mock-text}
 

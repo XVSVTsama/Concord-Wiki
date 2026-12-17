@@ -1,5 +1,5 @@
 ---
-description: "Concord MITM Loon 插件：[Argument] 参数、[Rewrite] 旧式与新式行、新式脚本行。"
+description: "Concord MITM Loon 插件模块的结构、参数、规则、复写与脚本语法。"
 ---
 
 # <span class="concord-new-title">Loon 插件</span> <span class="concord-new-badge">✦ Concord 新增</span> {#loon}
@@ -21,7 +21,7 @@ cron "0 9 * * *" then script("https://cdn.test/daily.js") with tag="Daily"
 hostname = api.example.com, ads.example.com
 ```
 
-参数值可在模块设置中更改，`{host}` 替换为参数 `host` 的值；`[Rule]` 行未写策略时策略为 `DIRECT`。`[General]` 的 Surge 键、`[Rule]` 的基本写法与 `[Script]` 的旧式行在 [Surge 模块](../surge/index.md) 中；元数据中没有 `#!category` 时，`#!tag=<分类>` 是分类展示文字。
+Loon 插件是规则、复写、脚本等配置的集合，可同时包含 `[General]`、`[Rule]`、`[Rewrite]`、`[Host]`、`[Script]` 与 `[MITM]`。插件规则未指定策略时默认为 `DIRECT`；插件规则可使用 `DIRECT`、`REJECT` 系列和 `PROXY`，其中 `PROXY` 表示用户选择的策略组。
 
 ## <span class="concord-new-title">参数</span> {#argument}
 

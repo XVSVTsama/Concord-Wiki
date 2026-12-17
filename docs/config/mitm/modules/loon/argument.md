@@ -1,6 +1,6 @@
 # <span class="concord-new-title">参数</span> <span class="concord-new-badge">✦ Concord 新增</span> {#argument}
 
-参数值可在模块设置中更改：
+`[Argument]` 声明插件设置中的输入项；用户可在插件设置中填写或选择值：
 
 ```text
 名 = 控件[,值…][,type=string|number|boolean][,tag=<标签>][,desc=<说明>]

@@ -5,6 +5,10 @@ request if <条件> then <动作>[ | <动作>…]
 response if <条件> then <动作>[ | <动作>…]
 ```
 
+新版 Rewrite 语法适用于 HTTP 和已经解密的 HTTPS，并在规则匹配前执行。每条配置由阶段、条件和 Action 组成；同一行的 Action 按 `|` 从左到右执行。
+
+`request` 阶段可读取 URL、请求方法和请求 Header；`response` 阶段还可读取响应状态码与响应 Header。普通 Rewrite 不能混合请求 Action 和响应 Action；`response.body.mock(...)` 是例外，具体限制见 [Mock Body](#body-mock)。
+
 ```text
 request if ${request.method} == "POST" then request.header.set("X-Env", "prod")
 request if ${url} ~= /api/ then reject(403)
@@ -168,7 +172,7 @@ request if ${url} ~= /^https:\/\/old\.example\.com(\/.*)$/ as m then redirect(30
 request if ${url} ~= /ads/ then reject(403, "blocked")
 ```
 
-以该状态码应答，正文省略时为空，状态码取 200–599；条件对象不含响应，命中即应答，不向上游发送。
+以该状态码应答，正文省略时为空，状态码取 100–599；条件对象不含响应，命中即应答，不向上游发送。
 
 ## <span class="concord-new-title">reject_img</span> {#reject-img}
 
@@ -176,7 +180,7 @@ request if ${url} ~= /ads/ then reject(403, "blocked")
 request if ${url} ~= /ads/ then reject_img(200)
 ```
 
-以该状态码应答 1×1 GIF，状态码取 200–599，条件对象不含响应。
+以该状态码应答 1×1 GIF，状态码取 100–599，条件对象不含响应。
 
 ## <span class="concord-new-title">reject_dict</span> {#reject-dict}
 
@@ -184,7 +188,7 @@ request if ${url} ~= /ads/ then reject_img(200)
 request if ${url} ~= /ads/ then reject_dict(200)
 ```
 
-以该状态码应答 `{}`，状态码取 200–599，条件对象不含响应。
+以该状态码应答 `{}`，状态码取 100–599，条件对象不含响应。
 
 ## <span class="concord-new-title">reject_array</span> {#reject-array}
 
@@ -192,7 +196,7 @@ request if ${url} ~= /ads/ then reject_dict(200)
 request if ${url} ~= /ads/ then reject_array(200)
 ```
 
-以该状态码应答 `[]`，状态码取 200–599，条件对象不含响应。
+以该状态码应答 `[]`，状态码取 100–599，条件对象不含响应。
 
 ## <span class="concord-new-title">reject_video</span> {#reject-video}
 
@@ -200,7 +204,7 @@ request if ${url} ~= /ads/ then reject_array(200)
 request if ${url} ~= /ads/ then reject_video(200)
 ```
 
-以该状态码应答空的 `video/mp4` 正文，状态码取 200–599，条件对象不含响应。
+以该状态码应答空的 `video/mp4` 正文，状态码取 100–599，条件对象不含响应。
 
 ## <span class="concord-new-title">request.header.add / response.header.add</span> {#header-add}
 
