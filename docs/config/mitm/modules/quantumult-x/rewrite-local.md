@@ -30,6 +30,6 @@ host-suffix, ads.example.com, reject
 ^https://ads\.example\.com/ url reject-dict
 ```
 
-重写行进入 `mitm.url-rewrite`。
+URL 重写进入 `mitm.url-rewrite`；头部重写、正文重写、Map Local 与脚本分别进入 `mitm.header-rewrite`、`mitm.body-rewrite`、`mitm.map-local`、`mitm.script`。
 
 ### <span class="concord-new-title">MITM 键行</span> {#rewrite-local-mitm-key}

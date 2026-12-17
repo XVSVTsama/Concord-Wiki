@@ -2,7 +2,7 @@
 
 ```text
 [MITM]
-hostname = %APPEND% *.example.com, -ads.example.com
+hostname = %APPEND% -ads.example.com, *.example.com
 SKIP-SERVER-CERT-VERIFY = true
 ```
 
@@ -11,12 +11,12 @@ SKIP-SERVER-CERT-VERIFY = true
 ## <span class="concord-new-title">hostname</span> {#hostname}
 
 ```text
-hostname = %APPEND% *.example.com, -ads.example.com
+hostname = %APPEND% -ads.example.com, *.example.com
 hostname = %INSERT% api.example.com
 hostname = %APPEND% cdn?.example.com, api.example.com:8443
 ```
 
-主机列表（主机语法同配置的 `hostname`，[MITM](../../hostname.md#hostname-语法)），条目进入配置 `mitm.hostname`、位置由值首标记决定，同标记的行按模块顺序与行序排列，本键条目同时决定 `skip-server-cert-verify` 适用的主机范围。
+主机列表（主机语法同配置的 `hostname`，[MITM](../../hostname.md#hostname-语法)），条目进入配置 `mitm.hostname`、位置由值首标记决定，同标记的行按模块顺序与行序排列，本键条目同时决定 `skip-server-cert-verify` 适用的主机范围。列表按首个匹配项决定结果；排除项须放在覆盖它的宽规则之前，否则宽规则会先命中并遮住排除。
 
 ### <span class="concord-new-title">%INSERT%</span> {#insert}
 
@@ -29,7 +29,7 @@ hostname = %INSERT% api.example.com
 ### <span class="concord-new-title">%APPEND%</span> {#append}
 
 ```text
-hostname = %APPEND% *.example.com, -ads.example.com
+hostname = %APPEND% -ads.example.com, *.example.com
 hostname = cdn.example.com
 ```
 
@@ -56,7 +56,7 @@ h2 = true
 ## skip-server-cert-verify {#skip-server-cert-verify}
 
 ```text
-hostname = %APPEND% *.example.com, -ads.example.com
+hostname = %APPEND% -ads.example.com, *.example.com
 skip-server-cert-verify = true
 ```
 

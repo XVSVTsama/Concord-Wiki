@@ -92,7 +92,7 @@ cron "0 9 * * *" then script("daily.js") with tag="Daily", enable=${enabled}
 generic then script("tool.js") with debug=true
 ```
 
-`debug` 取 `true`/`false` 或开关参数 `${名}`，缺省 `false`，开关参数无值时按 `false`。
+`debug` 取 `true`/`false` 或开关参数 `${名}`，缺省 `false`，开关参数无值时按 `false`；该值在 Concord 中无效果。
 
 ### <span class="concord-new-title">tag</span> {#tag}
 
@@ -108,7 +108,7 @@ cron "0 9 * * *" then script("daily.js") with tag="Daily"
 generic then script("tool.js") with img_url="icon.png"
 ```
 
-`img_url` 的内容按字面值使用，省略时无。
+`img_url` 的内容按字面值读取，省略时无；该值在 Concord 中无效果。
 
 ### <span class="concord-new-title">timeout</span> {#timeout}
 

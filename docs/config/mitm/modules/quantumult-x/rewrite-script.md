@@ -6,7 +6,7 @@ description: "Concord MITM Quantumult X 重写：script-request-header、script-
 
 ## <span class="concord-new-title">脚本路径</span> {#rewrite-script-path}
 
-脚本类类型的参数首个字段是脚本路径，必填：远程 URL，或相对路径（模块附件）。
+脚本类类型的参数首个字段是脚本路径，必填：远程 URL，或相对路径（模块附件）；其余空白分隔字段会丢弃。
 
 ## <span class="concord-new-title">脚本名</span> {#rewrite-script-name}
 
@@ -26,7 +26,7 @@ description: "Concord MITM Quantumult X 重写：script-request-header、script-
 
 ## <span class="concord-new-title">运行超时</span> {#rewrite-script-timeout}
 
-运行超时默认 5 秒。
+运行超时默认 5 秒；脚本行中的额外 `timeout` 字段不生效。
 
 ## <span class="concord-new-title">`script-request-header`</span> {#script-request-header}
 

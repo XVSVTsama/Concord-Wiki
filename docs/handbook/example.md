@@ -347,9 +347,12 @@ mesh:
     state-dir: ''       # 状态目录，默认主目录下 tailscale
     ephemeral: false    # 临时节点，默认 false
     accept-routes: false # 接受子网路由，默认 false
+    inbound:             # tailnet 对等节点可访问的设备回环端口
+      tcp: [8080]
+      udp: [41641]
     exit-node: ''       # 出口节点 IP/名称或 auto:any，默认不用
     exit-node-allow-lan-access: false # 用出口节点时仍访问局域网，默认 false
-    dialer-proxy: ''    # 节点自身流量经此拨出
+    dialer-proxy: ''    # 节点自身的流式连接经此拨出，WireGuard UDP 套接字仍在设备上
     interface-name: ''  # 节点出站接口，默认随顶层
     routing-mark: 0     # 节点路由标记，默认随顶层
 ```

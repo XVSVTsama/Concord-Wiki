@@ -165,7 +165,7 @@ mitm:
 
 ### <span class="concord-new-field">内建策略</span> {#module-policy-builtins}
 
-`DIRECT`、`REJECT`。以上内建策略不经映射。
+`DIRECT`、`REJECT`、`REJECT-DROP`、`REJECT-NO-DROP`、`REJECT-TINYGIF`、`REJECT-DICT`、`REJECT-ARRAY`、`REJECT-200`。以上内建策略不经映射。
 
 ## <span class="concord-new-field">module-language</span> {#module-language}
 

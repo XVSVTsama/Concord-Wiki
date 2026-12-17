@@ -9,11 +9,11 @@ description: "Concord MITM：hostname、hostname-disabled、skip-server-cert-ver
 ```{.yaml linenums="1"}
 mitm:
   hostname:
-    - "*.example.com"
     - "-ads.example.com"
+    - "*.example.com"
 ```
 
-要解密的主机列表，默认为空。没写进来的 HTTPS 主机不会被解密。
+要解密的主机列表，默认为空。没写进来的 HTTPS 主机不会被解密。按列表顺序取首个匹配项；排除项放在宽规则后可能不会生效。
 
 ### <span class="concord-new-field">`*.example.com, api.example.com`</span> {#hostname-语法}
 

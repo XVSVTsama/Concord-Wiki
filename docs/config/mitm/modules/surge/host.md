@@ -6,7 +6,7 @@ api.example.com = 1.2.3.4
 *.cdn.example.com = server:https://dns.example.com/dns-query
 ```
 
-IP、别名与 `script:` 目标落入配置 `hosts`，`server:` 目标落入配置 `dns.nameserver-policy`，两个落点各有自己的同域名条目、互不覆盖；同一落点内同域名多行时最终条目为后行条目，与配置同域名时最终条目为模块条目，省略本段时两个列表保持不变。
+IP、别名与 `script:` 目标落入配置 `hosts`，`server:` 目标落入配置 `dns.nameserver-policy`，两个落点各有自己的同域名条目、互不覆盖；域名键按字面值且区分大小写匹配。同一落点内同键多行时最终条目为后行条目，与配置同键时最终条目为模块条目，省略本段时两个列表保持不变。
 
 ## <span class="concord-new-title">`api.example.com = 1.2.3.4`</span> {#ip-target}
 
@@ -42,4 +42,4 @@ api.example.com = script:resolve
 resolve = type=dns,script-path=https://cdn.test/resolve.js
 ```
 
-目标为 [`dns` 脚本](script.md#dns) 的名称，条目落入配置 `hosts`、该域名由同名 `dns` 脚本回答解析结果；脚本可在本模块的 `[Script]` 段中声明，也可为配置自身声明的 `dns` 脚本。
+目标为 [`dns` 脚本](script.md#dns) 的名称，条目落入配置 `hosts`、该域名由同名 `dns` 脚本回答解析结果；脚本可在本模块的 `[Script]` 段中声明，也可为配置自身声明的 `dns` 脚本。目标脚本未声明时，该目标被省略并记录警告；该行被拒绝，不写入最终 `hosts`。

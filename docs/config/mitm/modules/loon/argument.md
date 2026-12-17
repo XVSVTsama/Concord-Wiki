@@ -103,7 +103,7 @@ response if ${enabled} == true then response.header.set("X-Host", "${host}")
 cron "0 9 * * *" then script("daily.js", {${host}, ${enabled}})
 ```
 
-键是参数名，值保留声明类型，见[新式脚本](script.md#script-new)；`input`/`select` 没有缺省值且未填值时参数没有值，脚本参数对象中记为 `null`，`enable`、`timeout` 选项中无值参数的生效值见[新式脚本](script.md#script-new)的对应选项。
+键是参数名，值保留声明类型，见[新式脚本](script.md#script-new)；`input` 未声明值且未填值时参数没有值，脚本参数对象中记为 `null`；`select` 至少有一个选项，始终以首项为缺省值。`enable`、`timeout` 选项中无值参数的生效值见[新式脚本](script.md#script-new)的对应选项。
 
 ## <span class="concord-new-title">argument=[{host},{enabled}]</span> {#argument-list}
 

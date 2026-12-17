@@ -16,10 +16,9 @@ DOMAIN-SUFFIX,example.com
 ```text
 https://cdn.test/rules.txt,Proxy
 https://cdn.test/rules.txt
-https://cdn.test/rules.txt,Proxy,tag=示例
 ```
 
-引用一个远程规则集。
+引用一个远程规则集；同行的 `tag` 不生效。
 
 ### <span class="concord-new-title">DIRECT</span> {#direct}
 

@@ -27,7 +27,7 @@ script-providers:
     path: clean.js
 ```
 
-类型：字符串。省略时取同项的 `payload`；`url` 已给时以 `url` 为准。
+类型：字符串。`http://` 或 `https://` 开头时按远程 URL 读取；其他写法必须对应模块附件，缺少附件时该脚本被拒绝或忽略。省略时取同项的 `payload`；`url` 已给时以 `url` 为准。
 
 ## <span class="concord-new-field">payload</span> {#payload}
 

@@ -22,6 +22,9 @@ mesh:
     hostname: laptop
     auth-key: tskey-auth-xxxx
     accept-routes: true
+    inbound:
+      tcp: [8080]
+      udp: [41641]
 ```
 
 各类型的字段与行为见对应页面。

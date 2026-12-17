@@ -70,7 +70,7 @@ max-body-size: 10485760
 body-buffer: 83886080
 ```
 
-请求与响应正文合计的缓冲上限。默认 `80 MiB`。
+请求与响应正文合计的缓冲上限。正数值低于 `max-body-size` 时按 `max-body-size` 取值。默认 `80 MiB`。
 
 #### <span class="concord-new-field">未写 body-buffer</span> {#body-buffer-unset}
 
@@ -82,7 +82,7 @@ body-buffer: 83886080
 script-memory: 503316480
 ```
 
-脚本内存总量上限。默认 `480 MiB`。
+脚本内存总量上限。默认 `480 MiB`。配置值必须不小于 `script-concurrency`，否则配置被拒。
 
 #### <span class="concord-new-field">每个并发脚本</span> {#script-memory-per-script}
 

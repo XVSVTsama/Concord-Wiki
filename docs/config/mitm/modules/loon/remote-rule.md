@@ -25,7 +25,7 @@ https://cdn.test/rules.txt,Proxy,policy=DIRECT
 https://cdn.test/rules.txt,Proxy,tag=示例
 ```
 
-`tag` 是该远程规则集的名称，省略时无名称，与 `policy`、`enabled` 的先后不限。
+`tag` 会被忽略；远程规则集名称由 URL 计算哈希生成。与 `policy`、`enabled` 的先后不限。
 
 ### <span class="concord-new-title">enabled</span> {#enabled}
 

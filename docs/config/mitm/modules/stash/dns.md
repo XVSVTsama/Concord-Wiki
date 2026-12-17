@@ -10,7 +10,7 @@ dns:
     example.com: 8.8.8.8
 ```
 
-各键默认为空。
+未声明的键不覆盖现有配置。
 
 ## <span class="concord-new-title">`1.1.1.1` / `system` / `tls://dns.example.com`</span> {#server-forms}
 
@@ -30,13 +30,12 @@ dns:
     - https://dns.example.com/dns-query
     - http://dns.example.com/dns-query
     - quic://dns.example.com
-    - system://
-    - dhcp://
-    - rcode://
+    - dhcp://eth0
+    - rcode://success
     - h3://dns.example.com/dns-query
 ```
 
-`system` / `syslib` 按 `system://` 计，`h3://` 开头的地址按带 `#h3=true` 的 `https` 地址计。
+带协议的地址在 `://` 后须有非空参数，如 `dhcp://eth0`、`rcode://success`，不要直接写空的 `system://`、`dhcp://` 或 `rcode://`。裸写 `system` / `syslib` 会转为内部的 `system://`。`dhcp://` 地址按系统 DNS 处理，不启动 DHCP 客户端，也不绑定指定接口；`h3://` 地址按 HTTPS 处理，无片段时加 `#h3=true`，已有片段时追加 `&h3=true`。
 
 ## <span class="concord-new-title">`#!append` / `#!replace`</span> {#list-order}
 
@@ -69,7 +68,7 @@ dns:
     - 223.5.5.5
 ```
 
-类型：服务器列表或单值，省略时配置的 `dns.default-nameserver` 不变；落到配置的 `dns.default-nameserver`，是解析其他 DNS 服务器域名时用的默认服务器列表，标记与顺序语义同 `nameserver`。
+类型：服务器列表或单值，省略时配置的 `dns.default-nameserver` 不变；落到配置的 `dns.default-nameserver`，是解析其他 DNS 服务器域名时用的默认服务器列表。最终列表不能为空，每项须为纯 IP，`system` 可作为例外；标记与顺序语义同 `nameserver`。
 
 ## <span class="concord-new-field">fake-ip-filter</span> {#fake-ip-filter}
 
@@ -79,7 +78,7 @@ dns:
     - "*.example.com"
 ```
 
-类型：列表或单值，每项一个域名模式，省略时配置的 `dns.fake-ip-filter` 不变；落到配置的 `dns.fake-ip-filter`，命中的域名不走 fake-ip，每项原样进入列表、写法同配置的条目，标记与顺序语义同 `nameserver`。
+类型：列表或单值，每项一个域名匹配项，省略时配置的 `dns.fake-ip-filter` 不变；落到配置的 `dns.fake-ip-filter`，每项原样进入列表，标记与顺序语义同 `nameserver`。条目可写 `geosite:`、`rule-set:` 前缀，逗号分隔的值会展开为多个条目。命中后的地址类型取决于现有 `fake-ip-filter-mode`：blacklist 使用 real-IP，whitelist 使用 fake-IP，rule 由规则动作决定；本模块只修改列表，不设置 mode。
 
 ## <span class="concord-new-field">nameserver-policy</span> {#nameserver-policy}
 
@@ -92,4 +91,4 @@ dns:
       - 10.0.0.54
 ```
 
-类型：映射，键为域名、值为服务器或服务器列表，省略时无域名级服务器条目并入；每项为该域名指定解析服务器并落到配置的 `dns.nameserver-policy`，值写单值与单项列表相同，[`hosts`](hosts.md#hosts) 中 `server:` 形式的值也落到同一处。
+类型：映射，键为域名、`geosite:` 或 `rule-set:` 匹配项，值为服务器或服务器列表，省略时无域名级服务器条目并入；键中逗号分隔的匹配项会展开。每项为该匹配项指定解析服务器并落到配置的 `dns.nameserver-policy`，值写单值与单项列表相同，[`hosts`](hosts.md#hosts) 中 `server:` 形式的值也落到同一处。

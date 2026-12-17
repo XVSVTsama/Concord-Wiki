@@ -1,6 +1,6 @@
 # <span class="concord-new-title">force-http-engine</span> <span class="concord-new-badge">✦ Concord 新增</span> {#http-force-http-engine}
 
-每项一个主机，写法同 Surge `[General]` 的 `force-http-engine-hosts`，可带端口与 `*` 通配；省略时无主机并入：
+每项一个主机，写法同 Surge `[General]` 的 `force-http-engine-hosts`，可带端口、`*` 与 `?` 通配；省略时无主机并入：
 
 ```yaml
 http:

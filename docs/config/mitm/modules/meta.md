@@ -45,7 +45,7 @@ description: "Concord MITM 模块：注释行与 #!name、#!desc、#!author、#!
 
 ### <span class="concord-new-field">#!system=iOS</span> {#meta-system}
 
-适用系统
+仅展示当前环境值；不负责启用或停用模块。模块是否保留由 `#!requirement` 控制。
 
 ### <span class="concord-new-field">#!tag=example</span> {#meta-tag}
 

@@ -34,7 +34,7 @@ http:
       base64: 'CgVUZXJyeQ=='
 ```
 
-类型：字符串，base64 编码。解码后为应答正文，缺省 `Content-Type` 为 `application/octet-stream`；与 `text` 都给时以 `base64` 为准。
+类型：字符串，使用标准 base64 编码。按标准 base64 解码后为应答正文，缺省 `Content-Type` 为 `application/octet-stream`；与 `text` 都给时以 `base64` 为准。
 
 ## <span class="concord-new-field">status-code</span> {#mock-status-code}
 

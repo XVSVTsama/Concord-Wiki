@@ -74,4 +74,4 @@ http-response-jq ^https://api\.example\.com/ empty
 
 ### <span class="concord-new-field">嵌套层数与时限</span> {#body-jq-limits}
 
-正文 JSON 嵌套层数上限为 128 层。整阶段时限为 5 秒。
+正文 JSON 嵌套深度最多 127 层。每次 jq 执行的时间预算为 5 秒；正文读取、排队等前置处理不计入该预算，因此整个正文重写阶段耗时可能超过 5 秒。

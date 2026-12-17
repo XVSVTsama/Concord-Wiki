@@ -32,6 +32,8 @@ host-suffix, example.com, direct
 
 ### <span class="concord-new-title">选项段</span> {#options-part}
 
+`force-cellular`、`multi-interface`、`multi-interface-balance` 与 `via-interface` 选项会被过滤，不映射到配置。
+
 ```text
 ip-cidr, 203.0.113.0/24, proxy, no-resolve
 host-suffix, example.com, proxy, extended-matching

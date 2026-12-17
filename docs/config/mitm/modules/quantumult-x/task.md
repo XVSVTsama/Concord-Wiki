@@ -16,7 +16,7 @@ event-interaction <脚本>[,参数…]
 0 9 * * * https://cdn.test/daily.js, tag=Daily, enabled=false
 ```
 
-脚本后的参数以逗号分隔，逐个 `名=值`，参数名不分大小写，按出现顺序判定。
+脚本后的参数以逗号分隔，逐个 `名=值`，参数名不分大小写，按出现顺序判定。`require-devices` 不满足时本行可能被拒绝或忽略；`img-url` 是未知参数，不生效。
 
 ### <span class="concord-new-title">`mitm.script`</span> {#task-target}
 
@@ -43,7 +43,7 @@ event-interaction <脚本>[,参数…]
 
 ### <span class="concord-new-title">段的字符</span> {#cron-chars}
 
-各段只由字母、数字与 `*?/,-#` 组成。
+各段只由字母、数字与 `*?/,-` 组成，不接受 `#`。
 
 ### <span class="concord-new-title">段的写法</span> {#cron-forms}
 
@@ -88,7 +88,7 @@ event-interaction <脚本>[,参数…]
 
 ### <span class="concord-new-title">`$cronexp`</span> {#cron-cronexp}
 
-脚本中 `$cronexp` 是本行的 cron 表达式原文。
+脚本中 `$cronexp` 是本行 cron 表达式按空白拆分后再用单个空格连接的结果；连续空格与 tab 会折叠。
 
 ### <span class="concord-new-title">手动运行</span> {#cron-manual}
 

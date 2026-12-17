@@ -33,7 +33,7 @@ rule-providers:
     format: mrs
 ```
 
-取值：`yaml`、`text`、`mrs`，省略时 `yaml`；对 `url` 的远程内容与内联内容同等适用，`behavior: classical` 时格式为 `yaml` 或 `text`。
+取值：`yaml`、`text`、`mrs`，省略时 `yaml`；远程内容按 `format` 读取，内联内容直接按 `behavior` 解释，`behavior: classical` 时格式为 `yaml` 或 `text`。
 
 ## <span class="concord-new-field">type</span> {#type}
 
@@ -51,7 +51,7 @@ rule-providers:
       - tracker.example.net
 ```
 
-类型：列表；`type: inline` 时的规则集内容，每项随 `behavior` 的形态，省略时该规则集无内联内容。
+类型：列表；`type: inline` 时必须提供的规则集内容，每项随 `behavior` 的形态。缺少 `payload` 会拒绝整个规则集，空列表可以通过。
 
 ## <span class="concord-new-field">url</span> {#url}
 

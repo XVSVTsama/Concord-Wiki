@@ -64,7 +64,7 @@ host-suffix, ads.example.com, reject
 
 ## <span class="concord-new-title">MitM 解密键</span> {#mitm-keys}
 
-裸行与 `[mitm]` 段内的 MITM 键：`hostname`、`skip_validating_cert`、`skip_src_ip`、`hostname-disabled`、`h2`、`skip-server-cert-verify`、`client-source-address`。
+裸行或 `[mitm]` 段均可写：`hostname`、`skip_validating_cert`、`skip_src_ip`；仅 `[mitm]` 段可写：`hostname-disabled`、`h2`、`skip-server-cert-verify`、`client-source-address`。
 
 [MitM 解密键](mitm.md)
 

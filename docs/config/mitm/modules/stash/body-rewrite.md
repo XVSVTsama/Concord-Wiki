@@ -16,7 +16,7 @@ http:
 
 ## <span class="concord-new-title">键路径</span> {#body-rewrite-key-path}
 
-键路径同 Loon，如 `data.ads[0].id`，可带 `$` 或 `$.` 前缀；`json-add`、`json-replace` 写入的值写成 JSON 时为该 JSON 值，否则为该字符串。
+键路径同 Loon，如 `data.ads[0].id`，可带 `$` 或 `$.` 前缀；`json-add`、`json-replace` 写入的值写成 JSON 时为该 JSON 值，否则为该字符串。`json-add`、`json-replace`、`json-del` 的参数按空白分词；前两者再将路径和值配对，路径和值中不能直接保留空格。
 
 ## <span class="concord-new-title">replace-regex</span> {#body-rewrite-replace-regex}
 
@@ -24,7 +24,7 @@ http:
 
 ## <span class="concord-new-title">jq</span> {#body-rewrite-jq}
 
-参数是 jq 表达式，取行尾余下文本，可含空格；对正文跑 jq。
+参数是 jq 表达式，取行尾余下文本，可含空格；对正文跑 jq。正文不是合法 JSON 时保留原文。
 
 ## <span class="concord-new-title">json-add</span> {#body-rewrite-json-add}
 

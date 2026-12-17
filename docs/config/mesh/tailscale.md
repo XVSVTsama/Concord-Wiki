@@ -16,6 +16,9 @@ mesh:
     hostname: laptop
     auth-key: tskey-auth-xxxx
     accept-routes: true
+    inbound:
+      tcp: [8080]
+      udp: [41641]
 ```
 
 `enable: true` 才加入。省略 `enable`、`mesh.tailscale:` 为空或 `enable: false` 时
@@ -80,6 +83,18 @@ mesh:
 
 可选值 `true/false`，默认 `false`
 
+## inbound
+
+```{.yaml linenums="1"}
+mesh:
+  tailscale:
+    inbound:
+      tcp: [8080]
+      udp: [41641]
+```
+
+控制 tailnet 对等节点可访问设备回环地址的端口。键为 `tcp`、`udp`，值为端口列表；省略或空映射时不开放端口。核心独立运行时读取配置文件中的值；由宿主驱动运行时，使用宿主请求的端口并忽略配置文件中的值。
+
 ## exit-node
 
 出口节点，填节点 IP 或名称，或 `auto:any` 自动选择。默认为空，空为不用出口节点。首尾空白忽略。
@@ -104,7 +119,7 @@ mesh:
 
 ## dialer-proxy
 
-节点自身流量（控制、DERP 与 WireGuard UDP）经此出站拨出，默认为空。
+节点自身的流式连接（控制、DERP 等）经此出站拨出，WireGuard UDP 套接字仍在设备上，默认为空。
 不能填 `TAILSCALE`。
 
 ```{.yaml linenums="1"}
@@ -188,8 +203,8 @@ Tailscale 服务地址 `100.100.100.100` 与 `fd7a:115c:a1e0::53` 不提供服�
 
 ### dialer-proxy
 
-节点的全部自身流量经 `dialer-proxy` 发送，UDP 关联掉线后退避重建。
-该路径上超过 4096 字节的 UDP 包被丢弃；
+节点自身的流式连接经 `dialer-proxy` 发送，WireGuard UDP 套接字仍在设备上。
+4096 字节限制只适用于 TailnetSession 数据报路径，不适用于上述 `dialer-proxy` 流量；
 
 ### ping
 

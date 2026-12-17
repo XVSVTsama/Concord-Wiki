@@ -61,7 +61,7 @@ arguments:
       - JP
 ```
 
-类型：列表，省略时为空；给出 `type: select` 的选项、顺序即选项顺序，每项写标量或 `{value, label}`，选项全为整数时参数值为数字、整串引用处为数字类型。
+类型：列表，省略时为空；给出 `type: select` 的选项、顺序即选项顺序，每项写标量或 `{value, label}`；映射项只读取 `value`，`label` 不保留为选项值。选项全为整数时参数值为数字、整串引用处为数字类型。
 
 ## <span class="concord-new-field">value-type</span> {#value-type}
 
@@ -69,7 +69,7 @@ arguments:
     value-type: integer
 ```
 
-取值：`integer`，省略时参数值按字符串（`options` 全为整数的 `select` 除外）；`value-type: integer` 使该参数的值为数字，整串引用处最终为数字、串内引用处为数字的文本。
+取值：`integer`，省略时参数值按字符串（`options` 全为整数的 `select` 除外）；`value-type: integer` 使该参数的值接受 JSON Number，整串引用处最终为数字、串内引用处为数字的文本，不校验是否为整数。
 
 ## <span class="concord-new-field">${args.region}</span> {#args-fill}
 

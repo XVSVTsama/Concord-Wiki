@@ -56,11 +56,9 @@ dns-server = udp://…, tcp://…, tls://…, https://…, http://…, quic://�
 
 DNS 服务器列表：`system`、`syslib` 为系统 DNS，其余为对应方案的 URL。
 
-只给本键时，条目按值首标记落入配置 `dns.nameserver`。
+只给本键时，所有条目按值首标记落入配置 `dns.nameserver`。
 
-与 `encrypted-dns-server` 同时给出时，`dns.nameserver` 为后者的服务器。
-
-本键的明文 IP 与 `system` 条目按标记落入 `dns.default-nameserver`；URL 形式的条目不进入该列表。
+与 `encrypted-dns-server` 同时给出时，后者按标记落入 `dns.nameserver`；本键的明文 IP 与 `system` 条目按标记落入 `dns.default-nameserver`，URL 形式的条目不进入该列表。
 
 省略时两个列表均保持不变。
 

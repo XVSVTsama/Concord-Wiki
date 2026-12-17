@@ -33,10 +33,18 @@ $prefs.valueForKey("key")
 ### <span class="concord-new-field">$prefs.setValueForKey</span> {#prefs-setvalueforkey}
 
 ```javascript
-$prefs.setValueForKey("key")
+$prefs.setValueForKey("value", "key")
 ```
 
 同 `$persistentStore` 的写。
+
+### <span class="concord-new-field">$prefs.removeAllValues</span> {#prefs-removeallvalues}
+
+```javascript
+$prefs.removeAllValues()
+```
+
+无操作，始终返回 `false`，不会删除任何值。
 
 ### <span class="concord-new-field">$prefs.removeValueForKey</span> {#prefs-removevalueforkey}
 

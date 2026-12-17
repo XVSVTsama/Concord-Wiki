@@ -18,7 +18,7 @@ http:
       name: clean
 ```
 
-类型：字符串，必填；脚本名，也是 `script-providers` 的键，本体取同名项的 `url`、`path` 或 `payload`，同一 `name` 可出现在多个项中、分别挂在不同的 `match` 与 `type` 上。
+类型：字符串，必填；脚本名，也是 `script-providers` 的键，本体取同名项的 `url`、`path` 或 `payload`，同一 `name` 可出现在多个项中、分别挂在不同的 `match` 与 `type` 上。未声明的脚本名会使该项被拒绝并忽略。
 
 ## <span class="concord-new-field">type</span> {#script-type}
 
@@ -34,7 +34,7 @@ http:
       match: ^https://api\.example\.com/
 ```
 
-类型：URL 正则，必填；对完整 URL 做搜索匹配、区分大小写，`type: response` 时匹配的仍是原请求的 URL。
+类型：URL 正则，必填；对完整 URL 做搜索匹配、区分大小写，`type: response` 时匹配请求脚本与 URL 重写完成后的最终上游 URL。
 
 ## <span class="concord-new-field">require-body</span> {#script-require-body}
 
@@ -42,7 +42,7 @@ http:
       require-body: true
 ```
 
-类型：布尔，省略时 `false`；`true` 时等完整正文到达再运行，正文在 `$request.body` 或 `$response.body`，`false` 时头部到达即运行、`body` 不出现，`binary-mode` 与 `max-size` 只在读正文时起作用。
+类型：布尔，省略时 `false`；`true` 时等完整正文到达再运行，正文在 `$request.body` 或 `$response.body`，`false` 时头部到达即运行、`body` 不出现，`binary-mode` 与 `max-size` 只在读正文时起作用。正文超限、编码不适或不是文本时会跳过脚本；底层读取失败会保留失败流，不保证继续透传。
 
 ## <span class="concord-new-field">binary-mode</span> {#script-binary-mode}
 
@@ -50,7 +50,7 @@ http:
       binary-mode: true
 ```
 
-类型：布尔，省略时 `false`；决定 `body` 的形式，`false` 时是字符串、`true` 时是 `ArrayBuffer`。
+类型：布尔，省略时 `false`；决定 `body` 的形式，`false` 时是字符串、`true` 时是 `Uint8Array`。
 
 ## <span class="concord-new-field">max-size</span> {#script-max-size}
 
@@ -74,4 +74,8 @@ http:
       argument: "region=${args.region}"
 ```
 
-类型：字符串，省略时为空；传给脚本的参数，脚本以 `$argument` 读取，含 `${args.<名>}` 时先按[填充规则](arguments.md#args-fill)替换，如上例最终为 `region=` 加选定的 `region` 值。
+类型：字符串，省略时为 `undefined`；传给脚本的参数，脚本以 `$argument` 读取，含 `${args.<名>}` 时先按[填充规则](arguments.md#args-fill)替换，如上例最终为 `region=` 加选定的 `region` 值。
+
+## <span class="concord-new-field">$done</span> {#script-done}
+
+请求与响应脚本的 `$done` 返回形式随阶段而异：请求可改 URL、请求头和请求体，也可直接应答或中止；响应可改状态码、响应头、响应体和尾部，也可中止，详见 [`$done` 返回结果](../../runtime-done.md#done-http-request)。`require-body: false` 时返回 `body` 会中止脚本。

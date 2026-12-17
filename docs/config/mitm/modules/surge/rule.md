@@ -297,7 +297,7 @@ RULE-SET,Mine,REJECT
 RULE-SET,rules.list,REJECT
 ```
 
-载荷为规则集来源（URL 为远程规则集，`LAN`、`SYSTEM` 为内建集，`Mine` 为 `[Ruleset Mine]` 声明的内联集，相对路径为 `attachments` 给出的文件），集内规则命中时本行命中；`no-resolve` 与 URL 来源的 `update-interval=<秒>` 适用于本类型，最终规则为配置规则提供者加一条 `RULE-SET` 规则。
+载荷为规则集来源（URL 为远程规则集，`LAN`、`SYSTEM` 为内建集，`Mine` 为 `[Ruleset Mine]` 声明的内联集，相对路径为 `attachments` 给出的文件），集内规则命中时本行命中；`no-resolve` 与 URL 来源的 `update-interval=<秒>` 适用于本类型，最终规则为配置规则提供者加一条 `RULE-SET` 规则。集内再嵌套 `RULE-SET` 或 `DOMAIN-SET` 时拒绝该条目。
 
 ## <span class="concord-new-title">DOMAIN-SET</span> {#domain-set}
 
@@ -305,7 +305,7 @@ RULE-SET,rules.list,REJECT
 DOMAIN-SET,https://cdn.test/domains.list,REJECT
 ```
 
-载荷为域名集来源、写法同 `RULE-SET`，文件是一行一域名；`no-resolve` 与 URL 来源的 `update-interval=<秒>` 适用于本类型，最终规则为域名行为的配置规则提供者加一条 `RULE-SET` 规则。
+载荷为域名集来源、写法同 `RULE-SET`，文件是一行一域名；`no-resolve` 与 URL 来源的 `update-interval=<秒>` 适用于本类型，最终规则为域名行为的配置规则提供者加一条 `RULE-SET` 规则。集内再嵌套 `RULE-SET` 或 `DOMAIN-SET` 时拒绝该条目。
 
 ## <span class="concord-new-title">AND</span> {#and}
 
@@ -346,7 +346,7 @@ GEOIP,CN,DIRECT,no-resolve
 DOMAIN-SUFFIX,example.com,Proxy,extended-matching
 ```
 
-带本选项时域名同时匹配 SNI 与 Host 头，省略时按通常的域名匹配判定。
+只有启用嗅探时，本选项才使域名同时匹配拨号主机名、SNI 与 Host 头；未启用嗅探时按通常的域名匹配判定。
 
 ## <span class="concord-new-title">requires-resolve</span> {#requires-resolve}
 
@@ -363,4 +363,4 @@ RULE-SET,https://cdn.test/rules.list,REJECT,update-interval=86400
 RULE-SET,https://cdn.test/rules.list,REJECT,update-interval=-1
 ```
 
-适用于 URL 来源的 [`RULE-SET`](#rule-set) 与 [`DOMAIN-SET`](#domain-set)，值为更新间隔的秒数，负数时不更新，省略时为宿主缺省。
+适用于 URL 来源的 [`RULE-SET`](#rule-set) 与 [`DOMAIN-SET`](#domain-set)，选项键名 `update-interval` 区分大小写，值为更新间隔的秒数，负数时不更新，省略时为宿主缺省。

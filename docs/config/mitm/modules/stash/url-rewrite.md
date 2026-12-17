@@ -12,7 +12,7 @@ http:
 
 ## <span class="concord-new-title">`^http://example\.com/ https://example.com/ 302`</span> {#url-rewrite-form}
 
-三段都以空格分隔、本身不含空格；正则对完整 URL 做搜索匹配，只执行第一条命中的项，替换只换命中的那一段（未命中的前后部分保留）且可引用捕获组。
+三段都以空格分隔、本身不含空格；`rewrite` 与 `url-rewrite` 按配置出现顺序合并，正则对完整 URL 做搜索匹配，只执行第一条命中的项，替换只换命中的那一段（未命中的前后部分保留）且可引用捕获组。
 
 拒绝与重定向直接应答，后续阶段不再执行；`transparent` / `header` 改写后，`mock` 按新 URL 判定命中。
 
