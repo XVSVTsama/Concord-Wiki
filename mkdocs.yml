@@ -342,14 +342,7 @@ nav:
     - 完整示例: handbook/example.md
   - 配置:
     - config/index.md
-    - 全局配置:
-      - 全局配置: config/general.md
-      - external-controller: config/general/external-controller.md
-      - profile: config/general/profile.md
-      - 出站: config/general/outbound.md
-      - TLS: config/general/tls.md
-      - Geo 数据: config/general/geo.md
-      - 内存看门狗: config/general/memory-watchdog.md
+    - 全局配置: config/general.md
     - DNS:
       - DNS配置: config/dns/index.md
       - DNS类型: config/dns/type.md
@@ -384,7 +377,6 @@ nav:
       - 通用字段: config/proxies/index.md
       - TLS配置: config/proxies/tls.md
       - 传输层配置: config/proxies/transport.md
-      - xhttp: config/proxies/transport/xhttp.md
       - dialer-proxy: config/proxies/dialer-proxy.md
       - 内置代理策略: config/proxies/built-in.md
       - DIRECT: config/proxies/direct.md
@@ -408,8 +400,6 @@ nav:
       - SSH: config/proxies/ssh.md
       - MASQUE: config/proxies/masque.md
       - OpenVPN: config/proxies/openvpn.md
-      - NaiveProxy: config/proxies/naive.md
-      - Gost relay: config/proxies/gost-relay.md
     - 代理集合:
       - 代理集合配置: config/proxy-providers/index.md
       - 代理集合内容: config/proxy-providers/content.md
@@ -420,12 +410,7 @@ nav:
       - 自动选择: config/proxy-groups/url-test.md
       - 自动回退: config/proxy-groups/fallback.md
       - 负载均衡: config/proxy-groups/load-balance.md
-      - Smart: config/proxy-groups/smart.md
-    - 路由规则:
-      - 路由规则: config/rules/index.md
-      - 域名与 IP 规则: config/rules/domain-ip.md
-      - 入站与进程规则: config/rules/inbound-process.md
-      - HTTP 与逻辑规则: config/rules/http-logic.md
+    - 路由规则: config/rules/index.md
     - 规则集合:
       - 规则集合: config/rule-providers/index.md
       - 规则集合内容: config/rule-providers/content.md
