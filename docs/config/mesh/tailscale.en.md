@@ -16,6 +16,9 @@ mesh:
     hostname: laptop
     auth-key: tskey-auth-xxxx
     accept-routes: true
+    inbound:
+      tcp: [8080]
+      udp: [41641]
 ```
 
 It joins only with `enable: true`. If `enable` is omitted, `mesh.tailscale:` is empty, or `enable: false`,
@@ -80,6 +83,18 @@ Accept the tailnet's subnet routes. Disabled by default.
 
 Allowed values: `true/false`. Default `false`
 
+## inbound
+
+```{.yaml linenums="1"}
+mesh:
+  tailscale:
+    inbound:
+      tcp: [8080]
+      udp: [41641]
+```
+
+Controls the ports on the device loopback address that tailnet peers may access. Keys are `tcp` and `udp`, with port lists as values; omitted or empty means no ports are opened. When the core runs independently, the values come from the configuration file; when driven by a host, the host request supplies the ports and configuration-file values are ignored.
+
 ## exit-node
 
 Exit node: give a node IP or name, or `auto:any` to select automatically. Default empty; empty means no exit node is used. Leading and trailing whitespace is ignored.
@@ -104,7 +119,7 @@ mesh:
 
 ## dialer-proxy
 
-The node's own traffic (control, DERP, and WireGuard UDP) is dialed through this outbound. Default empty.
+The node's own stream connections (control, DERP, and similar traffic) are dialed through this outbound; the WireGuard UDP socket remains on the device. Default empty.
 It cannot be `TAILSCALE`.
 
 ```{.yaml linenums="1"}
@@ -134,6 +149,8 @@ mesh:
 ```
 
 ## Routing and names
+
+### TAILSCALE
 
 With `enable: true`, the built-in outbound `TAILSCALE` is reserved. It does not count toward `include-all`, but does count toward `GLOBAL`.
 User proxies and proxy groups cannot take this name. Rules can also point traffic directly at `TAILSCALE`.
@@ -166,6 +183,8 @@ After logout (`mesh.logout`), or after a login URL successfully joins the networ
 This persists across reloads and restarts until the configuration switches to a different key.
 With `ephemeral: true`, this state is forgotten along with the memory.
 
+### mesh.status / mesh.watch
+
 Through JSON-RPC, the host observes node state, login state
 (`login.state`: `idle`, `fetching`, `ready` with `url`, `failed` with `error`),
 peer nodes, and traffic counters via `mesh.status` and `mesh.watch`, and controls the running node with `mesh.setExitNode`, `mesh.login`, `mesh.logout`, and
@@ -184,8 +203,8 @@ When the device network changes or TUN comes up, the node keeps its login and ad
 
 ### dialer-proxy
 
-All of the node's own traffic is sent through `dialer-proxy`; if the UDP association drops, it is rebuilt with backoff.
-UDP packets larger than 4096 bytes on that path are discarded;
+The node's own stream connections are sent through `dialer-proxy`; the WireGuard UDP socket remains on the device.
+The 4096-byte limit applies only to the TailnetSession datagram path, not to the `dialer-proxy` stream traffic;
 
 ### ping
 

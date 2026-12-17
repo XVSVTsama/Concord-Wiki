@@ -10,11 +10,11 @@ dns:
     example.com: 8.8.8.8
 ```
 
-Каждый ключ по умолчанию пуст.
+Незаявленные ключи не изменяют существующую конфигурацию.
 
 ## <span class="concord-new-title">`1.1.1.1` / `system` / `tls://dns.example.com`</span> {#server-forms}
 
-Формы серверов — как в `[General]` Surge:
+Адреса серверов поддерживают системный DNS, UDP, TCP, TLS, HTTPS, HTTP/3, QUIC, DHCP и локальные коды ответа:
 
 ```yaml
 dns:
@@ -30,13 +30,12 @@ dns:
     - https://dns.example.com/dns-query
     - http://dns.example.com/dns-query
     - quic://dns.example.com
-    - system://
-    - dhcp://
-    - rcode://
+    - dhcp://eth0
+    - rcode://success
     - h3://dns.example.com/dns-query
 ```
 
-`system` / `syslib` считаются как `system://`, адрес с `h3://` — как адрес `https` с `#h3=true`.
+`system` использует системный DNS; DoH3 использует адрес HTTPS с добавленным в конце `#h3=true` (в YAML его нужно заключать в кавычки). `rcode://<code>` напрямую возвращает код ответа DNS и может перехватывать домены в `nameserver-policy`.
 
 ## <span class="concord-new-title">`#!append` / `#!replace`</span> {#list-order}
 

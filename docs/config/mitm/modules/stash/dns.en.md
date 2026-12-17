@@ -10,11 +10,11 @@ dns:
     example.com: 8.8.8.8
 ```
 
-Every key defaults to empty.
+Undeclared keys leave the existing configuration unchanged.
 
 ## <span class="concord-new-title">`1.1.1.1` / `system` / `tls://dns.example.com`</span> {#server-forms}
 
-Server forms follow Surge `[General]`:
+Server addresses support system DNS, UDP, TCP, TLS, HTTPS, HTTP/3, QUIC, DHCP, and local response codes:
 
 ```yaml
 dns:
@@ -30,13 +30,12 @@ dns:
     - https://dns.example.com/dns-query
     - http://dns.example.com/dns-query
     - quic://dns.example.com
-    - system://
-    - dhcp://
-    - rcode://
+    - dhcp://eth0
+    - rcode://success
     - h3://dns.example.com/dns-query
 ```
 
-`system` / `syslib` count as `system://`, and an `h3://` address counts as an `https` address with `#h3=true`.
+`system` uses the system DNS; DoH3 uses an HTTPS address with `#h3=true` appended (quote it in YAML). `rcode://<code>` returns a DNS response code directly and can intercept domains in `nameserver-policy`.
 
 ## <span class="concord-new-title">`#!append` / `#!replace`</span> {#list-order}
 

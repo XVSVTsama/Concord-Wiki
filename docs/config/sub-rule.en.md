@@ -2,7 +2,7 @@
 
 `sub-rules` defines named rule lists that can be referenced from the main rules with `SUB-RULE`.
 
-Keys are sub-rule names; values are lists of rule strings. Правила те же, что и в основных правилах; see [routing rules](rules/index.md).
+Keys are sub-rule names; values are lists of rule strings. The rules use the same syntax as the main rules; see [routing rules](rules/index.md).
 
 ```{.yaml linenums="1"}
 sub-rules:
@@ -23,16 +23,16 @@ rules:
 
 In the main rules, write `SUB-RULE,(condition),sub-rule-name`.
 
-When a connection satisfies the condition in parentheses, matching proceeds through the corresponding sub-rule list in order. The matched rule decides the outbound.
+When a connection satisfies the condition in parentheses, matching proceeds through the corresponding sub-rule list in order. The matched rule decides the outbound; if no sub-rule matches, matching returns to the parent rules.
 
 Multiple conditions can be combined inside the parentheses.
 
-A sub-rule can itself reference other sub-rules with `SUB-RULE`. Sub-rules must not reference each other cyclically; a cyclic reference causes an error when the configuration is loaded.
+A sub-rule can itself reference other sub-rules with `SUB-RULE`.
 
-Referencing a non-existent sub-rule name inside a sub-rule also causes an error when the configuration is loaded.
+Referencing a non-existent sub-rule name inside a sub-rule causes an error when the configuration is loaded. The `rule` field of `listeners` also takes a sub-rule name.
 
-If the target of a `SUB-RULE` in the main rules is not a sub-rule name but the name of an existing proxy or proxy group, that rule never matches and a hint is shown. If the target is neither, loading the configuration fails with an error.
+If the target of a `SUB-RULE` in the main rules is not a sub-rule name but the name of an existing proxy or proxy group, that rule is accepted but never matches. If the target is neither, loading the configuration fails with an error.
 
-The `rule` field of `listeners` also takes a sub-rule name. So does the `target-sub-rule` field of the rematch outbound.
+The `target-sub-rule` field of the rematch outbound also takes a sub-rule name. If it cannot be found, rematching falls back to the main rules.
 
 Connections from the corresponding inbound or outbound start matching from that sub-list.

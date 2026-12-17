@@ -21,7 +21,7 @@ cron "0 9 * * *" then script("https://cdn.test/daily.js") with tag="Daily"
 hostname = api.example.com, ads.example.com
 ```
 
-Argument values can be changed in the module settings, and `{host}` is replaced by the value of the `host` argument; a `[Rule]` line without a policy has the policy `DIRECT`. The Surge keys in `[General]`, the basic form of `[Rule]`, and legacy `[Script]` lines are in [Surge modules](../surge/index.md); when the metadata has no `#!category`, `#!tag=<category>` is the category display text.
+A Loon plugin is a collection of configuration for rules, rewrites, and scripts. It can contain `[General]`, `[Rule]`, `[Rewrite]`, `[Host]`, `[Script]`, and `[MITM]`. A plugin rule without a policy defaults to `DIRECT`; plugin rules can use `DIRECT`, the `REJECT` family, and `PROXY`, where `PROXY` means the policy group selected by the user.
 
 ## <span class="concord-new-title">Arguments</span> {#argument}
 

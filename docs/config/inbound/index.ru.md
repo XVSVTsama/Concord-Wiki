@@ -103,8 +103,8 @@ tuic-server:
   # users: # TUIC v5; можно настраивать вместе с token
   #   00000000-0000-0000-0000-000000000000: PASSWORD-0
   #   00000000-0000-0000-0000-000000000001: PASSWORD-1
-  certificate:./server.crt
-  private-key:./server.key
+  certificate: ./server.crt
+  private-key: ./server.key
   congestion-controller: bbr
   # cwnd: 0 # начальное окно перегрузки BBR (пакеты), 0 — значение по умолчанию 32
   max-idle-time: 15000

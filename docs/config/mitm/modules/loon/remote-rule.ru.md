@@ -1,5 +1,7 @@
 # <span class="concord-new-title">Удалённые наборы правил</span> <span class="concord-new-badge">✦ Введено в Concord</span> {#remote-rule}
 
+Правила официальных плагинов Loon ограничены `DIRECT`, семейством `REJECT` и `PROXY`; при пропуске политика по умолчанию — `DIRECT`, а `PROXY` означает выбранную пользователем группу политик. Параметры URL набора правил ниже — формат ввода, принимаемый модулем Concord.
+
 ### <span class="concord-new-title">URL</span> {#url}
 
 ```text

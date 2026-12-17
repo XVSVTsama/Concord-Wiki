@@ -15,10 +15,10 @@ listeners:
     max-realms-per-ip: 4 # лимит Realm на один IP клиента, 0 — без ограничения
     trusted-proxy-header: "" # заголовок запроса, из которого читается настоящий IP клиента, например X-Forwarded-For
     realm-name-pattern: "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$" # регулярное выражение, которому должно соответствовать имя Realm
-    # certificate:./server.crt # PEM-текст сертификата или путь к сертификату внутри домашнего каталога
-    # private-key:./server.key # PEM-текст закрытого ключа или путь к закрытому ключу внутри домашнего каталога
+    # certificate: ./server.crt # PEM-текст сертификата или путь к сертификату внутри домашнего каталога
+    # private-key: ./server.key # PEM-текст закрытого ключа или путь к закрытому ключу внутри домашнего каталога
     # client-auth-type: "" # mTLS, см. «Поля TLS» в общих полях
-    # client-auth-cert:./client-ca.crt
+    # client-auth-cert: ./client-ca.crt
     # ech-key: |
     #   -----BEGIN ECH KEYS-----
     #...

@@ -82,7 +82,7 @@ hosts:
 # ===== DNS =====
 dns:
   enable: true          # Enable the built-in DNS, default false; nameserver must not be empty when enabled
-  cache-algorithm: lru  # Cache algorithm, default lru
+  cache-algorithm: lru  # Cache algorithm, lru/arc, default lru
   cache-max-size: 0     # Cache capacity (entries), default 0 (4096)
   prefer-h3: false      # Prefer HTTP/3 for DoH, default false
   listen: ''            # DNS service listen address:port, default empty (not listening)

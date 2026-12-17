@@ -11,10 +11,10 @@ listeners:
       - TOKEN
     # users: # TUIC v5; можно настраивать вместе с token
     #   00000000-0000-0000-0000-000000000000: PASSWORD-0
-    certificate:./server.crt # PEM-текст сертификата или путь к сертификату внутри домашнего каталога
-    private-key:./server.key # PEM-текст закрытого ключа или путь к закрытому ключу внутри домашнего каталога
+    certificate: ./server.crt # PEM-текст сертификата или путь к сертификату внутри домашнего каталога
+    private-key: ./server.key # PEM-текст закрытого ключа или путь к закрытому ключу внутри домашнего каталога
     # client-auth-type: "" # mTLS, см. «Поля TLS» в общих полях
-    # client-auth-cert:./client-ca.crt
+    # client-auth-cert: ./client-ca.crt
     congestion-controller: bbr # cubic / new_reno / bbr
     # cwnd: 0 # начальное окно перегрузки BBR (пакеты), 0 — значение по умолчанию 32
     # bbr-profile: "" # standard / conservative / aggressive, по умолчанию standard

@@ -1,5 +1,7 @@
 # <span class="concord-new-title">Remote rule sets</span> <span class="concord-new-badge">✦ Introduced in Concord</span> {#remote-rule}
 
+Loon plugin rules are limited to `DIRECT`, the `REJECT` family, and `PROXY`; when omitted, the policy defaults to `DIRECT`, and `PROXY` means the policy group selected by the user. The URL rule-set parameters below are the input format accepted by the Concord module.
+
 ### <span class="concord-new-title">URL</span> {#url}
 
 ```text

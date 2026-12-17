@@ -147,3 +147,22 @@ argument={host,enabled}
 ```
 
 Аргументы соответствуют по имени и сохраняют тип, а аргумент без значения — `null`.
+
+## <span class="concord-new-title">Сопоставление и выполнение</span> {#matching}
+
+Для скриптов Request и Response выбирается не более одного правила — первое по порядку конфигурации, условие которого полностью совпало; Cron, Network Changed и Generic не используют правило первого совпадения HTTP-скриптов. Response Script должен содержать проверку URL регулярным выражением как обязательное условие и не может использовать именованные захваты `as`.
+
+Условия HTTP поддерживают `==` (точное сравнение с совпадающим типом), `~=` (поиск регулярным выражением), `&&`, `||` и скобки, приоритет: сравнение > `&&` > `||`. Доступны `${url}`, `${request.method}`, `${request.header['name']}`, `${response.status}`, `${response.header['name']}` и аргументы плагина; на стадии запроса нельзя читать переменные ответа, поиск заголовков нечувствителен к регистру, отсутствующий заголовок — `null`, существующий пустой заголовок — `""`.
+
+Условия не могут читать тело Request или Response; для чтения тела используйте `requires_body`, а затем обрабатывайте `$request.body` или `$response.body` в JavaScript.
+
+## <span class="concord-new-title">Устаревший синтаксис</span> {#legacy}
+
+Устаревшие строки Script по-прежнему поддерживаются; новые или сохранённые конфигурации используют новый формат. Типичное преобразование:
+
+```text
+# Устаревший
+http-request ^https?:\/\/api\.example\.com script-path=request.js,requires-body=true,timeout=20,tag=Request
+# Новый
+request if ${url} ~= /^https?:\/\/api\.example\.com/i then script("request.js") with tag="Request", timeout=20, requires_body=true
+```

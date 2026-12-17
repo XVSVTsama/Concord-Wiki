@@ -10,10 +10,10 @@ listeners:
     users:
       username1: password1
       username2: password2
-    certificate:./server.crt # PEM-текст сертификата или путь к сертификату внутри домашнего каталога
-    private-key:./server.key # PEM-текст закрытого ключа или путь к закрытому ключу внутри домашнего каталога
+    certificate: ./server.crt # PEM-текст сертификата или путь к сертификату внутри домашнего каталога
+    private-key: ./server.key # PEM-текст закрытого ключа или путь к закрытому ключу внутри домашнего каталога
     # client-auth-type: "" # mTLS, см. «Поля TLS» в общих полях
-    # client-auth-cert:./client-ca.crt
+    # client-auth-cert: ./client-ca.crt
     # ech-key: |
     #   -----BEGIN ECH KEYS-----
     #...

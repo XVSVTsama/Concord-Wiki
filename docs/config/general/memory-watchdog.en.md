@@ -1,6 +1,6 @@
 # Memory Watchdog
 
-## <span class="concord-new-field">memory-watchdog</span> <span class="concord-new-badge">✦ Concord 新增</span> {#_10}
+## <span class="concord-new-field">memory-watchdog</span> <span class="concord-new-badge">✦ New in Concord</span> {#_10}
 
 Process-level memory watchdog. Disabled by default.
 
@@ -30,6 +30,8 @@ With `memory-report-only: true`, memory pressure is still published and lossless
 
 ### Priority
 
-Priority: values explicitly set by the host through the `options` of RPC `config.apply`/`config.patch` > the configuration file.
+Priority: valid values explicitly set by the host through the `options` of RPC `config.apply`/`config.patch` > startup arguments > the configuration file.
+
+Only positive memory values override lower layers; only `true` boolean values override them. `0` and `false` do not override lower-layer settings.
 
 When the configuration file is reloaded via SIGHUP or the control API's `PUT /configs`, host overrides remain unchanged.

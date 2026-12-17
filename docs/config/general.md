@@ -65,7 +65,7 @@ lan-disallowed-ips:
 
 `http(s)`/`socks`/`mixed` 代理的用户验证，默认空。
 
-每项为 `用户名:密码`，密码可含冒号。
+每项为 `用户名:密码`，密码可含冒号；没有冒号的条目会被忽略。
 
 ```{.yaml linenums="1"}
 authentication:

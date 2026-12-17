@@ -1,6 +1,6 @@
 # Сторожевой таймер памяти
 
-## <span class="concord-new-field">memory-watchdog</span> <span class="concord-new-badge">✦ Concord 新增</span> {#_10}
+## <span class="concord-new-field">memory-watchdog</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#_10}
 
 Сторожевой таймер памяти на уровне процесса. По умолчанию отключён.
 
@@ -30,6 +30,8 @@ memory-report-only: false
 
 ### Приоритет
 
-Приоритет: значения, явно заданные хостом через `options` RPC `config.apply`/`config.patch` > файл конфигурации.
+Приоритет: допустимые значения, явно заданные хостом через `options` RPC `config.apply`/`config.patch` > аргументы запуска > файл конфигурации.
+
+Только положительные значения памяти переопределяют нижележащие уровни; только логическое `true` переопределяет их. `0` и `false` не переопределяют настройки нижнего уровня.
 
 При перезагрузке файла конфигурации через SIGHUP или `PUT /configs` управляющего API переопределения хоста сохраняются.

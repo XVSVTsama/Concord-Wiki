@@ -14,10 +14,10 @@ listeners:
         uuid: 9d0cb9d0-964f-4ef6-897d-6c6b3ccf9e68
     # ws-path: "/" # непустое значение включает транспорт WebSocket
     # grpc-service-name: "GunService" # непустое значение включает транспорт gRPC
-    certificate:./server.crt # PEM-текст сертификата или путь к сертификату внутри домашнего каталога
-    private-key:./server.key # PEM-текст закрытого ключа или путь к закрытому ключу внутри домашнего каталога
+    certificate: ./server.crt # PEM-текст сертификата или путь к сертификату внутри домашнего каталога
+    private-key: ./server.key # PEM-текст закрытого ключа или путь к закрытому ключу внутри домашнего каталога
     # client-auth-type: "" # mTLS, см. «Поля TLS» в общих полях
-    # client-auth-cert:./client-ca.crt
+    # client-auth-cert: ./client-ca.crt
     # ech-key: |
     #   -----BEGIN ECH KEYS-----
     #...

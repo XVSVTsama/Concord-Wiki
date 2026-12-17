@@ -82,7 +82,7 @@ hosts:
 # ===== DNS =====
 dns:
   enable: true          # включить встроенный DNS, по умолчанию false; при включении nameserver не должен быть пуст
-  cache-algorithm: lru  # алгоритм кэша, по умолчанию lru
+  cache-algorithm: lru  # алгоритм кэша, lru/arc, по умолчанию lru
   cache-max-size: 0     # размер кэша (записей), по умолчанию 0 (4096)
   prefer-h3: false      # предпочитать HTTP/3 для DoH, по умолчанию false
   listen: ''            # прослушивание DNS-сервера адрес:порт, по умолчанию пусто (не слушает)

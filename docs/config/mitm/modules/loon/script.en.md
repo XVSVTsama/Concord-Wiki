@@ -147,3 +147,22 @@ argument={host,enabled}
 ```
 
 Arguments correspond by name and keep their type, and a valueless argument is `null`.
+
+## <span class="concord-new-title">Matching and execution</span> {#matching}
+
+Request and Response scripts each select at most one rule, using the first rule in configuration order whose condition fully matches; Cron, Network Changed, and Generic do not use the HTTP scripts' first-match rule. A Response Script must include a URL regular-expression test as a necessary condition and cannot use `as` named captures.
+
+HTTP conditions support `==` (type-consistent exact comparison), `~=` (regular-expression search), `&&`, `||`, and parentheses, with precedence comparison > `&&` > `||`. Available variables include `${url}`, `${request.method}`, `${request.header['name']}`, `${response.status}`, `${response.header['name']}`, and plugin arguments; request stage cannot read response variables, header lookup is case-insensitive, a missing header is `null`, and an existing empty header is `""`.
+
+Conditions cannot read the Request or Response Body; use `requires_body` when the body is needed, then process `$request.body` or `$response.body` in JavaScript.
+
+## <span class="concord-new-title">Legacy syntax</span> {#legacy}
+
+Legacy Script lines remain supported; new or saved configurations use the new format. A common conversion is:
+
+```text
+# Legacy
+http-request ^https?:\/\/api\.example\.com script-path=request.js,requires-body=true,timeout=20,tag=Request
+# New
+request if ${url} ~= /^https?:\/\/api\.example\.com/i then script("request.js") with tag="Request", timeout=20, requires_body=true
+```
