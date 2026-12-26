@@ -1,0 +1,67 @@
+name: "文档错误"
+description: "页面内容与 Concord 实际行为不符"
+title: "[文档错误] "
+labels: ["docs-error"]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: "页面链接"
+      placeholder: "https://concord-wiki.sinking.top/..."
+    validations:
+      required: true
+  - type: dropdown
+    id: language
+    attributes:
+      label: "文档语言"
+      options:
+        - zh
+        - en
+        - ru
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: "所属范围"
+      options:
+        - config
+        - handbook
+        - api
+        - i18n
+        - site
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: "当前写法"
+    validations:
+      required: true
+  - type: textarea
+    id: correct
+    attributes:
+      label: "正确写法"
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: "依据（源码或官方文档链接）"
+    validations:
+      required: true
+  - type: textarea
+    id: version
+    attributes:
+      label: "对照的 Concord 版本/提交（本站基线见 CONCORD_BASELINE.md）"
+    validations:
+      required: false
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: "确认"
+      options:
+        - label: "我已搜索已有 Issue，没有重复"
+          required: true
+        - label: "我已提供依据链接（源码或官方文档）"
+          required: true

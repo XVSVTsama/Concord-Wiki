@@ -1,0 +1,59 @@
+name: "Site problem"
+description: "Display, search or broken-link problems"
+title: "[Site bug] "
+labels: ["site-bug"]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: "Page URL"
+      placeholder: "https://concord-wiki.sinking.top/en/..."
+    validations:
+      required: true
+  - type: dropdown
+    id: language
+    attributes:
+      label: "Documentation language"
+      options:
+        - zh
+        - en
+        - ru
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: "Area"
+      options:
+        - config
+        - handbook
+        - api
+        - i18n
+        - site
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: "Describe the problem"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "Expected behaviour"
+    validations:
+      required: false
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Browser / device / OS"
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: "Confirm"
+      options:
+        - label: "I searched existing issues and found no duplicate"
+          required: true

@@ -1,0 +1,67 @@
+name: "Documentation error"
+description: "Page content does not match actual Concord behaviour"
+title: "[Docs error] "
+labels: ["docs-error"]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: "Page URL"
+      placeholder: "https://concord-wiki.sinking.top/en/..."
+    validations:
+      required: true
+  - type: dropdown
+    id: language
+    attributes:
+      label: "Documentation language"
+      options:
+        - zh
+        - en
+        - ru
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: "Area"
+      options:
+        - config
+        - handbook
+        - api
+        - i18n
+        - site
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: "What the page currently says"
+    validations:
+      required: true
+  - type: textarea
+    id: correct
+    attributes:
+      label: "What it should say"
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: "Source (link to source code or official docs)"
+    validations:
+      required: true
+  - type: textarea
+    id: version
+    attributes:
+      label: "Concord version/commit checked against (site baseline: CONCORD_BASELINE.md)"
+    validations:
+      required: false
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: "Confirm"
+      options:
+        - label: "I searched existing issues and found no duplicate"
+          required: true
+        - label: "I provided a source link (source code or official docs)"
+          required: true

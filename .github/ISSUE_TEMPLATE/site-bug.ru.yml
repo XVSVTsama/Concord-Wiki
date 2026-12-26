@@ -1,0 +1,59 @@
+name: "Проблема сайта"
+description: "Проблемы отображения, поиска или битых ссылок"
+title: "[Проблема сайта] "
+labels: ["site-bug"]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: "Ссылка на страницу"
+      placeholder: "https://concord-wiki.sinking.top/ru/..."
+    validations:
+      required: true
+  - type: dropdown
+    id: language
+    attributes:
+      label: "Язык документации"
+      options:
+        - zh
+        - en
+        - ru
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: "Область"
+      options:
+        - config
+        - handbook
+        - api
+        - i18n
+        - site
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: "Описание проблемы"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "Ожидаемое поведение"
+    validations:
+      required: false
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Браузер / устройство / ОС"
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: "Подтверждение"
+      options:
+        - label: "Я проверил существующие issue, дубликата нет"
+          required: true

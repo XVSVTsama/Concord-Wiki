@@ -1,0 +1,67 @@
+name: "Ошибка в документации"
+description: "Содержимое страницы не соответствует фактическому поведению Concord"
+title: "[Ошибка] "
+labels: ["docs-error"]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: "Ссылка на страницу"
+      placeholder: "https://concord-wiki.sinking.top/ru/..."
+    validations:
+      required: true
+  - type: dropdown
+    id: language
+    attributes:
+      label: "Язык документации"
+      options:
+        - zh
+        - en
+        - ru
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: "Область"
+      options:
+        - config
+        - handbook
+        - api
+        - i18n
+        - site
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: "Что сейчас написано"
+    validations:
+      required: true
+  - type: textarea
+    id: correct
+    attributes:
+      label: "Как должно быть"
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: "Источник (ссылка на исходный код или официальную документацию)"
+    validations:
+      required: true
+  - type: textarea
+    id: version
+    attributes:
+      label: "Версия/коммит Concord, с которым сверялись (базовый коммит сайта: CONCORD_BASELINE.md)"
+    validations:
+      required: false
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: "Подтверждение"
+      options:
+        - label: "Я проверил существующие issue, дубликата нет"
+          required: true
+        - label: "Я предоставил ссылку на источник (исходный код или официальную документацию)"
+          required: true

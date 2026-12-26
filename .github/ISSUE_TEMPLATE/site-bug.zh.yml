@@ -1,0 +1,59 @@
+name: "站点问题"
+description: "页面显示、搜索、链接失效等问题"
+title: "[站点问题] "
+labels: ["site-bug"]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: "页面链接"
+      placeholder: "https://concord-wiki.sinking.top/..."
+    validations:
+      required: true
+  - type: dropdown
+    id: language
+    attributes:
+      label: "文档语言"
+      options:
+        - zh
+        - en
+        - ru
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: "所属范围"
+      options:
+        - config
+        - handbook
+        - api
+        - i18n
+        - site
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: "问题描述"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "期望表现"
+    validations:
+      required: false
+  - type: textarea
+    id: environment
+    attributes:
+      label: "浏览器 / 设备 / 系统"
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: "确认"
+      options:
+        - label: "我已搜索已有 Issue，没有重复"
+          required: true

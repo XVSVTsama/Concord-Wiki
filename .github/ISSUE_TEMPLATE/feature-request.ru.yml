@@ -1,0 +1,52 @@
+name: "Предложение функции"
+description: "Новая идея для сайта или структуры документации"
+title: "[Функция] "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: language
+    attributes:
+      label: "Язык документации"
+      options:
+        - zh
+        - en
+        - ru
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: "Область"
+      options:
+        - config
+        - handbook
+        - api
+        - i18n
+        - site
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: "Ваша идея"
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: "Зачем это нужно"
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: "Рассмотренные альтернативы"
+    validations:
+      required: false
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: "Подтверждение"
+      options:
+        - label: "Я проверил существующие issue, дубликата нет"
+          required: true

@@ -1,0 +1,54 @@
+name: "Отсутствующий контент / предложение дополнить"
+description: "Не описан параметр, функция или сценарий"
+title: "[Дополнение] "
+labels: ["content-gap"]
+body:
+  - type: dropdown
+    id: language
+    attributes:
+      label: "Язык документации"
+      options:
+        - zh
+        - en
+        - ru
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: "Область"
+      options:
+        - config
+        - handbook
+        - api
+        - i18n
+        - site
+    validations:
+      required: true
+  - type: textarea
+    id: missing
+    attributes:
+      label: "Чего не хватает"
+    validations:
+      required: true
+  - type: textarea
+    id: where
+    attributes:
+      label: "Куда следует добавить"
+    validations:
+      required: false
+  - type: textarea
+    id: evidence
+    attributes:
+      label: "Источник (ссылка на исходный код или официальную документацию)"
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: "Подтверждение"
+      options:
+        - label: "Я проверил существующие issue, дубликата нет"
+          required: true
+        - label: "Я предоставил ссылку на источник (исходный код или официальную документацию)"
+          required: true
