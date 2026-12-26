@@ -1,6 +1,6 @@
 # ShadowQUIC
 
-基于 QUIC，UDP 默认开启。
+ShadowQUIC 承载于 QUIC 协议之上，UDP 默认已经启用。
 
 ```{.yaml linenums="1"}
 proxies:
@@ -32,68 +32,68 @@ proxies:
 
 ## username
 
-认证用户名，可空。
+认证用的用户名，允许留空。
 
 ## password
 
-认证密码，可空。
+认证用的密码，允许留空。
 
 ## sni
 
-TLS 握手使用的 SNI。
+TLS 握手时发送的 SNI 名称。
 
 ## alpn
 
-应用层协议协商列表，默认 `h3`。
+ALPN 协商列表，默认值为 `h3`。
 
 ## quic-versions
 
-QUIC 版本列表（字符串数组），可选值含 `v1`，默认 `[v1]`。列表须包含 `v1`。
+QUIC 版本组成的字符串数组，可选项包含 `v1`，默认 `[v1]`；列表里必须包含 `v1`。
 
 ## udp-over-stream
 
-通过流传输 UDP（UDP over stream），默认关闭。
+是否把 UDP 放到流上传送（UDP over stream），默认关闭。
 
 ## keep-alive-interval
 
-保活心跳包的发送间隔，单位为毫秒。
+保活心跳包相隔多久发送一次，单位为毫秒。
 
 ## congestion-controller
 
-拥塞控制算法，可选值 `cubic`/`new_reno`/`bbr`/`bbr_meta_v1`/`bbr_meta_v2`，默认 `cubic`。
+拥塞控制算法，可取 `cubic`、`new_reno`、`bbr`、`bbr_meta_v1`、`bbr_meta_v2`，默认 `cubic`。
 
 ## up
 
-客户端上传速度。与 `down` 同时填写时协商 Brutal 速率控制，实际速率不超过服务端回告的接收速率；协商回应要求自动速率时回退到 BBR。
+客户端声明的上传速度。与 `down` 一起设置时会协商 Brutal 速率控制，实际发送速率以服务端回告的接收速率为上限；如果对端回应要求使用自动速率，则退回 BBR。
 
 ## down
 
-客户端请求的下载速度，作为接收速率请求发送给服务端，服务端发送速率不超过其 `up`。只填 `down` 时本端发送不进入 Brutal，回退到 BBR。
+客户端向服务端请求的下载速度，会作为接收速率上报，服务端据此限制其发送速率不超过自己的 `up`。只填写 `down` 时，本端发送方向不启用 Brutal，而使用 BBR。
 
 ## cwnd
 
-BBR 初始拥塞窗口大小（以数据包计），默认 `32`。仅用于 BBR 系（`bbr`/`bbr_meta_v1`/`bbr_meta_v2` 及 Brutal 回退的 BBR）。
+BBR 的初始拥塞窗口大小，以数据包个数计，默认 `32`。仅 BBR 系算法（`bbr`、`bbr_meta_v1`、`bbr_meta_v2`，以及 Brutal 回退后使用的 BBR）会使用它。
 
 ## bbr-profile
 
-BBR 激进程度，可选值 `standard`/`conservative`/`aggressive`。拥塞控制为 BBR 系（`bbr`/`bbr_meta_v1`/`bbr_meta_v2`）或 Brutal 回退到 BBR 时生效。
+BBR 的激进程度，可选 `standard`、`conservative`、`aggressive`。当拥塞控制为 BBR 系（`bbr`、`bbr_meta_v1`、`bbr_meta_v2`）或 Brutal 回退至 BBR 时生效。
 
 ## max-datagram-frame-size
 
-最大数据报帧大小，单位为字节，默认 `1400`。
+数据报帧的最大尺寸，单位为字节，默认 `1400`。
 
 ## max-open-streams
 
-同时打开流的最大数量，默认 `1024`。
+允许同时打开的最大流数量，默认 `1024`。
 
 ## recv-window-conn
 
-单条流的接收窗口，设为 `0` 时使用内部默认值。
+单条流的接收窗口；设为 `0` 时改用内核内部的默认值。
 
 ## recv-window
 
-连接级接收窗口，设为 `0` 时使用内部默认值。
+连接级的接收窗口；设为 `0` 时改用内核内部的默认值。
 
 ## disable-mtu-discovery
 
-禁用路径 MTU 发现，默认关闭。启用后使用固定的 MTU 大小。
+关闭路径 MTU 发现，默认不关闭；开启后会以固定 MTU 值发送。

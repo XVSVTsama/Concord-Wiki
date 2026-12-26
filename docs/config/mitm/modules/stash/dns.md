@@ -1,4 +1,4 @@
-# <span class="concord-new-title">DNS 服务</span> <span class="concord-new-badge">✦ Concord 引入</span> {#dns}
+# DNS 服务 {#dns}
 
 ```yaml
 dns:
@@ -10,11 +10,11 @@ dns:
     example.com: 8.8.8.8
 ```
 
-未声明的键不覆盖现有配置。
+模块只处理下面的 `nameserver`、`default-nameserver`、`fake-ip-filter` 与 `nameserver-policy`；其余键会被忽略，未声明的键也不会改动现有配置。
 
-## <span class="concord-new-title">`1.1.1.1` / `system` / `tls://dns.example.com`</span> {#server-forms}
+## 服务器地址 {#server-forms}
 
-服务器地址支持系统 DNS、UDP、TCP、TLS、HTTPS、HTTP/3、QUIC、DHCP 与本地响应码：
+服务器地址支持裸 IPv4/IPv6（IPv4 可带端口，IPv6 带端口时用方括号）、`system`、`syslib`、带协议前缀的各种传输方式，以及 `h3://` 和本地响应码写法：
 
 ```yaml
 dns:
@@ -35,11 +35,11 @@ dns:
     - h3://dns.example.com/dns-query
 ```
 
-`system` 使用系统 DNS；DoH3 使用 HTTPS 地址并在末尾加 `#h3=true`（YAML 中请加引号）。`rcode://<code>` 直接返回 DNS 响应码，可用于 `nameserver-policy` 拦截域名。
+除 `h3://` 外，带协议的写法要求 `://` 后的内容非空且不含空白。裸写 `system` 或 `syslib` 会被规范化为 `system://`。`dhcp://` 在运行时按系统 DNS 处理，不会启动 DHCP 客户端，也不绑定指定接口。`h3://` 会转换为 `https://...`：没有片段时追加 `#h3=true`，已有片段时追加 `&h3=true`。`rcode://<code>` 直接返回对应的 DNS 响应码，可在 `nameserver-policy` 中用来拦截域名。
 
-## <span class="concord-new-title">`#!append` / `#!replace`</span> {#list-order}
+## 列表顺序 {#list-order}
 
-三个列表键（`nameserver`、`default-nameserver`、`fake-ip-filter`）与配置对应列表的前后顺序由键行尾注释标记决定，列表内顺序即写出的顺序：
+`nameserver`、`default-nameserver`、`fake-ip-filter` 这三个列表键通过键所在行末尾的 `#!replace` / `#!append` 注释决定与目标配置列表的拼接顺序；列表内部元素的书写顺序保持不变：
 
 ```yaml
 dns:
@@ -47,9 +47,9 @@ dns:
     - 1.1.1.1
 ```
 
-无标记时本列表在前、配置对应列表在后；`#!append` 时配置对应列表在前、本列表在后；`#!replace` 时最终只有本列表。`nameserver-policy` 不带此标记语义。
+没有标记时，本列表排在配置原有列表之前；标 `#!append` 时排在原有列表之后；标 `#!replace` 时最终只保留本列表。`nameserver-policy` 不参与这种列表拼接。
 
-## <span class="concord-new-field">nameserver</span> {#nameserver}
+## nameserver {#nameserver}
 
 ```yaml
 dns:
@@ -58,9 +58,9 @@ dns:
     - https://dns.example.com/dns-query
 ```
 
-类型：服务器列表或单值，省略时配置的 `dns.nameserver` 不变；落到配置的 `dns.nameserver`，顺序由键行标记决定，见上。
+类型：DNS 服务器列表，也可以写单个服务器；省略时目标配置的 `dns.nameserver` 保持不变。这些值会写入 `dns.nameserver`，与原有列表的先后关系由键行标记决定，见上。
 
-## <span class="concord-new-field">default-nameserver</span> {#default-nameserver}
+## default-nameserver {#default-nameserver}
 
 ```yaml
 dns:
@@ -68,9 +68,9 @@ dns:
     - 223.5.5.5
 ```
 
-类型：服务器列表或单值，省略时配置的 `dns.default-nameserver` 不变；落到配置的 `dns.default-nameserver`，是解析其他 DNS 服务器域名时用的默认服务器列表。最终列表不能为空，每项须为纯 IP，`system` 可作为例外；标记与顺序语义同 `nameserver`。
+类型：服务器列表或单值；省略时目标配置的 `dns.default-nameserver` 保持不变。它写入 `dns.default-nameserver`，是解析其他 DNS 服务器域名时使用的默认服务器列表。最终列表不能为空，每项必须是纯 IP，`system` 是例外；键行标记的效果与 `nameserver` 相同。
 
-## <span class="concord-new-field">fake-ip-filter</span> {#fake-ip-filter}
+## fake-ip-filter {#fake-ip-filter}
 
 ```yaml
 dns:
@@ -78,9 +78,9 @@ dns:
     - "*.example.com"
 ```
 
-类型：列表或单值，每项一个域名匹配项，省略时配置的 `dns.fake-ip-filter` 不变；落到配置的 `dns.fake-ip-filter`，每项原样进入列表，标记与顺序语义同 `nameserver`。条目可写 `geosite:`、`rule-set:` 前缀，逗号分隔的值会展开为多个条目。命中后的地址类型取决于现有 `fake-ip-filter-mode`：blacklist 使用 real-IP，whitelist 使用 fake-IP，rule 由规则动作决定；本模块只修改列表，不设置 mode。
+类型：列表或单值，每项是一条域名匹配项；省略时目标配置的 `dns.fake-ip-filter` 保持不变。条目会原样进入 `dns.fake-ip-filter`，键行标记与顺序规则和 `nameserver` 相同。条目可使用 `geosite:` 或 `rule-set:` 前缀，前缀后可用逗号分隔多个名称；普通条目按域名模式解析。命中后的处理取决于现有 `fake-ip-filter-mode`：`blacklist` 使用 real-IP，`whitelist` 使用 fake-IP，`rule` 则由条目中的规则动作决定。本模块只修改列表，不会设置模式。
 
-## <span class="concord-new-field">nameserver-policy</span> {#nameserver-policy}
+## nameserver-policy {#nameserver-policy}
 
 ```yaml
 dns:
@@ -91,4 +91,4 @@ dns:
       - 10.0.0.54
 ```
 
-类型：映射，键可写精确域名、通配域名、`geosite:` 或 `rule-set:`；值为一个 DNS 服务器或服务器列表。多个服务器会并发查询并采用最先成功的结果；同一键可用逗号列出多个集合。
+类型：映射，键可以写精确域名、通配域名、`geosite:` 或 `rule-set:`，值是一个 DNS 服务器或服务器列表。一个键对应多个服务器时会并发查询，并采用最先可用的应答；同一个键中也可以用逗号并列多个名称。

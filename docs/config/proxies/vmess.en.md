@@ -51,36 +51,36 @@ proxies:
 
 ## uuid
 
-Required. The VMess user ID.
+Required; the VMess user ID.
 
 ## alterId
 
-When not `0`, the legacy protocol is enabled. Default: `0`.
+Enables the legacy protocol when the value is not `0`; default `0`.
 
 ## cipher
 
-Required. The encryption method. Possible values: `auto`/`none`/`zero`/`aes-128-gcm`/`aes-128-cfb`/`chacha20-poly1305`. `auto` selects `aes-128-gcm` or `chacha20-poly1305` depending on the platform.
+Required; specifies the encryption algorithm. Supports `auto`, `none`, `zero`, `aes-128-gcm`, `aes-128-cfb`, and `chacha20-poly1305`; `auto` chooses between `aes-128-gcm` and `chacha20-poly1305` according to the runtime platform.
 
 ## packet-encoding
 
-UDP packet encoding. Possible values: `packetaddr`/`packet` (packet-addr encoding)/`xudp`. If not set, the original encoding is used.
+Encoding method for UDP packets; can be `packetaddr`, `packet` (packet-addr encoding), or `xudp`; if not filled in, the original encoding is kept.
 
 ## packet-addr
 
-Uses packet-addr UDP encoding (`xudp` takes precedence). Disabled by default.
+Whether to use packet-addr as the UDP encoding (if `xudp` is also enabled, `xudp` takes precedence); disabled by default.
 
 ## xudp
 
-Uses XUDP encoding, taking precedence over `packet-addr` and `packet-encoding: packetaddr`. Disabled by default.
+Whether to use XUDP encoding; takes precedence over `packet-addr` and `packet-encoding: packetaddr`; disabled by default.
 
 ## global-padding
 
-A protocol parameter; when enabled, traffic is randomly padded. Disabled by default. Takes effect only with AEAD (`cipher: auto`/`aes-128-gcm`/`chacha20-poly1305`); ignored with `none`/`zero`/`aes-128-cfb`.
+Protocol parameter; when enabled, data is randomly padded in traffic. Disabled by default. It is effective only with AEAD encryption (`cipher` is `auto`, `aes-128-gcm`, or `chacha20-poly1305`), and is ignored for `none`, `zero`, and `aes-128-cfb`.
 
 ## authenticated-length
 
-A protocol parameter; enables length-block encryption. Disabled by default. Takes effect only with AEAD (`cipher: auto`/`aes-128-gcm`/`chacha20-poly1305`); ignored with `none`/`zero`/`aes-128-cfb`.
+Protocol parameter; when enabled, encrypts the length field. Disabled by default. Like the previous option, it is effective only with AEAD encryption (`cipher` is `auto`, `aes-128-gcm`, or `chacha20-poly1305`), and has no effect for `none`, `zero`, and `aes-128-cfb`.
 
 ## network
 
-The transport layer. Default: `tcp`. Possible values: `tcp`/`ws`/`httpupgrade`/`http`/`h2`/`grpc`/`xhttp`; see [Transport Layer Configuration](./transport.md).
+Specifies the transport layer; default `tcp`. Can be `tcp`, `ws`, `httpupgrade`, `http`, `h2`, `grpc`, or `xhttp`; see [Transport Configuration](./transport.md) for details.

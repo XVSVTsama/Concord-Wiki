@@ -11,7 +11,7 @@
       udp: true
       tls: true
       network: xhttp
-      alpn: [h2] # default h2; for h3 mode use [h3], for HTTP/1.1 mode use [http/1.1]
+      alpn: [h2] # 默认 h2；h3 模式填 [h3]，HTTP/1.1 模式填 [http/1.1]
       # ech-opts: ...
       # reality-opts: ...
       # skip-cert-verify: false
@@ -25,7 +25,7 @@
       xhttp-opts:
         path: "/"
         host: xxx.com
-        # mode: "stream-one" # options "stream-one", "stream-up", "packet-up"
+        # mode: "stream-one" # 可选值 "stream-one"、"stream-up"、"packet-up"
         # headers:
         #   X-Forwarded-For: ""
         # no-grpc-header: false
@@ -33,18 +33,18 @@
         # x-padding-obfs-mode: false
         # x-padding-key: x_padding
         # x-padding-header: Referer
-        # x-padding-placement: queryInHeader # options queryInHeader, cookie, header, query
-        # x-padding-method: repeat-x # options repeat-x, tokenish
-        # uplink-http-method: POST # options POST, PUT, PATCH, DELETE
-        # session-placement: path # options path, query, cookie, header
+        # x-padding-placement: queryInHeader # 可选值 queryInHeader、cookie、header、query
+        # x-padding-method: repeat-x # 可选值 repeat-x、tokenish
+        # uplink-http-method: POST # 可选值 POST、PUT、PATCH、DELETE
+        # session-placement: path # 可选值 path、query、cookie、header
         # session-key: ""
-        # session-table: "" # options "", "uuid", "ALPHABET", "Alphabet", "BASE36", "Base62", "HEX", "alphabet", "base36", "hex", "number"
+        # session-table: "" # 可选值 ""、"uuid"、"ALPHABET"、"Alphabet"、"BASE36"、"Base62"、"HEX"、"alphabet"、"base36"、"hex"、"number"
         # session-length: "16-32"
-        # seq-placement: path # options path, query, cookie, header
+        # seq-placement: path # 可选值 path、query、cookie、header
         # seq-key: ""
-        # uplink-data-placement: body # options body, cookie, header
+        # uplink-data-placement: body # 可选值 body、cookie、header
         # uplink-data-key: ""
-        # uplink-chunk-size: 0 # only applies when uplink-data-placement is not body
+        # uplink-chunk-size: 0 # 仅 uplink-data-placement 不是 body 时适用
         # sc-max-each-post-bytes: 1000000
         # sc-min-posts-interval-ms: 30
         # reuse-settings: # aka XMUX
@@ -87,155 +87,155 @@
 
 ## xhttp-opts
 
-`xhttp` transport layer settings; effective only when the transport layer is `xhttp`.
+This group of parameters is read only when `network` is set to `xhttp`.
 
-HTTP/2 is used by default; with `alpn: [h3]` it switches to HTTP/3, and with `alpn: [http/1.1]` to HTTP/1.1.
+By default, transmission goes over HTTP/2; setting `alpn` to `[h3]` switches to HTTP/3, and setting it to `[http/1.1]` switches to HTTP/1.1.
 
 ### xhttp-opts.path
 
-The request path.
+Path used for requests.
 
 ### xhttp-opts.host
 
-The host name.
+Host name used for requests.
 
 ### xhttp-opts.mode
 
-The mode. Possible values: `auto`/`stream-one`/`stream-up`/`packet-up`. Default: `auto`.
+Transport mode; can be `auto`, `stream-one`, `stream-up`, or `packet-up`, default `auto`.
 
 ### xhttp-opts.headers
 
-Request headers.
+Additional request headers.
 
 ### xhttp-opts.no-grpc-header
 
-Whether the stream-up/one uplink sends a `Content-Type: application/grpc` header to masquerade as gRPC.
+Determines whether the uplink of `stream-up` and `stream-one` sends `Content-Type: application/grpc`, so as to masquerade as gRPC traffic.
 
 ### xhttp-opts.x-padding-bytes
 
-By default the client request headers include `Referer: ...?x_padding=XXX...`. The padding length defaults to 100-1000, randomized on each request; the server checks that it is within the allowed range.
+Client request headers include a field of the form `Referer: ...?x_padding=XXX...` by default. The padding length falls between 100 and 1000 by default and is chosen randomly for each request, and the server checks whether it is within the allowed range.
 
 ### xhttp-opts.x-padding-obfs-mode
 
-Enables padding obfuscation. Default: `false` (for backward compatibility).
+Whether to enable padding obfuscation; default `false`, to maintain compatibility with the old behavior.
 
 ### xhttp-opts.x-padding-key
 
-The key name storing the padding value; its meaning depends on `x-padding-placement`:
+The key name used to store the padding value; its specific meaning is determined by `x-padding-placement`:
 
-* `queryInHeader`: the name of the URL query parameter in the value of the header specified by `x-padding-header` (such as `Referer`), e.g. `x_padding` in `Referer: https://example.com/?x_padding=<padding value>`
-* `cookie`: the cookie name
-* `header`: this option is not used; the header name is specified by `x-padding-header`
-* `query`: the name of the query parameter in the request URL
+* `queryInHeader`: within the value of the request header specified by `x-padding-header` (such as `Referer`), it is used as the name of a URL query parameter; for example, in `Referer: https://example.com/?x_padding=padding-value`, `x_padding` is the query parameter name.
+* `cookie`: used as the cookie name.
+* `header`: this placement does not use this option; the request header name is given by `x-padding-header`.
+* `query`: used as the name of a query parameter in the request URL.
 
 ### xhttp-opts.x-padding-header
 
-The HTTP header name; relevant only when `x-padding-placement` is `header` or `queryInHeader`.
+Request header name; meaningful only when `x-padding-placement` is `header` or `queryInHeader`.
 
 ### xhttp-opts.x-padding-placement
 
-Where the padding value is placed. Possible values: `queryInHeader`/`cookie`/`header`/`query`. Effective only when `x-padding-obfs-mode` is `true`.
+Where the padding value is placed; can be `queryInHeader`, `cookie`, `header`, or `query`; effective only when `x-padding-obfs-mode` is `true`.
 
 ### xhttp-opts.x-padding-method
 
-How the padding value is generated.
+Algorithm for generating the padding value:
 
-* `repeat-x`: the default; a long sequence of X characters
-* `tokenish`: generates a random Base62 token
+* `repeat-x`: default value; generates a contiguous sequence consisting of X characters.
+* `tokenish`: generates a random Base62 token.
 
 ### xhttp-opts.uplink-http-method
 
-The HTTP method for uplink data transfer. Any method that supports a request body (such as `PUT` or `PATCH`) and is allowed by the CDN can be used.
+HTTP method used when sending uplink data; any method can be used as long as the CDN allows it and the method supports a request body (e.g. `PUT`, `PATCH`).
 
 ### xhttp-opts.session-placement
 
-Where the session ID is placed. Possible values: `path`/`query`/`cookie`/`header`.
+Where the session ID is placed; can be `path`, `query`, `cookie`, or `header`.
 
 ### xhttp-opts.session-key
 
-The key name of the session ID; not applicable when the placement is `path`.
+Key name used by the session ID; not applicable when the placement is `path`.
 
 ### xhttp-opts.session-table
 
-The character table used to generate the session ID. Possible values: `""`/`uuid`/`ALPHABET`/`Alphabet`/`BASE36`/`Base62`/`HEX`/`alphabet`/`base36`/`hex`/`number`.
+Character table used when generating the session ID; can be `""`, `uuid`, `ALPHABET`, `Alphabet`, `BASE36`, `Base62`, `HEX`, `alphabet`, `base36`, `hex`, or `number`.
 
 ### xhttp-opts.session-length
 
-The session ID length range. The starting value must not be `0`, and the total ID space must be greater than 2.1 billion. Effective only when `session-table` is non-empty or is `uuid`.
+Length range of the session ID. The starting value cannot be `0`, and the entire ID space must be greater than 2.1 billion; effective only when `session-table` is non-empty or is `uuid`.
 
 ### xhttp-opts.seq-placement
 
-Where the sequence number is placed. Possible values: `path`/`query`/`cookie`/`header`. When `session-placement` is `path`, `seq-placement` must also be `path`.
+Where the sequence number is placed; can be `path`, `query`, `cookie`, or `header`. If `session-placement` uses `path`, the sequence number must also be placed in `path`.
 
 ### xhttp-opts.seq-key
 
-The key name of the sequence number; not applicable when the placement is `path`.
+Key name of the sequence number; not needed when placed in `path`.
 
 ### xhttp-opts.uplink-data-placement
 
-Where the split uplink data chunks are placed; `packet-up` mode only. Possible values: `cookie`/`header`.
+Where the split uplink data fragments are placed; used only in `packet-up` mode; can be `cookie` or `header`.
 
 ### xhttp-opts.uplink-data-key
 
-The base name of the key carrying the data chunks. The client splits the data chunks automatically and the server reassembles them.
+Base form of the key name carrying data fragments; the client splits data chunks automatically, and the server is responsible for reassembly.
 
 ### xhttp-opts.uplink-chunk-size
 
-The maximum size of each uplink data chunk, in bytes; applicable only when `uplink-data-placement` is not `body`.
+Maximum size of each uplink data chunk, in bytes; applicable only when `uplink-data-placement` is not `body`.
 
-Minimum: 64 bytes.
+The filled-in value must not be less than 64 bytes.
 
 
-* `cookie`: default 3072 bytes
-* `header`: default 4096 bytes
+* `cookie`: defaults to 3072 bytes in this case
+* `header`: defaults to 4096 bytes in this case
 
-When not specified, the default is chosen automatically according to `uplink-data-placement`.
+When not explicitly specified, the corresponding default value is automatically selected according to `uplink-data-placement`.
 
 ### xhttp-opts.sc-max-each-post-bytes
 
-The maximum amount of data the client carries in each POST. Default: 1000000 (1MB).
+Maximum amount of data a single client POST request can carry; default `1000000` (i.e. 1 MB).
 
 ### xhttp-opts.sc-min-posts-interval-ms
 
-The minimum interval at which the client initiates POSTs under a single proxy request. Default: 30 milliseconds.
+Minimum interval between two consecutive client POSTs within the same proxy request; default `30` milliseconds.
 
 ### xhttp-opts.reuse-settings
 
-Connection reuse settings (XMUX).
+Connection reuse-related settings (XMUX).
 
-No default value. If not set, connection reuse is not enabled and a new underlying connection is opened each time.
+This group of options has no default values; if not filled in, connection reuse is not enabled, and each proxy request opens a new underlying connection.
 
 ### xhttp-opts.reuse-settings.max-concurrency
 
-The maximum number of proxy requests that can exist simultaneously in each underlying connection; a new connection is established once this value is reached.
+Upper limit on proxy requests carried simultaneously by each underlying connection; once this value is reached, a new connection is established.
 
 ### xhttp-opts.reuse-settings.max-connections
 
-The maximum number of connections that can exist simultaneously. Before this value is reached, each new proxy request opens a new connection; afterwards, existing connections are reused.
+Total number of underlying connections allowed to exist simultaneously. Before this value is reached, each new request uses a new connection; after it is reached, existing connections are reused.
 
-Conflicts with `max-concurrency`; choose one of the two.
+This option and `max-concurrency` are mutually exclusive; only one of them can be chosen.
 
 ### xhttp-opts.reuse-settings.c-max-reuse-times
 
-The maximum number of times a connection can be reused. Once reached, no new proxy requests are assigned to it, and it is disconnected after the last proxy request inside it closes.
+Maximum number of times a single connection can be reused. Once the count is exhausted, no more requests are assigned to it, and it is closed after the last internal request finishes.
 
 ### xhttp-opts.reuse-settings.h-max-request-times
 
-The maximum cumulative number of requests a connection can serve. This count is not rigorous, and Golang GET requests retry automatically.
+Upper limit on the cumulative number of requests a single connection can handle. This count itself is not strict, and Golang GET requests are retried automatically.
 
 ### xhttp-opts.reuse-settings.h-max-reusable-secs
 
-After a TCP/QUIC connection has lasted this long, no new HTTP requests are assigned to it, and it is disconnected after the last HTTP request inside it closes.
+After a TCP or QUIC connection has lived longer than this number of seconds, no new HTTP requests are assigned to it; it is closed after the last request in it completes.
 
 ### xhttp-opts.reuse-settings.h-keep-alive-period
 
-The interval in seconds at which keep-alive packets are sent when an H2/H3 connection is idle. Default: `0` (the protocol default interval). It is the only XMUX option that does not accept a range and does accept negative numbers; set `-1` to disable idle keep-alive packets.
+Interval in seconds for sending keepalive packets while an H2/H3 connection is idle; default `0`, meaning the protocol's own interval is used. It is the only option in XMUX that does not allow ranges and allows negative values; setting it to `-1` disables idle keepalive.
 
 ### xhttp-opts.download-settings
 
-Settings for separating uplink and downlink. The downlink connection uses an independent server and TLS configuration; options left unset inherit the uplink parameters.
+Used for separating uplink and downlink: downlink connections can use a separate server and TLS parameters, and items not specified continue to use the uplink configuration.
 
-Overridable items:
+The fields that can be overridden here are:
 
 - `path`
 - `host`
@@ -257,4 +257,4 @@ Overridable items:
 - `shadow-tls-opts`
 - `jls-opts`
 
-Their meanings are the same as the node fields of the same name; see [TLS Configuration](../tls.md). Setting `shadow-tls-opts` to an empty mapping disables ShadowTLS for the downlink alone.
+The meanings of these fields are the same as those of the fields of the same name on the node; see [TLS Configuration](../tls.md). Writing `shadow-tls-opts` as an empty mapping disables ShadowTLS for the downlink alone.

@@ -18,6 +18,6 @@ listeners:
 
 ### users
 
-用户验证列表，每项含 `username` 和 `password`。
-不填写时遵循全局[用户验证](../port.md#authentication)。填写后以此处为准，`users: []` 表示不验证。
-匹配到的用户名可用于 `IN-USER` 规则。
+本 Listener 的认证账号列表，每个元素都需要 `username` 和 `password` 两项。
+如果省略这个字段，就使用全局的[用户验证](../port.md#authentication)；写成列表后，认证就完全以这里为准，其中 `users: []` 表示不做验证。
+认证成功的用户名可用于 `IN-USER` 规则。

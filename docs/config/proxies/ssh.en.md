@@ -1,6 +1,5 @@
 # SSH
 
-TCP only.
 
 ```{.yaml linenums="1"}
 proxies:
@@ -21,28 +20,28 @@ proxies:
   # - ssh-ed25519
 ```
 
-[Common fields](./index.md)
+[Common Fields](./index.md)
 
 ## username
 
-Required. SSH username.
+Required; the SSH login username.
 
 ## password
 
-SSH password. Use either this or `private-key`, or both.
+SSH login password. Either this or `private-key`, or both, may be provided.
 
 ## private-key
 
-Private key content (PEM text) or a path to a private key file. RSA and other client keys are supported.
+Client private key; can be written directly as PEM text or given as a path to a private key file. Supports common client key types such as RSA.
 
 ## private-key-passphrase
 
-Passphrase for the private key.
+Passphrase needed to unlock the private key.
 
 ## host-key
 
-Expected server host public keys (array of strings, in `algorithm base64` form). If empty, any host key is accepted.
+Pre-agreed server host public keys, given as a string array. Each entry is read as `authorized_keys`-style text: blank lines and lines starting with `#` are skipped, leading options or a `known_hosts` prefix are dropped, the first parseable public key is taken, and its base64 key field is decoded with Go's `StdEncoding` rules. If left empty, host keys are not restricted.
 
 ## host-key-algorithms
 
-Allowed host key algorithms (array of strings), e.g. `ssh-ed25519`.
+List of allowed host key algorithms (string array), e.g. `ssh-ed25519`. RSA algorithm names and unknown names rejected by the algorithm parser are ignored and noted at `info`; names with a domain suffix (such as vendor extensions or certificate types) stay in the list for handshake negotiation. The list is rejected only when nothing remains after filtering; a list of only RSA names still reports RSA as unsupported. SSH RSA host keys are not supported (modern servers offer ed25519); RSA client keys are still supported.

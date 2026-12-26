@@ -1,22 +1,24 @@
-# <span class="concord-new-title">Map Local</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#map-local-page}
+# Локальное сопоставление файлов {#map-local}
 
-## <span class="concord-new-title">`[Map Local]`</span> {#map-local}
+Как только правило, определённое в разделе `[Map Local]`, совпадает с URL запроса, оно сразу локально формирует HTTP-ответ и возвращает его, больше не пересылая запрос вышестоящему серверу.
 
 ```text
 [Map Local]
-^https://api\.example\.com/ping data-type=json data={"ok":true}
-^https://cdn\.example\.com/app\.js data=app.js
-^https://cdn\.example\.com/lib\.js data=https://cdn.test/lib.js
+^http://surgetest\.com/json data-type=text data="{}" status-code=500
+^http://surgetest\.com/gif data-type=tiny-gif
+^http://surgetest\.com/file data-type=file data="data/map-local.json" header="a:b|foo:bar"
+^http://surgetest\.com/base64 data="dGVzdA==" data-type=base64
 ```
 
-Параметры: `data-type`, `data`, `status-code`, `header`.
+Каждая строка начинается с регулярного выражения, совпадающего с полным URL, за которым следуют несколько параметров, разделённых пробелами. Эти правила применяются только к запросам, проходящим через HTTP-движок; для HTTPS сначала нужно включить расшифровку MITM для соответствующего хоста.
 
-Пропущенный `data-type` означает `file`, пропущенный `status-code` — 200.
+## Параметры {#parameters}
 
-Для файловых данных `data` в виде URL берёт содержимое по этому URL с фоновой загрузкой; `data` в виде относительного пути — соответствующий файл в `attachments`.
+| Параметр | Описание |
+| --- | --- |
+| `data-type` | Тип тела ответа; доступны `file` (по умолчанию), `text`, `json`, `tiny-gif` или `base64` |
+| `data` | Путь к файлу/URL, возвращаемый текст или содержимое Base64; для `tiny-gif` игнорируется |
+| `header` | Дополнительные заголовки ответа; несколько пар `поле:значение` разделяются `|` |
+| `status-code` | Возвращаемый код состояния HTTP, по умолчанию `200`, допустимый диапазон 200–999 |
 
-Строки попадают в `mitm.map-local` конфигурации после её собственных строк.
-
-Модули по порядку модулей, строки по порядку строк; при пропуске раздела список не меняется.
-
-Выполняется только первая совпавшая строка, запрос выше по цепочке не отправляется.
+Когда `data-type=json`, тело ответа отправляется как текст JSON, а `Content-Type` равен `application/json`. Если `data` типа `file` записано как URL, файл скачивается и кешируется; остальные варианты должны соответствовать ключу вложения, существующему в `attachments` этого модуля, и при отсутствии вложения вся строка игнорируется. Параметр `update-interval` не разбирается и ни на что не влияет, даже если указан. Если тип содержимого не задан через `header`, `Content-Type` выводится по типу данных или расширению файла.

@@ -5,6 +5,7 @@
 ```{.yaml linenums="1"}
 dns:
   enable: true
+  listen: 0.0.0.0:1053
   enhanced-mode: fake-ip
   nameserver:
     - https://doh.pub/dns-query
@@ -29,125 +30,112 @@ dns:
       - '+.google.com'
       - '+.facebook.com'
       - '+.youtube.com'
+
+rules:
+- DOMAIN-SUFFIX,google.com,PROXY
+- GEOIP,CN,DIRECT
+- MATCH,PROXY
 ```
-
-## Источники запросов
-
-При `dns.enable: true` и непустом `dns.listen` ведётся прослушивание DNS-запросов.
-
-Когда TUN работает, запросы, адрес назначения которых совпадает с `tun.dns-hijack`, попадают в ту же цепочку обработки.
-
-Запросы от исходящих подключений типа `dns` попадают в ту же цепочку обработки.
-
-При `dns.enable: false` прослушивания нет; перехват TUN и исходящие `dns` по-прежнему отвечают, используя только системный DNS и `hosts`, без fake-ip, redir-host, `nameserver-policy` и `fallback`.
-
-`enhanced-mode` по умолчанию равен `redir-host` и действует только при `dns.enable: true`.
-
-## Внутреннее разрешение доменов
-
-Прямые выходы используют `direct-nameserver`; домены прокси-узлов используют `proxy-server-nameserver`.
-
-Если соответствующий элемент не настроен, используется основная группа разрешения: `nameserver-policy`, `nameserver`, `fallback`.
-
-Группа `proxy-server-nameserver` использует `proxy-server-nameserver-policy`, без `fallback`.
-
-У группы `direct-nameserver` нет `fallback`; при `direct-nameserver-follow-policy: true` она разделяет `nameserver-policy`.
-
-Внутреннее разрешение сначала проверяет `hosts`, не выделяет fake-ip и не записывает соответствие IP и домена. `use-hosts` не влияет на проверку `hosts` при внутреннем разрешении.
 
 ## Процесс
 
 ```mermaid
+%%{init: {"flowchart": {"curve": "linear"}}}%%
 flowchart TD
-  Query[DNS-запрос]
-  Hosts{use-hosts и запрос A/AAAA/CNAME класса IN совпадает с hosts}
-  HostAnswer[Ответ результатом hosts]
-  Fake{режим fake-ip и не отфильтровано fake-ip-filter}
-  FakeAnswer[Выделить ответ fake-ip]
-  Cache{Попадание в кэш}
-  Policy{Совпадение с nameserver-policy}
-  PolicyNS[Запрос к серверам политики]
-  FallbackDomain{fallback настроен и домен запроса A/AAAA/CNAME класса IN совпадает с<br/>geosite/domain в fallback-filter}
-  FallbackOnly[Запрос только к fallback]
-  Main[Запрос к nameserver]
-  Check{nameserver завершается ошибкой, не возвращает IP или любой IP вызывает<br/>geoip/ipcidr в fallback-filter}
-  Fallback[Использовать результат fallback]
-  Answer[Вернуть результат разрешения]
-
-  Query --> Hosts
-  Hosts -- да --> HostAnswer
-  Hosts -- нет --> Fake
-  Fake -- да --> FakeAnswer
-  Fake -- нет --> Cache
-  Cache -- да --> Answer
-  Cache -- нет --> Policy
-  Policy -- да --> PolicyNS --> Answer
-  Policy -- нет --> FallbackDomain
-  FallbackDomain -- да --> FallbackOnly --> Answer
-  FallbackDomain -- нет --> Main
-  Main --> Check
-  Check -- да --> Fallback --> Answer
-  Check -- нет --> Answer
+  subgraph IN["Вход"]
+  Listen["dns.listen<br/>UDP/TCP"]
+  Admit["Входная проверка<br/>QR=1 игнорируется; NOTIMP / FORMERR"]
+  Hijack["TUN dns-hijack<br/>UDP/TCP"]
+  DnsOut["Исходящий dns<br/>TCP/UDP"]
+  end
+  subgraph SRV["Запросы серверам"]
+  Hosts["hosts<br/>use-hosts + IN A/AAAA/CNAME<br/>скрипт / значение / псевдоним"]
+  Mesh["Захват mesh"]
+  Mode["enhanced-mode"]
+  FakeFilter["fake-ip-filter-mode<br/>blacklist: совпадение → реальный IP<br/>whitelist: совпадение → fake-ip<br/>rule: первое совпадение<br/>задаёт real-ip/fake-ip<br/>нет — fake-ip"]
+  FakeReply["fake-ip ответ<br/>A/AAAA: из пула; TTL fake-ip-ttl<br/>нет пула / ошибка → пусто<br/>SVCB/HTTPS: пусто"]
+  Real["Реальное разрешение<br/>IPv6 выкл.: AAAA пусто, удалить IPv6 hint из SVCB/HTTPS<br/>redir-host / fake-ip: сопоставление глобальных одноадресных IP (normal: без сопоставления)"]
+  Resp["Ответ<br/>UDP: обрезка по лимиту EDNS (≤2048) + TC / TCP: полный кадр<br/>ошибка: SERVFAIL + EDNS"]
+  Reverse["TUN-соединение TCP/UDP с сопоставленным IP<br/>обратный поиск при подключении; для fake-ip без записи — ошибка<br/>восстановленный домен попадает в правила"]
+  end
+  subgraph INT["Внутреннее разрешение и соединения"]
+  Rule["Сопоставление правил"]
+  IPOut["Назначение IP"]
+  RuleNeed["Правилу нужен IP"]
+  DirectTarget["Домен прямой цели (TCP/UDP)"]
+  ProxyTarget["Цель через прокси"]
+  Local["Внутренние hosts / mesh<br/>без выделения fake-ip и без сопоставления"]
+  PickGroup["Выбор группы по типу запроса"]
+  DirectG["группа direct-nameserver<br/>домены прямых целей TCP и UDP разрешаются здесь<br/>кэш → (policy основной группы только при direct-nameserver-follow-policy) → параллельно<br/>без fallback"]
+  ProxyG["группа proxy-server-nameserver<br/>кэш → proxy-server-nameserver-policy → параллельно<br/>без fallback"]
+  ProxyServer["Домен прокси-сервера"]
+  Direct["Прямое подключение"]
+  ProxyConn["Подключение через прокси"]
+  end
+  subgraph MAIN["Основная группа разрешения"]
+  Cache["Кэш основной группы<br/>попадание / истёк: TTL 1 + обновление в фоне<br/>промах — далее"]
+  Policy["nameserver-policy<br/>блоки в порядке конфигурации<br/>первое совпадение<br/>последовательный доменный блок (trie)<br/>точное → * → +<br/>geosite / rule-set: отдельные блоки"]
+  Fallback["fallback<br/>IN A/AAAA/CNAME и задан"]
+  FBDomain["Домен совпал с fallback-filter<br/>geosite / domain"]
+  NSBatch["Выбранный список серверов<br/>все параллельно; первый пригодный<br/>непригодны: ошибка транспорта<br/>SERVFAIL / REFUSED<br/>пригодны: NXDOMAIN / пустой ответ<br/>rcode:// сразу"]
+  FBBatch["Список fallback<br/>все параллельно; первый пригодный<br/>те же правила, что у nameserver"]
+  FBConcurrent["fallback-lazy-query<br/>false: nameserver и fallback параллельно<br/>true: сначала nameserver, fallback при необходимости<br/>основной пригоден: есть IP и ни один не попадает в geoip/ipcidr"]
+  IPs["IP получен"]
+  end
+  Listen --> Admit
+  Admit -->|проверка пройдена| Hosts
+  Admit -->|NOTIMP / FORMERR| Resp
+  Hijack -->|без проверки| Hosts
+  DnsOut -->|без проверки| Hosts
+  Hosts -->|ответ| Resp
+  Hosts -->|промах / псевдоним| Mesh
+  Mesh -->|имя занято| Resp
+  Mesh -->|не занято| Mode
+  Mode -->|fake-ip| FakeFilter
+  Mode -->|redir-host / normal| Real
+  FakeFilter -->|пропуск; удалить все SVCB/HTTPS hints| Real
+  FakeFilter -->|fake-ip| FakeReply
+  FakeReply -->|A/AAAA / SVCB / HTTPS| Resp
+  FakeReply -->|другие типы| Real
+  FakeReply -->|TUN-соединение| Reverse
+  Real -->|в основную группу| Cache
+  Cache -->|попадание / истёк| IPs
+  Cache -->|промах| Policy
+  Policy -->|совпало, только этот список| NSBatch
+  Policy -->|нет| Fallback
+  Fallback -->|не применим| NSBatch
+  Fallback -->|применим| FBDomain
+  FBDomain -->|да| FBBatch
+  FBDomain -->|нет| FBConcurrent
+  NSBatch -->|первый пригодный| IPs
+  FBBatch -->|первый пригодный| IPs
+  FBConcurrent -->|основной пригоден → он| IPs
+  IPs -->|вернуть ответ| Resp
+  Rule -->|нужен IP| RuleNeed
+  Rule -->|прямой / нет совпадения| DirectTarget
+  Rule -->|прокси| ProxyTarget
+  RuleNeed --> Local
+  DirectTarget --> Local
+  ProxyTarget -->|разрешение сервера| ProxyServer
+  ProxyTarget -->|TCP: домен прокси, удалённое разрешение<br/>UDP: обычный прокси, локальное разрешение<br/>известный IP переиспользуется, иначе основная группа| ProxyConn
+  ProxyServer --> Local
+  Local -->|попадание| IPOut
+  Local -->|промах| PickGroup
+  PickGroup -->|правило / нет отдельной группы| Cache
+  PickGroup -->|прямой выход TCP/UDP и задан direct-nameserver| DirectG
+  PickGroup -->|задан proxy-server-nameserver| ProxyG
+  DirectG -->|IP| Direct
+  ProxyG -->|IP| ProxyConn
+  IPs -->|IP| IPOut
+  IPOut -->|правило продолжает| Rule
+  IPOut -->|прямой| Direct
+  IPOut -->|сервер прокси| ProxyConn
+  Reverse ~~~ Rule
 ```
 
-### hosts
+### Различия разрешения для TCP и UDP
 
-`use-hosts` по умолчанию равен `true`. Он управляет только этапом `hosts` в цепочке DNS-запросов.
-
-Для запросов A/AAAA цепочка псевдонимов прослеживается внутри таблицы `hosts`; если цепочка заканчивается IP, в ответе напрямую возвращается IP, без CNAME.
-
-Если псевдонима в конце цепочки нет в таблице, вместо него запрашивается конечная цель. Ответ включает CNAME от исходного имени к конечной цели. `hosts` повторно не проверяется.
-
-Запросы CNAME совпадают только с записями-псевдонимами. Возвращается только CNAME; цель не запрашивается.
-
-При несовпадении семейства адресов возвращается пустой ответ. Запрос к вышестоящему серверу не продолжается.
-
-При внутреннем разрешении, если псевдоним указывает за пределы таблицы, запрашивается исходное имя. Цель псевдонима вместо него не запрашивается.
-
-### fake-ip
-
-На запросы A/AAAA отвечают выделенным fake-ip; без соответствующего пула адресов или при ошибке выделения возвращается пустой ответ.
-
-Запросы SVCB/HTTPS возвращают пустой ответ и не пересылаются вышестоящему серверу.
-
-Остальные типы запрашиваются по-настоящему у вышестоящего сервера.
-
-Домены, отфильтрованные `fake-ip-filter`, запрашиваются по-настоящему; из ответов SVCB/HTTPS удаляются все IP-подсказки (hints).
-
-### redir-host / normal
-
-`redir-host` и настоящие запросы в режиме fake-ip записывают соответствие IP и домена; `normal` его не записывает.
-
-Соответствие записывает только глобальные одноадресные (unicast) IP; IP в ответах `hosts` не ограничены глобальными одноадресными.
-
-### ipv6
-
-`ipv6` верхнего уровня по умолчанию равен `true`; `dns.ipv6` по умолчанию равен `false`.
-
-В цепочке DNS-запросов, если любой из них равен `false`, вышестоящие запросы AAAA возвращают пустой ответ, совпадения с `hosts` по-прежнему обслуживаются из `hosts`, а из ответов SVCB/HTTPS удаляются подсказки IPv6.
-
-Внутреннее разрешение учитывает только `ipv6` верхнего уровня.
-
-### nameserver
-
-Серверы одной группы разрешения запрашиваются параллельно, и берётся первый пригодный результат; ошибки, SERVFAIL и REFUSED не пригодны, а NXDOMAIN и пустые ответы пригодны.
-
-Результаты всех типов кэшируются по TTL, кроме TXT для `_acme-challenge`; TTL берётся минимальным по секциям ответа, а TTL, равный 0, не кэшируется.
-
-Кэш изолирован по группам разрешения; на истёкшие записи отвечают с TTL 1 и обновляют их в фоне.
-
-### fallback
-
-`fallback` участвует только в запросах A/AAAA/CNAME класса IN; при совпадении с `nameserver-policy` запрашиваются только серверы политики.
-
-Когда домен совпадает с `geosite`/`domain` в `fallback-filter`, запрашивается только `fallback`.
-
-В остальных случаях запрашивается `nameserver`: результат сохраняется, если он непуст и ни один IP не вызывает фильтр; при ошибке, отсутствии IP или вызове фильтра любым IP используется результат `fallback`, а если `fallback` завершается ошибкой, весь запрос завершается ошибкой.
-
-При `geoip-code: CN` IP вне CN вызывает фильтр, IP без записи о стране также вызывает его, а адреса локальной сети — нет; совпадение с `ipcidr` вызывает фильтр.
-
-`fallback-lazy-query` по умолчанию равен `false`: `nameserver` и `fallback` запрашиваются параллельно, а выбор делается после оценки; при `true` `fallback` запрашивается только при необходимости.
-
-### default-nameserver
-
-Домены вышестоящих серверов каждой группы разрешения разрешаются через `default-nameserver`; его записи — обычные IP или `system`.
+- **Цель прокси — домен**: пока цель остаётся доменом, TCP сохраняет её и передаёт прокси для удалённого разрешения; локальный запрос для IP-правил её не заменяет. Для обычного прокси UDP-цель сначала разрешается локально (только один адрес; IP с этапа правил переиспользуется, иначе используется основная группа). Узлы со своим разрешением имён (например, WireGuard, OpenVPN, EasyTier, mesh) — исключения.
+- **Прямая цель — домен**: TCP и UDP разрешают имя локально; `direct-nameserver` действует для обоих. UDP берёт один адрес, TCP может пробовать несколько.
+- **Правилу нужен IP**: при этом оба протокола разрешают имя локально на этапе правил; полученный IP может также переиспользоваться для последующего локального разрешения UDP-цели.
+- **Остальные этапы**: `nameserver-policy`, fallback, кэш, параллельные запросы, обратный поиск по fake-ip / redir-host в TUN и `proxy-server-nameserver` не различаются для TCP и UDP клиента.

@@ -1,44 +1,52 @@
-# <span class="concord-new-title">Перезаписи</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#rewrite}
+# Перезапись {#rewrite}
+
+Строка перезаписи Quantumult X состоит из регулярного выражения URL, условия `url` или `url-and-header` и типа действия. Тип определяет, в какой список перезаписей попадёт строка и на каком этапе она выполняется; конкретные типы перечислены в ссылках в конце страницы.
 
 ```text
-<регулярное выражение URL> url <тип> …
-<регулярное выражение URL> <регулярное выражение заголовков запроса> url-and-header <тип> …
+<URL 正则> url <类型> …
+<URL 正则> <请求头正则> url-and-header <类型> …
 ```
 
-### <span class="concord-new-title">Регистр типов</span> {#type-case}
+### Регистр типов {#type-case}
 
-Типы не зависят от регистра.
+Имена типов сравниваются без учёта регистра: например, `reject-dict` и `REJECT-DICT` действуют одинаково.
 
-### <span class="concord-new-title">Регулярное выражение URL</span> {#url-regex}
+### Регулярное выражение URL {#url-regex}
 
-Регулярное выражение URL не содержит пробелов; оно совпадает, когда совпадает с любой частью полного URL.
+Регулярное выражение URL — это первый отделённый пробелами сегмент строки, поэтому оно само не может содержать пробелов; строка считается совпавшей, если выражение находит совпадение в любом месте полного URL.
 
-### <span class="concord-new-title">Регистр выражений</span> {#regex-case}
+### Регистр выражений {#regex-case}
 
-Выражения по умолчанию учитывают регистр; `(?i)` делает выражение независимым от регистра.
+По умолчанию регулярные выражения учитывают регистр; встроенные флаги вроде `(?i)` в выражении делают сопоставление нечувствительным к регистру.
 
-### <span class="concord-new-title">Куда попадают типы</span> {#rewrite-targets}
+### Куда попадают типы {#rewrite-targets}
 
-Типы попадают в `mitm.url-rewrite`, `mitm.header-rewrite`, `mitm.body-rewrite`, `mitm.map-local` и `mitm.script`.
+Разные типы попадают в пять списков `mitm.url-rewrite`, `mitm.header-rewrite`, `mitm.body-rewrite`, `mitm.map-local` и `mitm.script` и выполняются в фиксированном порядке этапов:
 
-**перезапись заголовков запроса → перезапись URL и Map Local → перезапись тела запроса → скрипты запроса**
+В направлении запроса последовательно обрабатываются перезапись заголовков запроса, затем перезапись URL и Map Local, затем перезапись тела запроса и в конце скрипты запроса.
 
-**перезапись заголовков ответа → перезапись тела ответа → скрипты ответа**
+В направлении ответа сначала обрабатывается перезапись заголовков ответа, затем перезапись тела ответа и в конце скрипты ответа.
 
-Порядок обработки — как у собственных строк профиля.
+Строки из модулей идут после однотипных строк профиля, но следуют тому же порядку этапов.
 
-### <span class="concord-new-title">Выполняется только первая</span> {#first-only}
+### Выполняется только первая {#first-only}
 
-`url-rewrite` и `map-local` выполняют только первую совпавшую строку.
+`url-rewrite` и `map-local` выполняют каждое только первую совпавшую строку.
 
-### <span class="concord-new-title">Выполняются все</span> {#all-run}
+### Выполняются все {#all-run}
 
-`header-rewrite` и `body-rewrite` выполняют все совпавшие строки в порядке списка; поздние строки видят то, что изменили ранние.
+В `header-rewrite` и `body-rewrite` все совпавшие строки выполняются в порядке списка; последующие строки изменения тела работают с телом, изменённым предыдущими; URL и условия на заголовки для каждой строки проверяются по содержимому на начало этапа и не зависят от предыдущих изменений этого этапа.
 
-- [`url` / `url-and-header`](rewrite-url.md)
-- [`reject` / `reject-200` / `reject-img` / `reject-dict` / `reject-array`](rewrite-reject.md)
-- [`302` / `307`](rewrite-redirect.md)
-- [`request-header` / `response-header`](rewrite-header.md)
-- [`request-body` / `response-body` / `jsonjq-request-body` / `jsonjq-response-body`](rewrite-body.md)
+- [Условия URL](rewrite-url.md)
+
+- [Действия reject](rewrite-reject.md)
+
+- [Перенаправления](rewrite-redirect.md)
+
+- [Перезапись заголовков](rewrite-header.md)
+
+- [Перезапись тела](rewrite-body.md)
+
 - [`echo-response`](rewrite-echo-response.md)
-- [`script-request-header` / `script-request-body` / `script-response-header` / `script-response-body` / `script-echo-response` / `script-analyze-echo-response`](rewrite-script.md)
+
+- [Типы скриптов](rewrite-script.md)

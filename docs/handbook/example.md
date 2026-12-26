@@ -1,12 +1,10 @@
 ---
-description: "Concord 完整配置示例：全部配置段与字段的带注释全集，可直接修改使用。"
+description: "Concord 完整配置示例：全部配置段与字段的带注释全集。"
 ---
 
 # 完整示例
 
-一份字段全集的带注释配置：顶层、DNS、TUN、入站、出站、代理组、集合、规则、嗅探、MITM、Mesh 等全部配置段逐字段给出，注释写用途、取值与默认值。各协议节点与各类型入站的专属字段见各自页面，示例中以通用字段加一个节点示范。
-
-用法：整段复制保存为 `config.yaml`，把 `example.com`、`127.0.0.1` 等占位值换成自己的，不需要的段整段删除，互斥字段按注释二选一。默认启用部分自洽；MITM 与 Mesh 完整给出但默认关闭。
+一份字段全集的带注释配置：顶层、DNS、TUN、入站、出站、代理组、集合、规则、嗅探、MITM、Mesh 等全部配置段逐字段给出，注释写用途、取值与默认值。各协议节点与各类型入站的专属字段见各自页面；示例为每种类型给出一个通用节点。
 
 ```yaml
 # ===== 顶层：端口与入站 =====
@@ -17,7 +15,7 @@ mixed-port: 7890        # HTTP 与 SOCKS 混合入站端口，默认 0（关闭�
 # tproxy-port: 7894     # TProxy 入站端口，默认 0
 allow-lan: false        # 允许局域网设备经代理端口访问，默认 false
 bind-address: '*'       # 绑定地址，默认 *（所有地址），可填单个 IP
-lan-allowed-ips:        # 允许连接的网段，仅 allow-lan 时作用，默认 0.0.0.0/0 与 ::/0
+lan-allowed-ips:        # 对代理端口连接恒检查（含 allow-lan: false 的回环连接），默认 0.0.0.0/0 与 ::/0
   - 0.0.0.0/0
   - ::/0
 lan-disallowed-ips: []  # 禁止连接的网段，黑名单优先，默认空
@@ -28,8 +26,8 @@ skip-auth-prefixes: []  # 跳过验证的网段，每项须带前缀长度，默
 mode: rule              # rule 规则匹配 / global 全局代理 / direct 全局直连，默认 rule
 log-level: info         # silent/error/warning/info/debug，默认 info
 ipv6: true              # 接受 IPv6 流量，默认 true
-keep-alive-idle: 0      # TCP Keep Alive 最大空闲秒数，默认 0（按 15 秒）
-keep-alive-interval: 0  # Keep Alive 包间隔秒数，默认 0（按 15 秒）
+keep-alive-idle: 0      # TCP Keep Alive 最大空闲秒数，默认 0（按 300 秒）
+keep-alive-interval: 0  # Keep Alive 包间隔秒数，默认 0（按 75 秒）
 disable-keep-alive: false # 禁用 Keep Alive，默认 false；Android 固定关闭
 find-process-mode: strict # always/strict/off 进程匹配，默认 strict
 unified-delay: false    # 统一延迟（计 RTT 消除握手差异），默认 false
@@ -37,13 +35,16 @@ tcp-concurrent: false   # TCP 并发连接全部解析 IP 取最快，默认 fal
 interface-name: ''      # 出站接口名，默认空（系统选择）
 routing-mark: 0         # Linux 出站路由标记，默认 0
 global-ua: clash.meta/1.10.0 # 外部资源下载 UA，默认 clash.meta/1.10.0
+etag-support: true      # 代理集合与规则集合的 HTTP 更新使用 ETag 条件请求，默认 true
 
 # ===== 外部控制（API）=====
 external-controller: 127.0.0.1:9090 # API 监听地址，默认空（不监听）
-secret: ''              # API 访问密钥（Bearer），默认空，换成自己的随机串
+secret: ''              # API 访问密钥（Bearer），默认空
 external-controller-cors:
   allow-origins: ['*']  # CORS 允许来源，默认 ['*']
   allow-private-network: true # 允许私有网络来源，默认 true
+# external-ui: ''       # 可选仪表盘静态目录，须在主目录内，默认空（不提供）
+# external-ui-name: ''  # 校验为 external-ui 内的相对名称，不改变实际提供的目录
 
 # ===== 缓存 =====
 profile:
@@ -113,8 +114,8 @@ dns:
   fallback:             # 备用解析服务器
     - tls://8.8.8.8
   fallback-filter:      # fallback 结果过滤
-    geoip: true         # 按 GeoIP 过滤，默认 true
-    geoip-code: CN      # 国家代码，默认 CN
+    geoip: true         # 按 GeoIP 过滤，默认 false
+    geoip-code: CN      # 国家代码，默认空
     geosite: [gfw]      # 命中的 geosite 走 fallback
     ipcidr: [240.0.0.0/4] # 命中的网段走 fallback
     domain: ['+.google.com'] # 命中的域名走 fallback
@@ -147,6 +148,13 @@ tun:
   # exclude-uid: [1000]        # 排除这些用户
   # exclude-src-port: [53]     # 按来源端口排除
   # exclude-dst-port: [53]     # 按目标端口排除
+  auto-redirect: false  # 仅桌面 Linux，自动重定向 TCP，需 auto-route，默认 false
+  # auto-redirect-input-mark: 8227          # 0x2023，0 使用默认
+  # auto-redirect-output-mark: 8228         # 0x2024，0 使用默认
+  # auto-redirect-iproute2-fallback-rule-index: 32768 # 0 使用默认
+  # route-address-set: [cn]                 # ipcidr 规则提供者名，仅 nftables 模式
+  # route-exclude-address-set: [private]    # 排除的 ipcidr 规则提供者名
+  # gso: false                             # Linux 上 offload 始终启用；false 仅给出 info 提示
 
 # ===== listeners：服务端入站（通用字段，专属字段见各类型页）=====
 listeners: []
@@ -159,8 +167,8 @@ listeners: []
 #     rule: sub-rule-name # 命中的子规则名
 #     proxy: DIRECT     # 直接指定出站，跳过规则
 
-# ss-config: 'ss://aes-128-gcm:pass@0.0.0.0:8388' # 快速创建 SS 入站
-# vmess-config: 'vmess://user:00000000-0000-0000-0000-000000000000@0.0.0.0:10086' # 快速创建 VMess 入站
+# ss-config: 'ss://aes-128-gcm:pass@0.0.0.0:8388' # SS 服务端配置入口
+# vmess-config: 'vmess://user:00000000-0000-0000-0000-000000000000@0.0.0.0:10086' # VMess 服务端配置入口
 # tuic-server: {enable: false, listen: 0.0.0.0:10443, token: [token], certificate: '', private-key: ''} # TUIC 快捷入站
 
 # ===== tunnels：端口转发 =====
@@ -206,7 +214,7 @@ proxy-providers:
     path: ./providers/sub.yaml   # 缓存路径
     interval: 3600      # 更新间隔（秒），0 不更新
     proxy: DIRECT       # 经此出站下载
-    size-limit: 0       # 下载大小上限（字节），0 不限
+    size-limit: 0       # 下载大小上限（字节）；0、负数或不填时为 64 MiB
     header: {}          # 自定义请求头
     dialer-proxy: ''    # 集合内节点统一链式出站
     # age-secret-key: '' # age 加密订阅的私钥
@@ -266,7 +274,7 @@ rule-providers:
     proxy: DIRECT       # 经此出站下载
     behavior: domain    # domain/ipcidr
     format: mrs         # mrs/yaml/text
-    size-limit: 0       # 下载大小上限（字节），0 不限
+    size-limit: 0       # 下载大小上限（字节）；0、负数或不填时为 64 MiB
     header: {}          # 自定义请求头
     # payload: []       # type: inline 时直接写条目
 
@@ -330,10 +338,15 @@ mitm:
   modules: []           # 生效模块，见模块页
   module-policy: {}     # 模块策略名到出站名的映射
   module-language: ''   # 模块需求判定语言，如 zh-Hans
+  decrypt-tls: true     # 宿主控制：false 时不解密 HTTPS，只改明文 HTTP
+  ca-fingerprint: ''    # 宿主核验的 CA 指纹；空表示不限定
   limits:               # 资源上限，正数覆盖默认
     script-concurrency: 4
     max-body-size: 10485760
+    body-buffer: 83886080    # 正文缓冲上限，默认 80 MiB
+    script-memory: 503316480 # 脚本内存上限，默认 480 MiB
     capture-entries: 2000
+    capture-bytes: 67108864  # 捕获正文上限，默认 64 MiB
     certificate-cache: 1024
     max-sessions: 0     # 0 不限
 
@@ -359,5 +372,5 @@ mesh:
 
 ## 说明
 
-- 占位值（`example.com`、订阅地址、用户名密码、密钥）换成自己的。
-- 不需要的段整段删除即可，删除后引用它的组与规则一并调整。字段细节见[配置](../config/index.md)各页。
+- 占位值包括 `example.com`、订阅地址、用户名密码与密钥。
+- 配置配方（`compose`）是单独的文件格式，不能与 profile 的其他顶层键写在一起，见[配置配方](../config/compose.md)。

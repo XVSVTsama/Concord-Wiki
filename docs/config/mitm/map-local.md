@@ -2,86 +2,86 @@
 description: "Concord MITM 重写行 map-local：以固定数据响应匹配的 URL，请求不发往上游。"
 ---
 
-# <span class="concord-new-title">map-local</span> <span class="concord-new-badge">✦ Concord 新增</span> {#map-local}
+# map-local {#map-local}
 
 ```text
 ^https://api\.example\.com/config data-type=json data="{"maintenance":false}" status-code=200
 ^https://api\.example\.com/config request-head "(?i)^X-App-Version: 2\." data-type=json data="{"maintenance":false}" status-code=200 header="X-Source: local"
 ```
 
-只执行第一条命中的行，请求不发往上游。
+命中的第一条规则决定应答，请求不会发往上游服务器。
 
-参数顺序任意，参数名不区分大小写。
+`key=value` 参数出现顺序不限，参数名按不区分大小写的方式比较。
 
-## <span class="concord-new-field">同一参数出现多次</span> {#map-local-duplicate-parameter}
+## 同一参数出现多次 {#map-local-duplicate-parameter}
 
-同一参数出现多次时，最终生效的是最后一个。
+重复给出同一个参数时，后面的值会覆盖前面的值，最终取最后一个。
 
-## <span class="concord-new-field">data-type</span> {#data-type}
+## data-type {#data-type}
 
 ```text
 ^https://api\.example\.com/config data-type=json data="{"maintenance":false}"
 ```
 
-`text`、`json`、`base64`、`tiny-gif`、`file`，只认小写；缺省 `file`
+支持的取值为 `text`、`json`、`base64`、`tiny-gif`、`file`，必须全部小写；不写该参数时默认为 `file`。
 
-### <span class="concord-new-field">text</span> {#data-type-text}
+### text {#data-type-text}
 
 ```text
 ^https://api\.example\.com/notice data-type=text data="hello world"
 ```
 
-文本正文原样应答。缺省 `Content-Type`：`text/plain; charset=utf-8`。
+将 `data` 中的文本直接作为正文返回；未在 `header` 指定类型时，`Content-Type` 默认为 `text/plain; charset=utf-8`。
 
-### <span class="concord-new-field">json</span> {#data-type-json}
+### json {#data-type-json}
 
 ```text
 ^https://api\.example\.com/config data-type=json data="{"maintenance":false}"
 ```
 
-文本正文原样应答。缺省 `Content-Type`：`application/json`。
+正文同样直接采用 `data` 文本，不额外解析或格式化；默认 `Content-Type` 为 `application/json`。
 
-### <span class="concord-new-field">base64</span> {#data-type-base64}
+### base64 {#data-type-base64}
 
 ```text
 ^https://api\.example\.com/blob data-type=base64 data=aGVsbG8=
 ```
 
-base64 编码的正文，解码后应答。缺省 `Content-Type`：`application/octet-stream`。
+`data` 按 Base64 解码后作为二进制正文返回；默认 `Content-Type` 为 `application/octet-stream`。
 
-### <span class="concord-new-field">tiny-gif</span> {#data-type-tiny-gif}
+### tiny-gif {#data-type-tiny-gif}
 
 ```text
 ^https://ads\.example\.com/banner data-type=tiny-gif
 ```
 
-`data` 不影响应答，固定应答 1×1 GIF。缺省 `Content-Type`：`image/gif`。
+固定返回一个 1×1 的 GIF，`data` 写了也不会改变结果；默认 `Content-Type` 为 `image/gif`。
 
-### <span class="concord-new-field">file</span> {#data-type-file}
+### file {#data-type-file}
 
 ```text
 ^https://cdn\.example\.com/app\.js data=app.js
 ```
 
-资源目录（主目录下 `mitm/resources/`）中的文件名。
+`data` 表示文件在资源目录（主目录下的 `mitm/resources/`）中的名称，读取该文件作为应答正文。
 
-缺省 `Content-Type` 随扩展名而定，其他扩展名为 `application/octet-stream`。
+默认 `Content-Type` 根据扩展名推导，未识别的扩展名回退为 `application/octet-stream`。
 
-按扩展名确定的缺省 `Content-Type` 覆盖以下扩展名：`avif`、`css`、`gif`、`htm`、`html`、`jpeg`、`jpg`、`js`、`mjs`、`json`、`pdf`、`png`、`svg`、`wasm`、`webp`、`xml`、`txt`
+可按扩展名推导类型的扩展名包括：`avif`、`css`、`gif`、`htm`、`html`、`jpeg`、`jpg`、`js`、`mjs`、`json`、`pdf`、`png`、`svg`、`wasm`、`webp`、`xml`、`txt`。
 
-## <span class="concord-new-field">data</span> {#data}
+## data {#data}
 
-正文数据，含义随 `data-type` 而定。`tiny-gif` 时该参数不影响应答，可省略；其余缺省为空
+应答正文的数据，具体含义取决于 `data-type`。选择 `tiny-gif` 时该参数不参与应答且可以省略；其他类型下默认按空字符串处理。
 
-## <span class="concord-new-field">status-code</span> {#status-code}
+## status-code {#status-code}
 
-200–999 的整数，缺省 200
+应答状态码，允许 200 到 999 的整数，默认 200。
 
-## <span class="concord-new-field">header</span> {#map-local-header}
+## header {#map-local-header}
 
 ```text
 ^https://api\.example\.com/notice data-type=text data="hello world" header="X-Source: local|Cache-Control: no-store"
 ^https://api\.example\.com/notice data-type=text data=hello header=<base64>
 ```
 
-应答头部。未给出 `Content-Type` 时，用 `data-type` 的缺省值。值含 `:` 时，`|` 分隔的每一段成为一个应答头部。值不含 `:` 时，base64 解码结果的每一行成为一个应答头部。同名头部可出现多条，应答中全部保留。
+指定额外的应答头部。若这里没有提供 `Content-Type`，就使用 `data-type` 对应的默认值。参数值中出现 `:` 时按 `|` 分段，每段写一条 `Name: value`；不含 `:` 时则把整段值当作 Base64，解码后按换行拆成多条头部。同名头部可以重复出现，这些值都会保留在应答里。

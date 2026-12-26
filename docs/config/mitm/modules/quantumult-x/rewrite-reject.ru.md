@@ -2,84 +2,104 @@
 description: "Перезапись Quantumult X в MITM Concord: типы reject, reject-200, reject-img, reject-dict и reject-array."
 ---
 
-# <span class="concord-new-title">`reject` / `reject-200` / `reject-img` / `reject-dict` / `reject-array`</span> <span class="concord-new-badge">✦ Новое в Concord</span>
+# Действия reject
 
-## <span class="concord-new-title">`reject`</span> {#reject}
+Типы серии `reject` на стадии перезаписи URL завершают запрос локально сгенерированным ответом; запрос не отправляется наверх; параметры, коды статуса и тело каждого типа — ниже.
+
+## `reject` {#reject}
 
 ```text
 ^https://ads\.example\.com/ url reject
 ```
 
-### <span class="concord-new-title">Параметры</span> {#reject-params}
+### Параметры {#reject-params}
 
-Без параметров, тип обязателен; то же для `reject-200`, `reject-img`, `reject-dict` и `reject-array`.
+После имени типа параметры не принимаются; лишний текст делает строку нечитаемой; имя типа обязательно. `reject-200`, `reject-img`, `reject-dict` и `reject-array` тоже не принимают параметров.
 
-### <span class="concord-new-title">`mitm.url-rewrite`</span> {#reject-target}
+### `mitm.url-rewrite` {#reject-target}
 
 Попадает в `mitm.url-rewrite`.
 
-### <span class="concord-new-title">Ответ</span> {#reject-response}
+### Ответ {#reject-response}
 
-При совпадении отвечает напрямую пустым ответом 404; не идёт вверх по цепочке.
+При совпадении отвечает напрямую кодом статуса 404 и пустым телом; наверх запрос не отправляется.
 
-### <span class="concord-new-title">Поздние стадии</span> {#reject-later}
+### Поздние стадии {#reject-later}
 
-Map Local и поздние стадии не выполняются.
+Map Local и последующие стадии запроса больше не выполняются.
 
-### <span class="concord-new-title">Первое совпадение</span> {#reject-first}
+### Первое совпадение {#reject-first}
 
-## <span class="concord-new-title">`reject-200`</span> {#reject-200}
+Строка сопоставляется с другими перезаписями URL по порядку, и выполняется только первое совпавшее правило; если предыдущая перезапись URL уже совпала, эта строка не срабатывает.
+
+## `reject-200` {#reject-200}
 
 ```text
 ^https://ads\.example\.com/ url reject-200
 ```
 
-### <span class="concord-new-title">Параметры</span> {#reject-200-params}
+### Параметры {#reject-200-params}
 
-### <span class="concord-new-title">`mitm.url-rewrite`</span> {#reject-200-target}
+Параметры не принимаются; лишний текст делает строку нечитаемой.
 
-### <span class="concord-new-title">Ответ</span> {#reject-200-response}
+### `mitm.url-rewrite` {#reject-200-target}
 
-При совпадении отвечает напрямую пустым ответом 200 и не идёт вверх по цепочке; в остальном — как `reject`.
+Попадает в `mitm.url-rewrite`.
 
-## <span class="concord-new-title">`reject-img`</span> {#reject-img}
+### Ответ {#reject-200-response}
+
+При совпадении возвращает 200 с пустым телом и не обращается наверх; в остальном — как `reject`.
+
+## `reject-img` {#reject-img}
 
 ```text
 ^https://ads\.example\.com/banner url reject-img
 ```
 
-### <span class="concord-new-title">Параметры</span> {#reject-img-params}
+### Параметры {#reject-img-params}
 
-### <span class="concord-new-title">`mitm.url-rewrite`</span> {#reject-img-target}
+Параметры не принимаются; лишний текст делает строку нечитаемой.
 
-### <span class="concord-new-title">Ответ</span> {#reject-img-response}
+### `mitm.url-rewrite` {#reject-img-target}
 
-При совпадении отвечает 200 с GIF 1×1, `Content-Type: image/gif`; не идёт вверх по цепочке; в остальном — как `reject`.
+Попадает в `mitm.url-rewrite`.
 
-## <span class="concord-new-title">`reject-dict`</span> {#reject-dict}
+### Ответ {#reject-img-response}
+
+При совпадении возвращает 200 с GIF 1×1 и `Content-Type` `image/gif`, не обращается наверх; в остальном — как `reject`.
+
+## `reject-dict` {#reject-dict}
 
 ```text
 ^https://ads\.example\.com/ url reject-dict
 ```
 
-### <span class="concord-new-title">Параметры</span> {#reject-dict-params}
+### Параметры {#reject-dict-params}
 
-### <span class="concord-new-title">`mitm.url-rewrite`</span> {#reject-dict-target}
+Параметры не принимаются; лишний текст делает строку нечитаемой.
 
-### <span class="concord-new-title">Ответ</span> {#reject-dict-response}
+### `mitm.url-rewrite` {#reject-dict-target}
 
-При совпадении отвечает 200 с `{}`, `Content-Type: application/json`; не идёт вверх по цепочке; в остальном — как `reject`.
+Попадает в `mitm.url-rewrite`.
 
-## <span class="concord-new-title">`reject-array`</span> {#reject-array}
+### Ответ {#reject-dict-response}
+
+При совпадении возвращает 200 с телом `{}` и `Content-Type` `application/json`, не обращается наверх; в остальном — как `reject`.
+
+## `reject-array` {#reject-array}
 
 ```text
 ^https://ads\.example\.com/list url reject-array
 ```
 
-### <span class="concord-new-title">Параметры</span> {#reject-array-params}
+### Параметры {#reject-array-params}
 
-### <span class="concord-new-title">`mitm.url-rewrite`</span> {#reject-array-target}
+Параметры не принимаются; лишний текст делает строку нечитаемой.
 
-### <span class="concord-new-title">Ответ</span> {#reject-array-response}
+### `mitm.url-rewrite` {#reject-array-target}
 
-При совпадении отвечает 200 с `[]`, `Content-Type: application/json`; не идёт вверх по цепочке; в остальном — как `reject`.
+Попадает в `mitm.url-rewrite`.
+
+### Ответ {#reject-array-response}
+
+При совпадении возвращает 200 с телом `[]` и `Content-Type` `application/json`, не обращается наверх; в остальном — как `reject`.

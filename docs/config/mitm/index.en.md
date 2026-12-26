@@ -1,8 +1,8 @@
 ---
-description: "Concord MITM: HTTPS interception and decryption, rewrite lines, Map Local, scripts and Surge/Loon/Stash/Quantumult X module formats."
+description: "Concord MITM: HTTPS interception and decryption, rewrite lines, Map Local, scripts, and Surge/Loon/Stash/Quantumult X module formats."
 ---
 
-# <span class="concord-new-title">MITM</span> <span class="concord-new-badge">✦ New in Concord</span> {#mitm}
+# MITM {#mitm}
 
 ```{.yaml linenums="1"}
 mitm:
@@ -11,101 +11,99 @@ mitm:
     - "api.example.com"
 ```
 
-MITM inspects and modifies HTTP requests and responses.
+MITM lets Concord inspect and modify HTTP/HTTPS traffic passing through the proxy, covering both requests and responses.
 
-## <span class="concord-new-field">`hostname`</span> {#scope-https}
+## `hostname` {#scope-https}
 
 ```yaml
 hostname:
   - "api.example.com"
 ```
 
-HTTPS hosts written into `hostname` are decrypted.
+HTTPS connections listed in `hostname` have their TLS terminated and take part in subsequent rewrites.
 
-## <span class="concord-new-field">`http://api.example.com/`</span> {#scope-http}
+## `http://api.example.com/` {#scope-http}
 
 ```text
 http://api.example.com/
 ```
 
-Plaintext HTTP is handled too. When the CA is not trusted, HTTPS is forwarded as-is and only plaintext HTTP is handled (see [`decrypt-tls`](module-keys.md#decrypt-tls)).
+Plaintext HTTP is also read and rewritten. When the device does not trust the CA or TLS decryption is disabled, HTTPS connections are passed through as-is, and only plaintext requests are handled (see [`decrypt-tls`](module-keys.md#decrypt-tls)).
 
-## <span class="concord-new-field">`https://other.example.com/`</span> {#scope-other}
+## `https://other.example.com/` {#scope-other}
 
 ```text
 https://other.example.com/
 ```
 
-Other connections are forwarded as-is, without decryption.
+Connections that do not match are not decrypted with TLS and are forwarded directly.
 
 **Request header rewrite → URL rewrite and Map Local → request body mock → request body rewrite → request scripts**
 
 **Response header rewrite → response body rewrite → response scripts**
 
-Later steps see what earlier steps already changed. For each kind of line, see [Rewrite lines](rewrite.md) and [Scripts](script.md).
+Within the same stage, each subsequent step continues from the result modified by the previous step. For the kinds of rule lines, see [Rewrite lines](rewrite.md) and [Scripts](script.md).
 
 ## enable {#enable}
 
-The switch that turns MITM on. A boolean, `true/false`, default `false`.
+Whether to enable MITM. Boolean, default `false`; only when set to `true` are the capabilities listed in this section loaded and executed.
 
-- [hostname / hostname-disabled / skip-server-cert-verify / skip-server-cert-verify-hostname / client-source-address / auto-quic-block / h2](hostname.md)
-- [modules / module-policy / decrypt-tls / ca-fingerprint / module-language](module-keys.md)
+In an iOS Packet Tunnel host the core does not run MITM: the profile's `mitm` section is applied as off, and its scripts do not run.
+
+- [hostname](hostname.md)
+- [modules](module-keys.md)
 - [limits](limits.md)
 
-## <span class="concord-new-field">url-rewrite</span> {#url-rewrite}
+## url-rewrite {#url-rewrite}
 
 ```yaml
 url-rewrite:
   - '^https://ads\.example\.com/ _ reject'
 ```
 
-A list, empty by default. URL rewriting, redirection, and request rejection. For the syntax, see [Rewrite lines](url-rewrite.md#url-rewrite).
+A list of rewrite lines, empty by default; used to replace the request URL, return a redirect, or generate a rejection response directly. For the field syntax, see [Rewrite lines](url-rewrite.md#url-rewrite).
 
-## <span class="concord-new-field">header-rewrite</span> {#header-rewrite}
+## header-rewrite {#header-rewrite}
 
 ```yaml
 header-rewrite:
   - 'http-request ^https://api\.example\.com/ header-add X-Client concord'
 ```
 
-A list, empty by default. Addition, removal, and modification of request or response headers. For the syntax, see [Rewrite lines](header-rewrite.md#header-rewrite).
+A list of rewrite lines, empty by default; used to add, delete, or replace request and response headers. For the field syntax, see [Rewrite lines](header-rewrite.md#header-rewrite).
 
-## <span class="concord-new-field">body-rewrite</span> {#body-rewrite}
+## body-rewrite {#body-rewrite}
 
 ```yaml
 body-rewrite:
   - 'http-response-jq ^https://api\.example\.com/ .data |= map(select(.ad != true))'
 ```
 
-A list, empty by default. Request or response body rewriting with regexes or jq. For the syntax, see [Rewrite lines](body-rewrite.md#body-rewrite).
+A list of rewrite lines, empty by default; modifies request bodies and response bodies with regular-expression replacements or jq expressions. For the field syntax, see [Rewrite lines](body-rewrite.md#body-rewrite).
 
-## <span class="concord-new-field">map-local</span> {#map-local}
+## map-local {#map-local}
 
 ```yaml
 map-local:
   - '^https://api\.example\.com/ping data-type=json data={"ok":true}'
 ```
 
-A list, empty by default. Requests are answered directly with local data, without going upstream. For the syntax, see [Rewrite lines](map-local.md#map-local).
+A list of rewrite lines, empty by default; a matching request is answered directly with local data and is not sent upstream. For the field syntax, see [Rewrite lines](map-local.md#map-local).
 
-## <span class="concord-new-field">request-body-mock</span> {#request-body-mock}
+## request-body-mock {#request-body-mock}
 
 ```yaml
 request-body-mock:
   - '^https://api\.example\.com/ping data-type=json data={"ping":1}'
 ```
 
-A list, empty by default. The request body is replaced with local data, then sent upstream. Same parameters as `map-local`, but without `status-code`. For the syntax, see [Rewrite lines](request-body-mock.md#request-body-mock).
+A list of rewrite lines, empty by default; replaces the request body with local data and then sends the request upstream. The parameters are the same as `map-local`, except there is no `status-code`. For the field syntax, see [Rewrite lines](request-body-mock.md#request-body-mock).
 
-## <span class="concord-new-field">script</span> {#script}
+## script {#script}
 
 ```yaml
 script:
   - 'clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,script-path=clean.js'
 ```
 
-A list, empty by default. QuickJS script lines. For the syntax and runtime API, see [Scripts](script.md).
-
-## <span class="concord-new-field">Example</span> {#example}
-
-See the field examples above.
+A list of script lines, empty by default; each line declares a script executed by QuickJS. For the script line syntax and runtime API, see [Scripts](script.md).

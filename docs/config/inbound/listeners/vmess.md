@@ -60,17 +60,21 @@ listeners:
 ## [通用字段](./index.md)
 
 TLS 字段见[通用字段](./index.md#tls)。
-`reality-config`、`shadow-tls`、`jls-config` 与普通 TLS 互斥，只能启用一种，完整字段见[通用字段](./index.md#security)。
+`reality-config`、`shadow-tls`、`jls-config` 与普通 TLS 只能选一种；完整字段见[通用字段](./index.md#security)。
 
 ## 协议配置
 
 ### users
 
-用户列表，必填。每项含 `uuid`，`username` 可缺省。
+必填的用户列表，每项要提供 `uuid`，`username` 可以省略。
 匹配到的用户名可用于 `IN-USER` 规则。
 
-服务端按 AEAD 方式验证请求。
+服务端在验证请求时采用 AEAD 方式。
 
-### ws-path / grpc-service-name
+### ws-path
 
-传输层字段，见[通用字段](./index.md#carriers)。
+WebSocket 传输的字段说明，见[通用字段](./index.md#carriers)。
+
+### grpc-service-name
+
+gRPC 传输的字段说明，见[通用字段](./index.md#carriers)。

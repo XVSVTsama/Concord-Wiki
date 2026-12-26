@@ -35,14 +35,14 @@ listeners:
     #   sc-max-buffered-posts: 30
     #   sc-stream-up-server-secs: "20-80"
     #   sc-max-each-post-bytes: 1000000
-    # decryption: "mlkem768x25519plus.native.600s.<закрытый ключ X25519>.<сид ML-KEM-768>" # настройки серверной стороны VLESS Encryption
-    # certificate:./server.crt # PEM-текст сертификата или путь к сертификату внутри домашнего каталога
-    # private-key:./server.key # PEM-текст закрытого ключа или путь к закрытому ключу внутри домашнего каталога
+    # decryption: "mlkem768x25519plus.native.600s.<закрытый ключ X25519>.<сид ML-KEM-768>" # настройка VLESS Encryption на стороне сервера
+    # certificate: ./server.crt # PEM-текст сертификата или путь к сертификату внутри домашнего каталога
+    # private-key: ./server.key # PEM-текст закрытого ключа или путь к закрытому ключу внутри домашнего каталога
     # client-auth-type: "" # mTLS, см. «Поля TLS» в общих полях
-    # client-auth-cert:./client-ca.crt
+    # client-auth-cert: ./client-ca.crt
     # ech-key: |
     #   -----BEGIN ECH KEYS-----
-    #...
+    #   ...
     #   -----END ECH KEYS-----
     reality-config:
       dest: test.com:443
@@ -75,7 +75,7 @@ listeners:
     #     - username: jls-user
     #       password: jls-password
     #   dest: www.example.com:443
-    # allow-insecure: false # разрешить работу без шифрования TLS (только за nginx/Caddy)
+    # allow-insecure: false # разрешить запуск без шифрования TLS (только когда перед сервером стоят nginx или Caddy)
     # mux-option: # см. «mux-option» в общих полях
     #   padding: true
 ```
@@ -83,38 +83,42 @@ listeners:
 ## [Общие поля](./index.md)
 
 Поля TLS см. в [общих полях](./index.md#tls).
-`reality-config`, `shadow-tls` и `jls-config` взаимоисключающи с обычным TLS; включить можно только одно. Полный список полей см. в [общих полях](./index.md#security).
+Обычный TLS, `reality-config`, `shadow-tls` и `jls-config` взаимоисключающи — выбрать можно только одно; полный список полей см. в [общих полях](./index.md#security).
 
-Если `allow-insecure` не равен `true`, должно быть указано хотя бы одно из: `certificate` с `private-key`, `shadow-tls`, `jls-config`, `reality-config` или `decryption`.
+Если `allow-insecure` не равен `true`, должно быть указано хотя бы одно из: `certificate` вместе с `private-key`, `shadow-tls`, `jls-config`, `reality-config` или `decryption`, иначе входящее подключение пропускается.
 
 ## Настройки протокола
 
 ### users
 
-Список пользователей, обязательно. Каждая запись содержит `uuid` и необязательный `flow` (например, `xtls-rprx-vision`); `username` можно опустить.
-Совпавшее имя пользователя можно использовать в правилах `IN-USER`.
+Обязательный список пользователей. Каждая запись содержит `uuid` и необязательный `flow` (например, `xtls-rprx-vision`); `username` можно не указывать.
+Имя пользователя, прошедшее проверку, можно использовать в правилах `IN-USER`.
 
-Пользователи с `flow: xtls-rprx-vision` используют Vision поверх собственного TLS Listener, record layer TLS 1.3 в `reality-config` или `jls-config`, либо поверх `decryption`; запросы без flow также принимаются.
-При настроенном транспорте `ws-path`, `grpc-service-name` или `xhttp-config` Vision действует только поверх `decryption`; поверх `shadow-tls` — также только через `decryption`.
+Пользователи с `flow: xtls-rprx-vision` могут использовать Vision: он работает поверх собственного TLS Listener, record layer TLS 1.3 из `reality-config` или `jls-config`, а также поверх `decryption`; запросы без flow тоже принимаются.
+Если настроен транспорт `ws-path`, `grpc-service-name` или `xhttp-config`, Vision может находиться только поверх `decryption`; то же самое при прохождении через `shadow-tls` — обязательно через `decryption`.
 
 ### decryption
 
-Настройки серверной стороны VLESS Encryption, начинающиеся с `mlkem768x25519plus`.
-Содержит режим внешнего вида (`native`/`xorpub`/`random`), срок действия ticket, необязательное заполнение, а также закрытый ключ X25519 и сид ML-KEM-768 (можно объединять несколько).
+Настройка VLESS Encryption на стороне сервера; строка начинается с `mlkem768x25519plus`.
+Она содержит режим внешнего вида (`native`, `xorpub`, `random`), время жизни ticket, необязательное заполнение (padding), а также закрытый ключ X25519 и сид ML-KEM-768 (несколько можно объединять последовательно).
 
-Можно использовать отдельно или в сочетании с TLS, `reality-config`, `shadow-tls`, `ws-path` или `grpc-service-name`.
-`none` или пустое значение означает отключено.
+Может использоваться отдельно или вместе с TLS, `reality-config`, `shadow-tls`, `ws-path`, `grpc-service-name`.
+`none` или пустое значение означает отключение.
 
 ### xhttp-config
 
-Настройки транспорта XHTTP; не включается, если `path`, `host` и `mode` все пусты.
-`mode` — одно из `auto`/`stream-one`/`stream-up`/`packet-up`; поддерживаются HTTP/1.1 и HTTP/2.
-Остальные поля — параметры заполнения и размещения сессии; значения см. в комментариях примера.
+Настройка транспорта XHTTP; не включается, если все три поля `path`, `host` и `mode` пусты.
+`mode` может быть `auto`, `stream-one`, `stream-up` или `packet-up`; поддерживаются HTTP/1.1 и HTTP/2.
+Остальные поля управляют заполнением и способом размещения сведений о сессии; конкретные значения см. в комментариях к примеру кода.
 
-### ws-path / grpc-service-name
+### ws-path
 
-Поля транспорта; см. [общие поля](./index.md#carriers).
+Описание полей транспорта WebSocket см. в [общих полях](./index.md#carriers).
+
+### grpc-service-name
+
+Описание полей транспорта gRPC см. в [общих полях](./index.md#carriers).
 
 ### allow-insecure
 
-Разрешить обслуживание без TLS или другой защитной обёртки; по умолчанию `false`.
+При значении `true` разрешает запускать службу вообще без TLS или другой защитной обёртки; по умолчанию `false`.

@@ -1,6 +1,6 @@
-# <span class="concord-new-title">参数声明</span> {#arguments}
+# 参数声明 {#arguments}
 
-Concord 模块可以用 `#!arguments` 声明可替换参数，并在任意段中用 `{{{name}}}` 引用。
+在 Concord 模块里，`#!arguments` 用来定义可在加载时替换的参数；各段正文均可通过 `{{{name}}}` 占位符引用其值。
 
 ```text
 #!arguments=host:api.example.com,on:true
@@ -10,8 +10,7 @@ DOMAIN-SUFFIX,{{{host}}},Proxy
 hostname = {{{host}}}
 ```
 
-## 声明格式
-#declaration
+## 声明格式 {#declaration}
 
 ```text
 #!arguments=name
@@ -19,12 +18,11 @@ hostname = {{{host}}}
 #!arguments=first:one,second:"two, two"
 ```
 
-只有名称时默认值为空字符串；冒号后的文本是默认值。双引号可以让默认值包含逗号，写入引用时不包含外层引号。名称和默认值两侧的空格会被去除。
+条目若只写名称，默认值就是空字符串；名称后跟冒号时，冒号右边的文字即默认值。默认值含逗号时以双引号包裹；替换到正文时外层引号会被去掉。名称与默认值两端的空白都会被裁掉。
 
-当默认值正好是 `true` 或 `false` 时，参数按开关参数声明；其他默认值按文本处理。模块配置传入的参数值会覆盖默认值，并按文本替换。
+默认值恰好为 `true` 或 `false` 的参数按开关声明，其余按文本参数处理。模块配置中给出的参数值优先于默认值，替换时一律按文本处理。
 
-## 引用参数
-#argument-reference
+## 引用参数 {#argument-reference}
 
 ```text
 #!arguments=host:api.example.com
@@ -34,4 +32,4 @@ always-real-ip = {{{host}}}
 DOMAIN-SUFFIX,{{{host}}},Proxy
 ```
 
-占位符按原文名称匹配，名称区分大小写。未声明的占位符保持原文；同名参数的多次引用使用同一个最终值。重复声明时使用第一次声明的默认值。
+占位符里的名称必须与声明时完全一致，且区分大小写。找不到对应声明时，占位符原样保留；同一名称在多个位置出现时，都替换成同一个最终值。若一个名称被声明多次，以第一次声明的默认值为准。

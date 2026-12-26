@@ -15,29 +15,29 @@ proxy-groups:
   # hash-key: in-user
 ```
 
-Distributes connections among the members of the group, checking health as the `strategy` selects a member.
+Distributes connections among the members of the group. Before selecting a member, the health of candidates is checked according to `strategy`.
 
 ## Common Fields
 
-See [Common Fields](./index.md).
+See [Common Fields](./index.md) for the other common options.
 
 ## strategy
 
-The load balancing strategy. The default is `consistent-hashing`. Available values:
+The distribution strategy. The default is `consistent-hashing`. The following values are supported:
 
-* `round-robin`: assigns requests to different members of the group in turn.
-* `consistent-hashing`: requests to the same destination address are assigned to the same member; when that member fails the health check, another is chosen instead (re-hashing with a shifted key at most 5 times, then taking the first available member), so the mapping changes with member health and returns to the original member on recovery.
-* `sticky-sessions`: requests from the same source address to the same destination address are assigned to the same member; the mapping cache expires after 10 minutes. With no cache entry, or when the cached member is unavailable, candidates are sampled at random and at most 4 are checked (repeats possible); if none is available, the first member is used and cached, even when other members are available.
+* `round-robin`: cycles through available members in order, starting from the position after the last selected member and skipping members that fail health checks; if no member is available, member 1 is used.
+* `consistent-hashing`: requests with the same key go to a fixed member. When the member corresponding to a target is unhealthy, the key is incremented and the mapping recalculated, up to 5 attempts; if there is still no available result, the first available member is taken, and if none is available, member 1 is used. Changes in member health change the mapping, but after recovery the original member is used again.
+* `sticky-sessions`: uses the source IP and destination address as the key; connections from the same source IP to the same destination use the member in the cache. A cache entry expires 10 minutes after it is written, and a hit does not extend its lifetime. When there is no cache entry, or the cached member is unhealthy, candidates are sampled at random and checked, at most 4 candidates (candidates may repeat). If none of these candidates is healthy, member 1 of the group is used and written to the cache instead, even if other members are available.
 
 !!! note
-    When the destination address is a domain name, distribution is based on its registrable domain; for example, `a.b.example.com` uses `example.com`. When the destination is an IP address, the IP address is used.
+    The distribution basis is not the full hostname: when the destination is a domain, its registrable domain is used (for example, `a.b.example.com` uses `example.com`); when the destination is an IP, that IP is used directly. The port does not participate in the key calculation.
 
 ## hash-key
 
-How the key for the hashing strategy is obtained. It may only be set when `strategy` is `consistent-hashing` or `sticky-sessions`; setting it together with `round-robin` is an error. Available values:
+The field used by hashing strategies to compute the key. It can be set when `strategy` is `consistent-hashing` or `sticky-sessions`; appearing together with `round-robin` causes loading to fail. Currently the only supported value is:
 
-* `in-user`: uses the username from inbound authentication as the key, the same field read by the [`IN-USER`](../rules/inbound-process.md#in-user) rule. It does not change with the destination address, so connections from the same user across multiple domains do not switch members or exit IP addresses midway. Unauthenticated requests fall back to the strategy's original key.
-* When omitted, the key is taken from the destination address (`consistent-hashing`) or the source address plus the destination address (`sticky-sessions`).
+* `in-user`: uses the username from inbound authentication as the key, the same field read by the [`IN-USER`](../rules/index.md#in-user) rule. This way the same user accessing different domains does not switch members or exit IPs midway. Connections without a username still use the original key of the strategy.
+* When omitted, `consistent-hashing` uses the destination address as the key, and `sticky-sessions` uses the source address plus the destination address.
 
 !!! note ""
-    This option only changes which value is hashed, not how a member is chosen after hashing. The `consistent-hashing` mapping changes with member health, while the `sticky-sessions` cache expires after 10 minutes.
+    This field only affects the hash input and does not change the member selection rules: `consistent-hashing` still adjusts the mapping according to health, and `sticky-sessions` still caches for 10 minutes.

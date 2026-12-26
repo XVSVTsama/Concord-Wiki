@@ -1,6 +1,6 @@
-# <span class="concord-new-title">mock</span> <span class="concord-new-badge">✦ New in Concord</span> {#http-mock}
+# mock {#http-mock}
 
-Each item is a mapping giving matching requests a static answer without sending them upstream; only the first matching item runs:
+`http.mock` returns a static response directly without sending the request upstream; items match in list order, and only the first matching item executes. Dynamic responses are provided by JavaScript scripts:
 
 ```yaml
 http:
@@ -12,43 +12,43 @@ http:
         Content-Type: application/json
 ```
 
-## <span class="concord-new-field">match</span> {#mock-match}
+## match {#mock-match}
 
 ```yaml
     - match: ^https://api\.example\.com/ping
 ```
 
-Type: URL regex, required. The regex search-matches the full URL, case-sensitively, deciding which requests the item answers.
+Type: URL regex, required. The regex search-matches against the full URL and is case-sensitive.
 
-## <span class="concord-new-field">text</span> {#mock-text}
+## text {#mock-text}
 
 ```yaml
       text: '{"ok":true}'
 ```
 
-Type: string. The answer body as text, with default `Content-Type` `text/plain; charset=utf-8`; omitted with no `base64` in the item, the body is empty.
+Type: string, returned as the text body; when `Content-Type` is not specified through `headers`, it defaults to `text/plain; charset=utf-8`. When omitted and the item has no `base64`, the body is empty.
 
-## <span class="concord-new-field">base64</span> {#mock-base64}
+## base64 {#mock-base64}
 
 ```yaml
       base64: 'CgVUZXJyeQ=='
 ```
 
-Type: string, base64-encoded. Decoded, it is the answer body, with default `Content-Type` `application/octet-stream`; given together with `text`, `base64` wins.
+Type: string, whose content uses standard base64 encoding. The decoded bytes form the response body, with a default `Content-Type` of `application/octet-stream`; when both `text` and `base64` are given in one item, `base64` wins, and invalid encoding causes the item to be ignored.
 
-## <span class="concord-new-field">status-code</span> {#mock-status-code}
+## status-code {#mock-status-code}
 
 ```yaml
       status-code: 201
 ```
 
-Type: integer. Omitted: `200`.
+Type: integer; when omitted it is `200`. A value that is not a valid HTTP status code causes the item to be ignored.
 
-## <span class="concord-new-field">headers</span> {#mock-headers}
+## headers {#mock-headers}
 
 ```yaml
       headers:
         X-Tag: [a, b]
 ```
 
-Type: mapping of header names to a value or value list; omitted, only the default `Content-Type` is present. A list value yields repeated headers, all kept, and a `Content-Type` here replaces the `text` / `base64` default.
+Type: mapping, with header names as keys and a single header value or a list of header values as values; when omitted, only the default `Content-Type` is present. When the value is a list, multiple headers of the same name appear in order and all are kept; when `Content-Type` is given explicitly, its value overrides the default produced by `text` / `base64`.

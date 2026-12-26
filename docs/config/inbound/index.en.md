@@ -1,45 +1,41 @@
 ---
-description: "Concord inbound settings: how proxy ports, TUN and listener protocol servers receive traffic."
+description: "Concord inbound configuration: how proxy ports, TUN and listeners protocol servers receive traffic."
 ---
 
 # Inbound Configuration
 
-Concord receives traffic through proxy ports, TUN and Listeners. Whether an inbound is reachable from the public internet depends on the listen address, system routing and firewall configuration.
+Concord's inbound entry points fall into three categories: proxy ports, TUN and Listeners. Whether an entry point is reachable from an external network depends on its listen address, system routing and firewall configuration.
 
-`listeners`, `tunnels` and the shortcuts below are started and stopped by the host.
-When run standalone, they open at startup.
+`listeners`, `tunnels` and the shortcuts described below are started and stopped by the host; when run as a standalone process, these entry points open immediately after startup.
 
-On Android, privileged ports 1–1023 in the configuration are skipped.
+On Android, privileged ports 1–1023 in the configuration are skipped and no listen is attempted.
 
-## Configuration Options
+## Top-level Entries
 
 ### Proxy Ports
 
-The top-level `port`, `socks-port`, `mixed-port`, `redir-port` and `tproxy-port` suit configurations that only need one fixed set of proxy ports.
-See [Proxy Ports](./port.md).
+The top-level `port`, `socks-port`, `mixed-port`, `redir-port` and `tproxy-port` declare fixed proxy ports; see [Proxy Ports](./port.md) for their behavior.
 
 ### TUN
 
-The top-level `tun` configuration takes over system traffic; see [TUN](./tun.md).
+The top-level `tun` declares a virtual network interface inbound; see [TUN](./tun.md).
 
 ### Listeners
 
-`listeners` can create multiple inbounds at once. Each inbound can set its own type, listen address, port and common fields such as `rule` and `proxy`.
+`listeners` can declare multiple inbounds at once. Each inbound can specify its own protocol type, listen address and port, and can also use common fields such as `rule` and `proxy`.
 
 ```{.yaml linenums="1"}
 listeners:
   - name: socks5-in-1
     type: socks
     port: 10808
-    # listen: 0.0.0.0 # listen on all addresses by default
-    # rule: sub-rule-name1 # sub-rule to use; empty uses rules
-    # proxy: proxy # non-empty hands this inbound's traffic directly to the named outbound
+    # listen: 0.0.0.0 # listens on all addresses by default
+    # rule: sub-rule-name1 # sub-rule to use; uses rules when empty
+    # proxy: proxy # when non-empty, hands this inbound's traffic directly to the named outbound
     # udp: false # default true
 ```
 
-See [Listener Common Fields](./listeners/index.md).
-
-`listen: 0.0.0.0` listens on all network interfaces.
+See [Listener Common Fields](./listeners/index.md) for the meaning of these common fields.
 
 ## Listener Types {#listener-types}
 
@@ -79,17 +75,19 @@ See [Listener Common Fields](./listeners/index.md).
 
 ### [ShadowQUIC](./listeners/shadowquic.md)
 
-The top-level `tunnels` is port forwarding; see [Tunnel](../tunnels.md).
+The top-level `tunnels` defines port forwarding; see [Tunnel](../tunnels.md).
 
 ## Shortcuts {#shortcuts}
 
-`ss-config`, `vmess-config` and `tuic-server` quickly create the corresponding inbounds; incoming traffic is handled by the configured `mode`, as with other inbounds.
+`ss-config`, `vmess-config` and `tuic-server` provide a shorter way to create the corresponding inbounds; traffic entering these entry points is handled according to the configured `mode`, just like other inbounds.
 
-### ss-config / vmess-config
+### ss-config
 
-`ss-config` and `vmess-config` use the format `scheme://user:key@listen-address:port`. Multiple listen addresses can be given, separated by commas.
+`ss-config` accepts a single-line URL of the form `scheme://user:key@listen-address:port`. After `@`, several listen addresses can be separated by commas; "user" here is actually the cipher method, and "key" is the password.
 
-For `ss-config`, the user is the cipher and the key is the password. For `vmess-config`, the user is the username and the key is the UUID.
+### vmess-config
+
+`vmess-config` uses the same URL form `scheme://user:key@listen-address:port`, and the listen addresses can likewise be written separated by commas; here "user" is the username and "key" is the UUID.
 
 ```{.yaml linenums="1"}
 ss-config: ss://2022-blake3-aes-256-gcm:vlmpIPSyHH6f4S8WVPdRIHIlzmB+GIRfoH3aNJ/t9Gg=@:23456
@@ -103,10 +101,10 @@ tuic-server:
   # users: # TUIC v5; can be configured together with token
   #   00000000-0000-0000-0000-000000000000: PASSWORD-0
   #   00000000-0000-0000-0000-000000000001: PASSWORD-1
-  certificate:./server.crt
-  private-key:./server.key
+  certificate: ./server.crt
+  private-key: ./server.key
   congestion-controller: bbr
-  # cwnd: 0 # initial BBR congestion window (packets), 0 uses the default 32
+  # cwnd: 0 # initial BBR congestion window (packets); 0 uses the default 32
   max-idle-time: 15000
   authentication-timeout: 1000
   alpn:
@@ -116,8 +114,7 @@ tuic-server:
 ### tuic-server
 
 
-`tuic-server` fields: `enable`, `listen`, `token`, `users`, `certificate`, `private-key`, `congestion-controller`, `cwnd`, `max-idle-time`, `authentication-timeout`, `alpn`, `max-udp-relay-packet-size`.
-`client-auth-type`, `client-auth-cert`, `bbr-profile` and `mux-option` are not among them; with `enable: true` and a non-empty `ech-key`, `tuic-server` is skipped.
+`tuic-server` supports the fields `enable`, `listen`, `token`, `users`, `certificate`, `private-key`, `congestion-controller`, `cwnd`, `max-idle-time`, `authentication-timeout`, `alpn` and `max-udp-relay-packet-size`.
+It does not accept `client-auth-type`, `client-auth-cert`, `bbr-profile` and `mux-option`; in addition, if `enable: true` and `ech-key` is non-empty, the entire `tuic-server` entry point is skipped.
 
-It does not open when `enable` is `false` or omitted.
-
+The entry point is created only when `enable: true`; it stays disabled when `enable` is `false` or omitted.

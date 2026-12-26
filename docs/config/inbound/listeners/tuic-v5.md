@@ -30,26 +30,29 @@ listeners:
 
 ## [通用字段](./index.md)
 
-TLS 字段见[通用字段](./index.md#tls)。未填写 `certificate` 和 `private-key` 时自动生成自签证书，跨重载保留。
+TLS 字段见[通用字段](./index.md#tls)。不填写 `certificate` 与 `private-key` 时，会自动签发一张自签证书，并在重载后继续沿用。
 
-同一 `tuic` 入站可同时配置 `users`（v5）与 `token`（v4），两种客户端均可接入。顶层快捷入口见[入站配置](../index.md#shortcuts)。
+同一个 `tuic` 入站既支持 `users`（v5）也支持 `token`（v4），两者可以同时出现在配置里，两种客户端都能连接。顶层快捷方式见[入站配置](../index.md#shortcuts)。
 
 ## 协议配置
 
 ### users
 
-TUIC v5 用户配置，格式为 `UUID: 密码`，键须为合法 UUID。
-匹配到的 UUID 可用于 `IN-USER` 规则。
+TUIC v5 的用户表，键值写法为 `UUID: 密码`，每个键都必须是合法的 UUID。
+认证时，`IN-USER` 取到的是规范化后的 UUID 文本。
 
 ### congestion-controller
 
-拥塞控制算法，可选值 `cubic`/`new_reno`/`bbr`，默认 `cubic`。
-`bbr_meta_v1`、`bbr_meta_v2` 同 `bbr`。
+拥塞控制算法，支持 `cubic`、`new_reno`、`bbr`，默认 `cubic`。
+`bbr_meta_v1` 与 `bbr_meta_v2` 等价于 `bbr`。
 
-### cwnd / bbr-profile
+### cwnd
 
-`cwnd` 为 BBR 初始拥塞窗口（包数），`0` 表示使用默认值 `32`。
-`bbr-profile` 可选值 `standard`/`conservative`/`aggressive`，默认 `standard`。
+BBR 初始拥塞窗口（以包计）；`0` 表示使用默认值 `32`。
+
+### bbr-profile
+
+BBR 调优档位，可选 `standard`、`conservative`、`aggressive`，默认 `standard`。
 
 ### max-idle-time
 
@@ -65,4 +68,4 @@ TLS 应用层协议协商列表，默认 `h3`。
 
 ### max-udp-relay-packet-size
 
-UDP 中继包的最大大小，单位字节，默认 `1500`；含协议开销的 datagram frame 上限为 `1400` 字节，超出部分按 `1400` 计。
+UDP 中继包的最大尺寸，单位字节，默认 `1500`；含协议开销的 datagram frame 总长封顶在 `1400` 字节，超出时按 `1400` 计算。

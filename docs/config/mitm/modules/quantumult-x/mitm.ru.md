@@ -1,14 +1,16 @@
-# <span class="concord-new-title">Ключи MITM</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#mitm-keys}
+# Ключи MITM {#mitm-keys}
 
-### <span class="concord-new-title">Форма ключа</span> {#key-form}
+Во фрагменте Quantumult X набор ключей настраивает MITM: хосты для расшифровки, список отключённых хостов, проверку сертификатов вышестоящих серверов, переключатель HTTP/2 и источники клиентов, которым разрешена расшифровка. `hostname`, `skip_validating_cert`, `skip_src_ip` можно записывать строками без секции или в секции `[mitm]`; `hostname-disabled`, `h2`, `skip-server-cert-verify`, `client-source-address` читаются только в секции `[mitm]`. `skip_dst_ip` не применяется, а ключи сертификатов, управляемые хостом, такие как `p12` и `passphrase`, игнорируются.
+
+### Форма ключа {#key-form}
 
 ```text
 hostname = *.example.com
 ```
 
-Имена ключей не зависят от регистра.
+Строка ключ-значение записывается как `имя = значение`; имена ключей не зависят от регистра, пробелы вокруг знака равенства удаляются при чтении; строку без знака равенства разобрать невозможно.
 
-### <span class="concord-new-title">Голые строки или раздел `[mitm]`</span> {#bare-or-mitm}
+### Строки без секции или секция `[mitm]` {#bare-or-mitm}
 
 ```text
 hostname = *.example.com
@@ -16,190 +18,194 @@ skip_validating_cert = true
 skip_src_ip = 192.168.1.10
 ```
 
-`hostname`, `skip_validating_cert` и `skip_src_ip` стоят голыми строками или в разделе `[mitm]`.
+`hostname`, `skip_validating_cert` и `skip_src_ip` читаются как в строках без секции, так и в секции `[mitm]`.
 
-### <span class="concord-new-title">Внутри раздела `[mitm]`</span> {#in-mitm-section}
+### Внутри секции `[mitm]` {#in-mitm-section}
 
-### <span class="concord-new-title">Опущенный ключ</span> {#omitted-key}
+`hostname-disabled`, `h2`, `skip-server-cert-verify` и `client-source-address` действуют только при размещении в секции `[mitm]`; `hostname`, `skip_validating_cert` и `skip_src_ip` в этой секции также действуют.
 
-Опущенный ключ оставляет соответствующую настройку профиля без изменений.
+### Опущенные ключи {#omitted-key}
 
-## <span class="concord-new-title">`hostname`</span> {#hostname}
+Ключ, отсутствующий во фрагменте, не изменяет соответствующую настройку конфигурации.
+
+## `hostname` {#hostname}
 
 ```text
 hostname = *.example.com, api.example.org, -ads.example.com
 hostname = api.example.org:8443
 ```
 
-### <span class="concord-new-title">Список хостов</span> {#hostname-list}
+### Список хостов {#hostname-list}
 
-Синтаксис записей — как в [`hostname`](../../hostname.md#hostname) профиля.
+Значение — список записей хостов через запятую; синтаксис записей совпадает с [`hostname`](../../hostname.md#hostname) конфигурации. Сравнение имён хостов выполняется без учёта регистра, точка в конце отбрасывается; одна некорректно оформленная запись будет указана в отчёте и пропущена, остальные записи продолжат действовать.
 
-### <span class="concord-new-title">Подстановки `*` и `?`</span> {#hostname-wildcard}
+### Подстановки `*` и `?` {#hostname-wildcard}
 
 ```text
 hostname = *.example.com
 hostname = api?.example.org
 ```
 
-### <span class="concord-new-title">Префикс `-`</span> {#hostname-exclude}
+`*` в записи совпадает с нулём или более символов, `?` — с одним символом; подстановки могут переходить через точку, поэтому `*.example.com` совпадает с поддоменами нескольких уровней.
+
+### Префикс `-` {#hostname-exclude}
 
 ```text
 hostname = *.example.com, -ads.example.com
 ```
 
-Префикс `-` исключает запись.
+Префикс `-` перед записью означает исключение: совпавший хост не расшифровывается. Для списка берётся первая совпавшая запись по порядку; более широкая запись, стоящая перед исключающей, срабатывает первой.
 
-### <span class="concord-new-title">`api.example.org:8443`</span> {#hostname-port}
+### `api.example.org:8443` {#hostname-port}
 
 ```text
 hostname = api.example.org:8443
 ```
 
-Расшифровывается только порт 8443 у `api.example.org`.
+Запись с `:порт` действует только для этого порта, например расшифровывается только порт 8443 у `api.example.org`. Обычная запись без порта обычно охватывает 443 и 80, а если из трафика удалось прочитать имя сервера, то расширяется на любой порт; исключающая запись без порта охватывает все порты.
 
-### <span class="concord-new-title">По умолчанию</span> {#hostname-default}
+### По умолчанию {#hostname-default}
 
-По умолчанию пусто; фрагмент не добавляет хостов для расшифровки.
+По умолчанию значение пустое; этот фрагмент не добавляет ни одного хоста для расшифровки.
 
-### <span class="concord-new-title">`mitm.hostname`</span> {#hostname-target}
+### `mitm.hostname` {#hostname-target}
 
-Записи попадают в `mitm.hostname` и объединяются с собственными записями профиля; записанные здесь хосты HTTPS расшифровываются.
+Записи включаются в `mitm.hostname` и вместе с собственными записями конфигурации определяют, какие хосты HTTPS будут расшифрованы.
 
-### <span class="concord-new-title">Метки позиции объединения</span> {#hostname-marks}
+### Метки позиции объединения {#hostname-marks}
 
-Метка `%INSERT%` или `%APPEND%` в начале значения определяет место записей в объединённом списке; см. два раздела ниже.
+В начале значения строки `hostname` может стоять метка `%INSERT%` или `%APPEND%`; метка определяет положение записей в объединённом списке `hostname`, см. два раздела ниже.
 
-### <span class="concord-new-title">Несколько строк</span> {#hostname-accumulate}
+### Накопление нескольких строк {#hostname-accumulate}
 
-Записи нескольких строк `hostname` накапливаются в порядке строк.
+Записи нескольких строк `hostname` накапливаются в порядке строк и не перезаписывают друг друга.
 
-### <span class="concord-new-title">Диапазон освобождённых хостов</span> {#hostname-verify-range}
+### Диапазон освобождённых хостов {#hostname-verify-range}
 
-Записи этого ключа — также диапазон хостов, которые `skip_validating_cert` и `skip-server-cert-verify` освобождают от проверки.
+При включении `skip_validating_cert` или `skip-server-cert-verify` неисключающие записи этого ключа (кроме записей из одних `*`) одновременно образуют область хостов, для которых сертификаты вышестоящих серверов не проверяются.
 
-### <span class="concord-new-title">`%INSERT%`</span> {#insert}
+### `%INSERT%` {#insert}
 
 ```text
 hostname = %INSERT% *.example.com
 ```
 
-Записи `%INSERT%` стоят после `hostname` профиля и перед добавленными строками других модулей.
+Записи с `%INSERT%` располагаются после собственного `hostname` конфигурации и перед добавленными записями всех модулей; несколько строк вставки упорядочиваются по модулям и по порядку строк.
 
-### <span class="concord-new-title">`%APPEND%`</span> {#append}
+### `%APPEND%` {#append}
 
 ```text
 hostname = %APPEND% *.example.com
 ```
 
-Записи `%APPEND%` или без метки стоят после `hostname` профиля и всех строк `%INSERT%`.
+Записи с `%APPEND%` и без метки располагаются после `hostname` конфигурации и всех строк `%INSERT%` и добавляются в порядке модулей и строк.
 
-## <span class="concord-new-title">`skip_validating_cert`</span> {#skip-validating-cert}
+## `skip_validating_cert` {#skip-validating-cert}
 
 ```text
 skip_validating_cert = true
 ```
 
-### <span class="concord-new-title">`true`</span> {#skip-validating-cert-true}
+### `true` {#skip-validating-cert-true}
 
-`true` без учёта регистра освобождает от проверки; любое другое значение — нет.
+Освобождение от проверки включается только при записи `true` (без учёта регистра); другие значения его не включают.
 
-### <span class="concord-new-title">По умолчанию</span> {#skip-validating-cert-default}
+### По умолчанию {#skip-validating-cert-default}
 
-По умолчанию проверка остаётся включённой; сертификаты серверов проверяются по настройкам профиля.
+По умолчанию не включено; сертификаты вышестоящих серверов проверяются по прежним настройкам конфигурации.
 
-### <span class="concord-new-title">Освобождённые хосты</span> {#skip-validating-cert-hosts}
+### Освобождённые хосты {#skip-validating-cert-hosts}
 
-При `true` хосты, совпадающие с записями `hostname` этого фрагмента, кроме записей-исключений и записей из одних `*`, попадают в `mitm.skip-server-cert-verify-hostname`; сертификаты серверов этих хостов не проверяются.
+При записи `true` записи хостов из `hostname` этого фрагмента, кроме исключающих записей и записей из одних `*`, попадают в `mitm.skip-server-cert-verify-hostname`, и сертификаты вышестоящих серверов этих хостов больше не проверяются.
 
-### <span class="concord-new-title">Запись из одних `*`</span> {#skip-validating-cert-star}
+### Запись из одних `*` {#skip-validating-cert-star}
 
-Запись `*` сама по себе освобождённых хостов не даёт.
+Запись из одних `*` сама по себе не создаёт хостов, освобождённых от проверки; другие именованные записи рядом с ней по-прежнему действуют каждая по описанному выше правилу.
 
-### <span class="concord-new-title">Тот же переключатель, что `skip-server-cert-verify`</span> {#skip-validating-cert-switch}
+### Тот же переключатель, что `skip-server-cert-verify` {#skip-validating-cert-switch}
 
-Это тот же переключатель, что и `skip-server-cert-verify`; `true` в любом из ключей освобождает, а другое значение в другом ключе этого не отменяет.
+Это тот же переключатель, что и `skip-server-cert-verify`: запись `true` в любом из ключей разрешает освобождение от проверки по `hostname` этого фрагмента, а другое значение в другом ключе этого не отменяет.
 
-## <span class="concord-new-title">`skip_src_ip`</span> {#skip-src-ip}
+## `skip_src_ip` {#skip-src-ip}
 
 ```text
 skip_src_ip = 192.168.1.10, 192.168.1.11
 ```
 
-### <span class="concord-new-title">Список IP</span> {#skip-src-ip-list}
+### Список IP {#skip-src-ip-list}
 
-Пустые записи не учитываются.
+Значение — список адресов источников или CIDR через запятую; пустые записи не учитываются.
 
-### <span class="concord-new-title">По умолчанию</span> {#skip-src-ip-default}
+### По умолчанию {#skip-src-ip-default}
 
-По умолчанию пусто; этот ключ никого не исключает по источнику.
+По умолчанию значение пустое; ни один клиент не исключается по источнику.
 
-### <span class="concord-new-title">`mitm.client-source-address`</span> {#skip-src-ip-target}
+### `mitm.client-source-address` {#skip-src-ip-target}
 
-Каждый перечисленный адрес попадает в `mitm.client-source-address` как запись-исключение с `-`; он объединяется с записями ключа `client-source-address` в порядке строк.
+Каждый перечисленный адрес попадает в `mitm.client-source-address` как исключающая запись с `-` и объединяется с записями `client-source-address` в порядке строк.
 
-### <span class="concord-new-title">Перечисленные источники</span> {#skip-src-ip-sources}
+### Перечисленные источники {#skip-src-ip-sources}
 
-Клиенты с перечисленного адреса не расшифровываются; остальные источники оцениваются как в `client-source-address`.
+Клиенты с перечисленных адресов не расшифровываются; для остальных источников проверка выполняется так же, как в `client-source-address`.
 
-## <span class="concord-new-title">`hostname-disabled`</span> {#hostname-disabled}
+## `hostname-disabled` {#hostname-disabled}
 
 ```text
 [mitm]
 hostname-disabled = ads.example.com
 ```
 
-### <span class="concord-new-title">Список хостов</span> {#hostname-disabled-list}
+### Список хостов {#hostname-disabled-list}
 
-Синтаксис записей — как в `hostname`.
+Синтаксис записей такой же, как в `hostname`, включая подстановки, префикс `-` и порт.
 
-### <span class="concord-new-title">По умолчанию</span> {#hostname-disabled-default}
+### По умолчанию {#hostname-disabled-default}
 
-По умолчанию пусто; ни одна запись не отключается.
+По умолчанию значение пустое; ни одна запись хоста не отключается.
 
-### <span class="concord-new-title">`mitm.hostname-disabled`</span> {#hostname-disabled-target}
+### `mitm.hostname-disabled` {#hostname-disabled-target}
 
-Записи попадают в `mitm.hostname-disabled`, после соответствующего списка профиля; начальная метка `%APPEND%` или `%INSERT%` их позицию не меняет.
+Записи попадают в `mitm.hostname-disabled` после соответствующего списка конфигурации; метки `%INSERT%` и `%APPEND%` в начале значения их положение не меняют.
 
-### <span class="concord-new-title">Полностью совпадающая запись</span> {#hostname-disabled-identical}
+### Полностью совпадающая запись {#hostname-disabled-identical}
 
 ```text
 hostname = ads.example.com
 hostname-disabled = ads.example.com
 ```
 
-В объединённом `hostname` запись, полностью совпадающая с записью здесь, больше не действует; полное совпадение включает метку исключения `-` и порт.
+В объединённом списке `hostname` записи, полностью совпадающие с записями этого ключа, больше не действуют; «полное совпадение» включает исключающую метку `-` и порт.
 
-### <span class="concord-new-title">Лишь покрытая запись</span> {#hostname-disabled-covered}
+### Лишь покрытая запись {#hostname-disabled-covered}
 
-Запись `hostname`, лишь покрытая записью здесь, но записанная иначе, по-прежнему действует.
+Записи `hostname`, лишь покрытые записями этого ключа, но оформленные иначе, по-прежнему действуют; удаляются только записи, совпадающие дословно.
 
-### <span class="concord-new-title">Несколько строк</span> {#hostname-disabled-accumulate}
+### Накопление нескольких строк {#hostname-disabled-accumulate}
 
-Записи нескольких строк этого ключа накапливаются в порядке строк.
+При записи нескольких строк этого ключа перечисленные в них записи накапливаются в порядке следования.
 
-## <span class="concord-new-title">`h2`</span> {#h2}
+## `h2` {#h2}
 
 ```text
 [mitm]
 h2 = true
 ```
 
-### <span class="concord-new-title">`true`</span> {#h2-true}
+### `true` {#h2-true}
 
-`true` без учёта регистра включает; любое другое значение — нет.
+Переключатель включает только `true` (без учёта регистра); другие значения не действуют.
 
-### <span class="concord-new-title">По умолчанию</span> {#h2-default}
+### По умолчанию {#h2-default}
 
-По умолчанию фрагмент не включает; `mitm.h2` сохраняет настройку профиля.
+Если ключ не записан, фрагмент не включает HTTP/2, а `mitm.h2` сохраняет прежнюю настройку конфигурации.
 
-### <span class="concord-new-title">`mitm.h2`</span> {#h2-target}
+### `mitm.h2` {#h2-target}
 
-При `true` значение попадает в `mitm.h2`, и клиентам предлагается HTTP/2; серверам HTTP/2 предлагается всегда.
+При записи `true` включается `mitm.h2`, и MITM предлагает клиентам HTTP/2; на соединения к вышестоящим серверам этот переключатель не влияет, по умолчанию одновременно предлагаются HTTP/1.1 и HTTP/2.
 
-### <span class="concord-new-title">Не выключает `h2` профиля</span> {#h2-no-off}
+### Не выключает `h2` конфигурации {#h2-no-off}
 
-Этот ключ решает только, включает ли фрагмент; уже включённый в профиле `h2` он не выключает.
+Этот ключ может только включить переключатель: уже включённый в конфигурации `h2` не отключается из-за пропуска ключа во фрагменте или записи другого значения.
 
 ## `skip-server-cert-verify` {#skip-server-cert-verify}
 
@@ -208,43 +214,49 @@ h2 = true
 skip-server-cert-verify = true
 ```
 
-### <span class="concord-new-title">`true`</span> {#skip-server-cert-verify-true}
+### `true` {#skip-server-cert-verify-true}
 
-`true` без учёта регистра освобождает от проверки; любое другое значение — нет.
+Действует только `true` (без учёта регистра); другие значения не включают.
 
-### <span class="concord-new-title">По умолчанию</span> {#skip-server-cert-verify-default}
+### По умолчанию {#skip-server-cert-verify-default}
 
-### <span class="concord-new-title">Освобождённые хосты</span> {#skip-server-cert-verify-hosts}
+По умолчанию не включено; сертификаты вышестоящих серверов проверяются по прежним настройкам конфигурации.
 
-### <span class="concord-new-title">Тот же переключатель, что `skip_validating_cert`</span> {#skip-server-cert-verify-switch}
+### Освобождённые хосты {#skip-server-cert-verify-hosts}
 
-Тот же эффект и тот же переключатель, что и `skip_validating_cert`; `true` в любом из двух ключей освобождает; другое значение в другом этого не отменяет.
+При записи `true` хосты, совпавшие с записями `hostname` этого фрагмента, кроме исключающих записей и записей из одних `*`, попадают в `mitm.skip-server-cert-verify-hostname`; сертификаты вышестоящих серверов этих хостов не проверяются.
 
-## <span class="concord-new-title">`client-source-address`</span> {#client-source-address}
+### Тот же переключатель, что `skip_validating_cert` {#skip-server-cert-verify-switch}
+
+Он действует так же, как `skip_validating_cert`, и использует тот же переключатель: если любой из двух ключей равен `true`, освобождение вступает в силу, а другое значение в другом ключе этого не отменяет.
+
+## `client-source-address` {#client-source-address}
 
 ```text
 [mitm]
 client-source-address = 192.168.1.0/24, -192.168.1.10
 ```
 
-### <span class="concord-new-title">Список источников</span> {#client-source-address-list}
+### Список источников {#client-source-address-list}
 
-Значение — список адресов источников или CIDR через запятую; префикс `-` исключает.
+Значение — список адресов источников или CIDR через запятую, префикс `-` перед записью означает исключение; метки `%INSERT%` и `%APPEND%` в начале значения удаляются.
 
-### <span class="concord-new-title">По умолчанию</span> {#client-source-address-default}
+### По умолчанию {#client-source-address-default}
 
-По умолчанию пусто; расшифровываться могут клиенты со всех источников.
+По умолчанию значение пустое; расшифровываются клиенты со всех источников.
 
-### <span class="concord-new-title">`mitm.client-source-address`</span> {#client-source-address-target}
+### `mitm.client-source-address` {#client-source-address-target}
 
-Записи попадают в `mitm.client-source-address`, после соответствующего списка профиля; начальная метка `%APPEND%` или `%INSERT%` их позицию не меняет.
+Записи попадают в `mitm.client-source-address` после соответствующего списка конфигурации; метки `%INSERT%` и `%APPEND%` в начале значения положение не меняют.
 
-### <span class="concord-new-title">Строка с пустым значением</span> {#client-source-address-empty}
+### Строка с пустым значением {#client-source-address-empty}
 
-Строка с пустым значением записей не добавляет.
+Строка `client-source-address` с пустым значением не добавляет ни одной записи.
 
-### <span class="concord-new-title">Непустой список</span> {#client-source-address-nonempty}
+### Непустой список {#client-source-address-nonempty}
 
-Когда список непуст, расшифровываются только клиенты с совпавшего источника; источники, совпадающие с записью `-`, — нет.
+Если в объединённом списке есть обычные записи без `-`, расшифровываются только источники, покрытые этими записями и не исключённые записями с `-`; если обычных записей нет, расшифровываются все источники, кроме совпавших с записями с `-`.
 
-### <span class="concord-new-title">Объединение с `skip_src_ip`</span> {#client-source-address-merge}
+### Объединение с `skip_src_ip` {#client-source-address-merge}
+
+Адреса из `skip_src_ip` добавляются как записи с `-` в тот же список `mitm.client-source-address` и действуют вместе с записями отсюда в порядке строк во фрагменте; исключение с `-` всегда имеет приоритет.

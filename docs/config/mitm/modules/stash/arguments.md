@@ -1,6 +1,6 @@
-# <span class="concord-new-title">覆写参数</span> <span class="concord-new-badge">✦ Concord 新增</span> {#arguments}
+# 覆写参数 {#arguments}
 
-`arguments` 用于为覆写声明可填写的参数。参数只在当前覆写中生效，不会写入最终配置；正文中用 `${args.<参数名>}` 引用，声明顺序就是表单显示顺序：
+`arguments` 用来声明覆写可接受的参数，并据此生成参数表单。这些声明不会进入最终配置；覆写正文通过 `${args.<参数名>}` 引用参数。参数在映射中的书写顺序就是表单中的展示顺序：
 
 ```yaml
 arguments:
@@ -20,39 +20,39 @@ arguments:
     type: switch
 ```
 
-## <span class="concord-new-field">type</span> {#type}
+## type {#type}
 
 ```yaml
     type: select
 ```
 
-取值为 `input`、`select` 或 `switch`，省略时为 `input`。`input` 是输入框，`select` 是单选列表，`switch` 是开关；开关值为布尔值。
+可选 `input`、`select` 或 `switch`，未写时为 `input`。三种类型分别对应输入框、单选列表和开关，其中开关的取值是布尔值。
 
-## <span class="concord-new-field">title</span> {#title}
+## title {#title}
 
 ```yaml
     title: Region
 ```
 
-类型：字符串，省略时为空；该参数的标题，与参数名相互独立，引用处写的是参数名，`title` 不参与 `${args.<名>}` 的匹配。
+类型：字符串，省略时为空。它是参数的显示标题，与参数名相互独立：正文引用使用参数名，`title` 不参与 `${args.<名>}` 的解析。
 
-## <span class="concord-new-field">description</span> {#description}
+## description {#description}
 
 ```yaml
     description: 地区
 ```
 
-类型：字符串，省略时为空；不改变参数值，也不参与引用匹配。
+类型：字符串，省略时为空。仅用于界面说明，既不改变参数值，也不参与引用匹配。
 
-## <span class="concord-new-field">default</span> {#default}
+## default {#default}
 
 ```yaml
     default: HK
 ```
 
-类型：任意标量（字符串、数字、布尔），省略时为空、`type: switch` 时为 `false`；未选定值时该参数的值，选定值存在时以选定值为准。
+类型：字符串、数字或布尔等标量，读取后以文本保存；省略时为空字符串，`type: switch` 省略时为 `false`。用户未提供值时使用默认值，已提供值时以用户值为准。
 
-## <span class="concord-new-field">options</span> {#options}
+## options {#options}
 
 ```yaml
     options:
@@ -61,19 +61,19 @@ arguments:
       - JP
 ```
 
-类型：列表，仅用于 `type: select`。每项可以是标量，也可以是 `{value, label}`；`value` 是写入配置的值，`label` 是表单显示文字。选项值须同为字符串或同为整数且不能重复；`default` 必须是其中一个值。
+类型：列表，省略时为空。它列出 `type: select` 的可选项，书写顺序就是展示顺序；每项可写标量或 `{value, label}` 映射，映射项只把 `value` 作为选项值，`label` 仅供显示。当所有选项值都是整数时，该参数按数字型处理，整串引用得到数字。
 
-## <span class="concord-new-field">value-type</span> {#value-type}
+## value-type {#value-type}
 
 ```yaml
     value-type: integer
 ```
 
-取值为 `integer`。用于 `input` 时把参数作为整数；省略时文本参数为字符串，`select` 的类型由其选项值决定。
+可取 `integer`。未设置时参数值按字符串处理，选项全为整数的 `select` 除外。设为 `integer` 后，参数值按 JSON Number 解析：整串引用得到数字，嵌在文本中的引用写入数字的文本形式；解析只要求是 JSON 数字，不要求必须是整数。
 
-## <span class="concord-new-field">${args.region}</span> {#args-fill}
+## ${args.region} {#args-fill}
 
-`${args.<名>}` 只能出现在覆写正文的值中，不能出现在键名、展示字段或参数声明中。引用会递归填充映射和列表中的字符串；用户填写的内容不会再次展开：
+`${args.<名>}` 可出现在覆写正文的值中；键名、元数据展示字段和参数声明本身不会做这种替换。替换会递归进入映射与列表，并且只执行一次，用户填写的内容不会被再次展开：
 
 ```yaml
 http:
@@ -85,49 +85,49 @@ http:
       argument: "region=${args.region}"
 ```
 
-### <span class="concord-new-title">整串引用</span> {#args-whole-string}
+### 整串引用 {#args-whole-string}
 
 ```yaml
       timeout: "${args.retries}"
 ```
 
-字符串只有一个引用时保留参数类型：开关为布尔、整数参数为数字，其余为字符串。
+字符串恰好只有一个对已声明参数的引用时，结果保留参数类型：开关得到布尔值，数值型参数得到 JSON 数字，其余得到字符串。
 
-### <span class="concord-new-title">串内引用</span> {#args-in-string}
+### 串内引用 {#args-in-string}
 
 ```yaml
       argument: "region=${args.region}"
 ```
 
-该处为值的文本。
+引用与其它文字拼接时，按参数值的文本形式展开。
 
-### <span class="concord-new-title">`${args.region|json}`</span> {#args-json}
+### `${args.region|json}` {#args-json}
 
 ```yaml
       argument: "${args.region|json}"
 ```
 
-`|json` 将值编码为 JSON：字符串带引号并转义特殊字符，布尔和数字按 JSON 原样输出，适合拼入脚本的 JSON 参数。
+`|json` 把参数值编码为 JSON 文本：字符串带引号并转义特殊字符，布尔值与数字按 JSON 原样写出，用于嵌入脚本所需的 JSON 参数。
 
-### <span class="concord-new-title">`$${args.region}`</span> {#args-escaped}
+### `$${args.region}` {#args-escaped}
 
 ```yaml
       argument: "$${args.region}"
 ```
 
-最终为字面文本 `${args.region}`。
+开头的 `$$` 用于转义，最终得到字面量 `${args.region}`。
 
-### <span class="concord-new-title">`${args.undeclared}`</span> {#args-undeclared}
+### `${args.undeclared}` {#args-undeclared}
 
 ```yaml
       argument: "${args.undeclared}"
 ```
 
-未声明的引用最终仍为该引用文本。
+引用未在 `arguments` 中声明时，保持原文本不变。
 
 ## YAML 锚点与合并键 {#yaml-anchors}
 
-别名（`*名`）处最终为锚点（`&名`）处的内容；合并键（`<<`）把被合并映射的键带入当前映射，其值是映射或映射列表：
+别名 `*名` 会展开为锚点 `&名` 处的内容。合并键 `<<` 把来源映射的键并入当前映射，来源可以是映射或映射列表；显式写出的同名键优先，来源为列表时位置靠前的映射优先：
 
 ```yaml
 http:
@@ -140,4 +140,4 @@ http:
       name: clean-copy
 ```
 
-上例第二项最终为 `name: clean-copy` 加锚点的 `type` 与 `match`；同名键取显式写的值，值为映射列表时取靠前映射的值。
+上例第二项的 `name` 为 `clean-copy`，并从锚点继承 `type` 与 `match`。

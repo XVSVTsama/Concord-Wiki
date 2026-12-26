@@ -2,7 +2,7 @@
 hide:
   - navigation
   - toc
-description: "Concord 内核非官方配置文档：配置、MITM 与 Mesh。"
+description: "Concord 内核非官方配置文档：配置字段、行为与完整示例。"
 ---
 
 # Concord 非官方文档
@@ -23,25 +23,17 @@ Concord 是 Rust 编写的代理内核，读取 Clash 格式配置。
 
     ---
 
-    全局、DNS、入站、出站代理、代理组与路由规则；手册含完整示例。
+    全局、DNS、入站、出站代理、代理组、路由规则、MITM 与 Mesh 等配置章节。
 
-    [:octicons-arrow-right-24: 查看配置](config/index.md) · [完整示例](handbook/example.md)
+    [:octicons-arrow-right-24: 查看配置](config/index.md)
 
--   :material-shield-lock:{ .lg .middle } __MITM__ <span class="concord-new-badge">✦ Concord 新增</span>
-
-    ---
-
-    HTTPS 拦截、重写、脚本与模块兼容。
-
-    [:octicons-arrow-right-24: 查看 MITM](config/mitm/index.md)
-
--   :material-lan:{ .lg .middle } __Mesh__ <span class="concord-new-badge">✦ Concord 架构</span>
+-   :material-book-open-variant:{ .lg .middle } __手册__
 
     ---
 
-    整机加入 tailnet 并接管路由。
+    覆盖主要配置段的带注释完整示例。
 
-    [:octicons-arrow-right-24: 查看 Mesh](config/mesh/index.md)
+    [:octicons-arrow-right-24: 打开完整示例](handbook/example.md)
 
 
 </div>

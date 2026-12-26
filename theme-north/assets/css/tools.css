@@ -1,0 +1,237 @@
+.tools-dialog {
+  width: min(480px, 100%);
+  height: 100dvh;
+  max-height: 100dvh;
+  max-width: 100%;
+  margin: 0 0 0 auto;
+  padding: 0;
+  border-block: 0;
+  overflow: auto;
+}
+
+.reader-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 25px 28px;
+  border-bottom: 1px solid var(--edge);
+  position: sticky;
+  top: 0;
+  background: var(--bg-elevated);
+  z-index: 3;
+}
+
+.reader-heading .eyebrow {
+  margin: 0 0 8px;
+}
+.reader-heading h2 {
+  font: 500 28px/1.4 var(--serif);
+  margin: 0;
+}
+.reader-heading .icon-button {
+  font-size: 26px;
+}
+.reader-body {
+  padding: 24px 28px 40px;
+}
+.reader-intro {
+  font-size: 12px;
+  line-height: 1.9;
+  color: var(--soft);
+  margin-bottom: 25px;
+}
+
+.reader-section {
+  border-top: 1px solid var(--edge);
+  margin: 0;
+}
+.reader-section > summary {
+  padding: 20px 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font: 11px/1.7 var(--mono);
+  color: var(--gold-bright);
+}
+.reader-section[open] > summary > span:last-child {
+  transform: rotate(45deg);
+}
+.reader-section-body {
+  padding: 0 0 24px;
+  min-width: 0;
+}
+
+.reader-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  font-size: 12px;
+  color: var(--soft);
+  margin: 18px 0 10px;
+}
+.reader-label output {
+  font: 10px var(--mono);
+  color: var(--gold-bright);
+  flex-shrink: 0;
+}
+.reader-hint {
+  font-size: 11px;
+  line-height: 1.9;
+  color: var(--muted);
+  margin: 15px 0 0;
+}
+.reader-hint a {
+  color: var(--gold-bright);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.reader-link {
+  display: inline-block;
+  border: 0;
+  background: none;
+  padding: 10px 0;
+  color: var(--gold-bright);
+  font-size: 11px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.reader-section [hidden] {
+  display: none !important;
+}
+
+
+
+
+.prose pre[hidden] {
+  display: none;
+}
+
+.reader-line-gutter {
+  display: none;
+  color: var(--muted);
+  font: 12px/1.9 var(--mono);
+  text-align: right;
+  user-select: none;
+  padding-right: 17px;
+  border-right: 1px solid var(--edge);
+  margin-right: 17px;
+  vertical-align: top;
+}
+.reader-code-numbered .reader-line-gutter {
+  display: inline-block;
+}
+.reader-code-numbered code {
+  display: inline-block;
+  vertical-align: top;
+}
+
+
+.prose caption {
+  text-align: left;
+  font-size: calc(var(--reader-size) * 0.6875);
+  color: var(--muted);
+  padding: 12px 16px;
+  line-height: 1.8;
+  background: var(--bg-elevated);
+}
+
+@media (max-width: 520px) {
+  .reader-heading {
+    padding: 22px 20px;
+  }
+  .reader-body {
+    padding: 20px 20px 35px;
+  }
+  .reader-heading h2 {
+    font-size: 25px;
+  }
+
+  .reader-line-gutter {
+    font-size: 11px;
+  }
+}
+
+
+.tone-options {
+  display: grid;
+  gap: 8px;
+}
+.tone-option {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--edge);
+  background: none;
+  color: var(--soft);
+  text-align: left;
+  transition:
+    border-color var(--duration) var(--ease),
+    background-color var(--duration) var(--ease);
+}
+.tone-option:hover {
+  border-color: var(--gold);
+}
+.tone-option[aria-pressed="true"] {
+  border-color: var(--gold);
+  background: var(--gold-tint);
+}
+.tone-option-name {
+  font: 500 11px/1.5 var(--mono);
+  letter-spacing: 0.04em;
+  color: var(--fg);
+}
+.tone-option[aria-pressed="true"] .tone-option-name {
+  color: var(--gold-bright);
+}
+.tone-option-desc {
+  font-size: 11px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.reader-presets {
+  display: grid;
+  gap: 8px;
+}
+.reader-preset {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--edge);
+  background: none;
+  color: var(--soft);
+  text-align: left;
+  transition:
+    border-color var(--duration) var(--ease),
+    background-color var(--duration) var(--ease);
+}
+.reader-preset:hover {
+  border-color: var(--gold);
+}
+.reader-preset[aria-pressed="true"] {
+  border-color: var(--gold);
+  background: var(--gold-tint);
+}
+.reader-preset-name {
+  font: 500 11px/1.5 var(--mono);
+  letter-spacing: 0.04em;
+  color: var(--fg);
+}
+.reader-preset[aria-pressed="true"] .reader-preset-name {
+  color: var(--gold-bright);
+}
+.reader-preset-desc {
+  font-size: 11px;
+  line-height: 1.7;
+  color: var(--muted);
+}

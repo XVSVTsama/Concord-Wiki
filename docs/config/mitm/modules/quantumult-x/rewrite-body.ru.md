@@ -2,108 +2,130 @@
 description: "Перезапись Quantumult X в MITM Concord: типы request-body, response-body, jsonjq-request-body и jsonjq-response-body."
 ---
 
-# <span class="concord-new-title">`request-body` / `response-body` / `jsonjq-request-body` / `jsonjq-response-body`</span> <span class="concord-new-badge">✦ Новое в Concord</span>
+# Перезапись тела
 
-## <span class="concord-new-title">`request-body`</span> {#request-body}
+Перезапись тела делится на две группы: `request-body` и `response-body` с заменой по регулярному выражению, а также `jsonjq-request-body` и `jsonjq-response-body` с переписыванием JSON через jq. По направлению запроса или ответа они попадают соответственно в `mitm.body-rewrite`.
+
+## `request-body` {#request-body}
 
 ```text
 ^https://api\.example\.com/login url request-body "password":"[^"]*" request-body "password":""
 ```
 
-### <span class="concord-new-title">Пробелы</span> {#request-body-spaces}
+### Пробелы {#request-body-spaces}
 
-### <span class="concord-new-title">Если опущено</span> {#request-body-omitted}
+И выражение, и строка замены могут содержать пробелы. Повторно встречающееся в строке `request-body ` — разделитель: до него выражение, после него строка замены.
 
-### <span class="concord-new-title">Направление запроса `mitm.body-rewrite`</span> {#request-body-target}
+### Если опущено {#request-body-omitted}
 
-Попадает в направление запроса `mitm.body-rewrite`; выполняется на стадии перезаписи тела запроса; выражение и замена могут содержать пробелы, замена может быть пустой.
+Выражение обязательно; строку замены можно оставить пустой, и тогда совпавший текст удаляется.
 
-### <span class="concord-new-title">Позиция стадии</span> {#request-body-stage}
+### Направление запроса `mitm.body-rewrite` {#request-body-target}
 
-Стоит после перезаписи URL и Map Local; стоит до скриптов запроса.
+Попадает на сторону запроса `mitm.body-rewrite` и выполняется на стадии перезаписи тела запроса; выражение и замена могут содержать пробелы, замена может быть пустой.
 
-### <span class="concord-new-title">Область замены</span> {#request-body-scope}
+### Позиция стадии {#request-body-stage}
 
-Выражение делает замену по телу запроса; заменяются все совпадения, а замена может ссылаться на группы захвата.
+Перезапись тела запроса стоит после перезаписи URL и Map Local, перед скриптами запроса.
 
-### <span class="concord-new-title">`^`, `$` и `.`</span> {#request-body-anchors}
+### Область замены {#request-body-scope}
 
-`^` и `$` совпадают с началами и концами строк; `.` не переходит через строки.
+Выражение применяется ко всему телу запроса, заменяются все совпадения, а строка замены может ссылаться на группы захвата, например через `$1`.
 
-### <span class="concord-new-title">Сжатое тело</span> {#request-body-compressed}
+### `^`, `$` и `.` {#request-body-anchors}
 
-Сжатое тело участвует в декодированном виде; переписанное тело — текст UTF-8 без `Content-Encoding`.
+Выражение работает в многострочном режиме: `^` и `$` соответствуют началу и концу каждой строки, а `.` не совпадает через переводы строк.
 
-### <span class="concord-new-title">Порядок выполнения</span> {#request-body-order}
+### Сжатое тело {#request-body-compressed}
 
-## <span class="concord-new-title">`response-body`</span> {#response-body}
+Тело, сжатое gzip или deflate, сначала декодируется в текст и затем участвует в перезаписи; как только перезапись происходит, тело отправляется в UTF-8, а `Content-Encoding` удаляется. Для тела, не являющегося допустимым UTF-8, перезапись не выполняется.
+
+### Порядок выполнения {#request-body-order}
+
+Все перезаписи тела в направлении запроса выполняются в порядке списка; тело, изменённое предыдущими строками, становится входом для следующих, а в итоге отправляется последний результат.
+
+## `response-body` {#response-body}
 
 ```text
 ^https://api\.example\.com/ url response-body "ad":true response-body "ad":false
 ```
 
-### <span class="concord-new-title">Пробелы</span> {#response-body-spaces}
+### Пробелы {#response-body-spaces}
 
-### <span class="concord-new-title">Если опущено</span> {#response-body-omitted}
+Выражение и строка замены могут содержать пробелы и разделяются повторно встречающимся `response-body ` на две части — по правилам `request-body`.
 
-### <span class="concord-new-title">Направление ответа `mitm.body-rewrite`</span> {#response-body-target}
+### Если опущено {#response-body-omitted}
 
-Попадает в направление ответа `mitm.body-rewrite`; выполняется на стадии перезаписи тела ответа.
+Выражение обязательно, замена может быть пустой; при пустой замене совпавший текст удаляется.
 
-### <span class="concord-new-title">Позиция стадии</span> {#response-body-stage}
+### Направление ответа `mitm.body-rewrite` {#response-body-target}
 
-Стоит после перезаписи заголовков ответа; стоит до скриптов ответа.
+Попадает на сторону ответа `mitm.body-rewrite` и выполняется на стадии перезаписи тела ответа.
 
-### <span class="concord-new-title">Область замены</span> {#response-body-scope}
+### Позиция стадии {#response-body-stage}
 
-Выражение делает замену по телу ответа; в остальном — как `request-body`.
+Перезапись тела ответа стоит после перезаписи заголовков ответа и перед скриптами ответа.
 
-## <span class="concord-new-title">`jsonjq-request-body`</span> {#jsonjq-request-body}
+### Область замены {#response-body-scope}
+
+Выражение применяется ко всему телу ответа; остальное поведение (многострочный режим, группы захвата, обработка сжатия и последовательное выполнение) — такое же, как у `request-body`.
+
+## `jsonjq-request-body` {#jsonjq-request-body}
 
 ```text
 ^https://api\.example\.com/track url jsonjq-request-body del(.device_id)
 ```
 
-### <span class="concord-new-title">Выражение jq</span> {#jsonjq-request-body-expr}
+### Выражение jq {#jsonjq-request-body-expr}
 
-Значение — одно выражение jq, весь текст после типа, может содержать пробелы; когда всё выражение обёрнуто в пару одинарных или двойных кавычек, кавычки снимаются.
+Выражение jq — весь текст после имени типа, пробелы разрешены; если весь текст заключён в пару одинарных или двойных кавычек, крайние кавычки снимаются перед использованием.
 
-### <span class="concord-new-title">Если опущено</span> {#jsonjq-request-body-omitted}
+### Если опущено {#jsonjq-request-body-omitted}
 
-Выражение обязательно; выражения по умолчанию нет.
+Выражение обязательно, выражения по умолчанию нет; при пустом выражении строка не читается.
 
-### <span class="concord-new-title">Форма jq направления запроса `mitm.body-rewrite`</span> {#jsonjq-request-body-target}
+### Форма jq направления запроса `mitm.body-rewrite` {#jsonjq-request-body-target}
 
-Попадает в форму jq направления запроса `mitm.body-rewrite`; выполняется на стадии перезаписи тела запроса.
+Попадает в форму jq на стороне запроса `mitm.body-rewrite` и выполняется на стадии перезаписи тела запроса.
 
-### <span class="concord-new-title">Тело</span> {#jsonjq-request-body-body}
+### Тело {#jsonjq-request-body-body}
 
-Тело запроса — одно значение JSON; первое значение, выданное выражением, становится новым телом.
+Тело запроса должно быть одним значением JSON; первое значение, выданное выражением jq, становится новым телом. Если тело не является допустимым JSON, оно остаётся без изменений.
 
-### <span class="concord-new-title">Без вывода</span> {#jsonjq-request-body-no-output}
+### Без вывода {#jsonjq-request-body-no-output}
 
-Без вывода тело остаётся как было.
+Если выражение ничего не выводит, тело остаётся как было.
 
-### <span class="concord-new-title">Порядок выполнения</span> {#jsonjq-request-body-order}
+### Порядок выполнения {#jsonjq-request-body-order}
 
-## <span class="concord-new-title">`jsonjq-response-body`</span> {#jsonjq-response-body}
+Оно выполняется вместе с другими перезаписями тела направления запроса в порядке списка: строка jq использует тело, переписанное предыдущими строками, а её вывод передаётся следующим строкам.
+
+## `jsonjq-response-body` {#jsonjq-response-body}
 
 ```text
 ^https://api\.example\.com/ url jsonjq-response-body del(.ads)
 ```
 
-### <span class="concord-new-title">Выражение jq</span> {#jsonjq-response-body-expr}
+### Выражение jq {#jsonjq-response-body-expr}
 
-### <span class="concord-new-title">Если опущено</span> {#jsonjq-response-body-omitted}
+Выражение записывается так же, как в `jsonjq-request-body`: берётся весь текст после типа, допускаются пробелы, а внешняя пара кавычек вокруг всего текста снимается.
 
-### <span class="concord-new-title">Форма jq направления ответа `mitm.body-rewrite`</span> {#jsonjq-response-body-target}
+### Если опущено {#jsonjq-response-body-omitted}
 
-Попадает в форму jq направления ответа `mitm.body-rewrite`; выполняется на стадии перезаписи тела ответа.
+Выражение обязательно; при пустом выражении строка не читается.
 
-### <span class="concord-new-title">Тело</span> {#jsonjq-response-body-body}
+### Форма jq направления ответа `mitm.body-rewrite` {#jsonjq-response-body-target}
 
-Тело ответа — одно значение JSON; первое значение, выданное выражением, становится новым телом; выражение, опущение и отсутствие вывода — как в `jsonjq-request-body`.
+Попадает в форму jq на стороне ответа `mitm.body-rewrite` и выполняется на стадии перезаписи тела ответа.
 
-### <span class="concord-new-title">Без вывода</span> {#jsonjq-response-body-no-output}
+### Тело {#jsonjq-response-body-body}
 
-### <span class="concord-new-title">Порядок выполнения</span> {#jsonjq-response-body-order}
+Тело ответа должно быть одним значением JSON; первое значение, выданное выражением, становится новым телом; если это не JSON, тело остаётся без изменений; способ чтения выражения такой же, как в направлении запроса.
+
+### Без вывода {#jsonjq-response-body-no-output}
+
+Если выражение ничего не выводит, тело ответа остаётся как было.
+
+### Порядок выполнения {#jsonjq-response-body-order}
+
+Оно выполняется вместе с другими перезаписями тела направления ответа в порядке списка; следующие строки продолжают работу с телом, переписанным предыдущими.

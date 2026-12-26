@@ -1,55 +1,63 @@
 ---
-description: "Concord MITM runtime API: Quantumult X form objects."
+description: "Concord MITM: runtime API for Quantumult X form objects."
 ---
 
-# <span class="concord-new-field">Quantumult X compatibility objects</span> <span class="concord-new-badge">✦ New in Concord</span> {#quantumult}
+# Quantumult X compatibility objects {#quantumult}
 
-When a script contains any of these forms, it also has Quantumult X form objects: `$task.fetch`, `$prefs.`, `$notify(`. And it does not contain these forms: `$httpClient`, `$persistentStore`, `$notification`
+When any one of `$task.fetch`, `$prefs.`, or `$notify(` appears in the script source, and `$httpClient`, `$persistentStore`, and `$notification` do not appear at all, the runtime additionally injects Quantumult X-style compatibility objects.
 
-### <span class="concord-new-field">$task.fetch</span> {#task-fetch}
+### $task.fetch {#task-fetch}
 
 ```javascript
 $task.fetch("https://api.example.com/")
 ```
 
-`$task.fetch(request)` returns a Promise.
+`$task.fetch(request)` makes a request and returns a Promise; `request` may be a URL string or an options object.
 
-#### <span class="concord-new-field">Result</span> {#task-fetch-result}
+#### Result {#task-fetch-result}
 
-The result holds: `statusCode`, `headers`, `body`, `bodyBytes`
+The Promise resolves to an object containing `statusCode`, `headers`, `body`, and `bodyBytes`, where `body` is UTF-8 text and `bodyBytes` is the raw byte buffer.
 
-#### <span class="concord-new-field">opts</span> {#task-fetch-opts}
+#### opts {#task-fetch-opts}
 
-`opts.redirection`, `opts['skip-cert-verify']`. The options above take effect.
+`redirection` and `skip-cert-verify` in `request.opts` are recognized: setting the former to `false` disables automatic redirection, and a truthy value of the latter skips certificate verification.
 
-### <span class="concord-new-field">$prefs.valueForKey</span> {#prefs-valueforkey}
+### $prefs.valueForKey {#prefs-valueforkey}
 
 ```javascript
 $prefs.valueForKey("key")
 ```
 
-The read of `$prefs`, as `$persistentStore`. Returns `undefined` when absent.
+Behaves the same as `$persistentStore.read`, except that it returns `undefined` instead of `null` when the key does not exist.
 
-### <span class="concord-new-field">$prefs.setValueForKey</span> {#prefs-setvalueforkey}
+### $prefs.setValueForKey {#prefs-setvalueforkey}
 
 ```javascript
-$prefs.setValueForKey("key")
+$prefs.setValueForKey("value", "key")
 ```
 
-The write of `$prefs`, as `$persistentStore`.
+Behaves the same as `$persistentStore.write`, writing the value to the corresponding key.
 
-### <span class="concord-new-field">$prefs.removeValueForKey</span> {#prefs-removevalueforkey}
+### $prefs.removeAllValues {#prefs-removeallvalues}
+
+```javascript
+$prefs.removeAllValues()
+```
+
+This call performs no cleanup, always returns `false`, and existing keys and values are not deleted.
+
+### $prefs.removeValueForKey {#prefs-removevalueforkey}
 
 ```javascript
 $prefs.removeValueForKey("key")
 ```
 
-The delete of `$prefs`, as `$persistentStore`.
+Behaves the same as `$persistentStore.write(null, key)`, deleting the specified key.
 
-### <span class="concord-new-field">$notify</span> {#notify}
+### $notify {#notify}
 
 ```javascript
 $notify("title", "subtitle", "message")
 ```
 
-`$notify(title, subtitle, message, options)`: as `$notification.post`.
+`$notify(title, subtitle, message, options)` takes the same arguments and has the same effect as `$notification.post`.

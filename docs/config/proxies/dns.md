@@ -1,6 +1,6 @@
 # DNS
 
-`dns` 出站会将请求劫持到内部 [DNS](../dns/index.md) 模块，所有请求均在内部处理。
+选择 `dns` 作为出站时，流量会被转入内置的 [DNS](../dns/index.md) 模块处置，整个处理过程留在内核内部完成。
 
 ```{.yaml linenums="1"}
 proxies:
@@ -8,4 +8,4 @@ proxies:
   type: dns
 ```
 
-无需 `server`/`port`。其余字段见[通用字段](./index.md)。
+此类型不读取 `server` 和 `port`，其他选项见[通用字段](./index.md)。

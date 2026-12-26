@@ -2,7 +2,7 @@
 description: "Concord MITM 脚本：http-request、cron、network-changed 旧式行。"
 ---
 
-# <span class="concord-new-field">`http-request ^https://api\.example\.com/ script-path=clean.js,tag=clean,requires-body=true`</span> <span class="concord-new-badge">✦ Concord 新增</span> {#legacy}
+# `http-request ^https://api\.example\.com/ script-path=clean.js,tag=clean,requires-body=true` {#legacy}
 
 ```text
 http-request ^https://api\.example\.com/ script-path=clean.js,tag=clean,requires-body=true
@@ -10,28 +10,28 @@ cron 0 9 * * * script-path=daily.js,tag=daily
 network-changed script-path=net.js,tag=net
 ```
 
-`tag` 给出名称，参数与命名行相同。
+这类旧式写法用 `tag` 提供脚本名称，其余参数与带 `type=` 的命名行一致。
 
-### <span class="concord-new-field">HTTP 类的值</span> {#legacy-http-value}
+### HTTP 类的值 {#legacy-http-value}
 
-HTTP 类的值是 `pattern`。
+对 `http-request` 和 `http-response` 而言，类型名后的第一个字段就是 `pattern`。
 
-### <span class="concord-new-field">cron 的值</span> {#legacy-cron-value}
+### cron 的值 {#legacy-cron-value}
 
-`cron` 的多段值共同构成 `cronexp`。
+`cron` 后面用空格分开的多个字段会合并成 `cronexp`。
 
-### <span class="concord-new-field">event 的值</span> {#legacy-event-value}
+### event 的值 {#legacy-event-value}
 
-`event` 的值是事件名。
+`event` 后面的字段用作事件名称。
 
-### <span class="concord-new-field">network-changed</span> {#legacy-network-changed}
+### network-changed {#legacy-network-changed}
 
-行首 `network-changed` 等同 `event` 类的 `network-changed` 事件。
+以 `network-changed` 开头的旧式行等价于 `event` 脚本并监听 `network-changed` 事件。
 
-### <span class="concord-new-field">URL 正则大小写</span> {#legacy-pattern-case}
+### URL 正则大小写 {#legacy-pattern-case}
 
 ```text
 http-request ^https://api\.example\.com/ script-path=clean.js,tag=clean
 ```
 
-模块中的旧式 HTTP 行，URL 正则不区分大小写。配置自身的旧式行，URL 正则区分大小写。
+写在模块里的旧式 HTTP 脚本行在编译时会自动为 URL 正则加上不区分大小写的处理；直接写在配置 `mitm.script` 中的旧式行则保持区分大小写。

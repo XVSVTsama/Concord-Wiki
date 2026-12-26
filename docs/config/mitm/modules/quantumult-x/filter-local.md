@@ -1,4 +1,6 @@
-# <span class="concord-new-title">`[filter_local]`</span> <span class="concord-new-badge">✦ Concord 新增</span> {#filter-local}
+# `[filter_local]` {#filter-local}
+
+`[filter_local]` 是过滤规则的常用段头。它只标记位置，段内的行仍由行形决定去向。
 
 ```text
 [filter_local]
@@ -6,18 +8,22 @@ host-suffix, ads.example.com, reject
 ^https://ads\.example\.com/ url reject-dict
 ```
 
-### <span class="concord-new-title">行形判定</span> {#filter-local-forms}
+### 行形判定 {#filter-local-forms}
 
-### <span class="concord-new-title">省略时</span> {#filter-local-omitted}
+段内各行仍按行形分拣：过滤规则行进入规则表，重写行进入相应的重写列表，任务行进入 `mitm.script`；其余无法识别的行被忽略。
 
-过滤规则行也可以写成裸行，或写在另外两个 `_local` 段内，作用相同。
+### 省略时 {#filter-local-omitted}
 
-### <span class="concord-new-title">过滤规则行</span> {#filter-local-filter}
+这个段可以省略：过滤规则行写成裸行，或放进另外两个 `_local` 段，效果相同。
 
-过滤规则行进入规则表，排在配置规则之前，行与行之间保持片段中的顺序，见[过滤规则](filter.md)。
+### 过滤规则行 {#filter-local-filter}
 
-### <span class="concord-new-title">重写行与任务行</span> {#filter-local-other}
+过滤规则行会进入规则表，整体排在配置规则之前，彼此保持片段中的顺序；写法见[过滤规则](filter.md)。
 
-段内的重写行进入重写列表，任务行进入 `mitm.script`。
+### 重写行与任务行 {#filter-local-other}
 
-### <span class="concord-new-title">MITM 键行</span> {#filter-local-mitm-key}
+若本段中出现重写行或任务行，它们按行形分别进入重写列表和 `mitm.script`，不会因段名而改变。
+
+### MITM 键行 {#filter-local-mitm-key}
+
+MITM 键行不在这里读取：`hostname = …` 之类的键写进本段会按不可读行忽略；这类键行只在裸行与 `[mitm]` 段读取。

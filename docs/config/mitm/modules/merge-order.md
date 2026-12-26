@@ -2,34 +2,34 @@
 description: "Concord MITM 模块：合并顺序与远程文件。"
 ---
 
-# <span class="concord-new-field">`modules`</span> <span class="concord-new-badge">✦ Concord 新增</span> {#merge-order}
+# `modules` {#merge-order}
 
-合并结果中，模块之间按 `modules` 的顺序。
+多个模块合并时，模块之间的先后顺序与 `mitm.modules` 中的排列顺序一致。
 
-模块规则排在配置自身规则之前。
+所有模块产生的规则排在配置本身规则的之前。
 
-模块的规则集在合并结果中为规则提供者。
+模块引用的规则集会被注册成规则提供者（rule-provider），供合并后的规则使用。
 
-`hostname` 的 `%INSERT%` 行跟在配置 `hostname` 之后、其他模块的追加行之前。
+模块 `hostname` 中带 `%INSERT%` 的行插在配置自身 `hostname` 之后、其他模块的追加行之前。
 
-`hostname` 的 `%APPEND%` 行与不带标记的行跟在配置 `hostname` 与全部 `%INSERT%` 行之后。
+带 `%APPEND%` 的行以及没有标记的行统一排在配置 `hostname` 和全部 `%INSERT%` 行之后。
 
-`hostname-disabled`、`client-source-address`、免校验主机跟在配置对应列表之后。
+`hostname-disabled`、`client-source-address` 和免校验主机列表接在配置中对应列表的后面。
 
-重写行、Map Local、脚本行跟在配置自身行之后。
+重写行、Map Local 与脚本行都接在配置自身同类行的后面，并按模块顺序排列。
 
-`nameserver-policy`、`hosts` 条目同域名覆盖配置条目，模块间后者覆盖前者。
+`nameserver-policy` 与 `hosts` 中相同域名的条目会覆盖配置里的原有条目；模块之间后应用者覆盖先应用者。
 
-DNS 列表（`nameserver` 等）排在配置列表之前、之后，或替换它，见各格式页。
+`nameserver` 等 DNS 列表按模块标记决定插到配置列表前面、追加到后面或整体替换，具体写法见各格式页面。
 
-任一模块开启 `h2` 时，合并结果的 `h2` 开启。
+只要任意一个模块启用了 `h2`，合并后的配置就会开启 `h2`。
 
-脚本、Map Local 文件、jq 文件
+模块引用的脚本、Map Local 数据文件与 jq 文件既可以指向附件，也可以写远程 URL，由内核下载并保存到资源目录。
 
-## <span class="concord-new-field">就绪后</span> {#remote-files-ready}
+## 就绪后 {#remote-files-ready}
 
-远程文件就绪后，引用它的行生效。
+远程文件下载并写入资源目录后，引用该文件的行才开始生效；下载失败时会保留此前已经保存的同名文件。
 
-## <span class="concord-new-field">MITM 关闭时</span> {#remote-files-mitm-off}
+## MITM 关闭时 {#remote-files-mitm-off}
 
-MITM 关闭时不抓取远程文件。
+当 `mitm.enable` 为 `false` 时，不会去抓取模块引用的远程文件。

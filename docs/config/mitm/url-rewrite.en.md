@@ -2,7 +2,7 @@
 description: "Concord MITM rewrite line url-rewrite: URL replacement, redirects, and reject actions."
 ---
 
-# <span class="concord-new-title">url-rewrite</span> <span class="concord-new-badge">✦ New in Concord</span> {#url-rewrite}
+# url-rewrite {#url-rewrite}
 
 ```text
 ^https://old\.example\.com/(.*)$ https://new.example.com/$1 header
@@ -15,100 +15,100 @@ description: "Concord MITM rewrite line url-rewrite: URL replacement, redirects,
 ^https://api\.example\.com/ "(?i)^User-Agent: .*OldApp" url-and-header reject-200
 ```
 
-Only the first matching line runs. Action names are lowercase only. The default action `header`: rewrite the URL and keep sending. `_` stands in for the replacement URL; same effect. Runs when both the URL and the request header text match.
+`url-rewrite` runs only the first matching rule. Action names are case-sensitive and must be lowercase; when the action is omitted, it defaults to `header`, which rewrites the request target to the replacement URL and continues sending. Reject actions do not need a replacement URL; `_` may be used as a placeholder. With `url-and-header`, the rule runs only when both the URL and the request header text match.
 
-## <span class="concord-new-field">Replacement scope</span> {#url-rewrite-replacement-scope}
+## Replacement scope {#url-rewrite-replacement-scope}
 
 ```text
 ^https://api\.example\.com/v1/ https://api.example.com/v2/ header
 ```
 
-The replacement URL replaces only the matched part; the unmatched text before and after is kept. Capture group references may be used.
+A URL rewrite replaces only the first matched segment; unmatched content before and after it is kept as-is. Capture groups may be referenced in the replacement text.
 
-## <span class="concord-new-field">`header` / `302` / `307`</span> {#url-rewrite-with-replacement}
+## Actions with a replacement URL {#url-rewrite-with-replacement}
 
-`header`, `302`, `307`. The replacement URL is required and is not `_`.
+`header`, `302`, and `307` all require a valid replacement URL, and `_` cannot be used.
 
-## <span class="concord-new-field">`reject` / `reject-200` / `reject-img` / `reject-tinygif` / `reject-dict` / `reject-array`</span> {#url-rewrite-reject-actions}
+## Actions without a replacement URL {#url-rewrite-reject-actions}
 
-These actions carry no replacement URL.
+`reject`, `reject-200`, `reject-img`, `reject-tinygif`, `reject-dict`, and `reject-array` do not use a replacement URL; they generate a response directly.
 
-## <span class="concord-new-field">After header</span> {#after-header-action}
+## After header {#after-header-action}
 
-After a `header` rewrite, Map Local matching is judged against the new URL. `url-rewrite` does not run again.
+After the `header` action rewrites the target, subsequent Map Local matching is evaluated against the new URL; the `url-rewrite` list itself is not run again.
 
-## <span class="concord-new-field">After a reject or redirect</span> {#after-reject-or-redirect}
+## After a reject or redirect {#after-reject-or-redirect}
 
-Rejects and redirects answer directly. Map Local and the later stages no longer run.
+Reject and redirect actions generate a response immediately; Map Local, request body processing, and subsequent stages no longer run.
 
-## <span class="concord-new-field">header</span> {#header}
+## header {#header}
 
 ```text
 ^https://old\.example\.com/(.*)$ https://new.example.com/$1 header
 ```
 
-Rewrite the request URL and keep sending, without telling the client
+Only rewrites the request target to the replacement URL and continues sending; the client receives no redirect or any other indication.
 
-## <span class="concord-new-field">302</span> {#302}
+## 302 {#302}
 
 ```text
 ^https://api\.example\.com/v1/ https://api.example.com/v2/ 302
 ```
 
-Answer 302, with `Location` set to the replacement URL and an empty body
+Returns status code 302 directly, with `Location` set to the replacement URL and an empty body.
 
-## <span class="concord-new-field">307</span> {#307}
+## 307 {#307}
 
 ```text
 ^https://api\.example\.com/v1/ https://api.example.com/v2/ 307
 ```
 
-Answer 307; otherwise the same as `302`
+Returns status code 307 directly, with `Location` also set to the replacement URL and an empty body.
 
-## <span class="concord-new-field">reject</span> {#reject}
+## reject {#reject}
 
 ```text
 ^https://tracker\.example\.com/ _ reject
 ```
 
-Answer with a 404 empty response; nothing goes upstream
+Returns an empty response with status code 404; the request is not sent upstream.
 
-## <span class="concord-new-field">reject-200</span> {#reject-200}
+## reject-200 {#reject-200}
 
 ```text
 ^https://api\.example\.com/ _ reject-200
 ```
 
-Answer with a 200 empty response
+Returns an empty response with status code 200.
 
-## <span class="concord-new-field">reject-img</span> {#reject-img}
+## reject-img {#reject-img}
 
 ```text
 ^https://ads\.example\.com/banner reject-img
 ```
 
-Answer 200 with a 1×1 GIF, `Content-Type: image/gif`
+Returns 200 with a 1×1 GIF image as the body and `Content-Type: image/gif`.
 
-## <span class="concord-new-field">reject-tinygif</span> {#reject-tinygif}
+## reject-tinygif {#reject-tinygif}
 
 ```text
 ^https://ads\.example\.com/banner reject-tinygif
 ```
 
-Answer 200 with a 1×1 GIF, `Content-Type: image/gif`
+`reject-tinygif` is the same as `reject-img`: it returns 200 with a 1×1 GIF and `Content-Type: image/gif`.
 
-## <span class="concord-new-field">reject-dict</span> {#reject-dict}
+## reject-dict {#reject-dict}
 
 ```text
 ^https://ads\.example\.com/ reject-dict
 ```
 
-Answer 200 with `{}`, `Content-Type: application/json`
+Returns 200 with `{}` as the body and `Content-Type: application/json`.
 
-## <span class="concord-new-field">reject-array</span> {#reject-array}
+## reject-array {#reject-array}
 
 ```text
 ^https://ads\.example\.com/list reject-array
 ```
 
-Answer 200 with `[]`, `Content-Type: application/json`
+Returns 200 with `[]` as the body and `Content-Type: application/json`.

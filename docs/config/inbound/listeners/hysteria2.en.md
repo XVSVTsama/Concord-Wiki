@@ -6,27 +6,27 @@ listeners:
     type: hysteria2
     port: 8443
     listen: 0.0.0.0
-    # routing-mark: 0 # set routing-mark on the listening socket (Linux / Android only)
+    # routing-mark: 0 # sets routing-mark on the listening socket (Linux / Android only)
     users:
       user1: password1
       user2: password2
-    up: 1000 # Mbps by default; "100 Mbps" etc. also accepted
+    up: 1000 # Mbps by default; "100 Mbps" etc. can also be written
     down: 1000
     ignore-client-bandwidth: false
     obfs: salamander # salamander / gecko, empty disables
     obfs-password: obfs-password
-    # obfs-min-packet-size: 0 # minimum packet length for gecko obfuscation
-    # obfs-max-packet-size: 0 # maximum packet length for gecko obfuscation
+    # obfs-min-packet-size: 0 # minimum packet size for gecko obfuscation
+    # obfs-max-packet-size: 0 # maximum packet size for gecko obfuscation
     masquerade: ""
     # udp-mtu: 0 # 0 uses the default 1197
-    # cwnd: 0 # initial BBR congestion window (packets), 0 uses the default 32
+    # cwnd: 0 # initial BBR congestion window (packets); 0 uses the default 32
     # bbr-profile: "" # standard / conservative / aggressive, default standard
     # initial-stream-receive-window: 0
     # max-stream-receive-window: 0
     # initial-connection-receive-window: 0
     # max-connection-receive-window: 0
     # realm-opts:
-    #   enable: true # must be enabled manually
+    #   enable: true # default false
     #   server-url: https://realm.example.com
     #   token: public
     #   realm-id: my-cabin-1f3a8c2e9b
@@ -38,78 +38,103 @@ listeners:
     #   # fingerprint, certificate, private-key, alpn
     alpn:
       - h3
-    certificate:./server.crt # certificate PEM text, or a certificate path inside the home directory
-    private-key:./server.key # private key PEM text, or a private key path inside the home directory
+    certificate: ./server.crt # certificate PEM text, or a certificate path inside the home directory
+    private-key: ./server.key # private key PEM text, or a private key path inside the home directory
     # client-auth-type: "" # mTLS, see "TLS Fields" under Common Fields
-    # client-auth-cert:./client-ca.crt
+    # client-auth-cert: ./client-ca.crt
     # mux-option: # see "mux-option" under Common Fields
     #   padding: true
 ```
 
 ## [Common Fields](./index.md)
 
-See [Common Fields](./index.md#tls) for the TLS fields. When `certificate` and `private-key` are omitted, a self-signed certificate is generated automatically and kept across reloads.
+See [Common Fields](./index.md#tls) for the TLS fields. If neither `certificate` nor `private-key` is filled in, a self-signed certificate is generated automatically and kept across reloads.
 
 ## Protocol Settings
 
 ### users
 
-Users and their authentication passwords, in `username: password` format.
-The username takes no part in authentication; it is only used for [inbound rule](../../rules/inbound-process.md#in-user) matching.
+Mapping from usernames to passwords, written as `username: password`.
+The username does not participate in authentication; it is used only for matching in [inbound rules](../../rules/index.md#in-user).
 
-### up / down
+### up
 
-Rate settings; bare numbers are in Mbps, and forms such as `100 Mbps` or `10 MBps` are also accepted. `up` is the server's send rate and `down` its receive rate.
+The server's send-direction rate. A bare number is in Mbps, or it can be written as text with a unit such as `100 Mbps` or `10 MBps`.
+
+### down
+
+The server's receive-direction rate. A bare number is likewise interpreted as Mbps; forms such as `100 Mbps` or `10 MBps` are also accepted.
 
 ### ignore-client-bandwidth
 
-Default `false`. With the client's declared receive rate as `rx`: when `down` is non-zero, `ignore-client-bandwidth: true` and `rx` is `0`, no successful authentication response is returned; when `down` is `0` with `ignore-client-bandwidth: true`, BBR is used; otherwise a non-zero `rx` gives a Brutal rate of `min(rx, up)` (or `rx` when `up` is `0`), and `rx` of `0` gives BBR.
+Default `false`. Let the client's declared receive rate be `rx`; the branches are: when `down` is non-zero, `ignore-client-bandwidth: true` and `rx` is `0`, no successful authentication response is returned; when `down` is `0` and `ignore-client-bandwidth: true`, BBR is used; otherwise, when `rx` is non-zero the Brutal rate is `min(rx, up)` (or `rx` if `up` is `0`), and when `rx` is `0`, BBR is used.
 
-### obfs / obfs-password
+### obfs
 
-QUIC traffic obfuscation; one of `salamander`/`gecko`, empty disables.
-`obfs-password` is required when enabled. `gecko` can also set `obfs-min-packet-size` and `obfs-max-packet-size`.
+Obfuscates QUIC packets; can be `salamander` or `gecko`, and empty disables it. Once enabled, the server can no longer interoperate with standard QUIC clients, and thus can no longer masquerade as an HTTP/3 site.
 
-Enabling obfuscation makes the server incompatible with standard QUIC connections and loses the ability to masquerade as HTTP/3.
+### obfs-password
+
+Required when obfuscation is enabled. When `gecko` is chosen, the range of obfuscated packet lengths can also be set through `obfs-min-packet-size` and `obfs-max-packet-size`.
+
+Obfuscation makes the server incompatible with standard QUIC connections, and the HTTP/3 masquerade capability is lost accordingly.
 
 ### masquerade
 
-Masquerade as HTTP/3 traffic. Unauthenticated requests are handled this way; when empty, 404 is always returned.
+Specifies how unauthenticated requests are answered as an HTTP/3 site; when empty, 404 is always returned.
 
 #### `file`
 
 ``file:///home/user/.config/concord/www``
 
-Serve as a file server (the directory must be inside the home directory)
+Serves this directory as a static file server; the directory must be inside the home directory.
 
-#### `http/https`
+#### Reverse proxy
 
 ``http://127.0.0.1:8080``
 
-Act as a reverse proxy; connections go out according to the rules
+Used as a reverse proxy; connections initiated toward the target go out according to the rules.
 
 ### realm-opts
 
-NAT traversal settings, used together with [Hysteria2 Realm](./hysteria2-realm.md).
-Enabled with `enable: true`; `server-url`, `realm-id` and at least one `stun-servers` entry are required.
-#### realm-opts.token / proxy
+Configuration needed for NAT traversal, used together with [Hysteria2 Realm](./hysteria2-realm.md).
+It is enabled only when `enable: true`; in that case `server-url`, `realm-id` and at least one `stun-servers` entry are required.
+#### realm-opts.token
 
-`token` is the Realm service token; `proxy` names the outbound used to connect to `server-url`.
-The remaining fields are TLS settings for `server-url`.
+Token used to access the Realm service.
+
+#### proxy
+
+Specifies which outbound is used when connecting to `server-url`. The remaining fields at the same level are TLS settings for connecting to `server-url`.
 
 ### alpn
 
-TLS ALPN list; default `h3`.The client must send one of the list entries, otherwise authentication fails.
+TLS ALPN list, default `h3`; the client must send one of the values in the list.
 
 ### udp-mtu
 
-UDP MTU; `0` uses the default `1197`.
+UDP MTU; writing `0` uses the default value `1197`.
 
-### cwnd / bbr-profile
+### cwnd
 
-`cwnd` is the initial BBR congestion window (packets); `0` uses the default `32`.
-`bbr-profile` is one of `standard`/`conservative`/`aggressive`, default `standard`.
+Initial BBR congestion window (in packets); `0` uses the default value `32`.
 
-### initial-stream-receive-window / max-stream-receive-window / initial-connection-receive-window / max-connection-receive-window
+### bbr-profile
 
-The stream and connection receive windows are fixed and do not grow with the connection: each is the larger of `initial-*-receive-window` and `max-*-receive-window`, with `0` counting as the internal default (stream `8 MiB`, connection `20 MiB`), in bytes.
+BBR tuning profile; can be `standard`, `conservative` or `aggressive`, default `standard`.
+
+### initial-stream-receive-window
+
+Initial value of the per-stream receive window, in bytes. The final window is the larger of this item and `max-stream-receive-window`; writing `0` counts as the internal default `8 MiB`.
+
+### max-stream-receive-window
+
+Maximum value of the per-stream receive window, in bytes. The final window is the larger of `initial-stream-receive-window` and this item; writing `0` counts as the internal default `8 MiB`.
+
+### initial-connection-receive-window
+
+Initial value of the connection-level receive window, in bytes. The final window is the larger of this item and `max-connection-receive-window`; writing `0` counts as the internal default `20 MiB`.
+
+### max-connection-receive-window
+
+Maximum value of the connection-level receive window, in bytes. The final window is the larger of `initial-connection-receive-window` and this item; writing `0` counts as the internal default `20 MiB`.

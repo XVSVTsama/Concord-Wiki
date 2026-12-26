@@ -83,38 +83,42 @@ listeners:
 ## [通用字段](./index.md)
 
 TLS 字段见[通用字段](./index.md#tls)。
-`reality-config`、`shadow-tls`、`jls-config` 与普通 TLS 互斥，只能启用一种，完整字段见[通用字段](./index.md#security)。
+普通 TLS、`reality-config`、`shadow-tls`、`jls-config` 相互排斥，只能选一种；完整字段在[通用字段](./index.md#security)。
 
-`allow-insecure` 不为 `true` 时，至少需要填写 `certificate` 和 `private-key`、`shadow-tls`、`jls-config`、`reality-config`、`decryption` 中的一项。
+若 `allow-insecure` 没有设为 `true`，则 `certificate` 与 `private-key`、`shadow-tls`、`jls-config`、`reality-config`、`decryption` 至少要有一样，否则入站会被跳过。
 
 ## 协议配置
 
 ### users
 
-用户列表，必填。每项含 `uuid` 和可选的 `flow`（如 `xtls-rprx-vision`），`username` 可缺省。
-匹配到的用户名可用于 `IN-USER` 规则。
+必填的用户列表。每项包含 `uuid`，以及可选的 `flow`（例如 `xtls-rprx-vision`）；`username` 可以不写。
+通过验证的用户名可用于 `IN-USER` 规则。
 
-`flow: xtls-rprx-vision` 的用户在 Listener 自身 TLS、`reality-config` 或 `jls-config` 的 TLS 1.3 record layer 之上，或 `decryption` 之上使用 Vision；不带 flow 的请求同样接受。
-配置 `ws-path`、`grpc-service-name` 或 `xhttp-config` 传输层时，Vision 只在 `decryption` 之上成立；`shadow-tls` 之上同样只经 `decryption`。
+带 `flow: xtls-rprx-vision` 的用户可以使用 Vision：它运行在 Listener 自己的 TLS、`reality-config` 或 `jls-config` 的 TLS 1.3 record layer 之上，也可以运行在 `decryption` 之上；不带 flow 的请求同样会被接受。
+当配置了 `ws-path`、`grpc-service-name` 或 `xhttp-config` 传输层时，Vision 只能放在 `decryption` 之上；经过 `shadow-tls` 时也相同，必须经由 `decryption`。
 
 ### decryption
 
-VLESS Encryption 服务端配置，以 `mlkem768x25519plus` 开头。
-含外观模式（`native`/`xorpub`/`random`）、ticket 有效期、可选 padding 及 X25519 私钥与 ML-KEM-768 种子（可串联多个）。
+服务端的 VLESS Encryption 配置，字符串以 `mlkem768x25519plus` 开始。
+其中包含外观模式（`native`、`xorpub`、`random`）、ticket 生存期、可选 padding，以及 X25519 私钥与 ML-KEM-768 种子（可连续串联多个）。
 
-可单独使用，也可与 TLS、`reality-config`、`shadow-tls`、`ws-path`、`grpc-service-name` 组合。
-`none` 或留空表示不启用。
+它既可以单独使用，也能和 TLS、`reality-config`、`shadow-tls`、`ws-path`、`grpc-service-name` 搭配。
+写 `none` 或留空表示不启用。
 
 ### xhttp-config
 
-XHTTP 传输层配置，`path`、`host`、`mode` 均为空时不开启。
-`mode` 可选值 `auto`/`stream-one`/`stream-up`/`packet-up`，支持 HTTP/1.1 和 HTTP/2。
-其余字段为填充与会话放置选项，取值见示例注释。
+XHTTP 传输层的配置；`path`、`host`、`mode` 三项都为空时不开启。
+`mode` 可填 `auto`、`stream-one`、`stream-up`、`packet-up`，支持 HTTP/1.1 与 HTTP/2。
+其余字段控制填充与会话信息的放置方式，具体取值见示例代码里的注释。
 
-### ws-path / grpc-service-name
+### ws-path
 
-传输层字段，见[通用字段](./index.md#carriers)。
+WebSocket 传输的字段说明，见[通用字段](./index.md#carriers)。
+
+### grpc-service-name
+
+gRPC 传输的字段说明，见[通用字段](./index.md#carriers)。
 
 ### allow-insecure
 
-允许在没有 TLS 或其他安全封装时提供服务，默认 `false`。
+设为 `true` 时允许完全不带 TLS 或其他安全封装地启动服务；默认 `false`。

@@ -1,6 +1,6 @@
-# <span class="concord-new-title">force-http-engine</span> <span class="concord-new-badge">✦ Concord 新增</span> {#http-force-http-engine}
+# force-http-engine {#http-force-http-engine}
 
-`force-http-engine` 将从 Tunnel 进入、命中的 TCP 连接交给 HTTP 引擎处理。每项一个主机，可带端口，并支持 `*` 与 `?` 通配；省略时无主机并入：
+`http.force-http-engine` 的条目会被解析为模块视图中的独立列表 `force-http-hostname`，交由宿主决定是否采用；内核运行时不会直接应用该列表。每项是一个主机模式，可以带端口，并支持 `*` 与 `?` 通配；省略该键时不会并入任何主机：
 
 ```yaml
 http:
@@ -9,4 +9,4 @@ http:
     - "*:4480"
 ```
 
-命中的明文 HTTP 进入 HTTP 引擎，重写与脚本对其生效，TLS 不解密；与 [`mitm`](mitm.md) 的分工在协议一侧。
+这些条目的含义是宿主要求把命中的明文 HTTP 交给 HTTP 引擎处理，而 TLS 不解密；内核在这里只负责解析和展示该列表。

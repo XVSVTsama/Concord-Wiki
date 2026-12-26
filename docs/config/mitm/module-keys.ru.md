@@ -2,9 +2,9 @@
 description: "MITM в Concord: modules, module-policy, decrypt-tls, ca-fingerprint и module-language."
 ---
 
-# <span class="concord-new-title">modules / module-policy / decrypt-tls / ca-fingerprint / module-language</span> <span class="concord-new-badge">✦ Новое в Concord</span>
+# modules
 
-## <span class="concord-new-field">modules</span> {#modules}
+## modules {#modules}
 
 ```yaml
 modules:
@@ -12,37 +12,37 @@ modules:
     path: example.sgmodule
 ```
 
-Список, по умолчанию пуст. Объявление модулей, параметры и сопоставление политик см. в [обзоре модулей](modules/index.md). Surge, Loon, Quantumult X, Stash
+Список объявлений модулей, по умолчанию пуст. Поля каждого элемента, допустимые параметры и сопоставление политик см. в [обзоре модулей](modules/index.md). Поддерживается чтение модулей во всех четырёх форматах: Surge, Loon, Quantumult X и Stash.
 
-## <span class="concord-new-field">module-policy</span> {#module-policy}
+## module-policy {#module-policy}
 
 ```yaml
 module-policy:
-  Proxy: ИмяГруппыУзлов
+  Proxy: 节点组名
 ```
 
-Словарь, по умолчанию пуст. Сопоставляет имена политик, записанные в модулях, именам исходящих подключений в конфигурации.
+Таблица сопоставления политик, по умолчанию пуста. Она переводит имена политик, записанные в модулях, в имена исходящих подключений, уже имеющиеся в файле конфигурации.
 
-## <span class="concord-new-field">decrypt-tls</span> {#decrypt-tls}
+## decrypt-tls {#decrypt-tls}
 
 ```yaml
 decrypt-tls: true
 ```
 
-Логическое значение, по умолчанию не задано. Когда выключено, HTTPS перенаправляется как есть, а обрабатывается только открытый HTTP. Хост-приложение записывает это поле по состоянию доверия к CA.
+Логическое значение, по умолчанию включено, если не указано; при выключенном значении HTTPS перенаправляется как есть, а обрабатывается только открытый HTTP. Это поле хост-приложение записывает по состоянию доверия к CA.
 
-## <span class="concord-new-field">ca-fingerprint</span> {#ca-fingerprint}
+## ca-fingerprint {#ca-fingerprint}
 
 ```yaml
 ca-fingerprint: "<fingerprint>"
 ```
 
-Строка, по умолчанию пуста. Записывает отпечаток CA, проверенного хостом; TLS расшифровывается только этим CA. Это поле записывает хост-приложение.
+Строка, по умолчанию пуста. Записывает отпечаток CA, проверенного хостом; после указания TLS расшифровывается только с CA, чей отпечаток совпадает. Это поле записывает хост-приложение.
 
-## <span class="concord-new-field">module-language</span> {#module-language}
+## module-language {#module-language}
 
 ```yaml
 module-language: zh-Hans
 ```
 
-Строка, по умолчанию пуста. Требования модулей оцениваются на этом языке, например `zh-Hans`.
+Строка, по умолчанию пуста. Переменная требования `LANGUAGE` в модулях читает это значение, например `zh-Hans`.

@@ -1,18 +1,20 @@
-# <span class="concord-new-title">Sections and bare lines</span> <span class="concord-new-badge">✦ New in Concord</span> {#sections}
+# Sections and bare lines {#sections}
 
-### <span class="concord-new-title">Section header</span> {#section-header}
+A Quantumult X snippet can contain sections beginning with `[section name]`, or only lines not assigned to a section (bare lines). Section headers and lines have separate roles: a section header marks the section in effect, and the line form decides which list the line enters.
+
+### Section header {#section-header}
 
 ```text
 [rewrite_local]
 ```
 
-Section names are case-insensitive, and spaces around the name do not count.
+A section header must be written on its own line as `[section name]`; spaces on both sides of the name are stripped, and the name cannot contain `]` inside; section names are compared case-insensitively.
 
-### <span class="concord-new-title">Empty and comment lines</span> {#empty-and-comment}
+### Empty and comment lines {#empty-and-comment}
 
-Empty lines have no effect; comment lines have no effect.
+Empty lines and comment lines beginning with `#`, `;`, or `//` produce no configuration entries; leading whitespace on each line is stripped before reading.
 
-### <span class="concord-new-title">The four forms</span> {#four-forms}
+### The four line forms {#four-forms}
 
 ```text
 hostname = *.example.com
@@ -21,7 +23,9 @@ host-suffix, ads.example.com, reject
 0 9 * * * https://cdn.test/daily.js, tag=Daily
 ```
 
-### <span class="concord-new-title">The form decides the list</span> {#form-decides-list}
+These four lines correspond in order to MITM keys, filter rules, rewrites, and tasks. Each kind of line has a form that can be recognized independently, so it can be classified without relying on a section header.
+
+### The form decides the list {#form-decides-list}
 
 ```text
 [rewrite_local]
@@ -30,23 +34,29 @@ host-suffix, ads.example.com, reject
 ^https://ads\.example\.com/ url reject-dict
 ```
 
-A line's form decides which list of the profile it lands in; the section it sits in does not change that: a filter-rule line inside `[rewrite_local]` still enters the rule table, and a rewrite line inside `[filter_local]` still enters the corresponding rewrite list.
+In the three sections `[rewrite_local]`, `[filter_local]`, and `[task_local]`, the section name does not restrict the line form: filter-rule lines still enter the rule table, rewrite lines still enter the corresponding rewrite lists, and task lines still enter the script list. The `[mitm]` section is the exception: it reads only MITM keys; conversely, MITM key lines written into the three `_local` sections above are also ignored.
 
-### <span class="concord-new-title">Order within a list</span> {#order-in-list}
+### Order within a list {#order-in-list}
 
-## <span class="concord-new-title">Bare lines</span> {#bare-lines}
+Lines enter their respective lists in the order they appear in the snippet; bare lines and section lines mixed together are likewise counted by their position in the original text. Rewrite and script lines defined by the snippet come after the profile's own lines of the same kind; rule lines are placed before the profile's rules. The host list has a separate insertion position marker, see the MitM keys page.
 
-### <span class="concord-new-title">Position</span> {#bare-position}
+## Bare lines {#bare-lines}
 
-Each line before the first section header is a bare line.
+Valid lines before the first section header are bare lines; a snippet can also have no section headers at all and consist entirely of bare lines. Bare lines have the same effect as lines of the same kind written inside a section, differing only in position.
 
-### <span class="concord-new-title">Reading by form</span> {#bare-forms}
+### Position {#bare-position}
 
-### <span class="concord-new-title">When omitted</span> {#bare-omitted}
+All valid lines before the first section header are bare lines; once a section header is encountered, the lines after it belong to that section and do not return to bare lines.
 
-In a snippet without bare lines, each line is read by the section it sits in; the effect is the same.
+### Classification by form {#bare-forms}
 
-### <span class="concord-new-title">MITM keys among bare lines</span> {#bare-mitm-keys}
+Bare lines are identified by their form: a line of `name = value` whose key is a MITM key is a MITM key; a comma-separated line whose first part is a filter type is a filter rule; a line beginning with `event-`, or a five- or six-part cron expression followed by a script, is a task; a line whose second whitespace-separated word is `url` with a type following, or a line containing ` url-and-header `, is a rewrite.
+
+### When omitted {#bare-omitted}
+
+A snippet may have no bare lines and contain only section headers and section lines; each line is still read according to its section and form, with the same effect as writing it as a bare line, except that MITM key lines cannot be written into the `_local` sections.
+
+### MITM keys among bare lines {#bare-mitm-keys}
 
 ```text
 hostname = *.example.com
@@ -54,12 +64,12 @@ skip_validating_cert = true
 skip_src_ip = 192.168.1.10
 ```
 
-See [MITM keys](mitm.md).
+See [MITM keys](mitm.md) for the decryption keys that can be written as bare lines and their values.
 
-### <span class="concord-new-title">The other forms</span> {#bare-other-forms}
+### The other forms {#bare-other-forms}
 
-Filter-rule, rewrite, and task lines are in [Filter rules](filter.md), [Rewrites](rewrite.md), and [Tasks](task.md).
+Filter-rule, rewrite, and task lines are described in [Filter rules](filter.md), [Rewrites](rewrite.md), and [Tasks](task.md) respectively.
 
-### <span class="concord-new-title">Merged order</span> {#bare-order}
+### Merged order {#bare-order}
 
-Bare lines and section lines enter the same lists; they are ordered by their position in the snippet, not grouped by position kind.
+Bare lines and section lines enter the same set of lists, ordered entirely by each line's position in the original text; they are not regrouped by bare lines versus section lines.

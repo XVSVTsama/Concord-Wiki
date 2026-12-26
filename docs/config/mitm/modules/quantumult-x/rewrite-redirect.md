@@ -2,48 +2,54 @@
 description: "Concord MITM Quantumult X 重写：302 与 307 类型。"
 ---
 
-# <span class="concord-new-title">`302` / `307`</span> <span class="concord-new-badge">✦ Concord 新增</span>
+# 重定向
 
-## <span class="concord-new-title">`302`</span> {#302}
+`302` 与 `307` 两种类型在 URL 重写阶段直接给出重定向响应，不再向原目标发请求。
+
+## `302` {#302}
 
 ```text
 ^http://example\.com/(.*)$ url 302 https://example.com/$1
 ```
 
-### <span class="concord-new-title">目标</span> {#302-target-value}
+### 目标 {#302-target-value}
 
-取值是一个目标，不含空格，目标必填，无默认目标。
+类型之后必须给出一个目标串，目标里不能含空白，也没有默认目标。
 
-### <span class="concord-new-title">`mitm.url-rewrite`</span> {#302-target}
+### `mitm.url-rewrite` {#302-target}
 
-落入 `mitm.url-rewrite`。
+这一行进入 `mitm.url-rewrite`，与其他 URL 重写一起按列表顺序取第一条命中的规则。
 
-### <span class="concord-new-title">应答</span> {#302-response}
+### 应答 {#302-response}
 
-命中时以 302 应答，空正文。
+命中后直接返回 302，正文为空，不向客户端原目标发请求。
 
-### <span class="concord-new-title">`Location`</span> {#302-location}
+### `Location` {#302-location}
 
-`Location` 为目标替换 URL 正则命中段之后的结果，未命中的前后部分保留。
+`Location` 的值是用目标串替换 URL 正则命中段后的结果，未命中的前后部分原样保留。
 
-### <span class="concord-new-title">捕获组</span> {#302-capture}
+### 捕获组 {#302-capture}
 
-目标可引用捕获组，如上例的 `$1`。
+目标串中可写 `$1` 等引用 URL 正则的捕获组，上面的例子就是这样改写地址的。
 
-### <span class="concord-new-title">后续阶段</span> {#302-later}
+### 后续阶段 {#302-later}
 
-请求不发往上游，Map Local 与后续阶段不再执行。
+请求不会发往上游，Map Local 和后续阶段都不再执行。
 
-## <span class="concord-new-title">`307`</span> {#307}
+## `307` {#307}
 
 ```text
 ^http://example\.com/(.*)$ url 307 https://example.com/$1
 ```
 
-### <span class="concord-new-title">目标</span> {#307-target-value}
+### 目标 {#307-target-value}
 
-### <span class="concord-new-title">`mitm.url-rewrite`</span> {#307-target}
+目标必填且不能含空白，写法与 `302` 相同。
 
-### <span class="concord-new-title">应答</span> {#307-response}
+### `mitm.url-rewrite` {#307-target}
 
-命中时以 307 应答，其余同 `302`。
+它同样进入 `mitm.url-rewrite`。
+
+### 应答 {#307-response}
+
+命中后返回 307，其余行为与 `302` 相同。

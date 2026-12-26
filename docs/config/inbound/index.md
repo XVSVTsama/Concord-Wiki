@@ -4,27 +4,25 @@ description: "Concord 入站配置：代理端口、TUN 与 listeners 协议服�
 
 # 入站配置
 
-Concord 通过代理端口、TUN 和 Listeners 接收流量。入站是否能从公网访问取决于监听地址、系统路由和防火墙配置。
+Concord 的入站入口分为代理端口、TUN 与 Listeners 三类。某个入口能否从外部网络访问，取决于它的监听地址、系统路由和防火墙配置。
 
-`listeners`、`tunnels` 和下文的快捷入口由宿主启动和停止。
-独立运行时，启动时即打开。
+`listeners`、`tunnels` 以及后文的快捷入口都由宿主负责启动和停止；以独立进程运行时，这些入口会在启动后立即打开。
 
-Android 上，配置中的 1–1023 特权端口会被跳过。
+在 Android 上，配置中的 1–1023 特权端口会被跳过，不会尝试监听。
 
-## 配置方式
+## 顶层入口
 
 ### 代理端口
 
-顶层的 `port`、`socks-port`、`mixed-port`、`redir-port` 和 `tproxy-port` 
-参阅[代理端口](./port.md)。
+顶层的 `port`、`socks-port`、`mixed-port`、`redir-port` 和 `tproxy-port` 声明固定代理端口；具体行为见[代理端口](./port.md)。
 
 ### TUN
 
-顶层 `tun` 配置用于接管系统流量，参阅 [TUN](./tun.md)。
+顶层 `tun` 声明虚拟网卡入站，见 [TUN](./tun.md)。
 
 ### Listeners
 
-`listeners` 可以同时创建多个入站。每个入站可单独设置类型、监听地址、端口和 `rule`、`proxy` 等通用字段。
+`listeners` 可以一次声明多个入站。每个入站都能单独指定协议类型、监听地址和端口，也可以使用 `rule`、`proxy` 等通用字段。
 
 ```{.yaml linenums="1"}
 listeners:
@@ -37,9 +35,7 @@ listeners:
     # udp: false # 默认 true
 ```
 
-参阅 [Listener 通用字段](./listeners/index.md)。
-
-`listen: 0.0.0.0` 会监听所有网络接口。
+这些通用字段的含义见 [Listener 通用字段](./listeners/index.md)。
 
 ## Listener 类型 {#listener-types}
 
@@ -79,17 +75,19 @@ listeners:
 
 ### [ShadowQUIC](./listeners/shadowquic.md)
 
-顶层 `tunnels` 是端口转发，参阅 [Tunnel](../tunnels.md)。
+顶层的 `tunnels` 用来定义端口转发，详见 [Tunnel](../tunnels.md)。
 
 ## 快捷入口 {#shortcuts}
 
-`ss-config`、`vmess-config` 和 `tuic-server` 可用于快速创建对应入站，传入流量与其他入站一样按照配置的 `mode` 处理。
+`ss-config`、`vmess-config` 和 `tuic-server` 提供一种更短的写法来创建对应的入站；进入这些入口的流量会和其他入站一样按配置的 `mode` 处理。
 
-### ss-config / vmess-config
+### ss-config
 
-`ss-config` 和 `vmess-config` 的格式为 `scheme://用户:密钥@监听地址:端口`。监听地址可写多个，以逗号分隔。
+`ss-config` 接受的是一行 URL，形如 `scheme://用户:密钥@监听地址:端口`。`@` 后的监听地址可以逗号分隔成多个；写法中的“用户”实际是加密方法，“密钥”则是密码。
 
-`ss-config` 的用户为加密方法，密钥为密码。`vmess-config` 的用户为用户名，密钥为 UUID。
+### vmess-config
+
+`vmess-config` 使用同样的 URL 形式 `scheme://用户:密钥@监听地址:端口`，监听地址同样可以用逗号写成多个；这里“用户”是用户名，“密钥”是 UUID。
 
 ```{.yaml linenums="1"}
 ss-config: ss://2022-blake3-aes-256-gcm:vlmpIPSyHH6f4S8WVPdRIHIlzmB+GIRfoH3aNJ/t9Gg=@:23456
@@ -116,8 +114,7 @@ tuic-server:
 ### tuic-server
 
 
-`tuic-server` 字段：`enable`、`listen`、`token`、`users`、`certificate`、`private-key`、`congestion-controller`、`cwnd`、`max-idle-time`、`authentication-timeout`、`alpn`、`max-udp-relay-packet-size`。
-`client-auth-type`、`client-auth-cert`、`bbr-profile`、`mux-option` 不在其中；`enable: true` 且 `ech-key` 非空时 `tuic-server` 被跳过。
+`tuic-server` 支持的字段有 `enable`、`listen`、`token`、`users`、`certificate`、`private-key`、`congestion-controller`、`cwnd`、`max-idle-time`、`authentication-timeout`、`alpn` 与 `max-udp-relay-packet-size`。
+它不接受 `client-auth-type`、`client-auth-cert`、`bbr-profile` 和 `mux-option`；此外，如果 `enable: true` 而 `ech-key` 非空，整个 `tuic-server` 入口会被跳过。
 
-`enable` 为 `false` 或未填写时不打开。
-
+只有 `enable: true` 时才会创建这个入口；`enable` 为 `false` 或缺省时保持关闭。

@@ -1,6 +1,6 @@
 # DIRECT
 
-Direct connection, supporting TCP and UDP.
+No proxy protocol is used; both TCP and UDP are sent directly.
 
 ```{.yaml linenums="1"}
 proxies:
@@ -13,4 +13,4 @@ proxies:
 
 [Common Fields](./index.md)
 
-No `server`/`port` is needed. `ip-version` determines the IP version used to resolve target domain names.
+This type does not accept `server` or `port`; which IP version is used when resolving destination domain names is controlled by `ip-version`.

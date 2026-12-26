@@ -1,14 +1,14 @@
 ---
-description: "Плагины Loon MITM в Concord: объявления [Argument], устаревшие и новые строки [Rewrite], новые строки скриптов."
+description: "Структура, аргументы, правила, перезапись и синтаксис скриптов модулей плагинов Loon в Concord MITM."
 ---
 
-# <span class="concord-new-title">Плагины Loon</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#loon}
+# Плагины Loon {#loon}
 
 ```text
 #!name=Example
 [Argument]
-enabled = switch,true,tag=Включить
-host = input,api.example.com,tag=Хост API
+enabled = switch,true,tag=启用
+host = input,api.example.com,tag=接口域名
 [Rule]
 DOMAIN-SUFFIX,example.com
 [Rewrite]
@@ -21,32 +21,34 @@ cron "0 9 * * *" then script("https://cdn.test/daily.js") with tag="Daily"
 hostname = api.example.com, ads.example.com
 ```
 
-Плагин Loon — это набор конфигурации правил, перезаписей и скриптов. Он может содержать `[General]`, `[Rule]`, `[Rewrite]`, `[Host]`, `[Script]` и `[MITM]`. Для строки плагина без политики по умолчанию используется `DIRECT`; правила плагина могут использовать `DIRECT`, семейство `REJECT` и `PROXY`, где `PROXY` означает выбранную пользователем группу политик.
+Плагин Loon размещает правила, перезапись, скрипты и объявления аргументов в нескольких секциях и подключается к Concord как модуль. В плагине можно одновременно записывать секции `[General]`, `[Rule]`, `[Remote Rule]`, `[Rewrite]`, `[Host]`, `[Script]`, `[MITM]` и другие; каждая строка читается по синтаксису Loon и затем добавляется в соответствующий список конфигурации.
 
-## <span class="concord-new-title">Аргументы</span> {#argument}
+Если у правила не указана политика, используется `DIRECT`; при записи `DIRECT` или встроенного семейства `REJECT` применяется эта политика напрямую, остальные имена передаются на сопоставление через `module-policy`, а при отсутствии сопоставления ищется одноимённое исходящее подключение.
 
-См. [Аргументы](argument.md).
+## Аргументы {#argument}
 
-## <span class="concord-new-title">Общая конфигурация: псевдонимы и отличия</span> {#general-aliases}
+Правила объявления и ссылок в секции `[Argument]` см. в разделе [Аргументы](argument.md).
 
-См. [Общая конфигурация: псевдонимы и отличия](general.md).
+## Общая конфигурация: псевдонимы и отличия {#general-aliases}
 
-## <span class="concord-new-title">Правила</span> {#rule-remote-rule}
+Соответствие ключей `[General]` полям конфигурации см. в разделе [Общая конфигурация: псевдонимы и отличия](general.md).
 
-См. [Правила](rule.md).
+## Правила {#rule-remote-rule}
 
-## <span class="concord-new-title">Удалённые наборы правил</span> {#remote-rule}
+Правила сопоставления строк `[Rule]`, поведение при пропуске политики и описание параметров см. в разделе [Правила](rule.md).
 
-См. [Удалённые наборы правил](remote-rule.md).
+## Удалённые наборы правил {#remote-rule}
 
-## <span class="concord-new-title">Перезапись (устаревший синтаксис)</span> {#rewrite-legacy}
+Какие параметры принимает секция `[Remote Rule]` и как включается строка, см. в разделе [Удалённые наборы правил](remote-rule.md).
 
-См. [Перезапись (устаревший синтаксис)](rewrite-legacy.md).
+## Перезапись (устаревший синтаксис) {#rewrite-legacy}
 
-## <span class="concord-new-title">Перезапись (новый синтаксис)</span> {#rewrite-new}
+Старые действия `[Rewrite]`, такие как `reject`, `header-add`, `mock-response-body`, см. в разделе [Перезапись (устаревший синтаксис)](rewrite-legacy.md).
 
-См. [Перезапись (новый синтаксис)](rewrite-new.md).
+## Перезапись (новый синтаксис) {#rewrite-new}
 
-## <span class="concord-new-title">Скрипты (новый синтаксис)</span> {#script-new}
+Строки `[Rewrite]` в форме `request if … then …` и `response if … then …` см. в разделе [Перезапись (новый синтаксис)](rewrite-new.md).
 
-См. [Скрипты (новый синтаксис)](script.md).
+## Скрипты (новый синтаксис) {#script-new}
+
+Запись строк скриптов `request`, `response`, `cron`, `generic`, `network-changed` и других см. в разделе [Скрипты (новый синтаксис)](script.md).

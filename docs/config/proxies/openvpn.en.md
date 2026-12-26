@@ -7,10 +7,10 @@ proxies:
     server: vpn.example.com
     port: 1194
     proto: udp
-    # auth-user-pass mode
+    # auth-user-pass 模式
     username: "user"
     password: "pass"
-    # certificate mode (alternative to the above)
+    # 证书模式 (与上方二选一)
     # cert: |
     #   -----BEGIN CERTIFICATE-----
     #   ...
@@ -59,131 +59,135 @@ proxies:
 
 ```
 
-[Common fields](./index.md)
+[Common Fields](./index.md)
 
 ## server
 
-Required. OpenVPN server address.
+Required; specifies the address of the OpenVPN server.
 
 ## port
 
-Required. OpenVPN server port.
+Required; the port the OpenVPN server listens on.
 
 ## proto
 
-Transport protocol: `udp`, `udp4`, `tcp`, `tcp-client`, `tcp4`, or `tcp4-client`. Default: `udp`.
+Transport protocol used; can be `udp`, `udp4`, `tcp`, `tcp-client`, `tcp4`, or `tcp4-client`, default `udp`.
 
-## username / password
+## username
 
-Username and password required for the `auth-user-pass` authentication mode.
+Username provided when using `auth-user-pass` authentication.
+
+## password
+
+Password provided when using `auth-user-pass` authentication.
 
 !!! note
-    `cert` and `key` must be set together or omitted together; when omitted, `username` must be set. `username`/`password` can also be set together with a certificate.
+    `cert` and `key` must appear as a pair: either provide both or neither; if both are omitted, `username` is required. `username`/`password` and a client certificate are not mutually exclusive and can be configured together.
 
 ## ca
 
-Required. Inline CA certificate PEM content, which can be copied from the `<ca>` tag of an `.ovpn` file.
+Required; the CA certificate PEM inlined in the configuration.
 
-The server certificate is verified only against `ca`; the hostname is not verified and no SNI is sent.
+The server certificate is verified using only `ca`; host name verification is not performed and SNI is not sent.
 
 ## cert
 
-Inline client certificate PEM content, which can be copied from the `<cert>` tag of an `.ovpn` file.
+Inlined client certificate PEM.
 
 ## key
 
-Inline client private key PEM content, which can be copied from the `<key>` tag of an `.ovpn` file.
+Inlined client private key PEM.
 
 ## tls-auth
 
-Copied from the `<tls-auth>` tag of an `.ovpn` file. Mutually exclusive with `tls-crypt` and `tls-crypt-v2`.
+Only one of this option, `tls-crypt`, and `tls-crypt-v2` may be chosen.
 
 ## key-direction
 
-Set when using `tls-auth`: `"1"` or `"0"`. Unset or an empty string means bidirectional mode (`bidirectional`).
+Used when `tls-auth` is configured; can be `"1"` or `"0"`. Omitting it or writing an empty string means bidirectional mode (`bidirectional`).
 
 ## tls-crypt
 
-TLS encryption key. Copied from the `<tls-crypt>` tag of an `.ovpn` file; the tags need not be kept. Mutually exclusive with `tls-auth` and `tls-crypt-v2`.
+Cannot be enabled together with `tls-auth` or `tls-crypt-v2`.
 
 ## tls-crypt-v2
 
-Client key copied from the `<tls-crypt-v2>` tag of an `.ovpn` file; the tags need not be kept. Mutually exclusive with `tls-auth` and `tls-crypt`.
+Cannot be enabled together with `tls-auth` or `tls-crypt`.
 
 ## ping
 
-Keepalive ping interval, in seconds. A non-zero value set here takes precedence; if unset or `0`, the non-zero value pushed by the server is used. If neither is present, it is not enabled.
+Interval for sending keepalive pings, in seconds. When a non-zero value is filled in, this field is used; when unset or `0`, a non-zero value issued by the server is used; if neither side provides one, keepalive is disabled.
 
 ## ping-restart
 
-How long without received data before the connection is restarted, in seconds. A non-zero value set here takes precedence; if unset or `0`, the non-zero value pushed by the server is used. If neither is present, it is not enabled.
+How many seconds without receiving data before reconnecting, in seconds. When this field is non-zero, it takes precedence; when unset or `0`, the non-zero value issued by the server is followed; if both are missing, this mechanism is disabled.
 
 ## peer-info
 
-peer-info key-value pairs passed through to the server. `IV_VER` overrides the built-in value; `IV_PROTO`/`IV_CIPHERS` keep their built-in values and same-named entries are filtered out; with `comp-lzo` enabled, `IV_LZO` likewise keeps its built-in value. Remaining keys are appended in name order. The server can use peer-info for admission decisions.
+A set of peer-info key-value pairs sent to the server with the handshake. `IV_VER` may override the program's built-in value; `IV_PROTO` and `IV_CIPHERS` use only built-in values, so custom entries with the same names are removed; when `comp-lzo` is enabled, `IV_LZO` likewise keeps the built-in value. The remaining keys are appended after sorting by name, so the server can decide whether to allow the connection based on peer-info.
 
 ## tran-window
 
-Number of seconds the old data key is kept after rekeying. Default: `3600` seconds.
+How many seconds the old data key can be retained after rekey completes; default `3600` seconds.
 
-Explicitly setting `0` means it expires immediately.
+If explicitly set to `0`, the old key becomes invalid immediately.
 
 ## handshake-timeout
 
-Handshake timeout. Default: `0` seconds. `0` means only the outer connection timeout applies.
+Handshake timeout in seconds; default `0`. A value of `0` means no separate limit; the wait duration is determined by the outer connection's timeout.
 
 ## dev
 
-Virtual network interface type: `tun` or empty. Default: `tun`.
+Type of virtual network interface; can be `tun` or left empty, default `tun`.
 
 ## cipher
 
-Data channel encryption method. Default: `AES-128-GCM`.
+Encryption algorithm used by the data channel; default `AES-128-GCM`.
 
-Supported values: `AES-128-GCM`, `AES-192-GCM`, `AES-256-GCM`, `AES-128-CBC`, `AES-192-CBC`, `AES-256-CBC`, `CHACHA20-POLY1305`. `AES-CBC` is treated as `AES-128-CBC`.
+Allowed values are `AES-128-GCM`, `AES-192-GCM`, `AES-256-GCM`, `AES-128-CBC`, `AES-192-CBC`, `AES-256-CBC`, and `CHACHA20-POLY1305`; the shorthand `AES-CBC` is treated as `AES-128-CBC`.
 
 ## data-ciphers
 
-Data channel cipher negotiation list: an array of strings, or a colon-separated string. Sent to the server via IV_CIPHERS; the first match in the intersection with the server-pushed list is used.
+Negotiation list of ciphers available for the data channel; it can be written as a string array or as a colon-separated string. The list is sent to the server via `IV_CIPHERS`, then intersected with the list issued by the server, and the first matching item is used.
 
 ## data-ciphers-fallback
 
-Fallback cipher when negotiation fails.
+Fallback cipher used when negotiation produces no result.
 
 ## auth
 
-Data authentication algorithm: `MD5`, `SHA1`, `SHA256`, `SHA384`, or `SHA512`. Default: `SHA256`. Used by the data channel with CBC ciphers and by the `tls-auth` HMAC.
+Data integrity check algorithm; can be `MD5`, `SHA1`, `SHA256`, `SHA384`, or `SHA512`, default `SHA256`. This algorithm is used both when the data channel uses a CBC cipher and when `tls-auth` computes its HMAC.
 
 ## comp-lzo
 
-Data compression method. `yes`/`adaptive` enable it; any other value (including `no`) disables it. When enabled, LZO-compressed packets are received, but sent packets are not compressed.
+Data compression handling: `yes` and `adaptive` mean enabled, and any other value (including `no`) means disabled. When enabled, only LZO-compressed packets are received, and the sender does not compress data.
 
 ## udp
 
-UDP is enabled by default and need not be set; the transport protocol is determined by `proto`.
+OpenVPN nodes enable UDP by default, so it need not be filled in separately; whether UDP or TCP is actually used is determined by `proto`.
 
 ## mtu
 
-Tunnel MTU. Default: `1500`. A set value is clamped to 1280–65495.
+Tunnel MTU; default `1500`. Values outside the 1280–65495 range are clamped to the boundary.
 
 ## ip-stack
 
-IP stack configuration.
+IP stack-related settings.
 
 ### ip-stack.congestion-controller
 
-TCP congestion control algorithm inside the tunnel: `cubic`, `reno`, or `bbr`. Default: `cubic`. `bbr3` runs as `cubic`.
+Congestion control algorithm for TCP connections inside the tunnel; can be `cubic`, `reno`, or `bbr`, default `cubic`; when written as `bbr3`, it runs as `cubic`.
 
 ## dialer-proxy
 
-The `name` of an outbound proxy or proxy group; when set, the OpenVPN connection is made through that outbound.
+Makes the OpenVPN connection go out through the specified outbound proxy or proxy group; fill in their `name`.
 
 ## remote-dns-resolve
 
-When enabled, target domains are resolved through the `dns` servers inside the tunnel. Disabled by default. Has no effect when `dns` is empty.
+When enabled, destination domain names are resolved by the tunnel's `dns` servers instead; disabled by default, and has no effect when `dns` is empty.
 
 ## dns
 
-DNS servers used for remote resolution (array of strings); effective when `remote-dns-resolve: true`.
+List of DNS servers used for remote resolution (string array); effective when `remote-dns-resolve: true`.
 
-Only plain UDP/TCP servers are accepted: a bare IP, IP:port, or a `udp://`/`tcp://` address. Unsupported entries are silently skipped; the remaining entries are still used.
+Accepts bare IPs, `IP:port`, and addresses prefixed with `udp://` or `tcp://`; unrecognized entries are skipped with a warning, and the node is rejected if no usable server remains.

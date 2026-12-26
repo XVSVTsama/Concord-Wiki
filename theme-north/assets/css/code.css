@@ -1,0 +1,83 @@
+/* NORTH reference code viewer: no toolbar, blank-area fold, optional real variants and line gutter. */
+/* Syntax colors stay derived from NORTH surfaces; tone presets override matching variables in tones.css. */
+.codebox {
+  --code-bg:#000000;
+  --code-fg:#e6dfd0;
+  --code-muted:#9b9588;
+  --code-comment:#8b956d;
+  --code-key:#a9bfcc;
+  --code-val:#8fa9bd;
+  --code-str:#d4a373;
+  --code-num:#b3c49d;
+  --code-accent:#c6a56e;
+  --code-accent-bright:#e2c58a;
+  --code-line-no:#777266;
+  --code-scroll:#4a4437;
+  --code-border:#2e2f28;
+  --code-edge:rgba(241,238,231,.12);
+  --code-head-bg:#141510;
+  --code-tabs-bg:#11120e;
+  --code-tabs-line:rgba(241,238,231,.08);
+  --code-line-hover:rgba(241,238,231,.045);
+  --code-hover-bg:rgba(198,165,110,.14);
+  --code-selection:rgba(163,131,80,.30);
+  --code-selection-fg:#f1eee7;
+  --code-shadow:0 16px 36px rgba(0,0,0,.32);
+}
+:root[data-theme="light"] .codebox {
+  --code-bg:#f8f5ee;
+  --code-fg:#35342d;
+  --code-muted:#625d53;
+  --code-comment:#596142;
+  --code-key:#3a6276;
+  --code-val:#3d4f8f;
+  --code-str:#944730;
+  --code-num:#4d643d;
+  --code-accent:#7a5e35;
+  --code-accent-bright:#6f5326;
+  --code-line-no:#767065;
+  --code-scroll:#b5ad9d;
+  --code-border:#c8c1b2;
+  --code-edge:rgba(66,57,40,.18);
+  --code-head-bg:#f2eee4;
+  --code-tabs-bg:#efebe0;
+  --code-tabs-line:rgba(66,57,40,.14);
+  --code-line-hover:rgba(66,57,40,.05);
+  --code-hover-bg:rgba(137,106,59,.10);
+  --code-selection:#e6d9bd;
+  --code-selection-fg:#292a24;
+  --code-shadow:0 10px 26px rgba(66,57,40,.12);
+}
+.prose .codebox { background:var(--code-bg); border:1px solid var(--code-border); border-radius:3px; overflow:hidden; box-shadow:var(--code-shadow); margin:24px 0; color:var(--code-fg); cursor:pointer; -webkit-user-select:none; user-select:none; }
+.codebox > .codehead { display:none; }
+.codefold { display:block; height:0; overflow:hidden; opacity:0; width:100%; padding:0; border:0; border-radius:0; background:transparent; color:var(--code-muted); font:10px var(--mono); letter-spacing:.06em; text-align:left; pointer-events:none; transition:height calc(var(--duration) * 1.866667) var(--ease),opacity calc(var(--duration) * 1.333333) var(--ease),color var(--duration) var(--ease); }
+.codefold-inner { display:flex; align-items:center; justify-content:space-between; gap:12px; height:28px; padding:0 12px; overflow:hidden; min-height:0; background:var(--code-bg); }
+.codebox.collapsed .codefold { height:28px; opacity:1; pointer-events:auto; }
+.codefold-lang { font:10px/1 var(--mono); letter-spacing:.08em; }
+.codefold-chevron { width:5px; height:5px; border-right:1.5px solid currentColor; border-bottom:1.5px solid currentColor; transform:rotate(45deg) translateY(-1px); }
+.codefold:hover,.codefold:active { color:var(--code-accent-bright); }
+.codefold:focus-visible,.code-tab:focus-visible { outline:2px solid var(--code-accent-bright); outline-offset:-2px; }
+.code-tabs { display:flex; align-items:center; gap:2px; padding:0 12px; border-bottom:1px solid var(--code-tabs-line); background:var(--code-tabs-bg); overflow-x:auto; cursor:default; }
+.code-tab { background:transparent; border:0; border-bottom:2px solid transparent; color:var(--code-muted); padding:10px 12px; font:10px var(--mono); letter-spacing:.06em; white-space:nowrap; transition:color var(--duration) var(--ease),border-color var(--duration) var(--ease); }
+.code-tab.active { color:var(--code-fg); border-bottom-color:var(--code-accent); }
+.code-drawer { display:grid; grid-template-rows:1fr; opacity:1; transition:grid-template-rows calc(var(--duration) * 1.866667) var(--ease),opacity calc(var(--duration) * 1.333333) var(--ease); }
+.code-drawer-inner { overflow:hidden; min-height:0; }
+.codebox.collapsed .code-drawer { grid-template-rows:0fr; opacity:0; }
+.prose .codebox pre { margin:0; border:0; background:transparent; padding:0; overflow:visible; color:var(--code-fg); font:calc(var(--reader-size) * 0.71875)/1.88 "DM Mono","Noto Sans SC","Noto Sans",monospace; white-space:pre; }
+.prose .codebox pre.code[hidden] { display:none; }
+.prose .codebox pre code { border:0; padding:0; background:transparent; color:inherit; font:inherit; overflow-wrap:anywhere; white-space:pre-wrap; }
+.prose .codebox pre code.code-source { display:block; width:100%; min-width:0; white-space:normal; font-size:0; line-height:0; }
+.code-line { display:flex; align-items:flex-start; width:100%; min-width:0; padding-right:20px; min-height:1.88em; font:calc(var(--reader-size) * 0.71875)/1.88 "DM Mono","Noto Sans SC","Noto Sans",monospace; }
+.code-line:hover { background:var(--code-line-hover); }
+.code-ln { width:44px; padding-right:14px; text-align:right; color:var(--code-line-no); user-select:none; -webkit-user-select:none; flex-shrink:0; font-variant-numeric:tabular-nums; cursor:default; }
+.code-ln::before { content:attr(data-line); }
+.code-txt { flex:1 1 auto; min-width:0; white-space:pre-wrap; overflow-wrap:anywhere; word-break:break-word; cursor:text; -webkit-user-select:text; user-select:text; }
+.code-txt * { -webkit-user-select:text; user-select:text; }
+.codebox .tok-com { color:var(--code-comment); font-style:normal; }
+.codebox .tok-key { color:var(--code-key); }
+.codebox .tok-val { color:var(--code-val); }
+.codebox .tok-str { color:var(--code-str); }
+.codebox .tok-num { color:var(--code-num); }
+.codebox ::selection { background:var(--code-selection); color:var(--code-selection-fg); }
+@media(max-width:580px) { .code-ln { width:34px; padding-right:10px; } .codefold-inner { padding:0 10px; } }
+@media print { .codefold,.code-tabs { display:none; } .codebox .code-drawer { display:block; opacity:1; } .prose .codebox pre { max-height:none; } }

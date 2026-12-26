@@ -1,7 +1,7 @@
 # Listener Common Fields
 
-Each entry in `listeners` is an inbound, started and stopped by the host.
-Ports that fail to bind are recorded and retried on the next reload; the other ports keep serving.
+Each element in `listeners` represents an inbound, started and stopped by the host.
+When binding a port fails, the failure is recorded and retried on the next reload; other ports in the same configuration are unaffected and keep serving.
 
 ```{.yaml linenums="1"}
 listeners:
@@ -16,86 +16,95 @@ listeners:
 
 ## name
 
-Inbound name, required and must be unique. It can be matched by `IN-NAME` in [inbound rules](../../rules/inbound-process.md#in-name).
-The inbound type and user can be matched with `IN-TYPE` and `IN-USER` respectively.
+Inbound name; required and must not repeat within the same configuration. Rules can match it with `IN-NAME` (see [inbound rules](../../rules/index.md#in-name)); in addition, `IN-TYPE`, `IN-USER` and `IN-PORT` match the inbound type, username and port respectively.
 
 ## type
 
-Inbound type, required. See [Inbound Configuration](../index.md#listener-types) for the available types.
+Protocol type; required. Available values are listed in [Inbound Configuration](../index.md#listener-types).
 
 ## listen
 
-Listen address, an IP literal. Default `0.0.0.0` (all addresses). The top-level `allow-lan` does not narrow a Listener's listen scope.
+IP address to listen on; must be an IP literal. Defaults to `0.0.0.0` when omitted; the top-level `allow-lan` does not narrow the listen scope of a named Listener.
 
 ## port
 
-Listen port. Single ports and port-range notation are supported, such as `200,302` and `401-429`; each of multiple ports opens its own listener.
-When omitted or `0`, the system chooses the port.
+Listen port; a single number or port ranges can be written, such as `200,302` and `401-429`; multiple ports each get their own listener.
+When the field is omitted or written as `0`, the system chooses the port.
 
 ## routing-mark
 
-Set routing-mark on the listening socket; Linux and Android only, default `0` (not set).
+Sets routing-mark on the listening socket. Supported only on Linux and Android; default `0` means not set.
 
 ## rule
 
-Use a [sub-rule](../../sub-rule.md) as this inbound's matching rules. When empty, [`rules`](../../rules/index.md) is used.
+The specified [sub-rule](../../sub-rule.md) is used as the matching rules of this inbound; when empty, [`rules`](../../rules/index.md) is used.
 
 ## proxy
 
-Hand this inbound's traffic directly to the named [outbound proxy](../../proxies/index.md) or [proxy group](../../proxy-groups/index.md).
-When empty, matching follows `rules` (or the sub-rule named by `rule`).
+The traffic of this inbound is handed directly to the specified [outbound proxy](../../proxies/index.md) or [proxy group](../../proxy-groups/index.md), without going through rule matching.
+When empty, traffic is matched by `rules`, or by the sub-rule specified by `rule`.
 
 
 ## TLS {#tls}
 
-VMess, VLESS, Trojan, AnyTLS, Hysteria2, Hysteria2 Realm and TUIC can be configured with TLS: 
+VMess, VLESS, Trojan, AnyTLS, Hysteria2, Hysteria2 Realm and TUIC can all be configured with TLS:
 
 ```{.yaml linenums="1"}
-certificate:./server.crt # certificate PEM text, or a certificate path inside the home directory
-private-key:./server.key # private key PEM text, or a private key path inside the home directory
+certificate: ./server.crt # certificate PEM text, or a certificate path inside the home directory
+private-key: ./server.key # private key PEM text, or a private key path inside the home directory
 client-auth-type: "" # "" / request / require-any / verify-if-given / require-and-verify
-client-auth-cert:./client-ca.crt # client CA certificate PEM text, or a path inside the home directory
+client-auth-cert: ./client-ca.crt # client CA certificate PEM text, or a path inside the home directory
 ech-key: | # ECH key, PEM text or a path inside the home directory
   -----BEGIN ECH KEYS-----
-...
+  ...
   -----END ECH KEYS-----
 ```
 
-### certificate / private-key
+### certificate
 
-TLS is enabled only when both `certificate` and `private-key` are set; with only one of them, a TCP Listener serves without TLS (the inbound is skipped when `client-auth-type` or `ech-key` is non-empty), while Hysteria2 and TUIC generate no self-signed certificate and the inbound cannot start.
-Paths must be inside the home directory; files are reloaded automatically when they change.
+The certificate can be PEM text or a file path inside the home directory; the path must stay inside the home directory, and changes to the file are reloaded automatically.
+TLS is enabled only when both `certificate` and `private-key` are present. With only one of them written, TCP-type Listeners fall back to serving without TLS; if client certificate authentication is actually enabled or `ech-key` is supplied at the same time, the inbound is skipped. For Hysteria2 and TUIC, writing only one of them does not trigger automatic self-signed certificate generation, and the inbound cannot start.
 
-### client-auth-type / client-auth-cert
+### private-key
 
-`client-auth-type` and `client-auth-cert` are the mTLS settings.
-When `client-auth-cert` is non-empty and `client-auth-type` is empty, `none` or unrecognized, it is treated as `require-and-verify` (require and verify the client certificate).
+The private key can be PEM text or a file path inside the home directory; the path must be inside the home directory, and changes to the file are reloaded automatically.
+Likewise, TLS is enabled only when both `certificate` and `private-key` are set; the rest of the behavior is the same as for `certificate`.
+
+### client-auth-type
+
+The verification mode for client certificates (mTLS); possible values are `""`, `request`, `require-any`, `verify-if-given` and `require-and-verify`.
+
+### client-auth-cert
+
+Client CA certificate as PEM text, or a file path inside the home directory.
+When `client-auth-cert` is non-empty while `client-auth-type` is empty, `none` or an unrecognized value, it acts as `require-and-verify`, that is, it requires and verifies the client certificate.
 
 ### ech-key
 
 `ech-key` applies to VMess, VLESS, Trojan, AnyTLS and Hysteria2 Realm.
-Enabling it requires both `certificate` and `private-key`, and the certificate must cover the `public_name` in the ECH configuration. The key uses the X25519 HPKE KEM.
+When enabled, both `certificate` and `private-key` must be provided, and the certificate must cover the `public_name` in the ECH configuration. The key uses X25519 HPKE KEM.
+TUIC, Hysteria2 and `tuic-server` are QUIC entry points and are skipped when `ech-key` is configured.
 
-### Hysteria2 / TUIC
+### Self-Signed Certificates
 
-Hysteria2 and TUIC always use TLS; when both `certificate` and `private-key` are omitted, a self-signed certificate is generated automatically and kept across reloads.
+Hysteria2 and TUIC always run on TLS; if neither `certificate` nor `private-key` is written, the core automatically generates a self-signed certificate and keeps using it across reloads.
 
 ## Security Wrappers {#security}
 
-The following wrappers are mutually exclusive with plain TLS; a Listener can enable only one of them: 
+The following security wrappers are mutually exclusive with plain TLS; a Listener can enable only one of them:
 
 ### reality-config
 
-applies to VMess, VLESS and Trojan; see the examples on each protocol page for its fields.
+Can be used with VMess, VLESS and Trojan; see the examples on each protocol page for how its fields are written.
 
 ### shadow-tls
 
-applies to Shadowsocks, Snell, VMess, VLESS, Trojan and AnyTLS; supports v1 / v2 / v3.
+Can be used with Shadowsocks, Snell, VMess, VLESS, Trojan and AnyTLS; supports versions v1, v2 and v3.
 
 ### jls-config
 
-applies to Shadowsocks, Snell, VMess, VLESS, Trojan and AnyTLS.
-Connections that fail JLS authentication fall back to `dest`.
+Can be used with Shadowsocks, Snell, VMess, VLESS, Trojan and AnyTLS.
+Connections that fail JLS authentication are forwarded to the target specified by `dest`.
 
 ```{.yaml linenums="1"}
 shadow-tls:
@@ -125,29 +134,29 @@ jls-config:
   # rate-limit: 0 # fallback forwarding rate limit in bit/s, 0 means unlimited
 ```
 
-`wildcard-sni: all` in `shadow-tls` lets anyone forward through this inbound to port 443 of any host; `authed` is the one to use (as upstream compatibility.md notes).
+In `shadow-tls`, `wildcard-sni: all` allows any source to forward through this inbound to port 443 of any host.
 
 ## Transport {#carriers}
 
 
-VMess, VLESS and Trojan can be configured with a transport: 
+VMess, VLESS and Trojan all support the following transports:
 
 
 
 ### ws-path
 
-non-empty enables WebSocket; the value is the path.
+Non-empty enables WebSocket, and the value is the path; empty leaves it disabled.
 
 ### grpc-service-name
 
-non-empty enables gRPC; the value is the service name.
+Non-empty enables gRPC, and the value is the service name; empty leaves it disabled.
 
 
-VLESS can also be configured with `xhttp-config`; see [VLESS](./vless.md).
+VLESS additionally supports `xhttp-config`; see [VLESS](./vless.md).
 
 ## mux-option {#mux}
 
-sing-mux on Shadowsocks, VMess, VLESS and Trojan is controlled by `mux-option`:
+sing-mux for Shadowsocks, VMess, VLESS and Trojan is controlled by `mux-option`:
 
 ```{.yaml linenums="1"}
 mux-option:
@@ -158,9 +167,8 @@ mux-option:
     down: 1000
 ```
 
-sing-mux connections are accepted even without `mux-option`. With `padding: true`, clients are required to pad.
+Even without `mux-option`, the inbound still accepts sing-mux connections; setting `padding` to `true` requires clients to pad.
 
-TUIC, Hysteria2 and ShadowQUIC parse `mux-option` but do not use it: sing-mux connections are rejected, and `padding` and `brutal` have no effect.
+TUIC, Hysteria2 and ShadowQUIC parse `mux-option` but do not use it: these types do not accept sing-mux connections, and neither `padding` nor `brutal` takes effect.
 
-`brutal.enabled: true` outside Linux and Android causes the inbound to be skipped (TUIC, Hysteria2 and ShadowQUIC included); on Linux and Android it requires the kernel tcp-brutal module.
-
+When `brutal.enabled` is set to `true`, the entire inbound is skipped on platforms other than Linux and Android (TUIC, Hysteria2 and ShadowQUIC included); on Linux and Android, the kernel must have loaded the tcp-brutal module first.

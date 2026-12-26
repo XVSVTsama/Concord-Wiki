@@ -1,6 +1,6 @@
 # proxy-providers 文件内容
 
-集合内容有三种格式，一个文件只使用其中一种。`http` 下载、`file` 读取与 age 解密后的明文均按此读取：
+集合文件共有三种写法，同一份内容只用其中一种格式。无论来自 `http` 下载、`file` 读取，还是 age 解密后的明文，都按下面的规则解析：
 
 === "yaml"
     ```{.yaml linenums="1"}
@@ -32,15 +32,14 @@
 
 ## yaml
 
-顶层 `proxies` 列表，每项为一个节点，字段与配置中的[出站代理](../proxies/index.md)相同。
+顶层必须是 `proxies` 列表，列表中的每一项描述一个节点，字段写法与配置里的[出站代理](../proxies/index.md)一致。
 
 ## uri
 
-每行一个分享链接，不需要 `proxies:` 字段。空行与无法识别的行跳过，同名节点自动加后缀区分。
+每行一个分享链接；整份内容不需要 `proxies:` 字段。空行和无法识别的行会被跳过；遇到重名节点时，会追加数字后缀加以区分。
 
-识别的 scheme：`ss`、`ssr`、`vmess`、`vless`、`trojan`、`hysteria`、`hysteria2`（含 `hy2` 与 `+realm` 形式）、`tuic`、`socks`、`socks5`、`socks5h`、`http`、`https`、`anytls`、`naive+https`、`naive+quic`、`mierus`。
+可识别的 scheme 有：`ss`、`ssr`、`vmess`、`vless`、`trojan`、`hysteria`、`hysteria2`（含 `hy2` 与 `+realm` 形式）、`tuic`、`socks`、`socks5`、`socks5h`、`http`、`https`、`anytls`、`naive+https`、`naive+quic`、`mierus`。
 
 ## base64
 
-整份内容为 `uri` 列表的 base64 编码（标准或 URL-safe 字母表均可），解码后按 `uri` 格式读取。
-
+把整个 `uri` 列表做 base64 编码（标准字母表与 URL-safe 字母表都接受）；解码后的文本再按 `uri` 规则逐行解析。

@@ -1,6 +1,6 @@
 # proxy-providers File Content
 
-Provider content comes in three formats, and a file uses only one of them. Content downloaded via `http`, read via `file`, and plaintext after age decryption are all read this way:
+There are three ways to write a provider file, and the same content uses only one format. Content from `http` downloads, `file` reads, or plaintext after age decryption is all parsed by the following rules:
 
 === "yaml"
     ```{.yaml linenums="1"}
@@ -32,15 +32,14 @@ Provider content comes in three formats, and a file uses only one of them. Conte
 
 ## yaml
 
-a top-level `proxies` list, where each item is a node with the same fields as an [outbound proxy](../proxies/index.md) in the configuration.
+The top level must be a `proxies` list; each item in the list describes a node, and the field syntax is the same as an [outbound proxy](../proxies/index.md) in the configuration.
 
 ## uri
 
-one share link per line, with no `proxies:` field needed. Empty lines and unrecognized lines are skipped, and nodes with the same name are distinguished by an automatically added suffix.
+One share link per line; the content does not need a `proxies:` field. Empty lines and unrecognized lines are skipped; when duplicate node names occur, a numeric suffix is appended to distinguish them.
 
-Recognized schemes: `ss`, `ssr`, `vmess`, `vless`, `trojan`, `hysteria`, `hysteria2` (including the `hy2` and `+realm` forms), `tuic`, `socks`, `socks5`, `socks5h`, `http`, `https`, `anytls`, `naive+https`, `naive+quic`, `mierus`.
+Recognizable schemes: `ss`, `ssr`, `vmess`, `vless`, `trojan`, `hysteria`, `hysteria2` (including the `hy2` and `+realm` forms), `tuic`, `socks`, `socks5`, `socks5h`, `http`, `https`, `anytls`, `naive+https`, `naive+quic`, `mierus`.
 
 ## base64
 
-the whole content is the base64 encoding of a `uri` list (either the standard or the URL-safe alphabet), decoded and then read in `uri` format.
-
+Base64-encode the entire `uri` list (both the standard alphabet and the URL-safe alphabet are accepted); the decoded text is then parsed line by line by the `uri` rules.

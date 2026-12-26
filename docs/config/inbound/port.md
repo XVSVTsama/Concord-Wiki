@@ -1,6 +1,6 @@
 # 代理端口
 
-顶层端口字段默认均为 `0`，表示不打开对应入站；填写端口号后打开。
+五个顶层端口字段的默认值都是 `0`，填 `0` 即不启动对应入站。
 
 ```{.yaml linenums="1"}
 port: 7890 # HTTP 代理端口，HTTPS 经 CONNECT 隧道
@@ -11,18 +11,18 @@ tproxy-port: 7894 # TProxy 透明代理端口，代理 TCP 与 UDP
 ```
 
 !!! note
-    Redirect 适用于 Linux、Android 和 macOS；TProxy 适用于 Linux 和 Android。
+    Redirect 入站支持 Linux、Android 和 macOS；TProxy 入站支持 Linux 和 Android。
 
-顶层 `redir-port` 同端口 UDP 按 TProxy 处理，入站名为 `DEFAULT-TPROXY`；`listeners` 的 `redir` 只处理 TCP。
+顶层的 `redir-port` 会在同一个端口上兼管 UDP，并按 TProxy 方式处理，这部分流量的入站名是 `DEFAULT-TPROXY`；而 `listeners` 里声明的 `redir` 类型仅处理 TCP。
 
 ## 监听地址与访问控制
 
 ## allow-lan
 
-`allow-lan` 默认 `false`，端口只监听 `127.0.0.1`。
-设为 `true` 后按 `bind-address` 监听。
+`allow-lan` 默认为 `false`，此时顶层端口只绑定在 `127.0.0.1` 上。
+把它设为 `true` 后，监听地址改由 `bind-address` 指定。
 
-`bind-address` 默认 `"*"`（所有地址），也可填写具体 IP 或 `localhost`。
+`bind-address` 缺省为 "*"（所有地址），也可以写某个具体 IP 或 `localhost`。
 
 ```{.yaml linenums="1"}
 allow-lan: true
@@ -33,15 +33,16 @@ lan-allowed-ips:
 lan-disallowed-ips: []
 ```
 
-`lan-allowed-ips` 默认 `0.0.0.0/0` 和 `::/0`，`lan-disallowed-ips` 默认空。
-两者均为 CIDR 列表，作用于顶层 `port`、`socks-port`、`mixed-port` 以及未填写 `users` 的 HTTP、SOCKS、Mixed Listener，与 `allow-lan` 无关。填写 `users`（含 `users: []`）的 Listener 不受两名单限制；`skip-auth-prefixes` 同样只作用于前者。
+`lan-allowed-ips` 默认包含 `0.0.0.0/0` 与 `::/0`，`lan-disallowed-ips` 默认为空。
+两份名单都是 CIDR 列表，规则会套用到顶层 `port`、`socks-port`、`mixed-port`，以及没有写 `users` 的 HTTP、SOCKS、Mixed Listener；是否设置 `allow-lan` 并不影响它们。
+写了自己 `users` 列表的 Listener（包括 `users: []`）不再受这两份名单约束，`skip-auth-prefixes` 也仅对没有自带 `users` 的那类入口有效。
 
-`allow-lan` 只作用于顶层端口；[Listeners](./listeners/index.md) 的监听地址由各自的 `listen` 决定。
+`allow-lan` 只影响顶层端口；[Listeners](./listeners/index.md) 绑定到哪里，取决于各自的 `listen`。
 
 ## authentication {#authentication}
 
-`authentication` 是顶层端口的全局用户验证，为 `用户名:密码` 列表，默认空（不验证）。
-`skip-auth-prefixes` 是免验证的来源 CIDR 列表。
+`authentication` 是顶层端口共用的全局账号表，条目写作 `用户名:密码`，默认是空列表，即不做验证。
+`skip-auth-prefixes` 列出免验证的来源 CIDR 网段。
 
 ```{.yaml linenums="1"}
 authentication:
@@ -51,7 +52,7 @@ skip-auth-prefixes:
   - 127.0.0.1/8
 ```
 
-HTTP、SOCKS、Mixed Listener 未填写 `users` 时遵循全局验证。
-填写后以该 Listener 为准，`users: []` 表示不验证；同时绕过 LAN 名单与 `skip-auth-prefixes`。
+HTTP、SOCKS、Mixed Listener 如果没写 `users`，就沿用这里的全局验证。
+写成列表后，认证完全以该 Listener 为准，`users: []` 表示不校验；这样的 Listener 同时不受 LAN 名单与 `skip-auth-prefixes` 限制。
 
-更多说明参阅[全局配置](../general.md)。
+其余全局配置说明见[全局配置](../general.md)。

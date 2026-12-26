@@ -1,108 +1,37 @@
-# <span class="concord-new-title">Скрипты</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#script}
+# Скрипты {#script}
+
+Каждая строка `[Script]` соответствует одному определению JavaScript-скрипта; источником запуска может быть HTTP-запрос или ответ, совпадение правила, DNS-запрос, системное событие, задача по расписанию или ручное выполнение.
 
 ```text
 [Script]
-clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,script-path=https://cdn.test/clean.js
-clean2 = type=HTTP-RESPONSE,pattern=^https://api\.example\.com/,script-path=https://cdn.test/clean.js
-```
-
-Строки попадают в `mitm.script` конфигурации после её собственных строк, модули по порядку модулей, строки по порядку строк, пропуск раздела оставляет `mitm.script` конфигурации без изменений; пропущенный или пустой `type` означает `generic`, значения без учёта регистра, а файл скрипта задаёт [`script-path`](#script-path) той же строки.
-
-## <span class="concord-new-title">http-request</span> {#http-request}
-
-```text
-check = type=http-request,pattern=^https://api\.example\.com/,requires-body=true,script-path=check.js
-check2 = type=http-request,pattern=^https://api\.example\.com/,requires-body=false,script-path=check.js
-```
-
-Запускается перед отправкой запроса, выполняется первая строка, у которой совпали и `pattern`, и условия заголовков; `requires-body=true` ждёт полное тело запроса, пропуск или `false` запускает при приходе заголовков запроса.
-
-## <span class="concord-new-title">http-response</span> {#http-response}
-
-```text
 clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,script-path=clean.js
-clean2 = type=http-response,pattern=^https://api\.example\.com/,requires-body=false,script-path=clean.js
-```
-
-Запускается после возвращения ответа и перед передачей клиенту, выполняется первая строка, у которой совпали и `pattern`, и условия заголовков; `requires-body=true` ждёт полное тело ответа, пропуск или `false` запускает при приходе заголовков ответа.
-
-## <span class="concord-new-title">cron</span> {#cron}
-
-```text
 daily = type=cron,cronexp="0 9 * * *",script-path=daily.js
-```
-
-Запускается по расписанию в местном времени по cron-выражению `cronexp` той же строки, трафиком не запускается, а также может запускаться хостом вручную по имени.
-
-## <span class="concord-new-title">event</span> {#event}
-
-```text
-net = type=event,event-name=network-changed,script-path=net.js
-```
-
-Запускается при наступлении события, названного [`event-name`](#event-name) той же строки, трафиком не запускается, а также может запускаться хостом вручную по имени.
-
-## <span class="concord-new-title">generic</span> {#generic}
-
-```text
-tool = type=generic,script-path=tool.js
-tool2 = script-path=tool.js
-tool3 = type=,script-path=tool.js
-```
-
-Запускается при ручном запуске хостом по имени, строка скрипта с пропущенным или пустым `type` также является `generic`; у этого типа нет условия запуска (`pattern`, `cronexp`, `event-name`).
-
-## <span class="concord-new-title">rule</span> {#rule}
-
-```text
 pick = type=rule,script-path=pick.js
-[Rule]
-SCRIPT,pick,Proxy
-```
-
-Запускается при ссылке по имени из правила [`SCRIPT`](rule.md#script), скрипт отвечает, совпадает ли это правило; политика правила определяет исходящее при совпадении, у самого скрипта политики нет.
-
-## <span class="concord-new-title">dns</span> {#dns}
-
-```text
 resolve = type=dns,script-path=resolve.js
-[Host]
-api.example.com = script:resolve
 ```
 
-Запускается при ссылке по имени из цели `script:<имя>` раздела [`[Host]`](host.md#script-target), скрипт отвечает результат разрешения этого домена, ссылка определяет только, какой домен разрешает скрипт.
+Объявление имеет вид `имя = key=value,...`, несколько параметров разделяются запятыми. `script-path` нельзя опустить: если значение является HTTP(S)-URL, оно скачивается как удалённый скрипт и кешируется; иначе оно должно соответствовать ключу вложения в `attachments` этого модуля, а при отсутствии вложения вся строка скрипта отбрасывается.
 
-## <span class="concord-new-title">event-name</span> {#event-name}
+## Типы скриптов {#types}
 
-```text
-net = type=event,event-name=network-changed,script-path=net.js
-net2 = type=event,event-name=engine-started,script-path=net.js
-net3 = type=event,event-name=profile-reloaded,script-path=net.js
-```
+| `type` | Способ запуска | Обязательные параметры |
+| --- | --- | --- |
+| `http-request` | До пересылки запроса вышестоящему серверу | `pattern` |
+| `http-response` | До возврата ответа клиенту | `pattern` |
+| `rule` | Вызывается по ссылке из правила `SCRIPT` | нет |
+| `dns` | Вызывается через `script:<name>` в `[Host]` | нет |
+| `event` | При наступлении определённого системного события | `event-name` |
+| `cron` | Запуск по расписанию согласно выражению времени | `cronexp` |
+| `generic` | Ручной запуск, быстрая команда или вызов из панели | нет |
 
-Имя события, по которому запускается скрипт `event` (`network-changed` — изменение сети, `engine-started` — запуск движка, `profile-reloaded` — перезагрузка конфигурации), определяет только событие запуска скриптов `event`, другие типы им не запускаются.
+## Частые параметры {#parameters}
 
-## enable {#enable}
+- `pattern`: регулярное выражение, которое HTTP-скрипт использует для сопоставления URL запроса. Для одного запроса выполняется не более одного совпавшего скрипта запроса и одного совпавшего скрипта ответа.
+- `requires-body=true`: сначала буферизует полное тело запроса или ответа, чтобы скрипт мог его прочитать и переписать.
+- `max-size=<байты>`: задаёт верхний предел размера тела для случаев, когда включён `requires-body`.
+- `timeout=<секунды>`: максимальный срок работы скрипта, по умолчанию 5 секунд.
+- `argument=<текст>` / `argument-json=<JSON>`: передаёт содержимое скрипту как `$argument`.
+- `binary-body-mode=true`: передаёт `body` скрипту в двоичном виде; `full-header-mode=true`: передаёт `headers` скрипту в виде массива элементов.
+- `enable=false` / `enabled=false`: отключает строку, и соответствующий скрипт не выполняется.
 
-```text
-clean = type=http-response,pattern=^https://api\.example\.com/,enable=false,script-path=clean.js
-```
-
-При `enable=false` (`false` без учёта регистра) скрипт этой строки не запускается, при другом значении или пропуске запускается по своему `type`; если этот ключ или [`enabled`](#enabled) равен `false`, скрипт не запускается.
-
-## <span class="concord-new-title">enabled</span> {#enabled}
-
-```text
-clean = type=http-response,pattern=^https://api\.example\.com/,enabled=false,script-path=clean.js
-```
-
-При `enabled=false` (`false` без учёта регистра) скрипт этой строки не запускается, при другом значении или пропуске запускается по своему `type`; если этот ключ или [`enable`](#enable) равен `false`, скрипт не запускается.
-
-## <span class="concord-new-title">script-path</span> {#script-path}
-
-```text
-clean = type=http-response,pattern=^https://api\.example\.com/,script-path=https://cdn.test/clean.js
-daily = type=cron,cronexp="0 9 * * *",script-path=daily.js
-```
-
-Файл скрипта, запускаемый при запуске этой строки, независим от `type` (`type` определяет, когда запускать); URL загружается в фоне, относительный путь — соответствующий файл в `attachments`.
+HTTP-скрипт при включённом `requires-body` буферизует всё тело. У скриптов `event` параметр `event-name` поддерживает только три значения: `network-changed`, `engine-started` и `profile-reloaded`; такие имена, как `notification`, отклоняются. Кроме того, `script-update-interval`, `engine` и `debug` не разбираются, и их запись не даёт никакого эффекта.

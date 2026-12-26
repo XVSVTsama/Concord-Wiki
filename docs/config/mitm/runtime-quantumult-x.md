@@ -2,62 +2,62 @@
 description: "Concord MITM 运行时 API：Quantumult X 形式的对象。"
 ---
 
-# <span class="concord-new-field">Quantumult X 兼容对象</span> <span class="concord-new-badge">✦ Concord 新增</span> {#quantumult}
+# Quantumult X 兼容对象 {#quantumult}
 
-脚本中写有以下任一形式时，脚本中另有 Quantumult X 形式的对象：`$task.fetch`、`$prefs.`、`$notify(`。同时未写以下形式：`$httpClient`、`$persistentStore`、`$notification`
+当脚本源码中出现 `$task.fetch`、`$prefs.` 或 `$notify(` 中任意一种写法，并且完全没有出现 `$httpClient`、`$persistentStore` 和 `$notification` 时，运行环境会额外注入 Quantumult X 风格的兼容对象。
 
-### <span class="concord-new-field">$task.fetch</span> {#task-fetch}
+### $task.fetch {#task-fetch}
 
 ```javascript
 $task.fetch("https://api.example.com/")
 ```
 
-`$task.fetch(request)` 返回 Promise。
+`$task.fetch(request)` 发起请求并返回 Promise；`request` 可以给 URL 字符串或选项对象。
 
-#### <span class="concord-new-field">结果</span> {#task-fetch-result}
+#### 结果 {#task-fetch-result}
 
-结果含：`statusCode`、`headers`、`body`、`bodyBytes`
+Promise 兑现为包含 `statusCode`、`headers`、`body` 和 `bodyBytes` 的对象，其中 `body` 是 UTF-8 文本，`bodyBytes` 是原始字节缓冲区。
 
-#### <span class="concord-new-field">opts</span> {#task-fetch-opts}
+#### opts {#task-fetch-opts}
 
-`opts.redirection`、`opts['skip-cert-verify']`。以上选项生效。
+`request.opts` 中的 `redirection` 和 `skip-cert-verify` 会被识别：前者设为 `false` 可关闭自动重定向，后者为真时跳过证书校验。
 
-### <span class="concord-new-field">$prefs.valueForKey</span> {#prefs-valueforkey}
+### $prefs.valueForKey {#prefs-valueforkey}
 
 ```javascript
 $prefs.valueForKey("key")
 ```
 
-同 `$persistentStore` 的读。读不到时返回 `undefined`。
+行为等同于 `$persistentStore.read`，但键不存在时返回 `undefined` 而不是 `null`。
 
-### <span class="concord-new-field">$prefs.setValueForKey</span> {#prefs-setvalueforkey}
+### $prefs.setValueForKey {#prefs-setvalueforkey}
 
 ```javascript
 $prefs.setValueForKey("value", "key")
 ```
 
-同 `$persistentStore` 的写。
+行为等同于 `$persistentStore.write`，把值写入对应键。
 
-### <span class="concord-new-field">$prefs.removeAllValues</span> {#prefs-removeallvalues}
+### $prefs.removeAllValues {#prefs-removeallvalues}
 
 ```javascript
 $prefs.removeAllValues()
 ```
 
-无操作，始终返回 `false`，不会删除任何值。
+该调用不会执行任何清理操作，固定返回 `false`，已有键值不会被删除。
 
-### <span class="concord-new-field">$prefs.removeValueForKey</span> {#prefs-removevalueforkey}
+### $prefs.removeValueForKey {#prefs-removevalueforkey}
 
 ```javascript
 $prefs.removeValueForKey("key")
 ```
 
-同 `$persistentStore` 的删除。
+行为等同于 `$persistentStore.write(null, key)`，删除指定键。
 
-### <span class="concord-new-field">$notify</span> {#notify}
+### $notify {#notify}
 
 ```javascript
 $notify("title", "subtitle", "message")
 ```
 
-`$notify(title, subtitle, message, options)`：同 `$notification.post`。
+`$notify(title, subtitle, message, options)` 的参数和效果与 `$notification.post` 相同。

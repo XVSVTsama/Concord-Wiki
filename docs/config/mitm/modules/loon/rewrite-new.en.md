@@ -1,16 +1,20 @@
-# <span class="concord-new-title">Rewrite (new syntax)</span> <span class="concord-new-badge">✦ New in Concord</span> {#rewrite-new}
+# Rewrite (new syntax) {#rewrite-new}
 
 ```text
-request if <condition> then <action>[ | <action>…]
-response if <condition> then <action>[ | <action>…]
+request if <条件> then <动作>[ | <动作>…]
+response if <条件> then <动作>[ | <动作>…]
 ```
+
+A new `[Rewrite]` line consists of a phase (`request` or `response`), an `if` condition, and the actions after `then`; it applies to plain HTTP and HTTPS decrypted by MITM, and takes effect before rule matching. One line can contain multiple actions written with `|`; these actions enter the rewrite list for their respective type, keeping their written order within the same list.
+
+A condition in the `request` phase can inspect only the URL, request method, request headers, and plugin arguments; the `response` phase can also inspect the response status code and response headers. Actions prefixed with `request.` are only allowed on `request` lines, and those prefixed with `response.` only on `response` lines. A condition that reads the response cannot then execute actions that take place before the answer; `response.body.mock(...)` is a special action that can give an answer directly, with restrictions in [Mock Body](#body-mock).
 
 ```text
 request if ${request.method} == "POST" then request.header.set("X-Env", "prod")
 request if ${url} ~= /api/ then reject(403)
 ```
 
-## <span class="concord-new-title">Combination</span>
+## Combination
 
 ```text
 request if ${request.method} == "POST" && ${url} ~= /api/ then reject(403)
@@ -19,318 +23,437 @@ request if ${request.method} == "POST" && ${url} ~= /^https:\/\/api\.example\.co
 response if ${response.status} == 200 && ${response.header['Content-Type']} ~= /^application\/json/ then response.json.delete("data.ads")
 ```
 
-`&&` combines before `\|\|`; the condition objects of a `request` line do not include the response status or response headers, inside `\|\|` and parenthesised groups URL tests and header tests are separate and request-header tests and response-header tests are separate, and a top-level `&&` can join different objects.
+In combinations, `&&` has higher precedence than `||`, and parentheses can change grouping. A top-level `&&` can join URL tests with header tests; but parts inside `||` or parentheses must belong to the same kind of object: URL tests cannot be mixed with header tests, nor can request-header tests be mixed with response-header tests. `request` lines have no readable response status or response headers. Plugin argument tests are folded by the current argument values when the module is read; see the `${enabled}` section for details.
 
-## <span class="concord-new-title">==</span> {#equals}
+## == {#equals}
 
 ```text
 request if ${request.method} == "POST" then request.header.set("X-Env", "prod")
 ```
 
-Holds when the variable and the value are equal.
+`==` compares a variable with a given value and holds when the two are equal. The right-hand side depends on the variable type: URL, method, and header values use strings (headers can also use `null` for missing), response status codes use numbers, and plugin arguments must match their declared type.
 
-## <span class="concord-new-title">~=</span> {#regex-match}
+## ~= {#regex-match}
 
 ```text
 request if ${url} ~= /^https:\/\/api\.example\.com\// then reject(403)
 request if ${url} ~= ${pattern} then reject(403)
 ```
 
-The regex flags are `i`, `m`, and `s`, written after the regex; the regex can also be given by a string argument, as in `${url} ~= ${pattern}`.
+`~=` performs a regex search in the value's text. A regex is written in `/…/`, optionally followed immediately by the `i`, `m`, or `s` flags, corresponding to case-insensitive, multiline, and letting `.` match newlines; the right-hand side can also be a string argument, in which case that argument's text is used as the regex source.
 
-## <span class="concord-new-title">${url}</span> {#url}
+## ${url} {#url}
 
 ```text
 request if ${url} ~= /^https:\/\/api\.example\.com\// then reject(403)
 request if ${url} ~= /^https:\/\/old\.example\.com(\/.*)$/ as m then url.replace("https://new.example.com${m.1}")
 ```
 
-`${url}` is the request URL; the value of `==` is a string and holds when the whole string is equal, and the value of `~=` is a regex and holds when the regex matches in the URL. `url.replace` and `redirect` are written after a single URL regex test, whose captures the target string can reference.
+`${url}` is the full request URL. With `==`, the string on the right must equal the entire string exactly; with `~=`, the regex only needs to match anywhere in the URL. `url.replace` and `redirect` require exactly one plain URL regex test in the condition that is not wrapped in `||` or parentheses, and the target string can reference that test's captures.
 
-## <span class="concord-new-title">${request.method}</span> {#request-method}
+## ${request.method} {#request-method}
 
 ```text
 request if ${request.method} == "POST" && ${url} ~= /api/ then request.header.set("X-Env", "prod")
 response if ${request.method} == "POST" && ${url} ~= /api/ then response.json.delete("data.ads")
 ```
 
-`${request.method}` is the request method; the value of `==` is a string (such as `"POST"`) and the value of `~=` is a regex judged against the method text. Both request and response lines can test the request method.
+`${request.method}` is the request method text. The right-hand side of `==` is a string (such as `"POST"`), the right-hand side of `~=` is a regex searched in the method name, and `^` and `$` in the regex refer to the start and end of the method name. Both request and response lines can test the request method.
 
-## <span class="concord-new-title">${response.status}</span> {#response-status}
+## ${response.status} {#response-status}
 
 ```text
 response if ${response.status} == 200 && ${url} ~= /api/ then response.json.delete("data.ads")
 ```
 
-`${response.status}` is the response status code, used only in `response` lines; the value of `==` is a number (such as `200`) and the value of `~=` is a regex judged against the numeric text of the status code.
+`${response.status}` is the response status code and can only be used on `response` lines. The right-hand side of `==` is a number (for example `200`); the right-hand side of `~=` is a regex matched against the decimal text of the status code, where `^` and `$` correspond to the start and end of that numeric text.
 
-## <span class="concord-new-title">${request.header['X-Env']}</span> {#request-header}
+## ${request.header['X-Env']} {#request-header}
 
 ```text
 request if ${request.header['X-Env']} == null && ${url} ~= /api/ then request.header.set("X-Env", "prod")
 request if ${request.header['X-Env']} ~= /^prod$/ && ${url} ~= /api/ then reject(403)
 ```
 
-`${request.header['<name>']}` is the value of the request header named `<name>`; `== null` means that header does not exist, and the value of `~=` is a regex judged against the header value, where `^` and `$` in the regex are the start and end of the header value.
+`${request.header['<name>']}` reads the value of the request header with that name; header-name lookup is case-insensitive. `== null` tests for a missing header, `== "…"` compares the full value, and `~=` performs a regex match on the header value. A missing header differs from one present with an empty value: the former yields `null`, while the latter yields an empty string. In the regex, `^` and `$` are the start and end of the header value.
 
-## <span class="concord-new-title">${response.header['Content-Type']}</span> {#response-header}
+## ${response.header['Content-Type']} {#response-header}
 
 ```text
 response if ${response.header['Content-Type']} ~= /^application\/json/ && ${url} ~= /api/ then response.json.delete("data.ads")
 ```
 
-`${response.header['<name>']}` is the value of the response header named `<name>`, used only in `response` lines; `==`, `== null`, and `~=` mean the same as for request headers.
+`${response.header['<name>']}` reads the response header with that name and is only used on `response` lines. It supports the same comparison forms as request headers: `== null` tests for missing, `==` compares the full string, and `~=` performs a regex match; header-name lookup is still case-insensitive.
 
-## <span class="concord-new-title">${enabled}</span> {#argument-name}
+## ${enabled} {#argument-name}
 
 ```text
 response if ${enabled} == true && ${url} ~= /api/ then response.json.delete("data.ads")
 ```
 
-`${argument-name}` is the value of an argument declared in `[Argument]`, of the declared type (boolean for `switch`, number for `type=number`, string otherwise); the value of `==` is of the same type as the argument, for a string argument the value of `~=` is a regex judged against the argument text, and an argument test is judged by the current argument value when the module is read and combines with the other tests by `&&` and `\|\|`.
+`${argument-name}` takes the value of an argument declared in `[Argument]`, preserving the declared type: `switch` is boolean, `type=number` is a number, and the rest are strings. With `==`, the right-hand side must have the same type as the argument; with `~=` on a string argument, the right-hand side is a regex matched against the argument text. Such tests are evaluated and folded by the current argument value when the module is read: false branches are removed, and when the whole condition is false the line is not enabled. They can be combined with other tests using `&&` and `||`.
 
 ```text
 request if ${url} ~= /^https:\/\/old\.example\.com(\/.*)$/ as m then url.replace("https://new.example.com${m.1}")
 ```
 
-## <span class="concord-new-title">as m</span> {#as-capture}
+## as m {#as-capture}
 
 ```text
 request if ${url} ~= /^https:\/\/old\.example\.com(\/.*)$/ as m then url.replace("https://new.example.com${m.1}")
 ```
 
-A capture name differs from argument names, and capture names differ from each other.
+`as m` can only be written after a `~=` test and names the match result of that test; captures usable in the target string come from the URL regex. A capture name cannot duplicate a declared argument name, and multiple capture names on the same line cannot repeat either.
 
-## <span class="concord-new-title">${m.1}</span> {#capture-group}
+## ${m.1} {#capture-group}
 
 ```text
 request if ${url} ~= /^https:\/\/old\.example\.com(\/.*)$/ as m then url.replace("https://new.example.com${m.1}")
 ```
 
-`${<name>.<group-number>}` is used in the target string of `url.replace` / `redirect`; group numbers start from 0, `0` is the whole match and `1` onwards are the regex capture groups, `(?:…)` has no group number, and a named group has a group number.
+In the target string of `url.replace` and `redirect`, `${<capture-name>.<group-number>}` references a capture of the URL regex. Group numbers start at 0: 0 is the whole match, and 1 onward are the capture groups in order; the non-capturing group `(?:…)` takes no group number, and a named group takes one group number as usual.
 
 ```text
 response if ${url} ~= /api/ then response.header.set("X-Env", "prod") | response.json.delete("data.ads")
 ```
 
-Executed in written order; `request.…` actions act in `request` lines and `response.…` in `response` lines.
+Multiple actions on the same line are separated with this `|` notation; `request.…` actions are only used on `request` lines, and `response.…` only on `response` lines.
 
-## <span class="concord-new-title">request.… / response.…</span>
+## request.…
 
 ```text
 request if ${url} ~= /api/ then request.header.set("X-Env", "prod")
+```
+
+Actions beginning with `request.` operate on the request and must be written on `request` lines.
+
+## response.…
+
+```text
 response if ${url} ~= /api/ then response.header.set("X-Env", "prod")
 ```
 
-## <span class="concord-new-title">Array form</span>
+Actions beginning with `response.` operate on the response and must be written on `response` lines.
+
+## Array form
 
 ```text
 response if ${url} ~= /api/ then response.header.set(["X-A", "X-B"], ["1", "2"])
 ```
 
-Every argument is an array, of the same non-empty length, and each group corresponds in array order and acts in turn.
+Edits of the same kind can be written in array form in bulk: every argument must be an array, all arrays must have the same non-empty length, and at execution the items at corresponding indices form a group that is applied in order. This form is only used for header, body, and JSON edit actions.
 
-## <span class="concord-new-title">JSON values</span>
+## JSON values
 
 ```text
 response if ${url} ~= /api/ then response.json.add("data.vip", true)
 response if ${url} ~= /api/ then response.json.add("data.level", ${level})
 ```
 
-A value is a string, a number, `true` / `false` / `null`, or an argument `${name}` (type kept).
+A JSON edit value can be a string, a number, `true`/`false`, or `null`, or `${name}` referencing an argument while keeping its declared type (a number argument stays a number, and a boolean argument stays a boolean). A string can come from either a double-quoted template or raw backtick text.
 
-## <span class="concord-new-title">Key path</span>
+## Key path
 
 ```text
 response if ${url} ~= /api/ then response.json.add("data.ads[0]", true)
 response if ${url} ~= /api/ then response.json.add("$.data.level", 3)
 ```
 
-## <span class="concord-new-title">url.replace</span> {#url-replace}
+A key path separates object keys with dots and selects array elements with `[n]`, for example `data.ads[0]`. A leading `$.` at the start of a path indicates starting from the body root, and parsing removes this root marker.
+
+## url.replace {#url-replace}
 
 ```text
 request if ${url} ~= /^https:\/\/old\.example\.com(\/.*)$/ as m then url.replace("https://new.example.com${m.1}")
 ```
 
-Rewrites the request URL and continues sending; in the target string `${argument-name}` is the text of the argument value and `${<capture-name>.<group-number>}` is a capture group, written after a single URL regex test, and the condition objects do not include the response.
+`url.replace` rewrites the request address and then continues sending upstream, without sending a redirect to the client. The target string must be a double-quoted string: `${argument-name}` fills in the argument text, `${<capture-name>.<group-number>}` fills in a URL regex capture, and a plain `$` character is kept literally. It requires exactly one URL regex test in the condition that is not wrapped in `||` or parentheses, and the condition cannot read the response.
 
-## <span class="concord-new-title">redirect</span> {#redirect}
+## redirect {#redirect}
 
 ```text
 request if ${url} ~= /^https:\/\/old\.example\.com(\/.*)$/ as m then redirect(302, "https://new.example.com${m.1}")
 ```
 
-Redirects to the target string with that status code, with capture and argument references as in `url.replace`; written after a single URL regex test, and the condition objects do not include the response.
+`redirect` returns a redirect response directly; the status code only accepts `302` or `307`, and `Location` is derived from the target string. The target string references arguments and captures the same way as in `url.replace`, and the condition restrictions are the same too; the condition likewise cannot read the response.
 
-## <span class="concord-new-title">reject</span> {#reject}
+## reject {#reject}
 
 ```text
 request if ${url} ~= /ads/ then reject(403, "blocked")
 ```
 
-Answers with that status code, the body empty when omitted, the status code from 200 to 599; the condition objects do not include the response, and on a match it answers at once without sending upstream.
+`reject(status code[, body])` answers immediately with the given status code and does not send the request upstream. The status code must be between 200–599; when no body is given the body is empty, and when a body is given it is sent as a text body. This action's condition cannot read response information.
 
-## <span class="concord-new-title">reject_img</span> {#reject-img}
+## reject_img {#reject-img}
 
 ```text
 request if ${url} ~= /ads/ then reject_img(200)
 ```
 
-Answers a 1×1 GIF with that status code, the status code from 200 to 599, and the condition objects do not include the response.
+`reject_img(status code)` returns a 1×1 GIF with the given status code, where the status code is in the range 200–599; the condition cannot read response information.
 
-## <span class="concord-new-title">reject_dict</span> {#reject-dict}
+## reject_dict {#reject-dict}
 
 ```text
 request if ${url} ~= /ads/ then reject_dict(200)
 ```
 
-Answers `{}` with that status code, the status code from 200 to 599, and the condition objects do not include the response.
+`reject_dict(status code)` returns the JSON object `{}` with that status code and content type `application/json`; the status code is in the range 200–599, and the condition cannot read response information.
 
-## <span class="concord-new-title">reject_array</span> {#reject-array}
+## reject_array {#reject-array}
 
 ```text
 request if ${url} ~= /ads/ then reject_array(200)
 ```
 
-Answers `[]` with that status code, the status code from 200 to 599, and the condition objects do not include the response.
+`reject_array(status code)` returns the JSON array `[]` with that status code and content type `application/json`; the status code is in the range 200–599, and the condition cannot read response information.
 
-## <span class="concord-new-title">reject_video</span> {#reject-video}
+## reject_video {#reject-video}
 
 ```text
 request if ${url} ~= /ads/ then reject_video(200)
 ```
 
-Answers an empty `video/mp4` body with that status code, the status code from 200 to 599, and the condition objects do not include the response.
+`reject_video(status code)` returns that status code with an empty `video/mp4` body; the status code is in the range 200–599, and the condition cannot read response information.
 
-## <span class="concord-new-title">request.header.add / response.header.add</span> {#header-add}
+## request.header.add {#header-add}
 
 ```text
 request if ${url} ~= /api/ then request.header.add("X-Env", "prod")
 request if ${url} ~= /api/ then request.header.add(["X-A", "X-B"], ["1", "2"])
 ```
 
-Adds a header to the request or response headers, and where a header of the same name already exists the new value coexists with the old.
+`request.header.add` appends a header value to the request; when a header with the same name already has a value, the old value is kept and the new value is sent as an additional value. In array form, each entry performs one addition using the name and value at the corresponding position.
 
-## <span class="concord-new-title">request.header.set / response.header.set</span> {#header-set}
+## response.header.add {#response-header-add}
+
+```text
+response if ${url} ~= /api/ then response.header.add("X-Env", "prod")
+response if ${url} ~= /api/ then response.header.add(["X-A", "X-B"], ["1", "2"])
+```
+
+`response.header.add` appends a value to the response headers; an existing value of a header with the same name is not overwritten.
+
+## request.header.set {#header-set}
+
+```text
+request if ${url} ~= /api/ then request.header.set("X-Env", "prod")
+request if ${url} ~= /api/ then request.header.set(["X-A", "X-B"], ["1", "2"])
+```
+
+`request.header.set` first removes all request headers with the same name, then writes the given value, so only this one value remains for that name.
+
+## response.header.set {#response-header-set}
 
 ```text
 response if ${url} ~= /api/ then response.header.set("X-Env", "prod")
 response if ${url} ~= /api/ then response.header.set(["X-A", "X-B"], ["1", "2"])
 ```
 
-Deletes headers of the same name and then adds, so that header ends with the one given value.
+`response.header.set` first deletes existing response headers with the same name and then adds the new value, so that only one value remains for that name in the end.
 
-## <span class="concord-new-title">request.header.del / response.header.del</span> {#header-del}
+## request.header.del {#header-del}
+
+```text
+request if ${url} ~= /api/ then request.header.del("Server")
+```
+
+`request.header.del` deletes the request header with the given name, and does nothing when it does not exist.
+
+## response.header.del {#response-header-del}
 
 ```text
 response if ${url} ~= /api/ then response.header.del("Server")
 ```
 
-Deletes that request or response header.
+`response.header.del` deletes the response header with the given name, and does nothing when it does not exist.
 
-## <span class="concord-new-title">request.header.replace / response.header.replace</span> {#header-replace}
+## request.header.replace {#header-replace}
+
+```text
+request if ${url} ~= /api/ then request.header.replace("Server", /nginx/, "concord")
+request if ${url} ~= /api/ then request.header.replace(["Server", "X-Env"], [/nginx/, /prod/], ["concord", "dev"])
+```
+
+`request.header.replace` replaces the value of the given request header with a regex; the regex is written in `/…/` and may carry flags, and `$1` and the like in the replacement string reference that regex's capture groups. If the header does not exist, nothing changes.
+
+## response.header.replace {#response-header-replace}
 
 ```text
 response if ${url} ~= /api/ then response.header.replace("Server", /nginx/, "concord")
 response if ${url} ~= /api/ then response.header.replace(["Server", "X-Env"], [/nginx/, /prod/], ["concord", "dev"])
 ```
 
-Applies a regex replacement to the value of a request or response header, and `$1` and the like in the replacement string are capture groups of that regex.
+`response.header.replace` replaces the value of the given response header with a regex, and `$1` and the like in the replacement string reference capture groups; if the header does not exist, it is left as is.
 
-## <span class="concord-new-title">request.body.replace / response.body.replace</span> {#body-replace}
+## request.body.replace {#body-replace}
+
+```text
+request if ${url} ~= /api/ then request.body.replace(/"ad":true/, "\"ad\":false")
+request if ${url} ~= /api/ then request.body.replace([/"ad":true/, /"banner":true/], ["\"ad\":false", "\"banner\":false"])
+```
+
+`request.body.replace` rewrites the request body with a regex, and `$1` and the like in the replacement string can reference the current regex's capture groups. When multiple regex-and-replacement pairs are passed, they act on the same body in order, with each later pair seeing the result of the earlier pair.
+
+## response.body.replace {#response-body-replace}
 
 ```text
 response if ${url} ~= /api/ then response.body.replace(/"ad":true/, "\"ad\":false")
 response if ${url} ~= /api/ then response.body.replace([/"ad":true/, /"banner":true/], ["\"ad\":false", "\"banner\":false"])
 ```
 
-Applies a regex replacement to the request or response body, and `$1` and the like in the replacement string are capture groups of that regex; multiple pairs act on the same body in turn.
+`response.body.replace` performs regex replacement on the response body; multiple replacement pairs are processed serially in order, with each later pair based on the body rewritten by the earlier pair.
 
-## <span class="concord-new-title">request.json.add / response.json.add</span> {#json-add}
+## request.json.add {#json-add}
+
+```text
+request if ${url} ~= /api/ then request.json.add("data.vip", true)
+request if ${url} ~= /api/ then request.json.add(["data.vip", "data.level"], [true, 3])
+```
+
+`request.json.add` writes the value to the key path in the request JSON: a missing path is created, and an existing value is overwritten. The array form performs each group of edits in order, acting on the same body.
+
+## response.json.add {#response-json-add}
 
 ```text
 response if ${url} ~= /api/ then response.json.add("data.vip", true)
 response if ${url} ~= /api/ then response.json.add(["data.vip", "data.level"], [true, 3])
 ```
 
-Writes the value to a key path of the request or response JSON, written even where the path does not exist and overwriting an existing value; the array form acts on the same body in turn.
+`response.json.add` writes the value to the key path in the response JSON, creating it when the path is missing and overwriting when a value exists; the array form acts on the same body sequentially.
 
-## <span class="concord-new-title">request.json.replace / response.json.replace</span> {#json-replace}
+## request.json.replace {#json-replace}
+
+```text
+request if ${url} ~= /api/ then request.json.replace("data.vip", true)
+request if ${url} ~= /api/ then request.json.replace(["data.vip", "data.level"], [true, 3])
+```
+
+`request.json.replace` writes the new value only when the key path already exists and its current value is not `null`; an edit whose path is missing or whose value is `null` is skipped, while the other edits run as usual.
+
+## response.json.replace {#response-json-replace}
 
 ```text
 response if ${url} ~= /api/ then response.json.replace("data.vip", true)
 response if ${url} ~= /api/ then response.json.replace(["data.vip", "data.level"], [true, 3])
 ```
 
-Writes the value to a key path of the request or response JSON; where the path does not exist or the current value is `null` it is not written.
+`response.json.replace` performs the same conditional write on key paths in the response JSON: it replaces only when the path exists and its current value is not `null`, and leaves it as is otherwise.
 
-## <span class="concord-new-title">request.json.delete / response.json.delete</span> {#json-delete}
+## request.json.delete {#json-delete}
+
+```text
+request if ${url} ~= /api/ then request.json.delete("data.ads")
+```
+
+`request.json.delete` deletes the given key path from the request JSON.
+
+## response.json.delete {#response-json-delete}
 
 ```text
 response if ${url} ~= /api/ then response.json.delete("data.ads")
 ```
 
-Deletes that path of the request or response JSON.
+`response.json.delete` deletes the given key path from the response JSON.
 
-## <span class="concord-new-title">request.json.jq / response.json.jq</span> {#json-jq}
+## request.json.jq {#json-jq}
+
+```text
+request if ${url} ~= /api/ then request.json.jq("del(.data.ads)")
+```
+
+`request.json.jq` transforms the request JSON body with a jq expression. When the expression is a double-quoted string, `${argument-name}` in it is replaced with the argument's text value, which makes it convenient to splice configurable values into the filter.
+
+## response.json.jq {#response-json-jq}
 
 ```text
 response if ${url} ~= /api/ then response.json.jq("del(.data.ads)")
 ```
 
-Transforms the request or response JSON body with a jq expression, where `${argument-name}` is the text of the argument value.
+`response.json.jq` transforms the response JSON body with a jq expression; `${argument-name}` in a double-quoted expression is likewise filled with the argument's text value.
 
-## <span class="concord-new-title">request.json.jq_file / response.json.jq_file</span> {#json-jq-file}
+## request.json.jq_file {#json-jq-file}
+
+```text
+request if ${url} ~= /api/ then request.json.jq_file("clean.jq")
+```
+
+`request.json.jq_file` reads a jq expression from the given resource file and applies it to the request JSON body; the file path is resolved the same way as a script path and can point to a module attachment or a remote address.
+
+## response.json.jq_file {#response-json-jq-file}
 
 ```text
 response if ${url} ~= /api/ then response.json.jq_file("clean.jq")
 ```
 
-The expression is that file's content, acting on the request or response JSON body.
+`response.json.jq_file` reads a jq expression from the resource file to transform the response JSON body; the file resolution is the same as in the request direction.
 
-## <span class="concord-new-title">request.body.mock / response.body.mock</span> {#body-mock}
+## request.body.mock {#body-mock}
 
 ```text
 request if ${url} ~= /api\/submit/ then request.body.mock("json", "{\"ok\":true}")
+```
+
+`request.body.mock(type, data[, base64])` replaces the request body with the given data after a match, then sends it upstream.
+
+The type argument uses the same set of values as legacy `data-type` (such as `json`, `text`, `png`) and determines the request's `Content-Type`.
+
+A mock in the request direction has no status code argument.
+
+The trailing boolean argument indicates whether the data is base64-encoded: when `true`, the second argument is base64 text, and the decoded content is what gets sent as the request body.
+
+The action's condition cannot read response information.
+
+## response.body.mock {#response-body-mock}
+
+```text
 response if ${url} ~= /api\/config/ then response.body.mock("json", "{\"ads\":false}", 200)
 response if ${url} ~= /logo/ then response.body.mock("png", "iVBORw0KGgo=", 200, true)
 response if ${url} ~= /api\/config/ then response.header.set("X-Env", "prod") | response.body.mock("json", "{\"ads\":false}", 200)
 ```
 
-`request.body.mock` sends the data upstream in place of the request body; `response.body.mock` answers directly with the data.
+`response.body.mock(type, data[, status code[, base64]])` answers directly with the given data and does not contact upstream.
 
-The content type takes the same allowed values as the legacy `data-type`.
+The type argument follows the allowed values of legacy `data-type` and sets the response's content type.
 
-The response mock status code defaults to 200 and runs from 200 to 599; the request mock carries no status code.
+The status code can be omitted and defaults to 200; it must be in the range 200–599.
 
-The final boolean is the base64 flag; when `true`, the data is base64-encoded data.
+When the trailing boolean argument is `true`, the second argument is base64-decoded before being used as the body.
 
-A response mock is alone in its line or in the same line as `response.header.…`; one response mock per line.
+This line can only be written alone or together only with `response.header.…` actions; a line can contain only one response mock. A response mock's condition cannot read the response status or response headers.
 
-The condition objects do not include the response.
+## request.body.mock_file {#body-mock-file}
 
-## <span class="concord-new-title">request.body.mock_file / response.body.mock_file</span> {#body-mock-file}
+```text
+request if ${url} ~= /api\/config/ then request.body.mock_file("json", "config.json")
+request if ${url} ~= /logo/ then request.body.mock_file("png", "logo.txt", 200, true)
+```
+
+`request.body.mock_file(type, file path[, base64])` reads data from the given resource file to replace the request body, and the request direction takes no status code; when the trailing boolean argument is `true`, the file content is first base64-decoded.
+
+## response.body.mock_file {#response-body-mock-file}
 
 ```text
 response if ${url} ~= /api\/config/ then response.body.mock_file("json", "config.json")
 response if ${url} ~= /logo/ then response.body.mock_file("png", "logo.txt", 200, true)
 ```
 
-The data is that file's content; when the base64 flag is `true`, the file content is base64-encoded data.
+`response.body.mock_file(type, file path[, status code[, base64]])` answers directly with the contents of the resource file; the status code can be omitted (default 200), and when the trailing boolean is `true`, the file content is base64-decoded. It is likewise subject to the same line restrictions as a response mock.
 
-## <span class="concord-new-title">"${host}\n"</span> {#double-quoted-string}
+## "${host}\n" {#double-quoted-string}
 
 ```text
 response if ${url} ~= /api/ then response.header.set("X-Host", "${host}\n")
 ```
 
-In a double-quoted string `${argument-name}` stands for the text of the argument value, number and boolean arguments likewise in their text form, and `\${` is a literal `${`, not an argument reference; `\n`, `\r`, and `\t` are escape forms, and any other `\x` stands for `x`.
+In a double-quoted string, `${argument-name}` is replaced with the argument's text value, and number and boolean arguments are converted to text form too; `\${` yields a literal `${`, not an argument reference. The supported escape sequences are `\n`, `\r`, and `\t`; any other `\x` is handled as the character `x` itself.
 
-## <span class="concord-new-title">`${host}`</span> {#backtick-string}
+## `${host}` {#backtick-string}
 
 ```text
 response if ${url} ~= /api/ then response.header.set("X-Host", `${host}`)
 response if ${url} ~= /api/ then response.header.set("X-Env", `prod`)
 ```
 
-A backtick string's content is used literally, `${}` is not an argument reference, and two backticks stand for one backtick; the script path and the values of `tag` and `img_url` are fixed strings, and a double-quoted string without an argument reference is the same as a backtick string.
+A backtick string is used literally and does not resolve `${…}` argument references; two consecutive backticks represent one backtick character. The values of a script path and of `tag` and `img_url` are fixed strings, and a double-quoted string has the same effect as a backtick string as long as it contains no argument references.

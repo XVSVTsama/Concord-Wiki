@@ -1,12 +1,12 @@
-# Transport Layer Configuration
+# Transport Configuration
 
-The `network` field of `vmess`, `vless`, and `trojan` selects the transport layer.
+`vmess`, `vless`, and `trojan` specify the transport to use through the `network` field.
 
-Possible values: `tcp` (default)/`ws`/`httpupgrade`/`http`/`h2`/`grpc`/`xhttp`. For `trojan`, `http`/`h2` are treated as `tcp`.
+Allowed values are `tcp` (default), `ws`, `httpupgrade`, `http`, `h2`, `grpc`, and `xhttp`; for `trojan`, both `http` and `h2` are handled as `tcp`.
 
-Options go in `ws-opts` (shared by `ws` and `httpupgrade`), `http-opts`, `h2-opts`, `grpc-opts`, and `xhttp-opts` respectively.
+Parameters for each transport are placed under `ws-opts` (shared by `ws` and `httpupgrade`), `http-opts`, `h2-opts`, `grpc-opts`, and `xhttp-opts`, respectively.
 
-For xhttp, see [xhttp](./transport/xhttp.md).
+For the full description of `xhttp`, see [xhttp](./transport/xhttp.md).
 
 === "http"
     ```{.yaml linenums="1"}
@@ -83,87 +83,87 @@ For xhttp, see [xhttp](./transport/xhttp.md).
 
 ## http-opts
 
-`http` transport layer settings; effective only when the transport layer is `http`.
+Settings used only when `network: http`.
 
 ### http-opts.method
 
-The HTTP request method. Default: `GET`.
+HTTP method used for requests; default `GET`.
 
 ### http-opts.path
 
-The list of HTTP request paths (an array of strings); one is chosen at random.
+Candidate list of request paths (string array); one is picked at random each time.
 
 ### http-opts.headers
 
-HTTP request headers; values are arrays of strings.
+Additional HTTP request headers, with each item's value given as a string array.
 
 !!! note
-    The `h2` transport layer requires TLS to be enabled.
+    TLS must also be enabled when using the `h2` transport.
 
 ## h2-opts
 
-`h2` transport layer settings; effective only when the transport layer is `h2`.
+Settings effective only when `network: h2`.
 
 ### h2-opts.host
 
-The list of host domain names (an array of strings); when set, the client chooses one at random and the server verifies it.
+Host name list (string array). The client picks one at random, and the server validates against it.
 
 ### h2-opts.path
 
-The HTTP request path. Default: `/`.
+HTTP request path; default `/`.
 
 ## grpc-opts
 
-`grpc` transport layer settings; effective only when the transport layer is `grpc`.
+Settings effective only when `network: grpc`.
 
 ### grpc-opts.grpc-service-name
 
-The gRPC service name.
+Specifies the gRPC service name.
 
 ### grpc-opts.grpc-user-agent
 
-The gRPC User-Agent.
+gRPC User-Agent used when sending requests.
 
 ### grpc-opts.ping-interval
 
-The gRPC heartbeat interval. Default: `0` seconds (disabled).
+gRPC heartbeat packet sending interval; default `0` seconds, meaning heartbeats are disabled.
 
 ### grpc-opts.max-connections
 
-The maximum number of connections. Default: `0`. At `0`, the connection count grows and shrinks dynamically with the peer's stream limit; above `0`, existing connections are reused once the pool reaches that count, and `max-streams` takes no part in the decision.
+Maximum number of connections allowed in the connection pool; default `0`, in which case the number of connections changes dynamically with the peer's stream limit; if set greater than `0`, once the pool reaches that number only existing connections are reused, and `max-streams` no longer participates in the decision.
 
 ### grpc-opts.min-streams
 
-The minimum number of multiplexed streams in a connection before a new connection is opened. Takes part only when `max-connections` is above `0`: the least-loaded connection is reused while its stream count is below this value.
+Minimum number of multiplexed streams a single connection must accommodate before a new connection is opened. It participates in the decision only when `max-connections` is greater than `0`: when the connection with the least traffic has not reached this value, new streams reuse it.
 
 ### grpc-opts.max-streams
 
-The maximum number of multiplexed streams in a connection before a new connection is opened. Takes part only when `max-connections` is `0`: a new connection is opened once the least-loaded connection's stream count reaches this value.
+Upper limit on multiplexed streams already carried by a single connection before a new connection is opened. It participates in the decision only when `max-connections` is `0`: when the connection with the least traffic reaches this value, a new connection is opened.
 
 ## ws-opts
 
-`ws`/`httpupgrade` transport layer settings; effective when `network` is `ws` or `httpupgrade`. `httpupgrade` is equivalent to `ws` plus `v2ray-http-upgrade: true`.
+Parameters used by `ws` and `httpupgrade`, effective when `network` is either of the two. `httpupgrade` is equivalent to `ws` with `v2ray-http-upgrade: true` enabled.
 
 ### ws-opts.path
 
-The request path.
+Path of the handshake request.
 
 ### ws-opts.headers
 
-Request headers; keys are header names and values are strings. The `Host` header determines the handshake host name.
+Request headers attached to the handshake, with header names as keys and strings as values; `Host` determines the host name used during the handshake.
 
 ### ws-opts.max-early-data
 
-The Early Data first-packet length threshold. Default: `0`. When greater than `0`, the first packet's data is carried as base64 (URL-safe, unpadded) in the header specified by `early-data-header-name`; when that header is empty, it is appended directly to the end of the request path.
+Send-length threshold for the first Early Data packet; default `0`. When set greater than `0`, the first packet is encoded with URL-safe, unpadded base64 and placed in the request header specified by `early-data-header-name`; if that header name is empty, it is appended directly to the end of the request path.
 
 ### ws-opts.early-data-header-name
 
-The name of the request header carrying Early Data; when empty, the Early Data base64 is appended to the end of the request path.
+Name of the request header carrying Early Data. When left empty, the base64 content of Early Data is appended to the request path.
 
 ### ws-opts.v2ray-http-upgrade
 
-Uses an HTTP Upgrade handshake instead of a WebSocket upgrade. Disabled by default.
+Uses HTTP Upgrade to complete the handshake instead of the WebSocket upgrade flow; disabled by default.
 
 ### ws-opts.v2ray-http-upgrade-fast-open
 
-Enables fast open for HTTP Upgrade, sending data before the handshake completes. Disabled by default.
+Enables fast open for HTTP Upgrade, sending data before the handshake finishes; disabled by default.

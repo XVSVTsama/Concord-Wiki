@@ -1,0 +1,46 @@
+<span id="script" class="anchor-alias"></span>
+<p class="lead"><code>[Script]</code> 用来逐行声明 JavaScript 脚本；触发来源可以是 HTTP 请求与响应、规则判断、DNS 查询、系统事件、定时任务或手动调用。</p>
+<p>每行语法为 <code>名称 = 逗号分隔的 key=value</code>，其中 <code>script-path</code> 不可省略：填 HTTP(S) URL 时脚本由宿主下载并缓存，其他写法必须是本模块 attachments 里的附件键；找不到对应附件时整行会被忽略。</p>
+<div class="codebox">
+<pre><code class="language-text">[Script]
+clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,script-path=clean.js
+daily = type=cron,cronexp="0 9 * * *",script-path=daily.js
+pick = type=rule,script-path=pick.js
+resolve = type=dns,script-path=resolve.js</code></pre>
+</div>
+<section aria-labelledby="_1"><span id="types" class="anchor-alias"></span><h2 id="_1">脚本类型</h2>
+<div class="table-wrap">
+  <table>
+    <caption>七类脚本的触发时机与必填参数</caption>
+    <thead><tr><th scope="col"><code>type</code></th><th scope="col">触发时机</th><th scope="col">必填参数</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><code>http-request</code></th><td>请求发出前运行，按 URL 正则与头部条件匹配</td><td><code>pattern</code></td></tr>
+      <tr><th scope="row"><code>http-response</code></th><td>响应回给客户端前运行，同样按 URL 与头部条件匹配</td><td><code>pattern</code></td></tr>
+      <tr><th scope="row"><code>rule</code></th><td>由 <code>SCRIPT</code> 规则按名称调用，并返回是否匹配</td><td>不需要</td></tr>
+      <tr><th scope="row"><code>dns</code></th><td>在 <code>[Host]</code> 中写作 <code>script:&lt;name&gt;</code> 时按名称调用，返回解析结果</td><td>不需要</td></tr>
+      <tr><th scope="row"><code>event</code></th><td>系统事件发生时运行</td><td><code>event-name</code></td></tr>
+      <tr><th scope="row"><code>cron</code></th><td>按本地时间计划定时执行</td><td><code>cronexp</code></td></tr>
+      <tr><th scope="row"><code>generic</code></th><td>由宿主按名称手动启动（如快捷指令、面板）</td><td>不需要</td></tr>
+    </tbody>
+  </table>
+</div>
+</section>
+<section aria-labelledby="_2"><span id="parameters" class="anchor-alias"></span><h2 id="_2">常用参数</h2>
+<div class="table-wrap">
+  <table>
+    <caption>八项常用脚本参数的说明</caption>
+    <thead><tr><th scope="col">参数名</th><th scope="col">作用与触发行为</th><th scope="col">写法与默认表现</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><code>pattern</code></th><td>HTTP 脚本用来匹配请求 URL 的正则；同一请求方向只执行最先同时匹配 URL 与头部条件的那个脚本。</td><td>一条正则表达式</td></tr>
+      <tr><th scope="row"><code>requires-body</code></th><td>设为 true 时等待完整请求或响应正文再运行，脚本可读取或替换正文；默认 false，头部到齐即运行。</td><td><code>requires-body=true</code></td></tr>
+      <tr><th scope="row"><code>max-size</code></th><td>给 <code>requires-body</code> 的正文缓冲设定上限；未填时沿用全局上限，-1 使用全部正文缓冲，正文超限时脚本不运行。</td><td><code>max-size=&lt;字节&gt;</code></td></tr>
+      <tr><th scope="row"><code>script-update-interval</code></th><td>Concord 不会读取此参数，写入没有效果；远程脚本由宿主下载并缓存。</td><td><code>script-update-interval=&lt;秒&gt;</code>；Concord 中不生效</td></tr>
+      <tr><th scope="row"><code>timeout</code></th><td>脚本单次执行的最长时限，超时即中止。</td><td><code>timeout=&lt;秒&gt;</code>；默认 5 秒（HTTP/rule/dns 最多 60 秒，任务类最多 3600 秒）</td></tr>
+      <tr><th scope="row"><code>argument</code></th><td>把文本作为 <code>$argument</code> 传入脚本（另有 argument-json 可传 JSON）</td><td><code>argument=&lt;文本&gt;</code></td></tr>
+      <tr><th scope="row"><code>engine</code></th><td>Concord 不会读取此参数，写入后不会切换 JavaScript 引擎。</td><td><code>engine=auto|jsc|webview</code>（不会被读取）</td></tr>
+      <tr><th scope="row"><code>debug</code></th><td>Concord 不会读取此参数；它不会触发本地脚本重载，也不会把 HTTP 脚本的 <code>console.log()</code> 写入请求备注。</td><td><code>debug=true</code>（不会被读取）</td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="field-note">只有脚本确实需要读写正文时才设置 <code>requires-body</code>，否则完整正文会被整体缓冲。<code>event</code> 的 <code>event-name</code> 仅支持 <code>network-changed</code>；若写成 <code>notification</code> 会被拒绝，另外还支持 <code>engine-started</code> 和 <code>profile-reloaded</code>。</p>
+</section>

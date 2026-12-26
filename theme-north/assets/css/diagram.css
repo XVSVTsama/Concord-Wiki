@@ -1,0 +1,86 @@
+/* NORTH diagrams — full inline Mermaid flowcharts. */
+.prose pre.mermaid {
+  margin: 24px 0 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--fg);
+  font: inherit;
+  line-height: normal;
+  white-space: normal;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+.prose pre.mermaid svg {
+  display: block;
+  width: 100%;
+  max-width: min(100%, calc(var(--reader-size) * 56)) !important;
+  height: auto;
+  margin: 0 auto;
+}
+.prose pre.mermaid[aria-busy="true"] {
+  min-height: 180px;
+}
+.prose pre.mermaid svg .edgeLabel rect {
+  stroke: none;
+}
+
+/* The atlas page shows the whole diagram inline, at full column width. */
+.prose .atlas {
+  margin: 24px 0 30px;
+  min-width: 0;
+}
+.prose .atlas pre.mermaid {
+  width: 100%;
+  margin: 0;
+  overflow: visible;
+}
+.prose .atlas pre.mermaid svg {
+  width: 100%;
+  max-width: none !important;
+  height: auto;
+  margin: 0;
+}
+.prose .atlas pre.mermaid[aria-busy="true"] {
+  min-height: 0;
+}
+
+/* Diagram pages use the full document column. */
+.document-layout:has(.atlas) {
+  grid-template-columns: 92px minmax(0, 1fr);
+}
+.document-layout:has(.atlas) .page-toc {
+  display: none;
+}
+@media (min-width: 1500px) {
+  .document-layout:has(.atlas) {
+    grid-template-columns: 110px minmax(0, 1fr);
+    gap: 60px;
+  }
+}
+@media (max-width: 1200px) and (min-width: 1051px) {
+  .document-layout:has(.atlas) {
+    grid-template-columns: 60px minmax(0, 1fr);
+    gap: 28px;
+  }
+}
+@media (max-width: 1050px) {
+  .document-layout:has(.atlas) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media print {
+  .prose .atlas {
+    break-inside: auto;
+  }
+  .prose pre.mermaid {
+    overflow: visible;
+  }
+  .prose pre.mermaid svg {
+    min-width: 0;
+  }
+}

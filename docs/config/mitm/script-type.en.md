@@ -2,106 +2,106 @@
 description: "Concord MITM scripts: type values http-request, http-response, rule, dns, cron, event, and generic."
 ---
 
-# <span class="concord-new-field">type</span> <span class="concord-new-badge">✦ New in Concord</span> {#type}
+# type {#type}
 
-`type` decides when the script runs, what it receives, and how it answers. Unwritten or empty means `generic`, and values are case-insensitive.
+`type` determines when the script is triggered, which objects it can read, and how it must answer. If omitted or left empty, it is treated as `generic`; type values are case-insensitive.
 
-### <span class="concord-new-field">http-request</span> {#type-http-request}
+### http-request {#type-http-request}
 
 ```text
 clean = type=http-request,pattern=^https://api\.example\.com/,requires-body=true,script-path=clean.js
 ```
 
-Runs before the request is sent. The first script whose `pattern` and header conditions both match runs; the rest do not. With `requires-body=true` it waits for the complete request body; with `false` it runs when the request headers arrive. The `$done` result can change the URL, request headers, and (when read) the request body, and can also answer with a response directly or abort the request. In the script, `$request` is that request.
+Runs before the request is sent to the upstream server. The first rule in the list whose `pattern` and header conditions both match is executed, and no others run. With `requires-body=true`, it first waits for the complete request body; otherwise it starts running when the request headers arrive. The script can use `$done` to modify the URL, request headers, and any request body that has been read, or to return a response directly or abort the request; the request is accessed through `$request`.
 
-### <span class="concord-new-field">http-response</span> {#type-http-response}
+### http-response {#type-http-response}
 
 ```text
 clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,script-path=clean.js
 ```
 
-Runs after the response returns, before it reaches the client. The first script whose `pattern` and header conditions both match runs. With `requires-body=true` it waits for the complete response body; with `false` it runs when the response headers arrive. The `$done` result can change the status code, response headers, and (when read) the response body, and can also abort the response. The script has both `$request` (the original request, without body) and `$response`.
+Runs after the upstream response is received and before the response is handed to the client; likewise, only the first rule whose URL and header conditions both match is executed. With `requires-body=true`, it waits for the complete response body; otherwise it can run as soon as the response headers arrive. Through `$done`, the script can modify the status code, response headers, and any body that has been read, or abort the response; at this point it can access both the original request `$request` (without body) and `$response`.
 
-### <span class="concord-new-field">rule</span> {#type-rule}
+### rule {#type-rule}
 
 ```text
 pick = type=rule,script-path=pick.js
 ```
 
-Runs when referenced by the rule `SCRIPT,pick,DIRECT`, answering whether that rule matches. `$request` is a connection information object; its fields are in the [runtime API](runtime-request-response.md#request-response). Answers with `$done({matched: true})` or `$done({matched: false})`.
+Runs when a `SCRIPT,pick,DIRECT` rule references the script, and the script decides whether the rule matches. The script reads the connection information object `$request` (see the [runtime API](runtime-request-response.md#request-response) for the fields) and gives a boolean result through `$done({matched: true})` or `$done({matched: false})`.
 
-### <span class="concord-new-field">dns</span> {#type-dns}
+### dns {#type-dns}
 
 ```text
 resolve = type=dns,script-path=resolve.js
 ```
 
-Runs when a `hosts` entry references the domain as `script:resolve`, answering that domain's resolution. `$domain` is the domain to resolve. Answers with an object such as `$done({address: "1.2.3.4"})`; see the forms in the [runtime API](runtime-done.md#done).
+Runs when a `hosts` entry designates the script for a domain as `script:resolve`, and the script supplies the resolution answer. The domain to resolve is in `$domain`; the script returns an object such as `$done({address: "1.2.3.4"})`, and the available result fields are described in the [runtime API](runtime-done.md#done).
 
-### <span class="concord-new-field">cron</span> {#type-cron}
+### cron {#type-cron}
 
 ```text
 daily = type=cron,cronexp="0 9 * * *",script-path=daily.js
 ```
 
-Runs on a schedule in local time according to `cronexp`.
+Runs on the schedule given by the `cronexp` expression in the device's local time.
 
-#### <span class="concord-new-field">Times missed while asleep</span> {#type-cron-sleep}
+#### Times missed while asleep {#type-cron-sleep}
 
-When the device sleeps through several times, only one catch-up run happens on waking.
+If multiple trigger times are missed while the device sleeps, only one catch-up run occurs after it wakes.
 
-#### <span class="concord-new-field">Previous run unfinished</span> {#type-cron-overlap}
+#### Previous run unfinished {#type-cron-overlap}
 
-When the previous run has not finished, this run is skipped.
+If the previous run has not finished, this trigger is skipped directly.
 
-#### <span class="concord-new-field">$cronexp</span> {#type-cron-cronexp}
+#### $cronexp {#type-cron-cronexp}
 
-`$cronexp` is the original cron expression text of the line.
+The script can read the raw cron expression written on the line through `$cronexp`.
 
-#### <span class="concord-new-field">$done</span> {#type-cron-done}
+#### $done {#type-cron-done}
 
-The `$done` value is shown on manual runs.
+When this kind of script is run manually, the value passed to `$done` is shown as the run result.
 
-### <span class="concord-new-field">event</span> {#type-event}
+### event {#type-event}
 
-Runs when the event named by `event-name` occurs. `$event.name` is the event name.
+Runs when the event specified by `event-name` is triggered; `$event.name` in the script holds the current event name.
 
-#### <span class="concord-new-field">network-changed</span> {#event-network-changed}
+#### network-changed {#event-network-changed}
 
 ```text
 net = type=event,event-name=network-changed,script-path=net.js
 ```
 
-the network changed.
+Triggered when the network state changes.
 
-#### <span class="concord-new-field">engine-started</span> {#event-engine-started}
+#### engine-started {#event-engine-started}
 
 ```text
 net = type=event,event-name=engine-started,script-path=net.js
 ```
 
-the engine started.
+Triggered when the core engine finishes starting.
 
-#### <span class="concord-new-field">profile-reloaded</span> {#event-profile-reloaded}
+#### profile-reloaded {#event-profile-reloaded}
 
 ```text
 net = type=event,event-name=profile-reloaded,script-path=net.js
 ```
 
-the profile was reloaded.
+Triggered after the configuration has been reloaded and applied.
 
-### <span class="concord-new-field">generic</span> {#type-generic}
+### generic {#type-generic}
 
 ```text
 clean = type=generic,script-path=clean.js
 ```
 
-Runs when run manually by name. `cron` and `event` scripts can also be run manually.
+Runs when executed manually by name; `cron` and `event` scripts also support manual runs.
 
-#### <span class="concord-new-field">$trigger</span> {#type-generic-trigger}
+#### $trigger {#type-generic-trigger}
 
-On manual runs, `$trigger` is `"button"`.
+On a manual run, `$trigger` is the string `"button"`.
 
-#### <span class="concord-new-field">$event.name</span> {#type-generic-event-name}
+#### $event.name {#type-generic-event-name}
 
-On manual runs of `event` scripts, `$event.name` is `"manually"`.
+When an `event` script is run manually, `$event.name` is `"manually"`.

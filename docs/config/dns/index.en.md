@@ -64,76 +64,80 @@ dns:
   fallback-lazy-query: false
 ```
 
-For each server list, see [DNS types](./type.md); for the resolution order, see [resolution flow](./diagram.md).
+See [DNS types](./type.md) for how server lists are written, and [resolution flow](./diagram.md) for the resolution process.
 
 ## enable
 
-Whether to enable. Disabled by default. If `false`, system DNS resolution is used. When enabled, `nameserver` must not be empty.
+Whether to enable the built-in DNS. Disabled by default, in which case system DNS resolution is used; once enabled, `nameserver` (including `system://` appended by `append-system`) must not be empty.
+
+When enabled, the `listen` address (when non-empty), TUN queries whose destination matches `tun.dns-hijack`, and queries sent by `dns`-type outbounds enter the same processing chain. When disabled, nothing is listened on; the latter two still answer, but only system DNS and `hosts` are used, without fake-ip, redir-host, `nameserver-policy`, or `fallback`.
 
 ## cache-algorithm
 
-Supported algorithms:
+The available cache eviction algorithms are:
 
-- `lru`: Least Recently Used, the default (also used when omitted or set to another value)
-- `arc`: Adaptive Replacement Cache
+- `lru`: Least Recently Used, the default; when omitted or set to another value, it is treated as `lru`.
+- `arc`: Adaptive Replacement Cache, selected only when written as lowercase `arc`.
 
 ## cache-max-size
 
-DNS cache capacity (number of entries). Default `0` (uses the default capacity of 4096); a positive number sets that capacity.
+DNS cache capacity, counted in entries. The default `0` uses the built-in capacity of 4096; a positive value sets that value.
 
 ## prefer-h3
 
-Prefer HTTP/3 for DoH. Disabled by default.
+Enables HTTP/3 preference for `https://` upstreams: the first query tries HTTP/3 and HTTP/2 at the same time and uses the protocol that answers first for subsequent queries, probing again after a failure or timeout. Disabled by default.
 
 ## listen
 
-DNS service listening, supporting UDP and TCP, in `address:port` form. Default empty; no listener is started.
+Listen address of the DNS service; both UDP and TCP are enabled, in `address:port` format. Default empty, no listener.
 
 ## listen-routing-mark
 
-Routing mark of the DNS listening socket. Default `0` (not set).
+Sets the routing mark of the DNS listening socket; default `0` means not set.
 
 ## ipv6
 
-Whether to resolve IPv6. Disabled by default. When `false`, AAAA queries return an empty resolution; it also requires the top-level `ipv6` to be `true` to take effect.
+Whether to query upstream for and return AAAA records; disabled by default. Taking effect also requires the top-level `ipv6` to be `true`, which defaults to `true`.
+
+In the DNS query chain, when either one is `false`, upstream AAAA queries return an empty answer; `hosts` answers configured directly are unaffected, and IPv6 hints are stripped from SVCB/HTTPS answers. Internal resolution is affected only by the top-level `ipv6`.
 
 ## ipv6-timeout
 
-In milliseconds. Default `100`. When A and AAAA are queried together, after the A result returns, wait at most this long to collect the AAAA result; `0` is treated as 100 milliseconds.
+When querying A and AAAA together, the upper limit for continuing to wait for the AAAA result after the A result returns, in milliseconds; default `100`; `0` is treated as 100 milliseconds.
 
 ## enhanced-mode
 
-Allowed values: `normal`/`fake-ip`/`redir-host`. Default `redir-host`.
+Enhanced mode can be `normal`, `fake-ip`, or `redir-host`; default `redir-host`; effective only when `dns.enable: true`.
 
-- `normal`: return the upstream resolution result directly, without recording the IP-to-domain mapping
-- `redir-host`: return real IPs and record the mapping, so later connections can recover the domain from the IP
-- `fake-ip`: allocate addresses within `fake-ip-range` (and `fake-ip-range6`) and record the mapping, so the domain is recovered from that address at connection time
+- `normal`: returns the upstream resolution result directly and does not save the IP-to-domain correspondence.
+- `redir-host`: returns real IPs and records the correspondence, so later connections can recover the domain from the IP. The mapping records only global unicast IPs; IPs answered directly by `hosts` are not subject to this restriction.
+- `fake-ip`: allocates addresses from `fake-ip-range` (and `fake-ip-range6`) and records the mapping, recovering the domain from that address at connection time. A/AAAA queries allocate a fake-ip from the corresponding address pool and return an empty answer when there is no such pool or allocation fails; SVCB/HTTPS queries return an empty answer directly without forwarding upstream, and other record types continue with real upstream queries. For domains filtered by `fake-ip-filter` that undergo real queries, all IP hints are stripped from their SVCB/HTTPS answers.
 
 ## fake-ip-range
 
-The IPv4 range for fake-ip; must be an IPv4 CIDR. Default `198.18.0.1/16`.
+The IPv4 address range used by fake-ip mode; must be an IPv4 CIDR; default `198.18.0.1/16`.
 
 ## fake-ip-range6
 
-The IPv6 range for fake-ip; must be an IPv6 CIDR. Default empty. With top-level `ipv6: false` this field is not read; allocating IPv6 fake-ips also requires `dns.ipv6: true`.
+The IPv6 address range used by fake-ip mode; must be an IPv6 CIDR; default empty. This field is not read when the top-level `ipv6` is `false`; allocating IPv6 fake-ips also requires `dns.ipv6: true`.
 
-In fake-ip mode, the two ranges cannot both be empty; this field counts as empty when the top-level `ipv6` switch turns it off.
+In fake-ip mode the two address ranges cannot both be empty; when `fake-ip-range6` is disabled by the top-level `ipv6`, it counts as empty.
 
 ## fake-ip-filter
 
-fake-ip filtering; by default includes `dns.msftncsi.com`, `www.msftncsi.com`, and `www.msftconnecttest.com`.
+fake-ip filter list; by default includes `dns.msftncsi.com`, `www.msftncsi.com`, and `www.msftconnecttest.com`.
 
-In `blacklist`/`whitelist` mode, values support domain wildcards: `*.example.com` matches one level of subdomain, `+.example.com` matches the domain itself and all subdomains, `.example.com` matches all subdomains, and `*` can also appear in a middle level, as in `test.*.example.com`.
+In `blacklist` and `whitelist` modes, domain wildcards are supported: `*.example.com` matches one level of subdomain, `+.example.com` matches the domain itself and all subdomains, `.example.com` matches all subdomains, and `*` can also be placed in a middle level, for example `test.*.example.com`.
 
-Domain sets can also be included as `geosite:<set-name>` and `rule-set:<rule-provider-name>`; multiple set names can be separated by commas.
+Domain sets can also be referenced as `geosite:<set-name>` and `rule-set:<rule-set-name>`, and multiple names can be separated by commas.
 
 ## fake-ip-filter-mode
 
-Allowed values: `blacklist`/`whitelist`/`rule`. Default `blacklist`.
+Filter mode can be `blacklist`, `whitelist`, or `rule`; default `blacklist`.
 
-- `blacklist`: domains matching `fake-ip-filter` return real IPs; the rest return fake-ips
-- `whitelist`: only matching domains return fake-ips; the rest return real IPs
-- `rule`: `fake-ip-filter` is written as rules, one per line; the first match from the top decides the result, and with no match a fake-ip is returned. Rule types are limited to the domain types `DOMAIN`, `DOMAIN-SUFFIX`, `DOMAIN-KEYWORD`, `DOMAIN-REGEX`, `DOMAIN-WILDCARD`, `GEOSITE`, `RULE-SET`, and `MATCH`, and the target can only be `fake-ip` or `real-ip`
+- `blacklist`: domains matching `fake-ip-filter` return real IPs, and the rest return fake-ip.
+- `whitelist`: only domains matching `fake-ip-filter` return fake-ip, and the rest return real IPs.
+- `rule`: `fake-ip-filter` is written as rules, one per line, matched from top to bottom; the first matching rule decides the result, and if none matches, fake-ip is returned. Only rule types `DOMAIN`, `DOMAIN-SUFFIX`, `DOMAIN-KEYWORD`, `DOMAIN-REGEX`, `DOMAIN-WILDCARD`, `GEOSITE`, `RULE-SET`, and `MATCH` are allowed, and the target can only be `fake-ip` or `real-ip`.
 
 ```{.yaml linenums="1"}
 dns:
@@ -150,61 +154,65 @@ dns:
 
 ## fake-ip-ttl
 
-Sets the TTL (in seconds) returned for fake-ip queries. Default `1`; values below 1 are treated as 1.
+Configures the TTL (in seconds) returned for fake-ip queries; default `1`; values less than 1 are treated as 1.
 
 ## use-hosts
 
-Whether to answer from the configured [hosts](./hosts.md). Enabled by default.
+Whether to use the configured [hosts](./hosts.md) in DNS answers; enabled by default.
+
+This option controls only the `hosts` stage in the DNS query chain; internal domain resolution queries `hosts` first but does not allocate fake-ip or record the IP-to-domain mapping, and is not controlled by this option.
 
 ## use-system-hosts
 
-Whether to query the system hosts. Enabled by default. Takes effect only when `dns` is enabled.
+Whether to query the system hosts file; enabled by default; takes effect only when `dns` is enabled.
 
 ## append-system
 
-Append `system://` at the end of `nameserver`. Disabled by default; if the list already contains `system` or `system://`, it is not appended again.
+Appends `system://` at the end of `nameserver`; disabled by default; if the list already contains `system` or `system://`, it is not added again.
 
 ## respect-rules
 
-DNS connections for `nameserver`, `nameserver-policy`, and `fallback` follow the [routing rules](../rules/index.md). Disabled by default. When enabled, `proxy-server-nameserver` must be configured.
+Whether connections to the DNS servers used by `nameserver`, `nameserver-policy`, and `fallback` follow the [routing rules](../rules/index.md); disabled by default. When enabled, `proxy-server-nameserver` must be configured.
 
 ## default-nameserver
 
-Default DNS, used to resolve the DNS servers' domains. At least one entry is required.
+Bootstrap servers used to resolve the domain names of other DNS servers; at least one entry is required.
 
-Each entry must be a plain IP or `system`, may carry a port, and may use the encrypted DNS forms, but the host part must still be an IP, as in `tls://223.5.5.5:853`.
+Each entry can be a pure IP or `system`, may carry a port, and may use an encrypted DNS form, but the host part must still be an IP, for example `tls://223.5.5.5:853`.
 
-The defaults are `114.114.114.114`, `223.5.5.5`, `8.8.8.8`, and `1.0.0.1`.
+If omitted, these four addresses are used: `114.114.114.114`, `223.5.5.5`, `8.8.8.8`, and `1.0.0.1`.
+
+On Linux, if systemd-resolved's stub forwards queries to this core's TUN, `system://` instead uses its listed non-TUN upstreams; only when the system DNS consists entirely of this core TUN's own addresses does it fall back to resolving with this key. For details, see the [system type](./type.md#system).
 
 ## nameserver-policy
 
-Specifies the resolution servers for particular domain queries, taking priority over `nameserver`/`fallback` queries; on a match, only that entry's servers are used.
+Specifies resolution servers individually for particular domains. On a match, only that entry's servers are used, taking priority over `nameserver` and `fallback`.
 
-Keys support domain wildcards, `geosite:<set-name>`, and `rule-set:<rule-provider-name>`, all of which can list several entries separated by commas, such as `geosite:cn,private` and `a.com,b.com`.
+Keys can be domain wildcards, `geosite:<set-name>`, or `rule-set:<rule-set-name>`, all of which can list several entries separated by commas, for example `geosite:cn,private` and `a.com,b.com`.
 
-Among domain wildcards, a full domain takes priority over `*` wildcards, and `*` wildcards take priority over `+` wildcards; `*` can also appear in a middle level. Keys of different kinds are matched in written order, and the first match takes effect.
+Among domain wildcards, a full domain takes priority over `*` wildcards, and `*` wildcards take priority over `+` wildcards; `*` can also be in a middle level. Keys of different types are matched in written order, and the first matching entry takes effect.
 
-Values may be a string or an array.
+Values can be a single string or an array.
 
 ## proxy-server-nameserver
 
-Resolution servers for proxy node domains, used only to resolve proxy nodes' domains. If omitted, the `nameserver-policy`, `nameserver`, and `fallback` configuration is followed.
+Servers dedicated to resolving proxy node domain names; when not configured, `nameserver-policy`, `nameserver`, and `fallback` are followed. When configured, this group does not use `fallback` and can be combined with `proxy-server-nameserver-policy`.
 
 ## proxy-server-nameserver-policy
 
-Same format as `nameserver-policy`, used only for node domain resolution, and effective if and only if `proxy-server-nameserver` is non-empty.
+Same format as `nameserver-policy`, used only for proxy node domain resolution; it takes effect only when `proxy-server-nameserver` is non-empty, and configuring this item alone while that list is empty causes loading to fail.
 
 ## direct-nameserver
 
-DNS servers for resolving domains on direct exits. If omitted, the `nameserver-policy`, `nameserver`, and `fallback` configuration is followed.
+DNS servers used to resolve target domain names for direct outbounds; when not configured, `nameserver-policy`, `nameserver`, and `fallback` are followed. When configured, this group does not use `fallback`.
 
 ## direct-nameserver-follow-policy
 
-Whether to follow `nameserver-policy`. Not followed by default; effective only when `direct-nameserver` is non-empty.
+Whether direct resolution follows `nameserver-policy`; disabled by default; takes effect only when `direct-nameserver` is configured.
 
 ## nameserver
 
-Default domain resolution servers. The defaults are:
+Default domain resolution servers; when omitted, the following built-in values are used:
 
 ```{.yaml linenums="1"}
 dns:
@@ -213,37 +221,39 @@ dns:
     - tls://223.5.5.5:853
 ```
 
-Servers within the same list are queried concurrently, and the first usable result is taken.
+Servers in the same list are queried concurrently, and the first usable result obtained is used; errors, SERVFAIL, and REFUSED do not count as usable results, while NXDOMAIN and empty answers do.
+
+Results of all types are cached according to TTL, except TXT queries for `_acme-challenge`; the cache TTL is the minimum across the answer sections, and a TTL of 0 is not cached. Each resolution group has its own cache; expired entries are answered with TTL 1 while a refresh is started in the background.
 
 ## fallback
 
-Fallback domain resolution servers; generally overseas DNS, to keep results trustworthy. Effective only for A/AAAA/CNAME queries; see `fallback-filter` for how the decision is made.
+Fallback domain resolution servers; effective only for IN-class A/AAAA/CNAME queries, with the specific decision determined by `fallback-filter`.
 
 ## fallback-filter
 
-Fallback resolution server filtering; read only when `fallback` is configured. Queries meeting the conditions use the `fallback` result, or are resolved with `fallback` only.
+Controls under what conditions `fallback` is used; actually takes effect only when `fallback` is configured. Matching queries use the `fallback` result, or query only `fallback`.
 
-Queries matching the domain conditions (`geosite`, `domain`) use `fallback` only. For other queries, if the result IP matches an IP condition (`geoip`, `ipcidr`), or the `nameserver` query fails or returns empty, the `fallback` result is used.
+Queries matching domain conditions (`geosite`, `domain`) are sent only to `fallback`. For other queries, if the addresses returned by `nameserver` match IP conditions (`geoip`, `ipcidr`), or the `nameserver` query fails or returns no address, the `fallback` result is used instead.
 
-By default `geoip: false`, `geoip-code` is empty, and `geosite`/`ipcidr`/`domain` are all empty, meaning no filtering.
+By default `geoip: false`, `geoip-code` is empty, and `geosite`/`ipcidr`/`domain` are all empty, so no filtering is done by default.
 
 ### geoip
 
-Whether to enable the geoip check. Disabled by default. When enabled with an empty `geoip-code`, it only warns and skips the geoip check; the other `fallback-filter` conditions still apply.
+Whether to enable the geoip check; disabled by default. When enabled but `geoip-code` is empty, it only issues a warning and skips the geoip check; other conditions still take effect as usual.
 
 ### geoip-code
 
-Allowed values are country codes, such as `CN`.
+Fill in a country or region code, for example `CN`.
 
-When a public IP outside that country appears in the `nameserver` result, the `fallback` result is adopted. With `lan`, any non-LAN IP triggers `fallback`.
+As long as a public address returned by `nameserver` does not belong to the country/region specified by `geoip-code` (including cases where the database has no record), the `fallback` result is used; LAN addresses do not trigger it. When `lan` is specified, all non-LAN addresses trigger it.
 
 ### geosite
 
-Allowed values are sets contained in the corresponding geosite data. Queries matching domains in the set are resolved with `fallback` only, without using `nameserver`.
+Fill in a GeoSite set name; when the queried domain belongs to the set, resolution is sent only to `fallback`, without asking `nameserver`.
 
 ### ipcidr
 
-Written as an IP or `IP/prefix`. When `nameserver` resolves to a result in these ranges, the `fallback` resolution result is adopted.
+Written as an IP or `IP/mask`; when an address returned by `nameserver` matches these ranges, the `fallback` resolution result is used.
 
 ### domain
 
@@ -251,13 +261,13 @@ Domain wildcard list. Queries matching these domains are resolved directly with 
 
 ## fallback-lazy-query
 
-Default `false`: `nameserver` and `fallback` are queried concurrently, then chosen between according to `fallback-filter`. When `true`, the `nameserver` result is first checked against `fallback-filter`, and the `fallback` query is issued only when needed.
+Default `false`: `nameserver` and `fallback` are queried concurrently and then chosen between according to `fallback-filter`. When set to `true`, the `nameserver` result is first checked against `fallback-filter`, and the `fallback` query is issued only when needed.
 
 ## Additional parameters {#additional-params}
 
-This applies to DNS servers reached at public addresses. Parameters are appended with `#` and joined with `&`.
+The following parameters can be appended after `#` of any DNS server address; multiple parameters are joined with `&`, and parameter values are percent-decoded first.
 
-Apart from specifying a proxy/interface, `ecs`, and `name-cert-verify`, all other values are bool (`true`/`false`), and only `true` takes effect.
+Except for specifying an outbound, `ecs`, and `name-cert-verify`, the values of all other parameters are boolean (`true`/`false`), and only `true` takes effect.
 
 ### Example
 
@@ -267,17 +277,17 @@ dns:
     - 'https://8.8.8.8/dns-query#proxy&ecs=1.1.1.1/24&ecs-override=true'
 ```
 
-Here `proxy` is an outbound name; this DNS server is connected to through that outbound.
+In the example, `proxy` is an outbound name, meaning this DNS server is connected to through that outbound.
 
 ### Connecting DNS through a specified proxy/interface
 
-An existing outbound (proxy or proxy group) is used first; if no outbound has that name, the connection is made through the named interface.
+A standalone name after `#` is first resolved as an existing outbound (proxy or proxy group); if no outbound with that name exists, it is used as a network interface name to bind the socket.
 
-`#RULES` connects following the routing rules, equivalent to enabling [respect-rules](#respect-rules) for that server.
+`#RULES` makes connections to this server follow routing rules, equivalent to enabling [respect-rules](#respect-rules) individually for it.
 
 ### h3
 
-Forces HTTP/3; applies only to `https://` servers. When given, the DoH connection is forced to HTTP/3.
+Forces HTTP/3; valid only for `https://` servers, and establishes the DoH connection directly with HTTP/3.
 
 ### skip-cert-verify
 
@@ -285,28 +295,28 @@ Skips TLS certificate verification; applies to `tls://`, `https://`, and `quic:/
 
 ### name-cert-verify
 
-Changes only the certificate DNSName verification target, not the SNI; applies to `tls://`, `https://`, and `quic://` servers.
+Only changes the name used for certificate DNSName verification, without changing SNI; applies to `tls://`, `https://`, and `quic://` servers.
 
 ### ecs
 
-Specifies the subnet address for DNS queries (an IP or `IP/prefix`).
+Specifies the subnet address carried by DNS queries; can be written as an IP or `IP/mask`.
 
 ### ecs-override
 
-Forcibly overrides the subnet address of DNS queries; if omitted, it is added only when the query does not already carry one.
+When `true`, forcibly overrides any subnet address already present in the query; when omitted, it is added only if the original query carries no subnet.
 
 ### disable-ipv4
 
-Discards A answers: A queries return an empty resolution directly, and A records in answers are also removed.
+Discards A records: A queries directly get an empty answer, and A records in other answers are also removed.
 
 ### disable-ipv6
 
-Discards AAAA answers: AAAA queries return an empty resolution directly, and AAAA records in answers are also removed.
+Discards AAAA records: AAAA queries directly get an empty answer, and AAAA records in other answers are also removed.
 
 ### disable-qtype-\<int\>
 
-Discards answers of a specific type; for example, `disable-qtype-65=true` blocks DNS resolution of the HTTPS (TYPE65) type. Queries of that type return an empty resolution directly, and records of that type in answers are also removed. Unknown type numbers are ignored.
+Blocks answers of the specified DNS type; for example, `disable-qtype-65=true` blocks HTTPS (TYPE65) resolution: queries of that type directly return an empty answer, and records of that type in other answers are also removed. Unknown type numbers are ignored.
 
 ### disable-reuse
 
-For `tls://` servers, open a new connection for each query instead of reusing an existing one.
+Applies to `tls://` servers: opens a new connection for every query instead of reusing an existing one.

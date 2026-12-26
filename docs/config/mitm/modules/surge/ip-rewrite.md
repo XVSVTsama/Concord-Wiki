@@ -1,6 +1,6 @@
-# <span class="concord-new-title">IP 重写</span> {#ip-rewrite}
+# IP 重写 {#ip-rewrite}
 
-`[IP Rewrite]` 在 IP 层处理进入 Surge VIF 的数据包，根据目标地址拒绝或丢弃数据包。它发生在 TCP/UDP 栈、规则和策略之前，因此不会生成请求记录。
+`[IP Rewrite]` 的每一行最终都会变成一条普通模块规则：依据地址族选用 `IP-CIDR` 或 `IP-CIDR6`，动作 `reject` 对应 `REJECT`，`drop` 对应 `REJECT-DROP`，并自动附上 `no-resolve`。转换后的规则与其他模块规则一起排在配置规则之前，依书写先后匹配；它只是普通规则集合的一部分，既不是独立的 IP 层前置钩子，也不区分 VIF 流量与代理服务器流量。
 
 ```text
 [IP Rewrite]
@@ -8,16 +8,12 @@
 2001:db8::/32 = drop
 ```
 
-条目从上到下匹配，第一条命中生效；支持 IPv4 和 IPv6。此段只对 Surge VIF（增强模式或网关模式）有效，发送到 Surge 代理服务器的请求不受影响。
+地址如果没有写前缀长度，会按单个主机地址补齐完整位长；`reflect` 动作不被支持，所在行会被忽略。
 
-## `reject`
-#reject
+## `reject` {#reject}
 
-TCP 连接返回 RST，其他数据包返回 ICMP administratively prohibited，使连接立即失败。
+该动作生成策略为 `REJECT` 的规则。
 
-## `drop`
-#drop
+## `drop` {#drop}
 
-静默丢弃数据包。
-
-确保目标地址实际经过 Surge VIF；如果被 `tun-excluded-routes` 或本地路由排除，需要在 `[General]` 中加入合适的 `tun-included-routes`。
+该动作生成策略为 `REJECT-DROP` 的规则。

@@ -1,0 +1,138 @@
+<span id="_1" class="anchor-alias"></span>
+<span id="общие-настройки" class="anchor-alias"></span>
+<section class="field-block">
+  <h2 id="_2">Входящие порты</h2>
+  <p class="lead">Эти поля открывают порты прослушивания для входящих прокси; без настройки каждое равно <code>0</code> — соответствующий слушатель не запускается. Подробнее о портах читайте в разделе <a href="inbound/port.md" data-doc="config/inbound/port.md">прокси-порты</a>.</p>
+  <div class="codebox">
+<pre><code class="language-yaml"><span id="__codelineno-0-1"></span>mixed-port: 7890   # смешанный порт HTTP и SOCKS
+<span id="__codelineno-0-2"></span>port: 7891         # порт HTTP-прокси
+<span id="__codelineno-0-3"></span>socks-port: 7892   # порт SOCKS-прокси
+<span id="__codelineno-0-4"></span>redir-port: 7893   # входящий порт redirect
+<span id="__codelineno-0-5"></span>tproxy-port: 7894  # входящий порт TProxy</code></pre>
+  </div>
+</section>
+<section class="field-block">
+  <h2 id="allow-lan">allow-lan</h2>
+  <p>При включении другие устройства получают доступ в интернет через <a href="inbound/port.md" data-doc="config/inbound/port.md">прокси-порты</a> Concord; по умолчанию значение — <code>false</code>.</p>
+  <p class="field-note">Принимает <code>true/false</code></p>
+  <div class="codebox">
+<pre><code class="language-yaml"><span id="__codelineno-1-1"></span>allow-lan: true</code></pre>
+  </div>
+</section>
+<section class="field-block">
+  <h3 id="bind-address">bind-address</h3>
+  <p>Адрес прослушивания для подключений из локальной сети; при выключенном allow-lan не учитывается. По умолчанию <code>"*"</code>.</p>
+  <ul><li><strong><code>"*"</code></strong> слушать все IP-адреса</li><li><strong><code>192.168.31.31</code></strong> слушать один указанный IPv4-адрес</li><li><strong><code>[aaaa::a8aa:ff:fe09:57d8]</code></strong> слушать один указанный IPv6-адрес (в квадратных скобках)</li></ul>
+  <div class="codebox">
+<pre><code class="language-yaml"><span id="__codelineno-2-1"></span>bind-address: "*"</code></pre>
+  </div>
+</section>
+<section class="field-block">
+  <h3 id="lan-allowed-ips">lan-allowed-ips</h3>
+  <p>Белый список исходных IP-диапазонов. Он проверяется при каждом подключении к прокси-порту; при <code>allow-lan: false</code> подключения через loopback ограничены так же.</p>
+  <p>Если параметр не указан, разрешены <code>0.0.0.0/0</code> и <code>::/0</code>. Явно пустой список запрещает любые подключения, в том числе с loopback.</p>
+  <div class="codebox">
+<pre><code class="language-yaml"><span id="__codelineno-3-1"></span>lan-allowed-ips:
+<span id="__codelineno-3-2"></span>- 0.0.0.0/0
+<span id="__codelineno-3-3"></span>- ::/0</code></pre>
+  </div>
+</section>
+<section class="field-block">
+  <h3 id="lan-disallowed-ips">lan-disallowed-ips</h3>
+  <p>Чёрный список исходных IP-диапазонов; по умолчанию пуст и имеет приоритет над белым списком.</p>
+  <div class="codebox">
+<pre><code class="language-yaml"><span id="__codelineno-4-1"></span>lan-disallowed-ips:
+<span id="__codelineno-4-2"></span>- 192.168.0.3/32</code></pre>
+  </div>
+</section>
+<section class="field-block">
+  <h3 id="authentication">authentication</h3>
+  <p>Учётные данные для прокси <code>http(s)</code>/<code>socks</code>/<code>mixed</code>. По умолчанию список пуст.</p>
+  <p>Каждая запись имеет вид <code>имя_пользователя:пароль</code>; двоеточия внутри пароля допустимы, а записи без двоеточия отбрасываются.</p>
+  <div class="codebox">
+<pre><code class="language-yaml"><span id="__codelineno-5-1"></span>authentication:
+<span id="__codelineno-5-2"></span>- "user1:pass1"
+<span id="__codelineno-5-3"></span>- "user2:pass2"</code></pre>
+  </div>
+</section>
+<section class="field-block">
+  <h3 id="skip-auth-prefixes">skip-auth-prefixes</h3>
+  <p>Сети, чьи клиенты могут не проходить аутентификацию. По умолчанию пусто.</p>
+  <p>Для каждой записи обязательно указывается длина префикса.</p>
+  <div class="codebox">
+<pre><code class="language-yaml"><span id="__codelineno-6-1"></span>skip-auth-prefixes:
+<span id="__codelineno-6-2"></span>- 127.0.0.1/8
+<span id="__codelineno-6-3"></span>- ::1/128</code></pre>
+  </div>
+</section>
+<section class="field-block">
+  <h2 id="mode">mode</h2>
+  <ul><li><strong><code>rule</code></strong> разбирать трафик по списку правил</li><li><strong><code>global</code></strong> направлять всё через выбранный сейчас элемент группы GLOBAL</li><li><strong><code>direct</code></strong> соединять весь трафик напрямую</li></ul>
+  <p>Поле можно опустить; тогда действует режим правил.</p>
+  <div class="codebox">
+<pre data-code-label="rule"><code class="language-yaml"><span id="__codelineno-7-1"></span>mode: rule</code></pre>
+  <pre data-code-label="global"><code class="language-yaml">mode: global</code></pre>
+<pre data-code-label="direct"><code class="language-yaml">mode: direct</code></pre>
+</div>
+</section>
+<section class="field-block">
+  <h2 id="log-level">log-level</h2>
+  <p>Степень подробности журнала Concord; сообщения видны в консоли и на странице управления. Уровень по умолчанию — <code>info</code>.</p>
+  <ul><li><strong><code>silent</code></strong> полностью отключить вывод</li><li><strong><code>error</code></strong> писать только о сбоях, мешающих работе</li><li><strong><code>warning</code></strong> сообщать о некритичных ошибках и обо всех записях уровня error</li><li><strong><code>info</code></strong> показывать обычную работу, а также предупреждения и ошибки</li><li><strong><code>debug</code></strong> выводить максимум сведений о выполнении</li></ul>
+  <div class="codebox">
+<pre><code class="language-yaml"><span id="__codelineno-8-1"></span>log-level: info</code></pre>
+  </div>
+</section>
+<section class="field-block">
+  <h2 id="ipv6">ipv6</h2>
+  <p>Разрешает ли ядро принимать IPv6-трафик.</p>
+  <p class="field-note">Допустимы <code>true/false</code>; по умолчанию <code>true</code>.</p>
+  <div class="codebox">
+<pre><code class="language-yaml"><span id="__codelineno-9-1"></span>ipv6: true</code></pre>
+  </div>
+</section>
+<section class="field-block">
+  <h2 id="tcp-keep-alive">Настройки TCP Keep Alive</h2>
+  <p>Действует для исходящих соединений и для принимаемых TCP-соединений.</p>
+  <p><code>keep-alive-idle</code> и <code>keep-alive-interval</code> имеют значение по умолчанию <code>0</code>; если они не заданы или равны <code>0</code>, время простоя составляет 5 минут (300 секунд), а интервал проверок — 75 секунд. Положительные значения используются как есть; <code>disable-keep-alive</code> по умолчанию равно <code>false</code>. На Android keep-alive принудительно выключен.</p>
+</section>
+<section class="field-block">
+  <h3 id="keep-alive-idle">keep-alive-idle</h3>
+  <p>Сколько секунд соединение может простаивать до начала проверок, в секундах:</p>
+  <div class="codebox">
+<pre><code class="language-yaml"><span id="__codelineno-10-1"></span>keep-alive-idle: 300</code></pre>
+  </div>
+</section>
+<section class="field-block">
+  <h3 id="keep-alive-interval">keep-alive-interval</h3>
+  <p>Промежуток между пакетами TCP Keep Alive, в секундах:</p>
+  <div class="codebox">
+<pre><code class="language-yaml"><span id="__codelineno-11-1"></span>keep-alive-interval: 75</code></pre>
+  </div>
+</section>
+<section class="field-block">
+  <h3 id="disable-keep-alive">disable-keep-alive</h3>
+  <p>Отключает TCP Keep Alive:</p>
+  <div class="codebox">
+<pre><code class="language-yaml"><span id="__codelineno-12-1"></span>disable-keep-alive: false</code></pre>
+  </div>
+</section>
+<section class="field-block">
+  <h2 id="find-process-mode">find-process-mode</h2>
+  <p>Решает, будет ли Concord определять процесс для соединения.</p>
+  <ul><li><strong><code>always</code></strong> запрашивать процесс для каждого соединения</li><li><strong><code>strict</code></strong> значение по умолчанию; запрашивать процесс только если это нужно правилу</li><li><strong><code>off</code></strong> вообще не запрашивать процессы</li></ul>
+  <div class="codebox">
+<pre><code class="language-yaml"><span id="__codelineno-13-1"></span>find-process-mode: strict</code></pre>
+  </div>
+</section>
+<section class="field-block">
+  <h2 id="etag-support">etag-support</h2>
+  <p>Использовать ли ETag-условные запросы при обновлении HTTP-провайдеров прокси и правил; по умолчанию <code>true</code>.</p>
+  <p>Если параметр включён, запрос обновления содержит <code>If-None-Match</code> только пока файл кэша по-прежнему хранит тело, для которого был записан этот ETag; ответ <code>304 Not Modified</code> сохраняет содержимое и обновляет только время, если повторно прочитанный после ответа файл кэша всё ещё содержит загруженное тело, иначе ядро загружает тело целиком заново. ETag и дайджесты их тел хранятся в каталоге <code>etag-cache/</code> в домашнем каталоге, поэтому <code>path</code> провайдера не может находиться внутри этого каталога. Обновления баз Geo не отправляют <code>If-None-Match</code>.</p>
+  <p>При <code>false</code> условный запрос не отправляется и ETag не сохраняется.</p>
+  <div class="codebox">
+<pre><code class="language-yaml"><span id="__codelineno-14-1"></span>etag-support: true</code></pre>
+  </div>
+</section>
+
+<nav class="related-links" aria-label="Связанные страницы"><ul><li><a href="./general/external-controller.md" data-doc="config/general/external-controller.md">Внешнее управление</a></li><li><a href="./general/profile.md" data-doc="config/general/profile.md">Профиль</a></li><li><a href="./general/outbound.md" data-doc="config/general/outbound.md">Исходящие</a></li><li><a href="./general/tls.md" data-doc="config/general/tls.md">TLS</a></li><li><a href="./general/geo.md" data-doc="config/general/geo.md">Данные Geo</a></li><li><a href="./general/memory-watchdog.md" data-doc="config/general/memory-watchdog.md">Сторожевой таймер памяти</a></li></ul></nav>

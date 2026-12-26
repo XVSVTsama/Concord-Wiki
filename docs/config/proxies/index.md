@@ -4,7 +4,7 @@ description: "Concord 出站代理通用字段：节点通用选项与各协议�
 
 # 通用字段
 
-代理节点，内容为数组。本页为通用字段，各协议字段见对应协议页，个别协议另有说明时以协议页为准。
+`proxies` 是节点数组。本节列出所有节点共用的选项；各协议自有字段见对应页面，协议页对某项另有解释时以协议页为准。
 
 ```{.yaml linenums="1"}
 proxies:
@@ -44,7 +44,7 @@ proxies:
 
 ### `reject`
 
-拒绝连接，见[预置出站](./built-in.md)
+拒绝连接；相关说明见[预置出站](./built-in.md)。
 
 ### `dns`
 
@@ -136,115 +136,119 @@ proxies:
 
 ### `easytier`
 
-EasyTier 网络代理。使用 `network-name`、`peers`、`listeners` 等字段配置网络，不使用通用的 `server` 和 `port` 字段。
+EasyTier 以覆盖网络的方式提供代理，通过 `network-name`、`peers`、`listeners` 等选项描述网络拓扑，不采用通用的 `server`、`port` 写法。
 
-TLS 相关字段见 [TLS 配置](./tls.md)，`network` 传输层字段见[传输层配置](./transport.md)。
+与本页节点相关的 TLS 设置见 [TLS 配置](./tls.md)，传输层的 `network` 等选项见[传输层配置](./transport.md)。
 
 ## name
 
-必须，代理名称，不可重复。
+必填项，节点名称；同一 profile 中不得出现重名节点。
 
 ## type
 
-必须，代理节点类型，取值见上。
+必填项，指定节点协议类型，可选取值如上所列。
 
 ## server
 
-代理节点服务器（域名或 IP）。除 `direct`、`reject`、`dns`、`rematch`、`easytier` 外，各协议均须填写。
+节点服务器地址，可以是域名或 IP。除 `direct`、`reject`、`dns`、`rematch` 以及 `easytier` 之外，各类节点都要给出 `server`。
 
-`wireguard` 使用 `peers` 写法时，改在每个 peer 中填写。
+当 `wireguard` 使用 `peers` 写法时，服务器地址改由各个 peer 自己填写。
 
 ## port
 
-代理节点端口。除 `direct`、`reject`、`dns`、`rematch`、`easytier` 外，各协议均须填写。
+节点服务器端口。除 `direct`、`reject`、`dns`、`rematch` 以及 `easytier` 外，各协议都需要端口。
 
-`hysteria`、`hysteria2` 可改用 `ports` 端口跳跃范围，`mieru` 可改用 `port-range`。`wireguard` 使用 `peers` 写法时，改在每个 peer 中填写。
+`hysteria` 和 `hysteria2` 允许改用 `ports` 指定端口跳跃范围，`mieru` 则可用 `port-range` 代替；若 `wireguard` 采用 `peers` 写法，端口在对应 peer 中给出。
 
-`easytier` 使用网络名称、节点列表和监听器等字段配置，不读取通用的 `server` 与 `port`。
+`easytier` 通过网络名称、节点列表和监听器等信息完成配置，不读取此处通用的 `server` 与 `port`。
 
 ## ip-version
 
-出站使用的 IP 版本。节点服务器为域名时，影响解析其地址所用的 IP 版本。
+决定出站使用哪一类 IP 地址；当节点服务器写的是域名时，它同时约束解析该域名时采用的地址族。
 
-可选值 `dual`/`ipv4`/`ipv6`/`ipv4-prefer`/`ipv6-prefer`，默认 `dual`。
+可选项为 `dual`、`ipv4`、`ipv6`、`ipv4-prefer`、`ipv6-prefer`，默认 `dual`。
 
-* `ipv4`：仅使用 IPv4
-* `ipv6`：仅使用 IPv6
-* `ipv4-prefer`：优先使用 IPv4。TCP 双栈解析、并发连接，优先 IPv4；UDP 双栈解析，取第一个 IPv4
-* `ipv6-prefer`：优先使用 IPv6。TCP 双栈解析、并发连接，优先 IPv6；UDP 双栈解析，取第一个 IPv6
+* `ipv4`：只允许 IPv4 地址。
+* `ipv6`：只允许 IPv6 地址。
+* `ipv4-prefer`：偏好 IPv4：TCP 会对双栈地址并发建连并优先选用 IPv4；UDP 在双栈解析结果中取第一个 IPv4 地址。
+* `ipv6-prefer`：偏好 IPv6：TCP 会对双栈地址并发建连并优先选用 IPv6；UDP 在双栈解析结果中取第一个 IPv6 地址。
 
 ## udp
 
-是否允许 UDP 通过代理，默认关闭。
+控制该节点是否承载 UDP 流量，默认关闭。
 
-`direct`、`hysteria`、`hysteria2`、`tuic`、`shadowquic`、`openvpn` 的 UDP 默认开启，无需填写。
+`direct`、`hysteria`、`hysteria2`、`tuic`、`shadowquic`、`openvpn` 这几类节点默认启用 UDP。
 
 
 
 ## interface-name
 
-指定节点绑定的出站接口，从此接口发起连接。Linux、Android、macOS、iOS、Windows 生效，仅对全局单播目标绑定。
+让节点把连接绑定到指定的出站网卡，从该接口发出。此选项在 Linux、Android、macOS、iOS 和 Windows 上有效，并且只对全局单播目标生效。
 
 ## routing-mark
 
-节点发起连接时附加的路由标记。仅 Linux、Android 生效，其余平台忽略；仅对全局单播目标设置。
+为节点发起的连接设置路由标记。该功能只在 Linux 与 Android 上生效，其他平台会忽略；同样仅适用于全局单播目标。
 
 ## tfo
 
-启用 TCP Fast Open，Linux、Android、macOS、iOS 生效，Windows 不生效；仅对 TCP 连接生效，默认关闭。
+开启 TCP Fast Open。支持平台为 Linux、Android、macOS 和 iOS，Windows 上无效；只影响 TCP 连接，默认关闭。
 
 ## mptcp
 
-启用 Multipath TCP，仅 Linux 生效（不含 Android），其余平台按普通 TCP；仅对 TCP 连接生效，默认关闭。
+开启 Multipath TCP。只有 Linux 支持（Android 除外），其余平台按普通 TCP 处理；仅作用于 TCP 连接，默认关闭。
 
 ## dialer-proxy
 
-指定当前节点通过 `dialer-proxy` 建立网络连接。值为[策略组](../proxy-groups/index.md)或出站代理的 `name`，用法见 [dialer-proxy](./dialer-proxy.md)。
+让当前节点先经由另一个节点建立网络连接，取值为[策略组](../proxy-groups/index.md)或出站代理的 `name`。见 [dialer-proxy](./dialer-proxy.md)。
 
 ## smux
 
-sing-mux 多路复用。除 `rematch` 外各出站类型均可由 `smux` 包装，底层连接经该出站的 TCP 连接建立。
+用 sing-mux 为出站叠加多路复用。除了 `rematch`，各种出站类型都能被 `smux` 包装，其底层连接仍建立在该出站自己的 TCP 连接上。
 
 ### smux.enabled
 
-启用多路复用，默认关闭。
+开启多路复用，默认关闭。
 
 ### smux.protocol
 
-多路复用协议，可选 `smux`/`yamux`/`h2mux`，默认 `h2mux`。
+选择多路复用协议，支持 `smux`、`yamux`、`h2mux`，默认 `h2mux`。
 
 ### smux.max-connections
 
-最大底层连接数量。非零时按此上限与 `min-streams` 决定是否新建连接，`max-streams` 不参与。
+底层连接数的上限。设为非零时，是否新建连接由该上限和 `min-streams` 共同决定，`max-streams` 不参与判断。
 
 ### smux.min-streams
 
-打开新连接之前，连接中的最小多路复用流数量。`max-connections` 与 `max-streams` 均为 `0` 时，`min-streams` 作为每连接流数上限；三者均为 `0` 时上限为 `8`。
+新建连接前要求已有连接至少承载的多路复用流数。当 `max-connections` 和 `max-streams` 都是 `0` 时，本项转而表示每条连接的流数上限；若这三项全部为 `0`，则上限为 `8`。
 
 ### smux.max-streams
 
-每连接流数上限。`max-connections` 非零时不参与；`max-connections` 为 `0` 时优先于 `min-streams`。
+限制单条连接承载的流数量。`max-connections` 非零时本项不生效；当 `max-connections` 为 `0` 时，它优先于 `min-streams`。
 
 ### smux.statistic
 
-仅解析，不改变连接与统计行为，默认关闭。
+只做配置解析，不会改变连接方式或统计结果，默认关闭。
 
 ### smux.only-tcp
 
-仅允许 TCP。启用后 smux 不对 UDP 生效，UDP 走节点自身的 UDP 传输，默认关闭。
+限定多路复用只处理 TCP。开启后，UDP 不再经过 smux，而由节点自身的 UDP 承载，默认关闭。
 
 ### smux.padding
 
-启用填充，默认关闭。
+开启填充，默认关闭。
 
 ### smux.brutal-opts
 
-TCP Brutal 设置。
+TCP Brutal 相关参数。
 
 #### smux.brutal-opts.enabled
 
-启用 TCP Brutal 拥塞控制协商，服务端据此控制发送速率，默认关闭。
+是否与服务端协商 TCP Brutal 拥塞控制；协商成功后由服务端控制发送速率。默认关闭。
 
-#### smux.brutal-opts.up/down
+#### smux.brutal-opts.up
 
-上传和下载带宽，默认以 Mbps 为单位。
+上行带宽，默认单位是 Mbps。
+
+#### smux.brutal-opts.down
+
+下行带宽，默认单位是 Mbps。

@@ -1,6 +1,6 @@
 # Gost relay {#gost-relay}
 
-Supports TCP and destination-bound UDP.
+Gost relay can carry TCP and also supports transporting UDP sessions bound to their destination addresses.
 
 ```{.yaml linenums="1"}
 proxies:
@@ -23,30 +23,34 @@ proxies:
   # udp: true
 ```
 
-[Common fields](./index.md)
+[Common Fields](./index.md)
 
-The server must have `nodelay: true` enabled so that CONNECT is answered before application data.
+Answering CONNECT requests before application data arrives requires the server to set `nodelay: true`.
 
-When `mux` is enabled, the server must set `mux.version: 1`.
+If the client enables `mux`, the server must set `mux.version` to `1`.
 
-## username / password
+## username
 
-Username and password for relay authentication.
+Username used for relay authentication.
+
+## password
+
+Password used for relay authentication.
 
 ## forward
 
-Forwarding mode, disabled by default. When enabled, the connection carries no destination address; the server decides the destination according to its forwarding configuration.
+When enabled, enters forwarding mode (disabled by default): connections no longer carry the destination address, and the actual destination depends on the server's forwarding configuration.
 
 ## mux
 
-Enables smux v1 multiplexing on each connection. Disabled by default.
+Multiplexes smux v1 streams over a single connection; disabled by default.
 
 ## tls
 
-Enables TLS around the relay connection. Disabled by default.
+Wraps the relay connection in TLS; disabled by default.
 
-For TLS fields, see [TLS configuration](./tls.md): `sni`, `skip-cert-verify`, `name-cert-verify`, `fingerprint`, `certificate`, `private-key`, `client-fingerprint`.
+The available TLS fields are `sni`, `skip-cert-verify`, `name-cert-verify`, `fingerprint`, `certificate`, `private-key`, and `client-fingerprint`; see [TLS Configuration](./tls.md) for details.
 
 ## udp
 
-Carries UDP (destination-bound UDP sessions). Disabled by default.
+Carries UDP traffic (binding UDP sessions per destination); disabled by default.

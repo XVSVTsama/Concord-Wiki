@@ -1,6 +1,6 @@
 # Proxy Providers
 
-Loads nodes from a file, an HTTP URL, or `payload`, for [proxy groups](../proxy-groups/index.md) to include via `use` or `include-all`. For the file content, see [File Content](content.md).
+A proxy provider loads nodes from a local file, a remote URL, or inline `payload`, for [proxy groups](../proxy-groups/index.md) to reference via `use` or `include-all`. For the format of the file or downloaded content, see [File Content](content.md).
 
 ```{.yaml linenums="1"}
 proxy-providers:
@@ -57,64 +57,62 @@ proxy-providers:
 
 ## name
 
-Required. The key name under `proxy-providers`, such as `provider1`. It must not be duplicated and must not be `default`.
+Required. The key name under `proxy-providers`, such as `provider1`. Names must not be duplicated, and the reserved name `default` cannot be used.
 
 
 ## type
 
-Required. The provider source type: `http` / `file` / `inline`.
+Required. Specifies the node source: `http`, `file`, or `inline`.
 
-* `http` downloads from `url` and caches to `path`.
-* `file` reads from the local file at `path` and reloads automatically when the file changes.
-* For `inline`, the nodes are written directly in `payload`.
+* `http` downloads from `url` and caches the content at `path`.
+* `file` reads the local file specified by `path` and reloads whenever the file changes.
+* `inline` writes nodes directly in `payload`.
 
 ## url
 
-Required when `type: http`. The download URL.
+Required when `type: http`; the URL from which subscription content is downloaded.
 
 ## path
 
-Required when `type: file`: the file path. Optional when `type: http`: the cache path for the downloaded content; when omitted, `proxies/<MD5 of the URL>` under the home directory is used.
-
-The path must be inside the home directory and must not pass through a symbolic link.
+Required when `type: file`, specifying the file path to read; optional when `type: http`, serving as the cache path for downloaded content, with `proxies/<MD5 of the url>` under the home directory used when omitted. The path must fall inside the home directory, must not pass through a symbolic link, and must not be inside `etag-cache/`.
 
 ## interval
 
-The periodic update interval when `type: http`, in seconds. `0` or omitted means no periodic updates and no retry if the first load fails; with a positive value, a failed first load is retried until it succeeds.
+Only meaningful for `type: http`; the interval for scheduled updates, in seconds. With `0` or omitted, there are no scheduled updates and a failed first load is not retried; with a positive number, a failed first load is retried continuously until it succeeds.
+
+An update of `type: http` uses ETag conditional requests controlled by [`etag-support`](../general.md#etag-support) (on by default).
 
 ## proxy
 
-When `type: http`, downloads and updates through the specified node or proxy group.
+For `type: http`, downloads and updates are performed through the specified node or proxy group.
 
 ## size-limit
 
-When `type: http`, limits the maximum size of the downloaded content, in bytes. A positive value is the limit; `0`, a negative value, or omitted means a limit of 64 MiB.
+For `type: http`, limits the maximum number of bytes of downloaded content. A positive number is used as the limit; `0`, a negative number, or omitted means a limit of 64 MiB.
 
 ## header
 
-Custom HTTP request headers when `type: http`; values are lists of strings.
+Custom HTTP request headers added for `type: http`. Each header name corresponds to a list of strings; a single string can also be written directly.
 
 ## dialer-proxy
 
-Sets [dialer-proxy](../proxies/index.md#dialer-proxy) for every node in the provider, dialing through the specified outbound. When `override.dialer-proxy` is also set, the value in `override` takes precedence.
+Sets [dialer-proxy](../proxies/index.md#dialer-proxy) for every node in the provider so they dial through the specified outbound. If `override.dialer-proxy` is also written, the value in `override` takes precedence.
 
 ## age-secret-key
 
-The decryption private key to provide when the content is age-encrypted. The encrypted content is in the ASCII armor format of [age-encryption.org/v1](https://age-encryption.org/v1).
-
-The private key is an x25519 `AGE-SECRET-KEY-1...`.
+When the provider content is age-encrypted, write the decryption private key here. The encrypted content must be in the ASCII armor format of [age-encryption.org/v1](https://age-encryption.org/v1), and the private key is the x25519 `AGE-SECRET-KEY-1...`; post-quantum keys starting with `AGE-SECRET-KEY-PQ-` are currently not supported.
 
 ## health-check
 
-Health check (latency test).
+Performs health checks (latency tests) on the provider nodes.
 
 ### health-check.enable
 
-Whether to enable it. The default is `false`. When disabled, no periodic testing is performed.
+Whether to enable health checks. The default is `false`; when disabled, no periodic testing is performed.
 
 ### health-check.url
 
-The health check URL, set when enabled. When omitted, no periodic testing is performed.
+The URL used for health checks. Set it when enabling; if left empty, no periodic testing is performed.
 
 === "Cloudflare"
     ```{.yaml linenums="1"}
@@ -128,23 +126,23 @@ The health check URL, set when enabled. When omitted, no periodic testing is per
 
 ### health-check.interval
 
-The health check interval in seconds. When enabled, `0` or omitted means `300`.
+The periodic check interval after enabling, in seconds. `0` or omitted means `300`.
 
 ### health-check.timeout
 
-The health check timeout in milliseconds. `0` or omitted uses the host's latency test timeout, or `5000` if the host has not set one.
+The timeout for each health check, in milliseconds. `0` or omitted uses the host latency test timeout, or `5000` if the host has not set one.
 
 ### health-check.lazy
 
-Lazy mode, `true` by default: no testing is performed while the provider's nodes are not in use.
+The default is `true`. When enabled, the first test at startup still runs; afterward, the check is performed at the interval only when the provider nodes have been used recently.
 
 ### health-check.expected-status
 
-See [expected-status](../proxy-groups/index.md#expected-status).
+Has the same meaning as [expected-status](../proxy-groups/index.md#expected-status) on the proxy groups page.
 
 ## override
 
-Overrides the content of every node in the provider. Fields that are not set keep the node's original values. The following fields are supported:
+Overrides fields of every node in the provider; fields not written keep the original values of the node. The following fields are supported:
 
 ### override.additional-prefix
 
@@ -156,68 +154,72 @@ Adds a fixed suffix to node names.
 
 ### override.proxy-name
 
-Performs regular expression replacement on node names, applied in order. Both `pattern` and `target` are required: the matching regular expression and the replacement target, which can reference capture groups with `$1` and so on.
-
-Replacement is performed before `additional-prefix` / `additional-suffix` are added.
+Renames nodes by regular expression. Rules in the list are executed one by one in order; each item must provide `pattern` (the matching regex) and `target` (the replacement text). The replacement text can use capture-group references such as `$1` and `${1}`; when followed by a letter, digit, or underscore, it is written as `${1}`. Renaming occurs before `additional-prefix` / `additional-suffix` are added.
 
 ### override.tfo
 
-See [tfo](../proxies/index.md#tfo).
+Overrides the [tfo](../proxies/index.md#tfo) switch of the node.
 
 ### override.mptcp
 
-See [mptcp](../proxies/index.md#mptcp).
+Overrides the [mptcp](../proxies/index.md#mptcp) switch of the node.
 
 ### override.udp
 
-See [udp](../proxies/index.md#udp).
+Overrides the [udp](../proxies/index.md#udp) switch of the node.
 
 ### override.udp-over-tcp
 
-See [udp-over-tcp](../proxies/ss.md#udp-over-tcp) (Shadowsocks).
+Overrides the [udp-over-tcp](../proxies/ss.md#udp-over-tcp) switch of a Shadowsocks node.
 
-### override.up/down
+### override.up
 
-See [up / down](../proxies/hysteria2.md#updown) (Hysteria / Hysteria2).
+Overrides the [up](../proxies/hysteria2.md#up) bandwidth of a Hysteria / Hysteria2 node.
+
+### override.down
+
+Overrides the [down](../proxies/hysteria2.md#down) bandwidth of a Hysteria / Hysteria2 node.
 
 ### override.skip-cert-verify
 
-See [skip-cert-verify](../proxies/tls.md#skip-cert-verify).
+Overrides the [skip-cert-verify](../proxies/tls.md#skip-cert-verify) option of the node.
 
 ### override.name-cert-verify
 
-See [name-cert-verify](../proxies/tls.md#name-cert-verify).
+Overrides the [name-cert-verify](../proxies/tls.md#name-cert-verify) option of the node.
 
 ### override.dialer-proxy
 
-See [dialer-proxy](../proxies/index.md#dialer-proxy).
+Overrides the [dialer-proxy](../proxies/index.md#dialer-proxy) option of the node.
 
 ### override.interface-name
 
-See [interface-name](../proxies/index.md#interface-name).
+Overrides the [interface-name](../proxies/index.md#interface-name) option of the node.
 
 ### override.routing-mark
 
-See [routing-mark](../proxies/index.md#routing-mark).
+Overrides the [routing-mark](../proxies/index.md#routing-mark) option of the node.
 
 ### override.ip-version
 
-See [ip-version](../proxies/index.md#ip-version).
+Overrides the [ip-version](../proxies/index.md#ip-version) option of the node.
 
 ## filter
 
-Selects nodes whose names match a keyword or regular expression. Multiple regular expressions can be separated with `` ` ``.
+Filters nodes by name; either keywords or regular expressions are accepted, and multiple regular expressions are separated by backticks.
 
-Nodes are output grouped in segment order, and each node appears only once; after `override` renames a node, a later segment can match it again by its new name, outputting and renaming it again.
+Each segment is processed in the original order of the provider, and matching uses the name of the node at that time; within the same segment, the same name is output only once. Because `override` renames nodes in place, a later segment may match a new name produced by renaming, so the same original node is output and renamed again; as a result, multiple copies may appear in the final list.
+
+Regular expressions in `filter`, `exclude-filter`, and `override.proxy-name` match with Rust `regex` semantics; `.NET`-only syntax (such as the `(?n)` option or a `\cA` control-character escape) is not supported, and such a pattern fails profile loading.
 
 ## exclude-filter
 
-Excludes nodes whose names match a keyword or regular expression; multiple regular expressions can be separated with `` ` ``.
+Excludes nodes by name; either keywords or regular expressions are accepted, and multiple regular expressions are separated by backticks; a node matching any segment is excluded.
 
 ## exclude-type
 
-Excludes nodes by type. separate multiple types with `|`. The comparison uses the `type` value in the configuration file (such as `ss` and `vmess`), case-insensitively.
+Excludes nodes by type; multiple types are separated with `|`. The comparison uses the `type` value in the configuration file (such as `ss` and `vmess`), case-insensitively.
 
 ## payload
 
-The node list. When `type: inline`, it is the provider content. When `type: http` / `file`, these are fallback nodes used until the provider content is loaded successfully for the first time.
+The node list. When `type: inline`, it is the entire provider content; when `type: http` or `file`, it is fallback nodes used in place of the content until the provider content is loaded successfully for the first time.

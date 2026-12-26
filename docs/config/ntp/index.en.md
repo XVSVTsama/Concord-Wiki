@@ -12,35 +12,31 @@ ntp:
 
 ## enable
 
-Whether to enable the NTP service. Default `false`.
+Switch for the NTP service; default `false`.
 
-Allowed values: `true/false`
-
-When enabled, the NTP server is queried periodically to correct the kernel's internal clock. It does not run if `server` is empty or `interval` is `0`.
+Once enabled, it queries the NTP server periodically and corrects the kernel's internal clock accordingly; the task does not run when `server` is empty or `interval` is `0`.
 
 ## write-to-system
 
-Whether to synchronize to the system time. Default `false`.
+Whether to write the correction result to the system time; default `false`.
 
-Allowed values: `true/false`
-
-Requires running as root or in administrator mode. Ignored on Android.
+Requires root or administrator privileges; on Android this option is ignored and a warning is logged.
 
 ## server
 
-NTP server address. Default `time.apple.com`.
+NTP server address; default `time.apple.com`.
 
 ## port
 
-NTP server port. Default `123`.
+NTP server port; default `123`.
 
 ## interval
 
-Synchronization interval in minutes. Default `30`.
+Synchronization interval, in minutes; default `30`.
 
 ## dialer-proxy
 
-The proxy or proxy group through which NTP queries are sent. Default empty. Give a proxy or proxy group name.
+Name of the proxy or proxy group used to send NTP queries; default empty.
 
 !!! note
-    If left empty, NTP connects to the target directly, bypassing outbounds and routing rules. Setting `dialer-proxy` forces a specific outbound.
+    When left empty, NTP connects directly to the target without outbound selection or routing rules; setting `dialer-proxy` forces queries through the specified outbound.

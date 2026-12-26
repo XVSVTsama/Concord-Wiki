@@ -2,7 +2,7 @@
 description: "Строка перезаписи header-rewrite MITM в Concord: добавление, удаление и замена заголовков запроса и ответа."
 ---
 
-# <span class="concord-new-title">header-rewrite</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#header-rewrite}
+# header-rewrite {#header-rewrite}
 
 ```text
 ^https://api\.example\.com/ header-add X-Client concord
@@ -10,71 +10,71 @@ http-response ^https://api\.example\.com/ header-del X-Powered-By
 http-response ^https://api\.example\.com/ response-head "^HTTP/1\.1 200" header-add X-Seen yes
 ```
 
-## <span class="concord-new-field">Префикс направления</span> {#header-rewrite-direction}
+## Префикс направления {#header-rewrite-direction}
 
-Префикс направления по умолчанию — `http-request`. Префиксы и имена действий нечувствительны к регистру.
+Если префикс направления не указан, правило по умолчанию действует на стороне запроса, то есть `http-request`; для стороны ответа нужно явно указать `http-response`. Префиксы направления и имена действий нечувствительны к регистру.
 
-## <span class="concord-new-field">Порядок выполнения</span> {#header-rewrite-order}
+## Порядок выполнения {#header-rewrite-order}
 
-Все совпавшие строки выполняются в порядке списка. Последующие строки видят заголовки такими, какими их изменили предыдущие.
+Все совпавшие строки применяются по порядку списка, а последующие строки работают с заголовками, изменёнными предыдущими строками.
 
-## <span class="concord-new-field">Значение берёт остаток строки</span> {#header-rewrite-value-to-end}
+## Значение берёт остаток строки {#header-rewrite-value-to-end}
 
-Значение в `header-add` и `header-replace` берёт весь оставшийся текст до конца строки и может содержать пробелы.
+`header-add` и `header-replace` используют в качестве значения весь остаток строки после имени действия и имени заголовка, поэтому значение может содержать пробелы.
 
-## <span class="concord-new-field">Замена по регулярному выражению</span> {#header-rewrite-regex}
+## Замена по регулярному выражению {#header-rewrite-regex}
 
-Замена по регулярному выражению может ссылаться на группы захвата. Когда целевой заголовок `header-replace-regex` отсутствует или не совпадает, заголовки не меняются.
+Текст замены при замене по регулярному выражению может ссылаться на группы захвата. Если заголовок, указанный в `header-replace-regex`, отсутствует или не совпадает с регулярным выражением, содержимое заголовков не меняется.
 
-## <span class="concord-new-field">Регистр имён заголовков</span> {#header-rewrite-name-case}
+## Регистр имён заголовков {#header-rewrite-name-case}
 
-Действия с заголовками ищут заголовки по имени без учёта регистра.
+Поиск и сопоставление имён заголовков выполняется без учёта регистра.
 
-## <span class="concord-new-field">Замена всех заголовков</span> {#header-rewrite-whole-head}
+## Замена всего блока заголовков {#header-rewrite-whole-head}
 
 ```text
 http-request ^https://api\.example\.com/legacy header-text-replace "^GET " "POST "
 http-response ^https://api\.example\.com/ header-text-replace "^HTTP/1\.1 404" "HTTP/1.1 200"
 ```
 
-После замены всех заголовков метод и путь запроса и код статуса ответа могут отличаться от исходных, а путь начинается с `/`. Целевой хост остаётся исходным хостом.
+Замена всего блока заголовков может изменять метод, путь и заголовки запроса, а также строку состояния и заголовки ответа, но путь запроса должен начинаться с `/`. Целевой хост, на который отправляется запрос, остаётся прежним; если `Host` изменён на другой хост, он восстанавливается на исходный, а `Content-Length` или `Transfer-Encoding` нельзя переписать с помощью замены всего блока заголовков.
 
-## <span class="concord-new-field">header-add</span> {#header-add}
+## header-add {#header-add}
 
 ```text
 http-request ^https://api\.example\.com/ header-add X-Client concord
 ```
 
-Добавить заголовок. Если заголовок с тем же именем уже есть, они сосуществуют, а не перекрывают друг друга
+Добавляет ещё одно значение заголовка с тем же именем. Если заголовок с таким именем уже есть, оба значения сосуществуют, а старое значение не перезаписывается.
 
-## <span class="concord-new-field">header-replace</span> {#header-replace}
+## header-replace {#header-replace}
 
 ```text
 http-request ^https://api\.example\.com/ header-replace User-Agent MyApp/2.0 (iPhone)
 ```
 
-Заменить все значения одноимённого заголовка этим одним. Если такого заголовка изначально нет, заголовки остаются без изменений
+Заменяет все существующие значения этого заголовка единственным указанным значением; если в запросе или ответе такого заголовка изначально не было, он не добавляется и заголовки остаются как были.
 
-## <span class="concord-new-field">header-del</span> {#header-del}
+## header-del {#header-del}
 
 ```text
 http-response ^https://api\.example\.com/ header-del X-Powered-By
 ```
 
-Удалить все значения одноимённого заголовка. Если его изначально нет, заголовки остаются без изменений
+Удаляет все значения заголовка с таким именем; если заголовка не было, ничего не меняется.
 
-## <span class="concord-new-field">header-replace-regex</span> {#header-replace-regex}
+## header-replace-regex {#header-replace-regex}
 
 ```text
 http-request ^https://api\.example\.com/ header-replace-regex Cookie "session=([0-9a-f]+)" "session=$1; theme=dark"
 ```
 
-Выполнить замену по регулярному выражению в каждом значении одноимённого заголовка, заменяются все совпадения в значении
+Выполняет замену по регулярному выражению по очереди для каждого значения одноимённого заголовка; все совпадения внутри каждого значения заменяются.
 
-## <span class="concord-new-field">header-text-replace</span> {#header-text-replace}
+## header-text-replace {#header-text-replace}
 
 ```text
 http-request ^https://api\.example\.com/legacy header-text-replace "^GET " "POST "
 ```
 
-Выполнить замену по регулярному выражению во всём тексте заголовков, заменяются все совпадения, могут меняться метод, путь, код статуса и заголовки
+Рассматривает весь текст заголовков (включая начальную строку и все строки заголовков) как строку и выполняет замену по регулярному выражению для всех совпадений; поэтому метод, путь запроса, а также код состояния и заголовки ответа могут быть переписаны вместе.

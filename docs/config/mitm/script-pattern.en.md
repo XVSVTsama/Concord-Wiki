@@ -2,49 +2,49 @@
 description: "Concord MITM script parameters: pattern, request-head, and response-head."
 ---
 
-# <span class="concord-new-title">pattern / request-head / response-head</span> <span class="concord-new-badge">✦ New in Concord</span>
+# Match conditions
 
-## <span class="concord-new-field">pattern</span> {#pattern}
+## pattern {#pattern}
 
 ```text
 clean = type=http-response,pattern=^https://api\.example\.com/v1/,script-path=clean.js
 ```
 
-The URL pattern of HTTP scripts, required.
+HTTP scripts must provide `pattern`, a regular expression matched against the request URL.
 
-### <span class="concord-new-field">Search matching</span> {#pattern-search}
+### Search matching {#pattern-search}
 
-It search-matches the complete URL. `^` and `$` are the pattern's own anchors.
+Matching is performed against the complete URL using an unanchored search; `^` and `$` anchor the start and end of the string respectively according to regular-expression semantics.
 
-### <span class="concord-new-field">Case</span> {#pattern-case}
+### Case {#pattern-case}
 
-Matching is case-sensitive. `(?i)` makes it case-insensitive.
+Matching is case-sensitive by default; inline flags such as `(?i)` in the expression make matching case-insensitive.
 
-### <span class="concord-new-field">Legacy lines</span> {#pattern-legacy}
+### Legacy lines {#pattern-legacy}
 
-Legacy lines in modules are the exception; see [Legacy lines](script-legacy.md#legacy).
+Legacy script lines parsed from modules are the exception; see [legacy lines](script-legacy.md#legacy).
 
-## <span class="concord-new-field">request-head</span> {#request-head}
+## request-head {#request-head}
 
 ```text
 clean = type=http-request,pattern=^https://api\.example\.com/,request-head="^POST ",script-path=clean.js
 ```
 
-A condition pattern for the request head, optional.
+An optional regular expression condition for request headers, used to filter requests further beyond the URL pattern.
 
-### <span class="concord-new-field">Match condition</span> {#request-head-match}
+### Match condition {#request-head-match}
 
-The line runs when both `pattern` and it match. It matches the request head text.
+The script runs only when both `pattern` and `request-head` match; here the match is against the request head text written in a fixed format.
 
-### <span class="concord-new-field">No match</span> {#request-head-no-match}
+### No match {#request-head-no-match}
 
-When it does not match, the next script continues matching.
+If this rule's conditions are not satisfied, matching continues with the next script instead of stopping there.
 
-### <span class="concord-new-field">Both HTTP types</span> {#request-head-http-types}
+### Both HTTP types {#request-head-http-types}
 
-Both HTTP types may write it. In `http-response` it matches the original request's head.
+Both `http-request` and `http-response` can carry this condition; in a response script it matches the original request headers of this exchange.
 
-### <span class="concord-new-field">Request head text</span> {#request-head-text}
+### Request head text {#request-head-text}
 
 ```text
 POST /api/list HTTP/1.1
@@ -53,21 +53,21 @@ Content-Type: application/json
 
 ```
 
-CRLF line endings, and a final blank line.
+The text seen by `request-head` is arranged as the request line, `Host:`, and the header lines, each line ending with CRLF, and ends with one final blank line.
 
-## <span class="concord-new-field">response-head</span> {#response-head}
+## response-head {#response-head}
 
 ```text
 clean = type=http-response,pattern=^https://api\.example\.com/,response-head=" 200\r\n",script-path=clean.js
 ```
 
-A condition pattern for the response head, optional, used by `http-response`.
+An optional regular expression condition for response headers, used only in `http-response` scripts.
 
-### <span class="concord-new-field">Match condition</span> {#response-head-match}
+### Match condition {#response-head-match}
 
-The line runs when both `pattern` and it match.
+A response script runs only when both the URL pattern and this condition match.
 
-### <span class="concord-new-field">Response head text</span> {#response-head-text}
+### Response head text {#response-head-text}
 
 ```text
 HTTP/1.1 200 OK
@@ -75,4 +75,4 @@ Content-Type: application/json
 
 ```
 
-CRLF line endings, and a final blank line.
+The text matched by `response-head` consists of the status line and the response headers, each line likewise ending with CRLF, followed by one final blank line.

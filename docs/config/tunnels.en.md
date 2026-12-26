@@ -1,8 +1,8 @@
 # Tunnels
 
-Traffic forwarding tunnels. They can forward TCP/UDP traffic, optionally through a proxy.
+`tunnels` forwards TCP or UDP traffic on a local listening port to a fixed target, optionally sending it through a specific outbound.
 
-A tunnel listens on a local address and forwards traffic to a fixed target.
+Each entry declares a local listening address and its corresponding forwarding target.
 
 ```{.yaml linenums="1"}
 tunnels:
@@ -39,27 +39,27 @@ tunnels:
 
 ### network
 
-The network types to listen on.
+Declares the transport-layer protocols to listen on.
 
-Allowed values: `tcp/udp`; both may be given.
+Values are `tcp` or `udp`, and both can be enabled at once; the single-line form uses `tcp/udp`, while the multi-line form uses a list.
 
 
 ### address
 
-The local listening address, in `host:port` form.
+Local listening address, in `host:port` form.
 
-The host is an IP literal or `localhost`, and may be omitted. For example, `:6553` listens on all IPv4 addresses.
+The host part can be an IP literal or `localhost`, and can be omitted; when omitted, for example `:6553`, it listens on all IPv4 addresses. IPv6 addresses must be placed in square brackets.
 
 ### target
 
-The target address to forward to, in `host:port` form.
+Forwarding target address, in `host:port` format.
 
-The host may be a domain name or an IP address. The port is required.
+The host can be a domain name or an IP; the port is required.
 
 ### proxy
 
-Optional. Sends the traffic through a `proxies`/`proxy-groups` entry; give its name.
+Optional field; give the name of an existing outbound in `proxies` or `proxy-groups` so that traffic is sent through that outbound; referencing a non-existent name reports an error on load.
 
-If omitted, the outbound is decided by the running mode and the routing rules. If the given name does not exist, loading the configuration fails with an error.
+When omitted, the outbound is decided by the current running mode and routing rules.
 
-In the example above, connecting to `127.0.0.1:6553` reaches `8.8.8.8:53` through `proxy`.
+In the examples above, connections to local `127.0.0.1:6553` are forwarded through `proxy` to `8.8.8.8:53`.

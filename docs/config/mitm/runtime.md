@@ -2,19 +2,19 @@
 description: "Concord MITM 脚本运行时 API：$request、$response、$done 与全局对象。"
 ---
 
-# <span class="concord-new-title">运行时 API</span> <span class="concord-new-badge">✦ Concord 新增</span> {#runtime}
+# 运行时 API {#runtime}
 
-一次运行中设置的全局变量在下一次运行中不出现。
+每次脚本执行都会新建独立的 QuickJS 运行时，本次运行中挂到全局的变量不会保留到下一次执行。
 
-## <span class="concord-new-field">$done</span> {#runtime-done}
+## $done {#runtime-done}
 
-`$done(...)` 给出结果并结束本次运行。
+调用 `$done(...)` 提交结果并结束本次运行，结果只取第一次调用。
 
-## <span class="concord-new-field">return</span> {#runtime-return}
+## return {#runtime-return}
 
-脚本顶层可写 `return`。
+脚本源码顶层允许直接使用 `return`；只因此无法按普通脚本编译的代码会作为函数体执行。
 
-- [$request 与 $response](runtime-request-response.md)
+- [请求与响应对象](runtime-request-response.md)
 - [$done](runtime-done.md)
-- [$script / $environment / $argument / console / $persistentStore / $notification.post / $httpClient / $utils.ungzip / URL / TextEncoder / btoa / atob](runtime-globals.md)
+- [全局对象](runtime-globals.md)
 - [Quantumult X 兼容对象](runtime-quantumult-x.md)

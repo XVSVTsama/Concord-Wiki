@@ -1,30 +1,30 @@
 ---
-description: "Строка перезаписи request-body-mock MITM в Concord: отправка фиксированных данных наверх как тела запроса."
+description: "MITM в Concord: строка перезаписи request-body-mock отправляет фиксированные данные наверх в качестве тела запроса."
 ---
 
-# <span class="concord-new-title">request-body-mock</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#request-body-mock}
+# request-body-mock {#request-body-mock}
 
 ```text
 ^https://api\.example\.com/ping data-type=json data="{"ping":1}"
 ^https://api\.example\.com/upload data=payload.bin
 ```
 
-## <span class="concord-new-field">Параметры</span> {#request-body-mock-parameters}
+## Параметры {#request-body-mock-parameters}
 
-Параметры те же, что у [`map-local`](map-local.md#map-local). Набор параметров не включает `status-code`.
+Каждое правило принимает те же параметры, что и [`map-local`](map-local.md#map-local), с единственным отличием: нельзя указать `status-code`, поскольку ответ здесь не формируется.
 
-## <span class="concord-new-field">Первое совпадение</span> {#request-body-mock-first-match}
+## Первое совпадение {#request-body-mock-first-match}
 
-Выполняется только первая совпавшая строка. Её данные отправляются наверх как тело запроса, в том числе для запросов, у которых тела изначально не было.
+Точно так же применяется только первое совпавшее правило: данные из правила отправляются наверх как новое тело запроса, причём тело записывается, даже если у исходного запроса его не было.
 
-## <span class="concord-new-field">Заголовки запроса, отправляемого наверх</span> {#request-body-mock-upstream-headers}
+## Заголовки запроса, отправляемого наверх {#request-body-mock-upstream-headers}
 
-Заголовки, заданные `header`, заменяют исходные заголовки запроса с тем же именем. Когда `Content-Type` не задан, запрос несёт значение по умолчанию для `data-type`.
+Заголовки, указанные в `header`, заменяют одноимённые заголовки исходного запроса; если в `header` не указан `Content-Type`, запрос использует тип по умолчанию для `data-type` (перекрывая исходный тип).
 
-### <span class="concord-new-field">Заголовки, которых больше нет</span> {#request-body-mock-removed-headers}
+### Заголовки, которых больше нет {#request-body-mock-removed-headers}
 
-`Content-Encoding`, `Transfer-Encoding`, `Trailer`. Заголовков выше больше нет. Длина соответствует новому телу.
+`Content-Encoding`, `Transfer-Encoding` и `Trailer` удаляются и больше не отправляются с запросом; `Content-Length` задаётся заново по фактической длине нового тела.
 
-## <span class="concord-new-field">Последующие этапы</span> {#request-body-mock-later-stages}
+## Последующие этапы {#request-body-mock-later-stages}
 
-Перезапись тела запроса и скрипты запроса после неё видят заменённое тело.
+Перезапись тела запроса и скрипты запроса, выполняемые после этого, видят уже заменённое новое тело.

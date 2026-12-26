@@ -2,183 +2,183 @@
 description: "Concord MITM runtime API: the $request and $response objects."
 ---
 
-# <span class="concord-new-field">$request and $response</span> <span class="concord-new-badge">✦ New in Concord</span> {#request-response}
+# Request and response objects {#request-response}
 
-### <span class="concord-new-field">$request</span> {#request-object}
+### $request {#request-object}
 
-The `$request` of an HTTP script.
+In HTTP scripts, `$request` represents the current HTTP request.
 
-#### <span class="concord-new-field">url</span> {#request-url}
+#### url {#request-url}
 
 ```javascript
 $request.url
 ```
 
-The complete URL
+The complete URL string of the request.
 
-#### <span class="concord-new-field">method</span> {#request-method}
+#### method {#request-method}
 
 ```javascript
 $request.method
 ```
 
-The request method
+The HTTP method name, such as `GET` or `POST`.
 
-#### <span class="concord-new-field">headers</span> {#request-headers}
+#### headers {#request-headers}
 
 ```javascript
 $request.headers
 ```
 
-Request headers, in the `full-header-mode` form
+Request headers as an object or an array of entries; the form is determined by `full-header-mode`.
 
-#### <span class="concord-new-field">id</span> {#request-id}
+#### id {#request-id}
 
 ```javascript
 $request.id
 ```
 
-The identifier of this request
+A string identifying this request.
 
-#### <span class="concord-new-field">scheme</span> {#request-scheme}
+#### scheme {#request-scheme}
 
 ```javascript
 $request.scheme
 ```
 
-The scheme.
+The scheme part of the URL, such as `http` or `https`.
 
-#### <span class="concord-new-field">path</span> {#request-path}
+#### path {#request-path}
 
 ```javascript
 $request.path
 ```
 
-The path with query string.
+The path part of the URL, with any query parameters appended after a question mark.
 
-#### <span class="concord-new-field">body</span> {#request-body}
+#### body {#request-body}
 
 ```javascript
 $request.body
 ```
 
-The request body, appearing only for `http-request` with `requires-body=true` and a non-empty body
+The request body, provided only for an `http-request` script with `requires-body=true` and a non-empty body.
 
-### <span class="concord-new-field">$response</span> {#response-object}
+### $response {#response-object}
 
-The `$response` of an `http-response` script.
+In an `http-response` script, `$response` represents the response returned by the upstream server.
 
-#### <span class="concord-new-field">status</span> {#response-status}
+#### status {#response-status}
 
 ```javascript
 $response.status
 ```
 
-The status code.
+The numeric HTTP status code.
 
-#### <span class="concord-new-field">statusCode</span> {#response-statuscode}
+#### statusCode {#response-statuscode}
 
 ```javascript
 $response.statusCode
 ```
 
-The status code, the same as `status`.
+The same status code value as `status`, for compatibility with different script styles.
 
-#### <span class="concord-new-field">headers</span> {#response-headers}
+#### headers {#response-headers}
 
 ```javascript
 $response.headers
 ```
 
-Response headers, in the `full-header-mode` form
+Response headers with the same structure as request headers, also controlled by `full-header-mode`.
 
-#### <span class="concord-new-field">body</span> {#response-body}
+#### body {#response-body}
 
 ```javascript
 $response.body
 ```
 
-The response body, appearing only with `requires-body=true` and a non-empty body
+The response body, appearing only with `requires-body=true` and a non-empty body.
 
-#### <span class="concord-new-field">trailers</span> {#response-trailers}
+#### trailers {#response-trailers}
 
 ```javascript
 $response.trailers
 ```
 
-Response trailers, appearing only when the complete body was read and they exist
+Response trailers, appearing only when the complete body has been read and the upstream server actually sent trailers.
 
-### <span class="concord-new-field">$request</span> {#rule-request}
+### $request {#rule-request}
 
-A `rule` script's `$request` is connection information. Unavailable items are `null`.
+In a `rule` script, `$request` is not an HTTP request but a connection information object; fields that cannot be obtained are `null`.
 
-#### <span class="concord-new-field">hostname</span> {#rule-hostname}
+#### hostname {#rule-hostname}
 
 ```javascript
 $request.hostname
 ```
 
-#### <span class="concord-new-field">destPort</span> {#rule-destport}
+#### destPort {#rule-destport}
 
 ```javascript
 $request.destPort
 ```
 
-#### <span class="concord-new-field">protocol</span> {#rule-protocol}
+#### protocol {#rule-protocol}
 
 ```javascript
 $request.protocol
 ```
 
-#### <span class="concord-new-field">sourceIP</span> {#rule-sourceip}
+#### sourceIP {#rule-sourceip}
 
 ```javascript
 $request.sourceIP
 ```
 
-#### <span class="concord-new-field">sourcePort</span> {#rule-sourceport}
+#### sourcePort {#rule-sourceport}
 
 ```javascript
 $request.sourcePort
 ```
 
-#### <span class="concord-new-field">listenPort</span> {#rule-listenport}
+#### listenPort {#rule-listenport}
 
 ```javascript
 $request.listenPort
 ```
 
-#### <span class="concord-new-field">processPath</span> {#rule-processpath}
+#### processPath {#rule-processpath}
 
 ```javascript
 $request.processPath
 ```
 
-#### <span class="concord-new-field">userAgent</span> {#rule-useragent}
+#### userAgent {#rule-useragent}
 
 ```javascript
 $request.userAgent
 ```
 
-#### <span class="concord-new-field">url</span> {#rule-url}
+#### url {#rule-url}
 
 ```javascript
 $request.url
 ```
 
-#### <span class="concord-new-field">dnsResult</span> {#rule-dnsresult}
+#### dnsResult {#rule-dnsresult}
 
 ```javascript
 $request.dnsResult
 ```
 
-#### <span class="concord-new-field">v4Addresses</span> {#rule-v4addresses}
+#### v4Addresses {#rule-v4addresses}
 
 ```javascript
 $request.dnsResult.v4Addresses
 ```
 
-#### <span class="concord-new-field">v6Addresses</span> {#rule-v6addresses}
+#### v6Addresses {#rule-v6addresses}
 
 ```javascript
 $request.dnsResult.v6Addresses

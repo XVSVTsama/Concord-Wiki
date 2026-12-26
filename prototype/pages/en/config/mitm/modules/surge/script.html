@@ -1,0 +1,128 @@
+<span id="script" class="anchor-alias"></span>
+<p class="lead">A module's [Script] entries are appended to the profile's <code>mitm.script</code> after the lines already present in the profile: modules follow their listed order, and lines keep their own order inside each module. If a module has no such section, the profile's <code>mitm.script</code> remains as it was. Omitting <code>type</code> or leaving it empty makes the line <code>generic</code>; type names ignore letter case, and the file to load is named by <a href="#script-path"><code>script-path</code></a> on that same line.</p>
+<div class="codebox">
+<pre><code class="language-text">[Script]
+clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,script-path=https://cdn.test/clean.js
+clean2 = type=HTTP-RESPONSE,pattern=^https://api\.example\.com/,script-path=https://cdn.test/clean.js</code></pre>
+</div>
+<details class="script-reference" open><summary>At a glance: the seven script types and the fields they use</summary>
+<div class="table-wrap">
+  <table>
+    <caption>The seven script types accepted in [Script]</caption>
+    <thead><tr><th scope="col"><code>type</code></th><th scope="col">Execution moment</th><th scope="col">Field required in the line</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><code>http-request</code></th><td>Executes before the request leaves Concord; the earliest line whose URL pattern and header conditions both match is used.</td><td><code>pattern</code></td></tr>
+      <tr><th scope="row"><code>http-response</code></th><td>Executes once an upstream response arrives, before the client receives it; the earliest matching line is chosen.</td><td><code>pattern</code></td></tr>
+      <tr><th scope="row"><code>cron</code></th><td>Fires according to a schedule in local time, or when the host invokes it by name.</td><td><code>cronexp</code></td></tr>
+      <tr><th scope="row"><code>event</code></th><td>Fires when a supported system event occurs, or when the host invokes it by name.</td><td><code>event-name</code></td></tr>
+      <tr><th scope="row"><code>generic</code></th><td>Invoked by the host using the script name; a line with no type or an empty type also counts as generic.</td><td>Nothing required</td></tr>
+      <tr><th scope="row"><code>rule</code></th><td>Called by name from a rule entry and returns whether that rule matches.</td><td><a href="../../../rules/index.md#script" data-doc="config/rules/index.md"><code>SCRIPT</code> rule</a></td></tr>
+      <tr><th scope="row"><code>dns</code></th><td>Called by name through a host script target and returns the resolution result for the domain.</td><td><a href="host.md#script" data-doc="config/mitm/modules/surge/host.md"><code>[Host]</code> target</a></td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="table-wrap">
+  <table>
+    <caption>Fields understood by [Script] lines</caption>
+    <thead><tr><th scope="col">Field</th><th scope="col">Effect</th><th scope="col">Form or example</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><code>type</code></th><td>Picks the script category and therefore its trigger. Blank or missing values fall back to generic; letter case is ignored.</td><td>Any of the seven kinds listed above</td></tr>
+      <tr><th scope="row"><code>pattern</code></th><td>A regular expression tested against the HTTP request URL together with optional header conditions.</td><td>Regex used on HTTP request or response lines</td></tr>
+      <tr><th scope="row"><code>requires-body</code></th><td>When set to true, execution waits for the full request or response body; when omitted or false, it starts as soon as headers are present.</td><td><code>true</code> / <code>false</code></td></tr>
+      <tr><th scope="row"><code>cronexp</code></th><td>Cron syntax describing a local-time schedule.</td><td><code>0 9 * * *</code> as an example</td></tr>
+      <tr><th scope="row"><code>event-name</code></th><td>Chooses which system event activates an event script; script types other than event ignore it.</td><td><code>network-changed</code>, <code>engine-started</code>, <code>profile-reloaded</code></td></tr>
+      <tr><th scope="row"><code>enable</code></th><td>Setting this field to false switches the line off; a false value on either enable or enabled stops execution.</td><td><code>false</code> is matched without regard to case</td></tr>
+      <tr><th scope="row"><code>enabled</code></th><td>Setting this field to false switches the line off; a false value on either enabled or enable stops execution.</td><td><code>false</code> is matched without regard to case</td></tr>
+      <tr><th scope="row"><code>script-path</code></th><td>Required location of the script file, used by every type; an HTTP(S) URL is downloaded and cached in the background.</td><td>Any other value must be a key in <code>attachments</code></td></tr>
+    </tbody>
+  </table>
+</div>
+</details>
+<section class="field-block">
+  <h2 id="http-request">http-request</h2>
+  <p>Executes before Concord sends the request; of all matching http-request lines, only the first whose <code>pattern</code> and header conditions both hold is used. With <code>requires-body=true</code>, the run waits until the full request body is available; if the field is missing or set to <code>false</code>, the script starts as soon as the request headers are complete.</p>
+  <div class="codebox">
+  <pre><code class="language-text">check = type=http-request,pattern=^https://api\.example\.com/,requires-body=true,script-path=check.js
+check2 = type=http-request,pattern=^https://api\.example\.com/,requires-body=false,script-path=check.js</code></pre>
+  </div>
+</section>
+<section class="field-block">
+  <h2 id="http-response">http-response</h2>
+  <p>Executes after an upstream response arrives but before the client receives it; only the earliest line whose <code>pattern</code> and header conditions both match is executed. With <code>requires-body=true</code>, execution waits for the complete response body; omission or <code>false</code> starts it once the response headers have arrived.</p>
+  <div class="codebox">
+  <pre><code class="language-text">clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,script-path=clean.js
+clean2 = type=http-response,pattern=^https://api\.example\.com/,requires-body=false,script-path=clean.js</code></pre>
+  </div>
+</section>
+<section class="field-block">
+  <h2 id="cron">cron</h2>
+  <p>Fires at the schedule described by <code>cronexp</code> in local time. Network traffic never starts it, and the host may also invoke it manually by name.</p>
+  <div class="codebox">
+  <pre><code class="language-text">daily = type=cron,cronexp="0 9 * * *",script-path=daily.js</code></pre>
+  </div>
+</section>
+<section class="field-block">
+  <h2 id="event">event</h2>
+  <p>Starts when the event selected by <a href="#event-name"><code>event-name</code></a> occurs. Traffic does not trigger it, and the host may also call it manually by name.</p>
+  <div class="codebox">
+  <pre><code class="language-text">net = type=event,event-name=network-changed,script-path=net.js</code></pre>
+  </div>
+</section>
+<section class="field-block">
+  <h2 id="generic">generic</h2>
+  <p>Executes only when the host invokes it manually by name; a line whose <code>type</code> is absent or empty is also <code>generic</code> and has no automatic trigger (<code>pattern</code>, <code>cronexp</code>, <code>event-name</code> are unused).</p>
+  <div class="codebox">
+  <pre><code class="language-text">tool = type=generic,script-path=tool.js
+tool2 = script-path=tool.js
+tool3 = type=,script-path=tool.js</code></pre>
+  </div>
+</section>
+<section class="field-block">
+  <h2 id="rule">rule</h2>
+  <p>Invoked by name from a <a href="../../../rules/index.md#script" data-doc="config/rules/index.md"><code>SCRIPT</code></a> rule; the return value decides whether the rule matches. On a match, the rule's own policy selects the outbound, while the script never supplies a policy.</p>
+  <div class="codebox">
+  <pre><code class="language-text">pick = type=rule,script-path=pick.js
+[Rule]
+SCRIPT,pick,Proxy</code></pre>
+  </div>
+</section>
+<section class="field-block">
+  <h2 id="dns">dns</h2>
+  <p>Invoked by name through a <a href="host.md#script" data-doc="config/mitm/modules/surge/host.md"><code>[Host]</code></a> <code>script:&lt;name&gt;</code> target. The script replies with the resolution result for that domain; the host entry only identifies which domain is being resolved.</p>
+  <div class="codebox">
+  <pre><code class="language-text">resolve = type=dns,script-path=resolve.js
+[Host]
+api.example.com = script:resolve</code></pre>
+  </div>
+</section>
+<section class="field-block">
+  <h2 id="event-name">event-name</h2>
+  <p>Selects the event that starts an <code>event</code> script. Supported values are <code>network-changed</code> when the network changes, <code>engine-started</code> when the engine starts, <code>profile-reloaded</code> when the configuration is reloaded. It affects only <code>event</code> scripts; no other script type is triggered by an event name. Any other event name causes the line to be rejected.</p>
+  <div class="codebox">
+  <pre><code class="language-text">net = type=event,event-name=network-changed,script-path=net.js
+net2 = type=event,event-name=engine-started,script-path=net.js
+net3 = type=event,event-name=profile-reloaded,script-path=net.js</code></pre>
+  </div>
+</section>
+<section class="field-block">
+  <h2 id="enable">enable</h2>
+  <p>If the line has <code>enable=false</code> (where <code>false</code> ignores case), the script is skipped; any other value, or no value, lets it run according to its <code>type</code>. Setting either this field or <a href="#enabled"><code>enabled</code></a> to <code>false</code> also prevents the script from running.</p>
+  <div class="codebox">
+  <pre><code class="language-text">clean = type=http-response,pattern=^https://api\.example\.com/,enable=false,script-path=clean.js</code></pre>
+  </div>
+</section>
+<section class="field-block">
+  <h2 id="enabled">enabled</h2>
+  <p>If the line has <code>enabled=false</code> (where <code>false</code> ignores case), the script is skipped; any other value, or no value, lets it run according to its <code>type</code>. Setting either this field or <a href="#enable"><code>enable</code></a> to <code>false</code> also prevents the script from running.</p>
+  <div class="codebox">
+  <pre><code class="language-text">clean = type=http-response,pattern=^https://api\.example\.com/,enabled=false,script-path=clean.js</code></pre>
+  </div>
+</section>
+<section class="field-block">
+  <h2 id="script-path">script-path</h2>
+  <p>The script file executed whenever this line fires; it is independent of <code>type</code> (<code>type</code> determines when that happens). An HTTP(S) URL is fetched and cached in the background; any other value is looked up in <code>attachments</code>. If no such attachment exists, the line is ignored.</p>
+  <div class="codebox">
+  <pre><code class="language-text">clean = type=http-response,pattern=^https://api\.example\.com/,script-path=https://cdn.test/clean.js
+daily = type=cron,cronexp="0 9 * * *",script-path=daily.js</code></pre>
+  </div>
+</section>

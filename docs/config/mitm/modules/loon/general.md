@@ -1,85 +1,87 @@
-# <span class="concord-new-title">通用配置别名与差异</span> <span class="concord-new-badge">✦ Concord 引入</span> {#general-aliases}
+# 通用配置别名与差异 {#general-aliases}
 
-插件中的 `[General]` 条目用于追加 Loon 的通用配置。Concord 还为部分 Loon 字段提供统一配置别名，并按下列标记决定列表插入位置；没有出现的字段保持当前配置不变。
+`[General]` 只处理本页列出的网络类键，把它们折算成配置里的 DNS、路由或 fake-ip 设置；没有出现的键保持配置原值。合并到配置列表时，`%INSERT%` 和 `%APPEND%` 决定条目放在前面还是后面，Loon 下不带标记的列表默认追加到配置自身条目之后。
 
-### <span class="concord-new-title">%INSERT%</span> {#insert}
+### %INSERT% {#insert}
 
 ```text
 real-ip = %INSERT% *.example.com
 ```
 
-`%INSERT%` 的条目排在配置对应列表之前。
+去掉 `%INSERT%` 标记后，条目插入配置对应列表的开头，位置在配置原有条目之前。
 
-### <span class="concord-new-title">%APPEND%</span> {#append}
+### %APPEND% {#append}
 
 ```text
 real-ip = %APPEND% *.example.com
 ```
 
-`%APPEND%` 的条目排在配置对应列表之后。
+带 `%APPEND%` 的条目排在配置对应列表的末尾。
 
-### <span class="concord-new-title">无标记</span> {#no-marker}
+### 无标记 {#no-marker}
 
 ```text
 real-ip = *.example.com
 ```
 
-未带标记的列表位于配置对应列表之后。
+Loon 列表不写标记时同样按追加处理，条目位于配置自身条目之后。
 
-### <span class="concord-new-title">doh-server</span> {#doh-server}
+### doh-server {#doh-server}
 
 ```text
 doh-server = https://dns.example.com/dns-query
 doh-server = h3://dns.example.com/dns-query
 ```
 
-`doh-server` 同 `encrypted-dns-server`，条目进入 `dns.nameserver`；`h3://…` 是 HTTP/3 的 DoH 服务器写法，进入时是带 `h3=true` 的 `https` 条目。
+`doh-server` 与 `encrypted-dns-server` 同义，条目进入 `dns.nameserver`。`h3://` 表示使用 HTTP/3 的 DoH 服务器，写入配置时转换为带 `h3=true` 参数的 `https://` 项。
 
-### <span class="concord-new-title">doh3-server</span> {#doh3-server}
+### doh3-server {#doh3-server}
 
 ```text
 doh3-server = h3://dns.example.com/dns-query
 ```
 
-`doh3-server` 同 `doh-server`，条目进入 `dns.nameserver`。
+`doh3-server` 也归入加密 DNS，作用与 `doh-server` 相同，条目进入 `dns.nameserver`。
 
-### <span class="concord-new-title">doq-server</span> {#doq-server}
+### doq-server {#doq-server}
 
 ```text
 doq-server = quic://dns.example.com
 ```
 
-`doq-server` 同 `encrypted-dns-server`，条目进入 `dns.nameserver`；`quic://…` 是 DNS over QUIC 服务器。
+`doq-server` 与 `encrypted-dns-server` 等效，接受 `quic://…` 形式的 DNS over QUIC 服务器地址，并写入 `dns.nameserver`。
 
-### <span class="concord-new-title">bypass-tun</span> {#bypass-tun}
+### bypass-tun {#bypass-tun}
 
 ```text
 bypass-tun = 192.168.0.0/16
 ```
 
-`bypass-tun` 同 `tun-excluded-routes`，条目进入 `tun.route-exclude-address`，单个 IP 按该主机一条路由计。
+`bypass-tun` 是 `tun-excluded-routes` 的别名，条目写入 `tun.route-exclude-address`；只写单个地址时会补成该主机的 /32 或 /128 路由。
 
-### <span class="concord-new-title">include-tun</span> {#include-tun}
+### include-tun {#include-tun}
 
 ```text
 include-tun = 10.0.0.0/8
 ```
 
-`include-tun` 同 `tun-included-routes`，条目进入 `tun.route-address`，单个 IP 按该主机一条路由计；条目排在配置对应列表之后，不分标记。
+`include-tun` 对应 `tun-included-routes`，条目加入 `tun.route-address`，单个 IP 同样补全为 /32 或 /128。该键的条目总在配置列表之后，标记不影响位置。
 
-### <span class="concord-new-title">real-ip</span> {#real-ip}
+### real-ip {#real-ip}
 
 ```text
 real-ip = *.example.com
 ```
 
-`real-ip` 同 `always-real-ip`，条目进入 `dns.fake-ip-filter`，命中的域名返回真实 IP。
+`real-ip` 同 `always-real-ip`，条目写入 `dns.fake-ip-filter`；命中的域名返回真实 IP，不使用 fake-ip 地址。
 
-### <span class="concord-new-title">dns-server</span> {#dns-server}
+### dns-server {#dns-server}
 
 ```text
 dns-server = 223.5.5.5, system
 doh-server = https://dns.example.com/dns-query
 ```
 
-`dns-server` 的值是明文 DNS 服务器列表；与加密 DNS（`encrypted-dns-server` 或其别名）同时给出时两者都在 `dns.nameserver` 中，未带标记时 `dns-server` 的条目在加密 DNS 条目之前、两者都位于配置自身条目之后，只给其一时 `dns.nameserver` 中是该键的服务器。
+`dns-server` 的值是逗号分隔的 DNS 服务器列表，项可以是 IP 地址、`system`/`syslib`，也可以带 `udp://`、`tls://`、`https://` 等协议前缀；`h3://` 同样会转换为带 `h3=true` 的 `https://` 项。
+
+与加密 DNS（`encrypted-dns-server` 及其别名 `doh-server`、`doh3-server`、`doq-server`）同时出现时，两者合并进 `dns.nameserver`：没有标记的情况下先放本键的条目、再放加密 DNS 的条目，且都在配置原有条目之后；只写其中一者时，`dns.nameserver` 只追加该键的服务器。

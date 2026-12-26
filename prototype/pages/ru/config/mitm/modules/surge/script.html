@@ -1,0 +1,128 @@
+<span id="script" class="anchor-alias"></span>
+<p class="lead">Записи из раздела «[Script]» модуля дописываются к <code>mitm.script</code> профиля после строк, которые уже есть в профиле: модули идут в своём порядке, строки внутри модуля — построчно. Если раздел не указан, <code>mitm.script</code> профиля остаётся прежним. Отсутствующий или пустой <code>type</code> превращает строку в <code>generic</code>. Названия типов сравниваются без учёта регистра, а файл скрипта указывается в <a href="#script-path"><code>script-path</code></a> этой же строки.</p>
+<div class="codebox">
+<pre><code class="language-text">[Script]
+clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,script-path=https://cdn.test/clean.js
+clean2 = type=HTTP-RESPONSE,pattern=^https://api\.example\.com/,script-path=https://cdn.test/clean.js</code></pre>
+</div>
+<details class="script-reference" open><summary>Кратко: семь типов скриптов и параметры строки</summary>
+<div class="table-wrap">
+  <table>
+    <caption>Семь типов скриптов, которые принимает [Script]</caption>
+    <thead><tr><th scope="col"><code>type</code></th><th scope="col">В какой момент выполняется</th><th scope="col">Обязательное поле строки</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><code>http-request</code></th><td>Выполняется до того, как запрос уйдёт дальше; выбирается самая ранняя строка, у которой совпали шаблон URL и условия заголовков.</td><td><code>pattern</code></td></tr>
+      <tr><th scope="row"><code>http-response</code></th><td>Запускается, когда ответ уже получен, но ещё не передан клиенту; используется первая подходящая строка.</td><td><code>pattern</code></td></tr>
+      <tr><th scope="row"><code>cron</code></th><td>Срабатывает по расписанию в локальном времени либо по ручному вызову хоста с указанием имени.</td><td><code>cronexp</code></td></tr>
+      <tr><th scope="row"><code>event</code></th><td>Запускается при наступлении поддерживаемого системного события либо по вызову хоста по имени.</td><td><code>event-name</code></td></tr>
+      <tr><th scope="row"><code>generic</code></th><td>Вызывается хостом вручную по имени; строка без type или с пустым type тоже считается generic.</td><td>Не нужно</td></tr>
+      <tr><th scope="row"><code>rule</code></th><td>Вызывается по имени из правила и возвращает, подошло ли это правило.</td><td><a href="../../../rules/index.md#script" data-doc="config/rules/index.md">Правило <code>SCRIPT</code></a></td></tr>
+      <tr><th scope="row"><code>dns</code></th><td>Вызывается по имени через цель хоста и возвращает результат разрешения домена.</td><td><a href="host.md#script" data-doc="config/mitm/modules/surge/host.md">Цель <code>[Host]</code></a></td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="table-wrap">
+  <table>
+    <caption>Поля, которые понимает строка [Script]</caption>
+    <thead><tr><th scope="col">Поле</th><th scope="col">Что делает</th><th scope="col">Допустимая запись</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><code>type</code></th><td>Задаёт категорию скрипта и момент его запуска. Если поле отсутствует или пусто, используется generic; регистр букв не важен.</td><td>Любой из семи типов, перечисленных выше</td></tr>
+      <tr><th scope="row"><code>pattern</code></th><td>Регулярное выражение для URL HTTP-запроса, дополненное условиями заголовков.</td><td>Регулярное выражение для строк http-request или http-response</td></tr>
+      <tr><th scope="row"><code>requires-body</code></th><td>При значении true скрипт дожидается полного тела запроса или ответа; если поле пропущено или равно false, он стартует сразу после заголовков.</td><td><code>true</code> / <code>false</code></td></tr>
+      <tr><th scope="row"><code>cronexp</code></th><td>Cron-выражение для расписания в локальном времени.</td><td>Например, <code>0 9 * * *</code></td></tr>
+      <tr><th scope="row"><code>event-name</code></th><td>Выбирает системное событие для скрипта event; на остальные типы не влияет.</td><td><code>network-changed</code>, <code>engine-started</code>, <code>profile-reloaded</code></td></tr>
+      <tr><th scope="row"><code>enable</code></th><td>Значение false выключает строку; если false указан в enable или enabled, скрипт не выполняется.</td><td>Значение <code>false</code> сравнивается без учёта регистра</td></tr>
+      <tr><th scope="row"><code>enabled</code></th><td>Значение false выключает строку; если false указан в enabled или enable, скрипт не выполняется.</td><td>Значение <code>false</code> сравнивается без учёта регистра</td></tr>
+      <tr><th scope="row"><code>script-path</code></th><td>Обязательный путь к файлу скрипта для любого типа; HTTP(S) URL скачивается и кешируется в фоне.</td><td>Любое другое значение должно быть ключом в <code>attachments</code></td></tr>
+    </tbody>
+  </table>
+</div>
+</details>
+<section class="field-block">
+  <h2 id="http-request">http-request</h2>
+  <p>Выполняется до отправки запроса; из подходящих строк выполняется только первая, у которой совпали <code>pattern</code> и условия заголовков. Если задано <code>requires-body=true</code>, скрипт ждёт полного тела запроса; при пропуске поля или значении <code>false</code> он стартует сразу после получения заголовков запроса.</p>
+  <div class="codebox">
+  <pre><code class="language-text">check = type=http-request,pattern=^https://api\.example\.com/,requires-body=true,script-path=check.js
+check2 = type=http-request,pattern=^https://api\.example\.com/,requires-body=false,script-path=check.js</code></pre>
+  </div>
+</section>
+<section class="field-block">
+  <h2 id="http-response">http-response</h2>
+  <p>Запускается после получения ответа, но до передачи его клиенту; выполняется самая ранняя строка, где совпали <code>pattern</code> и условия заголовков. При <code>requires-body=true</code> скрипт ждёт полного тела ответа; если поле пропущено или равно <code>false</code>, запуск происходит сразу после прихода заголовков ответа.</p>
+  <div class="codebox">
+  <pre><code class="language-text">clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,script-path=clean.js
+clean2 = type=http-response,pattern=^https://api\.example\.com/,requires-body=false,script-path=clean.js</code></pre>
+  </div>
+</section>
+<section class="field-block">
+  <h2 id="cron">cron</h2>
+  <p>Срабатывает по расписанию в локальном времени, заданному выражением <code>cronexp</code> из этой строки. Сетевой трафик его не вызывает; хост также может запустить скрипт вручную по имени.</p>
+  <div class="codebox">
+  <pre><code class="language-text">daily = type=cron,cronexp="0 9 * * *",script-path=daily.js</code></pre>
+  </div>
+</section>
+<section class="field-block">
+  <h2 id="event">event</h2>
+  <p>Стартует при наступлении события, указанного в <a href="#event-name"><code>event-name</code></a> этой строки. Трафик его не вызывает, а хост может запустить скрипт вручную по имени.</p>
+  <div class="codebox">
+  <pre><code class="language-text">net = type=event,event-name=network-changed,script-path=net.js</code></pre>
+  </div>
+</section>
+<section class="field-block">
+  <h2 id="generic">generic</h2>
+  <p>Выполняется только при ручном вызове хостом по имени; строка, в которой поле <code>type</code> отсутствует или пусто, тоже относится к <code>generic</code> и не имеет автоматического условия запуска (<code>pattern</code>, <code>cronexp</code>, <code>event-name</code> не используются).</p>
+  <div class="codebox">
+  <pre><code class="language-text">tool = type=generic,script-path=tool.js
+tool2 = script-path=tool.js
+tool3 = type=,script-path=tool.js</code></pre>
+  </div>
+</section>
+<section class="field-block">
+  <h2 id="rule">rule</h2>
+  <p>Вызывается по имени из правила <a href="../../../rules/index.md#script" data-doc="config/rules/index.md"><code>SCRIPT</code></a>; результат скрипта решает, совпало ли правило. При совпадении исходящую политику задаёт само правило, а скрипт политику не выбирает.</p>
+  <div class="codebox">
+  <pre><code class="language-text">pick = type=rule,script-path=pick.js
+[Rule]
+SCRIPT,pick,Proxy</code></pre>
+  </div>
+</section>
+<section class="field-block">
+  <h2 id="dns">dns</h2>
+  <p>Вызывается по имени, когда цель <code>script:&lt;имя&gt;</code> указана в разделе <a href="host.md#script" data-doc="config/mitm/modules/surge/host.md"><code>[Host]</code></a>. Скрипт возвращает результат разрешения для этого домена; сама запись определяет только, какой домен разрешается.</p>
+  <div class="codebox">
+  <pre><code class="language-text">resolve = type=dns,script-path=resolve.js
+[Host]
+api.example.com = script:resolve</code></pre>
+  </div>
+</section>
+<section class="field-block">
+  <h2 id="event-name">event-name</h2>
+  <p>Задаёт событие, которое запускает скрипт <code>event</code>. Поддерживаются значения <code>network-changed</code> (смена сети), <code>engine-started</code> (запуск движка), <code>profile-reloaded</code> (перезагрузка конфигурации). Это поле влияет только на скрипты <code>event</code>; остальные типы по имени события не запускаются. Неизвестное имя отклоняется.</p>
+  <div class="codebox">
+  <pre><code class="language-text">net = type=event,event-name=network-changed,script-path=net.js
+net2 = type=event,event-name=engine-started,script-path=net.js
+net3 = type=event,event-name=profile-reloaded,script-path=net.js</code></pre>
+  </div>
+</section>
+<section class="field-block">
+  <h2 id="enable">enable</h2>
+  <p>Если указано <code>enable=false</code> (<code>false</code> сравнивается без учёта регистра), скрипт не выполняется; при любом другом значении или отсутствии поля строка работает по своему <code>type</code>. Кроме того, скрипт не запустится, если <a href="#enabled"><code>enabled</code></a> равен <code>false</code>.</p>
+  <div class="codebox">
+  <pre><code class="language-text">clean = type=http-response,pattern=^https://api\.example\.com/,enable=false,script-path=clean.js</code></pre>
+  </div>
+</section>
+<section class="field-block">
+  <h2 id="enabled">enabled</h2>
+  <p>Если указано <code>enabled=false</code> (<code>false</code> сравнивается без учёта регистра), скрипт не выполняется; при любом другом значении или отсутствии поля строка работает по своему <code>type</code>. Кроме того, скрипт не запустится, если <a href="#enable"><code>enable</code></a> равен <code>false</code>.</p>
+  <div class="codebox">
+  <pre><code class="language-text">clean = type=http-response,pattern=^https://api\.example\.com/,enabled=false,script-path=clean.js</code></pre>
+  </div>
+</section>
+<section class="field-block">
+  <h2 id="script-path">script-path</h2>
+  <p>Файл, который выполняется при срабатывании строки; его путь не зависит от <code>type</code> (<code>type</code> задаёт только момент запуска). HTTP(S) URL скачивается и кешируется в фоне, а любое другое значение ищется среди ключей <code>attachments</code>. Если подходящего вложения нет, строка игнорируется.</p>
+  <div class="codebox">
+  <pre><code class="language-text">clean = type=http-response,pattern=^https://api\.example\.com/,script-path=https://cdn.test/clean.js
+daily = type=cron,cronexp="0 9 * * *",script-path=daily.js</code></pre>
+  </div>
+</section>

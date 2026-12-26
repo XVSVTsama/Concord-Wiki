@@ -1,14 +1,14 @@
 ---
-description: "Concord MITM Loon plugins: [Argument] declarations, legacy and new-style [Rewrite] lines, new-style script lines."
+description: "Structure, arguments, rules, rewrites, and script syntax of the Concord MITM Loon plugin module."
 ---
 
-# <span class="concord-new-title">Loon plugins</span> <span class="concord-new-badge">✦ New in Concord</span> {#loon}
+# Loon plugins {#loon}
 
 ```text
 #!name=Example
 [Argument]
-enabled = switch,true,tag=Enable
-host = input,api.example.com,tag=API host
+enabled = switch,true,tag=启用
+host = input,api.example.com,tag=接口域名
 [Rule]
 DOMAIN-SUFFIX,example.com
 [Rewrite]
@@ -21,32 +21,34 @@ cron "0 9 * * *" then script("https://cdn.test/daily.js") with tag="Daily"
 hostname = api.example.com, ads.example.com
 ```
 
-A Loon plugin is a collection of configuration for rules, rewrites, and scripts. It can contain `[General]`, `[Rule]`, `[Rewrite]`, `[Host]`, `[Script]`, and `[MITM]`. A plugin rule without a policy defaults to `DIRECT`; plugin rules can use `DIRECT`, the `REJECT` family, and `PROXY`, where `PROXY` means the policy group selected by the user.
+A Loon plugin places rules, rewrites, scripts, and argument declarations in several sections and attaches to Concord as a module. A plugin can write `[General]`, `[Rule]`, `[Remote Rule]`, `[Rewrite]`, `[Host]`, `[Script]`, `[MITM]`, and other sections at the same time; each line is read according to Loon syntax and then merged into the corresponding list in the configuration.
 
-## <span class="concord-new-title">Arguments</span> {#argument}
+A rule without a policy is treated as `DIRECT`; when `DIRECT` or the built-in `REJECT` family is written, that policy is used directly, and other names are passed to `module-policy` for mapping, falling back to an outbound of the same name when unmapped.
 
-See [Arguments](argument.md).
+## Arguments {#argument}
 
-## <span class="concord-new-title">General aliases and differences</span> {#general-aliases}
+See [Arguments](argument.md) for the declaration and reference rules of the `[Argument]` section.
 
-See [General aliases and differences](general.md).
+## General configuration aliases and differences {#general-aliases}
 
-## <span class="concord-new-title">Rules</span> {#rule-remote-rule}
+See [General configuration aliases and differences](general.md) for how each key in `[General]` corresponds to configuration fields.
 
-See [Rules](rule.md).
+## Rules {#rule-remote-rule}
 
-## <span class="concord-new-title">Remote rule sets</span> {#remote-rule}
+See [Rules](rule.md) for the matching rules, policy omission, and options of `[Rule]` lines.
 
-See [Remote rule sets](remote-rule.md).
+## Remote rule sets {#remote-rule}
 
-## <span class="concord-new-title">Rewrite (legacy syntax)</span> {#rewrite-legacy}
+See [Remote rule sets](remote-rule.md) for which parameters the `[Remote Rule]` section accepts and how lines are enabled.
 
-See [Rewrite (legacy syntax)](rewrite-legacy.md).
+## Rewrite (legacy syntax) {#rewrite-legacy}
 
-## <span class="concord-new-title">Rewrite (new syntax)</span> {#rewrite-new}
+See [Rewrite (legacy syntax)](rewrite-legacy.md) for legacy `[Rewrite]` actions such as `reject`, `header-add`, and `mock-response-body`.
 
-See [Rewrite (new syntax)](rewrite-new.md).
+## Rewrite (new syntax) {#rewrite-new}
 
-## <span class="concord-new-title">Scripts (new syntax)</span> {#script-new}
+See [Rewrite (new syntax)](rewrite-new.md) for `[Rewrite]` lines in the `request if … then …` and `response if … then …` forms.
 
-See [Scripts (new syntax)](script.md).
+## Scripts (new syntax) {#script-new}
+
+See [Scripts (new syntax)](script.md) for the syntax of script lines such as `request`, `response`, `cron`, `generic`, and `network-changed`.

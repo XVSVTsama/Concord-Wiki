@@ -27,92 +27,139 @@ tun:
   # exclude-uid: [1000]
   # exclude-src-port: [53]
   # exclude-dst-port: [53]
+  # auto-redirect: false # desktop Linux only; redirects TCP automatically, needs auto-route, default false
+  # auto-redirect-input-mark: 8227 # 0x2023, 0 uses the default
+  # auto-redirect-output-mark: 8228 # 0x2024, 0 uses the default
+  # auto-redirect-iproute2-fallback-rule-index: 32768 # 0 uses the default
+  # route-address-set: [cn] # ipcidr rule-provider names, nftables mode only
+  # route-exclude-address-set: [private] # excluded ipcidr rule-provider names
+  # gso: false # Linux offload is always enabled; false only logs an info note
 ```
 
-TUN needs the permissions the platform requires to create the device and modify routes.
-ICMP echo is forwarded; only echo replies come back.
+Creating the TUN device and modifying system routes requires the corresponding permissions granted by the platform.
+ICMP echo requests entering TUN are forwarded out, but only the received echo replies are returned to the sender.
 
 ## enable
 
-Enable TUN; default `false`.
+Whether to enable TUN; default `false`.
 
 ## device
 
-TUN interface name; assigned by the system by default. On macOS only `utun` followed by a number can be used, such as `utun0`.
+Name of the TUN network interface; the system names it when unspecified. macOS accepts only names of `utun` followed by a number, for example `utun0`. On Windows the adapter's GUID is derived from its name as in mihomo and sing-box, so Windows keeps one network profile for it across restarts; profiles older Concord builds left behind with a random GUID each time (`Network 2`, `Network 3`, and so on) are not removed.
 
 ## mtu
 
-Maximum transmission unit; default `9000`.
+Maximum transmission unit used by TUN; when unset or set to `0`, it takes `9000`.
 
 ## auto-route
 
-Automatically set up global routes so all traffic is routed into the TUN interface; default `true`.
-When enabled, on desktop platforms TUN also becomes the system DNS resolver.
+Automatically configure global routes so that all system traffic enters the TUN interface; default `true`.
+When enabled, system DNS on desktop platforms is also handled through TUN.
+Starting and stopping `auto-route` also works on a Linux kernel built or booted without IPv6.
 
 ## auto-detect-interface
 
-Automatically select the egress interface; default `true`.
+Automatically detect the interface used for outbound traffic; default `true`.
 
 ## strict-route
 
-Apply strict routing rules when `auto-route` is enabled; default `false`.
+Enable stricter routing rules while `auto-route` is in effect; default `false`.
 
-*On Linux*: makes address families not carried by TUN unreachable, preventing address leaks.
+*On Linux*: sets unreachable rules for address families for which TUN has no address, preventing traffic from leaking through paths outside the tunnel.
 
-*On Windows*: adds firewall rules that permit this process and the TUN interface, and block port 53 on other interfaces; when TUN has no IPv6 address, IPv6 is blocked (neighbor discovery excepted).
+*On Windows*: allows traffic of this process and the TUN interface through the firewall, and blocks port 53 on other interfaces; if TUN has no IPv6 address, IPv6 is also blocked (neighbor discovery messages excepted).
 
 *On macOS*: has no effect.
 
 ## dns-hijack
 
-DNS hijack list; default `[0.0.0.0:53]`.
-Matching connections (UDP and TCP) are handed to the internal [DNS](../dns/index.md) module.
+List of DNS targets to hijack; default `[0.0.0.0:53]`.
+Matching connections, whether UDP or TCP, are handed to the internal [DNS](../dns/index.md) module.
 
-Each entry is `address:port`; `any:53` means port 53 on any address.
-A protocol prefix can be included, such as `tcp://any:53`. The prefix does not change the hijack scope; both UDP and TCP are hijacked.
+Each entry is written `address:port`, where `any:53` means port 53 on any address.
+Entries can carry a protocol prefix, such as `tcp://any:53`; the prefix does not narrow the matching scope — UDP and TCP to the same address are both hijacked.
 
-* On macOS / Windows, requests to a LAN DNS server go directly over the LAN interface and do not enter TUN, so `dns-hijack` does not apply to them
-* Android Private DNS uses DNS-over-TLS (port 853) and does not go through the port-53 matching of `dns-hijack`
+* On macOS and Windows, queries to a LAN DNS server are sent directly out the LAN interface without passing through TUN, so `dns-hijack` cannot match them
+* Android's Private DNS runs DNS-over-TLS on port 853 and is not captured by a `dns-hijack` that matches only port 53
 
 ## route-address
 
-When `auto-route` is enabled, route custom subnets instead of the default route. A CIDR list.
+When `auto-route` is enabled, use this CIDR list to specify custom subnets to route instead of the default route.
 
 ## route-exclude-address
 
-When `auto-route` is enabled, exclude custom subnets. A CIDR list.
+When `auto-route` is enabled, CIDR ranges in this list do not enter the TUN route.
 
-The legacy spellings `inet4-route-address`, `inet6-route-address`, `inet4-route-exclude-address` and `inet6-route-exclude-address` still work.
-Their entries are appended to the corresponding `route-address` / `route-exclude-address` lists.
+The legacy `inet4-route-address`, `inet6-route-address`, `inet4-route-exclude-address` and `inet6-route-exclude-address` still work; their contents are merged into the corresponding `route-address` / `route-exclude-address` rather than overriding the new fields.
+
+## auto-redirect
+
+Effective only on desktop Linux, disabled by default (`false`), and requires `auto-route` to be enabled as well. When enabled, TCP connections that would originally be captured by TUN are redirected by the kernel to a listening port of the core and then routed by their original destination address; in the TUN inbound they appear as `Redir` traffic. UDP and ICMP still go through TUN.
+
+Rules are implemented with nftables first, stored in the `inet concord` table: where the kernel supports owned tables (Linux 5.12 and later), the rules are removed automatically when the process exits; older kernels that refuse the owner flag (such as 5.10 and 5.11) fall back to an unowned table and depend on the later cleanup. In nftables mode, OpenWrt's fw4 accepts the device in the `input` and `forward` chains through `/etc/nftables.d/0-concord-auto-redirect.nft`, and the change takes effect after running `fw4 reload`; Docker inserts the allow rules at the head of the `DOCKER-USER` chain and re-inserts them after the chain is rebuilt.
+
+When the system has no nftables, or the environment variable `DISABLE_NFTABLES` is true, `iptables-restore` is used instead to create `concord-*` chains; in that case `iptables` and `iptables-restore` must be located in `/usr/sbin`, `/usr/bin`, `/sbin` or `/bin`. Only the nftables backend supports `route-address-set` and `route-exclude-address-set`. The iptables backend likewise accepts the device's traffic through its `concord-input` and `concord-forward` chains in the filter table. If neither backend is available, or iptables rejects the rules, TUN still starts, only without redirection, and logs a warning without setting any mark.
+
+iptables rules, the fw4 file and Docker allow entries do not disappear automatically when the process exits. They are cleared when TUN stops normally; after a core that was killed, they are removed by the next core that starts a TUN with `auto-route`, with or without `auto-redirect`, or that initializes for the first time running as root; iptables rules and the fw4 file are removed only by a core running as root. Either entry also removes the rules of another core still running in the namespace. Until then the rules stay: with the iptables backend, redirected TCP and hijacked DNS fail until the core runs again.
+
+A network namespace runs one set of `auto-redirect` rules, whichever backend is used, since the rules have fixed names, but a second core there is not detected as a conflict: below Linux 5.12 or with iptables, the later core's TUN replaces the earlier one's rules and either one stopping removes them; with nftables on Linux 5.12 or later, the later core's TUN fails to start while the table of the same name still has its owner.
+
+## auto-redirect-input-mark
+
+Mark for the input direction; default `0x2023` (8227), and `0` uses the default. It is used only when nftables `auto-redirect` also configures `route-address-set` or `route-exclude-address-set`. After defaults are filled in, the input mark and the output mark must not be equal, otherwise the configuration is refused; in this address-set mode, the top-level `routing-mark` must also be `0` or equal to the output mark, and other values are likewise refused.
+
+## auto-redirect-output-mark
+
+Mark for the output direction; default `0x2024` (8228), and `0` uses the default. Connections initiated by the core itself are also given this mark. The remaining constraints are the same as for `auto-redirect-input-mark`.
+
+## auto-redirect-iproute2-fallback-rule-index
+
+Index of the iproute2 fallback rule; default `32768`, and `0` keeps the default value. This index is used only in nftables mark mode.
+
+## route-address-set
+
+This is a list of names of `ipcidr` rule providers, merged in the order written; effective only on desktop Linux, with `auto-redirect` enabled and nftables in use. As soon as either this list or `route-exclude-address-set` is non-empty, the capture scope is determined by nftables instead, and packets entering TUN are marked with a mark; TUN's own policy routing no longer determines the scope. If a name in the list has no corresponding provider, the configuration is refused; a provider whose `behavior` is not `ipcidr` contributes no ranges; updates to provider contents take effect immediately on the running TUN. If an address family has no ranges in `route-address-set`, all traffic of that address family enters redirection.
+
+## route-exclude-address-set
+
+Another list of `ipcidr` rule-provider names; ranges given here are not redirected. The conditions for taking effect and the rules for entering mark mode are the same as for `route-address-set`.
 
 ## congestion-controller
 
-TCP congestion control algorithm inside TUN; one of `cubic/reno/bbr`, default `cubic`.
+Congestion control algorithm of the TCP stack inside TUN; `cubic`, `reno` or `bbr` can be set, default `cubic`.
 
 ## udp-timeout
 
-UDP NAT expiry time in seconds; default `300`.
+Expiry time of UDP NAT entries, in seconds; default `300`. This sets only the NAT entries in the TUN's own UDP stack; the idle lifetime of outbound UDP flows cannot be configured: a flow whose first datagram is a DTLS record or that the QUIC sniffer identifies stays 30 seconds, and others follow the destination port — 53, 123 and 3478 stay 10 seconds, 443 stays 30 seconds, and any other port stays 5 minutes. When flows share one outbound session, the session keeps the longest timeout of any flow bound to it.
 
 ## disable-icmp-forwarding
 
-Disable ICMP forwarding; default `false`.
+Disables ICMP forwarding when set to `true`; default `false`.
 
-## include-interface / exclude-interface
+## gso
 
-`include-interface` restricts which interfaces are routed; `exclude-interface` excludes interfaces from routing.
-Neither restricts anything by default; when `include-interface` is non-empty, `exclude-interface` is ignored.
-Linux only, and requires `auto-route`.
+On Linux, the core always enables offload whenever the device supports it, regardless of `gso`. Therefore writing `gso: false` only produces an `info` message stating that offload remains enabled; other platforms have no offload.
 
-## include-uid / exclude-uid
+## include-interface
 
-`include-uid` routes only the listed users' traffic; `exclude-uid` excludes the listed users.
-Neither restricts anything by default.
+Route only traffic entering from the given interfaces. Unrestricted by default; this setting is effective only on Linux and requires `auto-route` to be enabled.
 
-!!! note ""
-    UID rules are supported only on Linux and require `auto-route`.
+## exclude-interface
 
-## exclude-src-port / exclude-dst-port
+Keeps traffic from the given interfaces out of the TUN route. No interface is excluded by default; if `include-interface` is non-empty, this field is ignored. Effective only on Linux, and requires `auto-route`.
 
-Exclude traffic from TUN routing by source or destination port.
-Lists of port numbers; neither restricts anything by default.
-Linux only, and requires `auto-route`.
+## include-uid
+
+Route only traffic of processes with the specified UIDs. Unrestricted by default; supported only on Linux and requires `auto-route` to be enabled.
+
+## exclude-uid
+
+Excludes traffic of processes with the specified UIDs from routing. Unrestricted by default; supported only on Linux and requires `auto-route`.
+
+## exclude-src-port
+
+Source ports in the list are not routed by TUN. Unrestricted by default; effective only on Linux and requires `auto-route` to be enabled.
+
+## exclude-dst-port
+
+Destination ports in the list are not routed by TUN. Unrestricted by default; effective only on Linux and requires `auto-route`.

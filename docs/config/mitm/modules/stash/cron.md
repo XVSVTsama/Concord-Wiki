@@ -1,6 +1,6 @@
-# <span class="concord-new-title">定时任务</span> <span class="concord-new-badge">✦ Concord 新增</span> {#cron}
+# 定时任务 {#cron}
 
-`cron` 下只有 `script` 一个键，脚本本体由顶层 [`script-providers`](script-providers.md#script-providers) 按名给出：
+`cron` 段只识别 `script` 一个键；定时脚本的本体由顶层 [`script-providers`](script-providers.md#script-providers) 按名称提供：
 
 ```yaml
 cron:
@@ -13,42 +13,40 @@ script-providers:
     url: https://cdn.test/daily.js
 ```
 
-## <span class="concord-new-field">script</span> {#cron-script}
+## script {#cron-script}
 
-类型：列表，每项是一个映射，省略时无定时脚本。每项通过 `name` 引用 `script-providers` 中的脚本，使用五段或六段 cron 表达式触发；列表顺序即声明顺序，各项独立计时。
+类型：列表，每项是一个映射，省略时不注册任何定时脚本。每项通过 `name` 引用 `script-providers` 中的同名脚本，并由五段或六段 cron 表达式触发；列表顺序就是声明顺序，各项独立计算下一次运行时间。
 
-### <span class="concord-new-field">name</span> {#cron-name}
+### name {#cron-name}
 
 ```yaml
     - name: daily
 ```
 
-类型：字符串，必填；脚本名，也是 `script-providers` 的键，运行的本体取同名项的 `url`、`path` 或 `payload`。
+类型：字符串，必填。它是脚本名，也是 `script-providers` 的键；运行时读取同名提供者的 `url`、`path` 或 `payload`。
 
-### <span class="concord-new-field">cron</span> {#script-cron}
+### cron {#script-cron}
 
 ```yaml
       cron: "0 9 * * *"
 ```
 
-类型：字符串，必填；五段依次为分、时、日、月、周，六段时首段为秒，按本地时间触发。例如 `*/5 * * * *` 每 5 分钟运行一次。
+类型：字符串，必填。五段依次表示分、时、日、月、周，六段时在最前面增加秒，按设备本地时间触发；例如 `*/5 * * * *` 每 5 分钟运行一次。
 
-每段可写 `*`、`?`、单值、逗号列表、`a-b` 范围、`/步长`；月可写 `jan` 至 `dec`，周可写 `sun` 至 `sat` 且 `0` 与 `7` 都是周日，日与周都限定时任一命中即运行。
+每个字段都可写 `*`、`?`、单值、逗号列表、`a-b` 范围和 `/步长`。月份可使用 `jan` 至 `dec`，星期可使用 `sun` 至 `sat`，且 `0` 和 `7` 都表示周日；当“日”和“周”字段都受限时，任一命中就会触发。设备休眠错过多个触发时刻时，恢复后只会补跑一次；如果同一脚本上一次尚未结束，本次触发会被跳过。
 
-设备休眠错过多个时刻时醒来只补跑一次；上一次还没跑完时本次跳过。
-
-### <span class="concord-new-field">timeout</span> {#cron-timeout}
+### timeout {#cron-timeout}
 
 ```yaml
       timeout: 10
 ```
 
-类型：数字（秒），可带小数，省略时脚本默认超时 `5` 秒；单次运行的超时秒数，上限 `3600` 秒、写得更大按 `3600` 计，含义与 [`http.script` 的 `timeout`](script.md#script-timeout) 相同。
+类型：数字，单位为秒，可带小数。省略时使用脚本默认的 5 秒；它限制单次运行的时长，上限为 3600 秒，超过时按 3600 秒处理，语义与 [`http.script` 的 `timeout`](script.md#script-timeout) 相同。
 
-### <span class="concord-new-field">argument</span> {#cron-argument}
+### argument {#cron-argument}
 
 ```yaml
       argument: "region=${args.region}"
 ```
 
-类型：字符串，省略时为空；传给脚本的参数，脚本以 `$argument` 读取，含 `${args.<名>}` 时先按[填充规则](arguments.md#args-fill)替换。
+类型：字符串，省略时脚本中不存在 `$argument`。这是传给脚本的参数，脚本侧通过 `$argument` 读取；如果包含 `${args.<名>}`，会先按[参数填充规则](arguments.md#args-fill)展开。

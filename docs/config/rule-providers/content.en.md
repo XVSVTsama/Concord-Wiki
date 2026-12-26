@@ -1,20 +1,22 @@
 # rule-providers File Content
 
-Rule providers are divided by `behavior` into `classical`, `domain`, and `ipcidr`, and by `format` into `yaml`, `text`, `mrs`, and `domain-set`.
+A rule collection uses `behavior` to distinguish entry meanings (`classical`, `domain`, `ipcidr`) and `format` to distinguish file organization (`yaml`, `text`, `mrs`, `domain-set`).
 
-`yaml` lists entries line by line under the `payload:` (or `rules:`) key. `text` and `domain-set` list entries line by line, skipping empty lines and lines starting with `#` or `//`. `mrs` is a binary format used only for `domain` and `ipcidr`.
+`yaml` lists entries line by line under a `payload:` (or `rules:`) key; `text` and `domain-set` write entries line by line directly, and empty lines and lines starting with `#` or `//` are ignored. `mrs` is a binary format and can only be used for `domain` and `ipcidr`. The three behaviors handle errors the same way: entries that fail to parse are skipped with a warning, and the remaining entries continue to take effect.
 
 ## classical
 
-A `classical` entry is the condition part of a [routing rule](../rules/index.md) without a target, such as `DOMAIN-SUFFIX,google.com`. The target is decided by the `RULE-SET` rule that references it.
+Each item in a `classical` collection is the condition part of a [routing rule](../rules/index.md), without its own target, such as `DOMAIN-SUFFIX,google.com`; where it goes is determined by the `RULE-SET` rule that references this collection.
 
-Entries may carry the additional parameters `no-resolve`, `src`, and `extended-matching`. Inside logical rules, only `no-resolve` and `src` are recognized.
+Entries may carry the `no-resolve`, `src`, and `extended-matching` parameters; when written inside a logic rule, only `no-resolve` and `src` are recognized.
 
-The supported rule types are the same as in `rules`, but `MATCH`, `SUB-RULE`, and `SCRIPT` must not appear, including inside logical rules.
+Regular expressions in conditions match with Rust `regex` semantics; an entry whose regular expression fails to compile is skipped with a warning, and the remaining entries stay in effect.
 
-`RULE-SET` cannot be an entry on its own; it can only appear inside `AND` / `OR` / `NOT`, and the referenced provider must declare `behavior: domain` or `ipcidr`.
+Available rule types are the same as in `rules`, but `MATCH`, `SUB-RULE`, and `SCRIPT` must not appear, and are likewise not allowed inside logic rules.
 
-Entries that cannot be parsed are skipped with a warning, and the rest take effect as usual.
+`RULE-SET` cannot appear as a top-level entry on its own; it can only appear inside `AND` / `OR` / `NOT`, and the referenced collection must explicitly declare `behavior: domain` or `ipcidr`.
+
+
 
 === "yaml"
     ```{.yaml linenums="1"}
@@ -43,14 +45,14 @@ Entries that cannot be parsed are skipped with a warning, and the rest take effe
 
 ## domain
 
-A `domain` entry is a domain wildcard pattern:
+A `domain` collection treats each line as a domain wildcard pattern:
 
-- `books.itunes.apple.com` matches only that domain itself;
-- `+.example.com` matches `example.com` and all of its subdomains;
-- `.blogger.com` matches only subdomains of `blogger.com`, not `blogger.com` itself;
-- the `*` in `*.example.com` matches only one label, such as `www.example.com`, not `a.b.example.com` and not `example.com` itself; `*` must occupy a whole label, so `*.*.microsoft.com` matches two labels.
+- `books.itunes.apple.com`: matches only this exact domain;
+- `+.example.com`: matches `example.com` and all of its subdomains;
+- `.blogger.com`: matches the subdomains of `blogger.com`, but not `blogger.com` itself;
+- `*.example.com`: `*` here covers only one label, for example matching `www.example.com` but not `a.b.example.com` and not `example.com` itself; `*` must occupy a whole label, so `*.*.microsoft.com` therefore represents two levels.
 
-Entries that cannot be parsed are skipped with a warning, and the rest take effect as usual.
+
 
 === "yaml"
     ```{.yaml linenums="1"}
@@ -69,13 +71,13 @@ Entries that cannot be parsed are skipped with a warning, and the rest take effe
 
 ### domain-set
 
-`format: domain-set` is the same as a `domain` provider in `text` format, with one difference: a line starting with `.` also covers the domain itself, so `.example.com` is equivalent to `+.example.com` in `text`.
+`format: domain-set` is read in basically the same way as a `text` `domain` collection; the only difference is the leading dot: a line starting with `.` also includes the domain itself, so `.example.com` is equivalent to `+.example.com` in the `text` form.
 
 ## ipcidr
 
-An `ipcidr` entry is an IP network with a prefix length, IPv4 or IPv6, such as `10.0.0.1/32`. Bare IP addresses are not recognized, except during inference when `behavior` is omitted; see below.
+Each line of an `ipcidr` collection is an IP network with a prefix length, for both IPv4 and IPv6, such as `10.0.0.1/32`. A bare IP without a prefix length is not accepted in this declaration form; it is recognized only when `behavior` is omitted and inferred from content, as described in the next section.
 
-Entries that cannot be parsed are skipped with a warning, and the rest take effect as usual.
+
 
 === "yaml"
     ```{.yaml linenums="1"}
@@ -90,9 +92,9 @@ Entries that cannot be parsed are skipped with a warning, and the rest take effe
     10.0.0.1/32
     ```
 
-## When behavior and format are omitted
+## When omitted
 
-Both `behavior` and `format` can be omitted and inferred from the content:
+Both `behavior` and `format` may be omitted, and the parser determines them from the content:
 
-- Format: content with an `.mrs` file header is recognized as `mrs`, content with a `payload:` or `rules:` key as `yaml`, and everything else as `text`; `domain-set` is not inferred and must be given explicitly. When `format` is omitted, the flow form `payload: [a.com, b.com]` and the JSON form are also recognized; when `format: yaml` is given explicitly, only line-by-line `- entry` items are recognized. Content starting with `<` and YAML mappings without a `payload:` / `rules:` key are rejected.
-- Behavior: rule-line entries are `classical`, except that entries that are all `DOMAIN` and `DOMAIN-SUFFIX` with plain domain values are `domain` (a value such as `DOMAIN-SUFFIX,+.example.com` or `DOMAIN,*.example.com` is not a plain domain and infers `classical`), and entries that are all `IP-CIDR` and `IP-CIDR6` with a prefix length are `ipcidr` (a bare IP such as `IP-CIDR,10.0.0.1` has no prefix length and infers `classical`); bare domain lines form a `domain` provider, and bare network and bare IP lines form an `ipcidr` provider; when the two are mixed, both domains and networks are matched and the inferred `behavior` is recorded as `classical`.
+- Format: if the content has an `.mrs` file header (zstd), it is treated as `mrs`; if it contains a `payload:` or `rules:` key, it is treated as `yaml`; otherwise it is handled as `text`. `domain-set` is not inferred automatically and must be declared explicitly. When `format` is not written, the flow form `payload: [a.com, b.com]` and JSON documents are also supported; when `format: yaml` is written explicitly, only line-by-line `- entry` items are read. Content starting with `<`, and YAML mappings without a `payload:` / `rules:` key, fail to load.
+- Behavior: if there are rule lines (entries containing commas), they are usually handled as `classical`; however, if all lines are `DOMAIN` and `DOMAIN-SUFFIX` whose values are ordinary domains, it is inferred as `domain` (values containing wildcards such as `DOMAIN-SUFFIX,+.example.com` and `DOMAIN,*.example.com` do not count as ordinary domains and are still inferred as `classical`); if all lines are `IP-CIDR` and `IP-CIDR6` with prefix-length values, it is inferred as `ipcidr` (the bare IP in `IP-CIDR,10.0.0.1` lacks a prefix length and is inferred as `classical`). Bare domain lines without commas form a `domain` collection, and bare network and bare IP lines form an `ipcidr` collection; if bare domains and bare IPs appear together, the generated collection matches both domains and networks, and `behavior` is recorded as `classical`.

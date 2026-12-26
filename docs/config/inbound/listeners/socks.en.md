@@ -6,7 +6,7 @@ listeners:
     type: socks
     port: 7891
     listen: 0.0.0.0
-    # routing-mark: 0 # set routing-mark on the listening socket (Linux / Android only)
+    # routing-mark: 0 # sets routing-mark on the listening socket (Linux / Android only)
     udp: true
     users:
       - username: username1
@@ -19,10 +19,10 @@ listeners:
 
 ### udp
 
-Whether to listen for UDP (SOCKS5 UDP ASSOCIATE); default `true`.
+Whether to enable UDP (SOCKS5 UDP ASSOCIATE); default `true`.
 
 ### users
 
-User authentication list; each entry has `username` and `password`.
-When omitted, the global [user authentication](../port.md#authentication) applies. When set, this list takes precedence; `users: []` means no authentication.
-The matched username can be used in `IN-USER` rules.
+User authentication list; each entry contains `username` and `password`.
+When omitted, the global [user authentication](../port.md#authentication) is used; once written as a list, this Listener's list takes precedence, where `users: []` means no authentication.
+A username that passes authentication can be used in `IN-USER` rules.

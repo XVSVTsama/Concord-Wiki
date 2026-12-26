@@ -1,6 +1,6 @@
-# <span class="concord-new-title">通用设置</span> {#general}
+# 通用设置 {#general}
 
-`[General]` 保存 DNS、代理绕过和 Surge VIF 等全局设置。键名不区分大小写；未写出的键沿用配置原值。
+`[General]` 段承载 DNS、系统代理绕过和 Surge VIF 等全局项。键名大小写均可识别，模块中没有出现的键继续沿用配置里的现有值。
 
 ```text
 [General]
@@ -12,37 +12,39 @@ tun-excluded-routes = 192.168.0.0/16
 tun-included-routes = 10.0.0.0/8
 ```
 
-在模块中，列表值可用 `%INSERT%` 放到配置列表前、`%APPEND%` 放到配置列表后；不写标记时替换该列表。
+模块里的列表值可以加 `%INSERT%` 前缀插到配置列表前面，或加 `%APPEND%` 前缀接在配置列表后面；都不写时，该列表由模块内容整体替换。`force-http-engine-hosts` 和 `tun-included-routes` 不遵循这套位置规则：前缀不会改变摆放位置，值只按书写顺序不断累积。
 
-## DNS
-#dns
+## DNS {#dns}
 
 ### `dns-server`
 
-普通 DNS 服务器的逗号分隔列表，可写 IP、`IP:端口` 或 `system`。
+以逗号分隔的一组普通 DNS 服务器，条目语法和 `encrypted-dns-server` 一致。可填 IP 地址、`IP:端口`，也可以直接写 `system`/`syslib` 或 `udp://`、`tcp://`、`tls://`、`https://`、`http://`、`quic://`、`dhcp://`、`rcode://`、`h3://` 这类带协议的地址；协议地址在 `://` 后必须还有内容。系统的 DNS 只写裸 `system` 或 `syslib`，读取时会转换为 `system://`。
 
 ```text
-dns-server = 223.5.5.5, 223.5.5.5:5353, system
+dns-server = 223.5.5.5, 223.5.5.5:5353, system, https://dns.example/dns-query
 ```
+
+如果模块只声明了这一项，这些服务器会按 `%INSERT%`/`%APPEND%` 标记并入配置的 `dns.nameserver`。两项同时出现时，`dns.nameserver` 的内容全部来自 `encrypted-dns-server`；而 `dns-server` 中纯 IP 以及 `system`/`syslib` 形式的条目前往配置的 `dns.default-nameserver`，URL 写法会被排除在外。没有写出的列表保持原样。
 
 ### `encrypted-dns-server`
 
-加密 DNS URL 列表，支持 `https://`、`h3://`、`quic://`、`tls://` 和 `tcp://` 等形式。
+一组加密 DNS 地址，语法仍与 `dns-server` 相同；常用 `https://`、`h3://`、`quic://`、`tls://`、`tcp://` 等协议。
 
 ```text
 encrypted-dns-server = https://dns.example/dns-query
 ```
 
-## 常用网络键
-#network
+当模块里还写了 `dns-server` 时，最终 `dns.nameserver` 仅采用本项列出的服务器。
+
+## 常用网络键 {#network}
 
 | 键 | 作用 |
 | --- | --- |
-| `skip-proxy` | 指定域名或地址绕过系统代理设置；在 iOS 上由 VIF 接管 |
-| `always-real-ip` | 对匹配的主机返回真实 IP，不返回 fake IP |
-| `tun-excluded-routes` | 从 Surge VIF 排除 IPv4/IPv6 CIDR |
-| `tun-included-routes` | 将指定 IPv4/IPv6 CIDR 加入 Surge VIF 路由 |
-| `force-http-engine-hosts` | 让明文 HTTP 主机强制经过 HTTP 引擎；不解密 TLS |
+| `skip-proxy` | 声明不经过系统代理的域名、地址或 CIDR，结果写入 `bypass-domain` |
+| `always-real-ip` | 对命中的主机返回真实地址而非 fake IP，结果写入 `dns.fake-ip-filter` |
+| `tun-excluded-routes` | 把 IPv4/IPv6 CIDR 从路由中剔除，结果写入 `route-exclude-address` |
+| `tun-included-routes` | 把指定 IPv4/IPv6 CIDR 纳入路由，结果写入 `route-address` |
+| `force-http-engine-hosts` | 解析出的主机写入模块视图的 `force-http-hostname`，交由宿主查看和决定，核心运行时并不直接使用 |
 
 ```text
 [General]
@@ -51,4 +53,4 @@ always-real-ip = %APPEND% *.example.com
 force-http-engine-hosts = api.example.com:8080
 ```
 
-`skip-proxy` 是系统代理绕过设置，不等同于让规则直接连接。`tun-included-routes` 与 `tun-excluded-routes` 只影响 VIF 流量。
+`skip-proxy` 只配置系统代理的绕过名单，并不等于把流量交给直连策略。`tun-included-routes`、`tun-excluded-routes` 的作用范围也仅限 VIF 流量。

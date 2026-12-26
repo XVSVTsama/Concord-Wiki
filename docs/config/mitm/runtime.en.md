@@ -1,20 +1,20 @@
 ---
-description: "Concord MITM script runtime API: $request, $response, $done, and global objects."
+description: "Concord MITM: script runtime API for $request, $response, $done, and global objects."
 ---
 
-# <span class="concord-new-title">Runtime API</span> <span class="concord-new-badge">✦ New in Concord</span> {#runtime}
+# Runtime API {#runtime}
 
-Global variables set in one run do not appear in the next run.
+Each script execution creates a fresh independent QuickJS runtime; variables attached to globals during this run are not retained into the next execution.
 
-## <span class="concord-new-field">$done</span> {#runtime-done}
+## $done {#runtime-done}
 
-`$done(...)` gives the result and ends the run.
+Calling `$done(...)` submits the result and ends this run; only the first call's result is taken.
 
-## <span class="concord-new-field">return</span> {#runtime-return}
+## return {#runtime-return}
 
-`return` may be written at the top level of a script.
+`return` is allowed directly at the top level of a script's source; code that fails to compile as an ordinary script only for that reason is executed as a function body.
 
-- [$request and $response](runtime-request-response.md)
+- [Request and response objects](runtime-request-response.md)
 - [$done](runtime-done.md)
-- [$script / $environment / $argument / console / $persistentStore / $notification.post / $httpClient / $utils.ungzip / URL / TextEncoder / btoa / atob](runtime-globals.md)
+- [Global objects](runtime-globals.md)
 - [Quantumult X compatibility objects](runtime-quantumult-x.md)

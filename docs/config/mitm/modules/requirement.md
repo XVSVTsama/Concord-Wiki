@@ -2,223 +2,223 @@
 description: "Concord MITM 模块：#!requirement 表达式。"
 ---
 
-# <span class="concord-new-field">`#!requirement`</span> <span class="concord-new-badge">✦ Concord 新增</span> {#requirement}
+# `#!requirement` {#requirement}
 
 ```text
 #!requirement=SYSTEM == 'iOS' && CORE_VERSION >= 20
 ```
 
-### <span class="concord-new-field">条件成立</span> {#requirement-true}
+### 条件成立 {#requirement-true}
 
-条件成立时模块保留。
+整个模块的 `#!requirement` 条件为真时，模块正常生效。
 
-### <span class="concord-new-field">条件不成立</span> {#requirement-false}
+### 条件不成立 {#requirement-false}
 
-条件不成立时，整个模块被跳过。
+条件为假时，整个模块会被跳过，内容不会合并；表达式无法解析时同样不生效。
 
-### <span class="concord-new-field">&&</span> {#requirement-op-0}
+### && {#requirement-op-0}
 
 ```text
 SYSTEM == 'iOS' && CORE_VERSION >= 20
 ```
 
-### <span class="concord-new-field">AND</span> {#requirement-op-1}
+### AND {#requirement-op-1}
 
 ```text
 SYSTEM == 'iOS' AND CORE_VERSION >= 20
 ```
 
-### <span class="concord-new-field">||</span> {#requirement-op-2}
+### || {#requirement-op-2}
 
 ```text
 SYSTEM == 'iOS' || SYSTEM == 'macOS'
 ```
 
-### <span class="concord-new-field">OR</span> {#requirement-op-3}
+### OR {#requirement-op-3}
 
 ```text
 SYSTEM == 'iOS' OR SYSTEM == 'macOS'
 ```
 
-### <span class="concord-new-field">!</span> {#requirement-op-4}
+### ! {#requirement-op-4}
 
 ```text
 !(SYSTEM == 'iOS')
 ```
 
-### <span class="concord-new-field">NOT</span> {#requirement-op-5}
+### NOT {#requirement-op-5}
 
 ```text
 NOT (SYSTEM == 'iOS')
 ```
 
-### <span class="concord-new-field">()</span> {#requirement-op-6}
+### () {#requirement-op-6}
 
 ```text
 (SYSTEM == 'iOS')
 ```
 
-### <span class="concord-new-field">=</span> {#requirement-op-7}
+### = {#requirement-op-7}
 
 ```text
 SYSTEM = 'iOS'
 ```
 
-### <span class="concord-new-field">==</span> {#requirement-op-8}
+### == {#requirement-op-8}
 
 ```text
 SYSTEM == 'iOS'
 ```
 
-### <span class="concord-new-field">!=</span> {#requirement-op-9}
+### != {#requirement-op-9}
 
 ```text
 SYSTEM != 'iOS'
 ```
 
-### <span class="concord-new-field">&lt;&gt;</span> {#requirement-op-10}
+### &lt;&gt; {#requirement-op-10}
 
 ```text
 SYSTEM <> 'iOS'
 ```
 
-### <span class="concord-new-field">&gt;</span> {#requirement-op-11}
+### &gt; {#requirement-op-11}
 
 ```text
 CORE_VERSION > 20
 ```
 
-### <span class="concord-new-field">&lt;</span> {#requirement-op-12}
+### &lt; {#requirement-op-12}
 
 ```text
 CORE_VERSION < 20
 ```
 
-### <span class="concord-new-field">&gt;=</span> {#requirement-op-13}
+### &gt;= {#requirement-op-13}
 
 ```text
 CORE_VERSION >= 20
 ```
 
-### <span class="concord-new-field">=&gt;</span> {#requirement-op-14}
+### =&gt; {#requirement-op-14}
 
 ```text
 CORE_VERSION => 20
 ```
 
-### <span class="concord-new-field">&lt;=</span> {#requirement-op-15}
+### &lt;= {#requirement-op-15}
 
 ```text
 CORE_VERSION <= 20
 ```
 
-### <span class="concord-new-field">=&lt;</span> {#requirement-op-16}
+### =&lt; {#requirement-op-16}
 
 ```text
 CORE_VERSION =< 20
 ```
 
-### <span class="concord-new-field">BEGINSWITH</span> {#requirement-op-17}
+### BEGINSWITH {#requirement-op-17}
 
 ```text
 LANGUAGE BEGINSWITH 'zh'
 ```
 
-### <span class="concord-new-field">CONTAINS</span> {#requirement-op-18}
+### CONTAINS {#requirement-op-18}
 
 ```text
 LANGUAGE CONTAINS 'Hans'
 ```
 
-### <span class="concord-new-field">ENDSWITH</span> {#requirement-op-19}
+### ENDSWITH {#requirement-op-19}
 
 ```text
 LANGUAGE ENDSWITH 'Hans'
 ```
 
-### <span class="concord-new-field">LIKE</span> {#requirement-op-20}
+### LIKE {#requirement-op-20}
 
 ```text
 LANGUAGE LIKE 'zh*'
 ```
 
-`*`、`?` 为通配。
+模式中的 `*` 匹配任意长度字符，`?` 匹配单个字符，匹配覆盖整个字符串。
 
-### <span class="concord-new-field">MATCHES</span> {#requirement-op-21}
+### MATCHES {#requirement-op-21}
 
 ```text
 LANGUAGE MATCHES 'zh.*'
 ```
 
-正则，整串匹配。
+右侧按正则表达式解释，且要求从开头到结尾完整匹配。
 
-### <span class="concord-new-field">SYSTEM</span> {#system}
+### SYSTEM {#system}
 
 ```text
 SYSTEM == 'iOS'
 ```
 
-在以下系统上为相应系统名：macOS、iOS、tvOS其他系统上与这三个系统名的相等比较均不成立。
+在 macOS、iOS、tvOS 平台上取对应的系统名称；其他平台上该变量为空字符串，因此与这三个名称的相等比较都不成立。
 
-### <span class="concord-new-field">LANGUAGE</span> {#language}
+### LANGUAGE {#language}
 
 ```text
 LANGUAGE == 'zh-Hans'
 ```
 
-`module-language` 的值
+取 `module-language` 配置项的值，未配置时为空字符串。
 
-### <span class="concord-new-field">CORE_VERSION</span> {#core-version}
+### CORE_VERSION {#core-version}
 
 ```text
 CORE_VERSION >= 20
 ```
 
-参与数值比较，比较结果参与决定模块或行是否保留
+提供可参与数值比较的版本号，当前固定为 `6010000`（对应 Surge Mac 6.10.0 的版本编码），比较结果决定模块或单行是否保留。
 
-### <span class="concord-new-field">SYSTEM_VERSION</span> {#system-version}
+### SYSTEM_VERSION {#system-version}
 
 ```text
 SYSTEM_VERSION == '17'
 ```
 
-与非空字符串的相等比较均不成立
+当前始终为空字符串，因此与任何非空字符串作相等比较都不成立。
 
-### <span class="concord-new-field">DEVICE_MODEL</span> {#device-model}
+### DEVICE_MODEL {#device-model}
 
 ```text
 DEVICE_MODEL == 'example'
 ```
 
-当前值为空，因此与非空字符串的比较不成立。
+当前值固定为空字符串，所以与任何非空字符串比较都不相等。
 
-### <span class="concord-new-field">DEVICE_NAME</span> {#device-name}
+### DEVICE_NAME {#device-name}
 
 ```text
 DEVICE_NAME == 'example'
 ```
 
-当前值为空，因此与非空字符串的比较不成立。
+同样固定为空字符串，与任何非空字符串的相等比较都不成立。
 
-### <span class="concord-new-field">单行需求</span> {#line-requirement}
+### 单行需求 {#line-requirement}
 
-单行需求决定该行是否保留：条件成立时保留，条件不成立时跳过。
+写在行首或行尾的需求只控制这一行：条件成立则保留，不成立就跳过该行。
 
-#### <span class="concord-new-field">#!REQUIREMENT SYSTEM == 'iOS' hostname = %APPEND% *.example.com</span> {#line-requirement-0}
+#### #!REQUIREMENT SYSTEM == 'iOS' hostname = %APPEND% *.example.com {#line-requirement-0}
 
 ```text
 #!REQUIREMENT SYSTEM == 'iOS' hostname = %APPEND% *.example.com
 ```
 
-#### <span class="concord-new-field">hostname = %APPEND% *.example.com #!REQUIREMENT SYSTEM == 'iOS'</span> {#line-requirement-1}
+#### hostname = %APPEND% *.example.com #!REQUIREMENT SYSTEM == 'iOS' {#line-requirement-1}
 
 ```text
 hostname = %APPEND% *.example.com #!REQUIREMENT SYSTEM == 'iOS'
 ```
 
-也可写 ` //!REQUIREMENT SYSTEM == 'iOS'`
+行尾形式也支持把标记写成 `//!REQUIREMENT ...`。
 
-#### <span class="concord-new-field">hostname = %APPEND% *.example.com #!IOS-ONLY</span> {#line-requirement-2}
+#### hostname = %APPEND% *.example.com #!IOS-ONLY {#line-requirement-2}
 
 ```text
 hostname = %APPEND% *.example.com #!IOS-ONLY
@@ -226,4 +226,4 @@ hostname = %APPEND% *.example.com #!MACOS-ONLY
 hostname = %APPEND% *.example.com #!TVOS-ONLY
 ```
 
-只在 iOS 保留；`#!MACOS-ONLY`、`#!TVOS-ONLY` 同理，系统标记也可写 `//!` 开头
+带 `#!IOS-ONLY` 的行只在 iOS 保留；`#!MACOS-ONLY` 与 `#!TVOS-ONLY` 分别只在 macOS、tvOS 保留。这些系统标记同样可以写成 `//!` 前缀。

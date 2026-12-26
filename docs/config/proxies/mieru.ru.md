@@ -17,26 +17,30 @@ proxies:
 
 [Общие поля](./index.md)
 
-## username / password
+## username
 
-Обязательные поля. Имя пользователя и пароль для аутентификации.
+Обязательное поле: имя пользователя для аутентификации.
+
+## password
+
+Обязательное поле: пароль для аутентификации.
 
 ## port-range
 
-Диапазон портов, например `2090-2099`. Указывается ровно одно из полей `port` и `port-range`.
+Диапазон портов, например `2090-2099`; необходимо указать ровно одно из полей `port` и `port-range` — нельзя задавать оба или оставлять оба пустыми.
 
 ## transport
 
-Обязательное поле. Транспортный протокол: `TCP` или `UDP`.
+Обязательное поле: транспортный протокол для передачи трафика, `TCP` или `UDP`.
 
 ## multiplexing
 
-Уровень мультиплексирования: `MULTIPLEXING_OFF`, `MULTIPLEXING_DEFAULT`, `MULTIPLEXING_LOW`, `MULTIPLEXING_MIDDLE` или `MULTIPLEXING_HIGH`. По умолчанию: `MULTIPLEXING_LOW` (`MULTIPLEXING_DEFAULT` — то же самое). Значение `MULTIPLEXING_OFF` отключает мультиплексирование.
+Уровень мультиплексирования: допустимые значения `MULTIPLEXING_OFF`, `MULTIPLEXING_DEFAULT`, `MULTIPLEXING_LOW`, `MULTIPLEXING_MIDDLE`, `MULTIPLEXING_HIGH`, по умолчанию `MULTIPLEXING_LOW` (эквивалентно `MULTIPLEXING_DEFAULT`); `MULTIPLEXING_OFF` отключает мультиплексирование.
 
 ## handshake-mode
 
-Режим рукопожатия: `HANDSHAKE_DEFAULT`, `HANDSHAKE_STANDARD` или `HANDSHAKE_NO_WAIT`. `HANDSHAKE_DEFAULT` и `HANDSHAKE_STANDARD` (по умолчанию) ожидают завершения рукопожатия; `HANDSHAKE_NO_WAIT` включает рукопожатие 0-RTT.
+Режим рукопожатия: допустимые значения `HANDSHAKE_DEFAULT`, `HANDSHAKE_STANDARD`, `HANDSHAKE_NO_WAIT`. И `HANDSHAKE_DEFAULT`, и `HANDSHAKE_STANDARD` (по умолчанию) ожидают завершения рукопожатия, а `HANDSHAKE_NO_WAIT` использует рукопожатие 0-RTT.
 
 ## traffic-pattern
 
-Строка в кодировке base64 для тонкой настройки сетевого поведения; пустая строка даёт поведение по умолчанию. Формат см. в [официальной документации mieru](https://github.com/enfein/mieru/blob/main/docs/traffic-pattern.md).
+Строка base64 для тонкой настройки сетевого поведения протокола; пустая строка означает поведение по умолчанию. Формат см. в [описании traffic-pattern от mieru](https://github.com/enfein/mieru/blob/main/docs/traffic-pattern.md).

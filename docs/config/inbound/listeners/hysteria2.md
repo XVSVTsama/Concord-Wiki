@@ -26,7 +26,7 @@ listeners:
     # initial-connection-receive-window: 0
     # max-connection-receive-window: 0
     # realm-opts:
-    #   enable: true # 必须手动开启
+    #   enable: true # 默认 false
     #   server-url: https://realm.example.com
     #   token: public
     #   realm-id: my-cabin-1f3a8c2e9b
@@ -48,68 +48,93 @@ listeners:
 
 ## [通用字段](./index.md)
 
-TLS 字段见[通用字段](./index.md#tls)。未填写 `certificate` 和 `private-key` 时自动生成自签证书，跨重载保留。
+TLS 字段见[通用字段](./index.md#tls)。若 `certificate` 和 `private-key` 都未填写，会自动生成一张自签证书，并在重载之间保持不变。
 
 ## 协议配置
 
 ### users
 
-用户及认证密码，格式为 `用户名: 密码`。
-用户名不参与认证，仅用于[入站规则](../../rules/inbound-process.md#in-user)匹配。
+用户名到密码的映射，写作 `用户名: 密码`。
+用户名不参与认证，只用于[入站规则](../../rules/index.md#in-user)的匹配。
 
-### up / down
+### up
 
-速率设置，裸数字单位为 Mbps，也可写 `100 Mbps`、`10 MBps` 等。`up` 为服务端发送速率，`down` 为服务端接收速率。
+服务端发送方向的速率。只写数字时单位是 Mbps，也可以写成 `100 Mbps`、`10 MBps` 这类带单位的文本。
+
+### down
+
+服务端接收方向的速率。裸数字同样按 Mbps 解释，也接受 `100 Mbps`、`10 MBps` 等写法。
 
 ### ignore-client-bandwidth
 
-默认 `false`。客户端申报接收速率为 `rx` 时：`down` 非零、`ignore-client-bandwidth: true` 且 `rx` 为 `0` 时不返回认证成功响应；`down` 为 `0` 且 `ignore-client-bandwidth: true` 时使用 BBR；其余 `rx` 非零时 Brutal 速率为 `min(rx, up)`（`up` 为 `0` 时为 `rx`），`rx` 为 `0` 时使用 BBR。
+默认 `false`。设客户端申报的接收速率为 `rx`，则各有以下分支：`down` 非零、`ignore-client-bandwidth: true` 且 `rx` 为 `0` 时，不返回认证成功的响应；`down` 为 `0` 且 `ignore-client-bandwidth: true` 时，使用 BBR；其他情形下，`rx` 非零时 Brutal 速率为 `min(rx, up)`（若 `up` 为 `0` 则取 `rx`），`rx` 为 `0` 时使用 BBR。
 
-### obfs / obfs-password
+### obfs
 
-QUIC 流量混淆，可选值 `salamander`/`gecko`，留空禁用。
-启用时 `obfs-password` 必填。`gecko` 还可设置 `obfs-min-packet-size` 和 `obfs-max-packet-size`。
+对 QUIC 报文做混淆，可选 `salamander` 或 `gecko`，留空表示关闭。开启后服务器无法再兼容标准 QUIC 客户端，也就不再能伪装成 HTTP/3 站点。
 
-启用混淆将使服务器与标准的 QUIC 连接不兼容，失去 HTTP/3 伪装的能力。
+### obfs-password
+
+开启混淆时必须填写。选择 `gecko` 时还可以通过 `obfs-min-packet-size` 和 `obfs-max-packet-size` 设定混淆后的包长范围。
+
+混淆会让服务端与标准 QUIC 连接不兼容，HTTP/3 伪装能力随之丧失。
 
 ### masquerade
 
-伪装 HTTP/3 流量。非认证请求按此处理，留空时始终返回 404。
+指定未认证请求按 HTTP/3 站点的方式如何应答；留空时一律返回 404。
 
 #### `file`
 
 ``file:///home/user/.config/concord/www``
 
-作为文件服务器（目录须在主目录内）
+作为静态文件服务器提供这个目录；目录必须位于主目录之内。
 
-#### `http/https`
+#### 反向代理
 
 ``http://127.0.0.1:8080``
 
-作为反向代理，连接按规则出站
+作为反向代理使用，向目标发起的连接按规则出站。
 
 ### realm-opts
 
-NAT 打洞配置，配合 [Hysteria2 Realm](./hysteria2-realm.md) 使用。
-`enable: true` 时开启，`server-url`、`realm-id` 和至少一个 `stun-servers` 必填。
-#### realm-opts.token / proxy
+NAT 打洞所需的配置，与 [Hysteria2 Realm](./hysteria2-realm.md) 配合使用。
+只有 `enable: true` 才会开启；此时 `server-url`、`realm-id` 和至少一个 `stun-servers` 都是必填。
+#### realm-opts.token
 
-`token` 为 Realm 服务令牌，`proxy` 指定连接 `server-url` 的出站。
-其余字段为针对 `server-url` 的 TLS 配置。
+访问 Realm 服务所使用的令牌。
+
+#### proxy
+
+指定连接 `server-url` 时从哪个出站发出。同层其余字段是访问 `server-url` 的 TLS 配置。
 
 ### alpn
 
-TLS 应用层协议协商列表，默认 `h3`。客户端需写入列表中的一个。
+TLS 的 ALPN 列表，默认 `h3`；客户端要发送列表中的某个值。
 
 ### udp-mtu
 
-UDP MTU，`0` 表示使用默认值 `1197`。
+UDP 的 MTU；写 `0` 时使用默认值 `1197`。
 
-### cwnd / bbr-profile
+### cwnd
 
-`cwnd` 为 BBR 初始拥塞窗口（包数），`0` 表示使用默认值 `32`。
-`bbr-profile` 可选值 `standard`/`conservative`/`aggressive`，默认 `standard`。
+BBR 的初始拥塞窗口（以包计）；`0` 时使用默认值 `32`。
 
-### initial-stream-receive-window / max-stream-receive-window / initial-connection-receive-window / max-connection-receive-window
+### bbr-profile
 
-流与连接的接收窗口为固定值，不随连接增长：取 `initial-*-receive-window` 与 `max-*-receive-window` 中较大者，`0` 按内部默认值计（流 `8 MiB`、连接 `20 MiB`），单位字节。
+BBR 调优档位，可选 `standard`、`conservative`、`aggressive`，默认 `standard`。
+
+### initial-stream-receive-window
+
+单条流接收窗口的初始值，单位字节。最终窗口取本项与 `max-stream-receive-window` 中的较大值；写 `0` 时按内部默认值 `8 MiB` 计算。
+
+### max-stream-receive-window
+
+单条流接收窗口的最大值，单位字节。最终窗口取 `initial-stream-receive-window` 与本项中的较大值；写 `0` 时按内部默认值 `8 MiB` 计算。
+
+### initial-connection-receive-window
+
+连接级接收窗口的初始值，单位字节。最终窗口取本项与 `max-connection-receive-window` 中的较大值；写 `0` 时按内部默认值 `20 MiB` 计算。
+
+### max-connection-receive-window
+
+连接级接收窗口的最大值，单位字节。最终窗口取 `initial-connection-receive-window` 与本项中的较大值；写 `0` 时按内部默认值 `20 MiB` 计算。

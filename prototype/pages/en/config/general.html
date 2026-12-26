@@ -1,0 +1,137 @@
+<span id="general-settings" class="anchor-alias"></span>
+<section class="field-block">
+  <h2 id="inbound-ports">Inbound ports</h2>
+  <p class="lead">The fields below open the proxy inbound listeners; unset, each is <code>0</code> — meaning that protocol listener stays off. For details on individual ports, see <a href="inbound/port.md" data-doc="config/inbound/port.md">proxy ports</a>.</p>
+  <div class="codebox">
+<pre><code class="language-yaml"><span id="__codelineno-0-1"></span>mixed-port: 7890   # HTTP and SOCKS mixed port
+<span id="__codelineno-0-2"></span>port: 7891         # HTTP proxy port
+<span id="__codelineno-0-3"></span>socks-port: 7892   # SOCKS proxy port
+<span id="__codelineno-0-4"></span>redir-port: 7893   # redirect inbound port
+<span id="__codelineno-0-5"></span>tproxy-port: 7894  # TProxy inbound port</code></pre>
+  </div>
+</section>
+<section class="field-block">
+  <h2 id="allow-lan">allow-lan</h2>
+  <p>When enabled, other devices can browse through Concord's <a href="inbound/port.md" data-doc="config/inbound/port.md">proxy ports</a>. By default it is <code>false</code>.</p>
+  <p class="field-note">Takes <code>true/false</code></p>
+  <div class="codebox">
+<pre><code class="language-yaml"><span id="__codelineno-1-1"></span>allow-lan: true</code></pre>
+  </div>
+</section>
+<section class="field-block">
+  <h3 id="bind-address">bind-address</h3>
+  <p>Address listeners bind to for LAN clients; it is ignored while LAN access is off. Default is <code>"*"</code>.</p>
+  <ul><li><strong><code>"*"</code></strong> listen on all available IP addresses</li><li><strong><code>192.168.31.31</code></strong> listen on one specific IPv4 address</li><li><strong><code>[aaaa::a8aa:ff:fe09:57d8]</code></strong> listen on one specific IPv6 address (in brackets)</li></ul>
+  <div class="codebox">
+<pre><code class="language-yaml"><span id="__codelineno-2-1"></span>bind-address: "*"</code></pre>
+  </div>
+</section>
+<section class="field-block">
+  <h3 id="lan-allowed-ips">lan-allowed-ips</h3>
+  <p>Whitelist of source IP ranges permitted to connect. Every proxy-port connection is checked, and with <code>allow-lan: false</code> loopback sources face the same restriction.</p>
+  <p>Unset, the list defaults to <code>0.0.0.0/0</code> and <code>::/0</code>. If the key is explicitly set to an empty list, every source — loopback included — is denied.</p>
+  <div class="codebox">
+<pre><code class="language-yaml"><span id="__codelineno-3-1"></span>lan-allowed-ips:
+<span id="__codelineno-3-2"></span>- 0.0.0.0/0
+<span id="__codelineno-3-3"></span>- ::/0</code></pre>
+  </div>
+</section>
+<section class="field-block">
+  <h3 id="lan-disallowed-ips">lan-disallowed-ips</h3>
+  <p>Deny list of source IP ranges. It is empty by default and takes precedence over the allow list when an address appears in both.</p>
+  <div class="codebox">
+<pre><code class="language-yaml"><span id="__codelineno-4-1"></span>lan-disallowed-ips:
+<span id="__codelineno-4-2"></span>- 192.168.0.3/32</code></pre>
+  </div>
+</section>
+<section class="field-block">
+  <h3 id="authentication">authentication</h3>
+  <p>Credentials checked by the <code>http(s)</code>/<code>socks</code>/<code>mixed</code> proxies. Empty by default.</p>
+  <p>Each item is written as <code>username:password</code> — the password may contain further colons; items lacking a colon are discarded.</p>
+  <div class="codebox">
+<pre><code class="language-yaml"><span id="__codelineno-5-1"></span>authentication:
+<span id="__codelineno-5-2"></span>- "user1:pass1"
+<span id="__codelineno-5-3"></span>- "user2:pass2"</code></pre>
+  </div>
+</section>
+<section class="field-block">
+  <h3 id="skip-auth-prefixes">skip-auth-prefixes</h3>
+  <p>Source IP ranges whose clients skip authentication; empty by default.</p>
+  <p>Every entry requires an explicit prefix length.</p>
+  <div class="codebox">
+<pre><code class="language-yaml"><span id="__codelineno-6-1"></span>skip-auth-prefixes:
+<span id="__codelineno-6-2"></span>- 127.0.0.1/8
+<span id="__codelineno-6-3"></span>- ::1/128</code></pre>
+  </div>
+</section>
+<section class="field-block">
+  <h2 id="mode">mode</h2>
+  <ul><li><strong><code>rule</code></strong> route traffic by the rule list</li><li><strong><code>global</code></strong> send everything through whatever the GLOBAL proxy group currently selects</li><li><strong><code>direct</code></strong> connect all traffic without any proxy</li></ul>
+  <p>When omitted, rule mode is used.</p>
+  <div class="codebox">
+<pre data-code-label="rule"><code class="language-yaml"><span id="__codelineno-7-1"></span>mode: rule</code></pre>
+  <pre data-code-label="global"><code class="language-yaml">mode: global</code></pre>
+<pre data-code-label="direct"><code class="language-yaml">mode: direct</code></pre>
+</div>
+</section>
+<section class="field-block">
+  <h2 id="log-level">log-level</h2>
+  <p>How verbose Concord's log output is; messages appear in the console and control page. The default level is <code>info</code>.</p>
+  <ul><li><strong><code>silent</code></strong> produce no log output</li><li><strong><code>error</code></strong> record only failures that prevent the core from functioning</li><li><strong><code>warning</code></strong> record non-blocking errors together with error-level logs</li><li><strong><code>info</code></strong> record normal operation as well as warnings and errors</li><li><strong><code>debug</code></strong> include as much runtime detail as available</li></ul>
+  <div class="codebox">
+<pre><code class="language-yaml"><span id="__codelineno-8-1"></span>log-level: info</code></pre>
+  </div>
+</section>
+<section class="field-block">
+  <h2 id="ipv6">ipv6</h2>
+  <p>Controls whether the core handles IPv6 traffic.</p>
+  <p class="field-note">Accepts <code>true/false</code>; the default is <code>true</code>.</p>
+  <div class="codebox">
+<pre><code class="language-yaml"><span id="__codelineno-9-1"></span>ipv6: true</code></pre>
+  </div>
+</section>
+<section class="field-block">
+  <h2 id="tcp-keep-alive-settings">TCP Keep Alive settings</h2>
+  <p>Covers both outbound dials and accepted inbound TCP connections.</p>
+  <p><code>keep-alive-idle</code> and <code>keep-alive-interval</code> default to <code>0</code>; when unset or <code>0</code>, the idle time is 5 minutes (300 seconds) and the probe interval is 75 seconds. Positive values are used as given; <code>disable-keep-alive</code> defaults to <code>false</code>. Android always keeps keep-alive turned off.</p>
+</section>
+<section class="field-block">
+  <h3 id="keep-alive-idle">keep-alive-idle</h3>
+  <p>How long a TCP connection may remain idle before probing starts, in seconds:</p>
+  <div class="codebox">
+<pre><code class="language-yaml"><span id="__codelineno-10-1"></span>keep-alive-idle: 300</code></pre>
+  </div>
+</section>
+<section class="field-block">
+  <h3 id="keep-alive-interval">keep-alive-interval</h3>
+  <p>Time between successive keep-alive probes, in seconds:</p>
+  <div class="codebox">
+<pre><code class="language-yaml"><span id="__codelineno-11-1"></span>keep-alive-interval: 75</code></pre>
+  </div>
+</section>
+<section class="field-block">
+  <h3 id="disable-keep-alive">disable-keep-alive</h3>
+  <p>Turn TCP Keep Alive off:</p>
+  <div class="codebox">
+<pre><code class="language-yaml"><span id="__codelineno-12-1"></span>disable-keep-alive: false</code></pre>
+  </div>
+</section>
+<section class="field-block">
+  <h2 id="find-process-mode">find-process-mode</h2>
+  <p>Determines whether Concord looks up the process owning a connection.</p>
+  <ul><li><strong><code>always</code></strong> query the process for every connection</li><li><strong><code>strict</code></strong> the default; query only when a rule requires process data</li><li><strong><code>off</code></strong> never query processes</li></ul>
+  <div class="codebox">
+<pre><code class="language-yaml"><span id="__codelineno-13-1"></span>find-process-mode: strict</code></pre>
+  </div>
+</section>
+<section class="field-block">
+  <h2 id="etag-support">etag-support</h2>
+  <p>Whether HTTP proxy and rule provider updates use ETag conditional requests; default <code>true</code>.</p>
+  <p>When enabled, an update request carries <code>If-None-Match</code> only while the cache file still holds the body that the ETag was recorded for; a <code>304 Not Modified</code> keeps the content and updates only the time when the cache file, read again once the answer is in, still holds the body loaded, and otherwise the core downloads the body again in full. ETags and their body digests are kept under <code>etag-cache/</code> in the home directory, so a provider <code>path</code> cannot be inside that directory. Geo database updates send no <code>If-None-Match</code>.</p>
+  <p>With <code>false</code>, no conditional request is sent and no ETag is kept.</p>
+  <div class="codebox">
+<pre><code class="language-yaml"><span id="__codelineno-14-1"></span>etag-support: true</code></pre>
+  </div>
+</section>
+
+<nav class="related-links" aria-label="Related pages"><ul><li><a href="./general/external-controller.md" data-doc="config/general/external-controller.md">External Controller</a></li><li><a href="./general/profile.md" data-doc="config/general/profile.md">Profile</a></li><li><a href="./general/outbound.md" data-doc="config/general/outbound.md">Outbound</a></li><li><a href="./general/tls.md" data-doc="config/general/tls.md">TLS</a></li><li><a href="./general/geo.md" data-doc="config/general/geo.md">Geo Data</a></li><li><a href="./general/memory-watchdog.md" data-doc="config/general/memory-watchdog.md">Memory Watchdog</a></li></ul></nav>

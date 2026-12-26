@@ -2,7 +2,7 @@
 description: "Concord MITM scripts: script line parameters, the http-request/http-response/rule/dns/cron/event types, and legacy lines."
 ---
 
-# <span class="concord-new-title">Scripts</span> <span class="concord-new-badge">✦ New in Concord</span> {#script}
+# Scripts {#script}
 
 ```{.yaml linenums="1"}
 mitm:
@@ -23,57 +23,57 @@ if (!$response.body) {
 }
 ```
 
-Scripts handle requests and responses. `clean.js` sits in the resource directory (`mitm/resources/` under the home directory). With the HTTPS host name in the [`hostname`](hostname.md#hostname) list and the device trusting the CA, a script reads the decrypted content.
+Scripts can process HTTP requests and responses and also support rule, DNS, cron, and event types. The example's `clean.js` is read from the resource directory (`mitm/resources/` under the home directory). An HTTPS script can read the decrypted request or response content only when the target host appears in [`hostname`](hostname.md#hostname) and the device trusts the CA.
 
-## <span class="concord-new-field">requires-body=true</span> {#intro-requires-body-true}
+## requires-body=true {#intro-requires-body-true}
 
-The script runs after the complete response body has arrived.
+With `requires-body` enabled, the script runs only after the complete body has been read, and can read the body in `$response.body` or `$request.body`.
 
-## <span class="concord-new-field">requires-body=false</span> {#intro-requires-body-false}
+## requires-body=false {#intro-requires-body-false}
 
-The script runs when the response headers arrive. `$response.body` does not appear.
+With `requires-body` disabled (the default), the script runs as soon as the response headers arrive; `$response.body` (and `$request.body` in a request script) does not appear.
 
-## <span class="concord-new-field">$done</span> {#intro-done}
+## $done {#intro-done}
 
 ```javascript
 $done({})
 ```
 
-`$done(...)` gives the result of the run. `$done({})` means no change, and the response reaches the client.
+A script submits its result through `$done(...)`. Calling `$done({})` means no changes, and the response is passed directly to the client.
 
-## <span class="concord-new-field">`clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,script-path=clean.js`</span> {#script-line-form}
+## `clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,script-path=clean.js` {#script-line-form}
 
 ```text
 clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,script-path=clean.js
 daily = type=cron,cronexp="0 9 * * *",script-path=daily.js
 ```
 
-### <span class="concord-new-field">Name omitted</span> {#script-line-name-omitted}
+### Name omitted {#script-line-name-omitted}
 
-The name may be omitted. The script file name is then used as the name.
+The name to the left of the equals sign may be omitted; the file name from the script path is then used as the name automatically.
 
-### <span class="concord-new-field">Parameter name case</span> {#script-line-parameter-case}
+### Parameter name case {#script-line-parameter-case}
 
-Parameter names are case-insensitive.
+Parameter names, like `type`, are case-insensitive.
 
-### <span class="concord-new-field">Quotes</span> {#script-line-quotes}
+### Quotes {#script-line-quotes}
 
-Values containing spaces are quoted.
+A value containing spaces or commas is enclosed in quotes; commas inside quotes, character classes, or braces are not treated as separators.
 
-### <span class="concord-new-field">Comma separation</span> {#script-line-commas}
+### Comma separation {#script-line-commas}
 
 ```text
 clean = type=http-response,pattern=^https://api\.example\.com/.{1,2},script-path=clean.js
 clean = type=http-response,pattern=^https://api\.example\.com/,script-path=clean.js,argument="region=CN,level=2"
 ```
 
-### <span class="concord-new-field">Same parameter several times</span> {#script-line-duplicate-parameters}
+### Same parameter several times {#script-line-duplicate-parameters}
 
-When the same parameter is written several times, the last one wins.
+When the same parameter appears repeatedly, a later value overrides an earlier one, and only the last written value takes effect.
 
 - [type](script-type.md)
-- [script-path / timeout / argument / argument-json](script-argument.md)
-- [pattern / request-head / response-head](script-pattern.md)
-- [requires-body / binary-body-mode / full-header-mode / max-size](script-body.md)
-- [cronexp / event-name / tag](script-cron-event.md)
+- [Script parameters](script-argument.md)
+- [Match conditions](script-pattern.md)
+- [Runtime options](script-body.md)
+- [Scheduling and identifiers](script-cron-event.md)
 - [`http-request ^https://api\.example\.com/ script-path=clean.js,tag=clean,requires-body=true`](script-legacy.md)

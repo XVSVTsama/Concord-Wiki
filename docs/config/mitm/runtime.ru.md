@@ -1,20 +1,20 @@
 ---
-description: "API времени выполнения скриптов MITM в Concord: $request, $response, $done и глобальные объекты."
+description: "MITM в Concord: API среды выполнения скриптов — $request, $response, $done и глобальные объекты."
 ---
 
-# <span class="concord-new-title">API времени выполнения</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#runtime}
+# API среды выполнения {#runtime}
 
-Глобальные переменные, установленные в одном запуске, не появляются в следующем запуске.
+При каждом выполнении скрипта создаётся свежая независимая среда выполнения QuickJS; переменные, помещённые в глобальную область во время этого запуска, не сохраняются до следующего выполнения.
 
-## <span class="concord-new-field">$done</span> {#runtime-done}
+## $done {#runtime-done}
 
-`$done(...)` даёт результат и завершает запуск.
+Вызов `$done(...)` передаёт результат и завершает этот запуск; учитывается только результат первого вызова.
 
-## <span class="concord-new-field">return</span> {#runtime-return}
+## return {#runtime-return}
 
-`return` можно писать на верхнем уровне скрипта.
+На верхнем уровне исходного кода скрипта можно напрямую использовать `return`; код, который не компилируется как обычный скрипт лишь по этой причине, выполняется как тело функции.
 
-- [$request и $response](runtime-request-response.md)
+- [Объекты запроса и ответа](runtime-request-response.md)
 - [$done](runtime-done.md)
-- [$script / $environment / $argument / console / $persistentStore / $notification.post / $httpClient / $utils.ungzip / URL / TextEncoder / btoa / atob](runtime-globals.md)
+- [Глобальные объекты](runtime-globals.md)
 - [Объекты совместимости Quantumult X](runtime-quantumult-x.md)

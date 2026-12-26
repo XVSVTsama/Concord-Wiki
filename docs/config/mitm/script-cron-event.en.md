@@ -2,9 +2,9 @@
 description: "Concord MITM script parameters: cronexp, event-name, and tag."
 ---
 
-# <span class="concord-new-title">cronexp / event-name / tag</span> <span class="concord-new-badge">✦ New in Concord</span>
+# Scheduling and identifiers
 
-## <span class="concord-new-field">cronexp</span> {#cronexp}
+## cronexp {#cronexp}
 
 ```text
 daily = type=cron,cronexp="0 9 * * *",script-path=daily.js
@@ -19,40 +19,40 @@ daily = type=cron,cronexp="0 9 1 * mon",script-path=daily.js
 daily = type=cron,cronexp="0 9 * * mon-fri",script-path=daily.js
 ```
 
-The run-time expression for `cron` scripts, required. Five fields: minute hour day month weekday. With six fields, the first is seconds. `*`, `?`, a single value, a comma list, an `a-b` range, a `/step`. Months may be `jan` to `dec`, weekdays `sun` to `sat`; weekday `0` and `7` are both Sunday. When both day and weekday are restricted, either one matching fires. Run times follow the device's local time.
+The trigger schedule expression for `cron` scripts, required. The standard form has five fields: minute, hour, day, month, weekday; with six fields, the first field represents seconds. Each field supports `*`, `?`, a single value, a comma-separated list, an `a-b` range, and `/step`. Months may use the English abbreviations `jan` through `dec`, and weekdays `sun` through `sat`, with both `0` and `7` representing Sunday. When both day and weekday are restricted to non-wildcard conditions, matching either one triggers the script. All times are calculated in the device's local time zone.
 
-## <span class="concord-new-field">event-name</span> {#event-name}
+## event-name {#event-name}
 
-The event name an `event` script runs on, required. `network-changed`, `engine-started`, `profile-reloaded`
+An `event` script must specify `event-name`; available events include `network-changed`, `engine-started`, and `profile-reloaded`.
 
-## <span class="concord-new-field">tag</span> {#tag}
+## tag {#tag}
 
 ```text
 http-request ^https://api\.example\.com/ script-path=clean.js,tag=clean,requires-body=true
 ```
 
-The name of a legacy line.
+A legacy script line uses `tag` to specify the script name.
 
-### <span class="concord-new-field">Named lines</span> {#tag-named-line}
+### Named lines {#tag-named-line}
 
 ```text
 clean = type=http-response,pattern=^https://api\.example\.com/,script-path=clean.js
 ```
 
-### <span class="concord-new-field">Legacy line without tag</span> {#tag-legacy-omitted}
+### Legacy lines without tag {#tag-legacy-omitted}
 
-When omitted, the name is the script file name or the value after the type, as below. HTTP types, `cron` and `event` use the script file name; `generic`, `rule` and `dns` use the value after the type, or the file name when there is no value.
+When `tag` is omitted, the name depends on the script type: HTTP types, `cron`, and `event` take the script file name directly; `generic`, `rule`, and `dns` take the value after the type keyword, or fall back to the script file name when there is no such value.
 
-#### <span class="concord-new-field">http-request</span> {#tag-legacy-http-request}
+#### http-request {#tag-legacy-http-request}
 
-#### <span class="concord-new-field">http-response</span> {#tag-legacy-http-response}
+#### http-response {#tag-legacy-http-response}
 
-#### <span class="concord-new-field">cron</span> {#tag-legacy-cron}
+#### cron {#tag-legacy-cron}
 
-#### <span class="concord-new-field">event</span> {#tag-legacy-event}
+#### event {#tag-legacy-event}
 
-#### <span class="concord-new-field">generic</span> {#tag-legacy-generic}
+#### generic {#tag-legacy-generic}
 
-#### <span class="concord-new-field">rule</span> {#tag-legacy-rule}
+#### rule {#tag-legacy-rule}
 
-#### <span class="concord-new-field">dns</span> {#tag-legacy-dns}
+#### dns {#tag-legacy-dns}

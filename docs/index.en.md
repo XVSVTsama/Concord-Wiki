@@ -2,7 +2,7 @@
 hide:
   - navigation
   - toc
-description: "Unofficial configuration documentation for the Concord core: configuration, MITM and Mesh."
+description: "Unofficial configuration documentation for the Concord core: configuration fields, behaviour and complete example."
 ---
 
 # Concord Unofficial Documentation
@@ -23,25 +23,17 @@ This site records its configuration fields and behaviour.
 
     ---
 
-    General settings, DNS, inbound, outbound proxies, proxy groups and routing rules; the handbook covers a complete example.
+    General settings, DNS, inbound and outbound proxies, proxy groups, routing rules, MITM, Mesh and other configuration chapters.
 
-    [:octicons-arrow-right-24: View configuration](config/index.md) · [Complete example](handbook/example.md)
+    [:octicons-arrow-right-24: View configuration](config/index.md)
 
--   :material-shield-lock:{ .lg .middle } __MITM__ <span class="concord-new-badge">✦ New in Concord</span>
-
-    ---
-
-    HTTPS interception, rewriting, scripts and module compatibility.
-
-    [:octicons-arrow-right-24: View MITM](config/mitm/index.md)
-
--   :material-lan:{ .lg .middle } __Mesh__ <span class="concord-new-badge">✦ Concord Architecture</span>
+-   :material-book-open-variant:{ .lg .middle } __Handbook__
 
     ---
 
-    The whole machine joins the tailnet and takes over routing.
+    An annotated complete example covering the main configuration sections.
 
-    [:octicons-arrow-right-24: View Mesh](config/mesh/index.md)
+    [:octicons-arrow-right-24: Open the complete example](handbook/example.md)
 
 
 </div>

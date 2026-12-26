@@ -1,88 +1,57 @@
 ---
-description: "Concord MITM Surge modules (.sgmodule): sections, keys and rule syntax."
+description: "Concord's Surge module syntax and common section reference."
 ---
 
-# <span class="concord-new-title">Surge modules</span> <span class="concord-new-badge">✦ New in Concord</span> {#surge}
+# Surge modules {#surge}
+
+Surge modules write sections and keys in INI style; once loaded, their contents merge into the same-named sections of the configuration. Sections that depend on ordering, such as rules, rewrites and scripts, execute in the order they appear in the module file.
 
 ```text
 #!name=Example
-#!arguments=host:api.example.com,on:true
+#!arguments=host:api.example.com
 [General]
-always-real-ip = %APPEND% *.example.com
+dns-server = system
 [Rule]
 DOMAIN-SUFFIX,{{{host}}},Proxy
 [MITM]
-hostname = %APPEND% {{{host}}}
+hostname = *.example.com
 [Script]
-clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,script-path=https://cdn.test/clean.js
+clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,script-path=clean.js
 ```
 
-`{{{host}}}` is the value of the parameter `host` (default `api.example.com`, see [`#!arguments`](arguments.md#arguments)); the `[General]` list follows the corresponding configuration list via `%APPEND%`, `[Rule]` rules come before the configuration's own rules, `[MITM]` requires decrypting `api.example.com`, and the script file is fetched from its URL in the background.
+## Module header {#module-header}
 
-## <span class="concord-new-title">Sections</span>
+`#!name` is used to name the module. To declare substitutable parameters, write `#!arguments`, then insert values in the module body through `{{{name}}}`; if a parameter is not passed in, the default from its declaration is used.
 
-- `[General]`
-- `[Host]`
-- `[Rule]`
-- `[IP Rewrite]`
-- `[URL Rewrite]`
-- `[Header Rewrite]`
-- `[Body Rewrite]`
-- `[Map Local]`
-- `[MITM]`
-- `[Script]`
-- `[Ruleset <name>]`
+## Supported sections {#sections}
 
-Alias keys of other formats in the same section take effect like this section's keys.
+| Section | Purpose |
+| --- | --- |
+| `[General]` | Global settings such as DNS, proxy bypass and virtual interfaces |
+| `[Host]` | DNS mappings maintained locally |
+| `[Rule]` | Traffic routing rules |
+| `[Ruleset <name>]` | Rule sets defined within the section |
+| `[IP Rewrite]` | Mapped to `IP-CIDR`/`IP-CIDR6` rules with `REJECT` or `REJECT-DROP` |
+| `[URL Rewrite]` | Rewrite URLs, return redirects or reject requests |
+| `[Header Rewrite]` | Rewrite HTTP request or response headers |
+| `[Body Rewrite]` | Rewrite HTTP request or response bodies |
+| `[Map Local]` | Return a locally simulated response directly |
+| `[MITM]` | Provide HTTPS decryption |
+| `[Script]` | Declare JavaScript scripts and their trigger methods |
 
-Loon's `[Rewrite]`, `[Argument]`, `[Remote Rule]`, `[Plugin]` and Quantumult X's `[rewrite_local]` and similar sections likewise take effect (see [Loon plugins](../loon/index.md), [Quantumult X snippets](../quantumult-x/index.md)).
+Unrecognized sections are only recorded as unrecognized items for display; they do not enter the effective configuration and do not change behavior. In Surge modules, `#!tag` is not written to metadata; classification is provided by display fields such as `#!category`, and neither participates in matching. HTTP-related processing covers only traffic passing through the HTTP engine; to process HTTPS, decryption must first be enabled for that host in `[MITM]`.
 
-Display keys, requirement expressions and the final position order of the sections are in [Modules](../index.md).
+## Directory {#directory}
 
-## <span class="concord-new-title">Arguments</span> {#arguments}
-
-See [Arguments](arguments.md#arguments).
-
-## <span class="concord-new-title">General settings</span> {#general}
-
-`[General]` holds network setting keys such as DNS servers, proxy bypass and TUN routes, see [General settings](general.md#general).
-
-## <span class="concord-new-title">Local DNS mapping</span> {#host}
-
-`[Host]` targets are the IP, alias domain, DNS server or `dns` script for a domain, see [Local DNS mapping](host.md#host).
-
-## <span class="concord-new-title">Rules</span> {#rule}
-
-See [Rules](rule.md#rule).
-
-## <span class="concord-new-title">Rule sets</span> {#ruleset}
-
-`[Ruleset <name>]` is an inline set of policy-less rules, see [Rule sets](ruleset.md#ruleset).
-
-## <span class="concord-new-title">IP Rewrite</span> {#ip-rewrite}
-
-`[IP Rewrite]` holds `reject` and `drop` actions for addresses or prefixes, see [IP Rewrite](ip-rewrite.md#ip-rewrite).
-
-## <span class="concord-new-title">URL Rewrite</span> {#url-rewrite}
-
-`[URL Rewrite]` holds URL rewrite, redirect and reject action lines, see [URL Rewrite](url-rewrite.md#url-rewrite).
-
-## <span class="concord-new-title">Header Rewrite</span> {#header-rewrite}
-
-`[Header Rewrite]` holds request and response header rewrite lines, see [Header Rewrite](header-rewrite.md#header-rewrite).
-
-## <span class="concord-new-title">Body Rewrite</span> {#body-rewrite}
-
-`[Body Rewrite]` holds request and response body rewrite lines, see [Body Rewrite](body-rewrite.md#body-rewrite).
-
-## <span class="concord-new-title">Map Local</span> {#map-local}
-
-`[Map Local]` holds lines returning fixed data when a URL matches, see [Map Local](map-local.md#map-local).
-
-## <span class="concord-new-title">HTTPS decryption</span> {#mitm}
-
-Keys: `hostname`, `hostname-disabled`, `h2`, `skip-server-cert-verify`, `client-source-address`, see [HTTPS decryption](mitm.md#mitm).
-
-## <span class="concord-new-title">Scripts</span> {#script}
-
-Types: `http-request`, `http-response`, `cron`, `event`, `generic`, `rule`, `dns`, see [Scripts](script.md#script).
+- [Arguments](arguments.md#arguments)
+- [General settings](general.md#general)
+- [Local DNS mapping](host.md#host)
+- [Rules](rule.md#rule)
+- [Rule sets](ruleset.md#ruleset)
+- [IP Rewrite](ip-rewrite.md#ip-rewrite)
+- [URL Rewrite](url-rewrite.md#url-rewrite)
+- [Header Rewrite](header-rewrite.md#header-rewrite)
+- [Body Rewrite](body-rewrite.md#body-rewrite)
+- [Map Local](map-local.md#map-local)
+- [HTTPS decryption](mitm.md#mitm)
+- [Scripts](script.md#script)

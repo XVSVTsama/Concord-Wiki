@@ -1,6 +1,6 @@
-# <span class="concord-new-title">本地文件映射</span> {#map-local}
+# 本地文件映射 {#map-local}
 
-`[Map Local]` 在 URL 命中时直接生成 HTTP 响应，不向上游发送请求。
+`[Map Local]` 段定义的规则一旦匹配请求 URL，就直接在本地构造 HTTP 响应返回，不再把请求转发给上游。
 
 ```text
 [Map Local]
@@ -10,17 +10,15 @@
 ^http://surgetest\.com/base64 data="dGVzdA==" data-type=base64
 ```
 
-每行第一个参数是匹配完整 URL 的正则，后面是空格分隔的参数。仅经过 HTTP 引擎的请求适用；HTTPS 必须先启用对应主机的 MITM。
+每行以匹配完整 URL 的正则开头，其后是用空白分隔的若干个参数。只有经过 HTTP 引擎的请求才会套用这些规则；对于 HTTPS，还要先为相应主机打开 MITM 解密。
 
-## 参数
-#parameters
+## 参数 {#parameters}
 
 | 参数 | 说明 |
 | --- | --- |
-| `data-type` | `file`（默认）、`text`、`tiny-gif` 或 `base64` |
-| `data` | 文件路径/URL、文本内容或 Base64 数据；`tiny-gif` 忽略 |
-| `header` | 返回头部，多个 `字段:值` 用 `|` 分隔 |
-| `status-code` | 返回状态码，默认 200，范围 200–999 |
-| `update-interval` | `file` 类型远程 URL 的重新下载间隔，默认 86400 秒；负数停用自动更新 |
+| `data-type` | 响应正文的类型，可选 `file`（默认）、`text`、`json`、`tiny-gif` 或 `base64` |
+| `data` | 文件路径/URL、要返回的文本或 Base64 内容；`tiny-gif` 下忽略此参数 |
+| `header` | 附加的响应头，多个 `字段:值` 之间用 `|` 分隔 |
+| `status-code` | 返回的 HTTP 状态码，默认 `200`，可写范围为 200–999 |
 
-相对文件路径相对于配置文件目录；远程文件会下载并缓存。未提供 `header` 时，Surge 会根据数据类型或文件扩展名推断 `Content-Type`。
+当 `data-type=json` 时，响应正文按 JSON 文本发送，`Content-Type` 为 `application/json`。`file` 类型的 `data` 如果写的是 URL，会下载并缓存该文件；其余写法必须对应本模块 `attachments` 中存在的附件键，找不到附件会导致整行被忽略。`update-interval` 参数不会被解析，填了也不起作用。若没有通过 `header` 指定内容类型，`Content-Type` 将依据数据类型或文件后缀推断。

@@ -1,6 +1,6 @@
-# <span class="concord-new-title">NaiveProxy</span> <span class="concord-new-badge">✦ Introduced in Concord</span> {#naiveproxy}
+# NaiveProxy {#naiveproxy}
 
-Based on HTTP/2 CONNECT. With `quic: true` it uses HTTP/3 instead; TLS is always enabled.
+NaiveProxy establishes a tunnel through HTTP/2 CONNECT; setting `quic` to `true` switches to HTTP/3, and TLS is always enabled.
 
 ```{.yaml linenums="1"}
 proxies:
@@ -28,44 +28,52 @@ proxies:
   #   enable: true
 ```
 
-[Common fields](./index.md)
+[Common Fields](./index.md)
 
-## username / password
+## username
 
-Username and password for NaiveProxy authentication.
+Username used for NaiveProxy authentication.
 
-## <span class="concord-new-field">quic</span>
+## password
 
-When enabled, uses HTTP/3 (QUIC); otherwise HTTP/2. Disabled by default.
+Password used for NaiveProxy authentication.
 
-## udp / udp-over-tcp
+## quic
 
-UDP is supported only when both the common field `udp: true` and `udp-over-tcp: true` are set; it is carried over UDP-over-TCP.
+Whether to use HTTP/3 (QUIC). When enabled, QUIC is used; otherwise HTTP/2 is used. Disabled by default.
+
+## udp
+
+The node supports UDP only when the common `udp` field is set to `true` and `udp-over-tcp: true` is also set.
+
+## udp-over-tcp
+
+Likewise needs to be paired with `udp: true`; once both are enabled, UDP traffic is carried over UDP-over-TCP.
 
 ## udp-over-tcp-version
 
-UDP-over-TCP protocol version: `1` or `2`. Default: `2`.
+Protocol version used by UDP-over-TCP; can be `1` or `2`, default `2`.
 
-## <span class="concord-new-field">insecure-concurrency</span>
+## insecure-concurrency
 
-Number of connections maintained in parallel. Default: `1`. New tunnels are distributed across these connections in turn; values below `1` are treated as `1`.
+Number of parallel connections maintained simultaneously; default `1`. New tunnels are assigned to these connections in turn, and values less than `1` are treated as `1`.
 
 ## headers
 
-Additional headers for the CONNECT request; keys are header names and values are strings.
+Extra headers added when sending the CONNECT request, with header names as keys and strings as values.
 
-## <span class="concord-new-field">stream-receive-window</span>
+## stream-receive-window
 
-Receive window per HTTP/2 stream, in bytes. `0` or unset uses the default (128 MiB).
+Receive window size per stream under HTTP/2, in bytes. When set to `0` or omitted, the default value of 128 MiB is used.
 
-## <span class="concord-new-field">quic-session-receive-window</span>
+## quic-session-receive-window
 
-QUIC session receive window, in bytes. `0` or unset uses the default. Effective only with `quic: true`.
+Receive window size of the QUIC session, in bytes. The default is used when `0` or not configured; effective only when `quic: true`.
 
-## <span class="concord-new-field">quic-congestion-control</span>
+## quic-congestion-control
 
-QUIC congestion control algorithm: `bbr`, `cubic`, or `reno`. If unset, the default algorithm is used. Effective only with `quic: true`.
+Congestion control algorithm used by QUIC; can be `bbr`, `cubic`, or `reno`. The default algorithm is used when left empty; effective only when `quic: true`.
 
-## TLS fields
+## TLS Fields
 
-See [TLS configuration](./tls.md) for `sni`, `skip-cert-verify`, `name-cert-verify`, `fingerprint`, and `ech-opts`.
+TLS options such as `sni`, `skip-cert-verify`, `name-cert-verify`, `fingerprint`, and `ech-opts` are described in [TLS Configuration](./tls.md).

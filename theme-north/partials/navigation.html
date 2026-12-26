@@ -1,0 +1,11 @@
+{% macro tree(items, depth=0) -%}
+<ul class="nav-tree level-{{ depth }}">
+{% for item in items %}
+<li>{% if item.children %}<details{% if item.active %} open{% endif %}><summary title="{{ item.title|striptags|e }}"><span class="nav-star" aria-hidden="true">{{ "*" if item.starred else "" }}</span><span class="nav-label">{{ item.title|striptags }}</span><svg class="nav-toggle-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary>{{ tree(item.children, depth+1) }}</details>{% else %}<a href="{{ item.url|url }}" title="{{ item.title|striptags|e }}"{% if item.active %} aria-current="page"{% endif %}><span class="nav-star" aria-hidden="true">{{ "*" if item.starred else "" }}</span><span class="nav-label">{{ item.title|striptags }}</span></a>{% endif %}</li>
+{% endfor %}</ul>
+{%- endmacro %}
+<nav id="site-navigation" class="site-navigation" aria-label="{{ ui.navigation }}">
+{% for item in nav.items %}
+<details class="nav-root"><summary><span class="nav-order" aria-hidden="true">{{ "%02d"|format(loop.index) }}</span><span class="nav-root-label">{{ item.title|striptags }}</span><svg class="nav-chevron" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary><div class="mega-panel"><div class="mega-heading"><span class="eyebrow">{{ "%02d"|format(loop.index) }} / {{ item.title|striptags }}</span><span>{{ ui.explore }}</span></div>{% if item.children %}{{ tree(item.children) }}{% else %}{{ tree([item]) }}{% endif %}</div></details>
+{% endfor %}
+</nav>

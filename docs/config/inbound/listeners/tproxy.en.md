@@ -1,7 +1,7 @@
 # TProxy
 
-TProxy transparent proxy inbound; can proxy TCP and UDP traffic.
-Works on Linux and Android.
+`tproxy` is a transparent proxy inbound that supports both TCP and UDP traffic.
+This type is available on Linux and Android.
 
 ```{.yaml linenums="1"}
 listeners:
@@ -9,7 +9,7 @@ listeners:
     type: tproxy
     port: 7894
     listen: 0.0.0.0
-    # routing-mark: 0 # set routing-mark on the listening socket (Linux / Android only)
+    # routing-mark: 0 # sets routing-mark on the listening socket (Linux / Android only)
     udp: true
 ```
 

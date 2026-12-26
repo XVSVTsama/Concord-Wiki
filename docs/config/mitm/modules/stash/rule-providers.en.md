@@ -1,6 +1,6 @@
-# <span class="concord-new-title">Rule sets</span> <span class="concord-new-badge">✦ Introduced in Concord</span> {#rule-providers}
+# Rule sets {#rule-providers}
 
-`rule-providers` declares rule sets by name for [`rules`](rules.md#rules) to reference, with contents written inline or given by URL:
+Rule sets reference large numbers of rules in bulk and support updates from a remote source. `rule-providers` declares rule sets keyed by name, which are then referenced in `rules` through `RULE-SET`:
 
 ```yaml
 rule-providers:
@@ -17,33 +17,33 @@ rule-providers:
     interval: 86400
 ```
 
-## <span class="concord-new-field">behavior</span> {#behavior}
+## behavior {#behavior}
 
 ```yaml
     behavior: domain
 ```
 
-Values: `domain`, `ipcidr`, `classical`, required; it declares the contents' form, deciding how each [`payload`](#payload) item and remote item is read, beside [`format`](#format), which governs the file format.
+Values: `domain`, `ipcidr`, or `classical`, required. It specifies the shape of the rule-set content and determines how each [`payload`](#payload) item and each remote item is read; it is independent of [`format`](#format), which describes the file format.
 
-Each `classical` item is a policy-less rule written like a `rules` line without its policy, the outbound on a match being decided by the referencing `RULE-SET` line's policy.
+Each `classical` item is a rule without a policy, written like a line in `rules` but with the policy column omitted; the outbound after a match is decided by the `RULE-SET` line that references this rule set.
 
-## <span class="concord-new-field">format</span> {#format}
+## format {#format}
 
 ```yaml
     format: mrs
 ```
 
-Values: `yaml`, `text`, `mrs`, omitted meaning `yaml`; it applies equally to remote contents from `url` and inline contents, and with `behavior: classical` the format is `yaml` or `text`.
+Values: `yaml`, `text`, or `mrs`; when omitted it is `yaml`. Remote content is read according to `format`, while inline content is not parsed as a file format and is interpreted directly according to `behavior`; however, the declaration itself must still satisfy the value restriction above, and `mrs` cannot be used with `behavior: classical`.
 
-## <span class="concord-new-field">type</span> {#type}
+## type {#type}
 
 ```yaml
     type: inline
 ```
 
-Values: `inline`, `http`, omitted meaning `http`; `inline` contents are written in the item's `payload`, `http` contents given by its `url`.
+Values: `inline` or `http`; when omitted it is `http`. `inline` content is written in the same item's `payload`, and `http` content is given by the same item's `url`; an invalid `type`, as well as a declaration missing the required `url` or `payload`, causes the rule set to be ignored.
 
-## <span class="concord-new-field">payload</span> {#payload}
+## payload {#payload}
 
 ```yaml
     payload:
@@ -51,20 +51,20 @@ Values: `inline`, `http`, omitted meaning `http`; `inline` contents are written 
       - tracker.example.net
 ```
 
-Type: list; the rule-set contents under `type: inline`, each item in the `behavior` form, omitted meaning the set has no inline contents.
+Type: list. With `type: inline`, the rule-set content is required and each item is written in the shape given by `behavior`; a missing `payload` causes the entire rule set to be ignored, but an empty list is accepted.
 
-## <span class="concord-new-field">url</span> {#url}
+## url {#url}
 
 ```yaml
     url: https://cdn.test/remote.mrs
 ```
 
-Type: string; contents are read per `format` and interpreted per `behavior`, the update interval given by the item's [`interval`](#interval), required under `type: http` or omitted `type`, and omitted meaning the set has no remote contents.
+Type: string. The content is read according to this item's `format` and interpreted according to `behavior`, with the update interval specified by the same item's [`interval`](#interval). `url` is required when `type` is `http` or omitted; without it the rule set is ignored. `type: inline` does not use `url`.
 
-## <span class="concord-new-field">interval</span> {#interval}
+## interval {#interval}
 
 ```yaml
     interval: 86400
 ```
 
-Type: integer (seconds), acting only on remote contents; omitted, the update interval is the host default, and `0` means no updates.
+Type: integer, in seconds. It is meaningful only for remote rule sets; when omitted, the host's default update interval is used, and `0` means no automatic updates.

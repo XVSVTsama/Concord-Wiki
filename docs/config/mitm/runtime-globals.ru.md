@@ -1,184 +1,184 @@
 ---
-description: "API среды выполнения MITM в Concord: $script, $environment, $argument, console, $persistentStore, $notification.post, $httpClient и служебные объекты."
+description: "MITM в Concord: API среды выполнения — $script, $environment, $argument, console, $persistentStore, $notification.post, $httpClient и служебные объекты."
 ---
 
-# <span class="concord-new-title">$script / $environment / $argument / console / $persistentStore / $notification.post / $httpClient / $utils.ungzip / URL / TextEncoder / btoa / atob</span> <span class="concord-new-badge">✦ Новое в Concord</span>
+# Глобальные объекты
 
-## <span class="concord-new-field">$script</span> {#runtime-script}
+## $script {#runtime-script}
 
 ```javascript
 $script.name
 ```
 
-`{name, type, startTime, sessionID, binaryBodyMode}`; `startTime` — момент начала в секундах Unix
+Предоставляет поля `{name, type, startTime, sessionID, binaryBodyMode}`: `name` — имя скрипта, `type` — тип скрипта, `startTime` — временная метка Unix в секундах на момент начала выполнения, `sessionID` — идентификатор сеанса этого запуска, а `binaryBodyMode` показывает, передаётся ли тело в двоичном виде.
 
-## <span class="concord-new-field">$environment</span> {#environment}
+## $environment {#environment}
 
 ```javascript
 $environment.system
 ```
 
-`{system, 'surge-version', 'surge-build', language, 'device-model'}`
+Содержит `system`, `'surge-version'`, `'surge-build'`, `language` и `'device-model'`. `system` — имя текущей системы, остальные поля — фиксированные отображаемые значения: `'surge-version'` — `5.10.0`, `'surge-build'` — `3000`, `language` — `en`, `'device-model'` — пустая строка.
 
-## <span class="concord-new-field">$argument</span> {#runtime-argument}
+## $argument {#runtime-argument}
 
 ```javascript
 $argument
 ```
 
-Значение `argument` или `argument-json` этой строки; при `argument-json=null` отсутствует
+Хранит значение, переданное в этой строке через `argument` или `argument-json`; если указано `argument-json=null`, `$argument` не определяется.
 
-## <span class="concord-new-field">console</span> {#console}
+## console {#console}
 
 ```javascript
 console.log($script.name)
 ```
 
-`log/info/debug/warn/error`; при ручном запуске сохраняется не более 200 строк
+Предоставляет пять методов вывода: `log`, `info`, `debug`, `warn` и `error`; при ручном запуске сохраняется не более 200 строк вывода.
 
-## <span class="concord-new-field">setTimeout</span> {#settimeout}
+## setTimeout {#settimeout}
 
 ```javascript
 setTimeout(() => {}, 1000)
 ```
 
-Обратные вызовы по таймеру
+Выполняет обратный вызов через указанное число миллисекунд; возвращаемое значение можно передать в `clearTimeout`.
 
-## <span class="concord-new-field">clearTimeout</span> {#cleartimeout}
+## clearTimeout {#cleartimeout}
 
 ```javascript
 clearTimeout(timer)
 ```
 
-## <span class="concord-new-field">$persistentStore</span> {#persistentstore}
+## $persistentStore {#persistentstore}
 
-Постоянные пары ключ-значение.
+Предоставляет хранилище «ключ-значение» для строк, сохраняемых между запусками.
 
-### <span class="concord-new-field">$persistentStore.read(key)</span> {#persistentstore-read}
+### $persistentStore.read(key) {#persistentstore-read}
 
 ```javascript
 $persistentStore.read("key")
 ```
 
-Читает строку. Возвращает `null`, когда отсутствует.
+Читает строку, соответствующую указанному ключу; если ключ отсутствует, возвращает `null`.
 
-### <span class="concord-new-field">$persistentStore.write(value, key)</span> {#persistentstore-write}
+### $persistentStore.write(value, key) {#persistentstore-write}
 
 ```javascript
 $persistentStore.write("value", "key")
 ```
 
-Пишет строку. `value` равное `null` удаляет.
+Записывает значение в виде строки по указанному ключу; когда `value` равен `null` (или `undefined`), ключ удаляется.
 
-### <span class="concord-new-field">Ключ не задан</span> {#persistentstore-no-key}
+### Ключ не задан {#persistentstore-no-key}
 
-Без `key` ключом служит имя скрипта.
+Если `key` опущен, в качестве ключа используется имя текущего скрипта.
 
-### <span class="concord-new-field">Пределы</span> {#persistentstore-limits}
+### Пределы {#persistentstore-limits}
 
-Общий предел 8 MiB. Предел одного значения 4 MiB.
+Общий объём всех ключей и значений ограничен 8 MiB, а одно значение не может превышать 4 MiB.
 
-## <span class="concord-new-field">$notification.post</span> {#notification-post}
+## $notification.post {#notification-post}
 
 ```javascript
 $notification.post("title", "subtitle", "body")
 ```
 
-Отправляет уведомление.
+Отправляет системное уведомление; аргументы по порядку — заголовок, подзаголовок и текст.
 
-### <span class="concord-new-field">options как строка URL</span> {#notification-options-url}
+### options как строка URL {#notification-options-url}
 
-`options` может быть строкой URL.
+Четвёртым аргументом можно напрямую передать строку URL — она станет ссылкой, прикреплённой к уведомлению.
 
-### <span class="concord-new-field">options как объект</span> {#notification-options-object}
+### options как объект {#notification-options-object}
 
-`options` может быть объектом с этими ключами: `url`, `open-url`, `openUrl`
+Четвёртым аргументом можно также передать объект; ссылка для открытия читается из `url`, `open-url` или `openUrl`.
 
-## <span class="concord-new-field">$httpClient</span> {#apis}
+## $httpClient {#apis}
 
 ```javascript
 $httpClient.get("https://api.example.com/", (error, response, body) => {})
 ```
 
-Скрипт сам делает HTTP-запросы.
+Позволяет скрипту самостоятельно выполнять HTTP-запросы.
 
-### <span class="concord-new-field">Методы</span> {#httpclient-methods}
+### Методы {#httpclient-methods}
 
-`$httpClient.get`, `$httpClient.post`, `$httpClient.put`, `$httpClient.delete`, `$httpClient.head`, `$httpClient.options`, `$httpClient.patch`. Все методы выше имеют форму `(options, callback)`.
+Предоставляет семь методов: `$httpClient.get`, `post`, `put`, `delete`, `head`, `options`, `patch`; все они вызываются в форме `(options, callback)`.
 
-### <span class="concord-new-field">options как строка URL</span> {#httpclient-options-url}
+### options как строка URL {#httpclient-options-url}
 
-`options` — строка URL.
+Первым аргументом может быть непосредственно строка URL с целевым адресом.
 
-### <span class="concord-new-field">options как объект</span> {#httpclient-options-object}
+### options как объект {#httpclient-options-object}
 
-`options` — объект с этими ключами: `url`, `headers`, `body`, `timeout`, `'auto-redirect'`, `'binary-mode'`, `insecure`
+Первым аргументом может быть и объект, поддерживающий ключи `url`, `headers`, `body`, `timeout`, `'auto-redirect'`, `'binary-mode'` и `insecure`; `'auto-redirect'` включён по умолчанию, значение `false` запрещает автоматическое следование перенаправлениям, а истинное `insecure` отключает проверку TLS-сертификата.
 
-### <span class="concord-new-field">body как объект</span> {#httpclient-body-object}
+### body как объект {#httpclient-body-object}
 
-Объект `body` отправляется как JSON.
+Если `body` является объектом, он сначала сериализуется в JSON, а затем отправляется; при отсутствии `Content-Type` автоматически добавляется `application/json`.
 
-### <span class="concord-new-field">callback</span> {#httpclient-callback}
+### callback {#httpclient-callback}
 
-Обратный вызов — `callback(error, response, body)`. `response` содержит `status`, `statusCode` и `headers`.
+Сигнатура обратного вызова — `callback(error, response, body)`; при успешном запросе `error` равен `null`, а `response` предоставляет три поля: `status`, `statusCode` и `headers`.
 
-### <span class="concord-new-field">binary-mode</span> {#httpclient-binary-mode}
+### binary-mode {#httpclient-binary-mode}
 
-При истинном `'binary-mode'` `body` — `Uint8Array`. Иначе это строка.
+Если `'binary-mode'` истинно, `body` в обратном вызове является `Uint8Array`, иначе — строкой.
 
-### <span class="concord-new-field">Перенаправления</span> {#httpclient-redirects}
+### Перенаправления {#httpclient-redirects}
 
-Следует не более чем за 20 перенаправлениями.
+При автоматическом следовании перенаправлениям выполняется не более 20 переходов.
 
-### <span class="concord-new-field">timeout</span> {#httpclient-timeout}
+### timeout {#httpclient-timeout}
 
-`timeout` по умолчанию 5 секунд. Ниже 300 — в секундах; при 300 и выше — в миллисекундах.
+`timeout` по умолчанию равен 5 секундам и ограничивает весь ход запроса (включая TLS-рукопожатие с вышестоящим сервером); значения меньше 300 считаются секундами, а 300 и выше — миллисекундами.
 
-## <span class="concord-new-field">$utils.ungzip</span> {#utils-ungzip}
+## $utils.ungzip {#utils-ungzip}
 
 ```javascript
 $utils.ungzip(data)
 ```
 
-Распаковывает байты gzip
+Распаковывает данные gzip в байты; входом может быть `ArrayBuffer` или представление над ним; при ошибке распаковки или превышении ограничения размера возвращает `null`.
 
-## <span class="concord-new-field">URL</span> {#url-object}
+## URL {#url-object}
 
 ```javascript
 new URL("https://api.example.com/")
 ```
 
-Разбор URL и параметры запроса
+Предоставляет стандартный разбор URL и работу с параметрами запроса.
 
-## <span class="concord-new-field">URLSearchParams</span> {#urlsearchparams}
+## URLSearchParams {#urlsearchparams}
 
 ```javascript
 new URLSearchParams("a=1")
 ```
 
-## <span class="concord-new-field">TextEncoder</span> {#textencoder}
+## TextEncoder {#textencoder}
 
 ```javascript
 new TextEncoder()
 ```
 
-Кодирование и декодирование UTF-8
+Текстовый кодировщик, поддерживающий только UTF-8.
 
-## <span class="concord-new-field">TextDecoder</span> {#textdecoder}
+## TextDecoder {#textdecoder}
 
 ```javascript
 new TextDecoder()
 ```
 
-## <span class="concord-new-field">btoa</span> {#btoa}
+## btoa {#btoa}
 
 ```javascript
 btoa("text")
 ```
 
-Кодирование и декодирование Base64
+Кодирует строку в строку Base64 по её байтам Latin1.
 
-## <span class="concord-new-field">atob</span> {#atob}
+## atob {#atob}
 
 ```javascript
 atob("dGV4dA==")

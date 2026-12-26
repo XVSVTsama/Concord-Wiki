@@ -1,184 +1,184 @@
 ---
-description: "Concord MITM runtime API: $script, $environment, $argument, console, $persistentStore, $notification.post, $httpClient, and utility objects."
+description: "Concord MITM: runtime API for $script, $environment, $argument, console, $persistentStore, $notification.post, $httpClient, and utility objects."
 ---
 
-# <span class="concord-new-title">$script / $environment / $argument / console / $persistentStore / $notification.post / $httpClient / $utils.ungzip / URL / TextEncoder / btoa / atob</span> <span class="concord-new-badge">✦ New in Concord</span>
+# Global Objects
 
-## <span class="concord-new-field">$script</span> {#runtime-script}
+## $script {#runtime-script}
 
 ```javascript
 $script.name
 ```
 
-`{name, type, startTime, sessionID, binaryBodyMode}`; `startTime` is the start moment in Unix seconds
+Provides the fields `{name, type, startTime, sessionID, binaryBodyMode}`: `name` is the script name, `type` is the script type, `startTime` is the Unix timestamp in seconds when execution starts, `sessionID` is the session identifier of this run, and `binaryBodyMode` indicates whether the body is passed as binary.
 
-## <span class="concord-new-field">$environment</span> {#environment}
+## $environment {#environment}
 
 ```javascript
 $environment.system
 ```
 
-`{system, 'surge-version', 'surge-build', language, 'device-model'}`
+Contains `system`, `'surge-version'`, `'surge-build'`, `language`, and `'device-model'`. `system` is the current system name, and the remaining fields are fixed display values: `'surge-version'` is `5.10.0`, `'surge-build'` is `3000`, `language` is `en`, and `'device-model'` is an empty string.
 
-## <span class="concord-new-field">$argument</span> {#runtime-argument}
+## $argument {#runtime-argument}
 
 ```javascript
 $argument
 ```
 
-The line's `argument` or `argument-json` value; absent with `argument-json=null`
+Saves the value passed via `argument` or `argument-json` on that line; if `argument-json=null` is written, `$argument` is not defined.
 
-## <span class="concord-new-field">console</span> {#console}
+## console {#console}
 
 ```javascript
 console.log($script.name)
 ```
 
-`log/info/debug/warn/error`; manual runs keep at most 200 lines
+Provides five output methods: `log`, `info`, `debug`, `warn`, and `error`; during manual runs, at most 200 output lines are kept.
 
-## <span class="concord-new-field">setTimeout</span> {#settimeout}
+## setTimeout {#settimeout}
 
 ```javascript
 setTimeout(() => {}, 1000)
 ```
 
-Timer callbacks
+Executes the callback after the specified number of milliseconds; the return value can be passed to `clearTimeout`.
 
-## <span class="concord-new-field">clearTimeout</span> {#cleartimeout}
+## clearTimeout {#cleartimeout}
 
 ```javascript
 clearTimeout(timer)
 ```
 
-## <span class="concord-new-field">$persistentStore</span> {#persistentstore}
+## $persistentStore {#persistentstore}
 
-Persistent key-values.
+Provides key-value storage for strings persisted across runs.
 
-### <span class="concord-new-field">$persistentStore.read(key)</span> {#persistentstore-read}
+### $persistentStore.read(key) {#persistentstore-read}
 
 ```javascript
 $persistentStore.read("key")
 ```
 
-Reads a string. Returns `null` when absent.
+Reads the string corresponding to the given key; returns `null` when the key does not exist.
 
-### <span class="concord-new-field">$persistentStore.write(value, key)</span> {#persistentstore-write}
+### $persistentStore.write(value, key) {#persistentstore-write}
 
 ```javascript
 $persistentStore.write("value", "key")
 ```
 
-Writes a string. A `null` `value` deletes.
+Writes the value as a string to the given key; when `value` is `null` (or `undefined`), the key is deleted.
 
-### <span class="concord-new-field">No key given</span> {#persistentstore-no-key}
+### No key given {#persistentstore-no-key}
 
-Without a `key`, the script name is used as the key.
+When `key` is omitted, the current script's name is used as the key.
 
-### <span class="concord-new-field">Limits</span> {#persistentstore-limits}
+### Limits {#persistentstore-limits}
 
-Total limit 8 MiB. Single-value limit 4 MiB.
+The total usage of all keys and values is capped at 8 MiB, and a single value cannot exceed 4 MiB.
 
-## <span class="concord-new-field">$notification.post</span> {#notification-post}
+## $notification.post {#notification-post}
 
 ```javascript
 $notification.post("title", "subtitle", "body")
 ```
 
-Posts a notification.
+Sends a system notification; the arguments are, in order, the title, subtitle, and body.
 
-### <span class="concord-new-field">options as a URL string</span> {#notification-options-url}
+### options as a URL string {#notification-options-url}
 
-`options` may be a URL string.
+The fourth argument can be a URL string directly, serving as the link attached to the notification.
 
-### <span class="concord-new-field">options as an object</span> {#notification-options-object}
+### options as an object {#notification-options-object}
 
-`options` may be an object with these keys: `url`, `open-url`, `openUrl`
+The fourth argument can also be an object; the link to open is read from `url`, `open-url`, or `openUrl`.
 
-## <span class="concord-new-field">$httpClient</span> {#apis}
+## $httpClient {#apis}
 
 ```javascript
 $httpClient.get("https://api.example.com/", (error, response, body) => {})
 ```
 
-The script makes its own HTTP requests.
+Lets the script make HTTP requests on its own.
 
-### <span class="concord-new-field">Methods</span> {#httpclient-methods}
+### Methods {#httpclient-methods}
 
-`$httpClient.get`, `$httpClient.post`, `$httpClient.put`, `$httpClient.delete`, `$httpClient.head`, `$httpClient.options`, `$httpClient.patch`. All methods above have the form `(options, callback)`.
+Provides seven methods: `$httpClient.get`, `post`, `put`, `delete`, `head`, `options`, and `patch`, all called in the form `(options, callback)`.
 
-### <span class="concord-new-field">options as a URL string</span> {#httpclient-options-url}
+### options as a URL string {#httpclient-options-url}
 
-`options` is a URL string.
+The first argument can directly be a URL string representing the target address.
 
-### <span class="concord-new-field">options as an object</span> {#httpclient-options-object}
+### options as an object {#httpclient-options-object}
 
-`options` is an object with these keys: `url`, `headers`, `body`, `timeout`, `'auto-redirect'`, `'binary-mode'`, `insecure`
+The first argument can also be an object supporting the keys `url`, `headers`, `body`, `timeout`, `'auto-redirect'`, `'binary-mode'`, and `insecure`; `'auto-redirect'` is enabled by default and setting it to `false` disables automatic redirect following, while a truthy `insecure` skips TLS certificate verification.
 
-### <span class="concord-new-field">body as an object</span> {#httpclient-body-object}
+### body as an object {#httpclient-body-object}
 
-An object `body` is sent as JSON.
+If `body` is an object, it is serialized to JSON first and then sent, and `application/json` is automatically added when `Content-Type` is missing.
 
-### <span class="concord-new-field">callback</span> {#httpclient-callback}
+### callback {#httpclient-callback}
 
-The callback is `callback(error, response, body)`. `response` holds `status`, `statusCode`, and `headers`.
+The callback signature is `callback(error, response, body)`; on request success, `error` is `null`, and `response` provides three fields: `status`, `statusCode`, and `headers`.
 
-### <span class="concord-new-field">binary-mode</span> {#httpclient-binary-mode}
+### binary-mode {#httpclient-binary-mode}
 
-With `'binary-mode'` true, `body` is a `Uint8Array`. Otherwise it is a string.
+When `'binary-mode'` is truthy, `body` in the callback is a `Uint8Array`; otherwise it is a string.
 
-### <span class="concord-new-field">Redirects</span> {#httpclient-redirects}
+### Redirects {#httpclient-redirects}
 
-At most 20 redirects are followed.
+When following redirects automatically, at most 20 are followed.
 
-### <span class="concord-new-field">timeout</span> {#httpclient-timeout}
+### timeout {#httpclient-timeout}
 
-`timeout` defaults to 5 seconds. Below 300 it is in seconds; at 300 and above, in milliseconds.
+`timeout` defaults to 5 seconds and bounds the entire request process (including the upstream TLS handshake); values less than 300 are counted in seconds, while values of 300 and above are counted in milliseconds.
 
-## <span class="concord-new-field">$utils.ungzip</span> {#utils-ungzip}
+## $utils.ungzip {#utils-ungzip}
 
 ```javascript
 $utils.ungzip(data)
 ```
 
-Decompresses gzip bytes
+Decompresses gzip data into bytes; the input can be an `ArrayBuffer` or a view of one, and it returns `null` when decompression fails or the size limit is exceeded.
 
-## <span class="concord-new-field">URL</span> {#url-object}
+## URL {#url-object}
 
 ```javascript
 new URL("https://api.example.com/")
 ```
 
-URL parsing and query parameters
+Provides standard URL parsing and query parameter handling capabilities.
 
-## <span class="concord-new-field">URLSearchParams</span> {#urlsearchparams}
+## URLSearchParams {#urlsearchparams}
 
 ```javascript
 new URLSearchParams("a=1")
 ```
 
-## <span class="concord-new-field">TextEncoder</span> {#textencoder}
+## TextEncoder {#textencoder}
 
 ```javascript
 new TextEncoder()
 ```
 
-UTF-8 encoding and decoding
+A text encoder that supports UTF-8 only.
 
-## <span class="concord-new-field">TextDecoder</span> {#textdecoder}
+## TextDecoder {#textdecoder}
 
 ```javascript
 new TextDecoder()
 ```
 
-## <span class="concord-new-field">btoa</span> {#btoa}
+## btoa {#btoa}
 
 ```javascript
 btoa("text")
 ```
 
-Base64 encoding and decoding
+Encodes a string into a Base64 string using its Latin1 bytes.
 
-## <span class="concord-new-field">atob</span> {#atob}
+## atob {#atob}
 
 ```javascript
 atob("dGV4dA==")

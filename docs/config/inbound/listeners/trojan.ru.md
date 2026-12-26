@@ -20,7 +20,7 @@ listeners:
     # client-auth-cert: ./client-ca.crt
     # ech-key: |
     #   -----BEGIN ECH KEYS-----
-    #...
+    #   ...
     #   -----END ECH KEYS-----
     # shadow-tls: # см. «Защитные обёртки» в общих полях
     #   enable: true
@@ -57,7 +57,7 @@ listeners:
     #   enabled: false
     #   method: aes-128-gcm
     #   password: "example"
-    # allow-insecure: false # разрешить работу без шифрования TLS (только за nginx/Caddy)
+    # allow-insecure: false # разрешить работу без шифрования TLS (только когда перед сервером стоят nginx или Caddy)
     # mux-option: # см. «mux-option» в общих полях
     #   padding: true
 ```
@@ -65,27 +65,31 @@ listeners:
 ## [Общие поля](./index.md)
 
 Поля TLS см. в [общих полях](./index.md#tls).
-`reality-config`, `shadow-tls` и `jls-config` взаимоисключающи с обычным TLS; включить можно только одно. Полный список полей см. в [общих полях](./index.md#security).
+Обычный TLS, `reality-config`, `shadow-tls` и `jls-config` взаимоисключающи — включить можно только одно; полный список полей см. в [общих полях](./index.md#security).
 
-Если `allow-insecure` не равен `true`, должно быть указано хотя бы одно из: `certificate` с `private-key`, `shadow-tls`, `jls-config`, `reality-config` или `ss-option`.
+Если `allow-insecure` не равен `true`, должно быть указано хотя бы одно из: `certificate` вместе с `private-key`, `shadow-tls`, `jls-config`, `reality-config` или `ss-option`, иначе входящее подключение пропускается.
 
 ## Настройки протокола
 
 ### users
 
-Список пользователей, обязательно. Каждая запись содержит `password`; `username` можно опустить. Совпавшее имя пользователя можно использовать в правилах `IN-USER`.
+Список пользователей, обязателен. Каждая запись должна содержать `password`; `username` можно опустить. Имя пользователя, прошедшее аутентификацию, можно использовать в правилах `IN-USER`.
 
 ### ss-option
 
-Обернуть Trojan дополнительным слоем Shadowsocks. Включается через `enabled: true`; `password` обязателен.
+Оборачивает Trojan дополнительным слоем Shadowsocks; действует только при `enabled: true`, и в этом случае `password` обязательно должен быть заполнен.
 #### ss-option.method
 
-`method` — одно из `aes-128-gcm`, `aes-256-gcm`, `aes-128-ccm`, `aes-256-ccm`, `chacha20-ietf-poly1305`, `xchacha20-ietf-poly1305` и т. д.; также принимаются имена вида `AEAD_AES_128_GCM`. Пустое значение означает `aes-128-gcm`.
+`method` может быть `aes-128-gcm`, `aes-256-gcm`, `aes-128-ccm`, `aes-256-ccm`, `chacha20-ietf-poly1305`, `xchacha20-ietf-poly1305` и т. п.; поддерживаются также записи вида `AEAD_AES_128_GCM`. Пустое значение трактуется как `aes-128-gcm`.
 
-### ws-path / grpc-service-name
+### ws-path
 
-Поля транспорта; см. [общие поля](./index.md#carriers).
+Поля настройки транспорта WebSocket; см. [общие поля](./index.md#carriers).
+
+### grpc-service-name
+
+Поля настройки транспорта gRPC; см. [общие поля](./index.md#carriers).
 
 ### allow-insecure
 
-Разрешить обслуживание без TLS или другой защитной обёртки; по умолчанию `false`.
+При значении `true` разрешает предоставлять службу без TLS или другой защитной обёртки; по умолчанию `false`.

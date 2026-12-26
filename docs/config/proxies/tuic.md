@@ -1,6 +1,6 @@
 # TUIC
 
-基于 QUIC，UDP 默认开启。TLS 强制启用。
+TUIC 建立在 QUIC 之上，UDP 默认开启，且必须使用 TLS。
 
 ```{.yaml linenums="1"}
 proxies:
@@ -45,72 +45,80 @@ proxies:
 
 ## token
 
-TUIC v4 的用户标识。填写 `token` 即按 v4 连接。
+TUIC v4 的用户标识。只要填写了 `token`，连接就按 v4 处理。
 
-## uuid / password
+## uuid
 
-TUIC v5 的用户 ID 与密码。未填写 `token` 时两者必须同时填写，按 v5 连接。
+TUIC v5 的用户 ID。没有填写 `token` 时，本项与 `password` 都是必填项，连接按 v5 处理。
+
+## password
+
+TUIC v5 的密码。未配置 `token` 时必须和 `uuid` 一起填写，此时按 v5 连接。
 
 ## ip
 
-覆盖 `server` 域名解析结果的服务器 IP。
+直接指定服务器 IP，用来覆盖对 `server` 域名的解析结果。
 
 ## heartbeat-interval
 
-发送保活心跳包的间隔，默认 `10000` 毫秒。
+保活心跳包的发送周期，默认 `10000` 毫秒。
 
 ## disable-sni
 
-在 TLS 握手中禁用 SNI，默认关闭。启用后同时跳过证书验证。
+在 TLS 握手中不发送 SNI，默认关闭；启用后证书验证也会一并跳过。
 
 ## request-timeout
 
-建立连接请求的超时时间，默认 `8000` 毫秒。
+发送建连请求时的超时时间，默认 `8000` 毫秒。
 
 ## udp-relay-mode
 
-UDP 中继模式，可选值 `native`（QUIC 数据报）/`quic`（QUIC 流），默认 `native`。
+UDP 的中继方式，可选 `native`（使用 QUIC 数据报）或 `quic`（使用 QUIC 流），默认 `native`。
 
 ## udp-over-stream
 
-通过流传输 UDP，默认关闭。
+把 UDP 放到流上传输，默认关闭。
 
 ## udp-over-stream-version
 
-UDP-over-stream 协议版本，可选值 `1`/`2`，默认 `1`。
+UDP-over-stream 的协议版本，可选 `1` 或 `2`，默认 `1`。
 
 ## congestion-controller
 
-拥塞控制算法，可选值 `cubic`/`new_reno`/`bbr`/`bbr_meta_v1`/`bbr_meta_v2`。不填时使用默认 Cubic。
+拥塞控制算法，可选 `cubic`、`new_reno`、`bbr`、`bbr_meta_v1`、`bbr_meta_v2`；留空时使用默认的 Cubic。
 
 ## bbr-profile
 
-BBR 激进程度，可选值 `standard`/`conservative`/`aggressive`，默认 `standard`。拥塞控制为 BBR 系时生效。
+BBR 的激进程度，可选 `standard`、`conservative`、`aggressive`，默认 `standard`；只在 BBR 系拥塞控制下生效。
 
 ## cwnd
 
-BBR 初始拥塞窗口（以数据包计），默认 `32`。
+BBR 初始拥塞窗口（按数据包数计），默认 `32`。
 
 ## max-udp-relay-packet-size
 
-UDP 中继包的最大大小，`0` 或不填时使用默认值，单位为字节。
+UDP 中继包的最大尺寸，单位为字节；填 `0` 或省略时采用默认值。
 
 ## max-datagram-frame-size
 
-QUIC 数据报帧的最大大小，单位为字节。`0` 或不填时按 `max-udp-relay-packet-size` 推导。
+QUIC 数据报帧的最大尺寸，单位为字节；为 `0` 或未配置时由 `max-udp-relay-packet-size` 推导得出。
 
-## recv-window-conn / recv-window
+## recv-window-conn
 
-单条流/连接级接收窗口，`0` 或不填时使用默认值，单位为字节。
+单条流的接收窗口，单位为字节；填 `0` 或省略时使用默认值。
+
+## recv-window
+
+连接级接收窗口，单位为字节；填 `0` 或省略时使用默认值。
 
 ## disable-mtu-discovery
 
-禁用路径 MTU 发现，默认关闭。
+是否禁用路径 MTU 发现，默认关闭。
 
 ## fast-open
 
-启用 Fast Open，减少连接建立时间，默认关闭。
+是否启用 Fast Open 以缩短建连时间，默认关闭。
 
 ## max-open-streams
 
-同时打开流的最大数量，`0` 或不填时使用默认值。
+允许同时打开的流数量上限；填 `0` 或省略时使用默认值。

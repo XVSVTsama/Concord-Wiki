@@ -1,41 +1,41 @@
-# <span class="concord-new-title">Arguments</span> <span class="concord-new-badge">✦ New in Concord</span> {#argument}
+# Arguments {#argument}
 
-Argument values can be changed in the module settings:
+The `[Argument]` section declares the plugin's input items line by line; users can enter or select values in the module settings, and configuration lines reference these arguments with placeholders. The basic declaration form is:
 
 ```text
-name = control[,values…][,type=string|number|boolean][,tag=<label>][,desc=<description>]
+名 = 控件[,值…][,type=string|number|boolean][,tag=<标签>][,desc=<说明>]
 ```
 
-## <span class="concord-new-title">input</span> {#input}
+## input {#input}
 
 ```text
-host = input,api.example.com,tag=API host
+host = input,api.example.com,tag=接口域名
 host = input
 price = input,9.99,type=number
 host = input,"a,b"
 ```
 
-The value is arbitrary text and the first value is the default; with no value the default is empty and the argument has no value until filled in. Without a declared `type` the argument value is a string, and with `type=number` it is a number.
+`input` accepts arbitrary text. The first value after the control name is the default; when no default is written and the user also does not fill one in, the argument has no value (it cannot be obtained in contexts requiring a typed value, and is `null` in the script argument object). When `type` is not specified it is a string, and when `type=number` is specified it is a number.
 
-## <span class="concord-new-title">select</span> {#select}
+## select {#select}
 
 ```text
-level = select,1,2,3,type=number,tag=Level
+level = select,1,2,3,type=number,tag=等级
 ```
 
-At least one option; the first option is the default and the argument value is the selected option. Without a declared `type` the options are strings, and with `type=number` every option is a number and the argument value is a number.
+`select` must list at least one option; the first in the list is the default, and the argument's value is the selected option. When `type` is not declared, options and values are strings; when `type=number` is declared, all options must be numbers and the value is also a number.
 
-## <span class="concord-new-title">switch</span> {#switch}
+## switch {#switch}
 
 ```text
-enabled = switch,true,tag=Enable
+enabled = switch,true,tag=启用
 enabled = switch
 enabled = switch,true,type=boolean
 ```
 
-The value is only `true` or `false`, the first value is the default, and with no value the default is `false`; the argument value is a boolean, paired with `type=boolean`, and also a boolean without a declared `type`.
+`switch` accepts only the two candidate values `true` and `false`, compared in lowercase. When candidate values are given, the first is the default, and when none are given the default is `false`. This control pairs with `type=boolean` (it is also treated as boolean when `type` is omitted), and the resulting argument value is a boolean.
 
-## <span class="concord-new-title">type</span> {#type}
+## type {#type}
 
 ```text
 host = input,api.example.com,type=string
@@ -43,80 +43,74 @@ level = select,1,2,3,type=number
 enabled = switch,true,type=boolean
 ```
 
-The name and value are case-insensitive, taking `string`, `number`, or `boolean`.
+The `type` key and its value are case-insensitive, and available values are `string`, `number`, and `boolean`. `string` and `number` are used for `input` and `select`, and `boolean` for `switch`; when omitted, the control decides: `input` and `select` are strings, and `switch` is boolean. `type=number` requires all declared values to be parseable as numbers.
 
-`string` and `number` pair with `input` and `select`; `boolean` pairs with `switch`.
+Number-typed arguments appear as numbers in new-style conditions, JSON actions, and script argument objects; in legacy lines and template text substitution, the value's textual form is still filled in.
 
-Omitted, it follows the control: `string` for `input` and `select`, `boolean` for `switch`.
-
-With `type=number` the declared values are all numbers.
-
-The argument value enters new-style lines and the script argument object as a number, while text substitution still uses its text.
-
-## <span class="concord-new-title">tag</span> {#tag}
+## tag {#tag}
 
 ```text
-host = input,api.example.com,tag=API host
-host = input,api.example.com,tag=API,host
+host = input,api.example.com,tag=接口域名
+host = input,api.example.com,tag=接口,域名
 ```
 
-`tag` is the label shown in the settings interface, its value is text, and omitted there is no label.
+`tag` is the label displayed in the settings interface and takes a text value; when omitted there is no label. Label text may contain commas—unnamed comma-separated segments appearing after `tag=` are merged into the label.
 
-## <span class="concord-new-title">desc</span> {#desc}
+## desc {#desc}
 
 ```text
-enabled = switch,true,tag=Enable,desc=Example description
-enabled = switch,true,desc=Example description,tag=Enable
-enabled = switch,true,desc=Example,description
+enabled = switch,true,tag=启用,desc=示例说明
+enabled = switch,true,desc=示例说明,tag=启用
+enabled = switch,true,desc=示例,说明
 ```
 
-`desc` is the description shown in the settings interface, its value is text, omitted there is no description, and its order relative to `tag` is unrestricted.
+`desc` is the description text displayed in the settings interface, and when omitted there is no description; its order relative to `tag` is unrestricted, and comma-separated segments in its value are likewise merged into the description.
 
-## <span class="concord-new-title">{host}</span> {#brace-name}
+## {host} {#brace-name}
 
 ```text
 ^https://api\.example\.com/ header-add X-Host {host}
 ```
 
-In legacy lines and lines in Surge sections, `{name}` stands for the argument's text value, number and boolean arguments likewise in their text form; the substitution completes before the whole line is read by its syntax.
+In files read with Loon syntax, `{name}` in legacy lines (including lines such as `[Rule]` that follow Surge section syntax) is replaced with the argument's text value before the line is parsed, and number and boolean arguments are filled in using their textual form as well. New-style Rewrite and Script lines do not go through this preprocessing.
 
-## <span class="concord-new-title">${host}</span> {#dollar-brace-name}
+## ${host} {#dollar-brace-name}
 
 ```text
 ^https://api\.example\.com/ header-add X-Host ${host}
 response if ${enabled} == true then response.header.set("X-Host", "${host}")
 ```
 
-In legacy lines and lines in Surge sections, `${name}` is the argument's text value and the substitution completes before the whole line is read by its syntax; in a new-style line, `${name}` in the condition is a value of the declared type (boolean for `switch`, number for `type=number`, string otherwise), `${name}` in a double-quoted string is the text of that value, and no substitution happens in a backtick string.
+In legacy lines, `${name}` is like `{name}` and is replaced with the argument text before the line is read. In new-style lines, `${name}` in a condition uses a value of the declared type: boolean for `switch`, number for `type=number`, and string otherwise; `${name}` in a double-quoted string is filled with the textual form of the value, while a backtick string is kept literally and not substituted.
 
-## <span class="concord-new-title">{{{host}}}</span> {#triple-brace-name}
+## {{{host}}} {#triple-brace-name}
 
 ```text
 ^https://api\.example\.com/ header-add X-Host {{{host}}}
 ```
 
-`{{{name}}}` is as in Surge, used in legacy lines and lines in Surge sections, standing for the argument's text value.
+`{{{name}}}` is a Surge-style argument reference used for lines that do not use the new syntax; before the line is parsed it is replaced with the argument's text value, and number and boolean arguments are likewise converted to text.
 
-## <span class="concord-new-title">{${host}, ${enabled}}</span> {#script-argument-object}
+## {${host}, ${enabled}} {#script-argument-object}
 
 ```text
 cron "0 9 * * *" then script("daily.js", {${host}, ${enabled}})
 ```
 
-The keys are argument names and the values keep the declared type, see [new-style scripts](script.md#script-new); an `input`/`select` with no default and no filled value has no value and is recorded as `null` in the script argument object, and the effective value of a valueless argument in the `enable` and `timeout` options is in the corresponding options of [new-style scripts](script.md#script-new).
+This object form passes the listed arguments to the script by name and keeps their declared types; see [new-style scripts](script.md#script-new) for their specific uses. When an `input` has no declared default and the user does not fill it in, the argument has no value and is recorded as `null` in the object; a `select` has at least one option and uses the first when not filled in. See the corresponding option descriptions in [new-style scripts](script.md#script-new) for how `enable` and `timeout` handle valueless arguments.
 
-## <span class="concord-new-title">argument=[{host},{enabled}]</span> {#argument-list}
+## argument=[{host},{enabled}] {#argument-list}
 
 ```text
 argument=[{host},{enabled}]
 ```
 
-Arguments correspond by name and keep their type.
+The legacy script form `[{host},{enabled}]` maps the names listed in the braces to declared arguments by name and keeps the value types; arguments without a value are `null`.
 
-## <span class="concord-new-title">argument={host,enabled}</span> {#argument-set}
+## argument={host,enabled} {#argument-set}
 
 ```text
 argument={host,enabled}
 ```
 
-Arguments correspond by name and keep their type.
+`{host,enabled}` has the same effect as the array form above, likewise mapping by name and preserving argument types.

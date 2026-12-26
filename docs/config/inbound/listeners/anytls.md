@@ -38,22 +38,21 @@ listeners:
 
 ## [通用字段](./index.md)
 
-TLS 字段见[通用字段](./index.md#tls)。
-`shadow-tls`、`jls-config` 与普通 TLS 互斥，只能启用一种，完整字段见[通用字段](./index.md#security)。
+TLS 字段的完整说明在[通用字段](./index.md#tls)。`shadow-tls` 和 `jls-config` 与普通 TLS 互斥，三者中只能启用一种；字段列表见[通用字段](./index.md#security)。
 
-`allow-insecure` 不为 `true` 时，至少需要填写 `certificate` 和 `private-key`、`shadow-tls`、`jls-config` 中的一项。
+当 `allow-insecure` 不是 `true` 时，`certificate` 与 `private-key` 这一对、`shadow-tls`、`jls-config` 至少要配置一项。
 
 ## 协议配置
 
 ### users
 
-用户配置，格式为 `用户名: 密码`。匹配到的用户名可用于 `IN-USER` 规则。
+用户表，采用 `用户名: 密码` 的写法。认证通过的用户名可用于 `IN-USER` 规则。
 
 ### padding-scheme
 
-填充方案字符串，留空使用默认方案。
-格式参阅 [AnyTLS 协议文档](https://github.com/anytls/anytls-go/blob/main/docs/protocol.md#cmdupdatepaddingscheme)。
+填充方案的字符串；不填写时使用默认方案。
+格式说明见 [AnyTLS 协议文档](https://github.com/anytls/anytls-go/blob/main/docs/protocol.md#cmdupdatepaddingscheme)。
 
 ### allow-insecure
 
-允许在没有 TLS 或其他安全封装时提供服务，默认 `false`。
+设为 `true` 后，即使没有 TLS 或其他安全封装也允许提供服务；缺省为 `false`。

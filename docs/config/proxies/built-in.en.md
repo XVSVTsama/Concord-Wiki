@@ -1,59 +1,67 @@
 # Built-in Outbounds
 
-The following names do not need to be defined in `proxies` and can be used directly in rules and proxy groups. `direct` and `reject` can also be written in `proxies`; see [Common Fields](./index.md#节点类型).
+Rules and proxy groups can directly reference the following built-in names without declaring them under `proxies` first. `direct` or `reject` nodes can also be defined explicitly under `proxies`; see [Common Fields](./index.md#节点类型) for the syntax.
 
 ## DIRECT
 
-Direct connection; data goes out directly.
+Traffic bypasses any proxy and is sent directly by the local host.
 
 ## REJECT
 
-Reject; blocks data from going out.
+Terminates the connection and sends no more data to the target.
 
 ## REJECT-DROP
 
-Reject. Unlike `REJECT`, this policy silently drops the request.
+Also rejects the connection, but silently drops it and gives the initiator no response at all.
 
-The following seven REJECT variants come from Surge and Loon policy names. On ordinary connections they reject just like `REJECT`; HTTP requests intercepted by MITM are answered according to the name. `REJECT-IMG` is Loon's name for `REJECT-TINYGIF`, and `REJECT-VIDEO` is Loon's name for `REJECT-200`.
+For a regular TCP connection, the request stays open without a response for 60 seconds and is then closed; under MITM per-request routing it is dropped immediately with no reply.
 
-## <span class="concord-new-field">REJECT-NO-DROP</span> {#reject-no-drop}
+## REJECT-NO-DROP {#reject-no-drop}
 
-Reject; behaves the same as `REJECT`.
+Has the same effect as `REJECT` and rejects the traffic.
 
-## <span class="concord-new-field">REJECT-TINYGIF / REJECT-IMG</span> {#reject-tinygif-reject-img}
+## REJECT-TINYGIF {#reject-tinygif-reject-img}
 
-Reject; MITM HTTP requests return a tiny GIF image.
+Rejects the request; HTTP requests intercepted under MITM receive a tiny GIF image.
 
-## <span class="concord-new-field">REJECT-DICT</span> {#reject-dict}
+## REJECT-IMG
 
-Reject; MITM HTTP requests return an empty JSON object `{}`.
+`REJECT-IMG` is equivalent to `REJECT-TINYGIF` and is the name used in Loon configuration. It likewise rejects requests and returns a tiny GIF image for HTTP requests under MITM.
 
-## <span class="concord-new-field">REJECT-ARRAY</span> {#reject-array}
+## REJECT-DICT {#reject-dict}
 
-Reject; MITM HTTP requests return an empty JSON array `[]`.
+Rejects the request; HTTP requests under MITM receive an empty JSON object `{}`.
 
-## <span class="concord-new-field">REJECT-200 / REJECT-VIDEO</span> {#reject-200-reject-video}
+## REJECT-ARRAY {#reject-array}
 
-Reject; MITM HTTP requests return an empty response with status code 200.
+Rejects the request; HTTP requests under MITM receive an empty JSON array `[]`.
+
+## REJECT-200 {#reject-200-reject-video}
+
+Rejects the request; HTTP requests under MITM receive an empty response with status code 200.
+
+## REJECT-VIDEO
+
+`REJECT-VIDEO` is the Loon name for `REJECT-200`, and the two are equivalent; under MITM it returns an empty 200 response to reject HTTP requests.
 
 ## PASS
 
-Bypass. When `PASS` is matched, it is treated as a matched outbound and the currently matched rule branch is skipped, and matching continues with the subsequent rules.
+Bypasses matching. Once `PASS` is hit, it is treated as a resolved outbound selection; the current rule branch is skipped immediately, and subsequent rules continue to be matched.
 
-If `PASS` is matched within a `SUB-RULE`, matching leaves the current sub-rule and returns to the main rules to continue; it does not continue matching the subsequent rules within the same `sub-rules`.
+When a `SUB-RULE` hits `PASS`, it not only ends the current sub-rule but also returns to the main rules to continue matching; rules that come later in the same `sub-rules` are no longer evaluated.
 
 ## PASS-RULE
 
-Bypass. Similar to `PASS`, with the difference that when `PASS-RULE` is matched within a `SUB-RULE`, matching does not leave the sub-rule; only the currently matched rule branch is skipped, and matching continues forward within `sub-rules`. When matched in the main rules, it is treated as `REJECT`.
+Also used to bypass. The difference from `PASS` is its behavior in sub-rules: within a `SUB-RULE`, hitting `PASS-RULE` only skips the currently matched rule branch without exiting the sub-rule, and subsequent `sub-rules` still continue to be matched. If hit in the main rules, it is equivalent to `REJECT`.
 
 ## COMPATIBLE
 
-Compatible; appears when a proxy group cannot select any node, equivalent to `DIRECT`.
+A compatibility fallback used when a proxy group cannot select any node; its effect is the same as `DIRECT`.
 
 ## GLOBAL
 
-The global proxy group, containing all outbounds and proxy groups, used by the `global` mode.
+A global proxy group maintained by the core that gathers all outbounds and proxy groups, for selection in `global` mode.
 
-## <span class="concord-new-field">TAILSCALE</span> <span class="concord-new-badge">✦ Concord Architecture</span> {#tailscale}
+## TAILSCALE {#tailscale}
 
-Appears after `mesh.tailscale` is enabled; traffic goes out through the joined tailnet. For configuration, see [mesh](../mesh/tailscale.md). When not enabled, this name does not exist.
+Available only after `mesh.tailscale` is enabled; traffic is sent from the joined tailnet. See [mesh](../mesh/tailscale.md) for configuration.

@@ -1,39 +1,41 @@
-# <span class="concord-new-title">body-rewrite</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#http-body-rewrite}
+# body-rewrite {#http-body-rewrite}
 
-Тип: список, одна строка на элемент. Без него: записей перезаписи тела нет.
+Перезапись тела HTTP выбирает запросы по регулярному выражению URL и изменяет тело на стадии запроса или ответа. Конфигурация — список строк; каждый элемент последовательно задаёт регулярное выражение URL, действие и аргументы действия. Совпавшие правила выполняются в порядке конфигурации, и следующее правило обрабатывает тело, уже изменённое предыдущим. При чтении тела сжатое содержимое сначала декодируется; как только тело изменяется, старый заголовок кодировки содержимого удаляется, и результат далее отправляется без сжатия.
 
 ```yaml
 http:
   body-rewrite:
-    - ^https://api\.example\.com/ response-jq del(.ads)
-    - ^https://api\.example\.com/ response-json-del data.ads
-    - ^https://api\.example\.com/ response-replace-regex "ad":true "ad":false
+    - '^https://api\.example\.com/ response-replace-regex old new'
+    - '^https://api\.example\.com/ response-jq del(.debug) | .name = "Stash"'
+    - '^https://api\.example\.com/ response-json-replace data.name "Stash"'
+    - '^https://api\.example\.com/ response-json-add meta.enabled true'
+    - '^https://api\.example\.com/ response-json-del debug internal.trace'
 ```
 
-## <span class="concord-new-title">`^https://api\.example\.com/ response-jq del(.ads)`</span> {#body-rewrite-form}
+## `^https://api\.example\.com/ response-jq del(.ads)` {#body-rewrite-form}
 
-Этап — `request` или `response`; все совпавшие элементы выполняются по порядку списка, последующие видят изменения тела от предыдущих.
+Имя действия начинается с `request-` или `response-` и действует соответственно на тело запроса или ответа, а остальная часть определяет способ перезаписи; в примере выше `del(.ads)` — выражение действия `jq`.
 
-## <span class="concord-new-title">Пути ключей</span> {#body-rewrite-key-path}
+## Пути ключей {#body-rewrite-key-path}
 
-Пути ключей — как в Loon, например `data.ads[0].id`, с необязательным префиксом `$` или `$.`; значение, записываемое `json-add` или `json-replace`, — это значение JSON, если записано как JSON, иначе эта строка.
+Пути в JSON-действиях (`json-add`, `json-replace`, `json-del`) не обязаны начинаться с точки и поддерживают запись с индексом массива, например `items[0].name`; привычные формы, начинающиеся с `.` или `$`, тоже распознаются. Пути и значения разделяются пробельными символами, поэтому каждый путь и каждое значение должны быть одним аргументом без пробелов. Если значение разбирается как JSON, оно используется как JSON-литерал, иначе обрабатывается как строка.
 
-## <span class="concord-new-title">replace-regex</span> {#body-rewrite-replace-regex}
+## replace-regex {#body-rewrite-replace-regex}
 
-Аргументы — пары «регулярное выражение и замена», возможно несколько, каждая пара без пробелов, замена может ссылаться на группы захвата; пары выполняются по очереди, каждая видит результат предыдущей.
+`request-replace-regex` и `response-replace-regex` принимают одну или несколько пар аргументов «регулярное выражение замена». Каждая пара заменяет все совпадения в теле, а пары по порядку записи применяются к результату предыдущей; и регулярное выражение, и текст замены разбиваются по пробельным символам и не могут их содержать; в тексте замены поддерживаются захваты и экранирование вроде `$1`, `${1}`, `$0` и `$$`.
 
-## <span class="concord-new-title">jq</span> {#body-rewrite-jq}
+## jq {#body-rewrite-jq}
 
-Аргумент — выражение jq, берётся как остаток строки и может содержать пробелы; jq выполняется на теле.
+`request-jq` и `response-jq` разбирают тело как JSON, выполняют выражение jq и сериализуют результат. Выражение может содержать присваивание, удаление, фильтрацию, конвейеры и другие операции, а также пробелы. Если тело не является корректным JSON, выражение ничего не выводит или выполнение завершается ошибкой, этот шаг не изменяет тело.
 
-## <span class="concord-new-title">json-add</span> {#body-rewrite-json-add}
+## json-add {#body-rewrite-json-add}
 
-Аргументы — пары «путь ключа и значение»; записываются только отсутствующие или `null` пути.
+`request-json-add` и `response-json-add` имеют формат «путь значение [путь значение ...]». Указанное значение записывается, только если целевой путь отсутствует или его текущее значение равно `null`; существующее значение, отличное от `null` (включая `false`), не перезаписывается.
 
-## <span class="concord-new-title">json-replace</span> {#body-rewrite-json-replace}
+## json-replace {#body-rewrite-json-replace}
 
-Аргументы — пары «путь ключа и значение»; затрагиваются только пути, не являющиеся ни `null`, ни `false`.
+`request-json-replace` и `response-json-replace` так же принимают пары «путь значение». Замена выполняется, только если текущее значение не равно ни `null`, ни `false`; отсутствующий путь автоматически не создаётся.
 
-## <span class="concord-new-title">json-del</span> {#body-rewrite-json-del}
+## json-del {#body-rewrite-json-del}
 
-Аргумент — путь ключа; удаляются только пути, не являющиеся ни `null`, ни `false`.
+`request-json-del` и `response-json-del` принимают «путь [путь ...]». Удаление выполняется, только если текущее значение не равно ни `null`, ни `false`; отсутствие пути не вызывает ошибки.

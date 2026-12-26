@@ -1,6 +1,5 @@
 # HTTP
 
-TCP only.
 
 ```{.yaml linenums="1"}
 proxies:
@@ -23,16 +22,20 @@ proxies:
 
 [Common Fields](./index.md)
 
-## username / password
+## username
 
-The username and password for proxy authentication.
+Username used for authentication when connecting to the HTTP proxy.
+
+## password
+
+Password used for authentication when connecting to the HTTP proxy.
 
 ## tls
 
-Enables TLS (HTTPS proxy). Disabled by default.
+When enabled, connects to the proxy over TLS, i.e. an HTTPS proxy; disabled by default.
 
-For TLS fields, see [TLS Configuration](./tls.md): `sni`, `skip-cert-verify`, `name-cert-verify`, `fingerprint`, `certificate`, `private-key`.
+The related TLS fields are `sni`, `skip-cert-verify`, `name-cert-verify`, `fingerprint`, `certificate`, and `private-key`; see [TLS Configuration](./tls.md) for details.
 
 ## headers
 
-Request headers attached when connecting to the proxy; keys are header names and values are strings.
+Additional request headers sent when initiating the proxy connection, with header names as keys and strings as values.

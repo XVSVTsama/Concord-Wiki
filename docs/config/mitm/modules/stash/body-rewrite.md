@@ -1,6 +1,6 @@
-# <span class="concord-new-title">body-rewrite</span> <span class="concord-new-badge">✦ Concord 新增</span> {#http-body-rewrite}
+# body-rewrite {#http-body-rewrite}
 
-HTTP 正文改写按 URL 正则匹配请求，修改请求正文或响应正文。类型为列表，每项按“URL 正则、动作、表达式”书写；按配置顺序执行，后面的规则会看到前面规则产生的正文。Stash 会自动处理压缩正文。
+HTTP 正文改写通过 URL 正则选择请求，并在请求阶段或响应阶段修改正文。配置为字符串列表，每项依次写 URL 正则、动作和动作参数；命中的规则按配置顺序执行，后一条规则会处理前一条规则改写后的正文。读取正文时会先解码压缩内容；只要正文发生改动，旧的内容编码头会被移除，结果以未压缩形式继续发送。
 
 ```yaml
 http:
@@ -12,30 +12,30 @@ http:
     - '^https://api\.example\.com/ response-json-del debug internal.trace'
 ```
 
-## <span class="concord-new-title">`^https://api\.example\.com/ response-jq del(.ads)`</span> {#body-rewrite-form}
+## `^https://api\.example\.com/ response-jq del(.ads)` {#body-rewrite-form}
 
-动作以 `request-` 开头时修改请求正文，以 `response-` 开头时修改响应正文。
+动作名以 `request-` 或 `response-` 开头，分别作用于请求正文或响应正文，其余部分决定改写方式；上例中的 `del(.ads)` 是 `jq` 动作的表达式。
 
-## <span class="concord-new-title">键路径</span> {#body-rewrite-key-path}
+## 键路径 {#body-rewrite-key-path}
 
-JSON 动作的路径不需要以点开头，也可以用 `items[0].name` 访问数组元素。值写成 jq/JSON 字面量，并作为不含空格的单个参数。
+JSON 类动作（`json-add`、`json-replace`、`json-del`）的路径不要求以点开头，也支持 `items[0].name` 这样的数组下标写法，以 `.` 或 `$` 开头的常见写法同样可以识别。路径和值按空白分隔，因此每个路径、每个值都必须是不含空白的单个参数；值能解析为 JSON 时按 JSON 字面量使用，否则按字符串处理。
 
-## <span class="concord-new-title">replace-regex</span> {#body-rewrite-replace-regex}
+## replace-regex {#body-rewrite-replace-regex}
 
-`request-replace-regex` 和 `response-replace-regex` 接受一组或多组“正则 替换”参数。每组正则全局匹配并按书写顺序执行；替换可使用 `$1`、`${1}`、`$0` 和 `$$`。
+`request-replace-regex` 与 `response-replace-regex` 接受一组或多组“正则 替换”参数。每组都会替换正文中的全部匹配，各组按书写顺序依次作用于上一步的结果；正则和替换文本都以空白分词，不能包含空白，替换文本支持 `$1`、`${1}`、`$0` 与 `$$` 等捕获与转义写法。
 
-## <span class="concord-new-title">jq</span> {#body-rewrite-jq}
+## jq {#body-rewrite-jq}
 
-`request-jq` 和 `response-jq` 将正文作为 JSON 输入，用 jq 表达式生成新的 JSON 正文；可组合赋值、删除、筛选和管道操作。
+`request-jq` 与 `response-jq` 把正文解析为 JSON，执行 jq 表达式并序列化结果。表达式可以包含赋值、删除、筛选和管道等操作，也允许出现空格。正文不是合法 JSON、表达式没有输出或执行失败时，这一步不会改动正文。
 
-## <span class="concord-new-title">json-add</span> {#body-rewrite-json-add}
+## json-add {#body-rewrite-json-add}
 
-动作格式为“路径 值 [路径 值 ...]”；路径缺失或当前值为 `null` 时写入，已有非 `null` 值会保留。
+`request-json-add` 与 `response-json-add` 的格式为“路径 值 [路径 值 ...]”。只有当目标路径缺失或当前值为 `null` 时才写入给定值；已有非 `null` 值（包括 `false`）不会被覆盖。
 
-## <span class="concord-new-title">json-replace</span> {#body-rewrite-json-replace}
+## json-replace {#body-rewrite-json-replace}
 
-动作格式为“路径 值 [路径 值 ...]”；当前值既不是 `null` 也不是 `false` 时才替换。
+`request-json-replace` 与 `response-json-replace` 同样接收成对的“路径 值”。只有当前值既不是 `null` 也不是 `false` 时才替换，缺失的路径不会自动创建。
 
-## <span class="concord-new-title">json-del</span> {#body-rewrite-json-del}
+## json-del {#body-rewrite-json-del}
 
-动作格式为“路径 [路径 ...]”；当前值既不是 `null` 也不是 `false` 时才删除。
+`request-json-del` 与 `response-json-del` 接收“路径 [路径 ...]”。只有当前值既不是 `null` 也不是 `false` 时才删除；路径不存在时不会产生错误。

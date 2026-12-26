@@ -1,12 +1,12 @@
 # 传输层配置
 
-`vmess`、`vless`、`trojan` 的 `network` 选择传输层。
+`vmess`、`vless`、`trojan` 通过 `network` 字段指名所使用的传输层。
 
-可选值 `tcp`（默认）/`ws`/`httpupgrade`/`http`/`h2`/`grpc`/`xhttp`。`trojan` 的 `http`/`h2` 按 `tcp` 处理。
+可取 `tcp`（默认）、`ws`、`httpupgrade`、`http`、`h2`、`grpc`、`xhttp`；对 `trojan` 而言，`http` 与 `h2` 都会按 `tcp` 处理。
 
-选项分别填在 `ws-opts`（`ws` 与 `httpupgrade` 共用）、`http-opts`、`h2-opts`、`grpc-opts`、`xhttp-opts` 中。
+各传输层的参数分别放在 `ws-opts`（`ws`、`httpupgrade` 共用）、`http-opts`、`h2-opts`、`grpc-opts` 和 `xhttp-opts` 下。
 
-xhttp 见 [xhttp](./transport/xhttp.md)。
+`xhttp` 的完整说明另见 [xhttp](./transport/xhttp.md)。
 
 === "http"
     ```{.yaml linenums="1"}
@@ -83,87 +83,87 @@ xhttp 见 [xhttp](./transport/xhttp.md)。
 
 ## http-opts
 
-`http` 传输层设置，仅传输层为 `http` 时生效
+仅在 `network: http` 时使用的设置。
 
 ### http-opts.method
 
-HTTP 请求方法，默认 `GET`
+HTTP 请求所用的方法，默认 `GET`。
 
 ### http-opts.path
 
-HTTP 请求路径列表（字符串数组），随机选用。
+请求路径的候选列表（字符串数组），每次从中随机挑一个。
 
 ### http-opts.headers
 
-HTTP 请求头，值为字符串数组。
+附加的 HTTP 请求头，各项取值为字符串数组。
 
 !!! note
-    `h2` 传输层要求启用 TLS。
+    使用 `h2` 传输层时必须同时启用 TLS。
 
 ## h2-opts
 
-`h2` 传输层设置，仅传输层为 `h2` 时生效
+仅在 `network: h2` 时生效的设置。
 
 ### h2-opts.host
 
-主机域名列表（字符串数组）；设置后客户端随机选择，服务端校验。
+主机名列表（字符串数组）。客户端会在其中随机挑选一个，服务端则据此校验。
 
 ### h2-opts.path
 
-HTTP 请求路径，默认 `/`
+HTTP 请求路径，默认 `/`。
 
 ## grpc-opts
 
-`grpc` 传输层设置，仅传输层为 `grpc` 时生效
+仅在 `network: grpc` 时生效的设置。
 
 ### grpc-opts.grpc-service-name
 
-gRPC 服务名称。
+指定 gRPC 的服务名称。
 
 ### grpc-opts.grpc-user-agent
 
-gRPC User-Agent。
+发送请求时使用的 gRPC User-Agent。
 
 ### grpc-opts.ping-interval
 
-gRPC 心跳包间隔，默认 `0` 秒（关闭）
+gRPC 心跳包发送间隔，默认 `0` 秒，表示关闭心跳。
 
 ### grpc-opts.max-connections
 
-最大连接数量，默认 `0`。`0` 时连接数按对端流上限动态增减；大于 `0` 时连接池达到该数量后复用已有连接，此时 `max-streams` 不参与判定。
+连接池允许的最大连接数，默认 `0`，此时连接数会随对端流上限动态变化；若设为大于 `0`，连接池到达该数量后只复用现有连接，`max-streams` 不再参与判断。
 
 ### grpc-opts.min-streams
 
-在打开新连接之前，连接中的最小多路复用流数量。仅 `max-connections` 大于 `0` 时参与判定：最空连接的流数低于此值时复用该连接。
+新建连接前，单条连接至少要容纳多少条多路复用流。只有在 `max-connections` 大于 `0` 时才参与判断：流量最少的那条连接未达到此值时，新流复用它。
 
 ### grpc-opts.max-streams
 
-在打开新连接之前，连接中的最大多路复用流数量。仅 `max-connections` 为 `0` 时参与判定：最空连接的流数达到此值时打开新连接。
+新建连接前，单条连接已承载的多路复用流上限。只有 `max-connections` 为 `0` 时才参与判断：流量最少的那条连接达到此值就新建连接。
 
 ## ws-opts
 
-`ws`/`httpupgrade` 传输层设置，`network` 为 `ws` 或 `httpupgrade` 时生效。`httpupgrade` 等效于 `ws` 加 `v2ray-http-upgrade: true`。
+供 `ws` 与 `httpupgrade` 使用的参数，在 `network` 为这两者之一时生效。`httpupgrade` 等价于 `ws` 再打开 `v2ray-http-upgrade: true`。
 
 ### ws-opts.path
 
-请求路径。
+握手请求的路径。
 
 ### ws-opts.headers
 
-请求头，键为头名、值为字符串；`Host` 头决定握手主机名。
+握手附带的请求头，键是头名、值是字符串；其中 `Host` 决定握手时使用的主机名。
 
 ### ws-opts.max-early-data
 
-Early Data 首包长度阈值，默认 `0`。大于 `0` 时，首包数据以 base64（URL-safe、无填充）经 `early-data-header-name` 指定的头携带；该头为空时直接拼在请求路径末尾。
+Early Data 首包的发送长度阈值，默认 `0`。设为大于 `0` 时，首包会做 URL-safe 且无填充的 base64 编码，放进 `early-data-header-name` 指定的请求头；若该头名为空，则直接附加在请求路径末尾。
 
 ### ws-opts.early-data-header-name
 
-携带 Early Data 的请求头名；为空时 Early Data 的 base64 拼在请求路径末尾。
+承载 Early Data 的请求头名称。留空时，Early Data 的 base64 内容会拼到请求路径后面。
 
 ### ws-opts.v2ray-http-upgrade
 
-使用 HTTP Upgrade 握手而非 WebSocket 升级，默认关闭。
+改用 HTTP Upgrade 完成握手，而不走 WebSocket 升级流程，默认关闭。
 
 ### ws-opts.v2ray-http-upgrade-fast-open
 
-启用 HTTP Upgrade 的 fast open，握手完成前先行发送数据，默认关闭。
+为 HTTP Upgrade 开启 fast open，在握手结束前就先行发出数据，默认关闭。

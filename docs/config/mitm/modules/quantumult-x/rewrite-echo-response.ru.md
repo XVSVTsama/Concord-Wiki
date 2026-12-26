@@ -2,36 +2,42 @@
 description: "Перезапись Quantumult X в MITM Concord: тип echo-response."
 ---
 
-# <span class="concord-new-title">`echo-response`</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#echo-response}
+# `echo-response` {#echo-response}
+
+`echo-response` отвечает напрямую, используя локальный файл как тело; код состояния фиксирован — 200, можно задать собственный тип содержимого и заголовки ответа.
 
 ```text
 ^https://api\.example\.com/ping url echo-response text/plain\r\nX-From: snippet echo-response ping.txt
 ```
 
-### <span class="concord-new-title">Первый сегмент заголовков</span> {#echo-response-first}
+### Первый сегмент заголовков ответа {#echo-response-first}
 
-Первый сегмент заголовков — Content-Type.
+В тексте заголовков ответа после имени типа первый сегмент — это `Content-Type`.
 
-### <span class="concord-new-title">Следующие сегменты заголовков</span> {#echo-response-rest}
+### Остальные сегменты заголовков ответа {#echo-response-rest}
 
-Каждый следующий сегмент, отделённый буквальным `\r\n`, — `<имя>: <значение>`; имя может встречаться в нескольких сегментах, все сохраняются в ответе.
+Остальные сегменты разделяются буквальной последовательностью `\r\n` и записываются как `имя: значение`; заголовок с одним именем может встречаться в нескольких сегментах, и все они сохраняются в ответе.
 
-### <span class="concord-new-title">Файл</span> {#echo-response-file}
+### Файл {#echo-response-file}
 
-Файл — относительный путь (вложение модуля) или URL.
+Последнее поле — файл, содержащий тело; можно указать относительный путь к вложению модуля или удалённый URL.
 
-### <span class="concord-new-title">Если опущено</span> {#echo-response-omitted}
+### Если опущено {#echo-response-omitted}
 
-Сегмент Content-Type и файл обязательны; остальные заголовки ответа могут отсутствовать.
+Сегмент типа содержимого и файл обязательны, остальные заголовки ответа можно опустить; если файл отсутствует или вложения нет, строка игнорируется.
 
-### <span class="concord-new-title">`mitm.map-local`</span> {#echo-response-target}
+### `mitm.map-local` {#echo-response-target}
 
-Попадает в `mitm.map-local`.
+Эта строка попадает в `mitm.map-local` и вместе со строками Map Local определяет локальный ответ.
 
-### <span class="concord-new-title">Ответ</span> {#echo-response-response}
+### Ответ {#echo-response-response}
 
-При совпадении отвечает напрямую этим файлом как телом, статус 200; запрос не идёт вверх по цепочке.
+При совпадении ответ строится напрямую с содержимым этого файла как телом, код состояния — 200, запрос не отправляется наверх.
 
-### <span class="concord-new-title">`Content-Type`</span> {#echo-response-content-type}
+### `Content-Type` {#echo-response-content-type}
 
-### <span class="concord-new-title">Первое совпадение</span> {#echo-response-first-match}
+Тип содержимого ответа берётся напрямую из текста первого сегмента; даже пустой он отправляется как этот заголовок и не переопределяется по расширению файла.
+
+### Первое совпадение {#echo-response-first-match}
+
+В Map Local выполняется только первая совпавшая строка; если предшествующая перезапись URL уже изменила URL, совпадение проверяется по изменённому URL; если перезапись URL отвечает напрямую, до Map Local выполнение не доходит.

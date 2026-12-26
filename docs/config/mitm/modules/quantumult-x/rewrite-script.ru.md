@@ -2,130 +2,150 @@
 description: "Перезапись Quantumult X в MITM Concord: типы script-request-header, script-request-body, script-response-header, script-response-body, script-echo-response и script-analyze-echo-response."
 ---
 
-# <span class="concord-new-title">`script-request-header` / `script-request-body` / `script-response-header` / `script-response-body` / `script-echo-response` / `script-analyze-echo-response`</span> <span class="concord-new-badge">✦ Новое в Concord</span>
+# Типы скриптов
 
-## <span class="concord-new-title">Путь скрипта</span> {#rewrite-script-path}
+Quantumult X предоставляет шесть типов скриптовой перезаписи, которые запускают скрипт на стадии запроса или ответа — у заголовков или тела сообщения. Все они попадают в `mitm.script` и используют общие правила чтения пути скрипта, имени, объекта тела и тайм-аута.
 
-Первое поле параметра скриптового типа — путь скрипта, обязательный: удалённый URL или относительный путь (вложение модуля).
+## Путь скрипта {#rewrite-script-path}
 
-## <span class="concord-new-title">Имя скрипта</span> {#rewrite-script-name}
+Первое поле, отделённое пробелом после имени типа, — путь скрипта; он обязателен: это либо удалённый URL, либо относительный путь во вложении модуля. Остальные поля той же строки, разделённые пробелами, отбрасываются.
 
-Имя скрипта — часть пути с именем файла; всё после `?` или `#` в пути в имя не входит.
+## Имя скрипта {#rewrite-script-name}
 
-## <span class="concord-new-title">`mitm.script`</span> {#rewrite-script-target}
+Имя скрипта берётся из части пути с именем файла; перед этим из пути удаляются `?` или `#` и всё, что идёт после них.
 
-Скрипты попадают в `mitm.script`.
+## `mitm.script` {#rewrite-script-target}
 
-## <span class="concord-new-title">Внутри одной стадии</span> {#rewrite-script-stage}
+Все строки скриптов в итоге попадают в список `mitm.script`.
 
-Внутри одной стадии выполняется первая строка, у которой совпали и шаблон, и условие на заголовки; остальные не выполняются.
+## Внутри одной стадии {#rewrite-script-stage}
 
-## <span class="concord-new-title">`body` и `bodyBytes`</span> {#rewrite-script-body}
+На одной стадии запроса или ответа выполняется первый скрипт, у которого совпали и регулярное выражение URL, и условие на заголовки; остальные совпавшие скрипты больше не выполняются.
 
-В скрипте `body` — строка, байты, когда не UTF-8; рядом — `bodyBytes`.
+## body {#rewrite-script-body}
 
-## <span class="concord-new-title">Тайм-аут выполнения</span> {#rewrite-script-timeout}
+`body` в скрипте — строка, если тело является UTF-8, иначе — массив байтов `Uint8Array`.
 
-Тайм-аут выполнения по умолчанию — 5 секунд.
+## bodyBytes {#rewrite-script-bodybytes}
 
-## <span class="concord-new-title">`script-request-header`</span> {#script-request-header}
+`bodyBytes` всегда является `ArrayBuffer` и позволяет работать с двоичными данными напрямую. В теле, возвращаемом `$done`, можно указать `body` или `bodyBytes`; если указаны оба и `body` совпадает с исходным телом, используется `bodyBytes`.
+
+## Тайм-аут выполнения {#rewrite-script-timeout}
+
+Тайм-аут выполнения скрипта по умолчанию — 5 секунд; дополнительное поле `timeout` в строке скрипта отбрасывается как лишнее поле, разделённое пробелами, и тайм-аут не меняет.
+
+## `script-request-header` {#script-request-header}
 
 ```text
 ^https://api\.example\.com/ url script-request-header https://cdn.test/req.js
 ```
 
-### <span class="concord-new-title">Путь скрипта</span> {#script-request-header-path}
+### Путь скрипта {#script-request-header-path}
 
-### <span class="concord-new-title">Когда выполняется</span> {#script-request-header-when}
+Обязателен; берётся первое поле после имени типа, отделённое пробелом; правило то же, что в разделе «Путь скрипта» в начале страницы.
 
-Выполняется до отправки запроса, когда пришли заголовки запроса; `$request.body` не появляется.
+### Когда выполняется {#script-request-header-when}
 
-### <span class="concord-new-title">Результат `$done`</span> {#script-request-header-done}
+Выполняется до отправки запроса, когда пришли заголовки запроса; тела запроса на этот момент ещё нет, поэтому `$request.body` не появляется.
 
-Результат `$done` может изменить URL и заголовки запроса; он может также ответить напрямую ответом или прервать запрос.
+### Результат `$done` {#script-request-header-done}
 
-## <span class="concord-new-title">`script-request-body`</span> {#script-request-body}
+`$done` может переписать URL и заголовки запроса, а также напрямую вернуть ответ или прервать запрос.
+
+## `script-request-body` {#script-request-body}
 
 ```text
 ^https://api\.example\.com/ url script-request-body https://cdn.test/req.js
 ```
 
-### <span class="concord-new-title">Путь скрипта</span> {#script-request-body-path}
+### Путь скрипта {#script-request-body-path}
 
-### <span class="concord-new-title">Когда выполняется</span> {#script-request-body-when}
+Обязателен, правило то же, что в разделе «Путь скрипта» в начале страницы.
 
-Выполняется до отправки запроса; полное тело запроса — в `$request.body`; при пустом теле свойство не появляется.
+### Когда выполняется {#script-request-body-when}
 
-### <span class="concord-new-title">Результат `$done`</span> {#script-request-body-done}
+Выполняется до отправки запроса; полное тело запроса находится в `$request.body`; при пустом теле это свойство не появляется.
 
-Результат `$done` может изменить URL, заголовки и тело запроса; он может также ответить напрямую ответом или прервать запрос.
+### Результат `$done` {#script-request-body-done}
 
-## <span class="concord-new-title">`script-response-header`</span> {#script-response-header}
+`$done` может переписать URL, заголовки и тело запроса, а также напрямую вернуть ответ или прервать запрос.
+
+## `script-response-header` {#script-response-header}
 
 ```text
 ^https://api\.example\.com/ url script-response-header https://cdn.test/resp.js
 ```
 
-### <span class="concord-new-title">Путь скрипта</span> {#script-response-header-path}
+### Путь скрипта {#script-response-header-path}
 
-### <span class="concord-new-title">Когда выполняется</span> {#script-response-header-when}
+Обязателен, правило то же, что в разделе «Путь скрипта» в начале страницы.
 
-Выполняется после возврата ответа, когда пришли заголовки ответа; `$response.body` не появляется.
+### Когда выполняется {#script-response-header-when}
 
-### <span class="concord-new-title">`$request` и `$response`</span> {#script-response-header-vars}
+Выполняется, когда пришли заголовки ответа, а тело ещё не прочитано; в этот момент `$response.body` не появляется.
 
-В скрипте есть и `$request`, и `$response`; `$request` — исходный запрос, без тела.
+### Объекты контекста {#script-response-header-vars}
 
-### <span class="concord-new-title">Результат `$done`</span> {#script-response-header-done}
+Скрипту доступны одновременно `$request` и `$response`: `$request` — исходный запрос без тела, а `$response` предоставляет код статуса и заголовки ответа.
 
-Результат `$done` может изменить код статуса и заголовки ответа; он может также прервать ответ.
+### Результат `$done` {#script-response-header-done}
 
-## <span class="concord-new-title">`script-response-body`</span> {#script-response-body}
+`$done` может изменить код статуса и заголовки ответа, а также прервать ответ.
+
+## `script-response-body` {#script-response-body}
 
 ```text
 ^https://api\.example\.com/ url script-response-body https://cdn.test/clean.js
 ```
 
-### <span class="concord-new-title">Путь скрипта</span> {#script-response-body-path}
+### Путь скрипта {#script-response-body-path}
 
-### <span class="concord-new-title">Когда выполняется</span> {#script-response-body-when}
+Обязателен, правило то же, что в разделе «Путь скрипта» в начале страницы.
 
-Выполняется после возврата ответа и до передачи клиенту; полное тело ответа — в `$response.body`; при пустом теле свойство не появляется; `$request` — как в `script-response-header`.
+### Когда выполняется {#script-response-body-when}
 
-### <span class="concord-new-title">`$request` и `$response`</span> {#script-response-body-vars}
+Выполняется после возврата ответа и до передачи клиенту; полное тело ответа находится в `$response.body`, при пустом теле это свойство не появляется; `$request` предоставляется так же, как в `script-response-header`.
 
-### <span class="concord-new-title">Результат `$done`</span> {#script-response-body-done}
+### Объекты контекста {#script-response-body-vars}
 
-Результат `$done` может изменить код статуса, заголовки и тело ответа; он может также прервать ответ.
+`$request` — исходный запрос без тела; `$response` содержит код статуса, заголовки и тело ответа, а читать тело можно через `$response.body` или `$response.bodyBytes`.
 
-## <span class="concord-new-title">`script-echo-response`</span> {#script-echo-response}
+### Результат `$done` {#script-response-body-done}
+
+`$done` может изменить код статуса, заголовки и тело ответа, а также прервать ответ.
+
+## `script-echo-response` {#script-echo-response}
 
 ```text
 ^https://api\.example\.com/ping url script-echo-response https://cdn.test/echo.js
 ```
 
-### <span class="concord-new-title">Путь скрипта</span> {#script-echo-response-path}
+### Путь скрипта {#script-echo-response-path}
 
-### <span class="concord-new-title">Когда выполняется</span> {#script-echo-response-when}
+Обязателен, правило то же, что в разделе «Путь скрипта» в начале страницы.
 
-Выполняется на фазе запроса, когда пришли заголовки запроса, и скрипт порождает ответ; запрос не идёт вверх по цепочке.
+### Когда выполняется {#script-echo-response-when}
 
-### <span class="concord-new-title">`$request.body`</span> {#script-echo-response-body}
+Выполняется на стадии запроса, когда пришли заголовки запроса, и скрипт генерирует ответ; после того как скрипт выдал ответ, запрос не отправляется наверх.
 
-`$request.body` не появляется.
+### `$request.body` {#script-echo-response-body}
 
-## <span class="concord-new-title">`script-analyze-echo-response`</span> {#script-analyze-echo-response}
+В этот момент тело ещё не прочитано, поэтому `$request.body` не появляется.
+
+## `script-analyze-echo-response` {#script-analyze-echo-response}
 
 ```text
 ^https://api\.example\.com/echo url script-analyze-echo-response https://cdn.test/echo.js
 ```
 
-### <span class="concord-new-title">Путь скрипта</span> {#script-analyze-echo-response-path}
+### Путь скрипта {#script-analyze-echo-response-path}
 
-### <span class="concord-new-title">Когда выполняется</span> {#script-analyze-echo-response-when}
+Обязателен, правило то же, что в разделе «Путь скрипта» в начале страницы.
 
-Выполняется на фазе запроса, и скрипт порождает ответ; запрос не идёт вверх по цепочке.
+### Когда выполняется {#script-analyze-echo-response-when}
 
-### <span class="concord-new-title">Отличие от `script-echo-response`</span> {#script-analyze-echo-response-diff}
+Тоже выполняется на стадии запроса, и скрипт генерирует ответ, но выполняется только после получения полного тела запроса; после того как скрипт выдал ответ, запрос не отправляется наверх.
 
-Отличается ожиданием полного тела запроса; тело находится в `$request.body`; при пустом теле свойство не появляется.
+### Отличие от `script-echo-response` {#script-analyze-echo-response-diff}
+
+Разница в том, что он ждёт полное тело запроса: тело запроса находится в `$request.body`, а при пустом теле это свойство не появляется.

@@ -1,4 +1,6 @@
-# <span class="concord-new-title">`[filter_local]`</span> <span class="concord-new-badge">✦ New in Concord</span> {#filter-local}
+# `[filter_local]` {#filter-local}
+
+`[filter_local]` is the common section header for filter rules. It only marks a position; lines inside the section are still routed by their form.
 
 ```text
 [filter_local]
@@ -6,18 +8,22 @@ host-suffix, ads.example.com, reject
 ^https://ads\.example\.com/ url reject-dict
 ```
 
-### <span class="concord-new-title">Reading by form</span> {#filter-local-forms}
+### Reading by form {#filter-local-forms}
 
-### <span class="concord-new-title">When omitted</span> {#filter-local-omitted}
+Lines inside the section are still sorted by form: filter-rule lines enter the rule table, rewrite lines enter the corresponding rewrite lists, and task lines enter `mitm.script`; other unrecognized lines are ignored.
 
-Filter-rule lines may also sit as bare lines or in either of the other two `_local` sections; the effect is the same.
+### When omitted {#filter-local-omitted}
 
-### <span class="concord-new-title">Filter-rule lines</span> {#filter-local-filter}
+This section can be omitted: filter-rule lines written as bare lines, or placed in the other two `_local` sections, have the same effect.
 
-Filter-rule lines enter the rule table, before the profile's rules, keeping their order in the snippet; see [Filter rules](filter.md).
+### Filter-rule lines {#filter-local-filter}
 
-### <span class="concord-new-title">Rewrite and task lines</span> {#filter-local-other}
+Filter-rule lines enter the rule table, placed as a whole before the profile's rules, keeping their order in the snippet; see [Filter rules](filter.md) for the syntax.
 
-Rewrite lines in the section enter the rewrite lists; task lines enter `mitm.script`.
+### Rewrite and task lines {#filter-local-other}
 
-### <span class="concord-new-title">MITM key lines</span> {#filter-local-mitm-key}
+If rewrite or task lines appear in this section, they enter the rewrite lists and `mitm.script` respectively according to their form, unchanged by the section name.
+
+### MITM key lines {#filter-local-mitm-key}
+
+MITM key lines are not read here: keys such as `hostname = …` written into this section are ignored as unreadable lines; such key lines are read only as bare lines or in the `[mitm]` section.

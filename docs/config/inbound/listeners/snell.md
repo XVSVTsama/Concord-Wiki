@@ -33,26 +33,26 @@ listeners:
 
 ## [通用字段](./index.md)
 
-`shadow-tls`、`jls-config` 的完整字段见[通用字段](./index.md#security)；两者互斥。
+`shadow-tls` 与 `jls-config` 的完整字段在[通用字段](./index.md#security)，两者不能同时使用。
 
 ## 协议配置
 
 ### psk
 
-预共享密钥，必填。v6 的 `psk` 长度须为 12 到 255 字节。
+必填的预共享密钥。使用 v6 时，`psk` 的长度必须在 12 到 255 字节之间。
 
 ### version
 
-协议版本，可选值 `1`–`6`，默认 `4`。
+Snell 协议版本，取值 `1` 到 `6`，缺省为 `4`。
 
 ### mode
 
-仅 v6 可用，可选值 `default`/`unshaped`/`unsafe-raw`，需与客户端一致。
+只在 v6 上有效，可填 `default`、`unshaped`、`unsafe-raw`，并且要与客户端保持一致。
 
 ### udp
 
-是否支持 UDP，默认 `true`。
+是否启用 UDP，缺省为 `true`。
 
 ### obfs-opts
 
-v1–v5 混淆选项，`mode` 可选值 `http`/`tls`。
+v1 到 v5 的混淆设置；`mode` 可选 `http` 或 `tls`。v6 不支持这一项。

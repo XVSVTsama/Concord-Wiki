@@ -26,32 +26,36 @@ sniffer:
 
 ## enable
 
-是否启用 sniffer，默认关闭。
+是否启用域名嗅探，默认关闭。
 
 ## force-dns-mapping
 
-将 `redir-host` 类型识别且尚未获取域名的流量加入嗅探候选，默认开启。实际是否嗅探仍受协议、端口、跳过地址和失败缓存限制。
+控制 `redir-host` 模式的连接是否加入常规嗅探候选，默认开启。即使开启，是否实际嗅探仍受协议、端口、跳过地址和失败缓存限制。
 
 ## parse-pure-ip
 
-将目标为纯 IP 且尚未获取域名的流量加入嗅探候选，默认开启。实际是否嗅探仍受协议、端口、跳过地址和失败缓存限制。
+控制目标为纯 IP 且还没有域名的连接是否加入常规嗅探候选，默认开启。是否实际嗅探仍受协议、端口、跳过地址和失败缓存限制。
 
 ## override-destination
 
-是否使用嗅探结果作为实际访问，默认为 true；为 `false` 时只用于规则匹配，连接仍访问原目标。
+嗅探得到的域名是否用于替换实际访问目标，默认 `true`；设为 `false` 时仅用于规则匹配，连接仍访问原目标。
 
 ## sniff
 
-需要嗅探的协议设置，取值 `HTTP`/`TLS`/`QUIC`（大小写不敏感）。
+配置各协议的嗅探行为，协议名可取 `HTTP`、`TLS`、`QUIC`，不区分大小写。
 
-- `ports`：端口列表，支持单端口与端口范围（如 `8080-8880`），不填写或为空时使用协议默认端口（HTTP 为 80，TLS/QUIC 为 443）
-- `override-destination`：覆盖全局 `override-destination` 设置，不填写时继承全局值
+- `ports`：端口列表，支持单个端口与端口范围（例如 `8080-8880`）；省略或为空时使用协议默认端口（HTTP 为 80，TLS/QUIC 为 443）。
+- `override-destination`：覆盖全局 `override-destination`；省略时继承全局值。
 
-协议下可以为空，此时使用默认端口与全局 `override-destination`。
+协议项本身可以为空，此时使用该协议的默认端口并继承全局 `override-destination`。
 
-## sniffing / port-whitelist
+## sniffing
 
-另一种协议与端口写法，仅在 `sniff` 为空时生效。`sniffing` 列出协议，`port-whitelist` 为各协议共用的端口列表（支持单端口与端口范围），不填写或为空时使用各协议默认端口。各协议的 `override-destination` 均取全局值。
+另一种协议写法，只在 `sniff` 为空时生效：由 `sniffing` 列出协议，各协议的 `override-destination` 都使用全局值。
+
+## port-whitelist
+
+所有协议共用的端口列表（支持单个端口与端口范围）；省略或为空时各协议使用自己的默认端口。该项仅在 `sniff` 为空时生效。
 
 ```{.yaml linenums="1"}
 sniffer:
@@ -62,18 +66,18 @@ sniffer:
 
 ## force-domain
 
-强制进行嗅探的域名列表，已知域名命中时也会进入嗅探流程。仍受协议、端口和跳过地址限制；失败缓存不会阻止强制嗅探，结果命中 `skip-domain` 时不采用。
+强制进行嗅探的域名列表。连接已经带有域名时，只要命中该列表仍会进入嗅探流程；是否执行仍受协议、端口和跳过地址限制。嗅探失败缓存不会阻止强制嗅探，但如果嗅探结果命中 `skip-domain`，结果不会被采用。
 
-使用域名通配：`*.example.com` 匹配一级子域名，`+.example.com` 匹配域名本身及所有子域名，`.example.com` 匹配所有子域名，`*` 也可位于中间一级。也可引入域名集合 `geosite:<集合名>`、`rule-set:<规则集名>`，集合名可用逗号分隔多个。
+支持域名通配：`*.example.com` 匹配一级子域名，`+.example.com` 匹配域名本身及所有子域名，`.example.com` 匹配所有子域名，`*` 也可以出现在中间位置。还可以写入 `geosite:<集合名>` 与 `rule-set:<规则集名>`，集合名可用逗号分隔多个。
 
 ## skip-domain
 
-跳过嗅探的域名列表；嗅探结果命中时不采用该结果。
+嗅探结果命中这里列出的域名时不会采用该结果。
 
 ## skip-src-address
 
-跳过嗅探的来源 IP 段列表。每项为 IP、CIDR，或 `geoip:<国家缩写>`（`geoip:lan` 表示局域网地址）、`rule-set:<IP 规则集名>`，名称可用逗号分隔多个。
+跳过嗅探的来源 IP 配置。每项可为 IP、CIDR，或 `geoip:<国家缩写>`（`geoip:lan` 表示局域网地址）、`rule-set:<IP 规则集名>`；名称可用逗号分隔多个。
 
 ## skip-dst-address
 
-跳过嗅探的目标 IP 段列表。
+跳过嗅探的目标 IP 配置，支持的写法与 `skip-src-address` 相同。

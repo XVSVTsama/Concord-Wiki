@@ -1,142 +1,151 @@
-# <span class="concord-new-title">复写（旧版语法）</span> <span class="concord-new-badge">✦ Concord 新增</span> {#rewrite-legacy}
+# 复写（旧版语法） {#rewrite-legacy}
 
 ```text
 <URL 正则> [-|_] <动作> <值…>
 ```
 
-旧式复写只处理 HTTP 或已经解密的 HTTPS，并在规则匹配前执行。URL 类型复写会继续发送修改后的请求；302、307 与 `reject` 系列会直接生成响应。
+旧式 `[Rewrite]` 行以 URL 正则开头，后面可跟分隔符和动作。它能作用于明文 HTTP 以及已经解密的 HTTPS，并在规则匹配之前改写请求或直接作答：改写 URL 的动作会带着新地址继续请求，重定向与拒绝类动作则直接结束请求，不再访问上游。
 
-## <span class="concord-new-title">"hello world"</span> {#double-quotes}
+## "hello world" {#double-quotes}
 
 ```text
 ^https://api\.example\.com/config mock-response-body data="hello world"
 ```
 
-## <span class="concord-new-title">'hello world'</span> {#single-quotes}
+双引号把包含空白的值包成一个整体，引号本身不进入值；双引号内可以用 `\"` 表示字面的双引号。
+
+## 'hello world' {#single-quotes}
 
 ```text
 ^https://api\.example\.com/config mock-response-body data='hello world'
 ```
 
-## <span class="concord-new-title">- / _</span> {#separator}
+单引号只在字段开头或 `=` 之后才起包裹作用，同样把含空白的值合成一个参数。
+
+## - {#separator}
 
 ```text
 ^https://api\.example\.com/ - reject
+```
+
+`-` 写在正则与动作之间时只作分隔符，不传给动作；后面必须还有真正的动作。
+
+## _ {#separator-underscore}
+
+```text
 ^https://api\.example\.com/ _ REJECT
 ```
 
-动作名不区分大小写。
+`_` 与 `-` 一样是分隔符。动作名不区分大小写，例如 `REJECT` 与 `reject` 等价；拒绝动作命中后直接应答，不再向上游发送请求。
 
-命中即应答，不再向上游发送。
-
-## <span class="concord-new-title">reject</span> {#reject}
+## reject {#reject}
 
 ```text
 ^https://ads\.example\.com/ reject
 ```
 
-拒绝请求，也不产生 HTTP 应答正文。
+命中即以 404 状态码和空正文结束请求，不向上游发送。
 
-## <span class="concord-new-title">reject-drop</span> {#reject-drop}
+## reject-drop {#reject-drop}
 
 ```text
 ^https://ads\.example\.com/ reject-drop
 ```
 
-应答同 `reject`。
+在复写行里，它与 `reject` 产生同样的 404 空应答，并不是过滤规则中那种静默丢弃连接的处理。
 
-## <span class="concord-new-title">reject-no-drop</span> {#reject-no-drop}
+## reject-no-drop {#reject-no-drop}
 
 ```text
 ^https://ads\.example\.com/ reject-no-drop
 ```
 
-应答同 `reject`。
+同样按 `reject` 的 404 空应答处理，与 `reject-drop` 在复写中没有行为差别。
 
-## <span class="concord-new-title">reject-200</span> {#reject-200}
+## reject-200 {#reject-200}
 
 ```text
 ^https://ads\.example\.com/ reject-200
 ```
 
-以 200 与空正文应答。
+以 200 状态码和空正文应答。
 
-## <span class="concord-new-title">reject-img</span> {#reject-img}
+## reject-img {#reject-img}
 
 ```text
 ^https://ads\.example\.com/.*\.png reject-img
 ```
 
-以 1×1 GIF 应答。
+以 200 返回 1×1 GIF，并带 `Content-Type: image/gif`。
 
-## <span class="concord-new-title">reject-tinygif</span> {#reject-tinygif}
+## reject-tinygif {#reject-tinygif}
 
 ```text
 ^https://ads\.example\.com/.*\.png reject-tinygif
 ```
 
-应答同 `reject-img`。
+与 `reject-img` 相同，返回 200 状态码和 1×1 GIF。
 
-## <span class="concord-new-title">reject-dict</span> {#reject-dict}
+## reject-dict {#reject-dict}
 
 ```text
 ^https://api\.example\.com/ads reject-dict
 ```
 
-以 `{}` 应答。
+以 200 返回正文 `{}`，内容类型为 `application/json`。
 
-## <span class="concord-new-title">reject-array</span> {#reject-array}
+## reject-array {#reject-array}
 
 ```text
 ^https://api\.example\.com/list reject-array
 ```
 
-以 `[]` 应答。
+以 200 返回正文 `[]`，内容类型为 `application/json`。
 
-## <span class="concord-new-title">reject-video</span> {#reject-video}
+## reject-video {#reject-video}
 
 ```text
 ^https://ads\.example\.com/.*\.mp4 reject-video
 ```
 
-以 200 应答，正文为空，内容类型是 `video/mp4`。
+以 200 返回空正文，并把内容类型设为 `video/mp4`。
 
-目标串中的 `$1` 等是 URL 正则的捕获组。
+重定向与改写目标里的 `$1` 等写法引用 URL 正则的捕获组。
 
-## <span class="concord-new-title">^https://old\.example\.com/(.*) https://new.example.com/$1 302</span> {#action-after-target}
+## ^https://old\.example\.com/(.*) https://new.example.com/$1 302 {#action-after-target}
 
 ```text
 ^https://old\.example\.com/(.*) https://new.example.com/$1 302
 ```
 
-动作可写在目标之后。
+动作名可以放到目标串之后，例如先写正则和目标、最后写状态码。
 
-## <span class="concord-new-title">^https://old\.example\.com/(.*) https://new.example.com/$1</span> {#target-only}
+## ^https://old\.example\.com/(.*) https://new.example.com/$1 {#target-only}
 
 ```text
 ^https://old\.example\.com/(.*) https://new.example.com/$1
 ```
 
-只写目标，效果同 `header`。
+只写正则和目标、不写动作时，按 `header` 动作处理，即改写请求地址后继续发送。
 
-## <span class="concord-new-title">302</span> {#status-302}
+## 302 {#status-302}
 
 ```text
 ^https://old\.example\.com/(.*) 302 https://new.example.com/$1
 ^https://old\.example\.com/(.*) https://new.example.com/$1 302
 ```
 
-命中时以 302 应答，`Location` 是目标串，请求不按原 URL 向上游发送。
+命中后直接返回 302，`Location` 使用目标串替换后的地址；请求不会按原 URL 发往上游。
 
-## <span class="concord-new-title">307</span> {#status-307}
+## 307 {#status-307}
 
 ```text
 ^https://old\.example\.com/(.*) 307 https://new.example.com/$1
 ```
 
-含义同 `302`，状态码是 307。
+行为与 `302` 一致，只是状态码改为 307。
 
-## <span class="concord-new-title">header</span> {#header}
+## header {#header}
 
 ```text
 ^https://old\.example\.com/(.*) header https://new.example.com/$1
@@ -144,89 +153,101 @@
 ^https://old\.example\.com/(.*) https://new.example.com/$1
 ```
 
-命中时请求 URL 改为目标串，请求按新 URL 继续发送；动作可写在目标之后，只写目标、不写动作时效果相同。
+这个动作把请求 URL 换成目标串，再用新 URL 请求上游。动作名可以写在目标之后，只写目标时效果相同。
 
-## <span class="concord-new-title">url</span> {#url}
+## url {#url}
 
 ```text
 ^https://old\.example\.com/(.*) url header https://new.example.com/$1
 ```
 
-写法与效果同[重写行](../../url-rewrite.md#url-rewrite)的 `url` 形式。
+这是另一种写法，含义与[重写行](../../url-rewrite.md#url-rewrite)中的 `url` 形式一致。
 
-`request-` 前缀改请求头，`response-` 前缀改响应头，无前缀改请求头；每组按其写法顺序依次作用于同一消息头。
+头部和正文动作可带 `request-` 或 `response-` 前缀，分别限定在请求方向与响应方向；不带前缀时默认作用于请求。一行里写多组动作时，它们按出现顺序依次处理同一条消息。
 
-## <span class="concord-new-title">request-</span> {#request-prefix}
+## request- {#request-prefix}
 
 ```text
 ^https://api\.example\.com/ request-header-add X-Env prod
 ```
 
-## <span class="concord-new-title">response-</span> {#response-prefix}
+`request-` 前缀把后续的头部动作限定在请求上。
+
+## response- {#response-prefix}
 
 ```text
 ^https://api\.example\.com/ response-header-add X-Env prod
 ```
 
-## <span class="concord-new-title">无前缀</span> {#no-prefix}
+`response-` 前缀把后续的头部动作限定在响应上。
+
+## 无前缀 {#no-prefix}
 
 ```text
 ^https://api\.example\.com/ header-add X-Env prod
 ```
 
-## <span class="concord-new-title">header-add</span> {#header-add}
+头部动作不写前缀时作用在请求头。
+
+## header-add {#header-add}
 
 ```text
 ^https://api\.example\.com/ header-add X-Env prod X-Trace on
 ```
 
-命中时向消息头添加这些头部，同名头部已存在时新值与原值并存。
+命中后把列出的头部名值对追加到消息头；同名头部已经存在时，旧值保留，新值作为额外的值一起发送。
 
-## <span class="concord-new-title">header-replace</span> {#header-replace}
+## header-replace {#header-replace}
 
 ```text
 ^https://api\.example\.com/ response-header-replace Server concord
 ```
 
-命中时该名头部的值替换为给出的值。
+命中后把已存在的同名头部的值替换成给出的值；消息里没有该头部时不会新增。
 
-## <span class="concord-new-title">header-del</span> {#header-del}
+## header-del {#header-del}
 
 ```text
 ^https://api\.example\.com/ response-header-del Server
 ```
 
-命中时删除这些头部。
+命中后删除列出的头部，原本不存在的头不受影响。
 
-## <span class="concord-new-title">header-replace-regex</span> {#header-replace-regex}
+## header-replace-regex {#header-replace-regex}
 
 ```text
 ^https://api\.example\.com/ response-header-replace-regex Server nginx concord
 ```
 
-命中时对该名头部的值做正则替换，替换串中的 `$1` 等是该正则的捕获组。
+命中后对该名头部的值做正则替换，替换串中的 `$1` 等引用该正则的捕获组；头部不存在时不做处理。
 
-正文动作多对、多路径在一行中按书写顺序依次作用于同一正文。
+同一行可以写多对正则替换或多组 JSON 编辑，它们按书写顺序依次作用于同一份正文。
 
-## <span class="concord-new-title">request-</span> {#request-body-prefix}
+## request- {#request-body-prefix}
 
 ```text
 ^https://api\.example\.com/ request-body-json-del data.ads
 ```
 
-## <span class="concord-new-title">response-</span> {#response-body-prefix}
+`request-` 正文前缀把动作限定在请求体。
+
+## response- {#response-body-prefix}
 
 ```text
 ^https://api\.example\.com/ response-body-json-del data.ads
 ```
 
-## <span class="concord-new-title">无前缀</span> {#no-body-prefix}
+`response-` 正文前缀把动作限定在响应体。
+
+## 无前缀 {#no-body-prefix}
 
 ```text
 ^https://api\.example\.com/ body-json-del data.ads
 ```
 
-## <span class="concord-new-title">data.ads[0]</span> {#key-path}
+正文动作不写前缀时默认改写请求体。
+
+## data.ads[0] {#key-path}
 
 ```text
 ^https://api\.example\.com/ response-body-json-add data.ads[0] true $.data.level 3
@@ -235,108 +256,108 @@
 ^https://api\.example\.com/ response-body-json-add data.note hello\x20world
 ```
 
-值是 JSON 值（数字、布尔、`null`、对象、数组、引号字符串），非 JSON 文本是字符串值；字符串中的 `\x20` 表示空格。
+键路径后的值先尝试按 JSON 解析，因此数字、布尔、`null`、对象、数组和带引号的字符串会保持对应的 JSON 类型；无法按 JSON 解析的内容则作为字符串。字符串里的 `\xNN` 表示对应字节，例如 `\x20` 是空格。
 
-## <span class="concord-new-title">body-replace-regex</span> {#body-replace-regex}
+键路径用点号分隔键、用 `[n]` 选数组元素；路径开头的 `$.` 表示从正文根开始，解析时会去掉这个前缀。
+
+## body-replace-regex {#body-replace-regex}
 
 ```text
 ^https://api\.example\.com/ response-body-replace-regex "ad":true "ad":false
 ```
 
-命中时对正文依次做每对正则替换，替换串中的 `$1` 等是该对正则的捕获组。
+命中后按书写顺序对正文执行每一对正则替换；每对的替换串可用 `$1` 等引用该对正则的捕获组。
 
-## <span class="concord-new-title">body-json-jq</span> {#body-json-jq}
+## body-json-jq {#body-json-jq}
 
 ```text
 ^https://api\.example\.com/ response-body-json-jq del(.data.ads)
 ```
 
-命中时以该表达式变换 JSON 正文。
+命中后用给出的 jq 表达式变换正文中的 JSON 数据。表达式两侧若恰好有一对引号会先被去掉，再交给 jq 解析。
 
-## <span class="concord-new-title">body-json-add</span> {#body-json-add}
+## body-json-add {#body-json-add}
 
 ```text
 ^https://api\.example\.com/ response-body-json-add data.vip true data.level 3
 ```
 
-命中时把值写入各键路径，路径不存在也写入，已有值被新值覆盖。
+命中后把每个值写入对应的键路径：路径不存在就创建，已有值会被新值覆盖。
 
-## <span class="concord-new-title">body-json-replace</span> {#body-json-replace}
+## body-json-replace {#body-json-replace}
 
 ```text
 ^https://api\.example\.com/ response-body-json-replace data.vip true
 ```
 
-命中时把值写入各键路径；路径不存在或当前值为 `null` 时该对不写入，其余对照常。
+命中后只为已经存在且当前值不为 `null` 的键路径写入新值；路径不存在或值为 `null` 的那一对保持原样，其他对继续处理。
 
-## <span class="concord-new-title">body-json-del</span> {#body-json-del}
+## body-json-del {#body-json-del}
 
 ```text
 ^https://api\.example\.com/ response-body-json-del data.ads data.banner
 ```
 
-命中时删除这些路径。
+命中后删除列出的所有键路径。
 
-`mock-request-body` 把数据作为请求体发往上游，`mock-response-body` 直接以数据应答；参数名不区分大小写，重复时后者生效。
+两个 mock 动作使用 `键=值` 形式的参数，参数名不区分大小写，同名参数以最后出现的值为准。`mock-request-body` 用给定数据替换发往上游的请求体，`mock-response-body` 则直接用数据应答。
 
-## <span class="concord-new-title">mock-request-body</span> {#mock-request-body}
+## mock-request-body {#mock-request-body}
 
 ```text
 ^https://api\.example\.com/submit mock-request-body data-type=json data={"ok":true}
 ```
 
-命中时参数给出的正文作为请求体发往上游，内容类型由 `data-type` 决定。
+命中后请求体换成参数指定的数据，并按 `data-type` 设置内容类型后发往上游；该动作不使用状态码参数。
 
-## <span class="concord-new-title">mock-response-body</span> {#mock-response-body}
-
-```text
-^https://api\.example\.com/config mock-response-body data-type=json data={"ads":false}
-```
-
-命中时直接以参数给出的正文应答，不向上游发送；状态码由 `status-code` 决定，内容类型由 `data-type` 决定。
-
-## <span class="concord-new-title">data-type</span> {#data-type}
+## mock-response-body {#mock-response-body}
 
 ```text
 ^https://api\.example\.com/config mock-response-body data-type=json data={"ads":false}
 ```
 
-`data-type` 是正文的内容类型，不区分大小写，缺省 `text`。
+命中后直接以参数给出的数据构造应答，不访问上游；`status-code` 决定状态码（缺省 200），`data-type` 决定内容类型。
 
-可选值：`json`、`text`、`text/event-stream`、`css`、`html`、`javascript`、`plain`、`png`、`gif`、`jpeg`、`tiff`、`svg`、`mp4`、`form-data`。
+## data-type {#data-type}
 
-每个可选值对应一种 `Content-Type`：`json` 对应 `application/json`，`text` 与 `plain` 对应 `text/plain; charset=utf-8`。
+```text
+^https://api\.example\.com/config mock-response-body data-type=json data={"ads":false}
+```
 
-## <span class="concord-new-title">data</span> {#data}
+`data-type` 指定正文的内容类型，比较时不区分大小写，缺省为 `text`。可选值为 `json`、`text`、`text/event-stream`、`css`、`html`、`javascript`、`plain`、`png`、`gif`、`jpeg`、`tiff`、`svg`、`mp4` 与 `form-data`。
+
+每个取值对应固定的 `Content-Type`：例如 `json` 对应 `application/json`，`text` 和 `plain` 对应 `text/plain; charset=utf-8`；`css`、`html`、`javascript` 也带 UTF-8 字符集参数，其余媒体类型按扩展名对应标准类型。
+
+## data {#data}
 
 ```text
 ^https://api\.example\.com/config mock-response-body data-type=text data=hello
 ^https://api\.example\.com/config mock-response-body data-type=text data="hello world"
 ```
 
-`data` 是正文数据，缺省为空。
+`data` 是内联的正文内容，缺省为空；内容含空白时用引号把它包成一个值。
 
-## <span class="concord-new-title">data-path</span> {#data-path}
+## data-path {#data-path}
 
 ```text
 ^https://api\.example\.com/config mock-response-body data-type=json data-path=config.json
 ^https://api\.example\.com/logo mock-response-body data-type=png data-path=logo.txt mock-data-is-base64=true
 ```
 
-`data-path` 是文件路径，缺省无；给出时正文是该文件的内容，优先于 `data`，与 `mock-data-is-base64=true` 同写时文件内容是 base64 编码的正文。
+`data-path` 指定承载正文的文件路径。给出它时直接使用该文件的内容，`data` 被忽略。若同时写 `mock-data-is-base64=true`，则把文件文本按 base64 解码，解码结果才是正文。
 
-## <span class="concord-new-title">mock-data-is-base64</span> {#mock-data-is-base64}
+## mock-data-is-base64 {#mock-data-is-base64}
 
 ```text
 ^https://api\.example\.com/logo mock-response-body data-type=png data=iVBORw0KGgo= mock-data-is-base64=true
 ```
 
-`mock-data-is-base64` 取 `true` 时，`data`（或 `data-path` 的文件内容）是 base64 编码的正文，解码后是实际正文；其他值与否对应，省略时为否。
+`mock-data-is-base64` 只认 `true`（不区分大小写）；此时 `data` 或 `data-path` 的内容先按 base64 解码，再作为实际正文。省略或写其他值时数据按原样使用。
 
-## <span class="concord-new-title">status-code</span> {#status-code}
+## status-code {#status-code}
 
 ```text
 ^https://api\.example\.com/config mock-response-body status-code=201 data=created
 ```
 
-`status-code` 是 `mock-response-body` 的应答状态码，取 200–599，缺省 200；`mock-request-body` 中该参数不参与。
+`status-code` 指定 `mock-response-body` 的应答状态码，合法范围是 200–599，缺省为 200；`mock-request-body` 会忽略这个参数。

@@ -2,7 +2,7 @@
 description: "Concord MITM：limits 上限。"
 ---
 
-# <span class="concord-new-field">limits</span> <span class="concord-new-badge">✦ Concord 新增</span> {#limits}
+# limits {#limits}
 
 ```{.yaml linenums="1"}
 mitm:
@@ -12,114 +12,114 @@ mitm:
     max-sessions: 0
 ```
 
-映射，默认为空，字段为 MITM 的资源上限。各平台缺省相同。
+该字段是映射，默认不写；用于调整 MITM 的资源用量上限。所有平台使用同一组默认值。
 
-### <span class="concord-new-field">正数</span> {#limits-positive}
+### 正数 {#limits-positive}
 
-为正数的字段覆盖缺省值。
+填写正数时，以该数值覆盖对应的默认上限。
 
-### <span class="concord-new-field">零或负数</span> {#limits-non-positive}
+### 零或负数 {#limits-non-positive}
 
-写零或负数则保持缺省。
+填写 `0` 或负数不会生效，仍采用默认上限。
 
-### <span class="concord-new-field">脚本固定上限</span> {#limits-script-fixed}
+### 脚本固定上限 {#limits-script-fixed}
 
-#### <span class="concord-new-field">$persistentStore</span> {#limits-persistent-store}
+#### $persistentStore {#limits-persistent-store}
 
 ```javascript
 $persistentStore.write(value, key)
 ```
 
-总量上限 8 MiB。单值上限 4 MiB。
+所有键值合计最多占用 8 MiB，单个值最大 4 MiB。
 
-#### <span class="concord-new-field">console.log</span> {#limits-console-log}
+#### console.log {#limits-console-log}
 
 ```javascript
 console.log(message)
 ```
 
-为手动运行保留至多 200 行。
+手动执行脚本时，最多留存 200 行控制台输出。
 
-#### <span class="concord-new-field">$httpClient</span> {#limits-http-client}
+#### $httpClient {#limits-http-client}
 
 ```javascript
 $httpClient.get(url, callback)
 ```
 
-至多跟随 20 次重定向。`timeout` 缺省 5 秒，小于 300 按秒计、300 及以上按毫秒计。
+单次请求最多跟随 20 次重定向。`timeout` 默认 5 秒；数值小于 300 时单位是秒，大于等于 300 时单位是毫秒。
 
-### <span class="concord-new-field">script-concurrency</span> {#script-concurrency}
+### script-concurrency {#script-concurrency}
 
 ```yaml
 script-concurrency: 4
 ```
 
-同时运行的脚本数上限，HTTP、任务与钩子脚本合计计数。默认 `4`。
+引擎范围内允许同时运行的脚本数，默认 `4`。HTTP 脚本、任务类脚本以及规则和 DNS 等钩子脚本共同占用这些名额。
 
-### <span class="concord-new-field">max-body-size</span> {#max-body-size}
+### max-body-size {#max-body-size}
 
 ```yaml
 max-body-size: 10485760
 ```
 
-正文处理上限（字节）。默认 `10 MiB`。
+默认情况下单个正文的读取上限（字节），默认 `10 MiB`；脚本未单独设置 `max-size` 时也使用这个值。
 
-### <span class="concord-new-field">body-buffer</span> {#body-buffer}
+### body-buffer {#body-buffer}
 
 ```yaml
 body-buffer: 83886080
 ```
 
-请求与响应正文合计的缓冲上限。正数值低于 `max-body-size` 时按 `max-body-size` 取值。默认 `80 MiB`。
+请求正文与响应正文共享的缓冲额度。默认 `80 MiB`；若填写的正数小于 `max-body-size`，实际按 `max-body-size` 计算。脚本通过 `$done` 返回并随消息发送的正文（包括直接构造的应答）在发出前同样占用这份额度；额度不足时该次脚本运行被判为失败，消息沿用原内容发送，原本准备由请求脚本直接应答的请求则继续发往上游。
 
-#### <span class="concord-new-field">未写 body-buffer</span> {#body-buffer-unset}
+#### 未写 body-buffer {#body-buffer-unset}
 
-上限为 `2 × script-concurrency × max-body-size`。且不小于 `max-body-size`。
+未显式配置时，额度取 `2 × script-concurrency × max-body-size`，且结果不会低于 `max-body-size`。
 
-### <span class="concord-new-field">script-memory</span> {#script-memory}
+### script-memory {#script-memory}
 
 ```yaml
 script-memory: 503316480
 ```
 
-脚本内存总量上限。默认 `480 MiB`。配置值必须不小于 `script-concurrency`，否则配置被拒。
+全部并发脚本共享的 QuickJS 堆内存上限，默认 `480 MiB`。配置值若小于 `script-concurrency`，配置会被拒绝。
 
-#### <span class="concord-new-field">每个并发脚本</span> {#script-memory-per-script}
+#### 每个并发脚本 {#script-memory-per-script}
 
-每个并发脚本的上限为总量除以 `script-concurrency`。
+每个并发槽位可分得的上限等于总量除以 `script-concurrency`。
 
-#### <span class="concord-new-field">未写 script-memory</span> {#script-memory-unset}
+#### 未写 script-memory {#script-memory-unset}
 
-上限为 `12 × script-concurrency × max-body-size`。
+未显式配置时，总量取 `12 × script-concurrency × max-body-size`。
 
-### <span class="concord-new-field">capture-entries</span> {#capture-entries}
+### capture-entries {#capture-entries}
 
 ```yaml
 capture-entries: 2000
 ```
 
-保留的 HTTP 捕获记录数上限。默认 `2000`。
+保留的 HTTP 捕获条目数量上限，默认 `2000`。
 
-### <span class="concord-new-field">capture-bytes</span> {#capture-bytes}
+### capture-bytes {#capture-bytes}
 
 ```yaml
 capture-bytes: 67108864
 ```
 
-捕获正文字节上限。默认 `64 MiB`。
+捕获内容中正文字节的总额上限，默认 `64 MiB`。
 
-### <span class="concord-new-field">certificate-cache</span> {#certificate-cache}
+### certificate-cache {#certificate-cache}
 
 ```yaml
 certificate-cache: 1024
 ```
 
-缓存的叶子证书数量上限。默认 `1024`。
+缓存已签发叶子证书的数量上限，默认 `1024`。
 
-### <span class="concord-new-field">max-sessions</span> {#max-sessions}
+### max-sessions {#max-sessions}
 
 ```yaml
 max-sessions: 0
 ```
 
-并发解密 TLS 会话上限。默认 `0`（不限）。
+同时保持解密状态的 TLS 会话上限，默认 `0`，表示不限制。

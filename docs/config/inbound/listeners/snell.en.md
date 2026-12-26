@@ -6,7 +6,7 @@ listeners:
     type: snell
     port: 10815
     listen: 0.0.0.0
-    # routing-mark: 0 # set routing-mark on the listening socket (Linux / Android only)
+    # routing-mark: 0 # sets routing-mark on the listening socket (Linux / Android only)
     psk: your-password
     version: 4 # 1 / 2 / 3 / 4 / 5 / 6, default 4
     udp: true # whether UDP is supported, default true
@@ -33,26 +33,26 @@ listeners:
 
 ## [Common Fields](./index.md)
 
-See [Common Fields](./index.md#security) for the full `shadow-tls` and `jls-config` fields; the two are mutually exclusive.
+Complete `shadow-tls` and `jls-config` fields are in [Common Fields](./index.md#security); the two cannot be used at the same time.
 
 ## Protocol Settings
 
 ### psk
 
-Pre-shared key, required. In v6, `psk` must be 12 to 255 bytes long.
+Pre-shared key, required. With v6, the length of `psk` must be between 12 and 255 bytes.
 
 ### version
 
-Protocol version; one of `1`–`6`, default `4`.
+Snell protocol version; values `1` to `6`, default `4`.
 
 ### mode
 
-v6 only; one of `default`/`unshaped`/`unsafe-raw`, must match the client.
+Effective only on v6; can be `default`, `unshaped` or `unsafe-raw`, and must match the client.
 
 ### udp
 
-Whether UDP is supported; default `true`.
+Whether to enable UDP; default `true`.
 
 ### obfs-opts
 
-v1–v5 obfuscation options; `mode` is one of `http`/`tls`.
+Obfuscation settings for v1 to v5; `mode` can be `http` or `tls`. v6 does not support this item.

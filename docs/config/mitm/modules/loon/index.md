@@ -2,7 +2,7 @@
 description: "Concord MITM Loon 插件模块的结构、参数、规则、复写与脚本语法。"
 ---
 
-# <span class="concord-new-title">Loon 插件</span> <span class="concord-new-badge">✦ Concord 新增</span> {#loon}
+# Loon 插件 {#loon}
 
 ```text
 #!name=Example
@@ -21,32 +21,34 @@ cron "0 9 * * *" then script("https://cdn.test/daily.js") with tag="Daily"
 hostname = api.example.com, ads.example.com
 ```
 
-Loon 插件是规则、复写、脚本等配置的集合，可同时包含 `[General]`、`[Rule]`、`[Rewrite]`、`[Host]`、`[Script]` 与 `[MITM]`。插件规则未指定策略时默认为 `DIRECT`；插件规则可使用 `DIRECT`、`REJECT` 系列和 `PROXY`，其中 `PROXY` 表示用户选择的策略组。
+Loon 插件把规则、复写、脚本和参数声明放在若干段中，作为模块附加到 Concord。插件可以同时写 `[General]`、`[Rule]`、`[Remote Rule]`、`[Rewrite]`、`[Host]`、`[Script]`、`[MITM]` 等段；每一行按 Loon 语法读取后并入配置对应的列表。
 
-## <span class="concord-new-title">参数</span> {#argument}
+规则没有写策略时按 `DIRECT` 处理；写 `DIRECT` 或内置的 `REJECT` 系列时直接使用该策略，其他名字交给 `module-policy` 映射，映射不到时按同名出站查找。
 
-见[参数](argument.md)。
+## 参数 {#argument}
 
-## <span class="concord-new-title">通用配置别名与差异</span> {#general-aliases}
+`[Argument]` 段的声明与引用规则见[参数](argument.md)。
 
-见[通用配置别名与差异](general.md)。
+## 通用配置别名与差异 {#general-aliases}
 
-## <span class="concord-new-title">规则</span> {#rule-remote-rule}
+`[General]` 中各键与配置字段的对应关系见[通用配置别名与差异](general.md)。
 
-见[规则](rule.md)。
+## 规则 {#rule-remote-rule}
 
-## <span class="concord-new-title">远程规则集</span> {#remote-rule}
+`[Rule]` 行的匹配规则、策略省略与选项说明见[规则](rule.md)。
 
-见[远程规则集](remote-rule.md)。
+## 远程规则集 {#remote-rule}
 
-## <span class="concord-new-title">复写（旧版语法）</span> {#rewrite-legacy}
+`[Remote Rule]` 段接受哪些参数、行如何启用见[远程规则集](remote-rule.md)。
 
-见[复写（旧版语法）](rewrite-legacy.md)。
+## 复写（旧版语法） {#rewrite-legacy}
 
-## <span class="concord-new-title">复写（新版语法）</span> {#rewrite-new}
+`reject`、`header-add`、`mock-response-body` 等旧式 `[Rewrite]` 动作见[复写（旧版语法）](rewrite-legacy.md)。
 
-见[复写（新版语法）](rewrite-new.md)。
+## 复写（新版语法） {#rewrite-new}
 
-## <span class="concord-new-title">脚本（新版语法）</span> {#script-new}
+`request if … then …` 与 `response if … then …` 形式的 `[Rewrite]` 行见[复写（新版语法）](rewrite-new.md)。
 
-见[脚本（新版语法）](script.md)。
+## 脚本（新版语法） {#script-new}
+
+`request`、`response`、`cron`、`generic`、`network-changed` 等脚本行的写法见[脚本（新版语法）](script.md)。

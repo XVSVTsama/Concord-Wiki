@@ -1,77 +1,91 @@
-# <span class="concord-new-title">Правила фильтрации</span> <span class="concord-new-badge">✦ Введено в Concord</span> {#filter}
+# Правила фильтрации {#filter}
+
+Правило фильтрации Quantumult X — это строка через запятую: сначала тип и нагрузка, затем политика и, при необходимости, аргументы. При чтении оно преобразуется в правило Concord: тип определяет способ сопоставления, а политика — обработку при совпадении.
 
 ```text
 host-suffix, ads.example.com, reject
 ip-cidr, 203.0.113.0/24, proxy, no-resolve
 ```
 
-### <span class="concord-new-title">Полная форма</span> {#full-form}
+### Полная форма {#full-form}
 
 ```text
-<тип>,<нагрузка>,<политика>[,параметры…]
+<类型>,<载荷>,<策略>[,选项…]
 ```
 
-Пробелы вокруг каждой части не учитываются.
+Пробелы по краям каждого сегмента отбрасываются. Тип, нагрузка и политика должны идти по порядку, аргументы следуют за политикой и разделяются запятыми.
 
-### <span class="concord-new-title">Тип и политика</span> {#type-and-policy}
+### Тип и политика {#type-and-policy}
 
-Типы не зависят от регистра и не имеют умолчания; политика обязательна, без политики по умолчанию.
+Типы сравниваются без учёта регистра, типа по умолчанию нет; политика тоже обязательна, её нельзя опустить для получения значения по умолчанию. `final` не входит в доступные типы, и такие строки игнорируются из-за семантики позиции правил.
 
-### <span class="concord-new-title">Порядок оценки</span> {#judging-order}
+### Порядок оценки {#judging-order}
 
 ```text
 host-suffix, ads.example.com, reject
 host-suffix, example.com, direct
 ```
 
-Правила модуля идут перед правилами профиля, сохраняя порядок фрагмента; соединение оценивается по порядку, и первое совпавшее правило определяет политику.
+Правила из фрагмента целиком идут перед собственными правилами профиля, сохраняя исходный порядок между собой. Соединение оценивается в порядке правил, и первое совпавшее правило определяет политику.
 
-### <span class="concord-new-title">Часть политики</span> {#policy-part}
+### Сегмент политики {#policy-part}
 
-Значения части политики — в разделах политик ниже; любое другое имя сопоставляется как записано, через `module-policy`, с именем исходящего в профиле.
+В сегменте политики можно указать встроенные политики, перечисленные ниже, или любое имя; имена помимо встроенных передаются как записаны через `module-policy` к исходящему подключению в профиле.
 
-### <span class="concord-new-title">Часть параметров</span> {#options-part}
+### Сегмент аргументов {#options-part}
+
+`force-cellular`, `multi-interface`, `multi-interface-balance` и `via-interface` отбрасываются при чтении и не попадают в конфигурацию (даже если записаны с `=`, отбрасываются по имени ключа). Остальные аргументы передаются читателю правил как есть; действие `no-resolve` и `extended-matching` описано ниже.
 
 ```text
 ip-cidr, 203.0.113.0/24, proxy, no-resolve
 host-suffix, example.com, proxy, extended-matching
 ```
 
-## <span class="concord-new-title">`host`</span> {#host}
+## `host` {#host}
 
 ```text
 host, www.example.com, proxy
 ```
 
-### <span class="concord-new-title">Нагрузка</span> {#host-payload}
+### Нагрузка {#host-payload}
 
-### <span class="concord-new-title">Если опущено</span> {#host-omitted}
+Нагрузка — имя хоста, целевой домен для сопоставления; в нём не может быть пробелов, запятых или скобок.
 
-### <span class="concord-new-title">Совпадение `DOMAIN`</span> {#host-matching}
+### Если опущено {#host-omitted}
 
-Совпадает как `DOMAIN` Surge; целевой домен должен в точности равняться нагрузке; поддомены не совпадают.
+Нагрузка обязательна; если её опустить или оставить пустой, строка не может быть преобразована в действительное правило и игнорируется.
 
-### <span class="concord-new-title">`extended-matching`</span> {#host-extended-matching}
+### Совпадение `DOMAIN` {#host-matching}
+
+Сравнение как в Surge `DOMAIN`: совпадает только при полном равенстве целевого домена и нагрузки, поддомены не совпадают.
+
+### `extended-matching` {#host-extended-matching}
 
 ```text
 host, www.example.com, proxy, extended-matching
 ```
 
-## <span class="concord-new-title">`host-suffix`</span> {#host-suffix}
+С `extended-matching` условие на домен помимо текущего целевого домена проверяет также имя при соединении, подсмотренное имя и заголовок `Host`, прочитанный при маршрутизации запросов MITM по одному; подробнее — в одноимённом аргументе ниже.
+
+## `host-suffix` {#host-suffix}
 
 ```text
 host-suffix, example.com, reject
 ```
 
-### <span class="concord-new-title">Нагрузка</span> {#host-suffix-payload}
+### Нагрузка {#host-suffix-payload}
 
-### <span class="concord-new-title">Если опущено</span> {#host-suffix-omitted}
+Нагрузка — суффикс домена, обычно записывается как домен без начальной точки.
 
-### <span class="concord-new-title">Совпадение `DOMAIN-SUFFIX`</span> {#host-suffix-matching}
+### Если опущено {#host-suffix-omitted}
 
-Совпадает как `DOMAIN-SUFFIX` Surge; целевой домен равен нагрузке или является её поддоменом.
+Нагрузка обязательна; при отсутствии или пустом значении строка игнорируется.
 
-### <span class="concord-new-title">Совпадает и не совпадает</span> {#host-suffix-examples}
+### Совпадение `DOMAIN-SUFFIX` {#host-suffix-matching}
+
+По правилам Surge `DOMAIN-SUFFIX`: совпадает, когда целевой домен равен самой нагрузке или является её поддоменом.
+
+### Совпадение и несовпадение {#host-suffix-examples}
 
 ```text
 example.com
@@ -79,242 +93,300 @@ ads.example.com
 badexample.com
 ```
 
-Пример совпадает с `example.com` и `ads.example.com`; он не совпадает с `badexample.com`.
+При нагрузке `example.com` совпадают `example.com` и `ads.example.com`, а `badexample.com` не совпадает.
 
-### <span class="concord-new-title">`extended-matching`</span> {#host-suffix-extended-matching}
+### `extended-matching` {#host-suffix-extended-matching}
 
-## <span class="concord-new-title">`host-keyword`</span> {#host-keyword}
+С этим аргументом условие на суффикс проверяет также имя при соединении, подсмотренное имя и заголовок `Host`, прочитанный при маршрутизации запросов MITM.
+
+## `host-keyword` {#host-keyword}
 
 ```text
 host-keyword, ads, reject
 ```
 
-### <span class="concord-new-title">Нагрузка</span> {#host-keyword-payload}
+### Нагрузка {#host-keyword-payload}
 
-Нагрузка — фрагмент текста, встречающийся в домене.
+Нагрузка — фрагмент текста, встречающийся в домене; его расположение не обязано совпадать с границей метки.
 
-### <span class="concord-new-title">Если опущено</span> {#host-keyword-omitted}
+### Если опущено {#host-keyword-omitted}
 
-### <span class="concord-new-title">Совпадение `DOMAIN-KEYWORD`</span> {#host-keyword-matching}
+Нагрузка обязательна; если она пуста или содержит запятую, строка игнорируется.
 
-Совпадает как `DOMAIN-KEYWORD` Surge; целевой домен содержит текст нагрузки; стоять на границе метки он не обязан.
+### Совпадение `DOMAIN-KEYWORD` {#host-keyword-matching}
 
-### <span class="concord-new-title">`extended-matching`</span> {#host-keyword-extended-matching}
+Обрабатывается как Surge `DOMAIN-KEYWORD`: достаточно, чтобы целевой домен содержал этот текст; позиция совпадения не ограничена границей метки.
 
-## <span class="concord-new-title">`host-wildcard`</span> {#host-wildcard}
+### `extended-matching` {#host-keyword-extended-matching}
+
+При включении этого аргумента условие по ключевому слову проверяет также имя при соединении, подсмотренное имя и заголовок `Host` при маршрутизации запросов MITM по одному.
+
+## `host-wildcard` {#host-wildcard}
 
 ```text
 host-wildcard, *.example.com, proxy
 ```
 
-### <span class="concord-new-title">Нагрузка</span> {#host-wildcard-payload}
+### Нагрузка {#host-wildcard-payload}
 
-### <span class="concord-new-title">`*` и `?`</span> {#host-wildcard-chars}
+Нагрузка — шаблон имени хоста с подстановочными знаками.
 
-`*` совпадает с нулём или более символов; `?` совпадает с одним символом.
+### `*` и `?` {#host-wildcard-chars}
 
-### <span class="concord-new-title">Если опущено</span> {#host-wildcard-omitted}
+В шаблоне `*` совпадает с нулём или более любыми символами, а `?` — ровно с одним символом.
 
-### <span class="concord-new-title">Совпадение `DOMAIN-WILDCARD`</span> {#host-wildcard-matching}
+### Если опущено {#host-wildcard-omitted}
 
-Совпадает как `DOMAIN-WILDCARD` Surge; `*` может совпадать через `.`.
+Нагрузка обязательна; при её отсутствии строка не может быть прочитана и игнорируется.
 
-### <span class="concord-new-title">`extended-matching`</span> {#host-wildcard-extended-matching}
+### Совпадение `DOMAIN-WILDCARD` {#host-wildcard-matching}
 
-## <span class="concord-new-title">`ip-cidr`</span> {#ip-cidr}
+Выполняется шаблонное сопоставление как в Surge `DOMAIN-WILDCARD`: `*` может совпадать через `.`.
+
+### `extended-matching` {#host-wildcard-extended-matching}
+
+При включении этого аргумента условие с подстановкой помимо текущего домена совпадает также с именем при соединении, подсмотренным именем и заголовком `Host` при маршрутизации запросов MITM.
+
+## `ip-cidr` {#ip-cidr}
 
 ```text
 ip-cidr, 203.0.113.0/24, proxy, no-resolve
 ip-cidr, 203.0.113.10, direct
 ```
 
-### <span class="concord-new-title">Нагрузка</span> {#ip-cidr-payload}
+### Нагрузка {#ip-cidr-payload}
 
-Нагрузка — CIDR IPv4 или один адрес IPv4; один адрес считается как `/32`.
+Нагрузка — CIDR IPv4; если указан один адрес IPv4, он обрабатывается как `/32`.
 
-### <span class="concord-new-title">Без `no-resolve`</span> {#ip-cidr-omitted}
+### Без `no-resolve` {#ip-cidr-omitted}
 
-### <span class="concord-new-title">Совпадение `IP-CIDR`</span> {#ip-cidr-matching}
+Если `no-resolve` не указан, доменная цель сначала вызывает DNS-разрешение, затем по разрешённому IP определяется, попадает ли он в эту сеть.
 
-Совпадает с целевым IP как `IP-CIDR` Surge.
+### Совпадение `IP-CIDR` {#ip-cidr-matching}
 
-### <span class="concord-new-title">Параметр `no-resolve`</span> {#ip-cidr-no-resolve}
+Сравнивается как в Surge `IP-CIDR`: принадлежит ли целевой IP сети из нагрузки.
 
-## <span class="concord-new-title">`ip6-cidr`</span> {#ip6-cidr}
+### Аргумент `no-resolve` {#ip-cidr-no-resolve}
+
+С `no-resolve` доменная цель не разрешается для этой строки; с сетью сравниваются только цели, которые уже являются IP.
+
+## `ip6-cidr` {#ip6-cidr}
 
 ```text
 ip6-cidr, 2001:db8::/32, direct
 ip6-cidr, 2001:db8::1, direct
 ```
 
-### <span class="concord-new-title">Нагрузка</span> {#ip6-cidr-payload}
+### Нагрузка {#ip6-cidr-payload}
 
-Нагрузка — CIDR IPv6 или один адрес IPv6; один адрес считается как `/128`.
+Нагрузка — CIDR IPv6; если указан один адрес IPv6, он обрабатывается как `/128`.
 
-### <span class="concord-new-title">Без `no-resolve`</span> {#ip6-cidr-omitted}
+### Без `no-resolve` {#ip6-cidr-omitted}
 
-### <span class="concord-new-title">Совпадение `IP-CIDR6`</span> {#ip6-cidr-matching}
+Если `no-resolve` не указан, для доменной цели сначала разрешается адрес, затем проверяется, попадает ли результат разрешения в эту сеть IPv6.
 
-Совпадает с целевым адресом IPv6 как `IP-CIDR6` Surge.
+### Совпадение `IP-CIDR6` {#ip6-cidr-matching}
 
-### <span class="concord-new-title">Параметр `no-resolve`</span> {#ip6-cidr-no-resolve}
+Сравнивается как в Surge `IP-CIDR6` по целевому адресу IPv6.
 
-## <span class="concord-new-title">`geoip`</span> {#geoip}
+### Аргумент `no-resolve` {#ip6-cidr-no-resolve}
+
+С `no-resolve` доменная цель не разрешается; если цель сама является IP, сравнение выполняется как обычно.
+
+## `geoip` {#geoip}
 
 ```text
 geoip, CN, direct
 ```
 
-### <span class="concord-new-title">Нагрузка</span> {#geoip-payload}
+### Нагрузка {#geoip-payload}
 
-Нагрузка — код страны.
+Нагрузка — код страны или региона, например `CN`.
 
-### <span class="concord-new-title">Без `no-resolve`</span> {#geoip-omitted}
+### Без `no-resolve` {#geoip-omitted}
 
-### <span class="concord-new-title">Совпадение `GEOIP`</span> {#geoip-matching}
+Если `no-resolve` не указан, для доменной цели сначала разрешается IP, затем определяется страна этого IP.
 
-Совпадает как `GEOIP` Surge; страна целевого IP равна нагрузке.
+### Совпадение `GEOIP` {#geoip-matching}
 
-### <span class="concord-new-title">Параметр `no-resolve`</span> {#geoip-no-resolve}
+Страна целевого IP определяется как в Surge `GEOIP`; совпадение, когда результат совпадает с нагрузкой.
 
-## <span class="concord-new-title">`ip-asn`</span> {#ip-asn}
+### Аргумент `no-resolve` {#geoip-no-resolve}
+
+С `no-resolve` разрешение не выполняется из-за доменной цели; страна определяется только для целей, которые сами являются IP.
+
+## `ip-asn` {#ip-asn}
 
 ```text
 ip-asn, 13335, proxy
 ```
 
-### <span class="concord-new-title">Нагрузка</span> {#ip-asn-payload}
+### Нагрузка {#ip-asn-payload}
 
-Нагрузка — номер ASN.
+Нагрузка — номер ASN, записанный простыми цифрами.
 
-### <span class="concord-new-title">Без `no-resolve`</span> {#ip-asn-omitted}
+### Без `no-resolve` {#ip-asn-omitted}
 
-### <span class="concord-new-title">Совпадение `IP-ASN`</span> {#ip-asn-matching}
+Если `no-resolve` не указан, доменная цель сначала разрешается в IP, затем определяется ASN этого IP.
 
-Совпадает с ASN целевого IP как `IP-ASN` Surge; основа — `ASN.mmdb`.
+### Совпадение `IP-ASN` {#ip-asn-matching}
 
-### <span class="concord-new-title">Пока `ASN.mmdb` не загружен</span> {#ip-asn-not-loaded}
+Как в Surge `IP-ASN`, читается `ASN.mmdb` и проверяется, равен ли ASN целевого IP номеру из нагрузки.
 
-Пока этот файл не загружен, строка не совпадает.
+### Пока `ASN.mmdb` не загружен {#ip-asn-not-loaded}
 
-### <span class="concord-new-title">Параметр `no-resolve`</span> {#ip-asn-no-resolve}
+Пока база данных не загружена, эта строка считается несовпавшей.
 
-## <span class="concord-new-title">`user-agent`</span> {#user-agent}
+### Аргумент `no-resolve` {#ip-asn-no-resolve}
+
+С `no-resolve` доменная цель не разрешается; если цель сама является IP, ASN всё равно определяется.
+
+## `user-agent` {#user-agent}
 
 ```text
 user-agent, *HttpDNS*, reject
 ```
 
-### <span class="concord-new-title">Нагрузка</span> {#user-agent-payload}
+### Нагрузка {#user-agent-payload}
 
-Нагрузка — строка совпадения User-Agent; совпадение учитывает регистр, а подстановки `*`/`?` работают как в `host-wildcard`.
+Нагрузка — строка с подстановками для сопоставления с заголовком `User-Agent`; сравнение учитывает регистр, `*` и `?` работают так же, как в `host-wildcard`.
 
-### <span class="concord-new-title">`*` и `?`</span> {#user-agent-chars}
+### `*` и `?` {#user-agent-chars}
 
-### <span class="concord-new-title">Если опущено</span> {#user-agent-omitted}
+`*` обозначает ноль или более символов, `?` — один символ; вся строка заголовка `User-Agent` должна соответствовать этому шаблону.
 
-### <span class="concord-new-title">Совпадение `USER-AGENT`</span> {#user-agent-matching}
+### Если опущено {#user-agent-omitted}
 
-Совпадает с заголовком `User-Agent` HTTP-запроса как `USER-AGENT` Surge.
+Нагрузка обязательна; если она пуста или недопустима, строка игнорируется.
 
-### <span class="concord-new-title">Место в таблице правил</span> {#user-agent-position}
+### Совпадение `USER-AGENT` {#user-agent-matching}
 
-## <span class="concord-new-title">`no-resolve`</span> {#no-resolve}
+Как в Surge `USER-AGENT`, читается заголовок `User-Agent` HTTP-запроса и выполняется регистрозависимое сравнение с подстановками; оценить можно только после чтения запроса.
+
+### Место в таблице правил {#user-agent-position}
+
+Как и остальные правила фильтрации, оно идёт перед правилами профиля и оценивается в порядке таблицы правил; до чтения HTTP-запроса результат невозможен.
+
+## `no-resolve` {#no-resolve}
 
 ```text
 ip-cidr, 203.0.113.0/24, proxy, no-resolve
 ```
 
-### <span class="concord-new-title">Позиция</span> {#no-resolve-position}
+### Позиция {#no-resolve-position}
 
-### <span class="concord-new-title">Если опущено</span> {#no-resolve-omitted}
+Записывается в сегменте аргументов после сегмента политики и, как остальные аргументы, разделяется запятыми.
 
-Если опущено, четыре типа `ip-cidr`, `ip6-cidr`, `geoip` и `ip-asn` разрешают доменную цель и оценивают по разрешённому IP.
+### Если опущено {#no-resolve-omitted}
 
-### <span class="concord-new-title">Доменная цель</span> {#no-resolve-domain}
+Если этот аргумент не указан, четыре типа правил `ip-cidr`, `ip6-cidr`, `geoip` и `ip-asn` при доменной цели вызывают DNS-разрешение и затем оценивают по разрешённому IP.
 
-С этим параметром доменная цель ради этой строки не разрешается; цель, сама являющаяся IP, оценивается как обычно.
+### Доменная цель {#no-resolve-domain}
 
-### <span class="concord-new-title">Когда более раннее правило разрешило</span> {#no-resolve-earlier}
+С `no-resolve` эта строка не запускает разрешение для доменной цели; если цель сама является IP-адресом, сравнение всё равно идёт по IP.
 
-Если более раннее правило уже вызвало разрешение, эта строка всё равно оценивает по результату.
+### Когда более раннее правило уже разрешило {#no-resolve-earlier}
 
-### <span class="concord-new-title">Область действия</span> {#no-resolve-scope}
+Если предыдущее правило уже вызвало разрешение для этой цели, эта строка использует уже полученный результат и не выполняет новый запрос.
 
-## <span class="concord-new-title">`extended-matching`</span> {#extended-matching}
+### Область действия {#no-resolve-scope}
+
+Этот аргумент имеет смысл только для четырёх типов правил, связанных с IP: `ip-cidr`, `ip6-cidr`, `geoip`, `ip-asn`; в других типах он не меняет поведение сопоставления.
+
+## `extended-matching` {#extended-matching}
 
 ```text
 host-suffix, example.com, proxy, extended-matching
 ```
 
-### <span class="concord-new-title">Позиция</span> {#extended-matching-position}
+### Позиция {#extended-matching-position}
 
-### <span class="concord-new-title">Если опущено</span> {#extended-matching-omitted}
+Также записывается в сегменте аргументов после политики и разделяется запятыми.
 
-Если опущено, условие на домен оценивается только по целевому домену.
+### Если опущено {#extended-matching-omitted}
 
-### <span class="concord-new-title">Четыре типа</span> {#extended-matching-types}
+Если аргумент опущен, условие на домен оценивается только по текущему целевому имени: если имя уже подсмотрено, используется подсмотренное имя, без попыток проверить имя при соединении или заголовок `Host`.
 
-С этим параметром условие на домен типов `host`, `host-suffix`, `host-keyword` и `host-wildcard` также совпадает с именами следующего раздела.
+### Четыре типа строк {#extended-matching-types}
 
-### <span class="concord-new-title">Имена совпадения</span> {#extended-matching-names}
+Этот аргумент действует только на четыре типа строк — `host`, `host-suffix`, `host-keyword`, `host-wildcard`; при включении условие на домен в этих строках проверяет также имена, перечисленные в следующем разделе.
 
-Помимо целевого домена, оно совпадает с именем, использованным для соединения, подсмотренным именем (для SNI нужно включённое подсматривание) и заголовком `Host` запроса (когда движок MITM маршрутизирует запросы по одному); совпадение с любым из них — совпадение строки.
+### Имена для сопоставления {#extended-matching-names}
 
-## <span class="concord-new-title">Политики</span> {#policy}
+Фактически проверяются текущий целевой домен (при наличии результата подсматривания — подсмотренное имя), исходное имя при соединении и заголовок `Host`, прочитанный при маршрутизации запросов движком MITM по одному; если какое-либо из имён подходит, строка совпадает. Имя SNI можно получить только при включённом подсматривании.
 
-Политики вроде `direct` и `reject` не зависят от регистра и действуют как политики с теми же именами в `[Rule]` Surge; `proxy` действует как `PROXY`.
+## Политики {#policy}
 
-### <span class="concord-new-title">`proxy`</span> {#proxy}
+Встроенные имена политик сравниваются без учёта регистра: `direct` и различные варианты `reject` соответствуют одноимённым политикам Surge, а `proxy` в нижнем регистре специально отображается в `PROXY`. Остальные написания передаются как есть через `module-policy`; без отображения они трактуются как исходящее подключение с тем же именем.
+
+### `proxy` {#proxy}
 
 ```text
 ip-cidr, 203.0.113.0/24, proxy
 ```
 
-### <span class="concord-new-title">`direct`</span> {#direct}
+Используется исходящее подключение с именем `PROXY`.
+
+### `direct` {#direct}
 
 ```text
 host-suffix, example.com, direct
 ```
 
-### <span class="concord-new-title">`reject`</span> {#reject}
+Прямое соединение, без прокси.
+
+### `reject` {#reject}
 
 ```text
 host-suffix, ads.example.com, reject
 ```
 
-### <span class="concord-new-title">`reject-drop`</span> {#reject-drop}
+Отклоняет соединение; движок MITM при ответе на запрос, попавший под эту политику, возвращает пустой ответ 404.
+
+### `reject-drop` {#reject-drop}
 
 ```text
 host-suffix, ads.example.com, reject-drop
 ```
 
-### <span class="concord-new-title">`reject-no-drop`</span> {#reject-no-drop}
+Молча отбрасывает соединение, не создавая ответ.
+
+### `reject-no-drop` {#reject-no-drop}
 
 ```text
 host-suffix, ads.example.com, reject-no-drop
 ```
 
-### <span class="concord-new-title">`reject-tinygif`</span> {#reject-tinygif}
+Отклоняет как `REJECT`, сохраняя в цепочке соединений встроенное имя `REJECT-NO-DROP`.
+
+### `reject-tinygif` {#reject-tinygif}
 
 ```text
 host-suffix, ads.example.com, reject-tinygif
 ```
 
-### <span class="concord-new-title">`reject-dict`</span> {#reject-dict}
+При совпадении как политики движок MITM возвращает код состояния 200 и GIF 1×1.
+
+### `reject-dict` {#reject-dict}
 
 ```text
 host-suffix, ads.example.com, reject-dict
 ```
 
-### <span class="concord-new-title">`reject-array`</span> {#reject-array}
+При совпадении как политики движок MITM возвращает код состояния 200 и тело `{}` с типом содержимого `application/json`.
+
+### `reject-array` {#reject-array}
 
 ```text
 host-suffix, ads.example.com, reject-array
 ```
 
-### <span class="concord-new-title">`reject-200`</span> {#reject-200}
+При совпадении как политики движок MITM возвращает код состояния 200 и тело `[]` с типом содержимого `application/json`.
+
+### `reject-200` {#reject-200}
 
 ```text
 host-suffix, ads.example.com, reject-200
 ```
+
+При совпадении как политики движок MITM возвращает код состояния 200 и пустое тело.

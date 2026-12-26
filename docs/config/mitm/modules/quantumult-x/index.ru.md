@@ -1,41 +1,53 @@
 ---
-description: "Фрагменты Quantumult X MITM в Concord: разделы и голые строки, ключи MITM, правила фильтрации, формы строк перезаписи и задач."
+description: "Фрагменты Quantumult X MITM в Concord: секции и строки без секции, ключи MITM, правила фильтрации, формы строк перезаписи и задач."
 ---
 
-# <span class="concord-new-title">Фрагменты Quantumult X</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#quantumult-x}
+# Фрагменты Quantumult X {#quantumult-x}
 
-### <span class="concord-new-title">Ключ MITM</span> {#form-mitm-key}
+Фрагменты Quantumult X описывают ключи MITM, правила фильтрации, перезаписи и задачи в строчном формате QX. Заголовки секций можно опустить или указать только одну из них; при чтении назначение каждой строки определяется её формой, а затем строки объединяются по их позиции во фрагменте. Ниже сначала приведены примеры четырёх видов строк и распространённых заголовков секций; подробности по каждой теме — на последующих страницах.
+
+### Ключ MITM {#form-mitm-key}
 
 ```text
 hostname = *.example.com
 ```
 
-### <span class="concord-new-title">Перезапись</span> {#form-rewrite}
+Строка настройки вида `ключ = значение` может встречаться как строка без секции или в секции `[mitm]`.
+
+### Перезапись {#form-rewrite}
 
 ```text
 ^https://ads\.example\.com/ url reject-dict
 ```
 
-### <span class="concord-new-title">Правило фильтрации</span> {#form-filter}
+После регулярного выражения URL указываются `url` и конкретный тип; форма `url-and-header` одновременно сопоставляет заголовки запроса.
+
+### Правило фильтрации {#form-filter}
 
 ```text
 host-suffix, ads.example.com, reject
 ```
 
-### <span class="concord-new-title">Задача</span> {#form-task}
+Строка правила через запятую: по порядку указываются тип, нагрузка и политика, после чего могут следовать аргументы.
+
+### Задача {#form-task}
 
 ```text
 0 9 * * * https://cdn.test/daily.js, tag=Daily
 ```
 
-### <span class="concord-new-title">Форма строки и имя раздела</span> {#form-and-section}
+После выражения cron или слов запуска `event-network`, `event-interaction` указывается путь к скрипту и необязательные аргументы.
+
+### Форма строки и имя секции {#form-and-section}
 
 ```text
 [rewrite_local]
 host-suffix, ads.example.com, reject
 ```
 
-## <span class="concord-new-title">Разделы и голые строки</span> {#sections}
+Заголовок секции записывается как `[имя секции]`; имя секции само по себе не ограничивает форму строки, строки внутри секции всё равно классифицируются по форме.
+
+## Секции и строки без секции {#sections}
 
 ```text
 [rewrite_local]
@@ -44,38 +56,38 @@ host-suffix, ads.example.com, reject
 [mitm]
 ```
 
-[Разделы и голые строки](sections.md)
+Заголовки секций, строки без секции и порядок объединения — см. [Секции и строки без секции](sections.md).
 
-## <span class="concord-new-title">`[rewrite_local]`</span> {#rewrite-local}
+## `[rewrite_local]` {#rewrite-local}
 
 [`[rewrite_local]`](rewrite-local.md)
 
-## <span class="concord-new-title">`[filter_local]`</span> {#filter-local}
+## `[filter_local]` {#filter-local}
 
 [`[filter_local]`](filter-local.md)
 
-## <span class="concord-new-title">`[task_local]`</span> {#task-local}
+## `[task_local]` {#task-local}
 
 [`[task_local]`](task-local.md)
 
-## <span class="concord-new-title">Раздел MitM</span> {#mitm-section}
+## Секция MitM {#mitm-section}
 
-[Раздел MitM](mitm-section.md)
+[Секция MitM](mitm-section.md)
 
-## <span class="concord-new-title">Ключи MitM</span> {#mitm-keys}
+## Ключи расшифровки MitM {#mitm-keys}
 
-Ключи MITM голых строк и внутри раздела `[mitm]`: `hostname`, `skip_validating_cert`, `skip_src_ip`, `hostname-disabled`, `h2`, `skip-server-cert-verify`, `client-source-address`.
+Строки без секции и секция `[mitm]` допускают `hostname`, `skip_validating_cert`, `skip_src_ip`; `hostname-disabled`, `h2`, `skip-server-cert-verify`, `client-source-address` могут встречаться только в секции `[mitm]`. Значения и значения по умолчанию для каждого ключа — на странице ниже.
 
-[Ключи MitM](mitm.md)
+[Ключи расшифровки MitM](mitm.md)
 
-## <span class="concord-new-title">Правила filter</span> {#filter}
+## Правила filter {#filter}
 
 [Правила filter](filter.md)
 
-## <span class="concord-new-title">Перезаписи rewrite</span> {#rewrite}
+## Перезаписи rewrite {#rewrite}
 
 [Перезаписи rewrite](rewrite.md)
 
-## <span class="concord-new-title">Задачи task</span> {#task}
+## Задачи task {#task}
 
 [Задачи task](task.md)

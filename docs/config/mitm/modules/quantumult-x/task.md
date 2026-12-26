@@ -1,4 +1,7 @@
-# <span class="concord-new-title">任务</span> <span class="concord-new-badge">✦ Concord 新增</span> {#task}
+
+# 任务 {#task}
+
+Quantumult X 用任务行配置脚本的自动触发：行首写 cron 表达式或事件触发词，后面是脚本路径与可选参数。任务脚本最终进入 `mitm.script`。
 
 ```text
 <cron 表达式> <脚本>[,参数…]
@@ -6,197 +9,207 @@ event-network <脚本>[,参数…]
 event-interaction <脚本>[,参数…]
 ```
 
-### <span class="concord-new-title">脚本</span> {#script}
+### 脚本 {#script}
 
-脚本是远程 URL 或相对路径（模块附件），取第一个逗号之前的部分。
+脚本路径取第一个逗号之前的文字：可以写远程 URL，也可以写模块附件中的相对路径；第一个逗号之后全部视为参数。
 
-### <span class="concord-new-title">参数</span> {#parameters}
+### 参数 {#parameters}
 
 ```text
 0 9 * * * https://cdn.test/daily.js, tag=Daily, enabled=false
 ```
 
-脚本后的参数以逗号分隔，逐个 `名=值`，参数名不分大小写，按出现顺序判定。`require-devices` 不满足时本行可能被拒绝或忽略；`img-url` 是未知参数，不生效。
+脚本之后的文字按逗号拆成参数，通常写成 `名=值`，参数名不区分大小写、按出现顺序处理。只有 `tag`、`enabled`、`require-devices` 有实际作用，其余名字（例如 `img-url`）会被忽略；不带等号的片段会沿用前一个参数名作为它的值。参数名写成 `require-devices` 时整行不被采用。
 
-### <span class="concord-new-title">`mitm.script`</span> {#task-target}
+### `mitm.script` {#task-target}
 
-任务落入 `mitm.script`，运行超时为 60 秒。
+任务脚本进入 `mitm.script`，运行超时固定为 60 秒（Quantumult X 本身不设时限，这里采用 Concord 的最长任务时限）。
 
-## <span class="concord-new-title">`cron`</span> {#cron}
+## `cron` {#cron}
 
 ```text
 0 9 * * * https://cdn.test/daily.js, tag=Daily
 0 0 9 * * mon-fri https://cdn.test/weekday.js
 ```
 
-### <span class="concord-new-title">五段表达式</span> {#cron-five}
+### 五段表达式 {#cron-five}
 
 ```text
 <分> <时> <日> <月> <周> <脚本>
 ```
 
-### <span class="concord-new-title">六段表达式</span> {#cron-six}
+五段 cron 依次表示分、时、日、月、周，脚本路径写在最后。
+
+### 六段表达式 {#cron-six}
 
 ```text
 <秒> <分> <时> <日> <月> <周> <脚本>
 ```
 
-### <span class="concord-new-title">段的字符</span> {#cron-chars}
+六段 cron 在最前面多出秒字段，依次为秒、分、时、日、月、周，后面再接脚本。
 
-各段只由字母、数字与 `*?/,-` 组成，不接受 `#`。
+### 段的字符 {#cron-chars}
 
-### <span class="concord-new-title">段的写法</span> {#cron-forms}
+合法表达式各段只由字母、数字以及 `*`、`?`、`/`、`,`、`-` 组成；`#` 不会被 cron 解析器接受。
 
-各段可写 `*`、`?`、单值、逗号列表、`a-b` 范围与 `/步长`。
+### 段的写法 {#cron-forms}
 
-### <span class="concord-new-title">月与周的名称</span> {#cron-names}
+每段可写 `*` 或 `?`、单个值、逗号分隔的列表、`a-b` 范围；步长用 `/` 接在范围、单值、`*` 或 `?` 之后。
+
+### 月与周的名称 {#cron-names}
 
 ```text
 0 9 * jan * https://cdn.test/daily.js
 0 9 * * mon-fri https://cdn.test/weekday.js
 ```
 
-月可写 `jan` 至 `dec`，周可写 `sun` 至 `sat`。
+月字段可用 `jan` 到 `dec` 的缩写，周字段可用 `sun` 到 `sat`；名称比较不区分大小写。
 
-### <span class="concord-new-title">周的 `0` 与 `7`</span> {#cron-sunday}
+### 周的 `0` 与 `7` {#cron-sunday}
 
-周的 `0` 与 `7` 都是周日。
+周字段中 `0` 和 `7` 都代表周日。
 
-### <span class="concord-new-title">脚本形态</span> {#cron-script}
+### 脚本形态 {#cron-script}
 
-脚本含 `.js` 或 `://`。
+cron 行里的脚本字段必须含有 `.js` 或 `://`，否则不会被识别为任务行。
 
-### <span class="concord-new-title">省略时</span> {#cron-omitted}
+### 省略时 {#cron-omitted}
 
-表达式与脚本必填，无默认时刻。
+表达式与脚本都必须给出，没有默认运行时刻；缺少任一项时这一行无法被识别为 cron 任务。
 
-### <span class="concord-new-title">`cron` 类</span> {#cron-kind}
+### `cron` 类 {#cron-kind}
 
-落入 `mitm.script` 的 `cron` 类，按设备本地时间定时运行。
+它被读取为 `mitm.script` 中的 cron 类任务，按设备本地时间定时触发。
 
-### <span class="concord-new-title">日与周都限定时</span> {#cron-day-weekday}
+### 日与周都限定时 {#cron-day-weekday}
 
-日与周都限定时，任一命中即运行。
+日字段与周字段都限定了具体值时，只要其中一个条件满足就在该时刻运行。
 
-### <span class="concord-new-title">设备休眠时</span> {#cron-sleep}
+### 设备休眠时 {#cron-sleep}
 
-设备休眠错过多个时刻时，醒来只补跑一次。
+调度依据墙上时钟检查；设备休眠错过多个计划时刻时，恢复后只补跑一次，不会逐次补齐。
 
-### <span class="concord-new-title">上一次未跑完时</span> {#cron-overlap}
+### 上一次未跑完时 {#cron-overlap}
 
-上一次还没跑完时，本次跳过。
+同一任务的上一轮尚未结束时，本次到期会被跳过，并在日志中记为仍在运行。
 
-### <span class="concord-new-title">`$cronexp`</span> {#cron-cronexp}
+### `$cronexp` {#cron-cronexp}
 
-脚本中 `$cronexp` 是本行 cron 表达式按空白拆分后再用单个空格连接的结果；连续空格与 tab 会折叠。
+脚本拿到的 `$cronexp` 是本行 cron 表达式按空白拆分后再用单个空格连接得到的文本；连续空格和制表符会折叠为一个空格。
 
-### <span class="concord-new-title">手动运行</span> {#cron-manual}
+### 手动运行 {#cron-manual}
 
-本类任务也可手动运行。
+cron 任务也可以通过手动入口按任务名运行。
 
-## <span class="concord-new-title">`event-network`</span> {#event-network}
+## `event-network` {#event-network}
 
 ```text
 event-network https://cdn.test/on-network.js, tag=Network
 ```
 
-### <span class="concord-new-title">行首</span> {#event-network-head}
+### 行首 {#event-network-head}
 
-`event-network` 不分大小写。
+行首的触发词 `event-network` 不区分大小写。
 
-### <span class="concord-new-title">省略时</span> {#event-network-omitted}
+### 省略时 {#event-network-omitted}
 
-脚本必填。
+触发词后面的脚本必须给出，这一行没有其他表达式可以省略。
 
-### <span class="concord-new-title">`event` 类</span> {#event-network-kind}
+### `event` 类 {#event-network-kind}
 
-落入 `mitm.script` 的 `event` 类，事件为 `network-changed`。
+它成为 `mitm.script` 中的 event 类任务，事件名固定为 `network-changed`。
 
-### <span class="concord-new-title">网络变化时</span> {#event-network-run}
+### 网络变化时 {#event-network-run}
 
-网络变化时运行，脚本中 `$event.name` 是事件名。
+网络发生变化时触发，脚本里的 `$event.name` 就是事件名。
 
-### <span class="concord-new-title">手动运行</span> {#event-network-manual}
+### 手动运行 {#event-network-manual}
 
-本类任务也可手动运行，手动运行时 `$event.name` 为 `"manually"`。
+这类任务也能手动运行；手动触发时 `$event.name` 为 `manually`。
 
-## <span class="concord-new-title">`event-interaction`</span> {#event-interaction}
+## `event-interaction` {#event-interaction}
 
 ```text
 event-interaction https://cdn.test/manual.js, tag=Manual
 ```
 
-### <span class="concord-new-title">行首</span> {#event-interaction-head}
+### 行首 {#event-interaction-head}
 
-`event-interaction` 不分大小写。
+行首触发词 `event-interaction` 同样不区分大小写。
 
-### <span class="concord-new-title">省略时</span> {#event-interaction-omitted}
+### 省略时 {#event-interaction-omitted}
 
-脚本必填。
+这一行同样必须给出脚本。
 
-### <span class="concord-new-title">`generic` 类</span> {#event-interaction-kind}
+### `generic` 类 {#event-interaction-kind}
 
-落入 `mitm.script` 的 `generic` 类。
+它被读取为 `mitm.script` 中的 generic 类任务，只在手动触发时运行。
 
-### <span class="concord-new-title">手动运行</span> {#event-interaction-run}
+### 手动运行 {#event-interaction-run}
 
-以任务名手动运行时运行，手动运行时 `$trigger` 为 `"button"`。
+从手动入口按任务名运行时执行，脚本拿到的 `$trigger` 为 `button`。
 
-### <span class="concord-new-title">任务名</span> {#event-interaction-name}
+### 任务名 {#event-interaction-name}
 
-任务名由 `tag` 参数给出，未给时为脚本文件名。
+任务名由 `tag` 参数指定；未写 `tag` 时使用脚本路径的文件名部分。
 
-## <span class="concord-new-title">`tag`</span> {#tag}
+## `tag` {#tag}
 
 ```text
 0 9 * * * https://cdn.test/daily.js, tag=Daily
 ```
 
-### <span class="concord-new-title">取值</span> {#tag-value}
+### 取值 {#tag-value}
 
-取值是任务显示名，取 `tag=` 之后到下一个逗号之前的文字，值中可含 `=`。
+`tag=` 后面到下一个逗号之前的文字作为任务显示名，值里可以再包含 `=`。
 
-### <span class="concord-new-title">默认</span> {#tag-default}
+### 默认 {#tag-default}
 
-默认是脚本文件名，即脚本路径的文件名部分，路径中的 `?`、`#` 之后部分不计入名字。
+不写 `tag` 时使用脚本文件名：先去掉路径中 `?` 或 `#` 及其后的部分，再取最后一段。
 
-### <span class="concord-new-title">名字用途</span> {#tag-use}
+### 名字用途 {#tag-use}
 
-### <span class="concord-new-title">写空时</span> {#tag-empty}
+任务名用于界面显示，也是手动运行时按名查找的依据；同一个名字对应多个任务时，手动运行会因不唯一而失败。
 
-`tag` 写空时，名字保持脚本文件名。
+### 写空时 {#tag-empty}
 
-### <span class="concord-new-title">写多次时</span> {#tag-repeated}
+空的 `tag=` 不会修改当前名称；只有在没有其他非空 `tag` 时，名称才停留在脚本文件名。
 
-写多次时，以最后一个非空值为准。
+### 写多次时 {#tag-repeated}
 
-### <span class="concord-new-title">参数名大小写</span> {#tag-case}
+同一行多次写 `tag` 时，以最后一个非空值为准。
 
-## <span class="concord-new-title">`enabled`</span> {#enabled}
+### 参数名大小写 {#tag-case}
+
+参数名 `tag` 不区分大小写，`TAG=` 与 `tag=` 等价。
+
+## `enabled` {#enabled}
 
 ```text
 0 9 * * * https://cdn.test/daily.js, tag=Daily, enabled=false
 ```
 
-### <span class="concord-new-title">`false`</span> {#enabled-false}
+### `false` {#enabled-false}
 
-`false` 不分大小写，为禁用，其他值对应启用状态。
+值写成 `false`（不区分大小写）时禁用这一行；其他取值不会改变启用状态。
 
-### <span class="concord-new-title">默认</span> {#enabled-default}
+### 默认 {#enabled-default}
 
-默认启用。
+不写 `enabled` 时默认启用。
 
-### <span class="concord-new-title">禁用时</span> {#enabled-disabled}
+### 禁用时 {#enabled-disabled}
 
-`enabled=false` 时本行任务处于禁用状态，不进入 `mitm.script` 的运行列表。
+写 `enabled=false` 时任务保持禁用，不会加入 `mitm.script` 的运行列表。
 
-### <span class="concord-new-title">与 `tag` 的位置</span> {#enabled-position}
+### 与 `tag` 的位置 {#enabled-position}
 
 ```text
 0 9 * * * https://cdn.test/daily.js, enabled=false, tag=Daily
 0 9 * * * https://cdn.test/daily.js, tag=Daily, enabled=false
 ```
 
-参数按出现顺序判定，本参数位于 `tag` 之前或之后作用相同。
+参数按出现顺序处理，`enabled` 写在 `tag` 前或后效果相同。
 
-### <span class="concord-new-title">参数名大小写</span> {#enabled-case}
+### 参数名大小写 {#enabled-case}
+
+参数名 `enabled` 不区分大小写，`ENABLED=` 与 `enabled=` 等价。

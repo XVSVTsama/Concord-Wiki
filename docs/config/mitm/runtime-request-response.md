@@ -2,183 +2,183 @@
 description: "Concord MITM 运行时 API：$request 与 $response 对象。"
 ---
 
-# <span class="concord-new-field">$request 与 $response</span> <span class="concord-new-badge">✦ Concord 新增</span> {#request-response}
+# 请求与响应对象 {#request-response}
 
-### <span class="concord-new-field">$request</span> {#request-object}
+### $request {#request-object}
 
-HTTP 类脚本的 `$request`。
+HTTP 类脚本中 `$request` 表示当前 HTTP 请求。
 
-#### <span class="concord-new-field">url</span> {#request-url}
+#### url {#request-url}
 
 ```javascript
 $request.url
 ```
 
-完整 URL
+请求的完整 URL 字符串。
 
-#### <span class="concord-new-field">method</span> {#request-method}
+#### method {#request-method}
 
 ```javascript
 $request.method
 ```
 
-请求方法
+HTTP 方法名，例如 `GET` 或 `POST`。
 
-#### <span class="concord-new-field">headers</span> {#request-headers}
+#### headers {#request-headers}
 
 ```javascript
 $request.headers
 ```
 
-请求头，形式见 `full-header-mode`
+请求头部对象或条目数组，格式由 `full-header-mode` 决定。
 
-#### <span class="concord-new-field">id</span> {#request-id}
+#### id {#request-id}
 
 ```javascript
 $request.id
 ```
 
-本次请求的标识
+用于标识本次请求的字符串。
 
-#### <span class="concord-new-field">scheme</span> {#request-scheme}
+#### scheme {#request-scheme}
 
 ```javascript
 $request.scheme
 ```
 
-协议。
+URL 的协议部分，例如 `http` 或 `https`。
 
-#### <span class="concord-new-field">path</span> {#request-path}
+#### path {#request-path}
 
 ```javascript
 $request.path
 ```
 
-路径加查询串。
+URL 的路径部分，若带查询参数则一并拼接在问号之后。
 
-#### <span class="concord-new-field">body</span> {#request-body}
+#### body {#request-body}
 
 ```javascript
 $request.body
 ```
 
-请求体，仅 `http-request` 且 `requires-body=true` 且正文非空时出现
+请求正文，只在 `http-request` 脚本开启 `requires-body=true` 且正文非空时提供。
 
-### <span class="concord-new-field">$response</span> {#response-object}
+### $response {#response-object}
 
-`http-response` 脚本的 `$response`。
+`http-response` 脚本中 `$response` 表示上游返回的响应。
 
-#### <span class="concord-new-field">status</span> {#response-status}
+#### status {#response-status}
 
 ```javascript
 $response.status
 ```
 
-状态码。
+HTTP 状态码的数值。
 
-#### <span class="concord-new-field">statusCode</span> {#response-statuscode}
+#### statusCode {#response-statuscode}
 
 ```javascript
 $response.statusCode
 ```
 
-状态码，与 `status` 相同。
+与 `status` 相同的状态码数值，便于兼容不同脚本写法。
 
-#### <span class="concord-new-field">headers</span> {#response-headers}
+#### headers {#response-headers}
 
 ```javascript
 $response.headers
 ```
 
-响应头，形式见 `full-header-mode`
+响应头部，结构与请求头一致，也由 `full-header-mode` 控制。
 
-#### <span class="concord-new-field">body</span> {#response-body}
+#### body {#response-body}
 
 ```javascript
 $response.body
 ```
 
-响应体，仅 `requires-body=true` 且正文非空时出现
+响应正文，仅在开启 `requires-body=true` 且正文非空时出现。
 
-#### <span class="concord-new-field">trailers</span> {#response-trailers}
+#### trailers {#response-trailers}
 
 ```javascript
 $response.trailers
 ```
 
-响应尾部，仅读过完整正文且存在时出现
+响应的尾部头部，仅在完整读取正文且上游确实发送了尾部头部时出现。
 
-### <span class="concord-new-field">$request</span> {#rule-request}
+### $request {#rule-request}
 
-`rule` 类的 `$request` 是连接信息对象。拿不到的项为 `null`。
+`rule` 脚本里的 `$request` 不是 HTTP 请求，而是连接信息对象；无法取得的字段值为 `null`。
 
-#### <span class="concord-new-field">hostname</span> {#rule-hostname}
+#### hostname {#rule-hostname}
 
 ```javascript
 $request.hostname
 ```
 
-#### <span class="concord-new-field">destPort</span> {#rule-destport}
+#### destPort {#rule-destport}
 
 ```javascript
 $request.destPort
 ```
 
-#### <span class="concord-new-field">protocol</span> {#rule-protocol}
+#### protocol {#rule-protocol}
 
 ```javascript
 $request.protocol
 ```
 
-#### <span class="concord-new-field">sourceIP</span> {#rule-sourceip}
+#### sourceIP {#rule-sourceip}
 
 ```javascript
 $request.sourceIP
 ```
 
-#### <span class="concord-new-field">sourcePort</span> {#rule-sourceport}
+#### sourcePort {#rule-sourceport}
 
 ```javascript
 $request.sourcePort
 ```
 
-#### <span class="concord-new-field">listenPort</span> {#rule-listenport}
+#### listenPort {#rule-listenport}
 
 ```javascript
 $request.listenPort
 ```
 
-#### <span class="concord-new-field">processPath</span> {#rule-processpath}
+#### processPath {#rule-processpath}
 
 ```javascript
 $request.processPath
 ```
 
-#### <span class="concord-new-field">userAgent</span> {#rule-useragent}
+#### userAgent {#rule-useragent}
 
 ```javascript
 $request.userAgent
 ```
 
-#### <span class="concord-new-field">url</span> {#rule-url}
+#### url {#rule-url}
 
 ```javascript
 $request.url
 ```
 
-#### <span class="concord-new-field">dnsResult</span> {#rule-dnsresult}
+#### dnsResult {#rule-dnsresult}
 
 ```javascript
 $request.dnsResult
 ```
 
-#### <span class="concord-new-field">v4Addresses</span> {#rule-v4addresses}
+#### v4Addresses {#rule-v4addresses}
 
 ```javascript
 $request.dnsResult.v4Addresses
 ```
 
-#### <span class="concord-new-field">v6Addresses</span> {#rule-v6addresses}
+#### v6Addresses {#rule-v6addresses}
 
 ```javascript
 $request.dnsResult.v6Addresses

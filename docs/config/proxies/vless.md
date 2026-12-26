@@ -44,7 +44,7 @@ proxies:
 ```
 
 !!! note
-    `xtls-rprx-vision` 流控与 Xray-core 的 `xtls-*-udp443` 等效
+    `xtls-rprx-vision` 的流控效果相当于 Xray-core 中的 `xtls-*-udp443`。
 
 [通用字段](./index.md)
 
@@ -52,43 +52,43 @@ proxies:
 
 ## uuid
 
-必须，VLESS 用户 ID。
+必填，VLESS 用户 ID。
 
 ## flow
 
-VLESS 子协议，可用值为 `xtls-rprx-vision`，不填则无流控。
+VLESS 的子协议。目前可填 `xtls-rprx-vision`；不填写则不做流控。
 
 ## packet-encoding
 
-UDP 包编码，可选值 `packetaddr`/`packet`（packet-addr 编码）/`xudp`。不填时默认使用 XUDP。
+UDP 包的编码方式，可选 `packetaddr`、`packet`（两者都表示 packet-addr 编码）、`xudp`。如果不设置，VLESS 会使用 XUDP。
 
 ## packet-addr
 
-为 `true` 且未启用 `xudp` 时使用 packet-addr UDP 编码，默认关闭。
+设为 `true` 且未开启 `xudp` 时，UDP 采用 packet-addr 编码，默认关闭。
 
 ## xudp
 
-启用 XUDP 编码，默认关闭。未设置 `packet-encoding` 时，VLESS 默认使用 XUDP；设置 `packet-encoding: packetaddr` 或 `packet` 时改用 packet-addr，且优先于此字段。
+开启 XUDP 编码，默认关闭。未填写 `packet-encoding` 时，VLESS 本来就默认使用 XUDP；一旦把 `packet-encoding` 设为 `packetaddr` 或 `packet`，就改用 packet-addr，而且该显式设置优先于本项。
 
 ## encryption
 
-vless encryption 客户端配置：
+VLESS encryption 的客户端配置：
 
 `encryption: "mlkem768x25519plus.native/xorpub/random.1rtt/0rtt.(padding len).(padding gap).(X25519 Password).(ML-KEM-768 Client)..."`
 
-（`1rtt` 只使用 1-RTT 完整握手；`0rtt` 在服务端发的 ticket 秒数不为零且未过期时复用 ticket 做 0-RTT，否则仍走 1-RTT 完整握手）
+其中 `1rtt` 表示总是执行 1-RTT 的完整握手；`0rtt` 则会在服务端下发的 ticket 秒数不为零且尚未过期时，用该 ticket 做 0-RTT，否则仍退回 1-RTT 完整握手。
 
 
-Padding 可选，仅作用于 1-RTT 完整握手，0-RTT 复用时不发送，用于消除握手的长度特征。双端默认值均为 "100-111-1111.75-0-111.50-0-3333"：
+Padding 段可以省略，且只影响 1-RTT 完整握手，0-RTT 复用不会携带，目的是掩盖握手报文的长度特征。服务端与客户端的默认值都是 `"100-111-1111.75-0-111.50-0-3333"`：
 
-* 在 1-RTT client/server hello 后以 100% 的概率粘上随机 111 到 1110 字节的 padding
+* 在 1-RTT 的 client/server hello 之后，以 100% 的概率追加随机 111 到 1110 字节的填充；
 
-* 以 76/100 的概率等待随机 0 到 110 毫秒（"probability-from-to"）
+* 以 76/100 的概率随机等待 0 到 110 毫秒（写法为 `probability-from-to`）；
 
-* 再次以 51/100 的概率发送随机 0 到 3332 字节的 padding（若为 0 则不发送）
+* 随后以 51/100 的概率再发送 0 到 3332 字节的随机填充，若结果为 0 则不发；
 
-* 服务端与客户端可设置不同的 padding 参数，按 len、gap 交替串联；各 len 段的上限之和至多 65553，首段概率须为 100% 且两端均至少 35 字节
+* 服务端和客户端可以配置不同的填充参数，各段按 len、gap 交替串联；所有 len 段的上限相加不得超过 65553，首段概率必须达到 100%，并且该段随机长度的上下限都不得小于 35 字节。
 
 ## network
 
-传输层，默认 `tcp`。可选值 `tcp`/`ws`/`httpupgrade`/`http`/`h2`/`grpc`/`xhttp`，见[传输层配置](./transport.md)。
+选择传输层，默认 `tcp`，可选 `tcp`、`ws`、`httpupgrade`、`http`、`h2`、`grpc`、`xhttp`，详见[传输层配置](./transport.md)。

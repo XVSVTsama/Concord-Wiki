@@ -1,30 +1,19 @@
-# <span class="concord-new-title">IP Rewrite</span> <span class="concord-new-badge">✦ New in Concord</span> {#ip-rewrite-page}
+# IP Rewrite {#ip-rewrite}
 
-## <span class="concord-new-title">`[IP Rewrite]`</span> {#ip-rewrite}
-
-```text
-[IP Rewrite]
-10.0.0.0/8 = reject
-192.168.1.10 = drop
-```
-
-The prefix length may be omitted, a single address counting as a host route, and the action is case-insensitive; lines come before the configuration's own rules as module rules together with `[Rule]` lines, and omitting this section means no such rules.
-
-## <span class="concord-new-title">reject</span> {#ip-rewrite-reject}
+Every line of `[IP Rewrite]` ultimately becomes an ordinary module rule: it chooses `IP-CIDR` or `IP-CIDR6` according to the address family, the `reject` action corresponds to `REJECT`, `drop` corresponds to `REJECT-DROP`, and `no-resolve` is attached automatically. The converted rules sit alongside other module rules before the configuration rules and match in written order; they are merely part of the ordinary rule set, being neither an independent IP-layer pre-hook nor a way to distinguish VIF traffic from proxy-server traffic.
 
 ```text
 [IP Rewrite]
-10.0.0.0/8 = reject
-10.1.0.0/8 = REJECT
+203.0.113.0/24 = reject
+2001:db8::/32 = drop
 ```
 
-Reject, corresponding to the `REJECT` policy.
+If an address does not specify a prefix length, it is completed to the full bit length as a single host address; the `reflect` action is unsupported and its line is ignored.
 
-## <span class="concord-new-title">drop</span> {#ip-rewrite-drop}
+## `reject` {#reject}
 
-```text
-[IP Rewrite]
-192.168.1.10 = drop
-```
+This action generates a rule whose policy is `REJECT`.
 
-Silently drop, corresponding to the `REJECT-DROP` policy.
+## `drop` {#drop}
+
+This action generates a rule whose policy is `REJECT-DROP`.

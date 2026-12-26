@@ -2,56 +2,66 @@
 description: "Перезапись Quantumult X в MITM Concord: типы request-header и response-header."
 ---
 
-# <span class="concord-new-title">`request-header` / `response-header`</span> <span class="concord-new-badge">✦ Новое в Concord</span>
+# Перезапись заголовков
 
-## <span class="concord-new-title">`request-header`</span> {#request-header}
+В Quantumult X есть два вида перезаписи всех заголовков: `request-header` и `response-header`. Они делают объектом замены по регулярному выражению весь текст заголовков и переписывают соответственно заголовки запроса или ответа.
+
+## `request-header` {#request-header}
 
 ```text
 ^https://api\.example\.com/ url request-header (\r\n)User-Agent:.+(\r\n) request-header $1User-Agent: MyApp$2
 ```
 
-### <span class="concord-new-title">Пробелы</span> {#request-header-spaces}
+### Пробелы {#request-header-spaces}
 
-Оба могут содержать пробелы; выражение — текст перед первым разделителем `request-header `.
+И выражение, и строка замены могут содержать пробелы; повторно встречающееся в строке `request-header ` служит разделителем: выражение — текст до первого разделителя, замена — текст после него.
 
-### <span class="concord-new-title">Если опущено</span> {#request-header-omitted}
+### Если опущено {#request-header-omitted}
 
-Выражение обязательно; замена может быть пустой, и тогда совпавший текст удаляется.
+Выражение обязательно; строку замены можно оставить пустой, и тогда совпавший текст удаляется.
 
-### <span class="concord-new-title">Направление запроса `mitm.header-rewrite`</span> {#request-header-target}
+### Направление запроса `mitm.header-rewrite` {#request-header-target}
 
-Попадает в направление запроса `mitm.header-rewrite`; выполняется на стадии перезаписи заголовков запроса, до перезаписи URL.
+Попадает на сторону запроса `mitm.header-rewrite` и выполняется на стадии перезаписи заголовков запроса — раньше перезаписи URL и Map Local.
 
-### <span class="concord-new-title">Область замены</span> {#request-header-scope}
+### Область замены {#request-header-scope}
 
-Выражение делает замену по всему тексту заголовков запроса, строка запроса и все заголовки; заменяются все совпадения, а замена может ссылаться на группы захвата.
+Замена применяется ко всему тексту заголовков запроса: в область входят строка запроса и все заголовки, заменяется каждое совпадение, а строка замены может ссылаться на группы захвата, например `$1`.
 
-### <span class="concord-new-title">Что может меняться</span> {#request-header-changes}
+### Что может меняться {#request-header-changes}
 
-Так могут меняться метод, путь и заголовки; целевой хост остаётся исходным.
+Таким образом можно переписывать метод, путь и заголовки. Изменение строки `Host` для указания другого хоста не действует: исходный хост сохраняется; `Content-Length` и `Transfer-Encoding` также остаются прежними. Если результат замены не является допустимым текстом заголовков, изменение отбрасывается.
 
-### <span class="concord-new-title">Порядок выполнения</span> {#request-header-order}
+### Порядок выполнения {#request-header-order}
 
-## <span class="concord-new-title">`response-header`</span> {#response-header}
+Все совпавшие строки `request-header` на стадии перезаписи заголовков запроса выполняются в порядке списка; каждая строка получает на вход текущий текст заголовков, и следующая строка видит результат предыдущей; условия строк оцениваются на начало стадии.
+
+## `response-header` {#response-header}
 
 ```text
 ^https://api\.example\.com/ url response-header X-Ad: .+\r\n response-header X-Ad: none\r\n
 ```
 
-### <span class="concord-new-title">Пробелы</span> {#response-header-spaces}
+### Пробелы {#response-header-spaces}
 
-### <span class="concord-new-title">Если опущено</span> {#response-header-omitted}
+И выражение, и строка замены могут содержать пробелы; правило то же, что у `request-header`: выражение — текст до первого разделителя `response-header `, замена — текст после него.
 
-### <span class="concord-new-title">Направление ответа `mitm.header-rewrite`</span> {#response-header-target}
+### Если опущено {#response-header-omitted}
 
-Попадает в направление ответа `mitm.header-rewrite`; выполняется на стадии перезаписи заголовков ответа, до перезаписи тела ответа; выражение и замена могут содержать пробелы, замена может быть пустой.
+Выражение обязательно; замена может быть пустой — тогда совпавший текст удаляется.
 
-### <span class="concord-new-title">Область замены</span> {#response-header-scope}
+### Направление ответа `mitm.header-rewrite` {#response-header-target}
 
-Выражение делает замену по всему тексту заголовков ответа, строка статуса и все заголовки; заменяются все совпадения, а замена может ссылаться на группы захвата.
+Попадает на сторону ответа `mitm.header-rewrite` и выполняется на стадии перезаписи заголовков ответа — раньше перезаписи тела ответа; выражение и замена могут содержать пробелы, замена может быть пустой.
 
-### <span class="concord-new-title">Что может меняться</span> {#response-header-changes}
+### Область замены {#response-header-scope}
 
-Так могут меняться код статуса и заголовки.
+Объект замены — весь текст заголовков ответа, включая строку статуса и все заголовки; заменяется каждое совпадение, а строка замены может ссылаться на группы захвата.
 
-### <span class="concord-new-title">Порядок выполнения</span> {#response-header-order}
+### Что может меняться {#response-header-changes}
+
+Таким образом можно переписывать код статуса и заголовки ответа; `Content-Length` и `Transfer-Encoding` не изменяются; если результат замены не является допустимыми заголовками, всё изменение отбрасывается.
+
+### Порядок выполнения {#response-header-order}
+
+Все совпавшие строки `response-header` на стадии перезаписи заголовков ответа выполняются в порядке списка; следующая строка работает с текстом заголовков, оставленным предыдущей; их условия оцениваются на начало стадии.

@@ -2,56 +2,66 @@
 description: "Concord MITM Quantumult X rewrite: the request-header and response-header types."
 ---
 
-# <span class="concord-new-title">`request-header` / `response-header`</span> <span class="concord-new-badge">✦ New in Concord</span>
+# Header rewrite
 
-## <span class="concord-new-title">`request-header`</span> {#request-header}
+Quantumult X has two whole-header rewrites: `request-header` and `response-header`. They apply regex replacement to the entire header text, rewriting the request headers or response headers respectively.
+
+## `request-header` {#request-header}
 
 ```text
 ^https://api\.example\.com/ url request-header (\r\n)User-Agent:.+(\r\n) request-header $1User-Agent: MyApp$2
 ```
 
-### <span class="concord-new-title">Spaces</span> {#request-header-spaces}
+### Spaces {#request-header-spaces}
 
-Both may contain spaces; the regex is the text before the first `request-header ` separator.
+The regex and the replacement string may both contain spaces; a later `request-header ` in the line serves as the separator: the regex is the text before the first separator, and the replacement is the text after it.
 
-### <span class="concord-new-title">When omitted</span> {#request-header-omitted}
+### When omitted {#request-header-omitted}
 
-The regex is required; the replacement may be empty, deleting the matched text.
+The regex is required; the replacement string may be left empty, in which case matched text is deleted.
 
-### <span class="concord-new-title">Request direction of `mitm.header-rewrite`</span> {#request-header-target}
+### Request direction of `mitm.header-rewrite` {#request-header-target}
 
-It lands in the request direction of `mitm.header-rewrite`; it runs at the request-header rewrite stage, before URL rewrite.
+It lands in the request side of `mitm.header-rewrite`, running at the request-header rewrite stage, before URL rewrite and Map Local.
 
-### <span class="concord-new-title">Replacement scope</span> {#request-header-scope}
+### Replacement scope {#request-header-scope}
 
-The regex replaces over the whole request-header text, request line and all headers; every match is replaced, and the replacement may reference capture groups.
+Replacement applies to the entire request-header text: the request line and all headers are in scope; every match is replaced, and the replacement string may reference capture groups such as `$1`.
 
-### <span class="concord-new-title">What can change</span> {#request-header-changes}
+### What can change {#request-header-changes}
 
-Method, path, and headers can change this way; the target host stays the original one.
+This can rewrite the request method, path, and headers. Changing the `Host` line to point at another host has no effect and the original host is kept; `Content-Length` and `Transfer-Encoding` also keep their original values. If the replacement result is not valid header text, the change is dropped.
 
-### <span class="concord-new-title">Run order</span> {#request-header-order}
+### Run order {#request-header-order}
 
-## <span class="concord-new-title">`response-header`</span> {#response-header}
+All matching `request-header` lines run in list order at the request-header rewrite stage; each line takes the current header text as input, so a later line sees the result of an earlier one; each line's condition is judged against the state at the start of the stage.
+
+## `response-header` {#response-header}
 
 ```text
 ^https://api\.example\.com/ url response-header X-Ad: .+\r\n response-header X-Ad: none\r\n
 ```
 
-### <span class="concord-new-title">Spaces</span> {#response-header-spaces}
+### Spaces {#response-header-spaces}
 
-### <span class="concord-new-title">When omitted</span> {#response-header-omitted}
+The regex and replacement string may both contain spaces, by the same rule as `request-header`: the regex is the text before the first `response-header ` separator, and the replacement is the text after it.
 
-### <span class="concord-new-title">Response direction of `mitm.header-rewrite`</span> {#response-header-target}
+### When omitted {#response-header-omitted}
 
-It lands in the response direction of `mitm.header-rewrite`; it runs at the response-header rewrite stage, before response-body rewrite; the regex and replacement may contain spaces, and the replacement may be empty.
+The regex is required; the replacement may be empty, in which case matched text is deleted.
 
-### <span class="concord-new-title">Replacement scope</span> {#response-header-scope}
+### Response direction of `mitm.header-rewrite` {#response-header-target}
 
-The regex replaces over the whole response-header text, status line and all headers; every match is replaced, and the replacement may reference capture groups.
+It lands in the response side of `mitm.header-rewrite`, running at the response-header rewrite stage, before response-body rewrite; the regex and replacement may contain spaces, and the replacement may be empty.
 
-### <span class="concord-new-title">What can change</span> {#response-header-changes}
+### Replacement scope {#response-header-scope}
 
-Status code and headers can change this way.
+Replacement applies to the entire response-header text, status line and all response headers included; every match is replaced, and the replacement string may reference capture groups.
 
-### <span class="concord-new-title">Run order</span> {#response-header-order}
+### What can change {#response-header-changes}
+
+This can rewrite the status code and response headers; `Content-Length` and `Transfer-Encoding` are not changed, and if the replacement result is not valid header text the whole change is dropped.
+
+### Run order {#response-header-order}
+
+All matching `response-header` lines run in list order at the response-header rewrite stage, each later line based on the header text left by the earlier one; their conditions are judged at the start of the stage.

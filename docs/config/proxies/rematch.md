@@ -10,17 +10,17 @@ proxies:
 
 [通用字段](./index.md)
 
-无需 `server`/`port`。`target-rematch-name` 与 `target-sub-rule` 至少填写一项。
+`server` 与 `port` 在此类型中不需要填写；`target-rematch-name` 和 `target-sub-rule` 至少要给出其中一项。
 
 ## target-rematch-name
 
-覆盖原始 metadata 中的 rematch-name，可使用 [REMATCH-NAME](../rules/inbound-process.md#rematch-name) 规则匹配。填写空字符串会清除已有的 rematch-name。
+改写传入的 metadata 里原有的 rematch-name，之后可由 [REMATCH-NAME](../rules/index.md#rematch-name) 规则匹配；把它设为空字符串会清掉之前带有的 rematch-name。
 
 ## target-sub-rule
 
-如果填写，后续会直接使用指定的 [sub-rule](../sub-rule.md) 匹配。如果名称不存在或为空，则回退到主 `rules`。
+一旦指定，后续匹配会直接改用该 [sub-rule](../sub-rule.md)。如果这个名称不存在或留空，则退回主 `rules` 处理。
 
-## 使用示例
+## 示例
 
 ### 标记后继续匹配主规则
 
@@ -85,4 +85,4 @@ sub-rules:
     - MATCH,DIRECT
 ```
 
-请求匹配到 `use-ai-rules` 后，使用 `ai-rules` 子规则继续匹配。
+当请求命中 `use-ai-rules` 后，后续规则匹配交给 `ai-rules` 子规则完成。

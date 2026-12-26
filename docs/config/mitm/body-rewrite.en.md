@@ -2,76 +2,76 @@
 description: "Concord MITM rewrite line body-rewrite: regex and jq replacement in request and response bodies."
 ---
 
-# <span class="concord-new-title">body-rewrite</span> <span class="concord-new-badge">✦ New in Concord</span> {#body-rewrite}
+# body-rewrite {#body-rewrite}
 
 ```text
 http-response-jq ^https://api\.example\.com/user .vip = true | .level = 9
 ```
 
-## <span class="concord-new-field">Direction prefix</span> {#body-rewrite-direction}
+## Direction prefix {#body-rewrite-direction}
 
-The direction prefix is required.
+The `http-request` or `http-response` prefix is required to specify whether the request body or the response body is processed.
 
-## <span class="concord-new-field">Execution order</span> {#body-rewrite-order}
+## Execution order {#body-rewrite-order}
 
-All matching lines run in list order. Later lines see the body as earlier lines changed it.
+All matching lines take effect in list order, with each later line continuing from the body rewritten by the previous line.
 
-## <span class="concord-new-field">Compressed bodies</span> {#body-rewrite-compressed}
+## Compressed bodies {#body-rewrite-compressed}
 
-Compressed bodies take part in matching and rewriting as decoded text. The rewritten body is UTF-8 text without `Content-Encoding`.
+A compressed body with `Content-Encoding` is first decoded into text before matching and rewriting; whenever the body is modified, `Content-Encoding` is removed on sending and the body is sent as uncompressed UTF-8 content.
 
-## <span class="concord-new-field">`http-request` / `http-response`</span> {#正则形式}
+## Regex form {#正则形式}
 
 ```text
 http-response ^https://api\.example\.com/ "vip":false "vip":true "level":0 "level":9
 http-request ^https://api\.example\.com/login "password":"[^"]*" "password":""
 ```
 
-### <span class="concord-new-field">Pairs</span> {#body-regex-pairs}
+### Pairs {#body-regex-pairs}
 
-Body patterns and replacements come in pairs, and there may be several pairs. Pairs run in order, and a later pair sees the result of the earlier one.
+For each rule, body regular expressions and replacement texts must come in pairs, and multiple pairs may be written in succession; the pairs are applied in the order written, with each later pair processing the text produced by the previous pair.
 
-### <span class="concord-new-field">^ and $</span> {#body-regex-line-anchors}
+### ^ and $ {#body-regex-line-anchors}
 
-`^` and `$` match the start and end of each line.
+Body regular expressions are compiled in multiline mode by default, so `^` and `$` match the start and end of each line respectively.
 
-### <span class="concord-new-field">. and (?s)</span> {#body-regex-dot}
+### . and (?s) {#body-regex-dot}
 
-`.` does not cross lines. `(?s)` makes it cross lines.
+The wildcard `.` does not match newline characters by default; adding `(?s)` allows `.` to match newlines, enabling multi-line matching.
 
-### <span class="concord-new-field">All matches</span> {#body-regex-all-matches}
+### All matches {#body-regex-all-matches}
 
-All matches in the body are replaced. Replacements may reference capture groups.
+Every position matched by each regular expression is replaced, and replacement text supports capture-group references.
 
-### <span class="concord-new-field">Patterns and replacements with spaces</span> {#body-regex-quoting}
+### Patterns and replacements containing spaces {#body-regex-quoting}
 
 ```text
 http-response ^https://api\.example\.com/ "vip": false "vip": true
 ```
 
-## <span class="concord-new-field">`http-request-jq` / `http-response-jq`</span> {#jq-形式}
+## jq form {#jq-形式}
 
 ```text
 http-request-jq ^https://api\.example\.com/track del(.device_id)
 http-response-jq ^https://api\.example\.com/user .vip = true | .level = 9
 ```
 
-### <span class="concord-new-field">Expression takes the rest of the line</span> {#body-jq-expression}
+### Expression takes the rest of the line {#body-jq-expression}
 
-The jq expression takes all remaining text to the end of the line and may contain spaces and quotes. When enclosed as a whole in a pair of quotes, the quotes are removed.
+The jq expression takes all content on the rule line after the URL up to the end of the line, so it may contain spaces and quotes; if the entire expression is wrapped in one pair of quotes (single or double), that pair is removed when parsing.
 
-### <span class="concord-new-field">Single JSON value</span> {#body-jq-single-value}
+### Single JSON value {#body-jq-single-value}
 
-The body is a single JSON value. The first value the expression produces becomes the new body.
+The body must parse as a single JSON value; the jq expression may produce multiple results, but only the first result is serialized and used as the new body. If the body is not valid JSON, the line makes no change and leaves the body as it was.
 
-### <span class="concord-new-field">empty</span> {#body-jq-empty}
+### empty {#body-jq-empty}
 
 ```text
 http-response-jq ^https://api\.example\.com/ empty
 ```
 
-When the expression produces no output, as with `empty`, the body stays as it was.
+If the expression produces no result (for example `empty`), or evaluation fails, or the body is not JSON, the body is left unchanged.
 
-### <span class="concord-new-field">Nesting depth and time limit</span> {#body-jq-limits}
+### Nesting depth and time limit {#body-jq-limits}
 
-Body JSON nesting is limited to 128 levels. The whole stage has a 5-second time limit.
+Body JSON may have at most 127 levels of nesting; reaching 128 levels is treated as unparseable and the rewrite is skipped. The entire body-rewrite stage (all regex and jq rules in that stage) shares one 5-second budget. Collecting the body, waiting for a jq execution slot, and estimating the syntax-tree size happen before the timer starts and are not counted in those 5 seconds; waiting for the execution slot itself can take up to another 5 seconds, so the stage may take longer than 5 seconds in total.

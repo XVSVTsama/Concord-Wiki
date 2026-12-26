@@ -26,32 +26,36 @@ sniffer:
 
 ## enable
 
-Whether to enable the sniffer. Disabled by default.
+Whether to enable domain sniffing; disabled by default.
 
 ## force-dns-mapping
 
-Forces sniffing of traffic identified as `redir-host`. Enabled by default.
+Controls whether connections in `redir-host` mode are added to the regular sniffing candidates; enabled by default. Even when enabled, whether sniffing actually runs is still limited by protocol, port, skipped addresses, and the failure cache.
 
 ## parse-pure-ip
 
-Forces sniffing of all traffic whose domain is not yet known (pure IP targets). Enabled by default.
+Controls whether connections with a pure-IP destination and no domain yet are added to the regular sniffing candidates; enabled by default. Whether sniffing actually runs is still limited by protocol, port, skipped addresses, and the failure cache.
 
 ## override-destination
 
-Whether to use the sniffed result as the actual destination. Default `true`; when `false`, it is used only for rule matching and the connection still goes to the original target.
+Whether the sniffed domain is used to replace the actual destination; default `true`; when set to `false`, it is used only for rule matching and the connection still accesses the original destination.
 
 ## sniff
 
-Settings for the protocols to sniff. Only `HTTP`/`TLS`/`QUIC` are supported (case-insensitive).
+Configures sniffing behavior per protocol; protocol names can be `HTTP`, `TLS`, or `QUIC`, case-insensitive.
 
-- `ports`: list of ports; single ports and port ranges (such as `8080-8880`) are supported. If omitted or empty, the protocol's default port is used (80 for HTTP, 443 for TLS/QUIC)
-- `override-destination`: overrides the global `override-destination` setting; if omitted, the global value is inherited
+- `ports`: port list supporting single ports and port ranges (for example `8080-8880`); when omitted or empty, the protocol's default port is used (80 for HTTP, 443 for TLS/QUIC).
+- `override-destination`: overrides the global `override-destination`; when omitted, inherits the global value.
 
-A protocol entry may be empty, in which case the default port and the global `override-destination` are used.
+A protocol entry itself may be empty; in that case the protocol's default port is used and the global `override-destination` is inherited.
 
-## sniffing / port-whitelist
+## sniffing
 
-An alternative way to write protocols and ports, effective only when `sniff` is empty. `sniffing` lists the protocols; `port-whitelist` is a port list shared by all protocols (single ports and port ranges are supported). If omitted or empty, each protocol's default port is used. Every protocol's `override-destination` takes the global value.
+An alternative protocol syntax that takes effect only when `sniff` is empty: `sniffing` lists the protocols, and every protocol's `override-destination` uses the global value.
+
+## port-whitelist
+
+Port list shared by all protocols (supporting single ports and port ranges); when omitted or empty, each protocol uses its own default port. This item takes effect only when `sniff` is empty.
 
 ```{.yaml linenums="1"}
 sniffer:
@@ -62,18 +66,18 @@ sniffer:
 
 ## force-domain
 
-List of domains to sniff forcibly; sniffing also happens when a known domain matches.
+List of domains to sniff forcibly. Even when a connection already carries a domain, matching this list still enters the sniffing flow; whether it runs remains limited by protocol, port, and skipped addresses. The sniffing failure cache does not block forced sniffing, but if the sniffed result matches `skip-domain`, the result is not adopted.
 
-Domain wildcards are used: `*.example.com` matches one level of subdomain, `+.example.com` matches the domain itself and all subdomains, `.example.com` matches all subdomains, and `*` can also appear in a middle level. Domain sets can also be included as `geosite:<set-name>` and `rule-set:<rule-provider-name>`; multiple set names can be separated by commas.
+Domain wildcards are supported: `*.example.com` matches one level of subdomain, `+.example.com` matches the domain itself and all subdomains, `.example.com` matches all subdomains, and `*` can also appear in the middle. `geosite:<set-name>` and `rule-set:<rule-set-name>` can also be written, and multiple names can be separated by commas.
 
 ## skip-domain
 
-List of domains to skip sniffing for; if the sniffed result matches, the result is not used.
+When the sniffed result matches a domain listed here, that result is not adopted.
 
 ## skip-src-address
 
-List of source IP ranges to skip sniffing for. Each entry is an IP, a CIDR, or `geoip:<country-code>` (`geoip:lan` means LAN addresses) or `rule-set:<IP rule-provider name>`; multiple names can be separated by commas.
+Source IP settings for skipped sniffing. Each entry can be an IP, a CIDR, `geoip:<country-code>` (`geoip:lan` means LAN addresses), or `rule-set:<IP rule-set-name>`; multiple names can be separated by commas.
 
 ## skip-dst-address
 
-List of destination IP ranges to skip sniffing for.
+Destination IP settings for skipped sniffing; the supported syntax is the same as `skip-src-address`.

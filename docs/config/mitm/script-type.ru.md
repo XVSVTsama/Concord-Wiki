@@ -2,106 +2,106 @@
 description: "Скрипты MITM в Concord: значения type http-request, http-response, rule, dns, cron, event и generic."
 ---
 
-# <span class="concord-new-field">type</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#type}
+# type {#type}
 
-`type` определяет, когда скрипт выполняется, что получает и чем отвечает. Отсутствие или пустое значение означает `generic`, значения нечувствительны к регистру.
+`type` определяет, когда запускается скрипт, какие объекты он может читать и как должен отвечать. Если параметр не указан или пуст, используется `generic`; значения типа нечувствительны к регистру.
 
-### <span class="concord-new-field">http-request</span> {#type-http-request}
+### http-request {#type-http-request}
 
 ```text
 clean = type=http-request,pattern=^https://api\.example\.com/,requires-body=true,script-path=clean.js
 ```
 
-Выполняется перед отправкой запроса. Выполняется первая строка, у которой совпадают и `pattern`, и условия на заголовки, остальные не выполняются. При `requires-body=true` ждёт полное тело запроса; при `false` выполняется, когда пришли заголовки запроса. Результат `$done` может изменить URL, заголовки запроса и (когда прочитано) тело запроса, а также сразу дать ответ или прервать запрос. В скрипте `$request` — этот запрос.
+Выполняется перед отправкой запроса вышестоящему серверу. Выполняется первое правило в списке, у которого одновременно совпадают `pattern` и условия на заголовки; остальные не выполняются. При `requires-body=true` сначала ожидается полное тело запроса, иначе выполнение начинается при получении заголовков запроса. С помощью `$done` скрипт может изменить URL, заголовки запроса и уже прочитанное тело запроса, а также напрямую вернуть ответ или прервать запрос; текущий запрос доступен через `$request`.
 
-### <span class="concord-new-field">http-response</span> {#type-http-response}
+### http-response {#type-http-response}
 
 ```text
 clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,script-path=clean.js
 ```
 
-Выполняется после возврата ответа, до передачи клиенту. Выполняется первая строка, у которой совпадают и `pattern`, и условия на заголовки. При `requires-body=true` ждёт полное тело ответа; при `false` выполняется, когда пришли заголовки ответа. Результат `$done` может изменить код статуса, заголовки ответа и (когда прочитано) тело ответа, а также прервать ответ. В скрипте есть и `$request` (исходный запрос, без тела), и `$response`.
+Выполняется после получения ответа вышестоящего сервера и до передачи ответа клиенту; аналогично выполняется только первое правило, у которого совпадают и условие URL, и условия на заголовки. При `requires-body=true` ожидается полное тело ответа; иначе выполнение начинается сразу по получении заголовков ответа. Через `$done` скрипт может изменить код состояния, заголовки ответа и уже прочитанное тело либо прервать ответ; при этом доступны и исходный запрос `$request` (без тела), и `$response`.
 
-### <span class="concord-new-field">rule</span> {#type-rule}
+### rule {#type-rule}
 
 ```text
 pick = type=rule,script-path=pick.js
 ```
 
-Выполняется, когда правило `SCRIPT,pick,DIRECT` ссылается на скрипт, и отвечает, совпадает ли это правило. `$request` — объект сведений о соединении, поля см. в разделе [API времени выполнения](runtime-request-response.md#request-response). Отвечает через `$done({matched: true})` или `$done({matched: false})`.
+Выполняется, когда правило `SCRIPT,pick,DIRECT` ссылается на скрипт, и скрипт решает, совпадает ли правило. Скрипт читает объект сведений о соединении `$request` (описание полей см. в [API времени выполнения](runtime-request-response.md#request-response)) и возвращает логический результат через `$done({matched: true})` или `$done({matched: false})`.
 
-### <span class="concord-new-field">dns</span> {#type-dns}
+### dns {#type-dns}
 
 ```text
 resolve = type=dns,script-path=resolve.js
 ```
 
-Выполняется, когда запись `hosts` ссылается на домен как `script:resolve`, и отвечает разрешением этого домена. `$domain` — разрешаемый домен. Отвечает объектом вида `$done({address: "1.2.3.4"})`, формы см. в разделе [API времени выполнения](runtime-done.md#done).
+Выполняется, когда запись `hosts` назначает скрипт для домена как `script:resolve`, и скрипт даёт ответ о разрешении. Разрешаемый домен находится в `$domain`; скрипт возвращает объект вида `$done({address: "1.2.3.4"})`, доступные поля результата описаны в [API времени выполнения](runtime-done.md#done).
 
-### <span class="concord-new-field">cron</span> {#type-cron}
+### cron {#type-cron}
 
 ```text
 daily = type=cron,cronexp="0 9 * * *",script-path=daily.js
 ```
 
-Выполняется по расписанию в местном времени согласно `cronexp`.
+Запускается по расписанию, заданному выражением `cronexp`, по местному времени устройства.
 
-#### <span class="concord-new-field">Моменты, пропущенные во сне</span> {#type-cron-sleep}
+#### Моменты, пропущенные во сне {#type-cron-sleep}
 
-Когда устройство спит через несколько моментов, при пробуждении происходит только один догоняющий запуск.
+Если во время сна устройства пропущено несколько моментов запуска, после пробуждения выполняется только один догоняющий запуск.
 
-#### <span class="concord-new-field">Предыдущий запуск не завершён</span> {#type-cron-overlap}
+#### Предыдущий запуск не завершён {#type-cron-overlap}
 
-Когда предыдущий запуск не завершился, этот запуск пропускается.
+Если предыдущий запуск ещё не завершён, текущий запуск пропускается.
 
-#### <span class="concord-new-field">$cronexp</span> {#type-cron-cronexp}
+#### $cronexp {#type-cron-cronexp}
 
-`$cronexp` — исходный текст выражения cron этой строки.
+Скрипт может прочитать исходное выражение cron, записанное в строке, через `$cronexp`.
 
-#### <span class="concord-new-field">$done</span> {#type-cron-done}
+#### $done {#type-cron-done}
 
-Значение `$done` показывается при ручных запусках.
+При ручном запуске скрипта этого типа значение, переданное в `$done`, отображается как результат выполнения.
 
-### <span class="concord-new-field">event</span> {#type-event}
+### event {#type-event}
 
-Выполняется, когда происходит событие, указанное в `event-name`. `$event.name` — имя события.
+Выполняется при наступлении события, указанного в `event-name`; `$event.name` в скрипте хранит имя текущего события.
 
-#### <span class="concord-new-field">network-changed</span> {#event-network-changed}
+#### network-changed {#event-network-changed}
 
 ```text
 net = type=event,event-name=network-changed,script-path=net.js
 ```
 
-сеть изменилась.
+Срабатывает при изменении состояния сети.
 
-#### <span class="concord-new-field">engine-started</span> {#event-engine-started}
+#### engine-started {#event-engine-started}
 
 ```text
 net = type=event,event-name=engine-started,script-path=net.js
 ```
 
-движок запустился.
+Срабатывает при завершении запуска основного движка.
 
-#### <span class="concord-new-field">profile-reloaded</span> {#event-profile-reloaded}
+#### profile-reloaded {#event-profile-reloaded}
 
 ```text
 net = type=event,event-name=profile-reloaded,script-path=net.js
 ```
 
-конфигурация перезагружена.
+Срабатывает после перезагрузки и применения конфигурации.
 
-### <span class="concord-new-field">generic</span> {#type-generic}
+### generic {#type-generic}
 
 ```text
 clean = type=generic,script-path=clean.js
 ```
 
-Выполняется при ручном запуске по имени. Скрипты `cron` и `event` также можно запускать вручную.
+Выполняется при ручном запуске по имени; скрипты типов `cron` и `event` также поддерживают ручной запуск.
 
-#### <span class="concord-new-field">$trigger</span> {#type-generic-trigger}
+#### $trigger {#type-generic-trigger}
 
-При ручных запусках `$trigger` равен `"button"`.
+При ручном запуске `$trigger` равен строке `"button"`.
 
-#### <span class="concord-new-field">$event.name</span> {#type-generic-event-name}
+#### $event.name {#type-generic-event-name}
 
-При ручных запусках скриптов `event` `$event.name` равен `"manually"`.
+При ручном запуске скрипта `event` значение `$event.name` равно `"manually"`.

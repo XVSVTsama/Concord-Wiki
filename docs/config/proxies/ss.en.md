@@ -23,7 +23,7 @@ proxies:
 
 ## cipher
 
-Required. The encryption method; the following methods are supported:
+Required; specifies the encryption algorithm. The allowed values are listed by category below:
 
 ### AES AEAD
 
@@ -37,40 +37,42 @@ Required. The encryption method; the following methods are supported:
 
 `2022-blake3-aes-128-gcm`, `2022-blake3-aes-256-gcm`, `2022-blake3-chacha20-poly1305`, `2022-blake3-chacha8-poly1305`
 
-### Stream ciphers
+### Stream Ciphers
 
 `aes-128-ctr`, `aes-192-ctr`, `aes-256-ctr`, `aes-128-cfb`, `aes-192-cfb`, `aes-256-cfb`, `chacha20-ietf`, `chacha20`, `xchacha20`, `rc4-md5`, `none`
 
 ## password
 
-Required. The Shadowsocks password. For the 2022 Blake3 methods, the password is a base64-encoded key.
+Required; the Shadowsocks password. When using the 2022 Blake3 family of algorithms, this should be a base64-encoded key. An empty string is refused.
 
 ## udp-over-tcp
 
-Enables transporting UDP over TCP (the common field `udp: true` is also required). Disabled by default.
+Encapsulates UDP in a TCP transport; the common `udp` field must also be set to `true`; disabled by default.
 
 ## udp-over-tcp-version
 
-The UDP over TCP protocol version. Possible values: `1`/`2`. Default: `1`.
+Protocol version for UDP over TCP; can be `1` or `2`, default `1`.
 
 ## client-fingerprint
 
-The client TLS fingerprint used in the `shadow-tls` and `jls` plugin handshakes; see [TLS Configuration](./tls.md#client-fingerprint) for the values.
+Client TLS fingerprint used for the `shadow-tls` and `jls` plugin handshakes; see [TLS Configuration](./tls.md#client-fingerprint) for the allowed values.
 
 ## plugin
 
-The plugin. Possible values: `obfs`/`v2ray-plugin`/`gost-plugin`/`shadow-tls`/`jls`. If not set, no plugin is used.
+Specifies the plugin to load; can be `obfs`, `v2ray-plugin`, `gost-plugin`, `shadow-tls`, or `jls`; leave empty to use no plugin.
 
 ## plugin-opts
 
-Plugin settings, depending on `plugin`. For the fields of `ech-opts`, see [TLS Configuration](./tls.md#ech-opts).
+The concrete settings passed to the plugin, whose contents depend on the selected `plugin`. For the field descriptions of `ech-opts`, see [TLS Configuration](./tls.md#ech-opts).
+
+`ech-opts` for `v2ray-plugin` and `gost-plugin` is parsed and takes effect only with `tls: true`; without TLS `v2ray-plugin` treats it as unset (omitted or `null` is accepted, while any other non-mapping value is refused) and `gost-plugin` does not apply its contents either.
 
 === "obfs"
     ```{.yaml linenums="1"}
     plugin: obfs
     plugin-opts:
-      mode: tls # tls or http
-      host: bing.com # default bing.com
+      mode: tls # tls 或 http
+      host: bing.com # 默认 bing.com
     ```
 
 === "v2ray-plugin"
@@ -79,14 +81,14 @@ Plugin settings, depending on `plugin`. For the fields of `ech-opts`, see [TLS C
     plugin-opts:
       mode: websocket
       # tls: true # wss
-      # host: bing.com # default bing.com
+      # host: bing.com # 默认 bing.com
       # path: "/"
       # headers:
       #   custom: value
-      # mux: true # default true, mux.cool multiplexing within the connection
+      # mux: true # 默认 true，连接内 mux.cool 多路复用
       # v2ray-http-upgrade: false
       # v2ray-http-upgrade-fast-open: false
-      # fingerprint: xxxx # server certificate SHA256 fingerprint
+      # fingerprint: xxxx # 服务端证书 SHA256 指纹
       # skip-cert-verify: true
       # name-cert-verify: example.com
       # certificate: cert.pem
@@ -101,17 +103,17 @@ Plugin settings, depending on `plugin`. For the fields of `ech-opts`, see [TLS C
     plugin-opts:
       mode: websocket
       # tls: true # wss
-      # host: bing.com # default bing.com
+      # host: bing.com # 默认 bing.com
       # path: "/"
       # headers:
       #   custom: value
-      # mux: true # default true, smux v1 multiplexing within each connection
-      # fingerprint: xxxx # server certificate SHA256 fingerprint
+      # mux: true # 默认 true，每条连接内 smux v1 多路复用
+      # fingerprint: xxxx # 服务端证书 SHA256 指纹
       # skip-cert-verify: true
       # name-cert-verify: example.com
       # certificate: cert.pem
       # private-key: key.pem
-      # ech-opts: # available when tls: true
+      # ech-opts: # tls: true 时可用
       #   enable: true
     ```
 
@@ -122,8 +124,8 @@ Plugin settings, depending on `plugin`. For the fields of `ech-opts`, see [TLS C
     plugin-opts:
       host: "cloud.tencent.com"
       password: "password"
-      version: 2 # 1/2/3, default 2
-      # alpn: [h2, http/1.1] # default [h2, http/1.1]
+      version: 2 # 1/2/3，默认 2
+      # alpn: [h2, http/1.1] # 默认 [h2, http/1.1]
       # fingerprint: xxxx
       # skip-cert-verify: true
       # name-cert-verify: example.com
@@ -139,5 +141,5 @@ Plugin settings, depending on `plugin`. For the fields of `ech-opts`, see [TLS C
       host: "www.example.com"
       username: "jls-user"
       password: "password"
-      # alpn: [h2, http/1.1] # default [h2, http/1.1]
+      # alpn: [h2, http/1.1] # 默认 [h2, http/1.1]
     ```

@@ -2,7 +2,7 @@
 
 ```{.yaml linenums="1"}
 proxy-groups:
-- name: "auto-select"
+- name: "自动选择"
   type: url-test
   proxies:
   - ss
@@ -13,16 +13,16 @@ proxy-groups:
   # lazy: true
 ```
 
-Automatically selects a member by health check latency, using the available member with the lowest latency; when all members are unavailable, the first member is used.
+Automatically selects a route based on health-check latency: among available members it takes the one with the lowest latency; if no member is available, it uses the first member.
 
-After a member is selected manually, that member is pinned and the dashboard shows it as `fixed`. When that member becomes unavailable, selection is automatic for the time being but the pin is kept, and the member is pinned again once it recovers; unlike `fallback`, where unavailability revokes the pin.
+After a member is pinned manually, it is used preferentially, and dashboards show this state as `fixed`. When that member is temporarily unavailable, the group first selects another member automatically but does not revoke the pin; once it becomes available again, the group returns to that pinned member. A `fallback` group, by contrast, revokes the pin immediately when the pinned member becomes unavailable.
 
 ## Common Fields
 
-See [Common Fields](./index.md).
+See [Common Fields](./index.md) for the other common options.
 
 ## tolerance
 
-The tolerance for switching nodes, in milliseconds. The default is `0` and the maximum is `65535`; values above that are treated as `65535`.
+The latency difference allowed when switching members, in milliseconds. The default is `0` and the maximum is `65535`; values above the maximum are treated as `65535`.
 
-While the current member is still available and its latency does not exceed the lowest latency plus the tolerance, no switch occurs. This avoids frequent hopping between members with similar latency.
+When the currently selected member is still available and its latency is no higher than the lowest latency plus the tolerance, it does not switch to another member, reducing back-and-forth switching between members with similar latency.

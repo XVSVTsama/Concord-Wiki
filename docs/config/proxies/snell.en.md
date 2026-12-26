@@ -13,7 +13,7 @@ proxies:
   # reuse: false # v4/5/6 only
   # mode: default # v6 only, default / unshaped / unsafe-raw, must match the server
   # obfs-opts:
-  #   mode: http # http/tls/shadow-tls/jls(http/tls not available on v6)
+  #   mode: http # http/tls/shadow-tls/jls
   #   host: bing.com
 
 - name: "snell-shadow-tls"
@@ -56,58 +56,74 @@ proxies:
 
 ## psk
 
-Required. The Snell pre-shared key. For v6, its length must be 12–255 bytes.
+Required; the pre-shared key for Snell. When using v6, its length must be between 12 and 255 bytes.
 
 ## userkey
 
-v6 only. The Snell client identifier (ClientID), at most 255 bytes. Sent with the connection, used by the server to distinguish users.
+Supported only in v6; serves as the Snell client identifier (ClientID), up to 255 bytes. It is sent with the connection so the server can distinguish different users.
 
 ## version
 
-The Snell version. Possible values: `1`/`2`/`3`/`4`/`5`/`6`. Default: `1`. Only v3/4/5/6 support UDP, and the common field `udp: true` must also be set.
+Snell protocol version; can be `1`, `2`, `3`, `4`, `5`, or `6`, default `1`. Only v3 and later (v3/4/5/6) can carry UDP, and the common `udp` field must also be set to `true`.
 
 ## reuse
 
-Optional for v4/5/6. Enables the CONNECT_V2 connection-reuse frame format. Disabled by default. Each connection is still newly established.
+Available for v4/5/6; when enabled, uses the CONNECT_V2 reuse frame format. Disabled by default; even when enabled, each connection is still newly established.
 
 ## mode
 
-v6 only. Possible values: `default`/`unshaped`/`unsafe-raw`. Default: `default`. It must match the server.
+v6 only; can be `default`, `unshaped`, or `unsafe-raw`, default `default`; the configuration must match the server.
 
 ## client-fingerprint
 
-The client TLS fingerprint used in the `shadow-tls`/`jls` obfuscation handshake; see [TLS Configuration](./tls.md#client-fingerprint) for the values.
+Client TLS fingerprint used in the `shadow-tls` or `jls` obfuscation handshake; see [TLS Configuration](./tls.md#client-fingerprint) for the values.
 
 ## obfs-opts
 
-Snell obfuscation settings.
+Controls the obfuscation layer of Snell.
 
 ### obfs-opts.mode
 
-The Snell obfuscation mode. Possible values: `http`/`tls` (`version` 1–5)/`shadow-tls`/`jls`. If not set, no obfuscation is used.
+Snell obfuscation method; can be `http`, `tls` (requires `version` to be 1–5), `shadow-tls`, or `jls`; if not filled in, obfuscation is not enabled.
 
 ### obfs-opts.host
 
-The obfuscation domain name. Default: `bing.com`. For `shadow-tls`/`jls`, it is the handshake target domain name and must be set.
+Domain name used for obfuscation; default `bing.com`. When the mode is `shadow-tls` or `jls`, it indicates the target domain of the handshake and must be filled in explicitly.
 
 ### obfs-opts.password
 
-The obfuscation password; set only when `mode: shadow-tls`/`jls`.
+Password for the obfuscation layer, used only when `mode` is `shadow-tls` or `jls`.
 
-For `shadow-tls` it is the ShadowTLS password; for `jls` it is the JLS password, used together with `obfs-opts.username`.
+In `shadow-tls` mode it is the ShadowTLS password, and in `jls` mode it is the JLS password, which needs to be paired with `obfs-opts.username`.
 
 ### obfs-opts.version
 
-The ShadowTLS version. Possible values: `1`/`2`/`3`. Default: `2`. Set only when `mode: shadow-tls`.
+ShadowTLS version; can be `1`, `2`, or `3`, default `2`; only filled in when `mode: shadow-tls`.
 
 ### obfs-opts.alpn
 
-The handshake ALPN (an array of strings). Default: `[h2, http/1.1]`. Set only when `mode: shadow-tls`/`jls`.
+ALPN used for the obfuscation handshake (string array), default `[h2, http/1.1]`; applies only to `shadow-tls` and `jls` modes.
 
 ### obfs-opts.username
 
-The JLS username; set only when `mode: jls`. The password goes in `obfs-opts.password`.
+JLS authentication username, needed only when `mode: jls`; the corresponding password is filled in `obfs-opts.password`.
 
-### obfs-opts.fingerprint / skip-cert-verify / name-cert-verify / certificate / private-key
+### obfs-opts.fingerprint
 
-Certificate verification and the client certificate for the ShadowTLS handshake; set only when `mode: shadow-tls`. For their meanings, see [TLS Configuration](./tls.md).
+Fingerprint used to verify the ShadowTLS handshake certificate, filled in only when `mode: shadow-tls`; see [TLS Configuration](./tls.md) for its meaning.
+
+### skip-cert-verify
+
+Whether to let the ShadowTLS handshake skip certificate verification, filled in only when `mode: shadow-tls`; see [TLS Configuration](./tls.md) for its meaning.
+
+### name-cert-verify
+
+Option for verifying the certificate name during the ShadowTLS handshake, filled in only when `mode: shadow-tls`; see [TLS Configuration](./tls.md) for its meaning.
+
+### certificate
+
+Client certificate used in the ShadowTLS handshake, filled in only when `mode: shadow-tls`; see [TLS Configuration](./tls.md) for its meaning.
+
+### private-key
+
+Client private key used in the ShadowTLS handshake, filled in only when `mode: shadow-tls`; see [TLS Configuration](./tls.md) for its meaning.

@@ -12,16 +12,16 @@ proxy-groups:
   # disable-udp: true
 ```
 
-Manual selection of a member. Connections go out through the currently selected member, and the selection can be switched via the API or a dashboard.
+This is a manual selection group: connections go out through the currently selected member, and the selection can be switched from a dashboard or the API.
 
-When nothing has been selected manually, `default-selected` is used. When that is not set, the first member is used.
+When no manual selection has been made, `default-selected` is used; when that value is not set, the first member of the group is used.
 
 ## Common Fields
 
-See [Common Fields](./index.md).
+See [Common Fields](./index.md) for the other common options.
 
 ## default-selected
 
-The name of the member selected by default. When it is empty or the given name is not in the group, the first member of the group is selected by default.
+Specifies the member to use when no manual selection has been made. If the value is empty, or the written name is not among the current members, it falls back to the first member of the group.
 
-After a manual selection, the manual selection takes precedence.
+Once a manual selection occurs, the manual selection takes precedence.

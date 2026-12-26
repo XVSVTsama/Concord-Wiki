@@ -6,7 +6,7 @@ listeners:
     type: vmess
     port: 10814
     listen: 0.0.0.0
-    # routing-mark: 0 # set routing-mark on the listening socket (Linux / Android only)
+    # routing-mark: 0 # sets routing-mark on the listening socket (Linux / Android only)
     # rule: sub-rule-name1
     # proxy: proxy
     users:
@@ -14,13 +14,13 @@ listeners:
         uuid: 9d0cb9d0-964f-4ef6-897d-6c6b3ccf9e68
     # ws-path: "/" # non-empty enables the WebSocket transport
     # grpc-service-name: "GunService" # non-empty enables the gRPC transport
-    certificate:./server.crt # certificate PEM text, or a certificate path inside the home directory
-    private-key:./server.key # private key PEM text, or a private key path inside the home directory
+    certificate: ./server.crt # certificate PEM text, or a certificate path inside the home directory
+    private-key: ./server.key # private key PEM text, or a private key path inside the home directory
     # client-auth-type: "" # mTLS, see "TLS Fields" under Common Fields
-    # client-auth-cert:./client-ca.crt
+    # client-auth-cert: ./client-ca.crt
     # ech-key: |
     #   -----BEGIN ECH KEYS-----
-    #...
+    #   ...
     #   -----END ECH KEYS-----
     # reality-config: # mutually exclusive with certificate / private-key
     #   dest: test.com:443
@@ -33,7 +33,7 @@ listeners:
     #   # proxy: "" # which outbound connects to the fallback target
     #   limit-fallback-upload: # rate limit for fallback connections that fail verification
     #     after-bytes: 0 # start rate limiting after this many bytes
-    #     bytes-per-sec: 0 # base rate (bytes/s), 0 disables
+    #     bytes-per-sec: 0 # base rate (bytes/s), 0 means disabled
     #     burst-bytes-per-sec: 0 # burst rate (bytes/s)
     #   limit-fallback-download:
     #     after-bytes: 0
@@ -60,17 +60,21 @@ listeners:
 ## [Common Fields](./index.md)
 
 See [Common Fields](./index.md#tls) for the TLS fields.
-`reality-config`, `shadow-tls` and `jls-config` are mutually exclusive with plain TLS; only one can be enabled. See [Common Fields](./index.md#security) for the full fields.
+`reality-config`, `shadow-tls`, `jls-config` and plain TLS are mutually exclusive — only one can be chosen; see [Common Fields](./index.md#security) for the complete fields.
 
 ## Protocol Settings
 
 ### users
 
-User list, required. Each entry has `uuid`; `username` may be omitted.
-The matched username can be used in `IN-USER` rules.
+User list, required; each entry must provide `uuid`, while `username` may be omitted.
+A matched username can be used in `IN-USER` rules.
 
-The server side verifies requests the AEAD way.
+The server verifies requests using the AEAD method.
 
-### ws-path / grpc-service-name
+### ws-path
 
-Transport fields; see [Common Fields](./index.md#carriers).
+For the WebSocket transport fields, see [Common Fields](./index.md#carriers).
+
+### grpc-service-name
+
+For the gRPC transport fields, see [Common Fields](./index.md#carriers).

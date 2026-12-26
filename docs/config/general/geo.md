@@ -2,17 +2,15 @@
 
 ## Geo 数据
 
-`GEOIP` 读取主目录的 `Country.mmdb`，也可使用 `geoip.db`、`geoip.metadb`、`GEOIP.metadb`。
+`GEOIP` 读取主目录中的 mmdb 格式数据库，可识别的文件名为 `Country.mmdb`、`geoip.db`、`geoip.metadb`、`GEOIP.metadb`。
 
-`IP-ASN` 读取 `ASN.mmdb`。`GEOSITE` 读取 `GeoSite.dat`，也可使用 `GEOSITE.dat`。
+`IP-ASN` 读取 `ASN.mmdb`；`GEOSITE` 读取 `GeoSite.dat`，也接受 `GEOSITE.dat`。
 
-规则需要而主目录缺少的文件，会按 `geox-url` 下载。预先放入主目录的文件直接使用。
+规则需要而主目录缺失的数据库会按 `geox-url` 下载；已经放在主目录中的文件会直接使用。
 
 ### geo-auto-update
 
-自动更新 Geo 数据，默认 `false`。
-
-可选值 `true/false`
+是否自动更新 Geo 数据库，默认 `false`。
 
 ```{.yaml linenums="1"}
 geo-auto-update: false
@@ -20,7 +18,7 @@ geo-auto-update: false
 
 ### geo-update-interval
 
-更新间隔，单位为小时，默认 `24`。填 `0` 时不自动更新。
+自动更新周期，单位为小时，默认 `24`；设为 `0` 时不启用自动更新。
 
 ```{.yaml linenums="1"}
 geo-update-interval: 24
@@ -28,7 +26,7 @@ geo-update-interval: 24
 
 ### geox-url
 
-自定 Geo 下载地址，默认值如下：
+自定义 Geo 数据库的下载地址。`mmdb` 对应 GeoIP 数据库，`asn` 对应 ASN 数据库，`geosite` 对应 GeoSite 数据。以下为内置默认值：
 
 ```{.yaml linenums="1"}
 geox-url:

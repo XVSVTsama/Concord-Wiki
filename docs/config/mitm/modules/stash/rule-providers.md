@@ -1,6 +1,6 @@
-# <span class="concord-new-title">规则集</span> <span class="concord-new-badge">✦ Concord 引入</span> {#rule-providers}
+# 规则集 {#rule-providers}
 
-规则集用于高效引用大量规则，并支持后台更新。`rule-providers` 按名声明规则集，之后在 `rules` 中用 `RULE-SET` 引用：
+规则集用于批量引用大量规则，并支持从远程更新。`rule-providers` 以名称为键声明规则集，随后在 `rules` 中通过 `RULE-SET` 引用：
 
 ```yaml
 rule-providers:
@@ -17,33 +17,33 @@ rule-providers:
     interval: 86400
 ```
 
-## <span class="concord-new-field">behavior</span> {#behavior}
+## behavior {#behavior}
 
 ```yaml
     behavior: domain
 ```
 
-取值：`domain`、`ipcidr`、`classical`，必填；声明内容形态，决定 [`payload`](#payload) 每项与远程内容每项的读法，与管文件格式的 [`format`](#format) 并列。
+取值 `domain`、`ipcidr` 或 `classical`，必填。它规定规则集内容的形态，决定 [`payload`](#payload) 中每项以及远程内容每项的读法，与描述文件格式的 [`format`](#format) 相互独立。
 
-`classical` 每项是一条无策略规则，写法同 `rules` 的一行但不带策略，命中后的出站由引用它的 `RULE-SET` 行的策略决定。
+`classical` 的每项是一条不带策略的规则，写法和 `rules` 中的一行相同但省略策略列；命中后的出站由引用该规则集的 `RULE-SET` 行决定。
 
-## <span class="concord-new-field">format</span> {#format}
+## format {#format}
 
 ```yaml
     format: mrs
 ```
 
-取值：`yaml`、`text`、`mrs`，省略时 `yaml`；远程内容按 `format` 读取，内联内容直接按 `behavior` 解释，`behavior: classical` 时格式为 `yaml` 或 `text`。
+取值 `yaml`、`text` 或 `mrs`，省略时为 `yaml`。远程内容按 `format` 读取，内联内容不经过文件格式解析而直接按 `behavior` 解释，但声明本身仍须满足上述取值限制，且 `behavior: classical` 时不能使用 `mrs`。
 
-## <span class="concord-new-field">type</span> {#type}
+## type {#type}
 
 ```yaml
     type: inline
 ```
 
-取值：`inline`、`http`，省略时 `http`；`inline` 的内容写在同项的 `payload` 中，`http` 的内容由同项的 `url` 给出。
+取值 `inline` 或 `http`，省略时为 `http`。`inline` 的内容写在同一项的 `payload` 中，`http` 的内容由同一项的 `url` 给出；无效的 `type`，以及缺少所需 `url` 或 `payload` 的声明，都会使该规则集被忽略。
 
-## <span class="concord-new-field">payload</span> {#payload}
+## payload {#payload}
 
 ```yaml
     payload:
@@ -51,20 +51,20 @@ rule-providers:
       - tracker.example.net
 ```
 
-类型：列表；`type: inline` 时必须提供的规则集内容，每项随 `behavior` 的形态。缺少 `payload` 会拒绝整个规则集，空列表可以通过。
+类型：列表。`type: inline` 时必须提供规则集内容，每项随 `behavior` 的形态书写；缺少 `payload` 会使整个规则集被忽略，但空列表可以通过。
 
-## <span class="concord-new-field">url</span> {#url}
+## url {#url}
 
 ```yaml
     url: https://cdn.test/remote.mrs
 ```
 
-类型：字符串；内容按 `format` 读取、按 `behavior` 解释，更新间隔由同项的 [`interval`](#interval) 给出，`type: http` 或省略 `type` 时必填，省略时该规则集无远程内容。
+类型：字符串。内容按本项的 `format` 读取、按 `behavior` 解释，更新间隔由同项的 [`interval`](#interval) 指定。`type` 为 `http` 或省略时必须提供 `url`，缺少时该规则集会被忽略；`type: inline` 不使用 `url`。
 
-## <span class="concord-new-field">interval</span> {#interval}
+## interval {#interval}
 
 ```yaml
     interval: 86400
 ```
 
-类型：整数（秒），只对远程内容起作用；省略时更新间隔为宿主缺省，写 `0` 时不更新。
+类型：整数，单位为秒。只对远程规则集有意义；省略时使用宿主默认的更新间隔，写 `0` 表示不自动更新。

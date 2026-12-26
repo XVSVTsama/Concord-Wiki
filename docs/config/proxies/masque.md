@@ -69,77 +69,77 @@ proxies:
 
 ## private-key
 
-必须，base64 编码的 ECDSA 私钥。
+必填，ECDSA 私钥，使用 base64 编码。
 
 ## public-key
 
-必须，base64 编码的 ECDSA 公钥（服务器端公钥）。
+必填，服务端的 ECDSA 公钥，同样以 base64 编码。
 
 ## ip
 
-本地 IPv4 地址，CIDR 或裸 IP 格式，如 `172.16.0.2/32`。`quic`/`h3`/`h2` 模式下 `ip` 与 `ipv6` 至少填写一项。
+本机在隧道中使用的 IPv4 地址，可写带前缀长度的 CIDR，也可只写 IP，例如 `172.16.0.2/32`。在 `quic`、`h3`、`h2` 模式下，`ip` 和 `ipv6` 至少要设置一个。
 
 ## ipv6
 
-本地 IPv6 地址，CIDR 或裸 IP 格式，如 `fd00::2/128`。
+隧道内分配的本机 IPv6 地址，格式可为 CIDR 或单个地址，如 `fd00::2/128`。
 
 ## mtu
 
-隧道 MTU，默认 `1280`。取值范围 40–65535。
+隧道 MTU，默认 `1280`，允许范围为 40 到 65535。
 
 ## udp
 
-支持 UDP，默认关闭。
+是否承载 UDP，默认不开启。
 
 ## ip-stack
 
-IP 协议栈配置。
+隧道内 IP 协议栈的参数。
 
 ### ip-stack.congestion-controller
 
-隧道内 TCP 拥塞控制算法，可选值 `cubic`/`reno`/`bbr`，默认 `cubic`。填 `bbr3` 时按 `cubic` 运行。
+隧道内 TCP 流量使用的拥塞控制算法，可选 `cubic`、`reno`、`bbr`，默认 `cubic`；填写 `bbr3` 时实际按 `cubic` 执行。
 
 ## remote-dns-resolve
 
-启用后目标域名经隧道内的 `dns` 服务器解析，默认关闭。`dns` 为空时不生效。
+开启后，目标域名由隧道内的 `dns` 列表解析，默认关闭；若 `dns` 为空，本项不会发挥作用。
 
 ## dns
 
-远程解析使用的 DNS 服务器（字符串数组），`remote-dns-resolve: true` 时生效。
+用于远程解析的 DNS 服务器列表（字符串数组），需在 `remote-dns-resolve: true` 时使用。
 
-接受字面 UDP/TCP 服务器地址。`h3-l4proxy` 模式须为 `tcp://` 地址。
+支持直接写 UDP 或 TCP 服务器地址；在 `h3-l4proxy` 模式下必须使用 `tcp://` 前缀的地址。任何不是字面 UDP/TCP 服务器地址的条目都会导致节点构建失败。
 
 ## congestion-controller
 
-QUIC 拥塞控制算法，可选值 `cubic`/`new_reno`/`bbr`/`bbr_meta_v1`/`bbr_meta_v2`。不填时使用默认 Cubic。
+QUIC 层的拥塞控制算法，可取 `cubic`、`new_reno`、`bbr`、`bbr_meta_v1`、`bbr_meta_v2`；未配置时采用 Cubic。
 
 ## network
 
-可选值 `quic`/`h3`（CONNECT-IP over HTTP/3）/`h2`（CONNECT-IP over HTTP/2 capsule）/`h3-l4proxy`（仅 TCP 的 L4 代理），默认 `quic`。其余值按 `quic` 处理。`quic`、`h3` 和 `h2` 模式至少填写 `ip` 或 `ipv6`；`h3-l4proxy` 不需要这两个字段。
+可设为 `quic`、`h3`（经由 HTTP/3 的 CONNECT-IP）、`h2`（经由 HTTP/2 capsule 的 CONNECT-IP）或 `h3-l4proxy`（只转发 TCP 的四层代理），默认 `quic`；其他取值一律按 `quic` 处理。`quic`、`h3`、`h2` 三种模式都要提供 `ip` 或 `ipv6` 中的至少一项，`h3-l4proxy` 则不需要。
 
 !!! note
-    其余模式的 UDP 需同时设置通用字段 `udp: true`。
+    其他模式若需传输 UDP，还须将通用字段 `udp` 设为 `true`。
 
 ## handshake-timeout
 
-握手超时时间，默认 `0` 秒。`0` 表示仅使用外层连接超时。
+握手阶段的最长等待时间，单位为秒，默认 `0`；为 `0` 时只受外层连接超时限制。
 
 ## uri
 
-CONNECT-IP 请求的固定 URI，默认 `https://cloudflareaccess.com`。须为带主机名的 `http`/`https` URI。
+CONNECT-IP 请求所使用的固定 URI，默认 `https://cloudflareaccess.com`；取值必须是带主机名的 `http` 或 `https` URI。
 
 ## sni
 
-TLS SNI；不填时按模式使用 Cloudflare MASQUE 的默认名称。
+TLS 握手中的 SNI。未填写时，会根据所选模式采用 Cloudflare MASQUE 的默认名称。
 
 ## skip-cert-verify
 
-跳过服务端证书验证，默认关闭。`true` 时 `public-key` 公钥固定校验一并跳过；`false` 时端点公钥由 `public-key` 固定校验。
+是否跳过对服务端证书的验证，默认关闭。设为 `true` 时，`public-key` 的公钥固定校验也会一并跳过；设为 `false` 时，端点公钥必须通过 `public-key` 的固定校验。
 
 ## bbr-profile
 
-BBR 激进程度，可选值 `standard`/`conservative`/`aggressive`，默认 `standard`。拥塞控制为 BBR 系时生效。
+BBR 的激进程度，可选 `standard`、`conservative`、`aggressive`，默认 `standard`；只有拥塞控制属于 BBR 系时才起作用。
 
 ## cwnd
 
-BBR 初始拥塞窗口（以数据包计），默认 `32`。
+BBR 初始拥塞窗口，按数据包数量计，默认 `32`。

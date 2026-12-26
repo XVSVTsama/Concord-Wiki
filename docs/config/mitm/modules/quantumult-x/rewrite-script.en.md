@@ -2,130 +2,150 @@
 description: "Concord MITM Quantumult X rewrite: the script-request-header, script-request-body, script-response-header, script-response-body, script-echo-response, and script-analyze-echo-response types."
 ---
 
-# <span class="concord-new-title">`script-request-header` / `script-request-body` / `script-response-header` / `script-response-body` / `script-echo-response` / `script-analyze-echo-response`</span> <span class="concord-new-badge">✦ New in Concord</span>
+# Script types
 
-## <span class="concord-new-title">Script path</span> {#rewrite-script-path}
+Quantumult X provides six script rewrite types, running scripts at the header or body of a message in the request or response phase. They all enter `mitm.script` and share the reading rules for script path, name, body objects, and timeout.
 
-The first parameter field of a script type is the script path, required: a remote URL, or a relative path (a module attachment).
+## Script path {#rewrite-script-path}
 
-## <span class="concord-new-title">Script name</span> {#rewrite-script-name}
+The first whitespace-separated field after the type name is the script path, required: it is either a remote URL or a relative path within a module attachment. The remaining whitespace-separated fields on the line are discarded.
 
-The script name is the file-name part of the path; anything after `?` or `#` in the path does not count into the name.
+## Script name {#rewrite-script-name}
 
-## <span class="concord-new-title">`mitm.script`</span> {#rewrite-script-target}
+The script name is the file-name part of the path; before it is computed, `?` or `#` and everything after it in the path are removed.
 
-Scripts land in `mitm.script`.
+## `mitm.script` {#rewrite-script-target}
 
-## <span class="concord-new-title">Within one stage</span> {#rewrite-script-stage}
+All script lines ultimately land in the `mitm.script` list.
 
-Within one stage, the first line whose pattern and header condition both match runs; the rest do not.
+## Within one stage {#rewrite-script-stage}
 
-## <span class="concord-new-title">`body` and `bodyBytes`</span> {#rewrite-script-body}
+Within the same request phase or response phase, the first script whose URL regex and header condition both match runs; later matching scripts do not run.
 
-In the script, `body` is a string, bytes when not UTF-8; `bodyBytes` stands beside it.
+## body {#rewrite-script-body}
 
-## <span class="concord-new-title">Run timeout</span> {#rewrite-script-timeout}
+In a script, `body` is a string when the body is UTF-8, and otherwise a `Uint8Array` byte array.
 
-The run timeout defaults to 5 seconds.
+## bodyBytes {#rewrite-script-bodybytes}
 
-## <span class="concord-new-title">`script-request-header`</span> {#script-request-header}
+`bodyBytes` is always an `ArrayBuffer` and can be handled directly as binary. The body returned by `$done` may use `body` or `bodyBytes`; if both are set and `body` equals the original body, `bodyBytes` takes precedence.
+
+## Run timeout {#rewrite-script-timeout}
+
+The script run timeout defaults to 5 seconds; an extra `timeout` field in the script line is discarded as a useless whitespace field and does not change the timeout.
+
+## `script-request-header` {#script-request-header}
 
 ```text
 ^https://api\.example\.com/ url script-request-header https://cdn.test/req.js
 ```
 
-### <span class="concord-new-title">Script path</span> {#script-request-header-path}
+### Script path {#script-request-header-path}
 
-### <span class="concord-new-title">When it runs</span> {#script-request-header-when}
+Required; the first whitespace-separated field after the type name, by the same rule as the Script path section at the top of the page.
 
-It runs before the request is sent, when the request headers arrive; `$request.body` does not appear.
+### When it runs {#script-request-header-when}
 
-### <span class="concord-new-title">`$done` result</span> {#script-request-header-done}
+It runs before the request is sent, when the request headers arrive; there is no request body yet at this point, and `$request.body` does not appear.
 
-The `$done` result can change the URL and request headers; it can also answer directly with a response, or abort the request.
+### `$done` result {#script-request-header-done}
 
-## <span class="concord-new-title">`script-request-body`</span> {#script-request-body}
+`$done` can rewrite the URL and request headers; it can also answer directly with a response or abort the request.
+
+## `script-request-body` {#script-request-body}
 
 ```text
 ^https://api\.example\.com/ url script-request-body https://cdn.test/req.js
 ```
 
-### <span class="concord-new-title">Script path</span> {#script-request-body-path}
+### Script path {#script-request-body-path}
 
-### <span class="concord-new-title">When it runs</span> {#script-request-body-when}
+Required, with the same rule as the Script path section at the top of the page.
 
-It runs before the request is sent; the full request body is in `$request.body`; the property does not appear when the body is empty.
+### When it runs {#script-request-body-when}
 
-### <span class="concord-new-title">`$done` result</span> {#script-request-body-done}
+It runs before the request is sent, with the full request body in `$request.body`; the property does not appear when the body is empty.
 
-The `$done` result can change the URL, request headers, and request body; it can also answer directly with a response, or abort the request.
+### `$done` result {#script-request-body-done}
 
-## <span class="concord-new-title">`script-response-header`</span> {#script-response-header}
+`$done` can rewrite the URL, request headers, and request body; it can also answer directly with a response or abort the request.
+
+## `script-response-header` {#script-response-header}
 
 ```text
 ^https://api\.example\.com/ url script-response-header https://cdn.test/resp.js
 ```
 
-### <span class="concord-new-title">Script path</span> {#script-response-header-path}
+### Script path {#script-response-header-path}
 
-### <span class="concord-new-title">When it runs</span> {#script-response-header-when}
+Required, with the same rule as the Script path section at the top of the page.
 
-It runs after the response returns, when the response headers arrive; `$response.body` does not appear.
+### When it runs {#script-response-header-when}
 
-### <span class="concord-new-title">`$request` and `$response`</span> {#script-response-header-vars}
+It runs when the response headers arrive, before the body is read; `$response.body` does not appear at this point.
 
-The script has both `$request` and `$response`; `$request` is the original request, without body.
+### Context objects {#script-response-header-vars}
 
-### <span class="concord-new-title">`$done` result</span> {#script-response-header-done}
+The script can access both `$request` and `$response`: `$request` is the original request without a body, and `$response` provides the status code and response headers.
 
-The `$done` result can change the status code and response headers; it can also abort the response.
+### `$done` result {#script-response-header-done}
 
-## <span class="concord-new-title">`script-response-body`</span> {#script-response-body}
+`$done` can change the status code and response headers, or abort the response.
+
+## `script-response-body` {#script-response-body}
 
 ```text
 ^https://api\.example\.com/ url script-response-body https://cdn.test/clean.js
 ```
 
-### <span class="concord-new-title">Script path</span> {#script-response-body-path}
+### Script path {#script-response-body-path}
 
-### <span class="concord-new-title">When it runs</span> {#script-response-body-when}
+Required, with the same rule as the Script path section at the top of the page.
 
-It runs after the response returns and before it reaches the client; the full response body is in `$response.body`; the property does not appear when the body is empty; `$request` works as in `script-response-header`.
+### When it runs {#script-response-body-when}
 
-### <span class="concord-new-title">`$request` and `$response`</span> {#script-response-body-vars}
+It runs after the response returns and before it is handed to the client; the full response body is in `$response.body`, and the property does not appear when the body is empty; `$request` is provided as in `script-response-header`.
 
-### <span class="concord-new-title">`$done` result</span> {#script-response-body-done}
+### Context objects {#script-response-body-vars}
 
-The `$done` result can change the status code, response headers, and response body; it can also abort the response.
+`$request` is the original request without a body; `$response` carries the status code, response headers, and response body, and the body can be read via `$response.body` or `$response.bodyBytes`.
 
-## <span class="concord-new-title">`script-echo-response`</span> {#script-echo-response}
+### `$done` result {#script-response-body-done}
+
+`$done` can change the status code, response headers, and response body, or abort the response.
+
+## `script-echo-response` {#script-echo-response}
 
 ```text
 ^https://api\.example\.com/ping url script-echo-response https://cdn.test/echo.js
 ```
 
-### <span class="concord-new-title">Script path</span> {#script-echo-response-path}
+### Script path {#script-echo-response-path}
 
-### <span class="concord-new-title">When it runs</span> {#script-echo-response-when}
+Required, with the same rule as the Script path section at the top of the page.
 
-It runs in the request phase, when the request headers arrive, and the script produces the response; the request does not go upstream.
+### When it runs {#script-echo-response-when}
 
-### <span class="concord-new-title">`$request.body`</span> {#script-echo-response-body}
+It runs in the request phase, when the request headers arrive, and the script produces the response; once the script gives a response, the request is not sent upstream.
 
-`$request.body` does not appear.
+### `$request.body` {#script-echo-response-body}
 
-## <span class="concord-new-title">`script-analyze-echo-response`</span> {#script-analyze-echo-response}
+The body has not been read at this point, so `$request.body` does not appear.
+
+## `script-analyze-echo-response` {#script-analyze-echo-response}
 
 ```text
 ^https://api\.example\.com/echo url script-analyze-echo-response https://cdn.test/echo.js
 ```
 
-### <span class="concord-new-title">Script path</span> {#script-analyze-echo-response-path}
+### Script path {#script-analyze-echo-response-path}
 
-### <span class="concord-new-title">When it runs</span> {#script-analyze-echo-response-when}
+Required, with the same rule as the Script path section at the top of the page.
 
-It runs in the request phase and the script produces the response; the request does not go upstream.
+### When it runs {#script-analyze-echo-response-when}
 
-### <span class="concord-new-title">Difference from `script-echo-response`</span> {#script-analyze-echo-response-diff}
+It likewise runs in the request phase with the script producing the response, but waits for the complete request body before running; once the script gives a response, the request is not sent upstream.
 
-It differs in waiting for the full request body; the body is in `$request.body`; the property does not appear when the body is empty.
+### Difference from `script-echo-response` {#script-analyze-echo-response-diff}
+
+The difference is that it waits for the complete request body: the request body is in `$request.body`, and the property does not appear when the body is empty.

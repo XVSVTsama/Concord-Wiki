@@ -1,7 +1,7 @@
 # Redirect
 
-Redirect 透明代理入站，仅代理 TCP 流量。
-适用于 Linux、Android 和 macOS。原始目标地址由系统查询得到。
+`redir` 是只处理 TCP 的透明代理入站，不代理 UDP。
+它可在 Linux、Android 和 macOS 上使用（Windows 没有 `redir`）；连接原本要去的目标地址由系统查询得到，macOS 上 IPv6 连接也能读取原目标地址。
 
 ```{.yaml linenums="1"}
 listeners:

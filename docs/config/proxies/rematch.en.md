@@ -10,19 +10,19 @@ proxies:
 
 [Common Fields](./index.md)
 
-No `server`/`port` is needed. At least one of `target-rematch-name` and `target-sub-rule` must be set.
+`server` and `port` do not need to be filled in for this type; at least one of `target-rematch-name` and `target-sub-rule` must be provided.
 
 ## target-rematch-name
 
-Overrides the rematch-name in the original metadata, which can be matched with the [REMATCH-NAME](../rules/inbound-process.md#rematch-name) rule. Setting an empty string clears the existing rematch-name.
+Rewrites the original rematch-name in the incoming metadata, which can then be matched by the [REMATCH-NAME](../rules/index.md#rematch-name) rule; setting it to an empty string clears any existing rematch-name.
 
 ## target-sub-rule
 
-If set, matching subsequently uses the specified [sub-rule](../sub-rule.md) directly. If the name does not exist or is empty, it falls back to the main `rules`.
+Once specified, subsequent matching switches directly to that [sub-rule](../sub-rule.md). If the name does not exist or is left empty, processing falls back to the main `rules`.
 
-## Usage Examples
+## Examples
 
-### Mark, then continue matching the main rules
+### Mark and then continue matching main rules
 
 ```{.yaml linenums="1"}
 proxies:
@@ -51,7 +51,6 @@ rules:
   - MATCH,DIRECT
 ```
 
-When a request first matches `DOMAIN-SUFFIX,netflix.com,mark-streaming`, `mark-streaming` writes `rematch-name: streaming` and re-enters rule matching. On re-matching, `REMATCH-NAME,streaming,Streaming` is matched first.
 
 ### Jump to a sub-rule
 
@@ -86,4 +85,4 @@ sub-rules:
     - MATCH,DIRECT
 ```
 
-After a request matches `use-ai-rules`, matching continues using the `ai-rules` sub-rule.
+When a request hits `use-ai-rules`, subsequent rule matching is handled by the `ai-rules` sub-rule.

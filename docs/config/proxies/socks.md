@@ -19,16 +19,20 @@ proxies:
 
 [通用字段](./index.md)
 
-## username / password
+## username
 
-SOCKS5 认证的用户名与密码。
+SOCKS5 认证所用的用户名。
+
+## password
+
+SOCKS5 认证所用的密码。
 
 ## tls
 
-在 SOCKS5 连接外层启用 TLS，默认关闭。
+是否在 SOCKS5 连接外面额外启用 TLS，默认关闭。
 
-TLS 字段见 [TLS 配置](./tls.md)：`skip-cert-verify`、`name-cert-verify`、`fingerprint`、`certificate`、`private-key`。
+涉及的 TLS 字段有 `skip-cert-verify`、`name-cert-verify`、`fingerprint`、`certificate`、`private-key`，详情见 [TLS 配置](./tls.md)。
 
 ## udp
 
-通过 UDP ASSOCIATE 传输 UDP，默认关闭。
+通过 UDP ASSOCIATE 方式承载 UDP，默认关闭。

@@ -15,28 +15,32 @@ proxies:
     traffic-pattern: ""
 ```
 
-[Common fields](./index.md)
+[Common Fields](./index.md)
 
-## username / password
+## username
 
-Required. Authentication username and password.
+Required; the username used for authentication.
+
+## password
+
+Required; the password used for authentication.
 
 ## port-range
 
-Port range, e.g. `2090-2099`. Exactly one of `port` and `port-range` is set.
+Port range, e.g. `2090-2099`; exactly one of `port` and `port-range` must be specified, and they cannot both be filled in or both be left empty.
 
 ## transport
 
-Required. Transport protocol: `TCP` or `UDP`.
+Required; specifies the transport protocol used to carry traffic, either `TCP` or `UDP`.
 
 ## multiplexing
 
-Multiplexing level: `MULTIPLEXING_OFF`, `MULTIPLEXING_DEFAULT`, `MULTIPLEXING_LOW`, `MULTIPLEXING_MIDDLE`, or `MULTIPLEXING_HIGH`. Default: `MULTIPLEXING_LOW` (`MULTIPLEXING_DEFAULT` is the same). `MULTIPLEXING_OFF` disables multiplexing.
+Multiplexing level; can be `MULTIPLEXING_OFF`, `MULTIPLEXING_DEFAULT`, `MULTIPLEXING_LOW`, `MULTIPLEXING_MIDDLE`, or `MULTIPLEXING_HIGH`, default `MULTIPLEXING_LOW` (`MULTIPLEXING_DEFAULT` is equivalent); `MULTIPLEXING_OFF` disables multiplexing.
 
 ## handshake-mode
 
-Handshake mode: `HANDSHAKE_DEFAULT`, `HANDSHAKE_STANDARD`, or `HANDSHAKE_NO_WAIT`. `HANDSHAKE_DEFAULT` and `HANDSHAKE_STANDARD` (default) wait for the handshake to complete; `HANDSHAKE_NO_WAIT` enables a 0-RTT handshake.
+Handshake mode; can be `HANDSHAKE_DEFAULT`, `HANDSHAKE_STANDARD`, or `HANDSHAKE_NO_WAIT`. Both `HANDSHAKE_DEFAULT` and the default `HANDSHAKE_STANDARD` wait for the handshake to finish, while `HANDSHAKE_NO_WAIT` uses a 0-RTT handshake.
 
 ## traffic-pattern
 
-A base64 string used to fine-tune network behavior; an empty string gives the default behavior. See the [official mieru documentation](https://github.com/enfein/mieru/blob/main/docs/traffic-pattern.md) for the format.
+A base64 string used to fine-tune the protocol's network behavior; leave empty to use the default behavior. For the exact format, see the [mieru traffic-pattern documentation](https://github.com/enfein/mieru/blob/main/docs/traffic-pattern.md).

@@ -23,7 +23,7 @@ proxies:
 
 ## cipher
 
-必须，加密方法，方法：
+必填，指定加密算法，可选值按类别列出如下：
 
 ### AES AEAD
 
@@ -43,27 +43,29 @@ proxies:
 
 ## password
 
-必须，Shadowsocks 密码。2022 Blake3 方法的密码为 base64 编码的密钥。
+必填，Shadowsocks 密码。使用 2022 Blake3 系列算法时，这里应填写 base64 编码的密钥。空字符串会被拒绝。
 
 ## udp-over-tcp
 
-启用 UDP over TCP 传输 UDP（同时需通用字段 `udp: true`），默认关闭。
+把 UDP 封装进 TCP 传输；需同时将通用字段 `udp` 设为 `true`，默认关闭。
 
 ## udp-over-tcp-version
 
-UDP over TCP 协议版本，可选 `1`/`2`，默认 `1`。
+UDP over TCP 的协议版本，可取 `1` 或 `2`，默认 `1`。
 
 ## client-fingerprint
 
-`shadow-tls`、`jls` 插件握手使用的客户端 TLS 指纹，取值见 [TLS 配置](./tls.md#client-fingerprint)。
+用于 `shadow-tls`、`jls` 插件握手的客户端 TLS 指纹，可选值见 [TLS 配置](./tls.md#client-fingerprint)。
 
 ## plugin
 
-插件，可选 `obfs`/`v2ray-plugin`/`gost-plugin`/`shadow-tls`/`jls`，不填则无插件。
+指定要加载的插件，可选 `obfs`、`v2ray-plugin`、`gost-plugin`、`shadow-tls`、`jls`；留空则不使用插件。
 
 ## plugin-opts
 
-插件设置，随 `plugin` 而定。`ech-opts` 的字段见 [TLS 配置](./tls.md#ech-opts)。
+传给插件的具体设置，内容取决于所选的 `plugin`。其中 `ech-opts` 的字段说明见 [TLS 配置](./tls.md#ech-opts)。
+
+`v2ray-plugin` 与 `gost-plugin` 的 `ech-opts` 只在 `tls: true` 时解析并生效；未启用 TLS 时 `v2ray-plugin` 将其视为未设置（省略或写 `null` 都合法，其他非映射值仍会被拒绝），`gost-plugin` 也不应用其内容。
 
 === "obfs"
     ```{.yaml linenums="1"}

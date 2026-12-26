@@ -1,6 +1,6 @@
 # Hysteria
 
-Based on QUIC; UDP is enabled by default. TLS is always enabled.
+Hysteria runs over QUIC; UDP support is enabled by default and TLS is always in effect.
 
 ```{.yaml linenums="1"}
 proxies:
@@ -8,14 +8,14 @@ proxies:
   type: hysteria
   server: server.com
   port: 443
-  # ports: 1000,2000-3000,4000 # port hopping range; at least one of this and port must be set
+  # ports: 1000,2000-3000,4000 # 端口跳跃范围，与 port 至少填一项
   # hop-interval: 10
   auth-str: yourpassword
   # auth: base64-token
   # obfs: obfs_str
-  protocol: udp # udp or wechat-video
+  protocol: udp # udp 或 wechat-video
   # obfs-protocol: wechat-video
-  up: "30 Mbps" # Mbps if no unit is given
+  up: "30 Mbps" # 不写单位默认为 Mbps
   down: "200 Mbps"
   # up-speed: 30
   # down-speed: 200
@@ -34,58 +34,72 @@ proxies:
   # fast-open: true
 ```
 
-[Common fields](./index.md)
+[Common Fields](./index.md)
 
-[TLS fields](./tls.md)
+[TLS Fields](./tls.md)
 
-## port / ports
+## port
 
-`port` is an integer port; `ports` is a port hopping range string, e.g. `1000,2000-3000,4000`. At least one of the two must be set.
+Port given as an integer; at least one of `port` and `ports` must be provided.
 
-When `ports` is set, the port hops within the range at the given interval. With `protocol: wechat-video`, `ports` is ignored, and setting only `ports` without `port` leaves no usable port.
+## ports
+
+Port hopping ranges, written as `1000,2000-3000,4000`; at least one of it and `port` must be provided.
+
+Once `ports` is configured, the client switches ports within the listed ranges at the set interval. If `protocol` is `wechat-video`, the ranges do not take effect; in that case, specifying only `ports` without `port` leaves no port available.
 
 ## hop-interval
 
-Port hopping interval. Default: `10` seconds.
+Interval between port hops; default `10` seconds.
 
 ## auth-str
 
-Authentication string.
+The string used for authentication.
 
 ## auth
 
-Base64-encoded authentication token; when set, it takes precedence over `auth-str`.
+Base64-encoded authentication token; when provided, it takes precedence over `auth-str`.
 
 ## obfs
 
-Obfuscation key. With `protocol: udp` it enables XPlus obfuscation; with `wechat-video` it serves as that protocol's key.
+Obfuscation key. When `protocol: udp`, it enables XPlus obfuscation; when the protocol is `wechat-video`, it is used as the key for that mode.
 
 ## protocol
 
-`udp` or `wechat-video`. Default: `udp`.
+Either `udp` or `wechat-video`; default `udp`.
 
 ## obfs-protocol
 
-Synonymous with `protocol`; when set, it takes precedence over `protocol`.
+Has the same values and meaning as `protocol`; if both are present, this field takes precedence.
 
-## up / down
+## up
 
-Required. Upload/download bandwidth, e.g. `"30 Mbps"`. Without a unit, the value is in Mbps.
+Upload bandwidth, required, e.g. `"30 Mbps"`; when the unit is omitted, Mbps is assumed. Even if `up-speed` is also set, `up` cannot be omitted.
 
-Even when `up-speed`/`down-speed` are set, `up`/`down` for the corresponding direction must still be set.
+## down
 
-## up-speed / down-speed
+Download bandwidth, required, e.g. `"30 Mbps"`; when the unit is omitted, it is treated as Mbps. Even if `down-speed` is configured, this field is still required.
 
-A non-zero value overrides the bandwidth of the corresponding `up`/`down` direction, in Mbps. If unset or `0`, `up`/`down` are used.
+## up-speed
 
-## recv-window-conn / recv-window
+Overrides the upload bandwidth in `up`, in Mbps. It takes effect only when the value is non-zero; if unset or `0`, `up` is used instead.
 
-`recv-window-conn` is the per-stream receive window and `recv-window` the connection-level receive window, in bytes. Combined semantics: when `recv-window` is `0` or unset, both use the defaults (stream `15728640`, connection `67108864`) and setting `recv-window-conn` alone has no effect; when only `recv-window` is set, the stream window is `6291456`; when both are set, each uses its given value.
+## down-speed
+
+Overrides the download bandwidth in `down`, in Mbps. It is effective when non-zero; if left empty or set to `0`, `down` is used instead.
+
+## recv-window-conn
+
+Size of the per-stream receive window (in bytes). If `recv-window` is `0` or not configured, this field and `recv-window` both fall back to their defaults (per-stream `15728640`, connection `67108864`), so setting only this field has no effect; when both are configured, each uses its own specified value.
+
+## recv-window
+
+Size of the connection-level receive window (in bytes). When this field is `0` or not configured, both use their defaults (per-stream `15728640`, connection `67108864`); when only this field is configured, the per-stream window takes `6291456`; when both are present, each is handled according to its own specified value.
 
 ## disable-mtu-discovery
 
-Disables path MTU discovery. Disabled by default.
+Whether to disable path MTU discovery; default false (discovery remains enabled).
 
 ## fast-open
 
-Enables Fast Open, reducing connection setup latency. Disabled by default.
+Enables Fast Open to shorten connection setup time; disabled by default.

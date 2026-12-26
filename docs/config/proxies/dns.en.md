@@ -1,6 +1,6 @@
 # DNS
 
-The `dns` outbound hijacks requests to the internal [DNS](../dns/index.md) module, and all requests are handled internally.
+When `dns` is selected as an outbound, traffic is handed over to the built-in [DNS](../dns/index.md) module, and the entire process stays inside the core.
 
 ```{.yaml linenums="1"}
 proxies:
@@ -8,4 +8,4 @@ proxies:
   type: dns
 ```
 
-No `server`/`port` is needed. For the remaining fields, see [Common Fields](./index.md).
+This type does not read `server` or `port`; see [Common Fields](./index.md) for the other options.

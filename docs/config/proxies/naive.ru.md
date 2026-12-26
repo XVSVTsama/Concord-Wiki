@@ -1,6 +1,6 @@
-# <span class="concord-new-title">NaiveProxy</span> <span class="concord-new-badge">✦ Введено в Concord</span> {#naiveproxy}
+# NaiveProxy {#naiveproxy}
 
-Основан на HTTP/2 CONNECT. При `quic: true` используется HTTP/3; TLS включён всегда.
+NaiveProxy устанавливает туннель через HTTP/2 CONNECT; при установке `quic` в `true` используется HTTP/3, а TLS всегда включён.
 
 ```{.yaml linenums="1"}
 proxies:
@@ -30,42 +30,50 @@ proxies:
 
 [Общие поля](./index.md)
 
-## username / password
+## username
 
-Имя пользователя и пароль для аутентификации NaiveProxy.
+Имя пользователя для аутентификации NaiveProxy.
 
-## <span class="concord-new-field">quic</span>
+## password
 
-Когда включено, используется HTTP/3 (QUIC), иначе — HTTP/2. По умолчанию отключено.
+Пароль для аутентификации NaiveProxy.
 
-## udp / udp-over-tcp
+## quic
 
-UDP поддерживается только при одновременной установке общего поля `udp: true` и `udp-over-tcp: true`; трафик передаётся через UDP-over-TCP.
+Определяет, использовать ли HTTP/3 (QUIC). При включении используется QUIC, иначе HTTP/2; по умолчанию отключено.
+
+## udp
+
+Узел поддерживает UDP только тогда, когда общее поле `udp` установлено в `true` и одновременно задано `udp-over-tcp: true`.
+
+## udp-over-tcp
+
+Также требует сочетания с `udp: true`; когда оба параметра включены, UDP-трафик передаётся через UDP-over-TCP.
 
 ## udp-over-tcp-version
 
-Версия протокола UDP-over-TCP: `1` или `2`. По умолчанию: `2`.
+Версия протокола UDP-over-TCP: допустимые значения `1` или `2`, по умолчанию `2`.
 
-## <span class="concord-new-field">insecure-concurrency</span>
+## insecure-concurrency
 
-Количество параллельно поддерживаемых соединений. По умолчанию: `1`. Новые туннели по очереди распределяются по этим соединениям; значения меньше `1` обрабатываются как `1`.
+Количество параллельных соединений, поддерживаемых одновременно, по умолчанию `1`; новые туннели по очереди распределяются между ними; значения меньше `1` считаются равными `1`.
 
 ## headers
 
-Дополнительные заголовки запроса CONNECT; ключи — имена заголовков, значения — строки.
+Дополнительные заголовки, отправляемые с запросом CONNECT: ключ — имя заголовка, значение — строка.
 
-## <span class="concord-new-field">stream-receive-window</span>
+## stream-receive-window
 
-Окно приёма для каждого потока HTTP/2, в байтах. Значение `0` или отсутствие поля означает значение по умолчанию (128 MiB).
+Размер окна приёма каждого потока в HTTP/2 (в байтах). При значении `0` или отсутствии поля используется значение по умолчанию — 128 MiB.
 
-## <span class="concord-new-field">quic-session-receive-window</span>
+## quic-session-receive-window
 
-Окно приёма сессии QUIC, в байтах. Значение `0` или отсутствие поля означает значение по умолчанию. Действует только при `quic: true`.
+Размер окна приёма QUIC-сессии (в байтах). При `0` или отсутствии поля используется значение по умолчанию; действует только при `quic: true`.
 
-## <span class="concord-new-field">quic-congestion-control</span>
+## quic-congestion-control
 
-Алгоритм контроля перегрузки QUIC: `bbr`, `cubic` или `reno`. Если поле не указано, используется алгоритм по умолчанию. Действует только при `quic: true`.
+Алгоритм управления перегрузкой для QUIC: допустимые значения `bbr`, `cubic`, `reno`. Если поле пустое, используется алгоритм по умолчанию; действует только при `quic: true`.
 
 ## Поля TLS
 
-Поля `sni`, `skip-cert-verify`, `name-cert-verify`, `fingerprint` и `ech-opts` см. в разделе [Конфигурация TLS](./tls.md).
+Значения параметров TLS, таких как `sni`, `skip-cert-verify`, `name-cert-verify`, `fingerprint`, `ech-opts`, см. в разделе [Конфигурация TLS](./tls.md).

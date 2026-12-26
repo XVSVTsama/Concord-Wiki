@@ -1,10 +1,10 @@
 ---
-description: "Модули MITM в Concord: строки комментариев и ключи #!name, #!desc, #!author, #!icon, #!homepage, #!category, #!system и #!tag."
+description: "MITM в Concord: строки комментариев и ключи #!name, #!desc, #!author, #!icon, #!homepage, #!category, #!system и #!tag."
 ---
 
-# <span class="concord-new-title">`#!name` / `#!desc` / `#!author` / `#!icon` / `#!homepage` / `#!category` / `#!arguments-desc` / `#!system` / `#!tag`</span> <span class="concord-new-badge">✦ Новое в Concord</span>
+# Комментарии и ключи #!
 
-## <span class="concord-new-field">Строки комментариев</span> {#meta-comments}
+## Строки комментариев {#meta-comments}
 
 ```text
 # …
@@ -13,44 +13,44 @@ description: "Модули MITM в Concord: строки комментарие�
 // …
 ```
 
-### <span class="concord-new-field">Строки объявлений #!</span> {#meta-declarations}
+### Строки объявлений #! {#meta-declarations}
 
-### <span class="concord-new-field">#!name=example</span> {#meta-name}
+### #!name=example {#meta-name}
 
-Имя модуля.
+Задаёт отображаемое имя модуля.
 
-### <span class="concord-new-field">#!desc=example</span> {#meta-desc}
+### #!desc=example {#meta-desc}
 
-Описание.
+Задаёт краткое описание модуля.
 
-### <span class="concord-new-field">#!author=example</span> {#meta-author}
+### #!author=example {#meta-author}
 
-Автор.
+Указывает автора модуля.
 
-### <span class="concord-new-field">#!icon=https://example.com/icon.png</span> {#meta-icon}
+### #!icon=https://example.com/icon.png {#meta-icon}
 
-Значок.
+Задаёт URL значка модуля.
 
-### <span class="concord-new-field">#!homepage=https://example.com/</span> {#meta-homepage}
+### #!homepage=https://example.com/ {#meta-homepage}
 
-Домашняя страница.
+Задаёт адрес домашней страницы модуля.
 
-### <span class="concord-new-field">#!category=example</span> {#meta-category}
+### #!category=example {#meta-category}
 
-Категория.
+Задаёт категорию, к которой относится модуль.
 
-### <span class="concord-new-field">#!arguments-desc=example</span> {#meta-arguments-desc}
+### #!arguments-desc=example {#meta-arguments-desc}
 
-Описание аргументов.
+Описывает назначение параметров, объявленных модулем.
 
-### <span class="concord-new-field">#!system=iOS</span> {#meta-system}
+### #!system=iOS {#meta-system}
 
-Целевые системы
+Этот ключ служит только для отображения системы, на которую рассчитан модуль; он не включает и не отключает модуль. Вступает ли модуль в силу, определяется `#!requirement`.
 
-### <span class="concord-new-field">#!tag=example</span> {#meta-tag}
+### #!tag=example {#meta-tag}
 
-Категория Loon; категория, когда `#!category` не дан
+Категория для Loon; если модуль не задаёт `#!category`, в качестве категории используется `#!tag`.
 
-### <span class="concord-new-field">Значения ключей</span> {#meta-values}
+### Значения ключей {#meta-values}
 
-Для этих ключей первое непустое значение является значением. `\n` в значении — перевод строки.
+Для каждого ключа берётся первое непустое значение, последующие повторные объявления игнорируются; `\n` в значении преобразуется в перевод строки.

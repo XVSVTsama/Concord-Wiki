@@ -2,7 +2,7 @@
 description: "Строка перезаписи url-rewrite MITM в Concord: замена URL, перенаправления и действия отклонения."
 ---
 
-# <span class="concord-new-title">url-rewrite</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#url-rewrite}
+# url-rewrite {#url-rewrite}
 
 ```text
 ^https://old\.example\.com/(.*)$ https://new.example.com/$1 header
@@ -15,100 +15,100 @@ description: "Строка перезаписи url-rewrite MITM в Concord: з�
 ^https://api\.example\.com/ "(?i)^User-Agent: .*OldApp" url-and-header reject-200
 ```
 
-Выполняется только первая совпавшая строка. Имена действий признаются только в нижнем регистре. Действие по умолчанию `header`, переписать URL и продолжать отправку `_` — заполнитель на месте URL замены, эффект тот же. Выполняется, когда совпадают и URL, и текст заголовков запроса
+`url-rewrite` выполняет только первое совпавшее правило. Имена действий чувствительны к регистру и должны быть записаны строчными буквами; если действие опущено, по умолчанию используется `header` — замена цели запроса на URL замены с последующей отправкой. Действиям отклонения URL замены не нужен; вместо него можно указать заполнитель `_`. При `url-and-header` правило выполняется только при совпадении и URL, и текста заголовков запроса.
 
-## <span class="concord-new-field">Область замены</span> {#url-rewrite-replacement-scope}
+## Область замены {#url-rewrite-replacement-scope}
 
 ```text
 ^https://api\.example\.com/v1/ https://api.example.com/v2/ header
 ```
 
-URL замены заменяет только совпавшую часть, несовпавший текст до и после сохраняется. Могут использоваться ссылки на группы захвата.
+Перезапись URL заменяет только первый совпавший фрагмент; несопоставленное содержимое до и после него сохраняется без изменений. В тексте замены можно ссылаться на группы захвата.
 
-## <span class="concord-new-field">`header` / `302` / `307`</span> {#url-rewrite-with-replacement}
+## Действия с URL замены {#url-rewrite-with-replacement}
 
-`header`, `302`, `307` URL замены обязателен и не равен `_`.
+`header`, `302` и `307` требуют действительный URL замены, и вместо него нельзя указывать `_`.
 
-## <span class="concord-new-field">`reject` / `reject-200` / `reject-img` / `reject-tinygif` / `reject-dict` / `reject-array`</span> {#url-rewrite-reject-actions}
+## Действия без URL замены {#url-rewrite-reject-actions}
 
-Эти действия не несут URL замены.
+`reject`, `reject-200`, `reject-img`, `reject-tinygif`, `reject-dict` и `reject-array` не используют URL замены и сразу формируют ответ.
 
-## <span class="concord-new-field">После header</span> {#after-header-action}
+## После header {#after-header-action}
 
-После перезаписи `header` совпадение Map Local проверяется по новому URL. `url-rewrite` повторно не выполняется.
+После изменения цели действием `header` последующее сопоставление Map Local проверяется по новому URL; сам список `url-rewrite` повторно не выполняется.
 
-## <span class="concord-new-field">После отклонения или перенаправления</span> {#after-reject-or-redirect}
+## После отклонения или перенаправления {#after-reject-or-redirect}
 
-Отклонения и перенаправления отвечают напрямую. Map Local и последующие этапы больше не выполняются.
+Действия отклонения и перенаправления сразу формируют ответ; Map Local, обработка тела запроса и последующие этапы больше не выполняются.
 
-## <span class="concord-new-field">header</span> {#header}
+## header {#header}
 
 ```text
 ^https://old\.example\.com/(.*)$ https://new.example.com/$1 header
 ```
 
-Переписать URL запроса и продолжать отправку, не уведомляя клиента
+Только заменяет цель запроса на URL замены и продолжает отправку; клиент не получает ни перенаправления, ни какого-либо уведомления.
 
-## <span class="concord-new-field">302</span> {#302}
+## 302 {#302}
 
 ```text
 ^https://api\.example\.com/v1/ https://api.example.com/v2/ 302
 ```
 
-Ответить 302, `Location` — URL замены, тело пустое
+Сразу возвращает код состояния 302 с `Location`, равным URL замены, и пустым телом.
 
-## <span class="concord-new-field">307</span> {#307}
+## 307 {#307}
 
 ```text
 ^https://api\.example\.com/v1/ https://api.example.com/v2/ 307
 ```
 
-Ответить 307, в остальном как `302`
+Сразу возвращает код состояния 307, `Location` также равен URL замены, тело пустое.
 
-## <span class="concord-new-field">reject</span> {#reject}
+## reject {#reject}
 
 ```text
 ^https://tracker\.example\.com/ _ reject
 ```
 
-Ответить пустым ответом 404, наверх не отправлять
+Возвращает пустой ответ с кодом состояния 404; запрос не отправляется на вышестоящий сервер.
 
-## <span class="concord-new-field">reject-200</span> {#reject-200}
+## reject-200 {#reject-200}
 
 ```text
 ^https://api\.example\.com/ _ reject-200
 ```
 
-Ответить пустым ответом 200
+Возвращает пустой ответ с кодом состояния 200.
 
-## <span class="concord-new-field">reject-img</span> {#reject-img}
+## reject-img {#reject-img}
 
 ```text
 ^https://ads\.example\.com/banner reject-img
 ```
 
-Ответить 200 с GIF 1×1, `Content-Type: image/gif`
+Возвращает 200, тело — изображение GIF 1×1, с `Content-Type: image/gif`.
 
-## <span class="concord-new-field">reject-tinygif</span> {#reject-tinygif}
+## reject-tinygif {#reject-tinygif}
 
 ```text
 ^https://ads\.example\.com/banner reject-tinygif
 ```
 
-Ответить 200 с GIF 1×1, `Content-Type: image/gif`
+`reject-tinygif` работает так же, как `reject-img`: возвращает 200 и GIF 1×1 с `Content-Type: image/gif`.
 
-## <span class="concord-new-field">reject-dict</span> {#reject-dict}
+## reject-dict {#reject-dict}
 
 ```text
 ^https://ads\.example\.com/ reject-dict
 ```
 
-Ответить 200 с `{}`, `Content-Type: application/json`
+Возвращает 200, тело — `{}`, `Content-Type` — `application/json`.
 
-## <span class="concord-new-field">reject-array</span> {#reject-array}
+## reject-array {#reject-array}
 
 ```text
 ^https://ads\.example\.com/list reject-array
 ```
 
-Ответить 200 с `[]`, `Content-Type: application/json`
+Возвращает 200, тело — `[]`, `Content-Type` — `application/json`.

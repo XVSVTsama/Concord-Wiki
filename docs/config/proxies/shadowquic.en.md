@@ -1,6 +1,6 @@
 # ShadowQUIC
 
-Based on QUIC; UDP is enabled by default.
+ShadowQUIC is carried over QUIC, with UDP enabled by default.
 
 ```{.yaml linenums="1"}
 proxies:
@@ -12,8 +12,8 @@ proxies:
   password: password
   # sni: example.com
   # alpn: [h3]
-  # quic-versions: [v1] # default [v1]
-  # udp-over-stream: false # UDP over stream, default false
+  # quic-versions: [v1] # 默认 [v1]
+  # udp-over-stream: false # UDP over stream，默认 false
   # keep-alive-interval: 10000
   # congestion-controller: cubic
   # up: 100 Mbps 
@@ -28,72 +28,72 @@ proxies:
 
 ```
 
-[Common fields](./index.md)
+[Common Fields](./index.md)
 
 ## username
 
-Authentication username; may be empty.
+Username used for authentication; may be left empty.
 
 ## password
 
-Authentication password; may be empty.
+Password used for authentication; may be left empty.
 
 ## sni
 
-SNI used in the TLS handshake.
+The SNI name sent during the TLS handshake.
 
 ## alpn
 
-Application-layer protocol negotiation list. Default: `h3`.
+ALPN negotiation list; default `h3`.
 
 ## quic-versions
 
-List of QUIC versions (array of strings); supported values include `v1`. Default: `[v1]`. The list must contain `v1`.
+String array of QUIC versions; available values include `v1`, default `[v1]`; the list must contain `v1`.
 
 ## udp-over-stream
 
-Carries UDP over streams (UDP over stream). Disabled by default.
+Whether to carry UDP over streams (UDP over stream); disabled by default.
 
 ## keep-alive-interval
 
-Interval for sending keepalive heartbeat packets, in milliseconds.
+How often keepalive heartbeat packets are sent, in milliseconds.
 
 ## congestion-controller
 
-Congestion control algorithm: `cubic`, `new_reno`, `bbr`, `bbr_meta_v1`, or `bbr_meta_v2`. Default: `cubic`.
+Congestion control algorithm; can be `cubic`, `new_reno`, `bbr`, `bbr_meta_v1`, or `bbr_meta_v2`, default `cubic`.
 
 ## up
 
-Client upload speed. When set together with `down`, Brutal rate control is negotiated, capped at the receive rate reported by the server; a negotiation reply asking for automatic rate falls back to BBR.
+Upload speed declared by the client. When set together with `down`, Brutal rate control is negotiated, and the actual sending rate is capped by the receive rate reported back by the server; if the peer responds asking to use automatic rate, it falls back to BBR.
 
 ## down
 
-Download speed requested by the client, sent to the server as a receive-rate request; the server's send rate does not exceed its `up`. With only `down` set, this side's sending does not enter Brutal and falls back to BBR.
+Download speed requested by the client from the server, reported as the receive rate; the server uses it to limit its sending rate to no more than its own `up`. When only `down` is specified, Brutal is not enabled in the local sending direction, and BBR is used instead.
 
 ## cwnd
 
-Initial BBR congestion window size (in packets). Default: `32`. Used only by the BBR family (`bbr`/`bbr_meta_v1`/`bbr_meta_v2` and the BBR that Brutal falls back to).
+Initial BBR congestion window size in packets; default `32`. It is used only by BBR-family algorithms (`bbr`, `bbr_meta_v1`, `bbr_meta_v2`, and the BBR used after falling back from Brutal).
 
 ## bbr-profile
 
-BBR aggressiveness: `standard`, `conservative`, or `aggressive`. Effective when congestion control is a BBR variant (`bbr`/`bbr_meta_v1`/`bbr_meta_v2`) or Brutal falls back to BBR.
+How aggressive BBR is; can be `standard`, `conservative`, or `aggressive`. It takes effect when the congestion control is a BBR variant (`bbr`, `bbr_meta_v1`, `bbr_meta_v2`) or when Brutal falls back to BBR.
 
 ## max-datagram-frame-size
 
-Maximum datagram frame size, in bytes. Default: `1400`.
+Maximum datagram frame size, in bytes; default `1400`.
 
 ## max-open-streams
 
-Maximum number of simultaneously open streams. Default: `1024`.
+Maximum number of streams allowed to be open simultaneously; default `1024`.
 
 ## recv-window-conn
 
-Receive window per stream; `0` uses the internal default.
+Receive window for a single stream; when set to `0`, the core's internal default is used.
 
 ## recv-window
 
-Connection-level receive window; `0` uses the internal default.
+Connection-level receive window; when set to `0`, the core's internal default is used.
 
 ## disable-mtu-discovery
 
-Disables path MTU discovery. Disabled by default. When enabled, a fixed MTU size is used.
+Disables path MTU discovery; default false. When enabled, packets are sent with a fixed MTU value.

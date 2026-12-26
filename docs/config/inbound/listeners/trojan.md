@@ -65,27 +65,31 @@ listeners:
 ## [通用字段](./index.md)
 
 TLS 字段见[通用字段](./index.md#tls)。
-`reality-config`、`shadow-tls`、`jls-config` 与普通 TLS 互斥，只能启用一种，完整字段见[通用字段](./index.md#security)。
+普通 TLS、`reality-config`、`shadow-tls`、`jls-config` 四者互斥，只能启用一种；完整字段见[通用字段](./index.md#security)。
 
-`allow-insecure` 不为 `true` 时，至少需要填写 `certificate` 和 `private-key`、`shadow-tls`、`jls-config`、`reality-config`、`ss-option` 中的一项。
+如果 `allow-insecure` 不是 `true`，那么 `certificate` 与 `private-key`、`shadow-tls`、`jls-config`、`reality-config`、`ss-option` 至少要有一项配置，否则入站会被跳过。
 
 ## 协议配置
 
 ### users
 
-用户列表，必填。每项含 `password`，`username` 可缺省。匹配到的用户名可用于 `IN-USER` 规则。
+用户列表，必填。每项必须有 `password`，`username` 可以省略；认证通过的用户名可用于 `IN-USER` 规则。
 
 ### ss-option
 
-在 Trojan 之外再套一层 Shadowsocks。`enabled: true` 时开启，`password` 必填。
+在 Trojan 之外多套一层 Shadowsocks；只有 `enabled: true` 才生效，并且此时 `password` 必须填写。
 #### ss-option.method
 
-`method` 可选值 `aes-128-gcm`、`aes-256-gcm`、`aes-128-ccm`、`aes-256-ccm`、`chacha20-ietf-poly1305`、`xchacha20-ietf-poly1305` 等，也可写 `AEAD_AES_128_GCM` 形式的名称。留空为 `aes-128-gcm`。
+`method` 可填 `aes-128-gcm`、`aes-256-gcm`、`aes-128-ccm`、`aes-256-ccm`、`chacha20-ietf-poly1305`、`xchacha20-ietf-poly1305` 等，也支持 `AEAD_AES_128_GCM` 这种写法。留空按 `aes-128-gcm` 处理。
 
-### ws-path / grpc-service-name
+### ws-path
 
-传输层字段，见[通用字段](./index.md#carriers)。
+WebSocket 传输的配置字段，见[通用字段](./index.md#carriers)。
+
+### grpc-service-name
+
+gRPC 传输的配置字段，见[通用字段](./index.md#carriers)。
 
 ### allow-insecure
 
-允许在没有 TLS 或其他安全封装时提供服务，默认 `false`。
+设为 `true` 时，允许在没有 TLS 或其他安全封装的情况下提供服务；默认 `false`。

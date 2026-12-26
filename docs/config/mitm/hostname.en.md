@@ -2,20 +2,20 @@
 description: "Concord MITM: hostname, hostname-disabled, skip-server-cert-verify, skip-server-cert-verify-hostname, client-source-address, auto-quic-block, and h2."
 ---
 
-# <span class="concord-new-title">hostname / hostname-disabled / skip-server-cert-verify / skip-server-cert-verify-hostname / client-source-address / auto-quic-block / h2</span> <span class="concord-new-badge">✦ New in Concord</span>
+# hostname
 
-## <span class="concord-new-field">hostname</span> {#hostname}
+## hostname {#hostname}
 
 ```{.yaml linenums="1"}
 mitm:
   hostname:
-    - "*.example.com"
     - "-ads.example.com"
+    - "*.example.com"
 ```
 
-The list of hosts to decrypt, empty by default. HTTPS hosts not written here are not decrypted.
+The list of server names to decrypt, empty by default; unlisted HTTPS connections are not decrypted. Matching proceeds in entry order, and the first matching entry wins, so an exclusion entry placed after a broader entry may not take effect in time. When matching by target address, bare include entries cover ports 80 and 443; when TCP/TLS interception matches a sniffed hostname or the ClientHello SNI, bare entries can match any port.
 
-### <span class="concord-new-field">`*.example.com, api.example.com`</span> {#hostname-语法}
+### `*.example.com, api.example.com` {#hostname-语法}
 
 ```yaml
 hostname:
@@ -23,84 +23,84 @@ hostname:
   - "API.EXAMPLE.COM"
 ```
 
-Entries differing only in case are equivalent. Token entries carry no port.
+Hostnames are case-insensitive, and a line may also contain multiple entries separated by commas. A token entry beginning with `<` describes only a host category and cannot take a port.
 
-#### <span class="concord-new-field">-</span> {#hostname-exclude}
+#### - {#hostname-exclude}
 
 ```yaml
 - "-ads.example.com"
 ```
 
-Exclusion.
+A leading `-` on an entry excludes matching hosts from decryption.
 
-#### <span class="concord-new-field">:8443</span> {#hostname-port}
+#### :8443 {#hostname-port}
 
 ```yaml
 - "api.example.com:8443"
 - "[fd7a::1]:8443"
 ```
 
-Restricts the entry to that port.
+Append `:port` after the hostname to make the entry effective only for that port; IPv6 addresses must be wrapped in square brackets.
 
-#### <span class="concord-new-field">&lt;ip-address&gt;</span> {#hostname-ip-address}
+#### &lt;ip-address&gt; {#hostname-ip-address}
 
 ```yaml
 - "<ip-address>"
 - "-<ip-address>"
 ```
 
-`<ip-address>` means servers connected to directly by IP address, with no SNI name.
+`<ip-address>` matches servers connected to directly by IP address whose TLS handshake carries no server name; adding `-` excludes such connections.
 
-#### <span class="concord-new-field">&lt;ipv4-address&gt;</span> {#hostname-ipv4-address}
+#### &lt;ipv4-address&gt; {#hostname-ipv4-address}
 
 ```yaml
 - "<ipv4-address>"
 - "-<ipv4-address>"
 ```
 
-`<ipv4-address>` means servers connected to directly by IPv4 address, with no SNI name.
+`<ipv4-address>` matches only servers connected to directly by IPv4 address with no SNI name; adding `-` excludes them.
 
-#### <span class="concord-new-field">&lt;ipv6-address&gt;</span> {#hostname-ipv6-address}
+#### &lt;ipv6-address&gt; {#hostname-ipv6-address}
 
 ```yaml
 - "<ipv6-address>"
 - "-<ipv6-address>"
 ```
 
-`<ipv6-address>` means servers connected to directly by IPv6 address, with no SNI name.
+`<ipv6-address>` matches only servers connected to directly by IPv6 address with no SNI name; adding `-` excludes them.
 
-#### <span class="concord-new-field">&lt;simple-hostname&gt;</span> {#hostname-simple-hostname}
+#### &lt;simple-hostname&gt; {#hostname-simple-hostname}
 
 ```yaml
 - "<simple-hostname>"
 - "-<simple-hostname>"
 ```
 
-`<simple-hostname>` means a name without a dot.
+`<simple-hostname>` matches a simple hostname without a dot (not an IP address and not a hostname with a domain); adding `-` excludes it.
 
-#### <span class="concord-new-field">api.example.com.</span> {#hostname-trailing-dot}
+#### api.example.com. {#hostname-trailing-dot}
 
 ```yaml
 - "api.example.com."
 - "api.example.com"
 ```
 
-Equivalent to no trailing `.`.
+A trailing root dot is stripped when the entry is parsed, so the two spellings match identically.
 
-#### <span class="concord-new-field">fd7a::1</span> {#hostname-bare-ipv6}
+#### fd7a::1 {#hostname-bare-ipv6}
 
 ```yaml
 - "fd7a::1"
 - "[fd7a::1]:8443"
 ```
 
-Does not restrict the port.
+A bare IPv6 address has no port restriction and applies to all ports; the bracketed form above is used to limit the port.
 
-## <span class="concord-new-field">hostname-disabled</span> {#hostname-disabled}
+## hostname-disabled {#hostname-disabled}
 
-A list, empty by default.
+The list of entries to remove from `hostname`, empty by default.
 
-### <span class="concord-new-field">Entries identical to hostname</span> {#hostname-disabled-identical}
+### Entries identical to hostname {#hostname-disabled-identical}
 
 ```yaml
 hostname:
@@ -109,9 +109,9 @@ hostname-disabled:
   - "*.example.com"
 ```
 
-Entries identical to an entry in `hostname` no longer take effect. Identity includes the `-` exclusion marker and port.
+Any entry written in exactly the same form in `hostname` (including entries merged in from modules) is removed and no longer participates in matching; “identical” here compares the `-` exclusion marker, the host spelling, and the port restriction together.
 
-### <span class="concord-new-field">Entries written differently</span> {#hostname-disabled-different}
+### Entries written differently {#hostname-disabled-different}
 
 ```yaml
 hostname:
@@ -120,7 +120,7 @@ hostname-disabled:
   - "*.example.com"
 ```
 
-`hostname` entries that differ in writing and are only covered by an entry here still take effect.
+If a `hostname` entry is only covered in matching scope while its written form differs, it is not removed and continues to work as usual.
 
 ## skip-server-cert-verify {#skip-server-cert-verify}
 
@@ -128,30 +128,30 @@ hostname-disabled:
 skip-server-cert-verify: true
 ```
 
-A boolean, `true/false`, default `false`. When on, upstream server certificates are not verified.
+Whether to skip upstream server certificate verification. A boolean, default `false`; when enabled, the peer certificate is no longer verified when connecting to upstream over TLS.
 
-## <span class="concord-new-field">skip-server-cert-verify-hostname</span> {#skip-server-cert-verify-hostname}
+## skip-server-cert-verify-hostname {#skip-server-cert-verify-hostname}
 
 ```yaml
 skip-server-cert-verify-hostname:
   - "api.example.com"
 ```
 
-A list, empty by default. When `skip-server-cert-verify` is off, this lists hosts individually exempted from verification.
+Hostnames individually exempted from upstream certificate verification, empty by default, written in the same syntax as `hostname`. Only when `skip-server-cert-verify` is `false` does this list decide which hosts are not verified.
 
-## <span class="concord-new-field">client-source-address</span> {#client-source-address}
+## client-source-address {#client-source-address}
 
-A list, empty by default.
+The list of client sources allowed to decrypt, empty by default.
 
-### <span class="concord-new-field">Empty list</span> {#client-source-address-empty}
+### Empty list {#client-source-address-empty}
 
 ```yaml
 client-source-address: []
 ```
 
-An empty list means all clients.
+When left empty, the scope is all clients.
 
-### <span class="concord-new-field">Source addresses and CIDRs</span> {#client-source-address-cidr}
+### Source addresses and CIDRs {#client-source-address-cidr}
 
 ```yaml
 client-source-address:
@@ -159,32 +159,32 @@ client-source-address:
   - "-192.168.1.10"
 ```
 
-Once filled in, only clients from these source addresses or CIDRs are decrypted for.
+Once specified, only matching source IPs or CIDRs are decrypted; adding `-` before an address excludes it, and exclusions take precedence over inclusions.
 
-### <span class="concord-new-field">TUN source</span> {#client-source-address-tun}
+### TUN source {#client-source-address-tun}
 
-Under TUN, local applications have the TUN address as their source. When only other clients are listed, local traffic is not decrypted.
+With a TUN inbound, connections made by local applications have the TUN address as their source; if only other client addresses are listed here, local traffic itself is not decrypted.
 
-## <span class="concord-new-field">auto-quic-block</span> {#auto-quic-block}
+## auto-quic-block {#auto-quic-block}
 
 ```yaml
 auto-quic-block: true
 ```
 
-A boolean, default `true`.
+A boolean, default `true`; prevents matched hosts from bypassing decryption via QUIC over UDP.
 
-### <span class="concord-new-field">true</span> {#auto-quic-block-true}
+### true {#auto-quic-block-true}
 
-When TLS can be decrypted and the source satisfies `client-source-address`, all new UDP flows to the hosts and ports matched by `hostname` are dropped. Whether or not the payload is QUIC, clients then use decryptable TCP/TLS.
+When TLS decryption is available and the source satisfies `client-source-address`, new UDP flows whose target host and port match `hostname` are dropped, prompting the client to fall back to decryptable TCP/TLS. The decision is made after QUIC sniffing finishes: it uses the sniffed hostname when one is read and otherwise the target address, together with the destination port. It does not require the flow to be QUIC; any new UDP flow matching the target is dropped.
 
-### <span class="concord-new-field">hostname entries without a port</span> {#auto-quic-block-no-port}
+### hostname entries without a port {#auto-quic-block-no-port}
 
-`hostname` entries without a port cover only ports 80 and 443.
+The `auto-quic-block` check uses ordinary `hostname` matching and does not widen bare entries to other ports for sniffed names, so bare include entries cover only ports 80 and 443.
 
-## <span class="concord-new-field">h2</span> {#h2}
+## h2 {#h2}
 
 ```yaml
 h2: true
 ```
 
-A boolean, `true/false`, default `false`. When on, HTTP/2 is offered to clients; it is always offered to servers.
+Whether to offer HTTP/2 to clients, a boolean, default `false`. When enabled, client-side TLS can negotiate `h2`; connections to upstream servers usually offer HTTP/2 as well, and only requests that need an HTTP upgrade use HTTP/1.1.

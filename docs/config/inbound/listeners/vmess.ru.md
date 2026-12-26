@@ -20,7 +20,7 @@ listeners:
     # client-auth-cert: ./client-ca.crt
     # ech-key: |
     #   -----BEGIN ECH KEYS-----
-    #...
+    #   ...
     #   -----END ECH KEYS-----
     # reality-config: # взаимоисключающе с certificate / private-key
     #   dest: test.com:443
@@ -60,17 +60,21 @@ listeners:
 ## [Общие поля](./index.md)
 
 Поля TLS см. в [общих полях](./index.md#tls).
-`reality-config`, `shadow-tls` и `jls-config` взаимоисключающи с обычным TLS; включить можно только одно. Полный список полей см. в [общих полях](./index.md#security).
+`reality-config`, `shadow-tls`, `jls-config` и обычный TLS взаимоисключающи — выбрать можно только одно; полный список полей см. в [общих полях](./index.md#security).
 
 ## Настройки протокола
 
 ### users
 
-Список пользователей, обязательно. Каждая запись содержит `uuid`; `username` можно опустить.
+Список пользователей, обязателен; каждая запись должна содержать `uuid`, а `username` можно опустить.
 Совпавшее имя пользователя можно использовать в правилах `IN-USER`.
 
-Серверная сторона проверяет запросы способом AEAD.
+Серверная сторона проверяет запросы методом AEAD.
 
-### ws-path / grpc-service-name
+### ws-path
 
-Поля транспорта; см. [общие поля](./index.md#carriers).
+Описание полей транспорта WebSocket см. в [общих полях](./index.md#carriers).
+
+### grpc-service-name
+
+Описание полей транспорта gRPC см. в [общих полях](./index.md#carriers).

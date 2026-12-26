@@ -1,10 +1,10 @@
 ---
-description: "Concord MITM modules: comment lines and the #!name, #!desc, #!author, #!icon, #!homepage, #!category, #!system, and #!tag keys."
+description: "Concord MITM: comment lines and the #!name, #!desc, #!author, #!icon, #!homepage, #!category, #!system, and #!tag keys."
 ---
 
-# <span class="concord-new-title">`#!name` / `#!desc` / `#!author` / `#!icon` / `#!homepage` / `#!category` / `#!arguments-desc` / `#!system` / `#!tag`</span> <span class="concord-new-badge">✦ New in Concord</span>
+# Comments and #! Keys
 
-## <span class="concord-new-field">Comment lines</span> {#meta-comments}
+## Comment lines {#meta-comments}
 
 ```text
 # …
@@ -13,44 +13,44 @@ description: "Concord MITM modules: comment lines and the #!name, #!desc, #!auth
 // …
 ```
 
-### <span class="concord-new-field">#! declaration lines</span> {#meta-declarations}
+### #! declaration lines {#meta-declarations}
 
-### <span class="concord-new-field">#!name=example</span> {#meta-name}
+### #!name=example {#meta-name}
 
-Module name.
+Sets the module's display name.
 
-### <span class="concord-new-field">#!desc=example</span> {#meta-desc}
+### #!desc=example {#meta-desc}
 
-Description.
+Sets a short description for the module.
 
-### <span class="concord-new-field">#!author=example</span> {#meta-author}
+### #!author=example {#meta-author}
 
-Author.
+Records the module author.
 
-### <span class="concord-new-field">#!icon=https://example.com/icon.png</span> {#meta-icon}
+### #!icon=https://example.com/icon.png {#meta-icon}
 
-Icon.
+Specifies the URL of the module icon.
 
-### <span class="concord-new-field">#!homepage=https://example.com/</span> {#meta-homepage}
+### #!homepage=https://example.com/ {#meta-homepage}
 
-Homepage.
+Specifies the module's homepage address.
 
-### <span class="concord-new-field">#!category=example</span> {#meta-category}
+### #!category=example {#meta-category}
 
-Category.
+Specifies the category the module belongs to.
 
-### <span class="concord-new-field">#!arguments-desc=example</span> {#meta-arguments-desc}
+### #!arguments-desc=example {#meta-arguments-desc}
 
-Argument description.
+Describes the purpose of the parameters declared by the module.
 
-### <span class="concord-new-field">#!system=iOS</span> {#meta-system}
+### #!system=iOS {#meta-system}
 
-Target systems
+This key is only for displaying the system the module targets; it does not enable or disable the module. Whether the module is in effect is determined by `#!requirement`.
 
-### <span class="concord-new-field">#!tag=example</span> {#meta-tag}
+### #!tag=example {#meta-tag}
 
-Loon's category; the category when `#!category` is not given
+Category information used by Loon; when the module does not provide `#!category`, `#!tag` is used as the category.
 
-### <span class="concord-new-field">Key values</span> {#meta-values}
+### Key values {#meta-values}
 
-For these keys, the first non-empty value is the value. `\n` in a value is a line break.
+Each key takes its first non-empty value, and later duplicate declarations are ignored; `\n` in a value is converted into a line break.

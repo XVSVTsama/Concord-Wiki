@@ -1,7 +1,7 @@
 # Tunnel
 
-端口转发入站，监听端口收到的流量转发到固定目标。
-转发连接按 `rules`（或通用字段 `rule` / `proxy`）出站。
+`tunnel` 入站把监听端口收到的流量转发到固定目标。
+转发的连接和其他入站一样，交由全局 `rules` 或通用字段 `rule`、`proxy` 选择出站。
 
 ```{.yaml linenums="1"}
 listeners:
@@ -20,10 +20,10 @@ listeners:
 
 ### network
 
-监听的网络类型，必填，`tcp`、`udp` 的列表。`network`、`target` 缺键在配置加载时校验。
+必填项，说明要监听哪些网络，值为 `tcp`、`udp` 组成的列表。配置加载时就会检查 `network` 与 `target` 是否存在。
 
 ### target
 
-转发目标地址，必填，格式为 `主机:端口`；该格式在入站构建时校验。
+必填的转发目标，写作 `主机:端口`；这个格式要到构建入站时才会校验。
 
-顶层 `tunnels` 是端口转发，参阅 [Tunnel](../../tunnels.md)。
+顶层 `tunnels` 用来配置同类端口转发，详见 [Tunnel](../../tunnels.md)。

@@ -1,14 +1,16 @@
-# <span class="concord-new-title">MITM 键</span> <span class="concord-new-badge">✦ Concord 新增</span> {#mitm-keys}
+# MITM 键 {#mitm-keys}
 
-### <span class="concord-new-title">键形</span> {#key-form}
+Quantumult X 片段用一组键配置 MITM：要解密的主机、主机禁用列表、上游证书校验、HTTP/2 开关以及允许解密的客户端来源。`hostname`、`skip_validating_cert`、`skip_src_ip` 可写在裸行或 `[mitm]` 段内；`hostname-disabled`、`h2`、`skip-server-cert-verify`、`client-source-address` 只在 `[mitm]` 段内读取。`skip_dst_ip` 不被采用，`p12`、`passphrase` 等由宿主管理的证书键会被忽略。
+
+### 键形 {#key-form}
 
 ```text
 hostname = *.example.com
 ```
 
-键名不分大小写。
+键值行写成 `名 = 值`，键名不区分大小写，等号两侧的空白会在读取时去掉；缺少等号的行无法解析。
 
-### <span class="concord-new-title">裸行或 `[mitm]` 段</span> {#bare-or-mitm}
+### 裸行或 `[mitm]` 段 {#bare-or-mitm}
 
 ```text
 hostname = *.example.com
@@ -16,190 +18,194 @@ skip_validating_cert = true
 skip_src_ip = 192.168.1.10
 ```
 
-`hostname`、`skip_validating_cert` 与 `skip_src_ip` 位于裸行或 `[mitm]` 段内。
+`hostname`、`skip_validating_cert` 与 `skip_src_ip` 写在裸行或 `[mitm]` 段内都会被读取。
 
-### <span class="concord-new-title">`[mitm]` 段内</span> {#in-mitm-section}
+### `[mitm]` 段内 {#in-mitm-section}
 
-### <span class="concord-new-title">省略的键</span> {#omitted-key}
+`hostname-disabled`、`h2`、`skip-server-cert-verify` 与 `client-source-address` 只有放进 `[mitm]` 段才生效；`hostname`、`skip_validating_cert`、`skip_src_ip` 放在该段中也同样有效。
 
-省略的键对应的配置设置保持不变。
+### 省略的键 {#omitted-key}
 
-## <span class="concord-new-title">`hostname`</span> {#hostname}
+片段里没有出现的键不会修改对应配置项。
+
+## `hostname` {#hostname}
 
 ```text
 hostname = *.example.com, api.example.org, -ads.example.com
 hostname = api.example.org:8443
 ```
 
-### <span class="concord-new-title">主机列表</span> {#hostname-list}
+### 主机列表 {#hostname-list}
 
-条目语法同配置的 [`hostname`](../../hostname.md#hostname)。
+值是以逗号分隔的主机条目列表，条目写法与配置的 [`hostname`](../../hostname.md#hostname) 一致。主机名比较不区分大小写，末尾的点会被去掉；单个格式错误的条目会被报告并跳过，其余条目仍会生效。
 
-### <span class="concord-new-title">`*`、`?` 通配</span> {#hostname-wildcard}
+### `*`、`?` 通配 {#hostname-wildcard}
 
 ```text
 hostname = *.example.com
 hostname = api?.example.org
 ```
 
-### <span class="concord-new-title">`-` 前缀</span> {#hostname-exclude}
+条目中的 `*` 匹配零个或多个字符，`?` 匹配一个字符；通配可以跨过点号，因此 `*.example.com` 能匹配多级子域名。
+
+### `-` 前缀 {#hostname-exclude}
 
 ```text
 hostname = *.example.com, -ads.example.com
 ```
 
-`-` 前缀排除该条目。
+条目前加 `-` 表示排除，命中的主机不会解密。列表按顺序取首个匹配条目；覆盖更宽的条目位于排除项之前时会先命中。
 
-### <span class="concord-new-title">`api.example.org:8443`</span> {#hostname-port}
+### `api.example.org:8443` {#hostname-port}
 
 ```text
 hostname = api.example.org:8443
 ```
 
-只解密 `api.example.org` 的 8443 端口。
+条目带 `:端口` 时只对该端口生效，例如只解密 `api.example.org` 的 8443 端口。不带端口的普通条目通常覆盖 443 与 80，若从流量中读到了服务器名则会放宽到任意端口；不带端口的排除条目则覆盖所有端口。
 
-### <span class="concord-new-title">默认</span> {#hostname-default}
+### 默认 {#hostname-default}
 
-默认是空，本片段不增加要解密的主机。
+默认值为空，本片段不增加任何要解密的主机。
 
-### <span class="concord-new-title">`mitm.hostname`</span> {#hostname-target}
+### `mitm.hostname` {#hostname-target}
 
-条目落入 `mitm.hostname`，与配置自身的条目合并，写进来的 HTTPS 主机被解密。
+条目并入 `mitm.hostname`，与配置自身的条目一起决定哪些 HTTPS 主机会被解密。
 
-### <span class="concord-new-title">合并位置标记</span> {#hostname-marks}
+### 合并位置标记 {#hostname-marks}
 
-值首可带 `%INSERT%`、`%APPEND%` 标记，标记决定条目在合并列表中的位置，见下两节。
+`hostname` 行的值首可带 `%INSERT%` 或 `%APPEND%` 标记，标记决定条目在合并后的 `hostname` 列表中的位置，见下面两节。
 
-### <span class="concord-new-title">多行累积</span> {#hostname-accumulate}
+### 多行累积 {#hostname-accumulate}
 
-多个 `hostname` 行的条目按行序累积。
+多个 `hostname` 行的条目按行序累积，不会相互覆盖。
 
-### <span class="concord-new-title">免校验范围</span> {#hostname-verify-range}
+### 免校验范围 {#hostname-verify-range}
 
-本键的条目同时是 `skip_validating_cert` 与 `skip-server-cert-verify` 免校验的主机范围。
+启用 `skip_validating_cert` 或 `skip-server-cert-verify` 时，本键中的非排除条目（全 `*` 条目除外）同时构成上游证书免校验的主机范围。
 
-### <span class="concord-new-title">`%INSERT%`</span> {#insert}
+### `%INSERT%` {#insert}
 
 ```text
 hostname = %INSERT% *.example.com
 ```
 
-`%INSERT%` 的条目位于配置 `hostname` 之后、其他模块的追加行之前。
+带 `%INSERT%` 的条目排在配置自身 `hostname` 之后、所有模块的追加条目之前；多个插入行按模块和行序排列。
 
-### <span class="concord-new-title">`%APPEND%`</span> {#append}
+### `%APPEND%` {#append}
 
 ```text
 hostname = %APPEND% *.example.com
 ```
 
-`%APPEND%` 或不带标记的条目位于配置 `hostname` 与全部 `%INSERT%` 行之后。
+带 `%APPEND%` 以及不带标记的条目都位于配置 `hostname` 和全部 `%INSERT%` 行之后，按模块与行序追加。
 
-## <span class="concord-new-title">`skip_validating_cert`</span> {#skip-validating-cert}
+## `skip_validating_cert` {#skip-validating-cert}
 
 ```text
 skip_validating_cert = true
 ```
 
-### <span class="concord-new-title">`true`</span> {#skip-validating-cert-true}
+### `true` {#skip-validating-cert-true}
 
-`true` 不分大小写，免校验，其他值不免校验。
+只有写成 `true`（不区分大小写）才启用免校验；其他取值不会启用。
 
-### <span class="concord-new-title">默认</span> {#skip-validating-cert-default}
+### 默认 {#skip-validating-cert-default}
 
-默认不免校验，上游服务器证书按配置的设置校验。
+默认不启用，上游服务器证书按配置原有设置校验。
 
-### <span class="concord-new-title">免校验主机</span> {#skip-validating-cert-hosts}
+### 免校验主机 {#skip-validating-cert-hosts}
 
-写 `true` 时，本片段 `hostname` 中排除条目与全 `*` 条目之外的条目命中的主机，落入 `mitm.skip-server-cert-verify-hostname`，这些主机的上游服务器证书不校验。
+写 `true` 时，本片段 `hostname` 中排除条目与全 `*` 条目之外的主机条目会进入 `mitm.skip-server-cert-verify-hostname`，这些主机的上游服务器证书不再校验。
 
-### <span class="concord-new-title">全 `*` 条目</span> {#skip-validating-cert-star}
+### 全 `*` 条目 {#skip-validating-cert-star}
 
-`*` 条目本身不产生免校验的主机。
+全 `*` 条目本身不产生免校验主机；与之并列的其他具名条目仍各自按上面的规则生效。
 
-### <span class="concord-new-title">与 `skip-server-cert-verify` 同一开关</span> {#skip-validating-cert-switch}
+### 与 `skip-server-cert-verify` 同一开关 {#skip-validating-cert-switch}
 
-与 `skip-server-cert-verify` 是同一个开关，任一键写 `true` 即免校验，另一键写其他值不抵消。
+它与 `skip-server-cert-verify` 是同一个开关：任一键写 `true` 都会按本片段的 `hostname` 授权免校验，另一键写其他值不会抵消。
 
-## <span class="concord-new-title">`skip_src_ip`</span> {#skip-src-ip}
+## `skip_src_ip` {#skip-src-ip}
 
 ```text
 skip_src_ip = 192.168.1.10, 192.168.1.11
 ```
 
-### <span class="concord-new-title">IP 列表</span> {#skip-src-ip-list}
+### IP 列表 {#skip-src-ip-list}
 
-空条目不计。
+值是逗号分隔的来源地址或 CIDR 列表，空条目不计入。
 
-### <span class="concord-new-title">默认</span> {#skip-src-ip-default}
+### 默认 {#skip-src-ip-default}
 
-默认是空，不按来源排除。
+默认值为空，不按来源排除任何客户端。
 
-### <span class="concord-new-title">`mitm.client-source-address`</span> {#skip-src-ip-target}
+### `mitm.client-source-address` {#skip-src-ip-target}
 
-所列每个地址作为一条 `-` 排除条目落入 `mitm.client-source-address`，与 `client-source-address` 键的条目按行序合并。
+列出的每个地址会以 `-` 排除条目的形式落入 `mitm.client-source-address`，并与 `client-source-address` 写的条目按行序合并。
 
-### <span class="concord-new-title">所列来源</span> {#skip-src-ip-sources}
+### 所列来源 {#skip-src-ip-sources}
 
-来源为所列地址的客户端不解密，其余来源的判定同 `client-source-address`。
+来源为所列地址的客户端不解密；其他来源如何判定与 `client-source-address` 一致。
 
-## <span class="concord-new-title">`hostname-disabled`</span> {#hostname-disabled}
+## `hostname-disabled` {#hostname-disabled}
 
 ```text
 [mitm]
 hostname-disabled = ads.example.com
 ```
 
-### <span class="concord-new-title">主机列表</span> {#hostname-disabled-list}
+### 主机列表 {#hostname-disabled-list}
 
-条目语法同 `hostname`。
+条目写法与 `hostname` 相同，包括通配符、`-` 前缀与端口。
 
-### <span class="concord-new-title">默认</span> {#hostname-disabled-default}
+### 默认 {#hostname-disabled-default}
 
-默认是空，不停用任何条目。
+默认值为空，不停用任何主机条目。
 
-### <span class="concord-new-title">`mitm.hostname-disabled`</span> {#hostname-disabled-target}
+### `mitm.hostname-disabled` {#hostname-disabled-target}
 
-条目落入 `mitm.hostname-disabled`，跟在配置对应列表之后，值首的 `%APPEND%`、`%INSERT%` 标记不改变位置。
+条目进入 `mitm.hostname-disabled`，接在配置对应列表之后；值首的 `%INSERT%`、`%APPEND%` 标记不会改变位置。
 
-### <span class="concord-new-title">完全相同的条目</span> {#hostname-disabled-identical}
+### 完全相同的条目 {#hostname-disabled-identical}
 
 ```text
 hostname = ads.example.com
 hostname-disabled = ads.example.com
 ```
 
-合并后的 `hostname` 中，与本键条目完全相同的条目不再生效，完全相同包括 `-` 排除标记与端口。
+合并后的 `hostname` 列表中，与本键条目完全相同的条目不再生效；“完全相同”包括 `-` 排除标记与端口。
 
-### <span class="concord-new-title">仅被覆盖的条目</span> {#hostname-disabled-covered}
+### 仅被覆盖的条目 {#hostname-disabled-covered}
 
-仅被本键条目覆盖、写法不同的 `hostname` 条目仍生效。
+只被本键条目覆盖、写法不同的 `hostname` 条目仍然生效；只有写法完全相同的条目才会被移除。
 
-### <span class="concord-new-title">多行累积</span> {#hostname-disabled-accumulate}
+### 多行累积 {#hostname-disabled-accumulate}
 
-多个本键行的条目按行序累积。
+写多行本键时，各行列出的条目按先后顺序接续累积。
 
-## <span class="concord-new-title">`h2`</span> {#h2}
+## `h2` {#h2}
 
 ```text
 [mitm]
 h2 = true
 ```
 
-### <span class="concord-new-title">`true`</span> {#h2-true}
+### `true` {#h2-true}
 
-`true` 不分大小写，开启，其他值不开启。
+只有 `true`（不区分大小写）会开启该开关，其他取值不生效。
 
-### <span class="concord-new-title">默认</span> {#h2-default}
+### 默认 {#h2-default}
 
-默认本片段不开启，`mitm.h2` 保持配置的设置。
+不写该键时本片段不开启 HTTP/2，`mitm.h2` 保持配置原有设置。
 
-### <span class="concord-new-title">`mitm.h2`</span> {#h2-target}
+### `mitm.h2` {#h2-target}
 
-写 `true` 时落入 `mitm.h2`，对客户端提供 HTTP/2，对服务器始终提供 HTTP/2。
+写 `true` 时开启 `mitm.h2`，MITM 会对客户端提供 HTTP/2；发往上游的连接不受此开关影响，默认同时提供 HTTP/1.1 与 HTTP/2。
 
-### <span class="concord-new-title">不关闭配置的 `h2`</span> {#h2-no-off}
+### 不关闭配置的 `h2` {#h2-no-off}
 
-本键只决定本片段是否开启，不关闭配置中已经开启的 `h2`。
+本键只能开启开关：配置里已经开启的 `h2` 不会因片段省略该键或写其他值而被关闭。
 
 ## `skip-server-cert-verify` {#skip-server-cert-verify}
 
@@ -208,43 +214,49 @@ h2 = true
 skip-server-cert-verify = true
 ```
 
-### <span class="concord-new-title">`true`</span> {#skip-server-cert-verify-true}
+### `true` {#skip-server-cert-verify-true}
 
-`true` 不分大小写，免校验，其他值不免校验。
+只有 `true`（不区分大小写）生效，其他取值不会启用。
 
-### <span class="concord-new-title">默认</span> {#skip-server-cert-verify-default}
+### 默认 {#skip-server-cert-verify-default}
 
-### <span class="concord-new-title">免校验主机</span> {#skip-server-cert-verify-hosts}
+默认不启用，按配置原有设置校验上游服务器证书。
 
-### <span class="concord-new-title">与 `skip_validating_cert` 同一开关</span> {#skip-server-cert-verify-switch}
+### 免校验主机 {#skip-server-cert-verify-hosts}
 
-与 `skip_validating_cert` 同效、同一个开关，两键中任一写 `true` 即免校验，另一键写其他值不抵消。
+写 `true` 时，本片段 `hostname` 中排除条目与全 `*` 条目以外的条目所命中的主机会进入 `mitm.skip-server-cert-verify-hostname`，对这些主机的上游证书不校验。
 
-## <span class="concord-new-title">`client-source-address`</span> {#client-source-address}
+### 与 `skip_validating_cert` 同一开关 {#skip-server-cert-verify-switch}
+
+它与 `skip_validating_cert` 同效并共用同一个开关：两键里任一为 `true` 就生效，另一键写其他值不会抵消。
+
+## `client-source-address` {#client-source-address}
 
 ```text
 [mitm]
 client-source-address = 192.168.1.0/24, -192.168.1.10
 ```
 
-### <span class="concord-new-title">来源列表</span> {#client-source-address-list}
+### 来源列表 {#client-source-address-list}
 
-取值是逗号分隔的来源地址或 CIDR 列表，`-` 前缀为排除。
+值是逗号分隔的来源地址或 CIDR 列表，条目前加 `-` 表示排除；值首的 `%INSERT%`、`%APPEND%` 标记会被去掉。
 
-### <span class="concord-new-title">默认</span> {#client-source-address-default}
+### 默认 {#client-source-address-default}
 
-默认是空，全部来源的客户端都可解密。
+默认值为空，全部来源的客户端都可解密。
 
-### <span class="concord-new-title">`mitm.client-source-address`</span> {#client-source-address-target}
+### `mitm.client-source-address` {#client-source-address-target}
 
-条目落入 `mitm.client-source-address`，跟在配置对应列表之后，值首的 `%APPEND%`、`%INSERT%` 标记不改变位置。
+条目进入 `mitm.client-source-address`，接在配置对应列表之后，值首的 `%INSERT%`、`%APPEND%` 标记不改变位置。
 
-### <span class="concord-new-title">空值行</span> {#client-source-address-empty}
+### 空值行 {#client-source-address-empty}
 
-空值行不增加条目。
+值为空的 `client-source-address` 行不增加任何条目。
 
-### <span class="concord-new-title">非空列表</span> {#client-source-address-nonempty}
+### 非空列表 {#client-source-address-nonempty}
 
-列表非空时，只为命中的来源的客户端解密，`-` 条目命中的来源不解密。
+合并后的列表里只要写有不带 `-` 的普通条目，就只为被这些条目覆盖且未被 `-` 条目排除的来源解密；若没有普通条目，除 `-` 条目命中的来源外都可解密。
 
-### <span class="concord-new-title">与 `skip_src_ip` 合并</span> {#client-source-address-merge}
+### 与 `skip_src_ip` 合并 {#client-source-address-merge}
+
+`skip_src_ip` 列出的地址会作为 `-` 条目加入同一个 `mitm.client-source-address` 列表，与这里写的条目按片段中的行序一起生效；`-` 排除始终优先。

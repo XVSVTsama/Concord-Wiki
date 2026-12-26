@@ -1,6 +1,6 @@
-# <span class="concord-new-title">script</span> <span class="concord-new-badge">✦ New in Concord</span> {#http-script}
+# script {#http-script}
 
-Each item is a mapping whose `name` corresponds to the script code of the same-named [`script-providers`](script-providers.md#script-providers) item:
+`http.script` runs JavaScript in the request phase or response phase. Each item is a mapping that associates, through `name`, the same-named script in `script-providers`:
 
 ```yaml
 http:
@@ -12,66 +12,70 @@ http:
       timeout: 10
 ```
 
-## <span class="concord-new-field">name</span> {#script-name}
+## name {#script-name}
 
 ```yaml
       name: clean
 ```
 
-Type: string, required; the script name and `script-providers` key, the code coming from the same-named item's `url`, `path` or `payload`, and one `name` may appear in several items under different `match` and `type` values.
+Type: string, required. It is the script name and the key in `script-providers`; the script body comes from the same-named provider's `url`, `path`, or `payload`. The same `name` may appear in several items, bound to different `match` and `type` values. When an undeclared script name is referenced, that script item is ignored.
 
-## <span class="concord-new-field">type</span> {#script-type}
+## type {#script-type}
 
 ```yaml
       type: response
 ```
 
-Values: `request`, `response`, required; `request` runs before the request is sent, `response` after the response returns and before it reaches the client, and within one stage the first `match` hit runs and the rest do not.
+Values: `request` or `response`, required. `request` runs before the request is sent, and `response` runs after the response is received and before it is handed to the client; within one phase, only the first matching script in rule order runs.
 
-## <span class="concord-new-field">match</span> {#script-match}
+## match {#script-match}
 
 ```yaml
       match: ^https://api\.example\.com/
 ```
 
-Type: URL regex, required; it search-matches the full URL case-sensitively, and under `type: response` still matches the original request URL.
+Type: URL regex, required. The regex search-matches the full URL case-sensitively; for `type: response`, it matches the final upstream URL after request-phase processing has completed.
 
-## <span class="concord-new-field">require-body</span> {#script-require-body}
+## require-body {#script-require-body}
 
 ```yaml
       require-body: true
 ```
 
-Type: boolean, omitted meaning `false`; `true` waits for the full body before running, the body in `$request.body` or `$response.body`, `false` runs once headers arrive with no `body`, and `binary-mode` and `max-size` act only when the body is read.
+Type: boolean; when omitted it is `false`. When `true`, the script waits for the complete body to arrive before running, and the body is provided through `$request.body` or `$response.body`; when `false`, the body is not read and there is no `body` in the script. `binary-mode` and `max-size` take effect only when the body needs to be read. When the body exceeds the limit, its encoding cannot be handled, or in text mode the content cannot be read as text (such as gRPC or non-UTF-8), the script is skipped and the message continues as is; when the lower-level flow that reads the body fails, the failing stream is retained, and subsequent passthrough cannot be guaranteed.
 
-## <span class="concord-new-field">binary-mode</span> {#script-binary-mode}
+## binary-mode {#script-binary-mode}
 
 ```yaml
       binary-mode: true
 ```
 
-Type: boolean, omitted meaning `false`; it decides the form of `body`, a string when `false` and an `ArrayBuffer` when `true`.
+Type: boolean; when omitted it is `false`. It determines the form of the body in the script: a string when `false`, a `Uint8Array` when `true`.
 
-## <span class="concord-new-field">max-size</span> {#script-max-size}
+## max-size {#script-max-size}
 
 ```yaml
       max-size: 1048576
 ```
 
-Type: integer (bytes); the cap on body the script can read, acting under `require-body: true`, omitted or `0` meaning the profile's `limits.max-body-size`, a positive value capping at that value and no more than `limits.body-buffer`, and `-1` taking the full `limits.body-buffer`.
+Type: integer, in bytes. It caps the body size the script can read and takes effect only with `require-body: true`: when omitted or set to `0`, the configuration item `limits.max-body-size` is used; a positive value sets the cap, never above `limits.body-buffer`; `-1` uses the full `limits.body-buffer`.
 
-## <span class="concord-new-field">timeout</span> {#script-timeout}
+## timeout {#script-timeout}
 
 ```yaml
       timeout: 10
 ```
 
-Type: number (seconds), decimals allowed, omitted meaning the script default timeout of `5` seconds; the per-run timeout including waiting before the run, capped at `60` seconds for HTTP scripts with larger values counting as `60`, the scheduled-script cap being [`cron` `timeout`](cron.md#cron-timeout).
+Type: number, in seconds, decimals allowed. When omitted, the default of 5 seconds is used; it limits the duration of one script run, including the time spent waiting for an available script execution slot. HTTP scripts have a cap of 60 seconds, and larger values are treated as 60; for the scheduled script cap, see [`cron`'s `timeout`](cron.md#cron-timeout).
 
-## <span class="concord-new-field">argument</span> {#script-argument}
+## argument {#script-argument}
 
 ```yaml
       argument: "region=${args.region}"
 ```
 
-Type: string, omitted meaning empty; the argument passed to the script, read as `$argument`, with `${args.<name>}` first substituted per the [fill rules](arguments.md#args-fill), the example ending as `region=` plus the chosen `region` value.
+Type: string; when omitted, `$argument` is not defined in the script. This is the argument passed to the script, read by the script through `$argument`; if it contains `${args.<name>}`, it is first expanded according to the [fill rules](arguments.md#args-fill). For example, after the user selects a region, the sample yields `region=` followed by the corresponding region value.
+
+## $done {#script-done}
+
+The `$done` return forms of request scripts and response scripts differ by phase: a request script may modify the URL, request headers, and request body, or directly provide a response or abort the flow; a response script may modify the status code, response headers, response body, and trailers, or abort. For the full description, see [`$done` return results](../../runtime-done.md#done-http-request). When a response script's `require-body` is `false`, if `$done` returns a `body`, the exchange is aborted.

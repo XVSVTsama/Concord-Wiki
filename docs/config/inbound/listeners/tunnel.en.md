@@ -1,7 +1,7 @@
 # Tunnel
 
-Port forwarding inbound: traffic received on the listen port is forwarded to a fixed target.
-Forwarded connections go out according to `rules` (or the common fields `rule` / `proxy`).
+The `tunnel` inbound forwards traffic received on its listen port to a fixed target.
+Forwarded connections, like those of other inbounds, have their outbound chosen by the global `rules` or by the common fields `rule` and `proxy`.
 
 ```{.yaml linenums="1"}
 listeners:
@@ -9,7 +9,7 @@ listeners:
     type: tunnel
     port: 10816
     listen: 0.0.0.0
-    # routing-mark: 0 # set routing-mark on the listening socket (Linux / Android only)
+    # routing-mark: 0 # sets routing-mark on the listening socket (Linux / Android only)
     network: [tcp, udp]
     target: target.com:443
 ```
@@ -20,10 +20,10 @@ listeners:
 
 ### network
 
-Network types to listen on, required; a list of `tcp` and `udp`. Missing `network` and `target` keys are checked when the configuration loads.
+Required; describes which networks to listen on, as a list composed of `tcp` and `udp`. Whether `network` and `target` are present is checked when the configuration is loaded.
 
 ### target
 
-Forwarding target address, required, in `host:port` format; the format is checked when the inbound is built.
+Required forwarding target, written as `host:port`; this format is only validated when the inbound is built.
 
-The top-level `tunnels` is port forwarding; see [Tunnel](../../tunnels.md).
+The top-level `tunnels` configures the same kind of port forwarding; see [Tunnel](../../tunnels.md) for details.

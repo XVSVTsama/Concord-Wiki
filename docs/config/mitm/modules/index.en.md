@@ -1,8 +1,8 @@
 ---
-description: "Concord MITM modules: recognition, merge order and module-policy for the Surge, Loon, Quantumult X and Stash formats."
+description: "Concord MITM: module recognition, merge order, and module-policy for the Surge, Loon, Quantumult X, and Stash formats."
 ---
 
-# <span class="concord-new-title">Modules</span> <span class="concord-new-badge">✦ New in Concord</span> {#index}
+# Modules {#index}
 
 ```{.yaml linenums="1"}
 mitm:
@@ -22,9 +22,9 @@ mitm:
         hostname = %APPEND% *.example.com
 ```
 
-`mitm.modules` lists modules. Concord reads modules in the Surge, Loon, Quantumult X and Stash formats. One of `path` and `text` is given.
+`mitm.modules` lists the modules to load. Concord can read modules in four formats: Surge, Loon, Quantumult X, and Stash. A single module's content comes from either `path` or `text`.
 
-## <span class="concord-new-field">Surge</span> {#format-surge}
+## Surge {#format-surge}
 
 ```text
 #!name=example
@@ -32,33 +32,33 @@ mitm:
 hostname = %APPEND% *.example.com
 ```
 
-`.sgmodule`, sectioned text, `#!arguments` declares arguments. [Surge modules](surge/index.md)
+Surge modules are usually `.sgmodule` files in a sectioned text format, and parameters can be declared with `#!arguments`. See [Surge modules](surge/index.md) for details.
 
-## <span class="concord-new-field">Loon</span> {#format-loon}
+## Loon {#format-loon}
 
 ```text
 [Rewrite]
 ```
 
-Plugin: Surge sections plus `[Rewrite]`, `[Argument]` and new-style lines. [Loon plugins](loon/index.md)
+Besides Surge-style sections, Loon plugins add `[Rewrite]`, `[Argument]`, and new-style rule lines. See [Loon plugins](loon/index.md) for details.
 
-## <span class="concord-new-field">Quantumult X</span> {#format-quantumult-x}
+## Quantumult X {#format-quantumult-x}
 
 ```text
 [rewrite_local]
 ```
 
-Snippet: bare lines and sections such as `[rewrite_local]`. [Quantumult X snippets](quantumult-x/index.md)
+Quantumult X snippets can contain both bare lines without a section header and sections such as `[rewrite_local]`. See [Quantumult X snippets](quantumult-x/index.md) for details.
 
-## <span class="concord-new-field">Stash</span> {#format-stash}
+## Stash {#format-stash}
 
 ```text
 http:
 ```
 
-`.stoverride`, YAML override. [Stash overrides](stash/index.md). The format is recognized from the content; see [Format recognition](recognition.md#recognition).
+Stash modules use the `.stoverride` YAML override format; see [Stash overrides](stash/index.md). The format is determined from content characteristics; see [Format recognition](recognition.md#recognition) for the exact rules.
 
-## <span class="concord-new-field">name</span> {#name}
+## name {#name}
 
 ```yaml
 modules:
@@ -66,13 +66,13 @@ modules:
     path: example.sgmodule
 ```
 
-The module name, a string, empty by default, unique among modules.
+The module name, a string, empty by default, and must be unique across all modules. If a later module duplicates an existing name, that module does not take effect.
 
-## <span class="concord-new-field">path</span> {#path}
+## path {#path}
 
-The module file path, a string with no default, relative to the `mitm/` directory under the home directory.
+The module file path, a string with no default value, resolved relative to the `mitm/` directory under the home directory.
 
-## <span class="concord-new-field">text</span> {#text}
+## text {#text}
 
 ```yaml
 modules:
@@ -82,9 +82,9 @@ modules:
       hostname = %APPEND% *.example.com
 ```
 
-The module's full text, a string with no default, written directly in the configuration. An alternative to `path`; if both are given, `text` takes precedence.
+The full text of the module written directly in the configuration, a string with no default value. If both `text` and `path` are present, the content of `text` takes precedence.
 
-## <span class="concord-new-field">enabled</span> {#enabled}
+## enabled {#enabled}
 
 ```yaml
 modules:
@@ -93,9 +93,9 @@ modules:
     enabled: false
 ```
 
-Whether the module is enabled, a boolean, on by default (`true`). When off (`false`), the module's content is not merged in, and remote files it references are not fetched.
+Whether the module is enabled, a boolean, `true` by default. When set to `false`, the module is still read, but its content is not merged into the effective configuration, and remote files it references are not downloaded.
 
-## <span class="concord-new-field">arguments</span> {#arguments}
+## arguments {#arguments}
 
 ```{.yaml linenums="1"}
 mitm:
@@ -107,25 +107,25 @@ mitm:
         on: true
 ```
 
-Parameter values passed to the module, a mapping, empty by default. Keys are parameter names and values are the values given to those parameters.
+The table of parameters passed to the module, a mapping, empty by default; keys are parameter names, and values are the values assigned to those parameters.
 
-### <span class="concord-new-field">Scalar values</span> {#arguments-scalars}
+### Scalar values {#arguments-scalars}
 
-Values serve as parameter values in text form. YAML scalars such as booleans and numbers count in their text form.
+All values are converted to text before being handed to the module; YAML scalars such as booleans and numbers are also converted in their textual form.
 
-### <span class="concord-new-field">null</span> {#arguments-null}
+### null {#arguments-null}
 
-A `null` parameter value is empty.
+When a parameter's value is `null`, an empty string is passed in.
 
-### <span class="concord-new-field">Parameter type</span> {#arguments-type}
+### Parameter type {#arguments-type}
 
-A parameter's type is decided by the module's own declaration; see the format pages.
+The type a parameter is ultimately interpreted as is determined by the module's own declaration; see the format pages for details.
 
-### <span class="concord-new-field">Declared parameters not given</span> {#arguments-default}
+### Declared parameters not given {#arguments-default}
 
-Declared parameters not given here take the declaration's default value.
+Parameters that the module has declared but that are not provided here fall back to the module's declared defaults.
 
-## <span class="concord-new-field">attachments</span> {#attachments}
+## attachments {#attachments}
 
 ```yaml
 modules:
@@ -135,48 +135,48 @@ modules:
       clean.js: clean.js
 ```
 
-A mapping from relative paths referenced by the module to files in the resource directory, empty by default. Keys are the relative paths written in the module, and values are file names in `mitm/resources/` under the home directory.
+Maps relative paths referenced by the module to actual files in the resource directory, empty by default. Keys are the relative paths written in the module, and values are the file names of those files under `mitm/resources/` in the home directory.
 
-### <span class="concord-new-field">Relative path references</span> {#attachments-references}
+### Relative path references {#attachments-references}
 
-scripts, Map Local files, jq files, rule sets Relative path references such as the above are mapped to actual files through this mapping.
+Relative path references such as script files, Map Local data files, jq files, and rule-set files are all resolved to actual files through this table.
 
-### <span class="concord-new-field">URL references</span> {#attachments-url-references}
+### URL references {#attachments-url-references}
 
-For `http://`/`https://` URL references, see [Remote files](merge-order.md#remote-files-ready).
+URL references starting with `http://` or `https://` are fetched automatically by the core; see [Remote files](merge-order.md#remote-files-ready).
 
-## <span class="concord-new-field">module-policy</span> {#module-policy}
+## module-policy {#module-policy}
 
 ```{.yaml linenums="1"}
 mitm:
   module-policy:
-    Proxy: proxy-group-name
+    Proxy: 节点组名
 ```
 
-`module-policy` is written under `mitm` and applies to all modules. A mapping from module policy names to configuration outbound names, empty by default.
+`module-policy` is under `mitm` and applies to all modules. It establishes the correspondence from module policy names to configuration outbound names, empty by default.
 
-### <span class="concord-new-field">Mapped names</span> {#module-policy-mapped}
+### Mapped names {#module-policy-mapped}
 
-Policy names in module rules are mapped through this to outbound names in the configuration.
+If a policy name that appears in module rules has a mapping here, the mapped outbound is used.
 
-### <span class="concord-new-field">Unmapped names</span> {#module-policy-unmapped}
+### Unmapped names {#module-policy-unmapped}
 
-Unmapped names correspond to outbounds of the same name.
+A name with no mapping is directly treated as an outbound with the same name; if the configuration has no such outbound either, rules referencing it are dropped.
 
-### <span class="concord-new-field">Built-in policies</span> {#module-policy-builtins}
+### Built-in policies {#module-policy-builtins}
 
-`DIRECT`, `REJECT`. Built-in policies such as the above are not mapped.
+These built-in policies take effect directly and bypass the `module-policy` mapping: `DIRECT`, `REJECT`, `REJECT-DROP`, `REJECT-NO-DROP`, `REJECT-TINYGIF`, `REJECT-IMG`, `REJECT-DICT`, `REJECT-ARRAY`, `REJECT-200`, `REJECT-VIDEO`.
 
-## <span class="concord-new-field">module-language</span> {#module-language}
+## module-language {#module-language}
 
 ```{.yaml linenums="1"}
 mitm:
   module-language: zh-Hans
 ```
 
-`module-language` sits under `mitm` and applies to all modules. A string, empty by default. The `LANGUAGE` variable of requirement expressions takes this value; see [Requirement expressions](requirement.md#requirement).
+`module-language` is under `mitm`, applies to all modules, is a string, and is empty by default. The `LANGUAGE` variable in module requirement expressions reads the value set here; see [Requirement expressions](requirement.md#requirement) for the syntax.
 
 - [`.sgmodule` / `[Rewrite]` / `[rewrite_local]` / `.stoverride`](recognition.md)
-- [`#!name` / `#!desc` / `#!author` / `#!icon` / `#!homepage` / `#!category` / `#!arguments-desc` / `#!system` / `#!tag`](meta.md)
+- [Comments and #! keys](meta.md)
 - [`#!requirement`](requirement.md)
 - [`modules`](merge-order.md)

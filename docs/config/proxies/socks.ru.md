@@ -19,16 +19,20 @@ proxies:
 
 [Общие поля](./index.md)
 
-## username / password
+## username
 
-Имя пользователя и пароль аутентификации SOCKS5.
+Имя пользователя для аутентификации SOCKS5.
+
+## password
+
+Пароль для аутентификации SOCKS5.
 
 ## tls
 
-Включает TLS снаружи соединения SOCKS5. По умолчанию отключено.
+Определяет, включать ли TLS поверх соединения SOCKS5; по умолчанию отключено.
 
-Поля TLS см. в разделе [Конфигурация TLS](./tls.md): `skip-cert-verify`, `name-cert-verify`, `fingerprint`, `certificate`, `private-key`.
+Связанные поля TLS: `skip-cert-verify`, `name-cert-verify`, `fingerprint`, `certificate`, `private-key`; подробнее см. в разделе [Конфигурация TLS](./tls.md).
 
 ## udp
 
-Передаёт UDP через UDP ASSOCIATE. По умолчанию отключено.
+Передаёт UDP через UDP ASSOCIATE; по умолчанию отключено.

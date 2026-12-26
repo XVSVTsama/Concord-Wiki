@@ -1,25 +1,25 @@
 ---
-description: "Concord MITM modules: recognizing Surge, Loon, Quantumult X, and Stash formats."
+description: "Concord MITM: recognition of the Surge, Loon, Quantumult X, and Stash formats."
 ---
 
-# <span class="concord-new-field">`.sgmodule` / `[Rewrite]` / `[rewrite_local]` / `.stoverride`</span> <span class="concord-new-badge">✦ New in Concord</span> {#recognition}
+# Format Recognition {#recognition}
 
-### <span class="concord-new-field">Stash</span> {#recognition-stash}
+### Stash {#recognition-stash}
 
-No line of the form `[…]`, readable as YAML, and the top level holds one of these keys: `http`, `script-providers`, `cron`, `rules`, `tiles`, `dns`, `hosts`
+The text has no section header of the form `[…]`, can be parsed as YAML, and its top level contains at least one of the keys `http`, `script-providers`, `cron`, `rules`, `tiles`, `dns`, `hosts`.
 
-### <span class="concord-new-field">Loon</span> {#recognition-loon}
+### Loon {#recognition-loon}
 
-One of these sections appears: `[Rewrite]`, `[Argument]`, `[Remote Rule]`, `[Plugin]`
+The text contains any one of the sections `[Rewrite]`, `[Argument]`, `[Remote Rule]`, `[Plugin]` (section names are case-insensitive).
 
-### <span class="concord-new-field">Quantumult X</span> {#recognition-quantumult-x}
+### Quantumult X {#recognition-quantumult-x}
 
-One of these sections appears: `[rewrite_local]`, `[filter_local]`, `[task_local]`, `[rewrite_remote]`, `[filter_remote]`, `[server_remote]`. Or a recognizable Quantumult X bare line appears before the first section.
+The text contains one of `[rewrite_local]`, `[filter_local]`, `[task_local]`, `[rewrite_remote]`, `[filter_remote]`, `[server_remote]`; or contains a bare line recognizable as Quantumult X before the first section appears.
 
-### <span class="concord-new-field">Surge</span> {#recognition-surge}
+### Surge {#recognition-surge}
 
-The default for other sectioned text.
+Sectioned text that does not meet the above conditions is treated as the Surge format by default.
 
-### <span class="concord-new-field">Sections across formats</span> {#recognition-cross-format}
+### Sections across formats {#recognition-cross-format}
 
-Surge sections also take effect in Loon plugins. `[MITM]` also takes effect in Quantumult X snippets.
+Format recognition does not prevent common sections from taking effect: Surge-style sections are also read in Loon plugins, and the `[MITM]` section also takes effect in Quantumult X snippets.

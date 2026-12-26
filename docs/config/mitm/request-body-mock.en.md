@@ -1,30 +1,30 @@
 ---
-description: "Concord MITM rewrite line request-body-mock: send fixed data upstream as the request body."
+description: "Concord MITM: rewrite line request-body-mock sends fixed data upstream as the request body."
 ---
 
-# <span class="concord-new-title">request-body-mock</span> <span class="concord-new-badge">✦ New in Concord</span> {#request-body-mock}
+# request-body-mock {#request-body-mock}
 
 ```text
 ^https://api\.example\.com/ping data-type=json data="{"ping":1}"
 ^https://api\.example\.com/upload data=payload.bin
 ```
 
-## <span class="concord-new-field">Parameters</span> {#request-body-mock-parameters}
+## Parameters {#request-body-mock-parameters}
 
-The parameters are the same as [`map-local`](map-local.md#map-local). The parameter set does not include `status-code`.
+Each rule accepts the same parameters as [`map-local`](map-local.md#map-local), except that `status-code` cannot be written here because no response is generated.
 
-## <span class="concord-new-field">First match</span> {#request-body-mock-first-match}
+## First match {#request-body-mock-first-match}
 
-Only the first matching line runs. Its data is sent upstream as the request body, including for requests that originally had no body.
+Likewise, only the first matching rule applies: the data supplied by the rule is sent upstream as the new request body, and is written even if the original request itself had no body.
 
-## <span class="concord-new-field">Request head sent upstream</span> {#request-body-mock-upstream-headers}
+## Request headers sent upstream {#request-body-mock-upstream-headers}
 
-Headers given by `header` replace original request headers of the same name. When no `Content-Type` is given, the request carries the `data-type` default.
+Headers given in `header` replace request headers of the same name; if `header` does not specify `Content-Type`, the request uses the default type corresponding to `data-type` (overriding any existing type).
 
-### <span class="concord-new-field">Headers no longer present</span> {#request-body-mock-removed-headers}
+### Headers no longer present {#request-body-mock-removed-headers}
 
-`Content-Encoding`, `Transfer-Encoding`, `Trailer`. The headers above are no longer present. The length matches the new body.
+`Content-Encoding`, `Transfer-Encoding`, and `Trailer` are removed and no longer sent with the request; `Content-Length` is reset to the actual length of the new body.
 
-## <span class="concord-new-field">Later stages</span> {#request-body-mock-later-stages}
+## Later stages {#request-body-mock-later-stages}
 
-The request body rewrite and request scripts after it see the replaced body.
+The request body rewrites and request scripts that run subsequently all see the replaced new body.

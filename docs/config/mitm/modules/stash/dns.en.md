@@ -1,4 +1,4 @@
-# <span class="concord-new-title">DNS service</span> <span class="concord-new-badge">✦ Introduced in Concord</span> {#dns}
+# DNS service {#dns}
 
 ```yaml
 dns:
@@ -10,11 +10,11 @@ dns:
     example.com: 8.8.8.8
 ```
 
-Undeclared keys leave the existing configuration unchanged.
+The module handles only the `nameserver`, `default-nameserver`, `fake-ip-filter`, and `nameserver-policy` keys below; other keys are ignored, and undeclared keys do not modify the existing configuration.
 
-## <span class="concord-new-title">`1.1.1.1` / `system` / `tls://dns.example.com`</span> {#server-forms}
+## Server addresses {#server-forms}
 
-Server addresses support system DNS, UDP, TCP, TLS, HTTPS, HTTP/3, QUIC, DHCP, and local response codes:
+Server addresses support bare IPv4/IPv6 (IPv4 may include a port; IPv6 with a port uses brackets), `system`, `syslib`, various transports with a scheme prefix, as well as `h3://` and local response-code forms:
 
 ```yaml
 dns:
@@ -35,11 +35,11 @@ dns:
     - h3://dns.example.com/dns-query
 ```
 
-`system` uses the system DNS; DoH3 uses an HTTPS address with `#h3=true` appended (quote it in YAML). `rcode://<code>` returns a DNS response code directly and can intercept domains in `nameserver-policy`.
+Except for `h3://`, a scheme-prefixed form requires the content after `://` to be non-empty and free of whitespace. Bare `system` or `syslib` is normalized to `system://`. At runtime, `dhcp://` is treated as system DNS: it does not start a DHCP client and does not bind the specified interface. `h3://` is converted to `https://...`: `#h3=true` is appended when there is no fragment, and `&h3=true` when a fragment already exists. `rcode://<code>` directly returns the corresponding DNS response code and can be used in `nameserver-policy` to intercept domains.
 
-## <span class="concord-new-title">`#!append` / `#!replace`</span> {#list-order}
+## List order {#list-order}
 
-For the three list keys (`nameserver`, `default-nameserver`, `fake-ip-filter`), order against the profile's corresponding list is decided by a trailing comment marker on the key line, and order within the list is the written order:
+For the three list keys `nameserver`, `default-nameserver`, and `fake-ip-filter`, a `#!replace` / `#!append` comment at the end of the key's line decides how the list is combined with the target configuration's list; the written order of elements within the list stays unchanged:
 
 ```yaml
 dns:
@@ -47,9 +47,9 @@ dns:
     - 1.1.1.1
 ```
 
-Unmarked, this list comes first and the profile's list after; with `#!append` the profile's list comes first and this list after; with `#!replace` only this list remains. `nameserver-policy` carries no such marker semantics.
+Without a marker, this list comes before the configuration's existing list; with `#!append`, it comes after the existing list; with `#!replace`, only this list remains. `nameserver-policy` does not take part in this list combination.
 
-## <span class="concord-new-field">nameserver</span> {#nameserver}
+## nameserver {#nameserver}
 
 ```yaml
 dns:
@@ -58,9 +58,9 @@ dns:
     - https://dns.example.com/dns-query
 ```
 
-Type: server list or single value, omitted leaving the profile's `dns.nameserver` unchanged; it lands in the profile's `dns.nameserver`, order decided by the key-line marker, above.
+Type: DNS server list; a single server may also be written; when omitted, the target configuration's `dns.nameserver` stays unchanged. These values are written to `dns.nameserver`, and their placement relative to the existing list is decided by the key-line marker, as above.
 
-## <span class="concord-new-field">default-nameserver</span> {#default-nameserver}
+## default-nameserver {#default-nameserver}
 
 ```yaml
 dns:
@@ -68,9 +68,9 @@ dns:
     - 223.5.5.5
 ```
 
-Type: server list or single value, omitted leaving the profile's `dns.default-nameserver` unchanged; it lands in the profile's `dns.default-nameserver` as the default servers used to resolve other DNS server domains, marker and order semantics as for `nameserver`.
+Type: server list or single value; when omitted, the target configuration's `dns.default-nameserver` stays unchanged. It is written to `dns.default-nameserver` and is the default server list used to resolve the domain names of other DNS servers. The final list must not be empty, and each entry must be a bare IP, with `system` as the exception; the key-line marker has the same effect as for `nameserver`.
 
-## <span class="concord-new-field">fake-ip-filter</span> {#fake-ip-filter}
+## fake-ip-filter {#fake-ip-filter}
 
 ```yaml
 dns:
@@ -78,9 +78,9 @@ dns:
     - "*.example.com"
 ```
 
-Type: list or single value, one domain pattern per item, omitted leaving the profile's `dns.fake-ip-filter` unchanged; it lands in the profile's `dns.fake-ip-filter`, matching domains bypassing fake-ip, each item entering the list as written in the profile's entry form, marker and order semantics as for `nameserver`.
+Type: list or single value, each item a domain matcher; when omitted, the target configuration's `dns.fake-ip-filter` stays unchanged. Entries enter `dns.fake-ip-filter` as written, with the same key-line marker and ordering rules as `nameserver`. An entry may use a `geosite:` or `rule-set:` prefix, after which several names may be separated by commas; ordinary entries are parsed as domain patterns. How a match is handled depends on the existing `fake-ip-filter-mode`: `blacklist` uses real-IP, `whitelist` uses fake-IP, and `rule` is decided by the rule action in the entry. This module only modifies the list and does not set the mode.
 
-## <span class="concord-new-field">nameserver-policy</span> {#nameserver-policy}
+## nameserver-policy {#nameserver-policy}
 
 ```yaml
 dns:
@@ -91,4 +91,4 @@ dns:
       - 10.0.0.54
 ```
 
-Type: mapping of domains to a server or server list, omitted adding no per-domain server entries; each item names the resolution servers for its domain and lands in the profile's `dns.nameserver-policy`, a single value and a one-item list being the same, and `server:` values in [`hosts`](hosts.md#hosts) land in the same place.
+Type: mapping; a key may be an exact domain, a wildcard domain, `geosite:`, or `rule-set:`, and the value is one DNS server or a server list. When one key maps to several servers, they are queried concurrently and the first available answer is used; multiple names may also be listed in one key separated by commas.

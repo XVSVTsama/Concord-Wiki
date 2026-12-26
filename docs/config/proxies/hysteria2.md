@@ -1,6 +1,6 @@
 # Hysteria2
 
-基于 QUIC，UDP 默认开启。TLS 强制启用。
+Hysteria2 同样基于 QUIC，默认启用 UDP，且强制使用 TLS。
 
 ```{.yaml linenums="1"}
 proxies:
@@ -23,11 +23,11 @@ proxies:
   sni: server.com
   skip-cert-verify: false
   name-cert-verify: example.com
-  fingerprint: xxxx # 配置指纹将实现 SSL Pining 效果, 可使用 openssl x509 -noout -fingerprint -sha256 -inform pem -in yourcert.pem 获取
+  fingerprint: xxxx # 服务端证书指纹，配置后启用证书指纹校验
   alpn:
     - h3
   # realm-opts:
-  #   enable: true # 必须手动开启
+  #   enable: true # 默认 false
   #   server-url: https://realm.hy2.io
   #   token: public
   #   realm-id: my-cabin-1f3a8c2e9b
@@ -35,7 +35,7 @@ proxies:
   #     - stun.nextcloud.com:3478
   #     - stun.sip.us:3478
   #     - global.stun.twilio.com:3478
-  #   # 下面支持填写针对server-url的TLS配置(sni, skip-cert-verify, name-cert-verify, fingerprint, certificate, private-key)
+  #   # 针对 server-url 的 TLS 配置（sni, skip-cert-verify, name-cert-verify, fingerprint, certificate, private-key）
   #   # skip-cert-verify： false
   #   # name-cert-verify: example.com
   #   # ......
@@ -52,92 +52,104 @@ proxies:
 
 ## ports
 
-配置后启用端口跳跃。格式为逗号分隔的端口与范围，如 `443,20000-30000`。`port` 与 `ports` 至少填写一项。
+设置后启用端口跳跃，格式是用逗号分隔的端口或端口区间，例如 `443,20000-30000`。`port` 与 `ports` 至少要给出一个。
 
 ## hop-interval
 
-端口跳跃间隔（字符串或整数），默认 `30` 秒，最小 `5`。
+端口切换的间隔，可写字符串或整数，默认 `30` 秒，下限为 `5` 秒。
 
-可填写 `"15-30"`，每次在范围内随机选取切换间隔。
+也可以写成 `"15-30"`，这样每次都会在该区间内随机决定下一次切换间隔。
 
 ## password
 
-认证密码。
+账号认证所用密码。
 
-## up/down
+## up
 
-`down` 作为期望接收速率告知服务端，`up` 为本地 Brutal 上行速率上限。服务端未回复 `auto` 且 `up` 非零时启用 Brutal，实际速率取服务端回复速率与 `up` 的较小者，回复为 `0` 或缺失时取 `up`；服务端回复 `auto` 或 `up` 为 `0` 时使用 BBR。不写单位时为 Mbps。
+本地 Brutal 的上行速率上限。只有在服务端未返回 `auto` 且 `up` 不为零时才会启用 Brutal；此时实际速率取服务端返回的速率与本项中的较小值，若服务端返回 `0` 或未返回速率，则直接采用 `up`。服务端返回 `auto` 或本项为 `0` 时改用 BBR。省略单位时按 Mbps 计算。
+
+## down
+
+作为期望的接收速率上报给服务端。未标单位时单位是 Mbps。
 
 ## obfs
 
-QUIC 流量混淆器类型，可选值 `salamander`/`gecko`。为空则禁用。
+QUIC 流量的混淆器类型，支持 `salamander` 和 `gecko`；留空表示不混淆。
 
 ## obfs-password
 
-QUIC 流量混淆器密码。
+供 QUIC 混淆器使用的密码。
 
 ## obfs-min-packet-size
 
-最小线上数据包大小，单位为字节。仅 `gecko` 时填写。
+线路上数据包的最小尺寸（字节），仅在混淆器为 `gecko` 时需要设置。
 
 ## obfs-max-packet-size
 
-最大线上数据包大小，单位为字节。仅 `gecko` 时填写。
+线路上数据包的最大尺寸（字节），仅在混淆器为 `gecko` 时需要设置。
 
 ## bbr-profile
 
-BBR 激进程度，可选值 `standard`/`conservative`/`aggressive`，默认 `standard`。Brutal 启用条件见 `up`/`down`。
+BBR 的激进程度，可取 `standard`、`conservative` 或 `aggressive`，默认 `standard`。Brutal 的启用条件参见前文 `up` 与 `down` 的说明。
 
 ## cwnd
 
-初始拥塞窗口（以数据包计），默认 `32`。
+拥塞窗口的初始值，按数据包个数计，默认 `32`。
 
 ## udp-mtu
 
-UDP 数据报的最大大小，`0` 或不填时使用默认值，单位为字节。
+单个 UDP 数据报可达到的最大字节数；为 `0` 或省略时采用内置默认值。
 
 ## realm-opts
 
-通过 realm 控制服务器与服务端建立连接（NAT 穿透）。启用时不能同时设置 `ports` 端口跳跃或 `dialer-proxy`。
+借助 realm 控制服务器完成与服务端的连接建立，用于 NAT 穿透。此项开启期间，不能同时使用 `ports` 端口跳跃或 `dialer-proxy`。
 
 ### realm-opts.enable
 
-必须手动开启，默认关闭。
+需要显式打开，默认处于关闭状态。
 
 ### realm-opts.server-url
 
-启用时必须，realm 控制服务器 URL，以 HTTP/1.1 访问。
+启用 realm 时必填，指向 realm 控制服务器的 URL；连接以 HTTP/1.1 发起。
 
 ### realm-opts.token
 
-控制服务器认证令牌。
+向控制服务器表明身份的认证令牌。
 
 ### realm-opts.realm-id
 
-realm 标识。
+本次接入使用的 realm 标识。
 
 ### realm-opts.stun-servers
 
-STUN 服务器列表（字符串数组），如 `stun.nextcloud.com:3478`。
+一组 STUN 服务器地址（字符串数组），例如 `stun.nextcloud.com:3478`。
 
 ### realm-opts TLS
 
-`server-url` 的 TLS 配置：`sni`、`skip-cert-verify`、`name-cert-verify`、`fingerprint`、`certificate`、`private-key`，含义见 [TLS 配置](./tls.md)。
+`server-url` 对应的 TLS 选项：`sni`、`skip-cert-verify`、`name-cert-verify`、`fingerprint`、`certificate`、`private-key`，各字段含义参见 [TLS 配置](./tls.md)。
 
 ### realm-opts.alpn
 
-忽略，ALPN 固定为 `http/1.1`。
+本项会被忽略，realm 连接的 ALPN 固定使用 `http/1.1`。
 
-## initial-stream-receive-window / max-stream-receive-window
+## initial-stream-receive-window
 
-单条流接收窗口的初始值与最大值，单位为字节。实际窗口取两者较大者，`0` 或不填时使用默认值。
+单条流接收窗口的起始值（字节）。最终窗口取本项与 `max-stream-receive-window` 中的较大值；填 `0` 或留空则按默认值处理。
 
-## initial-connection-receive-window / max-connection-receive-window
+## max-stream-receive-window
 
-连接级接收窗口的初始值与最大值，单位为字节。实际窗口取两者较大者，`0` 或不填时使用默认值。
+单条流接收窗口的上限（字节）。最终窗口取 `initial-stream-receive-window` 与本项中较大者；填 `0` 或留空则使用默认值。
+
+## initial-connection-receive-window
+
+连接级接收窗口的起始值（字节）。最终窗口取本项与 `max-connection-receive-window` 中较大者；`0` 或省略时采用默认值。
+
+## max-connection-receive-window
+
+连接级接收窗口的上限（字节）。最终窗口取 `initial-connection-receive-window` 与本项中的较大值；为 `0` 或省略时采用默认值。
 
 ## handshake-timeout
 
-握手超时时间，单位为秒，默认 `0`。
+握手等待超时，单位为秒，默认 `0`。
 
-单次拨号的等待以本值与外层连接剩余时间的较小者为限。`0` 表示仅使用外层连接超时。
+单次拨号最多等待本项给出的时间，同时也不能超过外层连接的剩余时间；设为 `0` 时仅受外层连接的超时约束。

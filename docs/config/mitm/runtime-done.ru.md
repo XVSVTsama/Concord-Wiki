@@ -1,20 +1,19 @@
 ---
-description: "API среды выполнения MITM в Concord: формы результата $done."
+description: "MITM в Concord: API среды выполнения — формы результата $done."
 ---
 
-# <span class="concord-new-field">$done</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#done}
+# $done {#done}
 
-`$done(value)` завершает запуск и даёт результат в форме, зависящей от типа. Берётся результат первого вызова.
+`$done(value)` завершает скрипт и передаёт результат; способ интерпретации `value` зависит от типа скрипта; действует только первый вызов, последующие вызовы игнорируются.
 
-строка, `ArrayBuffer` или его представление, объект, как тело JSON
+В HTTP-скриптах строка, переданная напрямую в `$done`, возвращается как тело; объект обрабатывается по полям `status`, `headers`, `body`, `bodyBytes` и т. п., где `body` может быть строкой, `ArrayBuffer` или представлением над ним. Для скриптов, не являющихся HTTP-скриптами, значение, переданное в `$done`, сохраняется в виде JSON-сериализации.
 
-Не-HTTP типы отвечают любым значением JSON.
+`rule` и `dns` должны возвращать описанный ниже объект с полями, тогда как `cron`, `event` и `generic` могут возвращать любое значение JSON.
 
-У всех типов скриптов есть эти объекты:
+Каждый запуск скрипта может обращаться к следующим глобальным объектам:
 
 - `$script`
 - `$environment`
-- `$argument`
 - `console`
 - `setTimeout`
 - `clearTimeout`
@@ -29,131 +28,131 @@ description: "API среды выполнения MITM в Concord: формы р
 - `btoa`
 - `atob`
 
-`$request`, `$response`, `$cronexp`, `$event`, `$trigger`, только ручные запуски, `$domain`, только `dns`
+`$argument` появляется только тогда, когда объявлен `argument` или `argument-json`, а разобранный результат не равен `null`; при передаче пустой строки он всё равно появляется. `$request` используется HTTP- и `rule`-скриптами, `$response` встречается только в скриптах ответа HTTP, `$cronexp` относится к скриптам по расписанию, `$event` — к скриптам событий, `$domain` — к DNS-скриптам, а `$trigger` предоставляется только при ручном запуске.
 
-### <span class="concord-new-field">http-request</span> {#done-http-request}
+### http-request {#done-http-request}
 
-#### <span class="concord-new-field">$done({})</span> {#done-request-empty}
+#### $done({}) {#done-request-empty}
 
 ```javascript
 $done({})
 ```
 
-Без изменений, запрос отправляется как обычно
+Возврат пустого объекта означает, что изменений нет, и запрос отправляется наверх как есть.
 
-#### <span class="concord-new-field">$done({url, headers, body})</span> {#done-request-object}
+#### $done({url, headers, body}) {#done-request-object}
 
 ```javascript
 $done({url, headers, body})
 ```
 
-Изменить URL, заголовки запроса, тело запроса; `path` может заменить `url` и изменить только путь
+Возвращённым объектом обновляются URL запроса, заголовки запроса и тело запроса; можно также указать `path`, чтобы изменить только путь и строку запроса.
 
-#### <span class="concord-new-field">$done("body")</span> {#done-request-body}
+#### $done("body") {#done-request-body}
 
 ```javascript
 $done("body")
 ```
 
-Изменить только тело запроса
+При прямом возврате строки она становится новым телом запроса.
 
-#### <span class="concord-new-field">$done({response: {status, headers, body}})</span> {#done-request-response}
+#### $done({response: {status, headers, body}}) {#done-request-response}
 
 ```javascript
 $done({response: {status, headers, body}})
 ```
 
-Не отправлять запрос, сразу ответить этим ответом; `status` и остальное можно также писать на верхнем уровне
+На этапе запроса можно сразу сформировать ответ и вернуть его, не обращаясь к вышестоящему серверу; `status`, `headers` и `body` помещаются в `response`, причём эти поля можно записать и прямо в объекте верхнего уровня.
 
-#### <span class="concord-new-field">$done({abort: true})</span> {#done-request-abort}
+#### $done({abort: true}) {#done-request-abort}
 
 ```javascript
 $done({abort: true})
 ```
 
-Прервать запрос
+Установка `abort: true` прерывает этот запрос.
 
-### <span class="concord-new-field">http-response</span> {#done-http-response}
+### http-response {#done-http-response}
 
-#### <span class="concord-new-field">$done({})</span> {#done-response-empty}
+#### $done({}) {#done-response-empty}
 
 ```javascript
 $done({})
 ```
 
-Без изменений, ответ как обычно передаётся клиенту
+Пустой объект означает, что ответ не изменяется, и исходный ответ как обычно возвращается клиенту.
 
-#### <span class="concord-new-field">$done({status, headers, body, trailers})</span> {#done-response-object}
+#### $done({status, headers, body, trailers}) {#done-response-object}
 
 ```javascript
 $done({status, headers, body, trailers})
 ```
 
-Изменить код статуса, заголовки ответа, тело ответа, хвосты; `status` можно также писать строкой вида `"HTTP/1.1 404 Not Found"`
+Возвращённым объектом перезаписываются код состояния, заголовки ответа, тело ответа и трейлеры; помимо числа, `status` может быть строкой вроде `"HTTP/1.1 404 Not Found"`, из которой при разборе берётся трёхзначный код состояния.
 
-#### <span class="concord-new-field">$done("body")</span> {#done-response-body}
+#### $done("body") {#done-response-body}
 
 ```javascript
 $done("body")
 ```
 
-Изменить только тело ответа
+При прямом возврате строки только тело ответа заменяется этой строкой.
 
-#### <span class="concord-new-field">$done({abort: true})</span> {#done-response-abort}
+#### $done({abort: true}) {#done-response-abort}
 
 ```javascript
 $done({abort: true})
 ```
 
-Прервать ответ
+Установка `abort: true` прерывает этот ответ.
 
-### <span class="concord-new-field">rule</span> {#done-rule}
+### rule {#done-rule}
 
 ```javascript
 $done({matched: true})
 ```
 
-`{matched: true/false}`
+Скрипт должен вернуть объект с логическим значением `matched`, показывающим, сработало ли правило.
 
-### <span class="concord-new-field">dns</span> {#done-dns}
+### dns {#done-dns}
 
 ```javascript
 $done({address: "1.2.3.4"})
 ```
 
-#### <span class="concord-new-field">address</span> {#done-dns-address}
+#### address {#done-dns-address}
 
-`{address}` даёт один адрес.
+С помощью `{address: "IP"}` вернуть один разрешённый адрес.
 
-#### <span class="concord-new-field">addresses</span> {#done-dns-addresses}
+#### addresses {#done-dns-addresses}
 
-`{addresses: [...]}` даёт несколько адресов.
+С помощью `{addresses: ["IP1", "IP2"]}` вернуть несколько адресов сразу.
 
-#### <span class="concord-new-field">ttl</span> {#done-dns-ttl}
+#### ttl {#done-dns-ttl}
 
-Можно включить `ttl`, в секундах.
+В результат можно добавить поле `ttl`; единица измерения — секунды, значение должно быть положительным.
 
-#### <span class="concord-new-field">server</span> {#done-dns-server}
+#### server {#done-dns-server}
 
-`{server}` называет DNS-сервер в виде IP или IP:порт. Порт по умолчанию 53.
+С помощью `{server}` указать, какому вышестоящему DNS-серверу передать обработку; можно записать IP или `IP:порт`, при отсутствии порта используется 53.
 
-#### <span class="concord-new-field">servers</span> {#done-dns-servers}
+#### servers {#done-dns-servers}
 
-`{servers: [...]}` называет несколько DNS-серверов в той же форме, что `server`.
+С помощью `{servers: [...]}` предоставить несколько вышестоящих DNS-серверов; формат каждого элемента такой же, как у `server`.
 
-### <span class="concord-new-field">cron</span> {#done-cron}
-
-```javascript
-$done("ok")
-```
-
-### <span class="concord-new-field">event</span> {#done-event}
+### cron {#done-cron}
 
 ```javascript
 $done("ok")
 ```
 
-### <span class="concord-new-field">generic</span> {#done-generic}
+### event {#done-event}
+
+```javascript
+$done("ok")
+```
+
+### generic {#done-generic}
 
 ```javascript
 $done("ok")

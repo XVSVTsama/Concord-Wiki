@@ -44,7 +44,7 @@ proxies:
 ```
 
 !!! note
-    The `xtls-rprx-vision` flow control is equivalent to Xray-core's `xtls-*-udp443`. To block UDP traffic on port 443, use a logical rule: `AND,((NETWORK,UDP),(DST-PORT,443)),REJECT`
+    The flow control effect of `xtls-rprx-vision` is equivalent to `xtls-*-udp443` in Xray-core.
 
 [Common Fields](./index.md)
 
@@ -52,43 +52,43 @@ proxies:
 
 ## uuid
 
-Required. The VLESS user ID.
+Required; the VLESS user ID.
 
 ## flow
 
-The VLESS sub-protocol; the available value is `xtls-rprx-vision`. If not set, no flow control is used.
+The VLESS sub-protocol. Currently `xtls-rprx-vision` can be filled in; if left empty, no flow control is applied.
 
 ## packet-encoding
 
-UDP packet encoding. Possible values: `packetaddr`/`packet` (packet-addr encoding)/`xudp`. If not set, XUDP is used by default.
+Encoding method for UDP packets; can be `packetaddr`, `packet` (both indicate packet-addr encoding), or `xudp`. If not set, VLESS uses XUDP.
 
 ## packet-addr
 
-When `true` and `xudp` is not enabled, packet-addr UDP encoding is used. Disabled by default.
+When set to `true` and `xudp` is not enabled, UDP uses packet-addr encoding; disabled by default.
 
 ## xudp
 
-Uses XUDP encoding. Disabled by default.
+Enables XUDP encoding; disabled by default. When `packet-encoding` is not filled in, VLESS uses XUDP by default anyway; once `packet-encoding` is set to `packetaddr` or `packet`, packet-addr is used instead, and this explicit setting takes precedence over this option.
 
 ## encryption
 
-The vless encryption client configuration:
+Client configuration for VLESS encryption:
 
 `encryption: "mlkem768x25519plus.native/xorpub/random.1rtt/0rtt.(padding len).(padding gap).(X25519 Password).(ML-KEM-768 Client)..."`
 
-(`1rtt` uses only the 1-RTT full handshake; `0rtt` reuses the ticket for 0-RTT when the number of seconds in the ticket issued by the server is non-zero and it has not expired, and otherwise still performs the 1-RTT full handshake.)
+Here `1rtt` means a full 1-RTT handshake is always performed; `0rtt` uses the ticket for 0-RTT when the ticket seconds issued by the server are non-zero and the ticket has not expired, otherwise it still falls back to a full 1-RTT handshake.
 
 
-Padding is optional and applies only to the 1-RTT full handshake; it is not sent on 0-RTT reuse, and serves to eliminate the length characteristics of the handshake. The default value on both ends is "100-111-1111.75-0-111.50-0-3333":
+The Padding section can be omitted, and it affects only the full 1-RTT handshake; 0-RTT reuse does not carry it. Its purpose is to mask the length characteristics of handshake messages. The default value on both the server and the client is `"100-111-1111.75-0-111.50-0-3333"`:
 
-* After the 1-RTT client/server hello, appends random padding of 111 to 1110 bytes with 100% probability
+* After the 1-RTT client/server hello, append random padding of 111 to 1110 bytes with 100% probability;
 
-* Waits a random 0 to 110 milliseconds with 76/100 probability ("probability-from-to")
+* With probability 76/100, wait a random 0 to 110 milliseconds (written as `probability-from-to`);
 
-* Again sends random padding of 0 to 3332 bytes with 51/100 probability (if 0, nothing is sent)
+* Then, with probability 51/100, send another 0 to 3332 bytes of random padding; if the result is 0, nothing is sent;
 
-* The server and client can set different padding parameters, chained alternating len and gap; the upper bounds of the len segments sum to at most 65553, and the first segment must have 100% probability with both ends at least 35 bytes
+* The server and client can be configured with different padding parameters, with the segments chained alternately by len and gap; the sum of the upper bounds of all len segments must not exceed 65553, the first segment's probability must reach 100%, and both the lower and upper bounds of that segment's random length must not be less than 35 bytes.
 
 ## network
 
-The transport layer. Default: `tcp`. Possible values: `tcp`/`ws`/`httpupgrade`/`http`/`h2`/`grpc`/`xhttp`; see [Transport Layer Configuration](./transport.md).
+Selects the transport layer; default `tcp`. Can be `tcp`, `ws`, `httpupgrade`, `http`, `h2`, `grpc`, or `xhttp`; see [Transport Configuration](./transport.md) for details.

@@ -2,9 +2,9 @@
 description: "Concord MITM 模块：注释行与 #!name、#!desc、#!author、#!icon、#!homepage、#!category、#!system、#!tag 键。"
 ---
 
-# <span class="concord-new-title">`#!name` / `#!desc` / `#!author` / `#!icon` / `#!homepage` / `#!category` / `#!arguments-desc` / `#!system` / `#!tag`</span> <span class="concord-new-badge">✦ Concord 新增</span>
+# 注释与 #! 键
 
-## <span class="concord-new-field">注释行</span> {#meta-comments}
+## 注释行 {#meta-comments}
 
 ```text
 # …
@@ -13,44 +13,44 @@ description: "Concord MITM 模块：注释行与 #!name、#!desc、#!author、#!
 // …
 ```
 
-### <span class="concord-new-field">#! 声明行</span> {#meta-declarations}
+### #! 声明行 {#meta-declarations}
 
-### <span class="concord-new-field">#!name=example</span> {#meta-name}
+### #!name=example {#meta-name}
 
-模块名。
+设置模块显示名称。
 
-### <span class="concord-new-field">#!desc=example</span> {#meta-desc}
+### #!desc=example {#meta-desc}
 
-说明。
+设置模块的简短说明文字。
 
-### <span class="concord-new-field">#!author=example</span> {#meta-author}
+### #!author=example {#meta-author}
 
-作者。
+记录模块作者。
 
-### <span class="concord-new-field">#!icon=https://example.com/icon.png</span> {#meta-icon}
+### #!icon=https://example.com/icon.png {#meta-icon}
 
-图标。
+指定模块图标的 URL。
 
-### <span class="concord-new-field">#!homepage=https://example.com/</span> {#meta-homepage}
+### #!homepage=https://example.com/ {#meta-homepage}
 
-主页。
+指定模块主页地址。
 
-### <span class="concord-new-field">#!category=example</span> {#meta-category}
+### #!category=example {#meta-category}
 
-分类。
+指定模块所属分类。
 
-### <span class="concord-new-field">#!arguments-desc=example</span> {#meta-arguments-desc}
+### #!arguments-desc=example {#meta-arguments-desc}
 
-参数说明。
+描述模块声明参数的用途。
 
-### <span class="concord-new-field">#!system=iOS</span> {#meta-system}
+### #!system=iOS {#meta-system}
 
-仅展示当前环境值；不负责启用或停用模块。模块是否保留由 `#!requirement` 控制。
+该键只用于展示模块面向的系统；它不会启用或停用模块，模块是否生效由 `#!requirement` 决定。
 
-### <span class="concord-new-field">#!tag=example</span> {#meta-tag}
+### #!tag=example {#meta-tag}
 
-Loon 的分类，`#!category` 未给时作分类
+用于 Loon 的分类信息；当模块没有提供 `#!category` 时，`#!tag` 会作为分类使用。
 
-### <span class="concord-new-field">键的值</span> {#meta-values}
+### 键的值 {#meta-values}
 
-这些键以首个非空值为其值。值中的 `\n` 为换行。
+每个键取第一次出现的非空值，后续重复声明会被忽略；值里出现的 `\n` 会转换成换行符。

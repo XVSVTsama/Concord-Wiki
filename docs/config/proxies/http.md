@@ -22,16 +22,20 @@ proxies:
 
 [通用字段](./index.md)
 
-## username / password
+## username
 
-代理认证的用户名与密码。
+连接 HTTP 代理时用于认证的用户名。
+
+## password
+
+连接 HTTP 代理时用于认证的密码。
 
 ## tls
 
-启用 TLS（HTTPS 代理），默认关闭。
+开启后以 TLS 连接代理，即 HTTPS 代理，默认不启用。
 
-TLS 字段见 [TLS 配置](./tls.md)：`sni`、`skip-cert-verify`、`name-cert-verify`、`fingerprint`、`certificate`、`private-key`。
+相关 TLS 字段为 `sni`、`skip-cert-verify`、`name-cert-verify`、`fingerprint`、`certificate`、`private-key`，详见 [TLS 配置](./tls.md)。
 
 ## headers
 
-连接代理时附加的请求头，键为头名、值为字符串。
+发起代理连接时额外发送的请求头，以头名为键、字符串为值。

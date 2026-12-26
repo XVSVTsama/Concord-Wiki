@@ -1,6 +1,6 @@
 # Hysteria
 
-基于 QUIC，UDP 默认开启。TLS 强制启用。
+Hysteria 运行在 QUIC 之上，UDP 能力默认已启用，TLS 也始终生效。
 
 ```{.yaml linenums="1"}
 proxies:
@@ -38,54 +38,68 @@ proxies:
 
 [TLS 字段](./tls.md)
 
-## port / ports
+## port
 
-`port` 为整数端口，`ports` 为端口跳跃范围字符串，如 `1000,2000-3000,4000`。两者至少填写一项。
+以整数形式给出端口；`port` 和 `ports` 至少要提供一个。
 
-填写 `ports` 后按间隔在范围内跳跃端口。`protocol: wechat-video` 时 `ports` 忽略，只填 `ports` 而无 `port` 时无可用端口。
+## ports
+
+端口跳跃范围，写法如 `1000,2000-3000,4000`；它与 `port` 同样至少需要一个。
+
+配置 `ports` 后，客户端会按间隔在所列范围内切换端口。若 `protocol` 为 `wechat-video`，该范围不会生效；此时只写 `ports` 而不给 `port`，就没有端口可用。
 
 ## hop-interval
 
-端口跳跃间隔，默认 `10` 秒。
+端口跳跃的间隔时间，默认 `10` 秒。
 
 ## auth-str
 
-认证字符串。
+用于认证的字符串。
 
 ## auth
 
-base64 编码的认证令牌；填写后优先于 `auth-str`。
+Base64 编码的认证令牌；一旦提供，其优先级高于 `auth-str`。
 
 ## obfs
 
-混淆密钥。`protocol: udp` 时启用 XPlus 混淆，`wechat-video` 时作为其密钥。
+混淆用的密钥。当 `protocol: udp` 时它开启 XPlus 混淆；当协议为 `wechat-video` 时，则作为该模式的密钥使用。
 
 ## protocol
 
-可选值 `udp`/`wechat-video`，默认 `udp`。
+可取 `udp` 或 `wechat-video`，默认 `udp`。
 
 ## obfs-protocol
 
-与 `protocol` 同义，填写时优先于 `protocol`。
+写法与 `protocol` 含义相同；同时出现时以本项为准。
 
-## up / down
+## up
 
-必须，上传/下载带宽，如 `"30 Mbps"`。不写单位时为 Mbps。
+上传带宽，必填，例如 `"30 Mbps"`；省略单位时按 Mbps 解释。即便另外设置了 `up-speed`，`up` 也不能省去。
 
-即使填写 `up-speed`/`down-speed`，对应方向的 `up`/`down` 仍须填写。
+## down
 
-## up-speed / down-speed
+下载带宽，必填，例如 `"30 Mbps"`；未写单位则视为 Mbps。即使已经配置 `down-speed`，本项仍然必填。
 
-填写非零值后覆盖 `up`/`down` 对应方向的带宽，单位为 Mbps。不填或为 `0` 时使用 `up`/`down`。
+## up-speed
 
-## recv-window-conn / recv-window
+以 Mbps 为单位覆盖 `up` 的上传带宽。仅当取值为非零时生效，未填或为 `0` 时仍采用 `up`。
 
-`recv-window-conn` 为单条流的接收窗口，`recv-window` 为连接级接收窗口，单位为字节。组合语义：`recv-window` 为 `0` 或不填时两者都用默认值（单流 `15728640`、连接 `67108864`），单填 `recv-window-conn` 无效；只填 `recv-window` 时单流窗口为 `6291456`；两者都填时各按填写值。
+## down-speed
+
+以 Mbps 为单位覆盖 `down` 的下载带宽。取值为非零时有效，留空或为 `0` 则回到 `down`。
+
+## recv-window-conn
+
+单流接收窗口的大小（字节）。若 `recv-window` 为 `0` 或未配置，则本项与 `recv-window` 一起回落默认值（单流 `15728640`、连接 `67108864`），只设置本项不会生效；两项均已配置时，各按各自给出的数值使用。
+
+## recv-window
+
+连接级接收窗口的大小（字节）。本项为 `0` 或未配置时，两项都采用默认值（单流 `15728640`、连接 `67108864`）；只配置本项时，单流窗口取 `6291456`；两项都存在时分别按填写值处理。
 
 ## disable-mtu-discovery
 
-禁用路径 MTU 发现，默认关闭。
+关闭路径 MTU 发现，默认不关闭。
 
 ## fast-open
 
-启用 Fast Open，降低连接建立延迟，默认关闭。
+开启 Fast Open 以缩短建连耗时，默认关闭。

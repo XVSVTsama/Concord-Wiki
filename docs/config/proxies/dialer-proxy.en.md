@@ -4,10 +4,10 @@
 proxies:
 - name: "ss1"
   dialer-proxy: dialer
-  # ... remaining node fields
+  # ... 其余节点字段
 
 - name: "ss2"
-  # ... remaining node fields
+  # ... 其余节点字段
 
 proxy-groups:
 - name: dialer
@@ -19,71 +19,19 @@ rules:
   - MATCH,ss1
 ```
 
-Specifies that the current `proxies` entry establishes its network connection through `dialer-proxy`. The value can be the `name` of a [proxy group](../proxy-groups/index.md) / [outbound proxy](../proxies/index.md).
+`dialer-proxy` specifies which egress a node uses when establishing its underlying connection; the value is the `name` of a [proxy group](../proxy-groups/index.md) or [outbound proxy](../proxies/index.md). Nodes in a proxy provider can have it set uniformly through `override.dialer-proxy`; see [Proxy Providers](../proxy-providers/index.md).
 
-In the example above, ss1 establishes its connection through ss2.
+In the example, the actual connection of `ss1` is first carried by `ss2`.
 
-When proxying through ss1, this forms a proxy chain: `core ---ss1--> ss2 wrapper ===ss2==> ss2 server ---ss1--> ss1 server --> target`
-
-## Common Examples
-
-### Relaying your own VPS exit through a subscription node
-
-```{.yaml linenums="1"}
-proxies:
-- name: "ss1"
-  dialer-proxy: dialer
-  # ... remaining node fields
-
-proxy-providers:
-  provider1:
-    type: http
-    url: "http://test.com"
-
-proxy-groups:
-- name: dialer
-  type: select
-  use:
-  - provider1
-
-rules:
-  - MATCH,ss1
-```
-
-Here, put the subscription URL in provider1 and the node set up on your own VPS in ss1. When browsing, the IP shown is ss1's.
-
-### Connecting to subscription nodes through a specific socks proxy
-
-```{.yaml linenums="1"}
-proxies:
-- { name: "socks1", type: "socks5", server: server, port: 1080 }
-
-proxy-providers:
-  provider1:
-    type: http
-    url: "http://test.com"
-    override:
-      dialer-proxy: socks1
-
-proxy-groups:
-- name: select1
-  type: select
-  use:
-  - provider1
-
-rules:
-  - MATCH,select1
-```
-
-This example applies when external network access is only possible through a specific socks proxy (such as an environment with internal/external network isolation). Put the socks configuration provided by the environment in socks1 and the subscription URL in provider1; when browsing, the IP shown is that of a node in the subscription.
+When traffic is forwarded through ss1, the chain is linked as follows: the core first generates the encapsulation for ss1's destination, then hands it to the ss2 wrapper to deliver via ss2 to the ss2 server, which forwards it to the ss1 server and finally to the destination.
 
 ## Multi-hop Chains
 
-A multi-hop chain is formed by setting `dialer-proxy` on the later-hop node.
+In a multi-hop chain, a later node points to the previous hop's outbound through `dialer-proxy`.
 
-### A chain containing multiple select groups
+### Chain with Multiple select Groups
 
-To form a two-hop chain of "first via select1, then via select2", define the second-hop nodes in a proxy-provider. Use override to set `dialer-proxy` on all proxies in that provider, pointing to the first-hop group:
+When a chain passes through multiple `select` groups, the next-hop nodes have `dialer-proxy` set uniformly through the `proxy-provider`'s `override`, pointing to the proxy group that contains the previous hop:
 
 ```{.yaml linenums="1"}
 proxies:
@@ -104,5 +52,4 @@ rules:
   - MATCH,select2
 ```
 
-!!! note
-    A `hysteria2` node with `realm-opts` enabled cannot also have `dialer-proxy` set.
+When `hysteria2` has `realm-opts` enabled, `dialer-proxy` cannot be configured at the same time.

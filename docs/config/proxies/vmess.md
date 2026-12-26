@@ -51,36 +51,36 @@ proxies:
 
 ## uuid
 
-必须，VMess 用户 ID。
+必填，VMess 用户 ID。
 
 ## alterId
 
-不为 `0` 时启用旧协议，默认 `0`。
+取值不为 `0` 时启用旧版协议，默认 `0`。
 
 ## cipher
 
-必须，加密方法。可选值 `auto`/`none`/`zero`/`aes-128-gcm`/`aes-128-cfb`/`chacha20-poly1305`。`auto` 按平台选择 `aes-128-gcm` 或 `chacha20-poly1305`。
+必填，指定加密算法。支持 `auto`、`none`、`zero`、`aes-128-gcm`、`aes-128-cfb`、`chacha20-poly1305`；其中 `auto` 会根据运行平台在 `aes-128-gcm` 与 `chacha20-poly1305` 之间选择。
 
 ## packet-encoding
 
-UDP 包编码，可选值 `packetaddr`/`packet`（packet-addr 编码）/`xudp`。不填则使用原始编码。
+UDP 包的编码方式，可选 `packetaddr`、`packet`（packet-addr 编码）、`xudp`；不填写时保持原始编码。
 
 ## packet-addr
 
-使用 packet-addr UDP 编码（`xudp` 优先），默认关闭。
+是否采用 packet-addr 作为 UDP 编码（若同时开启了 `xudp`，以 `xudp` 为准），默认关闭。
 
 ## xudp
 
-使用 XUDP 编码，优先于 `packet-addr` 与 `packet-encoding: packetaddr`，默认关闭。
+是否使用 XUDP 编码，优先级高于 `packet-addr` 和 `packet-encoding: packetaddr`，默认关闭。
 
 ## global-padding
 
-协议参数，启用后随机填充流量，默认关闭。仅 AEAD（`cipher: auto`/`aes-128-gcm`/`chacha20-poly1305`）时生效，`none`/`zero`/`aes-128-cfb` 时忽略。
+协议参数，开启后会在流量中随机填充数据，默认关闭。它只在 AEAD 加密（`cipher` 为 `auto`、`aes-128-gcm` 或 `chacha20-poly1305`）时有效，`none`、`zero`、`aes-128-cfb` 下会被忽略。
 
 ## authenticated-length
 
-协议参数，启用长度块加密，默认关闭。仅 AEAD（`cipher: auto`/`aes-128-gcm`/`chacha20-poly1305`）时生效，`none`/`zero`/`aes-128-cfb` 时忽略。
+协议参数，开启后对长度字段做加密，默认关闭。和上一项一样，仅 AEAD 加密（`cipher` 为 `auto`、`aes-128-gcm`、`chacha20-poly1305`）时生效，`none`、`zero`、`aes-128-cfb` 下无效。
 
 ## network
 
-传输层，默认 `tcp`。可选值 `tcp`/`ws`/`httpupgrade`/`http`/`h2`/`grpc`/`xhttp`，见[传输层配置](./transport.md)。
+指定传输层，默认 `tcp`，可选 `tcp`、`ws`、`httpupgrade`、`http`、`h2`、`grpc`、`xhttp`，详见[传输层配置](./transport.md)。

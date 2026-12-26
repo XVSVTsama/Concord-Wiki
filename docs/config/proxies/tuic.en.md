@@ -1,6 +1,6 @@
 # TUIC
 
-Based on QUIC; UDP is enabled by default. TLS is always enabled.
+TUIC is built on QUIC, with UDP enabled by default and TLS mandatory.
 
 ```{.yaml linenums="1"}
 proxies:
@@ -39,78 +39,86 @@ proxies:
   # max-open-streams: 20
 ```
 
-[Common fields](./index.md)
+[Common Fields](./index.md)
 
-[TLS fields](./tls.md)
+[TLS Fields](./tls.md)
 
 ## token
 
-User identifier for TUIC v4. Setting `token` connects as v4.
+User identifier for TUIC v4. Whenever `token` is filled in, the connection is handled as v4.
 
-## uuid / password
+## uuid
 
-User ID and password for TUIC v5. When `token` is not set, both must be set, and the connection uses v5.
+User ID for TUIC v5. When `token` is not filled in, both this field and `password` are required, and the connection is handled as v5.
+
+## password
+
+Password for TUIC v5. When `token` is not configured, it must be filled in together with `uuid`, and the connection is made as v5.
 
 ## ip
 
-Server IP overriding the DNS resolution result for `server`.
+Directly specifies the server IP, used to override the resolution result of the `server` domain name.
 
 ## heartbeat-interval
 
-Interval for sending keepalive heartbeat packets. Default: `10000` milliseconds.
+Sending interval of keepalive heartbeat packets; default `10000` milliseconds.
 
 ## disable-sni
 
-Disables SNI in the TLS handshake. Disabled by default. When enabled, certificate verification is also skipped.
+Does not send SNI in the TLS handshake; disabled by default. When enabled, certificate verification is also skipped.
 
 ## request-timeout
 
-Timeout for establishing a connection request. Default: `8000` milliseconds.
+Timeout when sending the connection request; default `8000` milliseconds.
 
 ## udp-relay-mode
 
-UDP relay mode: `native` (QUIC datagrams) or `quic` (QUIC streams). Default: `native`.
+UDP relay mode; can be `native` (using QUIC datagrams) or `quic` (using QUIC streams), default `native`.
 
 ## udp-over-stream
 
-Carries UDP over streams. Disabled by default.
+Carries UDP over streams; disabled by default.
 
 ## udp-over-stream-version
 
-UDP-over-stream protocol version: `1` or `2`. Default: `1`.
+Protocol version of UDP-over-stream; can be `1` or `2`, default `1`.
 
 ## congestion-controller
 
-Congestion control algorithm: `cubic`, `new_reno`, `bbr`, `bbr_meta_v1`, or `bbr_meta_v2`. If unset, the default Cubic is used.
+Congestion control algorithm; can be `cubic`, `new_reno`, `bbr`, `bbr_meta_v1`, or `bbr_meta_v2`; when left empty, the default Cubic is used.
 
 ## bbr-profile
 
-BBR aggressiveness: `standard`, `conservative`, or `aggressive`. Default: `standard`. Effective when congestion control is a BBR variant.
+How aggressive BBR is; can be `standard`, `conservative`, or `aggressive`, default `standard`; effective only under BBR-family congestion control.
 
 ## cwnd
 
-Initial BBR congestion window (in packets). Default: `32`.
+Initial BBR congestion window (counted in packets); default `32`.
 
 ## max-udp-relay-packet-size
 
-Maximum size of UDP relay packets, in bytes. `0` or unset uses the default.
+Maximum size of UDP relay packets, in bytes; when set to `0` or omitted, the default value is used.
 
 ## max-datagram-frame-size
 
-Maximum size of QUIC datagram frames, in bytes. `0` or unset derives it from `max-udp-relay-packet-size`.
+Maximum size of QUIC datagram frames, in bytes; when `0` or not configured, it is derived from `max-udp-relay-packet-size`.
 
-## recv-window-conn / recv-window
+## recv-window-conn
 
-Per-stream / connection-level receive window, in bytes. `0` or unset uses the default.
+Receive window of a single stream, in bytes; when set to `0` or omitted, the default value is used.
+
+## recv-window
+
+Connection-level receive window, in bytes; when set to `0` or omitted, the default value is used.
 
 ## disable-mtu-discovery
 
-Disables path MTU discovery. Disabled by default.
+Whether to disable path MTU discovery; disabled by default.
 
 ## fast-open
 
-Enables Fast Open, reducing connection setup time. Disabled by default.
+Whether to enable Fast Open to shorten connection setup time; disabled by default.
 
 ## max-open-streams
 
-Maximum number of simultaneously open streams. `0` or unset uses the default.
+Upper limit on the number of streams allowed to be open simultaneously; when set to `0` or omitted, the default value is used.

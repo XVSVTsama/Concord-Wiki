@@ -1,12 +1,12 @@
 ---
-description: "Concord general settings: inbound ports, LAN access and authentication, running mode, external controller, Geo data, memory watchdog and other top-level fields."
+description: "Concord general settings: inbound ports, LAN access and authentication, running mode, external control, Geo data, memory watchdog and other top-level fields."
 ---
 
 # General settings
 
 ## Inbound ports
 
-The listening ports of the proxy inbounds; all default to `0` (that listener is disabled). For port details, see [proxy ports](inbound/port.md).
+These top-level ports start listeners for the respective proxy inbounds; all default to `0`, which disables the corresponding port. For detailed port behavior, see [proxy ports](inbound/port.md).
 
 ```{.yaml linenums="1"}
 mixed-port: 7890   # HTTP and SOCKS mixed port
@@ -18,9 +18,7 @@ tproxy-port: 7894  # TProxy inbound port
 
 ## allow-lan
 
-Allows other devices to access the internet through Concord's [proxy ports](inbound/port.md). Default `false`.
-
-Allowed values: `true/false`
+Whether to allow other devices on the LAN to access the network through Concord's [proxy ports](inbound/port.md); default `false`.
 
 ```{.yaml linenums="1"}
 allow-lan: true
@@ -28,13 +26,13 @@ allow-lan: true
 
 ### bind-address
 
-Bind address: other devices may connect only through this address. Default `"*"`.
+Bind address for the listeners; default `"*"`. This field is used only when `allow-lan: true`; when `allow-lan: false`, the proxy ports listen only on loopback addresses.
 
-***`"*"`*** binds all IP addresses
+`"*"`: listen on all local addresses.
 
-***`192.168.31.31`*** binds a single IPv4 address
+`192.168.31.31`: listen only on that IPv4 address.
 
-***`[aaaa::a8aa:ff:fe09:57d8]`*** binds a single IPv6 address
+`[aaaa::a8aa:ff:fe09:57d8]`: listen only on that IPv6 address; IPv6 addresses must be written in square brackets.
 
 ```{.yaml linenums="1"}
 bind-address: "*"
@@ -42,9 +40,9 @@ bind-address: "*"
 
 ### lan-allowed-ips
 
-Source IP ranges allowed to connect; always checked for proxy-port connections, and loopback connections are equally restricted when `allow-lan: false`.
+Source IP ranges allowed to connect; connections to proxy inbounds always check this list—even with `allow-lan: false`, connections from loopback addresses are equally restricted.
 
-The defaults are `0.0.0.0/0` and `::/0`. If written as an empty list, no address, loopback included, may connect.
+The defaults are `0.0.0.0/0` and `::/0`. When explicitly written as an empty list, no address (including loopback) can connect.
 
 ```{.yaml linenums="1"}
 lan-allowed-ips:
@@ -54,7 +52,7 @@ lan-allowed-ips:
 
 ### lan-disallowed-ips
 
-IP ranges forbidden to connect; the blacklist takes priority over the whitelist. Default empty.
+Source IP ranges forbidden to connect; takes priority over the allow list; default empty.
 
 ```{.yaml linenums="1"}
 lan-disallowed-ips:
@@ -63,9 +61,9 @@ lan-disallowed-ips:
 
 ### authentication
 
-User authentication for the `http(s)`/`socks`/`mixed` proxies. Default empty.
+Authentication credentials used by the `http`, `socks`, and `mixed` proxy inbounds; default empty.
 
-Each entry is `username:password`; the password may contain colons. Entries without a colon are ignored.
+Each entry is written `username:password`; the password part may contain colons; entries without a colon are ignored.
 
 ```{.yaml linenums="1"}
 authentication:
@@ -75,9 +73,9 @@ authentication:
 
 ### skip-auth-prefixes
 
-Sets the IP ranges allowed to skip authentication. Default empty.
+Source IP ranges allowed to skip authentication; default empty.
 
-Each entry must include a prefix length.
+Each entry must include a prefix length, such as `/8` or `/128`; omitting the prefix length causes loading to fail.
 
 ```{.yaml linenums="1"}
 skip-auth-prefixes:
@@ -87,11 +85,11 @@ skip-auth-prefixes:
 
 ## mode
 
-* ***`rule`*** rule matching
-* ***`global`*** global proxy (select the proxy/policy in the GLOBAL proxy group)
-* ***`direct`*** global direct
+* `rule`: match by rules to decide the outbound.
+* `global`: global traffic is handled by the selection in the `GLOBAL` proxy group.
+* `direct`: all traffic goes direct.
 
-This option has a default value: rule mode.
+This field has a default; when omitted, rule mode is used.
 
 ```{.yaml linenums="1"}
 mode: rule
@@ -99,23 +97,21 @@ mode: rule
 
 ## log-level
 
-The level of logs Concord outputs, shown only on the console and the control page. Default `info`.
+Sets the log output level; default `info`.
 
 ```{.yaml linenums="1"}
 log-level: info
 ```
 
-* ***`silent`*** silent, no output
-* ***`error`*** only logs errors severe enough to make it unusable
-* ***`warning`*** logs errors that do not affect operation, plus error-level content
-* ***`info`*** logs general operation, plus error- and warning-level logs
-* ***`debug`*** logs as much runtime information as possible
+* `silent`: do not output logs.
+* `error`: output only error-level logs.
+* `warning`: output warning and error-level logs.
+* `info`: output general operational information, warnings, and errors.
+* `debug`: output debug information as detailed as possible.
 
 ## ipv6
 
-Whether the kernel accepts IPv6 traffic.
-
-Allowed values: `true/false`. Default `true`.
+Controls whether the kernel handles IPv6 traffic; default `true`.
 
 ```{.yaml linenums="1"}
 ipv6: true
@@ -123,24 +119,24 @@ ipv6: true
 
 ## TCP Keep Alive settings
 
-Applies to dialed and accepted TCP connections.
+These options apply to actively dialed and inbound-accepted TCP connections.
 
-`keep-alive-idle` and `keep-alive-interval` default to `0`; `0` is treated as 15 seconds. `disable-keep-alive` defaults to `false`. On Android, keep-alive is fixed off.
+`keep-alive-idle` and `keep-alive-interval` default to `0`; when unset or `0`, the idle time is 5 minutes (300 seconds) and the probe interval is 75 seconds. Positive values are used as given; `disable-keep-alive` defaults to `false`. TCP Keep Alive is always disabled on Android.
 
 ### keep-alive-idle
 
-Maximum TCP Keep Alive idle time, in seconds:
+TCP Keep Alive idle time, in seconds:
 
 ```{.yaml linenums="1"}
-keep-alive-idle: 15
+keep-alive-idle: 300
 ```
 
 ### keep-alive-interval
 
-Interval between TCP Keep Alive packets, in seconds:
+Sending interval for TCP Keep Alive probes, in seconds:
 
 ```{.yaml linenums="1"}
-keep-alive-interval: 15
+keep-alive-interval: 75
 ```
 
 ### disable-keep-alive
@@ -153,19 +149,27 @@ disable-keep-alive: false
 
 ## find-process-mode
 
-Controls whether Concord matches processes.
+Controls whether to look up the process associated with a connection.
 
-* ***`always`*** on; forcibly match all processes
-* ***`strict`*** default; Concord decides whether to enable it
-* ***`off`*** do not match processes
+* `always`: look up the process for every flow.
+* `strict`: default; look up only when a rule needs process information.
+* `off`: do not look up processes.
 
 ```{.yaml linenums="1"}
 find-process-mode: strict
 ```
 
-- [External Controller](./general/external-controller.md)
-- [Profile](./general/profile.md)
+## etag-support
+
+Whether HTTP proxy and rule provider updates use ETag conditional requests; default `true`.
+
+When enabled, an update request carries `If-None-Match` only while the cache file still holds the body that the ETag was recorded for; a `304 Not Modified` keeps the content and updates only the time when the cache file, read again once the answer is in, still holds the body loaded, and otherwise the core downloads the body again in full. ETags and their body digests are kept under `etag-cache/` in the home directory, so a provider `path` cannot be inside that directory. Geo database updates send no `If-None-Match`.
+
+With `false`, no conditional request is sent and no ETag is kept.
+
+- [External control](./general/external-controller.md)
+- [Cache](./general/profile.md)
 - [Outbound](./general/outbound.md)
 - [TLS](./general/tls.md)
-- [Geo Data](./general/geo.md)
-- [Memory Watchdog](./general/memory-watchdog.md)
+- [Geo data](./general/geo.md)
+- [Memory watchdog](./general/memory-watchdog.md)

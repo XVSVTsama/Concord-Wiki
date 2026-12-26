@@ -1,106 +1,56 @@
-# <span class="concord-new-title">General settings</span> <span class="concord-new-badge">✦ Introduced in Concord</span> {#general}
+# General settings {#general}
+
+The `[General]` section carries global items such as DNS, system proxy bypass and Surge VIF. Key names are recognized regardless of case; keys that do not appear in the module keep the configuration's existing values.
 
 ```text
 [General]
-always-real-ip = %APPEND% *.example.com
+dns-server = 223.5.5.5, system
+encrypted-dns-server = https://dns.example/dns-query
+skip-proxy = localhost, *.local
+always-real-ip = *.example.com
+tun-excluded-routes = 192.168.0.0/16
+tun-included-routes = 10.0.0.0/8
+```
+
+List values in a module may be prefixed with `%INSERT%` to be inserted before the configuration list, or with `%APPEND%` to be attached after the configuration list; when neither is written, the list is replaced as a whole by the module's contents. `force-http-engine-hosts` and `tun-included-routes` do not follow this placement rule: the prefix does not change their position, and values accumulate in written order.
+
+## DNS {#dns}
+
+### `dns-server`
+
+A comma-separated group of ordinary DNS servers; entry syntax matches `encrypted-dns-server`. Accepts IP addresses, `IP:port`, `system`/`syslib` written directly, and protocol addresses such as `udp://`, `tcp://`, `tls://`, `https://`, `http://`, `quic://`, `dhcp://`, `rcode://` and `h3://`; a protocol address must have content after `://`. System DNS is written only as bare `system` or `syslib` and is converted to `system://` when read.
+
+```text
+dns-server = 223.5.5.5, 223.5.5.5:5353, system, https://dns.example/dns-query
+```
+
+If the module declares only this key, these servers merge into the configuration `dns.nameserver` according to their `%INSERT%`/`%APPEND%` markers. When both keys are present, the contents of `dns.nameserver` come entirely from `encrypted-dns-server`, while the plain-IP and `system`/`syslib` entries of `dns-server` go to the configuration's `dns.default-nameserver`, and URL forms are excluded. Lists that are not written remain as they are.
+
+### `encrypted-dns-server`
+
+A group of encrypted DNS addresses, still with the same syntax as `dns-server`; common protocols include `https://`, `h3://`, `quic://`, `tls://` and `tcp://`.
+
+```text
+encrypted-dns-server = https://dns.example/dns-query
+```
+
+When `dns-server` is also written in the module, the final `dns.nameserver` uses only the servers listed under this key.
+
+## Common network keys {#network}
+
+| Key | Effect |
+| --- | --- |
+| `skip-proxy` | Declares domains, addresses or CIDRs that bypass the system proxy; the result is written to `bypass-domain` |
+| `always-real-ip` | Returns the real address rather than a fake IP for matched hosts; the result is written to `dns.fake-ip-filter` |
+| `tun-excluded-routes` | Excludes IPv4/IPv6 CIDRs from routes; the result is written to `route-exclude-address` |
+| `tun-included-routes` | Includes the specified IPv4/IPv6 CIDRs in routes; the result is written to `route-address` |
+| `force-http-engine-hosts` | Parsed hosts are written to the module view's `force-http-hostname` for the host to inspect and decide; the core runtime does not use it directly |
+
+```text
+[General]
 skip-proxy = %INSERT% localhost, *.local
-DNS-SERVER = 223.5.5.5, system
-```
-
-Network setting keys such as DNS servers, proxy bypass and TUN routes.
-
-Key names are case-insensitive.
-
-An omitted key leaves the corresponding configuration list unchanged.
-
-The marker at the start of the value decides the module list's position in the corresponding configuration list: `%INSERT%` before, `%APPEND%` after, no marker replaces.
-
-Exceptions: `force-http-engine-hosts`, `tun-included-routes`.
-
-For repeated lines of one key, a later `%INSERT%` line's entries come before earlier ones, a later `%APPEND%` line's after, and a later unmarked line becomes the final list.
-
-## <span class="concord-new-title">%INSERT%</span> {#insert}
-
-```text
-skip-proxy = %INSERT% localhost, *.local
-```
-
-Entries come before the corresponding configuration list.
-
-## <span class="concord-new-title">%APPEND%</span> {#append}
-
-```text
 always-real-ip = %APPEND% *.example.com
+force-http-engine-hosts = api.example.com:8080
 ```
 
-Entries come after the corresponding configuration list.
-
-## <span class="concord-new-title">force-http-engine-hosts</span> {#force-http-engine-hosts}
-
-```text
-force-http-engine-hosts = *.example.com, -ads.example.com
-force-http-engine-hosts = %APPEND% cdn?.example.com, api.example.com:8080
-```
-
-A host list (host syntax as in the configuration's `hostname`, [MITM](../../hostname.md#hostname-语法), a separate list from `[MITM]` `hostname`); matching plain HTTP goes through the HTTP engine and TLS is not decrypted, the leading marker does not change the position, entries accumulate in line order, and when omitted no host goes through the HTTP engine on this account.
-
-## <span class="concord-new-title">dns-server</span> {#dns-server}
-
-```text
-dns-server = 223.5.5.5
-dns-server = 223.5.5.5:5353
-dns-server = [fd7a::1]:5353
-dns-server = system, syslib
-dns-server = udp://…, tcp://…, tls://…, https://…, http://…, quic://…, system://…, dhcp://…, rcode://…
-```
-
-A list of DNS servers: `system` and `syslib` are the system DNS, the rest are URLs of the corresponding scheme.
-
-Given alone, entries go into the configuration `dns.nameserver` by their leading marker.
-
-Given together with `encrypted-dns-server`, `dns.nameserver` holds the latter's servers.
-
-This key's plain-IP and `system` entries go into `dns.default-nameserver` by their marker; URL entries do not enter that list.
-
-Both lists are unchanged when omitted.
-
-## <span class="concord-new-title">encrypted-dns-server</span> {#encrypted-dns-server}
-
-```text
-encrypted-dns-server = https://dns.example.com/dns-query
-```
-
-A list of DNS servers, each entry written as in [`dns-server`](#dns-server), entries going into the configuration `dns.nameserver` by their leading marker.
-
-## <span class="concord-new-title">skip-proxy</span> {#skip-proxy}
-
-```text
-skip-proxy = %INSERT% localhost, *.local
-```
-
-A list of domains, entries of the proxy bypass list, a separate list from `always-real-ip`.
-
-## <span class="concord-new-title">tun-excluded-routes</span> {#tun-excluded-routes}
-
-```text
-tun-excluded-routes = %APPEND% 192.168.0.0/16, 10.0.0.1
-```
-
-A CIDR list (each item a CIDR or a single IP, a single IP counting as a host route), entries going into the configuration `tun.route-exclude-address`.
-
-## <span class="concord-new-title">tun-included-routes</span> {#tun-included-routes}
-
-```text
-tun-included-routes = 192.168.1.100/32
-tun-included-routes = %APPEND% 192.168.2.10
-```
-
-A CIDR list (each item a CIDR or a single IP, a single IP counting as a host route), entries coming after the configuration `tun.route-address`, the leading marker not changing the position, repeated lines accumulating in line order.
-
-## <span class="concord-new-title">always-real-ip</span> {#always-real-ip}
-
-```text
-always-real-ip = %APPEND% *.example.com
-```
-
-A list of domains, entries going into the configuration `dns.fake-ip-filter`, matching domains returning the real IP; it decides only the fake-ip filter and does not change the `dns.nameserver` servers.
+`skip-proxy` only configures the system proxy's bypass list and does not mean handing traffic to a direct policy. The scope of `tun-included-routes` and `tun-excluded-routes` is likewise limited to VIF traffic.

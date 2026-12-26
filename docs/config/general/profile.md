@@ -2,7 +2,7 @@
 
 ## profile
 
-两项可选值均为 `true/false`。
+两个选项均接受 `true` 或 `false`。
 
 ```{.yaml linenums="1"}
 profile:
@@ -14,10 +14,10 @@ profile:
 
 ### profile.store-selected
 
-独立运行时，`store-selected` 的选择写入主目录的 `selected.bin`。写入在控制 API 回复前同步完成。
+`profile.store-selected` 默认为 `true`。独立运行时，通过控制 API 修改或清除的策略组选择会同步写入主目录的 `selected.bin`，写入在 API 返回结果之前完成；写入失败会记录日志，但选择仍然生效。
 
-启动或重载时按组名恢复，所选节点仍为成员时才恢复。设为 `false` 时，既不读也不写选择记录。
+启动或重载时按策略组名称恢复保存的选择，前提是原先选中的节点仍在成员列表中；外部提供方会检查其首个可用列表。新的手动选择或清除操作优先于旧记录。设为 `false` 时，这份选择文件既不会读取也不会写入。
 
 ### profile.store-fake-ip
 
-`store-fake-ip` 的映射保存在主目录的 `fake-ip.cache` / `fake-ip6.cache`。
+`profile.store-fake-ip` 默认 `false`。启用后，fake-ip 映射保存在主目录的 `fake-ip.cache` 与 `fake-ip6.cache` 中；每个地址池最多保留 65,536 项，存在未保存更改时从首次变更起每 5 分钟整体写回一次，正常退出或重载配置时立即写入。进程被强制终止时，尚未写回的部分可能丢失。

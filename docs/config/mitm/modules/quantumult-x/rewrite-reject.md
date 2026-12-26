@@ -2,84 +2,104 @@
 description: "Concord MITM Quantumult X 重写：reject、reject-200、reject-img、reject-dict 与 reject-array 类型。"
 ---
 
-# <span class="concord-new-title">`reject` / `reject-200` / `reject-img` / `reject-dict` / `reject-array`</span> <span class="concord-new-badge">✦ Concord 新增</span>
+# 拒绝动作
 
-## <span class="concord-new-title">`reject`</span> {#reject}
+`reject` 系列类型在 URL 重写阶段用本地生成的应答结束请求，请求不会发往上游；各类型的参数、状态码与正文如下。
+
+## `reject` {#reject}
 
 ```text
 ^https://ads\.example\.com/ url reject
 ```
 
-### <span class="concord-new-title">参数</span> {#reject-params}
+### 参数 {#reject-params}
 
-无参数，类型段必填；`reject-200`、`reject-img`、`reject-dict`、`reject-array` 同。
+类型名之后不接受任何参数，多写内容会使该行无法读取；类型名本身必须写。`reject-200`、`reject-img`、`reject-dict`、`reject-array` 同样不带参数。
 
-### <span class="concord-new-title">`mitm.url-rewrite`</span> {#reject-target}
+### `mitm.url-rewrite` {#reject-target}
 
-落入 `mitm.url-rewrite`。
+它进入 `mitm.url-rewrite`。
 
-### <span class="concord-new-title">应答</span> {#reject-response}
+### 应答 {#reject-response}
 
-命中时以 404 空响应直接应答，不发往上游。
+命中后直接以 404 状态码和空正文应答，不再向上游发送。
 
-### <span class="concord-new-title">后续阶段</span> {#reject-later}
+### 后续阶段 {#reject-later}
 
-Map Local 与后续阶段不再执行。
+Map Local 和后续请求阶段都不再执行。
 
-### <span class="concord-new-title">第一条命中</span> {#reject-first}
+### 第一条命中 {#reject-first}
 
-## <span class="concord-new-title">`reject-200`</span> {#reject-200}
+它与其他 URL 重写按顺序匹配，只执行第一条命中的规则；如果前面的 URL 重写已经命中，本条不会生效。
+
+## `reject-200` {#reject-200}
 
 ```text
 ^https://ads\.example\.com/ url reject-200
 ```
 
-### <span class="concord-new-title">参数</span> {#reject-200-params}
+### 参数 {#reject-200-params}
 
-### <span class="concord-new-title">`mitm.url-rewrite`</span> {#reject-200-target}
+不接受参数，多写内容会使该行无法读取。
 
-### <span class="concord-new-title">应答</span> {#reject-200-response}
+### `mitm.url-rewrite` {#reject-200-target}
 
-命中时以 200 空响应直接应答，不发往上游，其余同 `reject`。
+进入 `mitm.url-rewrite`。
 
-## <span class="concord-new-title">`reject-img`</span> {#reject-img}
+### 应答 {#reject-200-response}
+
+命中后直接返回 200 与空正文，不访问上游；其余行为同 `reject`。
+
+## `reject-img` {#reject-img}
 
 ```text
 ^https://ads\.example\.com/banner url reject-img
 ```
 
-### <span class="concord-new-title">参数</span> {#reject-img-params}
+### 参数 {#reject-img-params}
 
-### <span class="concord-new-title">`mitm.url-rewrite`</span> {#reject-img-target}
+不接受参数，多写内容会使该行无法读取。
 
-### <span class="concord-new-title">应答</span> {#reject-img-response}
+### `mitm.url-rewrite` {#reject-img-target}
 
-命中时以 200 应答 1×1 GIF，`Content-Type: image/gif`，不发往上游，其余同 `reject`。
+进入 `mitm.url-rewrite`。
 
-## <span class="concord-new-title">`reject-dict`</span> {#reject-dict}
+### 应答 {#reject-img-response}
+
+命中后以 200 返回 1×1 GIF，`Content-Type` 为 `image/gif`，不访问上游；其余同 `reject`。
+
+## `reject-dict` {#reject-dict}
 
 ```text
 ^https://ads\.example\.com/ url reject-dict
 ```
 
-### <span class="concord-new-title">参数</span> {#reject-dict-params}
+### 参数 {#reject-dict-params}
 
-### <span class="concord-new-title">`mitm.url-rewrite`</span> {#reject-dict-target}
+不接受参数，多写内容会使该行无法读取。
 
-### <span class="concord-new-title">应答</span> {#reject-dict-response}
+### `mitm.url-rewrite` {#reject-dict-target}
 
-命中时以 200 应答 `{}`，`Content-Type: application/json`，不发往上游，其余同 `reject`。
+进入 `mitm.url-rewrite`。
 
-## <span class="concord-new-title">`reject-array`</span> {#reject-array}
+### 应答 {#reject-dict-response}
+
+命中后返回 200 与正文 `{}`，`Content-Type` 为 `application/json`，不访问上游；其余同 `reject`。
+
+## `reject-array` {#reject-array}
 
 ```text
 ^https://ads\.example\.com/list url reject-array
 ```
 
-### <span class="concord-new-title">参数</span> {#reject-array-params}
+### 参数 {#reject-array-params}
 
-### <span class="concord-new-title">`mitm.url-rewrite`</span> {#reject-array-target}
+不接受参数，多写内容会使该行无法读取。
 
-### <span class="concord-new-title">应答</span> {#reject-array-response}
+### `mitm.url-rewrite` {#reject-array-target}
 
-命中时以 200 应答 `[]`，`Content-Type: application/json`，不发往上游，其余同 `reject`。
+进入 `mitm.url-rewrite`。
+
+### 应答 {#reject-array-response}
+
+命中后返回 200 与正文 `[]`，`Content-Type` 为 `application/json`，不访问上游；其余同 `reject`。

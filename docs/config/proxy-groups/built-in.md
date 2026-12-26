@@ -2,20 +2,20 @@
 
 ## GLOBAL
 
-`GLOBAL` 是预置的 [select](select.md) 代理组。未在配置中定义同名组时自动生成，成员依次为：
+`GLOBAL` 是一个自动提供的 [select](select.md) 类型代理组。只要配置文件里没有定义同名组，它就会生成，成员按以下顺序组成：
 
-1. `DIRECT`、`REJECT`。启用 Tailscale 组网时还有 `TAILSCALE`。
-2. 配置中的全部出站代理，按配置顺序。
-3. 配置中的全部代理组，按配置顺序。
+1. `DIRECT`、`REJECT`；启用了 Tailscale 组网时，`TAILSCALE` 也排在这里。
+2. 配置中定义的全部出站代理，保持配置顺序。
+3. 配置中定义的全部代理组，保持配置顺序。
 
-`global` 模式下，全部连接经 `GLOBAL` 选中的成员出站。面板也常用 `GLOBAL` 内的代理组顺序排序展示。
+在 `global` 模式中，所有连接都从 `GLOBAL` 当前选中的成员出去。面板通常也借助 `GLOBAL` 的成员顺序来排列各代理组。
 
-也可在配置文件中自定义 `GLOBAL`，此时以自定义定义为准。
+配置中定义 `GLOBAL` 后使用配置中的定义，不再生成默认组。
 
 ## 内置出站
 
-以下名称无需定义，可直接写在代理组的 `proxies` 中，含义见[预置出站](../proxies/built-in.md)：
+下面这些名称不用在 `proxies` 里定义，可以直接作为代理组成员，具体行为见[预置出站](../proxies/built-in.md)：
 
-`DIRECT`、`REJECT`、`REJECT-DROP`、`PASS`、`PASS-RULE`、`COMPATIBLE`，以及 REJECT 变体 `REJECT-NO-DROP`、`REJECT-TINYGIF`、`REJECT-IMG`、`REJECT-DICT`、`REJECT-ARRAY`、`REJECT-200`、`REJECT-VIDEO`。
+`DIRECT`、`REJECT`、`REJECT-DROP`、`PASS`、`PASS-RULE`、`COMPATIBLE`，以及 `REJECT` 的一组变体：`REJECT-NO-DROP`、`REJECT-TINYGIF`、`REJECT-IMG`、`REJECT-DICT`、`REJECT-ARRAY`、`REJECT-200`、`REJECT-VIDEO`。
 
-启用 `mesh.tailscale` 时还有 `TAILSCALE`。
+开启 `mesh.tailscale` 后还会多出 `TAILSCALE`。

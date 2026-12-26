@@ -6,7 +6,7 @@ listeners:
     type: shadowsocks
     port: 10001
     listen: 0.0.0.0
-    # routing-mark: 0 # set routing-mark on the listening socket (Linux / Android only)
+    # routing-mark: 0 # sets routing-mark on the listening socket (Linux / Android only)
     cipher: 2022-blake3-aes-256-gcm
     password: "vlmpIPSyHH6f4S8WVPdRIHIlzmB+GIRfoH3aNJ/t9Gg="
     # users: # multiple users; the matched username can be used in IN-USER rules
@@ -14,7 +14,7 @@ listeners:
     #   username2: 9x0ZrXIZTB5+nwF4QzF+Rn4KfJ2kchNm74aOYhZ+8Sg=
     udp: true
     # simple-obfs: # TCP only
-    #   enable: false # set to true to enable
+    #   enable: false # enabled when set to true
     #   mode: http # one of: http, tls
     # shadow-tls: # see "Security Wrappers" under Common Fields
     #   enable: true
@@ -36,13 +36,13 @@ listeners:
 
 ## [Common Fields](./index.md)
 
-See [Common Fields](./index.md#security) for the full `shadow-tls` and `jls-config` fields; the two are mutually exclusive.UDP does not go through the ShadowTLS / JLS wrapper.
+Complete `shadow-tls` and `jls-config` fields are in [Common Fields](./index.md#security); the two are mutually exclusive. UDP traffic is not wrapped by ShadowTLS or JLS.
 
 ## Protocol Settings
 
 ### cipher
 
-Cipher, required. Available values: 
+Cipher method, required. Available values:
 
 #### AEAD 2022
 
@@ -60,22 +60,21 @@ Cipher, required. Available values:
 
 ### password
 
-Password. For AEAD 2022 ciphers, the password is the base64 encoding of a key of the corresponding length, which can be generated with `openssl rand --base64 <number-of-bytes>`.
-`2022-blake3-aes-128-gcm` uses 16 bytes; the other AEAD 2022 ciphers use 32 bytes. Other ciphers take any string.
+Password. For AEAD 2022 methods, the password must be the base64 encoding of a key of the corresponding length: `2022-blake3-aes-128-gcm` requires a 16-byte key, and other AEAD 2022 methods require 32 bytes. Other methods can use any string.
 
 ### udp
 
-Whether to listen for UDP; default `true`.
+Whether to enable UDP listening; default `true`.
 
 ### users
 
-Multi-user settings in `username: password` format.The matched username can be used in `IN-USER` rules.
-Multiple users can be used only with AEAD and `2022-blake3-aes-*` ciphers: 
+Multi-user table; entries are written `username: password`; a username that authenticates successfully can be used in `IN-USER` rules.
+Multiple users are supported only with AEAD and `2022-blake3-aes-*` family methods:
 
-* `2022-blake3-aes-*`: the `password` above is the server PSK and the entries here are user PSKs; the client password is `server-PSK:user-PSK`.
-* AEAD ciphers: leave the `password` above empty; the client password is the password given here.
-  AEAD packets carry no user identifier, so the server side must try every user's password in turn. With many users, use `2022-blake3-aes-*`.
+* `2022-blake3-aes-*`: the `password` above holds the server PSK, and each entry here holds the corresponding user's PSK; clients write the password as `server-PSK:user-PSK`.
+* AEAD methods: leave the `password` above empty, and the client directly uses the corresponding password here.
+  AEAD packets themselves carry no user identifier, so the server must try each user's password one by one.
 
 ### simple-obfs
 
-TCP simple-obfs obfuscation, enabled with `enable: true`; `mode` is one of `http`/`tls`.
+Enables simple-obfs obfuscation for TCP connections: effective with `enable: true`; `mode` can be `http` or `tls`.

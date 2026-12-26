@@ -1,55 +1,63 @@
 ---
-description: "API среды выполнения MITM в Concord: объекты формы Quantumult X."
+description: "MITM в Concord: API среды выполнения — объекты формы Quantumult X."
 ---
 
-# <span class="concord-new-field">Объекты совместимости Quantumult X</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#quantumult}
+# Объекты совместимости Quantumult X {#quantumult}
 
-Когда скрипт содержит любую из этих форм, у него также есть объекты формы Quantumult X: `$task.fetch`, `$prefs.`, `$notify(`. И он не содержит этих форм: `$httpClient`, `$persistentStore`, `$notification`
+Когда в исходном коде скрипта встречается любое из написаний `$task.fetch`, `$prefs.` или `$notify(`, а `$httpClient`, `$persistentStore` и `$notification` полностью отсутствуют, среда выполнения дополнительно внедряет объекты совместимости в стиле Quantumult X.
 
-### <span class="concord-new-field">$task.fetch</span> {#task-fetch}
+### $task.fetch {#task-fetch}
 
 ```javascript
 $task.fetch("https://api.example.com/")
 ```
 
-`$task.fetch(request)` возвращает Promise.
+`$task.fetch(request)` выполняет запрос и возвращает Promise; `request` может быть строкой URL или объектом параметров.
 
-#### <span class="concord-new-field">Результат</span> {#task-fetch-result}
+#### Результат {#task-fetch-result}
 
-Результат содержит: `statusCode`, `headers`, `body`, `bodyBytes`
+Promise разрешается объектом, содержащим `statusCode`, `headers`, `body` и `bodyBytes`, где `body` — текст в UTF-8, а `bodyBytes` — буфер исходных байтов.
 
-#### <span class="concord-new-field">opts</span> {#task-fetch-opts}
+#### opts {#task-fetch-opts}
 
-`opts.redirection`, `opts['skip-cert-verify']`. Опции выше действуют.
+В `request.opts` распознаются `redirection` и `skip-cert-verify`: установка первого в `false` отключает автоматические перенаправления, а истинное значение второго пропускает проверку сертификата.
 
-### <span class="concord-new-field">$prefs.valueForKey</span> {#prefs-valueforkey}
+### $prefs.valueForKey {#prefs-valueforkey}
 
 ```javascript
 $prefs.valueForKey("key")
 ```
 
-Чтение `$prefs`, как `$persistentStore`. Возвращает `undefined`, когда отсутствует.
+Поведение совпадает с `$persistentStore.read`, но при отсутствии ключа возвращается `undefined`, а не `null`.
 
-### <span class="concord-new-field">$prefs.setValueForKey</span> {#prefs-setvalueforkey}
+### $prefs.setValueForKey {#prefs-setvalueforkey}
 
 ```javascript
-$prefs.setValueForKey("key")
+$prefs.setValueForKey("value", "key")
 ```
 
-Запись `$prefs`, как `$persistentStore`.
+Поведение совпадает с `$persistentStore.write`: значение записывается по соответствующему ключу.
 
-### <span class="concord-new-field">$prefs.removeValueForKey</span> {#prefs-removevalueforkey}
+### $prefs.removeAllValues {#prefs-removeallvalues}
+
+```javascript
+$prefs.removeAllValues()
+```
+
+Этот вызов не выполняет никакой очистки, всегда возвращает `false`, а существующие ключи и значения не удаляются.
+
+### $prefs.removeValueForKey {#prefs-removevalueforkey}
 
 ```javascript
 $prefs.removeValueForKey("key")
 ```
 
-Удаление `$prefs`, как `$persistentStore`.
+Поведение совпадает с `$persistentStore.write(null, key)` — удаление указанного ключа.
 
-### <span class="concord-new-field">$notify</span> {#notify}
+### $notify {#notify}
 
 ```javascript
 $notify("title", "subtitle", "message")
 ```
 
-`$notify(title, subtitle, message, options)`: как `$notification.post`.
+`$notify(title, subtitle, message, options)` имеет те же аргументы и тот же эффект, что и `$notification.post`.

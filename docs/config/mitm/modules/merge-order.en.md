@@ -1,35 +1,35 @@
 ---
-description: "Concord MITM modules: merge order and remote files."
+description: "Concord MITM: module merge order and remote files."
 ---
 
-# <span class="concord-new-field">`modules`</span> <span class="concord-new-badge">✦ New in Concord</span> {#merge-order}
+# `modules` {#merge-order}
 
-In the merged result, modules follow `modules` order.
+When multiple modules are merged, the order among them matches their order in `mitm.modules`.
 
-Module rules come before the configuration's own rules.
+Rules produced by all modules come before the configuration's own rules.
 
-Module rule sets are rule providers in the merged result.
+Rule sets referenced by modules are registered as rule providers (rule-providers) for use by the merged rules.
 
-`%INSERT%` lines of `hostname` come after the configuration `hostname`, before other modules' appended lines.
+Lines in a module's `hostname` with `%INSERT%` are inserted after the configuration's own `hostname` and before other modules' appended lines.
 
-`%APPEND%` and unmarked lines of `hostname` come after the configuration `hostname` and all `%INSERT%` lines.
+Lines with `%APPEND%` and lines without a marker are all placed after the configuration `hostname` and all `%INSERT%` lines.
 
-`hostname-disabled`, `client-source-address`, and verification-exempt hosts come after the corresponding configuration lists.
+`hostname-disabled`, `client-source-address`, and the verification-exempt host list are appended after the corresponding lists in the configuration.
 
-Rewrite lines, Map Local, and script lines come after the configuration's own lines.
+Rewrite lines, Map Local, and script lines are all appended after the configuration's own lines of the same kind, in module order.
 
-`nameserver-policy` and `hosts` entries override configuration entries for the same domain; among modules, later ones override earlier ones.
+Entries for the same domain in `nameserver-policy` and `hosts` override existing entries in the configuration; among modules, later ones override earlier ones.
 
-DNS lists (`nameserver` and the like) come before or after the configuration list, or replace it; see each format page.
+DNS lists such as `nameserver` are inserted before the configuration list, appended after it, or replace it entirely according to the module's marker; see each format page for the exact syntax.
 
-If any module turns on `h2`, the merged `h2` is on.
+If any module enables `h2`, the merged configuration enables `h2`.
 
-scripts, Map Local files, jq files
+Scripts, Map Local data files, and jq files referenced by modules can point to attachments or use remote URLs; the core downloads them and saves them to the resource directory.
 
-## <span class="concord-new-field">Once ready</span> {#remote-files-ready}
+## Once ready {#remote-files-ready}
 
-Once a remote file is ready, the line referencing it takes effect.
+A line referencing a remote file only takes effect after the file has been downloaded and written to the resource directory; if the download fails, a previously saved file with the same name is kept.
 
-## <span class="concord-new-field">When MITM is off</span> {#remote-files-mitm-off}
+## When MITM is off {#remote-files-mitm-off}
 
-When MITM is off, remote files are not fetched.
+When `mitm.enable` is `false`, remote files referenced by modules are not fetched.

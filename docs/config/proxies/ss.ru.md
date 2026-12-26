@@ -23,7 +23,7 @@ proxies:
 
 ## cipher
 
-Обязательно. Метод шифрования; поддерживаются следующие методы:
+Обязательное поле: алгоритм шифрования; допустимые значения перечислены по категориям ниже:
 
 ### AES AEAD
 
@@ -43,34 +43,36 @@ proxies:
 
 ## password
 
-Обязательно. Пароль Shadowsocks. Для методов 2022 Blake3 пароль — ключ в кодировке base64.
+Обязательное поле: пароль Shadowsocks. При использовании алгоритмов семейства 2022 Blake3 здесь указывается ключ в кодировке base64. Пустая строка отклоняется.
 
 ## udp-over-tcp
 
-Включает передачу UDP через TCP (также требуется общее поле `udp: true`). По умолчанию отключено.
+Инкапсулирует UDP в TCP; одновременно необходимо установить общее поле `udp` в `true`; по умолчанию отключено.
 
 ## udp-over-tcp-version
 
-Версия протокола UDP over TCP. Возможные значения: `1`/`2`. По умолчанию: `1`.
+Версия протокола UDP over TCP: допустимые значения `1` или `2`, по умолчанию `1`.
 
 ## client-fingerprint
 
-Клиентский отпечаток TLS, используемый в рукопожатиях плагинов `shadow-tls` и `jls`; значения см. в разделе [Конфигурация TLS](./tls.md#client-fingerprint).
+Клиентский TLS-отпечаток, используемый в рукопожатии плагинов `shadow-tls` и `jls`; допустимые значения см. в разделе [Конфигурация TLS](./tls.md#client-fingerprint).
 
 ## plugin
 
-Плагин. Возможные значения: `obfs`/`v2ray-plugin`/`gost-plugin`/`shadow-tls`/`jls`. Если не задан, плагин не используется.
+Указывает загружаемый плагин: допустимые значения `obfs`, `v2ray-plugin`, `gost-plugin`, `shadow-tls`, `jls`; пустое значение означает отсутствие плагина.
 
 ## plugin-opts
 
-Настройки плагина, зависят от `plugin`. Поля `ech-opts` см. в разделе [Конфигурация TLS](./tls.md#ech-opts).
+Параметры, передаваемые плагину; их состав зависит от выбранного `plugin`. Описание полей `ech-opts` см. в разделе [Конфигурация TLS](./tls.md#ech-opts).
+
+`ech-opts` для `v2ray-plugin` и `gost-plugin` разбирается и действует только при `tls: true`; без TLS `v2ray-plugin` считает его незаданным (пропуск или `null` допускаются, любое другое значение не-отображение отклоняется), а `gost-plugin` также не применяет его содержимое.
 
 === "obfs"
     ```{.yaml linenums="1"}
     plugin: obfs
     plugin-opts:
-      mode: tls # tls или http
-      host: bing.com # по умолчанию bing.com
+      mode: tls # tls 或 http
+      host: bing.com # 默认 bing.com
     ```
 
 === "v2ray-plugin"
@@ -79,14 +81,14 @@ proxies:
     plugin-opts:
       mode: websocket
       # tls: true # wss
-      # host: bing.com # по умолчанию bing.com
+      # host: bing.com # 默认 bing.com
       # path: "/"
       # headers:
       #   custom: value
-      # mux: true # по умолчанию true, мультиплексирование mux.cool внутри соединения
+      # mux: true # 默认 true，连接内 mux.cool 多路复用
       # v2ray-http-upgrade: false
       # v2ray-http-upgrade-fast-open: false
-      # fingerprint: xxxx # отпечаток SHA256 сертификата сервера
+      # fingerprint: xxxx # 服务端证书 SHA256 指纹
       # skip-cert-verify: true
       # name-cert-verify: example.com
       # certificate: cert.pem
@@ -101,17 +103,17 @@ proxies:
     plugin-opts:
       mode: websocket
       # tls: true # wss
-      # host: bing.com # по умолчанию bing.com
+      # host: bing.com # 默认 bing.com
       # path: "/"
       # headers:
       #   custom: value
-      # mux: true # по умолчанию true, мультиплексирование smux v1 внутри каждого соединения
-      # fingerprint: xxxx # отпечаток SHA256 сертификата сервера
+      # mux: true # 默认 true，每条连接内 smux v1 多路复用
+      # fingerprint: xxxx # 服务端证书 SHA256 指纹
       # skip-cert-verify: true
       # name-cert-verify: example.com
       # certificate: cert.pem
       # private-key: key.pem
-      # ech-opts: # доступно при tls: true
+      # ech-opts: # tls: true 时可用
       #   enable: true
     ```
 
@@ -122,8 +124,8 @@ proxies:
     plugin-opts:
       host: "cloud.tencent.com"
       password: "password"
-      version: 2 # 1/2/3, по умолчанию 2
-      # alpn: [h2, http/1.1] # по умолчанию [h2, http/1.1]
+      version: 2 # 1/2/3，默认 2
+      # alpn: [h2, http/1.1] # 默认 [h2, http/1.1]
       # fingerprint: xxxx
       # skip-cert-verify: true
       # name-cert-verify: example.com
@@ -139,5 +141,5 @@ proxies:
       host: "www.example.com"
       username: "jls-user"
       password: "password"
-      # alpn: [h2, http/1.1] # по умолчанию [h2, http/1.1]
+      # alpn: [h2, http/1.1] # 默认 [h2, http/1.1]
     ```

@@ -1,12 +1,31 @@
-# <span class="concord-new-title">Перезапись заголовков</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#header-rewrite-page}
+# Перезапись заголовков {#header-rewrite}
 
-## <span class="concord-new-title">`[Header Rewrite]`</span> {#header-rewrite}
+`[Header Rewrite]` позволяет добавлять, удалять и заменять HTTP-заголовки до отправки запроса вышестоящему серверу или до возврата ответа клиенту.
 
 ```text
 [Header Rewrite]
-http-request ^https://api\.example\.com/ header-add X-Client concord
-http-response ^https://api\.example\.com/ header-del X-Powered-By
-^https://api\.example\.com/ header-add X-Client concord
+http-request ^http://example.com header-add DNT 1
+http-request ^http://example.com header-del Cookie
+http-request ^http://example.com header-replace User-Agent Unknown
+http-response ^http://example.com header-replace-regex Date 2022 2023
 ```
 
-Пропущенный префикс направления означает `http-request`; строки попадают в `mitm.header-rewrite` конфигурации после её собственных строк (модули по порядку модулей, строки по порядку строк, при пропуске раздела список не меняется), все совпавшие строки выполняются по порядку, поздние видя заголовки, изменённые ранними, перезапись заголовков запроса идёт перед перезаписью URL, а заголовков ответа — перед перезаписью тела ответа.
+Обычная строка последовательно содержит направление, регулярное выражение URL, действие, имя поля и аргументы; исключение — `header-text-replace`: у него нет имени поля, и сразу после действия идут регулярное выражение и строка замены для всего текста заголовков. Направление можно опустить, тогда оно считается равным `http-request`. Для HTTPS-запросов сначала нужно включить MITM для соответствующего хоста.
+
+## Действия {#actions}
+
+| Действие | Что делает |
+| --- | --- |
+| `header-add` | Добавляет заголовок; добавляется даже при наличии заголовка с тем же именем |
+| `header-del` | Удаляет указанное поле из заголовков |
+| `header-replace` | Заменяет текущее значение поля новым; если поля нет, ничего не меняет |
+| `header-replace-regex` | Переписывает значение поля по регулярному выражению и шаблону замены; если поля нет, ничего не меняет |
+| `header-text-replace` | Выполняет регулярную замену по всему тексту заголовков запроса или ответа (включая первую строку запроса или строку состояния), поэтому может изменить метод, путь или код состояния, но Host при этом не меняется |
+
+```text
+[Header Rewrite]
+^http://example.com header-del DNT
+^http://example.com header-add DNT 1
+```
+
+Замена поля при наличии и добавление при отсутствии выражаются двумя последовательными строками `header-del` и `header-add`, см. пример выше. Строки, затрагивающие `Content-Length` или `Transfer-Encoding`, отклоняются уже на этапе разбора.

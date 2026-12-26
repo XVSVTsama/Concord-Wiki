@@ -4,8 +4,6 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  schedule:
-    - cron: '23 18 * * *'
 
 permissions:
   contents: read
@@ -29,39 +27,7 @@ jobs:
           cache: pip
           cache-dependency-path: requirements.txt
       - run: pip install -r requirements.txt
-      - name: Refresh project stats fallback
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          python3 - <<'PYEOF'
-          import json, os, pathlib, re, urllib.request
-          p = pathlib.Path('overrides/main.html')
-          s = p.read_text()
-          for repo in ('concord-net/FlClash', 'concord-net/concord'):
-              try:
-                  req = urllib.request.Request(
-                      f'https://api.github.com/repos/{repo}',
-                      headers={'Accept': 'application/vnd.github+json',
-                               'Authorization': 'Bearer ' + os.environ['GH_TOKEN']})
-                  with urllib.request.urlopen(req, timeout=30) as response:
-                      data = json.load(response)
-                  stars = data['stargazers_count']
-                  forks = data['forks_count']
-                  if any(type(value) is not int or value < 0 for value in (stars, forks)):
-                      raise ValueError('GitHub returned invalid repository counts')
-              except (OSError, ValueError, KeyError, TypeError) as exc:
-                  print(f'::warning::Could not refresh {repo} stats; keeping fallback: {exc}')
-                  continue
-              entry = f"'{repo}': {{ stars: "
-              pattern = re.escape(entry) + '[0-9]+, forks: [0-9]+'
-              updated, count = re.subn(pattern, lambda match: entry + str(stars) + ', forks: ' + str(forks), s)
-              if count != 1:
-                  raise SystemExit(f'Expected one stats fallback for {repo}, found {count}')
-              s = updated
-              print(repo, stars, forks)
-          p.write_text(s)
-          PYEOF
-      - run: mkdocs build --strict
+      - run: python3 -m north build --strict
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
@@ -74,45 +40,70 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
-
-      # Notify IndexNow (Bing/Yandex) about all sitemap URLs after a push deploy;
-      # scheduled rebuilds skip this to avoid repeated submissions.
+      - uses: actions/checkout@v4
       - name: Submit URLs to IndexNow
         if: github.event_name == 'push'
-        continue-on-error: true
         run: |
           python3 - <<'PYEOF'
-          import json, time, urllib.request
-          from urllib.error import URLError
+          import glob, json, os, re, time, urllib.request
           from xml.etree import ElementTree
-          HOST = 'concord-wiki.xvsvt.dynv6.net'
-          KEY = '749cb90997bfc7d1d02c8e69b733bcc8'
-          urls = []
-          namespace = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
-          for attempt in range(8):
-              try:
-                  req = urllib.request.Request(f'https://{HOST}/sitemap.xml',
-                                               headers={'User-Agent': 'concord-wiki-indexnow'})
-                  with urllib.request.urlopen(req, timeout=30) as response:
-                      sitemap = ElementTree.fromstring(response.read())
-                  urls = [node.text for node in sitemap.iter(namespace + 'loc') if node.text]
-                  if urls:
-                      break
-              except (OSError, URLError, ElementTree.ParseError, ValueError) as exc:
-                  print('sitemap fetch failed:', exc)
-              if attempt < 7:
-                  time.sleep(15)
-          if not urls:
-              print('No sitemap URLs fetched; skipping IndexNow submission')
-              raise SystemExit(0)
-          payload = json.dumps({
-              'host': HOST,
-              'key': KEY,
-              'keyLocation': f'https://{HOST}/{KEY}.txt',
-              'urlList': urls,
-          }).encode()
-          req = urllib.request.Request('https://api.indexnow.org/indexnow', data=payload,
-                                       headers={'Content-Type': 'application/json; charset=utf-8'})
-          with urllib.request.urlopen(req, timeout=30) as resp:
-              print('IndexNow response:', resp.status, 'URLs submitted:', len(urls))
+
+          HOST = 'concord-wiki.sinking.top'
+          summary = os.environ.get('GITHUB_STEP_SUMMARY')
+
+          def note(message, warning=False):
+              print(('::warning::' if warning else '') + message)
+              if summary:
+                  with open(summary, 'a', encoding='utf-8') as handle:
+                      handle.write(f"- IndexNow: {message}\n")
+
+          def fetch(url):
+              request = urllib.request.Request(url, headers={'User-Agent': 'concord-wiki-indexnow'})
+              with urllib.request.urlopen(request, timeout=30) as response:
+                  return response.status, response.read().decode('utf-8')
+
+          try:
+              key_files = [p for p in glob.glob('docs/*.txt')
+                           if re.fullmatch(r'docs/[0-9a-f]{32}\.txt', p)]
+              if len(key_files) != 1:
+                  raise RuntimeError(f'expected exactly one IndexNow key file, found {key_files}')
+              key = key_files[0].split('/')[-1][:-4]
+              with open(key_files[0], encoding='utf-8') as handle:
+                  if handle.read().strip() != key:
+                      raise RuntimeError('key file content does not match its filename')
+              key_url = f'https://{HOST}/{key}.txt'
+              verified = False
+              for attempt in range(12):
+                  try:
+                      status, body = fetch(key_url)
+                      if status == 200 and body.strip() == key:
+                          verified = True
+                          break
+                  except Exception as exc:
+                      print(f'key file check failed: {exc}')
+                  if attempt < 11:
+                      time.sleep(10)
+              if not verified:
+                  note(f'key file {key_url} not reachable with matching content; submission skipped', warning=True)
+                  raise SystemExit(0)
+              status, sitemap = fetch(f'https://{HOST}/sitemap.xml')
+              urls = [node.text for node in ElementTree.fromstring(sitemap).iter(
+                  '{http://www.sitemaps.org/schemas/sitemap/0.9}loc') if node.text]
+              if not urls:
+                  raise RuntimeError('sitemap contains no URLs')
+              payload = json.dumps({
+                  'host': HOST,
+                  'key': key,
+                  'keyLocation': key_url,
+                  'urlList': urls,
+              }).encode()
+              request = urllib.request.Request(
+                  'https://api.indexnow.org/indexnow', data=payload,
+                  headers={'Content-Type': 'application/json; charset=utf-8'})
+              with urllib.request.urlopen(request, timeout=30) as response:
+                  note(f'submitted {len(urls)} URLs, IndexNow responded {response.status}')
+          except SystemExit:
+              raise
+          except Exception as exc:
+              note(f'submission failed: {exc}', warning=True)
           PYEOF

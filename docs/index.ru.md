@@ -2,7 +2,7 @@
 hide:
   - navigation
   - toc
-description: "Неофициальная документация по конфигурации ядра Concord: конфигурация, MITM и Mesh."
+description: "Неофициальная документация по конфигурации ядра Concord: поля конфигурации, поведение и полный пример."
 ---
 
 # Неофициальная документация Concord
@@ -23,25 +23,17 @@ Concord — прокси-ядро на Rust. Оно читает конфигу�
 
     ---
 
-    Общие настройки, DNS, входящие соединения, исходящие прокси, группы прокси и правила маршрутизации; в руководстве — полный пример.
+    Общие настройки, DNS, входящие и исходящие прокси, группы прокси, правила маршрутизации, MITM, Mesh и другие разделы конфигурации.
 
-    [:octicons-arrow-right-24: Смотреть конфигурацию](config/index.md) · [Полный пример](handbook/example.md)
+    [:octicons-arrow-right-24: Смотреть конфигурацию](config/index.md)
 
--   :material-shield-lock:{ .lg .middle } __MITM__ <span class="concord-new-badge">✦ Новое в Concord</span>
-
-    ---
-
-    Перехват HTTPS, перезапись, скрипты и совместимость с модулями.
-
-    [:octicons-arrow-right-24: Смотреть MITM](config/mitm/index.md)
-
--   :material-lan:{ .lg .middle } __Mesh__ <span class="concord-new-badge">✦ Архитектура Concord</span>
+-   :material-book-open-variant:{ .lg .middle } __Руководство__
 
     ---
 
-    Вся машина присоединяется к tailnet и берёт маршрутизацию на себя.
+    Полный пример с основными разделами конфигурации и комментариями.
 
-    [:octicons-arrow-right-24: Смотреть Mesh](config/mesh/index.md)
+    [:octicons-arrow-right-24: Открыть полный пример](handbook/example.md)
 
 
 </div>

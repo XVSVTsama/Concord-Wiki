@@ -2,36 +2,36 @@
 description: "Строки перезаписи MITM в Concord: url-rewrite, header-rewrite, body-rewrite, map-local, request-body-mock, $1 и request-head/response-head."
 ---
 
-# <span class="concord-new-title">Строки перезаписи</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#rewrite}
+# Строки перезаписи {#rewrite}
 
 ```text
 ^https://ads\.example\.com/ reject-dict
 ```
 
-Хост HTTPS находится в [`hostname`](hostname.md#hostname), устройство доверяет CA. Открытый HTTP не расшифровывается.
+Расшифровываются только HTTPS-подключения, хост которых указан в [`hostname`](hostname.md#hostname) и которым устройство доверяет CA; открытый HTTP не требует расшифровки и сразу переходит к перезаписи.
 
-## <span class="concord-new-field">Пять списков</span> {#five-lists}
+## Пять списков {#five-lists}
 
 `url-rewrite`, `header-rewrite`, `body-rewrite`, `map-local`, `request-body-mock`
 
-## <span class="concord-new-field">Пустые строки и комментарии</span> {#blank-and-comment-lines}
+## Пустые строки и комментарии {#blank-and-comment-lines}
 
 ```text
 # comment
 
 ```
 
-### <span class="concord-new-field">Порядок выполнения</span> {#execution-order}
+### Порядок выполнения {#execution-order}
 
-**перезапись заголовков запроса → перезапись URL и Map Local → подмена тела запроса → перезапись тела запроса → скрипты запроса**; **перезапись заголовков ответа → перезапись тела ответа → скрипты ответа**
+**Перезапись заголовков запроса → перезапись URL и Map Local → подмена тела запроса → перезапись тела запроса → скрипты запроса**; **Перезапись заголовков ответа → перезапись тела ответа → скрипты ответа**
 
-### <span class="concord-new-field">Первое совпадение</span> {#first-match}
+### Первое совпадение {#first-match}
 
-`url-rewrite`, `map-local`, `request-body-mock`. Три вида выше выполняют только первую совпавшую строку.
+Три списка `url-rewrite`, `map-local` и `request-body-mock` выполняют только первую совпавшую строку.
 
-### <span class="concord-new-field">Все совпадения</span> {#all-matches}
+### Все совпадения {#all-matches}
 
-`header-rewrite`, `body-rewrite`. Два вида выше выполняют все строки в порядке списка. Последующие строки видят то, что изменили предыдущие.
+`header-rewrite` и `body-rewrite` выполняют все совпавшие строки в порядке списка, поэтому последующие строки видят изменения, уже внесённые предыдущими строками.
 
 ```text
 ^https://api\.example\.com/v1/ https://api.example.com/v2/ 307
@@ -41,107 +41,107 @@ http-request ^https://api\.example\.com/\d+ header-add X-Id "a\"b"
 ^(?i)https://ads\.example\.com/ reject-dict
 ```
 
-Строка совпадает, когда её регулярное выражение URL совпадает с любой частью всего URL; `^` ограничивает совпадение началом. Регулярные выражения по умолчанию чувствительны к регистру. `(?i)` означает нечувствительность к регистру.
+Сопоставление URL по регулярному выражению выполняется в режиме поиска: совпадение в любом месте полного URL считается попаданием; только `^` ограничивает совпадение началом URL. По умолчанию регулярные выражения чувствительны к регистру; `(?i)` внутри выражения включает нечувствительность к регистру.
 
-## <span class="concord-new-field">$1</span> {#ref-1}
+## $1 {#ref-1}
 
 ```text
 ^https://old\.example\.com/(.*)$ https://new.example.com/$1 header
 ```
 
-Группа захвата 1; пусто, если группа не участвовала в совпадении.
+`$1` в тексте замены раскрывается в содержимое группы захвата 1; если эта группа не участвовала в совпадении, она заменяется пустой строкой.
 
-## <span class="concord-new-field">$2</span> {#ref-2}
+## $2 {#ref-2}
 
 ```text
 ^https://old\.example\.com/([^/]+)/(.*)$ https://new.example.com/$2 header
 ```
 
-Группа захвата 2; пусто, если группа не участвовала в совпадении.
+`$2` соответствует группе захвата 2 и также заменяется пустой строкой, если группа не участвовала в совпадении.
 
-## <span class="concord-new-field">${host}</span> {#ref-name}
+## ${host} {#ref-name}
 
 ```text
 ^https://(?<host>[^.]+)\.example\.com/ https://example.com/${host} header
 ```
 
-Содержимое именованной группы захвата `(?<host>…)`
+`${name}` раскрывается в текст, захваченный именованной группой `(?<name>…)`; в данном примере используется `host`.
 
-## <span class="concord-new-field">$&</span> {#ref-amp}
+## $& {#ref-amp}
 
 ```text
 ^https://api\.example\.com/.*$ https://new.example.com/$& header
 ```
 
-Весь совпавший текст.
+`$&` обозначает весь текст, совпавший с регулярным выражением.
 
-## <span class="concord-new-field">$0</span> {#ref-0}
+## $0 {#ref-0}
 
 ```text
 ^https://api\.example\.com/.*$ https://new.example.com/$0 header
 ```
 
-Весь совпавший текст.
+`$0`, как и `$&`, обозначает весь совпавший фрагмент.
 
-## <span class="concord-new-field">$`</span> {#ref-backtick}
+## $` {#ref-backtick}
 
 ```text
 ^https://api\.example\.com/.*$ https://new.example.com/$` header
 ```
 
-Текст перед совпадением
+Раскрывается в часть исходного текста перед этим совпадением.
 
-## <span class="concord-new-field">$'</span> {#ref-quote}
+## $' {#ref-quote}
 
 ```text
 ^https://api\.example\.com/.*$ https://new.example.com/$' header
 ```
 
-Текст после совпадения
+Раскрывается в часть исходного текста после этого совпадения.
 
-## <span class="concord-new-field">$_</span> {#ref-underscore}
+## $_ {#ref-underscore}
 
 ```text
 ^https://api\.example\.com/.*$ https://new.example.com/$_ header
 ```
 
-Весь заменяемый текст
+`$_` раскрывается во весь входной текст, к которому применяется замена, а не только в совпавший фрагмент.
 
-## <span class="concord-new-field">$$</span> {#ref-dollar}
+## $$ {#ref-dollar}
 
 ```text
 ^https://api\.example\.com/ https://new.example.com/$$ header
 ```
 
-Буквальный `$`
+`$$` выводит буквальный знак доллара и не запускает раскрытие переменных.
 
-`header-rewrite`, `body-rewrite`, `map-local`, `request-body-mock`, HTTP-скрипты Соответствующая форма в `url-rewrite` — `url-and-header`.
+`header-rewrite`, `body-rewrite`, `map-local`, `request-body-mock` и HTTP-скрипты поддерживают добавление условия `request-head` к правилу; правила со стороны ответа могут также добавлять `response-head`. В `url-rewrite` вместо этого используется форма `url-and-header`, в которой после URL задаётся регулярное выражение для заголовков запроса.
 
-## <span class="concord-new-field">request-head</span> {#request-head}
+## request-head {#request-head}
 
 ```text
 http-request ^https://api\.example\.com/ request-head "(?i)^X-App-Version: 2\." header-add X-Seen yes
 ```
 
-Могут нести правила запроса и ответа; проверяется по тексту заголовков запроса.
+Это условие могут использовать правила как запросов, так и ответов; оно проверяет текст заголовков запроса регулярным выражением.
 
-## <span class="concord-new-field">response-head</span> {#response-head}
+## response-head {#response-head}
 
 ```text
 http-response ^https://api\.example\.com/ response-head "^HTTP/1\.1 200" header-add X-Seen yes
 ```
 
-Могут нести правила ответа; проверяется по тексту заголовков ответа.
+Это условие доступно только правилам со стороны ответа; проверка выполняется по тексту заголовков ответа.
 
-## <span class="concord-new-field">Оба условия вместе</span> {#both-head-conditions}
+## Оба условия одновременно {#both-head-conditions}
 
 ```text
 http-response ^https://api\.example\.com/ request-head "(?i)^X-App-Version: 2\." response-head "^HTTP/1\.1 200" header-add X-Seen yes
 ```
 
-Оба условия могут появляться вместе, и строка выполняется, когда совпадают оба. Каждый вид появляется не более одного раза, имена условий нечувствительны к регистру.
+`request-head` и `response-head` могут использоваться вместе; в этом случае строка выполняется только при выполнении обоих условий. Каждое условие можно указать не более одного раза, а ключевые слова условий нечувствительны к регистру.
 
-## <span class="concord-new-field">Текст заголовков</span> {#head-text}
+## Текст заголовков {#head-text}
 
 ```text
 GET /api/list?page=1 HTTP/1.1
@@ -150,31 +150,31 @@ Content-Type: application/json
 
 ```
 
-Строки оканчиваются CRLF, а пустая строка завершает текст.
+При формировании текста заголовков каждая строка заканчивается CRLF, а в конце добавляется ещё одна пустая строка.
 
-### <span class="concord-new-field">Строка запроса</span> {#head-text-request-line}
+### Строка запроса {#head-text-request-line}
 
 ```text
 GET /api/list?page=1 HTTP/1.1
 Host: api.example.com
 ```
 
-Строка запроса содержит только метод, путь и версию, без хоста. Хост находится в строке `Host:` сразу после неё.
+Первая строка запроса содержит только метод, цель запроса и версию HTTP, причём цель не включает имя хоста; имя хоста указывается отдельно в следующей строке `Host:`.
 
-### <span class="concord-new-field">Строка статуса</span> {#head-text-status-line}
+### Строка состояния {#head-text-status-line}
 
 ```text
 HTTP/1.1 404 Not Found
 ```
 
-### <span class="concord-new-field">Форма имён заголовков</span> {#head-text-header-names}
+### Форма имён заголовков {#head-text-header-names}
 
 ```text
 Content-Type: application/json
 ```
 
-Имена заголовков имеют форму с заглавной буквы.
+Имена заголовков приводятся к виду из частей через дефис, каждая с заглавной буквы, например `Content-Type`.
 
-## <span class="concord-new-field">Момент проверки</span> {#head-condition-timing}
+## Момент проверки условий {#head-condition-timing}
 
-В пределах этапа условия по заголовкам каждой строки проверяются по заголовкам в начале этапа. Перезаписи, выполненные раньше в этапе, не меняют заголовки, по которым проверяются последующие строки.
+В начале каждого этапа сначала выбираются правила, которые должны выполняться на этом этапе. Поэтому условия по заголовкам для всех строк одного этапа вычисляются по заголовкам на момент начала этапа; перезаписи, выполненные раньше на том же этапе, не меняют заголовки, которые видят условия последующих строк.

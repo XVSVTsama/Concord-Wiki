@@ -36,13 +36,13 @@ listeners:
 
 ## [通用字段](./index.md)
 
-`shadow-tls`、`jls-config` 的完整字段见[通用字段](./index.md#security)；两者互斥。UDP 不经过 ShadowTLS / JLS 封装。
+`shadow-tls` 和 `jls-config` 的完整字段见[通用字段](./index.md#security)，两者只能选一个。UDP 流量不会被套上 ShadowTLS 或 JLS 封装。
 
 ## 协议配置
 
 ### cipher
 
-加密方法，必填。可用值：
+加密方法，必填。可选值如下：
 
 #### AEAD 2022
 
@@ -60,22 +60,21 @@ listeners:
 
 ### password
 
-密码。AEAD 2022 方法的密码为对应长度密钥的 base64 编码。
-`2022-blake3-aes-128-gcm` 为 16 字节，其余 AEAD 2022 方法为 32 字节。其他方法为任意字符串。
+密码。AEAD 2022 方法的密码必须是对应长度密钥的 base64 编码：`2022-blake3-aes-128-gcm` 需要 16 字节密钥，其他 AEAD 2022 方法需要 32 字节。其余方法可以使用任意字符串。
 
 ### udp
 
-是否监听 UDP，默认 `true`。
+是否开启 UDP 监听，缺省为 `true`。
 
 ### users
 
-多用户配置，格式为 `用户名: 密码`。匹配到的用户名可用于 `IN-USER` 规则。
-仅 AEAD 与 `2022-blake3-aes-*` 加密可使用多用户：
+多用户表，条目写作 `用户名: 密码`；认证成功的用户名可用于 `IN-USER` 规则。
+多用户只支持 AEAD 及 `2022-blake3-aes-*` 系列方法：
 
-* `2022-blake3-aes-*`：上方 `password` 为服务端 PSK，此处为用户 PSK，客户端密码填写 `服务端PSK:用户PSK`。
-* AEAD 加密：上方 `password` 需留空，客户端密码直接填写此处的密码。
-  AEAD 数据包不含用户标识，服务端需逐个尝试所有用户的密码。
+* `2022-blake3-aes-*`：上方 `password` 填服务端 PSK，这里每一项填对应用户的 PSK；客户端把密码写成 `服务端PSK:用户PSK`。
+* AEAD 方法：上方 `password` 要留空，客户端直接使用这里对应的密码。
+  AEAD 报文本身不携带用户标识，因此服务端必须逐个尝试每个用户的密码。
 
 ### simple-obfs
 
-TCP simple-obfs 混淆，`enable: true` 时开启，`mode` 可选值 `http`/`tls`。
+为 TCP 连接启用 simple-obfs 混淆：`enable: true` 时生效，`mode` 可填 `http` 或 `tls`。

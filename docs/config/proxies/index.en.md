@@ -1,10 +1,10 @@
 ---
-description: "Common fields for Concord outbound proxies: shared node options and entry points to each protocol page (Shadowsocks, VMess, VLESS, Trojan, Hysteria2, WireGuard and more)."
+description: "Common fields for Concord outbound proxies: shared node options and entry points to each protocol page (Shadowsocks, VMess, VLESS, Trojan, Hysteria2, WireGuard, etc.)."
 ---
 
 # Common Fields
 
-Proxy nodes, given as an array. This page covers the common fields; protocol-specific fields are on the respective protocol pages. Where a protocol page states otherwise, it takes precedence.
+`proxies` is an array of nodes. This section lists options shared by all nodes; for protocol-specific fields, see the corresponding page, and when a protocol page explains an option differently, that protocol page takes precedence.
 
 ```{.yaml linenums="1"}
 proxies:
@@ -40,19 +40,19 @@ proxies:
 
 ### `direct`
 
-[Direct connection](./direct.md)
+[Direct](./direct.md)
 
 ### `reject`
 
-Reject the connection; see [Built-in Outbounds](./built-in.md)
+Rejects the connection; see [Built-in Outbounds](./built-in.md) for details.
 
 ### `dns`
 
-[DNS outbound](./dns.md)
+[DNS Outbound](./dns.md)
 
 ### `rematch`
 
-[Re-match rules](./rematch.md)
+[Rematch](./rematch.md)
 
 ### `ss`
 
@@ -134,111 +134,121 @@ Reject the connection; see [Built-in Outbounds](./built-in.md)
 
 [Gost relay](./gost-relay.md)
 
-For TLS-related fields, see [TLS Configuration](./tls.md); for the `network` transport layer fields, see [Transport Layer Configuration](./transport.md).
+### `easytier`
+
+EasyTier provides proxying through an overlay network, describing the network topology with options such as `network-name`, `peers`, and `listeners`, rather than the common `server` and `port` form.
+
+For TLS settings related to the nodes on this page, see [TLS Configuration](./tls.md); for transport-layer options such as `network`, see [Transport Configuration](./transport.md).
 
 ## name
 
-Required. The proxy name; it must be unique.
+Required; the node name. Node names must be unique within the same profile.
 
 ## type
 
-Required. The proxy node type; see above for the values.
+Required; specifies the node protocol type. The allowed values are listed above.
 
 ## server
 
-The proxy node server (domain name or IP). Required for every protocol except `direct`, `reject`, `dns`, and `rematch`.
+The node server address, which can be a domain name or an IP address. All node types except `direct`, `reject`, `dns`, `rematch`, and `easytier` must provide `server`.
 
-When `wireguard` uses the `peers` form, fill it in within each peer instead.
+When `wireguard` uses the `peers` form, the server address is provided by each peer instead.
 
 ## port
 
-The proxy node port. Required for every protocol except `direct`, `reject`, `dns`, and `rematch`.
+The node server port. All protocols except `direct`, `reject`, `dns`, `rematch`, and `easytier` require a port.
 
-`hysteria` and `hysteria2` may use a `ports` port-hopping range instead, and `mieru` may use `port-range`. When `wireguard` uses the `peers` form, fill it in within each peer instead.
+`hysteria` and `hysteria2` may use `ports` to specify port hopping ranges instead, and `mieru` can use `port-range` in its place; if `wireguard` uses the `peers` form, the port is provided in the corresponding peer.
+
+`easytier` is configured through information such as the network name, peer list, and listeners; it does not read the common `server` and `port` fields here.
 
 ## ip-version
 
-The IP version used for outbound connections. When the node server is a domain name, it affects the IP version used to resolve its address.
+Determines which kind of IP address the outbound uses; when the node server is specified as a domain name, it also constrains the address family used to resolve that domain.
 
-Possible values: `dual`/`ipv4`/`ipv6`/`ipv4-prefer`/`ipv6-prefer`. Default: `dual`.
+Allowed values are `dual`, `ipv4`, `ipv6`, `ipv4-prefer`, and `ipv6-prefer`; default `dual`.
 
-* `ipv4`: use IPv4 only
-* `ipv6`: use IPv6 only
-* `ipv4-prefer`: prefer IPv4. For TCP, resolve dual-stack and connect concurrently, preferring IPv4; for UDP, resolve dual-stack and take the first IPv4 address
-* `ipv6-prefer`: prefer IPv6. For TCP, resolve dual-stack and connect concurrently, preferring IPv6; for UDP, resolve dual-stack and take the first IPv6 address
+* `ipv4`: IPv4 addresses only.
+* `ipv6`: IPv6 addresses only.
+* `ipv4-prefer`: Prefer IPv4: for dual-stack addresses, TCP dials concurrently and prefers IPv4; UDP takes the first IPv4 address in the dual-stack resolution results.
+* `ipv6-prefer`: Prefer IPv6: for dual-stack addresses, TCP dials concurrently and prefers IPv6; UDP takes the first IPv6 address in the dual-stack resolution results.
 
 ## udp
 
-Whether UDP is allowed through the proxy. Disabled by default.
+Controls whether the node carries UDP traffic; disabled by default.
 
-UDP is enabled by default for `direct`, `hysteria`, `hysteria2`, `tuic`, `shadowquic`, and `openvpn`, so there is no need to set it.
+UDP is enabled by default for `direct`, `hysteria`, `hysteria2`, `tuic`, `shadowquic`, and `openvpn` nodes.
 
 
 
 ## interface-name
 
-Specifies the outbound interface the node is bound to; connections are initiated from this interface. Effective on Linux, Android, macOS, iOS and Windows, and bound only for global unicast destinations.
+Binds the node's connections to the specified outbound network interface and sends them through that interface. This option is effective on Linux, Android, macOS, iOS, and Windows, and applies only to global unicast destinations.
 
 ## routing-mark
 
-The routing mark attached when the node initiates a connection. Effective on Linux and Android only and ignored elsewhere; set only for global unicast destinations.
+Sets a routing mark for connections initiated by the node. This feature works only on Linux and Android and is ignored on other platforms; it likewise applies only to global unicast destinations.
 
 ## tfo
 
-Enables TCP Fast Open, effective on Linux, Android, macOS and iOS and not on Windows. Applies to TCP connections only; disabled by default.
+Enables TCP Fast Open. Supported platforms are Linux, Android, macOS, and iOS; it has no effect on Windows. It affects TCP connections only and is disabled by default.
 
 ## mptcp
 
-Enables Multipath TCP, effective on Linux only (not Android); elsewhere plain TCP is used. Applies to TCP connections only; disabled by default.
+Enables Multipath TCP. Only Linux supports it (excluding Android); other platforms treat it as regular TCP. It applies to TCP connections only and is disabled by default.
 
 ## dialer-proxy
 
-Specifies that the current node establishes its network connection through `dialer-proxy`. The value is the `name` of a [proxy group](../proxy-groups/index.md) or an outbound proxy; see [dialer-proxy](./dialer-proxy.md) for usage.
+Causes the current node to establish its network connection through another node first; the value is the `name` of a [proxy group](../proxy-groups/index.md) or outbound proxy. See [dialer-proxy](./dialer-proxy.md).
 
 ## smux
 
-sing-mux multiplexing. Every outbound type except `rematch` can be wrapped by `smux`; the underlying connections are opened over that outbound's TCP connection.
+Adds multiplexing to an outbound using sing-mux. Every outbound type except `rematch` can be wrapped with `smux`, and its underlying connections are still established over the outbound's own TCP connection.
 
 ### smux.enabled
 
-Enables multiplexing. Disabled by default.
+Enables multiplexing; disabled by default.
 
 ### smux.protocol
 
-The multiplexing protocol. Possible values: `smux`/`yamux`/`h2mux`. Default: `h2mux`.
+Selects the multiplexing protocol; supports `smux`, `yamux`, and `h2mux`, default `h2mux`.
 
 ### smux.max-connections
 
-The maximum number of underlying connections. When non-zero, this cap together with `min-streams` decides whether a new connection is opened, and `max-streams` does not take part.
+Upper limit on the number of underlying connections. When set to a non-zero value, whether to open a new connection is determined jointly by this limit and `min-streams`, and `max-streams` does not participate in the decision.
 
 ### smux.min-streams
 
-The minimum number of multiplexed streams in a connection before a new connection is opened. When both `max-connections` and `max-streams` are `0`, `min-streams` serves as the per-connection stream cap; when all three are `0`, the cap is `8`.
+The minimum number of multiplexed streams an existing connection must carry before a new connection is opened. When both `max-connections` and `max-streams` are `0`, this field instead indicates the per-connection stream limit; if all three are `0`, the limit is `8`.
 
 ### smux.max-streams
 
-The per-connection stream cap. It does not take part when `max-connections` is non-zero; when `max-connections` is `0`, it takes precedence over `min-streams`.
+Limits the number of streams carried by a single connection. When `max-connections` is non-zero, this field has no effect; when `max-connections` is `0`, it takes precedence over `min-streams`.
 
 ### smux.statistic
 
-Parsed only; it changes neither connection nor statistics behavior. Disabled by default.
+Only affects configuration parsing; it does not change the connection method or statistics. Disabled by default.
 
 ### smux.only-tcp
 
-Allows TCP only. When enabled, smux does not apply to UDP, and UDP uses the node's own UDP transport. Disabled by default.
+Restricts multiplexing to TCP only. When enabled, UDP no longer goes through smux and is instead carried by the node's own UDP support; disabled by default.
 
 ### smux.padding
 
-Enables padding. Disabled by default.
+Enables padding; disabled by default.
 
 ### smux.brutal-opts
 
-TCP Brutal settings.
+TCP Brutal-related parameters.
 
 #### smux.brutal-opts.enabled
 
-Enables TCP Brutal congestion-control negotiation; the server controls the sending rate accordingly. Disabled by default.
+Whether to negotiate TCP Brutal congestion control with the server; once negotiated successfully, the server controls the sending rate. Disabled by default.
 
-#### smux.brutal-opts.up/down
+#### smux.brutal-opts.up
 
-Upload and download bandwidth, in Mbps by default.
+Uplink bandwidth; the default unit is Mbps.
+
+#### smux.brutal-opts.down
+
+Downlink bandwidth; the default unit is Mbps.

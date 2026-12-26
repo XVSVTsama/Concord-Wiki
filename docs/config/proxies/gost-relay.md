@@ -1,6 +1,6 @@
 # Gost relay {#gost-relay}
 
-支持 TCP 和目标绑定的 UDP。
+Gost relay 可承载 TCP，也支持把 UDP 会话绑定到目标地址后传输。
 
 ```{.yaml linenums="1"}
 proxies:
@@ -25,28 +25,32 @@ proxies:
 
 [通用字段](./index.md)
 
-服务端需开启 `nodelay: true`，使 CONNECT 在应用数据之前得到应答。
+CONNECT 请求在应用数据到达前得到回应需要服务端设置 `nodelay: true`。
 
-启用 `mux` 时，服务端需设置 `mux.version: 1`。
+客户端如果打开了 `mux`，服务端必须把 `mux.version` 设为 `1`。
 
-## username / password
+## username
 
-relay 认证的用户名与密码。
+relay 身份认证所用的用户名。
+
+## password
+
+relay 身份认证所用的密码。
 
 ## forward
 
-转发模式，默认关闭。启用后连接不携带目标地址，由服务端按其转发配置决定去向。
+开启后进入转发模式（默认不开启）：连接不再附带目标地址，实际去向取决于服务端的转发配置。
 
 ## mux
 
-在每条连接上启用 smux v1 多路复用，默认关闭。
+在单条连接上复用 smux v1 多路流，默认不启用。
 
 ## tls
 
-在 relay 连接外层启用 TLS，默认关闭。
+为 relay 连接套一层 TLS，默认关闭。
 
-TLS 字段见 [TLS 配置](./tls.md)：`sni`、`skip-cert-verify`、`name-cert-verify`、`fingerprint`、`certificate`、`private-key`、`client-fingerprint`。
+可用的 TLS 字段包括 `sni`、`skip-cert-verify`、`name-cert-verify`、`fingerprint`、`certificate`、`private-key`、`client-fingerprint`，说明见 [TLS 配置](./tls.md)。
 
 ## udp
 
-传输 UDP（目标绑定的 UDP 会话），默认关闭。
+承载 UDP 流量（按目标建立绑定的 UDP 会话），默认关闭。

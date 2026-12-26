@@ -1,10 +1,10 @@
 # DNS Types
 
-The values of `nameserver`, `fallback`, `default-nameserver`, `proxy-server-nameserver`, `direct-nameserver`, and each policy can all use the types below. Parameters can be appended after the address with `#`; see [additional parameters](./index.md#additional-params). `default-nameserver` is the exception: each entry's host must be a pure IP, or `system`/`system://`.
+The values of `nameserver`, `fallback`, `default-nameserver`, `proxy-server-nameserver`, `direct-nameserver`, and each policy can all use the following syntax; parameters can be appended after the server address with `#`, see [additional parameters](./index.md#additional-params). `default-nameserver` is the exception: the host part of each entry must be a pure IP, or `system`/`system://`.
 
 ## UDP
 
-A bare IP, a bare domain, or `udp://` all mean a UDP query; the default port is 53. A bare domain may carry a port; an IPv6 address with a port must be wrapped in `[]`.
+A bare IP, a bare domain, or the `udp://` prefix all mean a UDP query; the default port is 53. A bare domain may carry a port; an IPv6 address with a port must be wrapped in square brackets.
 
 ```{.yaml linenums="1"}
 - 223.5.5.5
@@ -18,7 +18,7 @@ A bare IP, a bare domain, or `udp://` all mean a UDP query; the default port is 
 
 ## TCP
 
-Default port 53.
+Queries over TCP; default port 53.
 
 ```{.yaml linenums="1"}
 - tcp://8.8.8.8
@@ -27,7 +27,7 @@ Default port 53.
 
 ## DNS over TLS
 
-Default port 853.
+Uses `tls://` for DNS over TLS queries; default port 853.
 
 ```{.yaml linenums="1"}
 - tls://1.1.1.1
@@ -36,7 +36,7 @@ Default port 853.
 
 ## DNS over HTTPS
 
-Default port 443. The path is written as in the URL; with no path, `/` is requested.
+Uses HTTPS queries; default port 443. The path is written as in the URL; when no path is written, `/` is requested.
 
 ```{.yaml linenums="1"}
 - https://doh.pub/dns-query
@@ -44,7 +44,7 @@ Default port 443. The path is written as in the URL; with no path, `/` is reques
 
 ## DNS over HTTP
 
-Plaintext HTTP. Default port 80. The path is written as in the URL; with no path, `/` is requested.
+Uses plaintext HTTP queries; default port 80. The path is written as in the URL; when no path is written, `/` is requested.
 
 ```{.yaml linenums="1"}
 - http://dns.example.com/dns-query
@@ -52,7 +52,7 @@ Plaintext HTTP. Default port 80. The path is written as in the URL; with no path
 
 ## DNS over QUIC
 
-Default port 853.
+Uses `quic://` for DNS over QUIC queries; when no port is specified, it connects to 853.
 
 ```{.yaml linenums="1"}
 - quic://dns.adguard.com:784
@@ -60,7 +60,9 @@ Default port 853.
 
 ## system
 
-Use the system DNS resolution.
+Resolve using the operating system's current DNS settings.
+
+On Linux, when systemd-resolved's stub forwards queries to this core's TUN, `system://` instead uses the upstream servers that systemd-resolved lists in `/run/systemd/resolve/resolv.conf`, excluding the TUN's own addresses; this path does not follow systemd-resolved's per-link routing domains or DNS over TLS settings, and the upstream list is updated at the next network change or within at most 5 minutes. When the system DNS consists only of the TUN's own servers, it falls back to `default-nameserver`.
 
 ```{.yaml linenums="1"}
 - system://
@@ -69,7 +71,7 @@ Use the system DNS resolution.
 
 ## dhcp
 
-Resolved through the system DNS; the interface name after `dhcp://` does not bind an interface.
+Resolved through the system DNS; the interface name after `dhcp://` is not bound. When DNS is enabled, loading the configuration produces a corresponding notice.
 
 ```{.yaml linenums="1"}
 - dhcp://system
@@ -78,7 +80,7 @@ Resolved through the system DNS; the interface name after `dhcp://` does not bin
 
 ## rcode
 
-Returns the specified response code directly, without issuing a query. If a list contains any `rcode://`, that response code is returned immediately without waiting for other servers.
+Does not send a query upstream and directly returns the specified response code. As soon as any `rcode://` item appears in the same server list, that response code is used directly without waiting for other servers.
 
 ```{.yaml linenums="1"}
 - rcode://success            # no error

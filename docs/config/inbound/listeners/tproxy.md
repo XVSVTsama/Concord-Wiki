@@ -1,7 +1,7 @@
 # TProxy
 
-TProxy 透明代理入站，可代理 TCP 与 UDP 流量。
-适用于 Linux 和 Android。
+`tproxy` 是透明代理入站，同时支持 TCP 和 UDP 流量。
+该类型可在 Linux 和 Android 上使用。
 
 ```{.yaml linenums="1"}
 listeners:

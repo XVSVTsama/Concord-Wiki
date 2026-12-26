@@ -19,24 +19,24 @@ proxies:
 
 ## cipher
 
-必须，加密方法，流密码：`none`、`dummy`、`rc4-md5`、`aes-128-ctr`、`aes-192-ctr`、`aes-256-ctr`、`aes-128-cfb`、`aes-192-cfb`、`aes-256-cfb`、`chacha20`、`chacha20-ietf`、`xchacha20`。
+必填，加密算法；只能选择流密码：`none`、`dummy`、`rc4-md5`、`aes-128-ctr`、`aes-192-ctr`、`aes-256-ctr`、`aes-128-cfb`、`aes-192-cfb`、`aes-256-cfb`、`chacha20`、`chacha20-ietf`、`xchacha20`。
 
 ## password
 
-必须，密码。
+必填，SSR 连接密码。
 
 ## obfs
 
-必须，混淆方式。可选值 `plain`/`http_simple`/`http_post`/`random_head`/`tls1.2_ticket_auth`/`tls1.2_ticket_fastauth`。
+必填，指定混淆方式，可取 `plain`、`http_simple`、`http_post`、`random_head`、`tls1.2_ticket_auth`、`tls1.2_ticket_fastauth`。
 
 ## obfs-param
 
-混淆参数，如 `tls1.2_ticket_auth` 的伪装域名。
+附加给混淆方式的参数，例如 `tls1.2_ticket_auth` 使用的伪装域名。
 
 ## protocol
 
-必须，协议。可选值 `origin`/`auth_sha1_v4`/`auth_aes128_md5`/`auth_aes128_sha1`/`auth_chain_a`/`auth_chain_b`。
+必填，指定协议插件，可取 `origin`、`auth_sha1_v4`、`auth_aes128_md5`、`auth_aes128_sha1`、`auth_chain_a`、`auth_chain_b`。
 
 ## protocol-param
 
-协议参数。
+附加给协议插件的参数。

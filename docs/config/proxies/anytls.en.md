@@ -1,6 +1,6 @@
 # AnyTLS
 
-TLS is forced on.
+This node always uses TLS; it does not need to be enabled through the `tls` field.
 
 ```{.yaml linenums="1"}
 proxies:
@@ -41,24 +41,24 @@ proxies:
 
 ## password
 
-Required. The AnyTLS password.
+Required; the password used for AnyTLS authentication.
 
 ## client-metadata
 
-Client metadata sent to the server with the connection as `client=<value>`; when unset, `client=` (empty) is still sent.
+Client metadata sent to the server with each connection, carried as `client=<value>`. Even if this option is omitted, `client=` still appears in the request, with an empty value.
 
 ## disable-reuse
 
-When enabled, existing sessions are not reused and each connection creates a new session. Disabled by default.
+When enabled, existing sessions are no longer reused and each connection opens a new session; disabled by default.
 
 ## idle-session-check-interval
 
-The interval for checking idle sessions. Default: `30` seconds.
+How often idle sessions are checked; default `30` seconds.
 
 ## idle-session-timeout
 
-During a check, sessions idle for longer than this value are closed. Default: `30` seconds.
+Sessions idle for longer than this value are cleaned up during the check; default `30` seconds.
 
 ## min-idle-session
 
-The minimum number of idle sessions kept open during a check. Default: `0`.
+Minimum number of idle sessions to retain after the check; default `0`.

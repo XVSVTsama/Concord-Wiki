@@ -2,56 +2,66 @@
 description: "Concord MITM Quantumult X 重写：request-header 与 response-header 类型。"
 ---
 
-# <span class="concord-new-title">`request-header` / `response-header`</span> <span class="concord-new-badge">✦ Concord 新增</span>
+# 头部重写
 
-## <span class="concord-new-title">`request-header`</span> {#request-header}
+Quantumult X 的整段头部重写有两种：`request-header` 与 `response-header`。它们把整个报头文本作为正则替换对象，分别改写请求头或响应头。
+
+## `request-header` {#request-header}
 
 ```text
 ^https://api\.example\.com/ url request-header (\r\n)User-Agent:.+(\r\n) request-header $1User-Agent: MyApp$2
 ```
 
-### <span class="concord-new-title">空格</span> {#request-header-spaces}
+### 空格 {#request-header-spaces}
 
-正则与替换都可含空格，正则以第一个 `request-header ` 分隔点之前为准。
+正则和替换串都可以包含空格；行内再次出现的 `request-header ` 用作分隔，正则取第一个分隔点之前的文字，替换取其后的文字。
 
-### <span class="concord-new-title">省略时</span> {#request-header-omitted}
+### 省略时 {#request-header-omitted}
 
-正则必填，替换可为空，此时命中的文字被删去。
+正则必须写出；替换串可以留空，留空时命中的文字会被删除。
 
-### <span class="concord-new-title">`mitm.header-rewrite` 请求方向</span> {#request-header-target}
+### `mitm.header-rewrite` 请求方向 {#request-header-target}
 
-落入 `mitm.header-rewrite` 的请求方向，在请求头重写阶段执行，早于 URL 重写。
+它落到 `mitm.header-rewrite` 的请求侧，在请求头重写阶段执行，早于 URL 重写与 Map Local。
 
-### <span class="concord-new-title">替换范围</span> {#request-header-scope}
+### 替换范围 {#request-header-scope}
 
-正则对整个请求头文本做替换，请求行与全部头部都在内，全部命中都换，替换可引用捕获组。
+替换作用于整段请求头文本：请求行与所有头部都在范围内，每一处命中都会替换，替换串可以用 `$1` 等引用捕获组。
 
-### <span class="concord-new-title">可改内容</span> {#request-header-changes}
+### 可改内容 {#request-header-changes}
 
-由此可改方法、路径与头部，目标主机仍为原主机。
+由此可以改写请求方法、路径和头部。改动 `Host` 行指向别的主机不会生效，原主机仍被保留；`Content-Length` 与 `Transfer-Encoding` 也保持原值。若替换结果不是合法头部文本，本次修改会被放弃。
 
-### <span class="concord-new-title">执行顺序</span> {#request-header-order}
+### 执行顺序 {#request-header-order}
 
-## <span class="concord-new-title">`response-header`</span> {#response-header}
+所有命中的 `request-header` 行在请求头重写阶段按列表顺序执行，每一行都以当前头部文本为输入，后一行能看到前一行改出的结果；各行条件则按阶段开始时判定。
+
+## `response-header` {#response-header}
 
 ```text
 ^https://api\.example\.com/ url response-header X-Ad: .+\r\n response-header X-Ad: none\r\n
 ```
 
-### <span class="concord-new-title">空格</span> {#response-header-spaces}
+### 空格 {#response-header-spaces}
 
-### <span class="concord-new-title">省略时</span> {#response-header-omitted}
+正则与替换串都可包含空格，规则同 `request-header`：正则取第一个 `response-header ` 分隔点之前的文字，替换取之后的文字。
 
-### <span class="concord-new-title">`mitm.header-rewrite` 响应方向</span> {#response-header-target}
+### 省略时 {#response-header-omitted}
 
-落入 `mitm.header-rewrite` 的响应方向，在响应头重写阶段执行，早于响应体重写；正则与替换可含空格，替换可为空。
+正则必填；替换可为空，此时命中的文字被删去。
 
-### <span class="concord-new-title">替换范围</span> {#response-header-scope}
+### `mitm.header-rewrite` 响应方向 {#response-header-target}
 
-正则对整个响应头文本做替换，状态行与全部头部都在内，全部命中都换，替换可引用捕获组。
+它落到 `mitm.header-rewrite` 的响应侧，在响应头重写阶段执行，早于响应体重写；正则和替换可含空格，替换允许为空。
 
-### <span class="concord-new-title">可改内容</span> {#response-header-changes}
+### 替换范围 {#response-header-scope}
 
-由此可改状态码与头部。
+替换对象是整段响应头文本，状态行与全部响应头都包括在内；每处命中都会替换，替换串可引用捕获组。
 
-### <span class="concord-new-title">执行顺序</span> {#response-header-order}
+### 可改内容 {#response-header-changes}
+
+由此可以改写状态码与响应头；`Content-Length`、`Transfer-Encoding` 不会被改变，替换结果不成合法头部时整个修改被放弃。
+
+### 执行顺序 {#response-header-order}
+
+所有命中的 `response-header` 行在响应头重写阶段按列表顺序执行，后一行基于前一行留下的头部文本；其条件按阶段开始时判定。

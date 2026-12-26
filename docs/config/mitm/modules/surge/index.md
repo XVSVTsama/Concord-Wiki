@@ -2,9 +2,9 @@
 description: "Concord 的 Surge 模块语法与常用段说明。"
 ---
 
-# <span class="concord-new-title">Surge 模块</span> {#surge}
+# Surge 模块 {#surge}
 
-Surge 模块使用 INI 风格的段和键，模块内容会合并到配置的同名段。规则、重写和脚本等有顺序的段按文件中的顺序处理。
+Surge 模块按 INI 风格书写段与键，加载后其中的内容会并入配置里的同名段。规则、重写、脚本等依赖先后顺序的段，保持模块文件里的出现次序执行。
 
 ```text
 #!name=Example
@@ -19,32 +19,29 @@ hostname = *.example.com
 clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,script-path=clean.js
 ```
 
-## 模块头部
-#module-header
+## 模块头部 {#module-header}
 
-`#!name` 设置模块名称。Concord 支持用 `#!arguments` 声明模块参数，并在正文中使用 `{{{name}}}` 引用；未提供参数时使用声明的默认值。
+`#!name` 用于给模块命名。要声明可替换的参数，可写 `#!arguments`，随后在模块正文里通过 `{{{name}}}` 插入取值；如果未传入某个参数，就采用它声明时的默认值。
 
-## 支持的段
-#sections
+## 支持的段 {#sections}
 
 | 段 | 用途 |
 | --- | --- |
-| `[General]` | DNS、代理绕过、虚拟接口等全局设置 |
-| `[Host]` | 本地 DNS 映射 |
-| `[Rule]` | 分流规则 |
-| `[Ruleset <name>]` | 内联规则集 |
-| `[IP Rewrite]` | VIF 的 IP 包处理 |
-| `[URL Rewrite]` | URL 改写、重定向和拒绝 |
-| `[Header Rewrite]` | HTTP 请求或响应头改写 |
-| `[Body Rewrite]` | HTTP 请求或响应正文改写 |
-| `[Map Local]` | 返回本地模拟响应 |
-| `[MITM]` | HTTPS 解密 |
-| `[Script]` | JavaScript 脚本触发器 |
+| `[General]` | DNS、代理绕过、虚拟接口一类全局设置 |
+| `[Host]` | 在本机维护的 DNS 映射 |
+| `[Rule]` | 流量分流规则 |
+| `[Ruleset <name>]` | 段内定义的规则集 |
+| `[IP Rewrite]` | 映射为带 `REJECT` 或 `REJECT-DROP` 的 `IP-CIDR`/`IP-CIDR6` 规则 |
+| `[URL Rewrite]` | 改写 URL、返回重定向或拒绝请求 |
+| `[Header Rewrite]` | 改写 HTTP 请求头或响应头 |
+| `[Body Rewrite]` | 改写 HTTP 请求正文或响应正文 |
+| `[Map Local]` | 直接返回本地模拟的响应 |
+| `[MITM]` | 提供 HTTPS 解密 |
+| `[Script]` | 声明 JavaScript 脚本及其触发方式 |
 
-未识别的段会被保留，但不会改变 Surge 的行为。HTTP 相关功能只处理经过 HTTP 引擎的流量；HTTPS 必须先在 `[MITM]` 中启用对应主机。
+无法识别的段只会被记为未识别项供展示，不会进入生效配置，也不会改变行为。`#!tag` 在 Surge 模块中不写入元数据，分类由 `#!category` 等展示字段提供，二者都不参与匹配。HTTP 相关处理只覆盖经过 HTTP 引擎的流量；要处理 HTTPS，必须先在 `[MITM]` 中为该主机启用解密。
 
-## 目录
-#directory
+## 目录 {#directory}
 
 - [参数声明](arguments.md#arguments)
 - [通用设置](general.md#general)

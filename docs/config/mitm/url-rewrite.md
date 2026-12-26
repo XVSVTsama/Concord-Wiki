@@ -2,7 +2,7 @@
 description: "Concord MITM 重写行 url-rewrite：URL 替换、重定向与拒绝动作。"
 ---
 
-# <span class="concord-new-title">url-rewrite</span> <span class="concord-new-badge">✦ Concord 新增</span> {#url-rewrite}
+# url-rewrite {#url-rewrite}
 
 ```text
 ^https://old\.example\.com/(.*)$ https://new.example.com/$1 header
@@ -15,100 +15,100 @@ description: "Concord MITM 重写行 url-rewrite：URL 替换、重定向与拒�
 ^https://api\.example\.com/ "(?i)^User-Agent: .*OldApp" url-and-header reject-200
 ```
 
-只执行第一条命中的行。动作名只认小写。缺省动作 `header`，改写 URL 后继续发送。`_` 是替换 URL 的占位，效果同上。URL 与请求头文本两者都命中时执行。
+`url-rewrite` 只运行第一条命中的规则。动作名区分大小写，必须使用小写；省略动作时默认为 `header`，即用替换 URL 改写请求目标后继续发送。拒绝类动作不需要替换 URL，可用 `_` 占位。带 `url-and-header` 时，只有 URL 与请求头文本都匹配才会执行。
 
-## <span class="concord-new-field">替换范围</span> {#url-rewrite-replacement-scope}
+## 替换范围 {#url-rewrite-replacement-scope}
 
 ```text
 ^https://api\.example\.com/v1/ https://api.example.com/v2/ header
 ```
 
-替换 URL 只替换命中的那一段，未命中的前后部分保留。替换可引用捕获组。
+URL 改写只替换第一处命中的片段，前后没有被匹配的内容原样保留；替换文本中可以引用捕获组。
 
-## <span class="concord-new-field">`header` / `302` / `307`</span> {#url-rewrite-with-replacement}
+## 带替换 URL 的动作 {#url-rewrite-with-replacement}
 
-`header`、`302`、`307`。替换 URL 必填且不为 `_`。
+`header`、`302`、`307` 都需要一个有效的替换 URL，且不能写 `_`。
 
-## <span class="concord-new-field">`reject` / `reject-200` / `reject-img` / `reject-tinygif` / `reject-dict` / `reject-array`</span> {#url-rewrite-reject-actions}
+## 不带替换 URL 的动作 {#url-rewrite-reject-actions}
 
-以上动作不带替换 URL。
+`reject`、`reject-200`、`reject-img`、`reject-tinygif`、`reject-dict`、`reject-array` 不使用替换 URL，直接生成应答。
 
-## <span class="concord-new-field">header 之后</span> {#after-header-action}
+## header 之后 {#after-header-action}
 
-`header` 改写后，Map Local 按新 URL 判定命中。`url-rewrite` 不再执行。
+`header` 动作改写目标后，后续的 Map Local 会按新的 URL 判断是否命中；`url-rewrite` 列表本身不会再次执行。
 
-## <span class="concord-new-field">拒绝与重定向之后</span> {#after-reject-or-redirect}
+## 拒绝与重定向之后 {#after-reject-or-redirect}
 
-拒绝与重定向直接应答。Map Local 与后续阶段不再执行。
+拒绝类和重定向动作会立刻生成响应，Map Local、请求体处理以及后续阶段都不会再运行。
 
-## <span class="concord-new-field">header</span> {#header}
+## header {#header}
 
 ```text
 ^https://old\.example\.com/(.*)$ https://new.example.com/$1 header
 ```
 
-改写请求 URL 后继续发送，不通知客户端
+只把请求目标改到替换 URL 后继续发送，客户端不会收到重定向或任何提示。
 
-## <span class="concord-new-field">302</span> {#302}
+## 302 {#302}
 
 ```text
 ^https://api\.example\.com/v1/ https://api.example.com/v2/ 302
 ```
 
-以 302 应答，`Location` 为替换 URL，空正文
+直接返回 302 状态码，`Location` 设为替换 URL，正文为空。
 
-## <span class="concord-new-field">307</span> {#307}
+## 307 {#307}
 
 ```text
 ^https://api\.example\.com/v1/ https://api.example.com/v2/ 307
 ```
 
-以 307 应答，其余同 `302`
+直接返回 307 状态码，`Location` 同样设为替换 URL，正文为空。
 
-## <span class="concord-new-field">reject</span> {#reject}
+## reject {#reject}
 
 ```text
 ^https://tracker\.example\.com/ _ reject
 ```
 
-以 404 空响应应答，不发往上游
+返回状态码 404 的空响应，请求不会发往上游。
 
-## <span class="concord-new-field">reject-200</span> {#reject-200}
+## reject-200 {#reject-200}
 
 ```text
 ^https://api\.example\.com/ _ reject-200
 ```
 
-以 200 空响应应答
+返回状态码 200 的空响应。
 
-## <span class="concord-new-field">reject-img</span> {#reject-img}
+## reject-img {#reject-img}
 
 ```text
 ^https://ads\.example\.com/banner reject-img
 ```
 
-以 200 应答 1×1 GIF，`Content-Type: image/gif`
+返回 200，正文为 1×1 的 GIF 图片，并带有 `Content-Type: image/gif`。
 
-## <span class="concord-new-field">reject-tinygif</span> {#reject-tinygif}
+## reject-tinygif {#reject-tinygif}
 
 ```text
 ^https://ads\.example\.com/banner reject-tinygif
 ```
 
-以 200 应答 1×1 GIF，`Content-Type: image/gif`
+`reject-tinygif` 与 `reject-img` 相同，返回 200 和 1×1 GIF，`Content-Type` 为 `image/gif`。
 
-## <span class="concord-new-field">reject-dict</span> {#reject-dict}
+## reject-dict {#reject-dict}
 
 ```text
 ^https://ads\.example\.com/ reject-dict
 ```
 
-以 200 应答 `{}`，`Content-Type: application/json`
+返回 200，正文为 `{}`，`Content-Type` 为 `application/json`。
 
-## <span class="concord-new-field">reject-array</span> {#reject-array}
+## reject-array {#reject-array}
 
 ```text
 ^https://ads\.example\.com/list reject-array
 ```
 
-以 200 应答 `[]`，`Content-Type: application/json`
+返回 200，正文为 `[]`，`Content-Type` 为 `application/json`。

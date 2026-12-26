@@ -2,7 +2,7 @@
 description: "Concord MITM 模块：Surge、Loon、Quantumult X、Stash 四种格式的识别、合并顺序与 module-policy。"
 ---
 
-# <span class="concord-new-title">模块</span> <span class="concord-new-badge">✦ Concord 新增</span> {#index}
+# 模块 {#index}
 
 ```{.yaml linenums="1"}
 mitm:
@@ -22,9 +22,9 @@ mitm:
         hostname = %APPEND% *.example.com
 ```
 
-`mitm.modules` 列出模块。Concord 读取 Surge、Loon、Quantumult X 与 Stash 四种格式的模块。`path` 与 `text` 二选一。
+`mitm.modules` 数组列出要加载的模块。Concord 能读取 Surge、Loon、Quantumult X 和 Stash 四种模块格式；单个模块的内容来自 `path` 或 `text`，两者取其一。
 
-## <span class="concord-new-field">Surge</span> {#format-surge}
+## Surge {#format-surge}
 
 ```text
 #!name=example
@@ -32,33 +32,33 @@ mitm:
 hostname = %APPEND% *.example.com
 ```
 
-`.sgmodule`，段式文本，`#!arguments` 声明参数。[Surge 模块](surge/index.md)
+Surge 模块通常是 `.sgmodule` 文件，采用分段文本格式，可用 `#!arguments` 声明参数。详细说明见[Surge 模块](surge/index.md)。
 
-## <span class="concord-new-field">Loon</span> {#format-loon}
+## Loon {#format-loon}
 
 ```text
 [Rewrite]
 ```
 
-插件：Surge 段之外还有 `[Rewrite]`、`[Argument]` 与新式行。[Loon 插件](loon/index.md)
+Loon 插件在 Surge 风格的段之外，还增加了 `[Rewrite]`、`[Argument]` 以及新式规则行。详细说明见[Loon 插件](loon/index.md)。
 
-## <span class="concord-new-field">Quantumult X</span> {#format-quantumult-x}
+## Quantumult X {#format-quantumult-x}
 
 ```text
 [rewrite_local]
 ```
 
-片段：裸行与 `[rewrite_local]` 等段。[Quantumult X 片段](quantumult-x/index.md)
+Quantumult X 片段既可以包含不带段头的裸行，也可以包含 `[rewrite_local]` 等分段。详细说明见[Quantumult X 片段](quantumult-x/index.md)。
 
-## <span class="concord-new-field">Stash</span> {#format-stash}
+## Stash {#format-stash}
 
 ```text
 http:
 ```
 
-`.stoverride`，YAML 覆写。[Stash 覆写](stash/index.md)。格式按内容识别，见[格式识别](recognition.md#recognition)。
+Stash 模块使用 `.stoverride` 的 YAML 覆写格式，见[Stash 覆写](stash/index.md)。格式由内容特征判断，具体规则见[格式识别](recognition.md#recognition)。
 
-## <span class="concord-new-field">name</span> {#name}
+## name {#name}
 
 ```yaml
 modules:
@@ -66,13 +66,13 @@ modules:
     path: example.sgmodule
 ```
 
-模块名，字符串，默认为空，模块间唯一。
+模块名称，字符串，默认为空，在所有模块中必须唯一。如果后出现的模块与已有名称重复，该模块不会生效。
 
-## <span class="concord-new-field">path</span> {#path}
+## path {#path}
 
-模块文件路径，字符串，无默认值，相对主目录下的 `mitm/` 目录。
+模块文件路径，字符串，无默认值，相对于主目录下的 `mitm/` 目录解析。
 
-## <span class="concord-new-field">text</span> {#text}
+## text {#text}
 
 ```yaml
 modules:
@@ -82,9 +82,9 @@ modules:
       hostname = %APPEND% *.example.com
 ```
 
-模块全文，字符串，无默认值，直接写在配置里。与 `path` 二选一；两者都给时以 `text` 为准。
+直接写在配置中的模块全文，字符串，无默认值。与 `path` 同时出现时以 `text` 的内容为准。
 
-## <span class="concord-new-field">enabled</span> {#enabled}
+## enabled {#enabled}
 
 ```yaml
 modules:
@@ -93,9 +93,9 @@ modules:
     enabled: false
 ```
 
-是否启用，布尔值，默认开启（`true`）。关闭（`false`）时模块内容不合并进来，它引用的远程文件也不抓取。
+是否启用该模块，布尔值，默认 `true`。设为 `false` 后模块仍会被读取，但内容不会合并到生效配置里，它引用到的远程文件也不会被下载。
 
-## <span class="concord-new-field">arguments</span> {#arguments}
+## arguments {#arguments}
 
 ```{.yaml linenums="1"}
 mitm:
@@ -107,25 +107,25 @@ mitm:
         on: true
 ```
 
-传给模块的参数值，映射，默认为空。键是参数名，值是给该参数的值。
+传给模块的参数表，映射，默认为空；键是参数名，值是该参数对应的取值。
 
-### <span class="concord-new-field">标量值</span> {#arguments-scalars}
+### 标量值 {#arguments-scalars}
 
-值以文本形式作为参数值。YAML 里的布尔、数字等标量按其文本形式计。
+所有值都会先转成文本再交给模块；YAML 中的布尔值、数字等标量也按其文本写法转换。
 
-### <span class="concord-new-field">null</span> {#arguments-null}
+### null {#arguments-null}
 
-`null` 的参数值为空。
+某个参数的值为 `null` 时，传入的是空字符串。
 
-### <span class="concord-new-field">参数类型</span> {#arguments-type}
+### 参数类型 {#arguments-type}
 
-参数的类型由模块自己的声明决定，见各格式页。
+参数最终按什么类型解释由模块自身的声明决定，具体见各格式说明。
 
-### <span class="concord-new-field">未给出的已声明参数</span> {#arguments-default}
+### 未给出的已声明参数 {#arguments-default}
 
-未在此给出的已声明参数，取声明的缺省值。
+模块已经声明但这里没有提供的参数，会回退到模块声明的默认值。
 
-## <span class="concord-new-field">attachments</span> {#attachments}
+## attachments {#attachments}
 
 ```yaml
 modules:
@@ -135,17 +135,17 @@ modules:
       clean.js: clean.js
 ```
 
-模块引用的相对路径到资源目录中文件的映射，默认为空。键是模块里写的相对路径，值是主目录下 `mitm/resources/` 中的文件名。
+把模块中引用的相对路径映射到资源目录里的实际文件，默认为空。键是模块里书写的相对路径，值是该文件位于主目录下 `mitm/resources/` 中的文件名。
 
-### <span class="concord-new-field">相对路径引用</span> {#attachments-references}
+### 相对路径引用 {#attachments-references}
 
-脚本、Map Local 文件、jq 文件、规则集以上相对路径引用经此映射对应到实际文件。
+脚本文件、Map Local 数据文件、jq 文件和规则集文件等相对路径引用都会通过这张表找到实际文件。
 
-### <span class="concord-new-field">URL 引用</span> {#attachments-url-references}
+### URL 引用 {#attachments-url-references}
 
-`http://`/`https://` URL 引用见[远程文件](merge-order.md#remote-files-ready)。
+以 `http://` 或 `https://` 开头的 URL 引用由内核自动抓取，说明见[远程文件](merge-order.md#remote-files-ready)。
 
-## <span class="concord-new-field">module-policy</span> {#module-policy}
+## module-policy {#module-policy}
 
 ```{.yaml linenums="1"}
 mitm:
@@ -153,30 +153,30 @@ mitm:
     Proxy: 节点组名
 ```
 
-`module-policy` 写在 `mitm` 下，对全部模块起作用。模块策略名到配置出站名的映射，默认为空。
+`module-policy` 位于 `mitm` 下，作用范围是全部模块。它建立模块策略名到配置出站名的对应关系，默认为空。
 
-### <span class="concord-new-field">已映射的名字</span> {#module-policy-mapped}
+### 已映射的名字 {#module-policy-mapped}
 
-模块规则里的策略名经此映射对应到配置中的出站名。
+模块规则中出现的策略名如果在这里有映射，就使用映射后的出站。
 
-### <span class="concord-new-field">未映射的名字</span> {#module-policy-unmapped}
+### 未映射的名字 {#module-policy-unmapped}
 
-未映射的名字对应同名出站。
+没有映射项的名字会直接当作同名出站；若配置中也不存在该出站，引用它的规则会被丢弃。
 
-### <span class="concord-new-field">内建策略</span> {#module-policy-builtins}
+### 内建策略 {#module-policy-builtins}
 
-`DIRECT`、`REJECT`、`REJECT-DROP`、`REJECT-NO-DROP`、`REJECT-TINYGIF`、`REJECT-DICT`、`REJECT-ARRAY`、`REJECT-200`。以上内建策略不经映射。
+`DIRECT`、`REJECT`、`REJECT-DROP`、`REJECT-NO-DROP`、`REJECT-TINYGIF`、`REJECT-IMG`、`REJECT-DICT`、`REJECT-ARRAY`、`REJECT-200`、`REJECT-VIDEO` 这些内建策略直接生效，不经过 `module-policy` 映射。
 
-## <span class="concord-new-field">module-language</span> {#module-language}
+## module-language {#module-language}
 
 ```{.yaml linenums="1"}
 mitm:
   module-language: zh-Hans
 ```
 
-`module-language` 写在 `mitm` 下，对全部模块起作用。字符串，默认为空。需求表达式的 `LANGUAGE` 变量取此值，见[需求表达式](requirement.md#requirement)。
+`module-language` 位于 `mitm` 下，对所有模块生效，字符串，默认为空。模块需求表达式中的 `LANGUAGE` 变量读取这里设置的值，写法见[需求表达式](requirement.md#requirement)。
 
 - [`.sgmodule` / `[Rewrite]` / `[rewrite_local]` / `.stoverride`](recognition.md)
-- [`#!name` / `#!desc` / `#!author` / `#!icon` / `#!homepage` / `#!category` / `#!arguments-desc` / `#!system` / `#!tag`](meta.md)
+- [注释与 #! 键](meta.md)
 - [`#!requirement`](requirement.md)
 - [`modules`](merge-order.md)

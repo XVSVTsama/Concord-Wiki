@@ -1,62 +1,35 @@
-# <span class="concord-new-title">Arguments</span> <span class="concord-new-badge">✦ New in Concord</span> {#arguments}
+# Arguments {#arguments}
+
+In Concord modules, `#!arguments` defines parameters that can be substituted at load time; any section body can reference their values through `{{{name}}}` placeholders.
 
 ```text
-#!arguments=host:api.example.com,on:true,note:"a, b"
+#!arguments=host:api.example.com,on:true
 [Rule]
 DOMAIN-SUFFIX,{{{host}}},Proxy
-```
-
-Parameters declared on multiple `#!arguments` lines take effect together, a reference line may precede the declaration, and a value given in the configuration `arguments` takes precedence over the default (see [Modules](../index.md#arguments)).
-
-## <span class="concord-new-title">`#!arguments=host`</span> {#name}
-
-```text
-#!arguments=host
 [MITM]
-hostname = %APPEND% {{{host}}}
+hostname = {{{host}}}
 ```
 
-A declaration item with only a name is a text parameter with an empty default (spaces around the name are not part of it); when the configuration `arguments` does not give it, the final content of `{{{host}}}` is the empty string, and when given, it is the given value.
-
-## <span class="concord-new-title">`#!arguments=host:api.example.com`</span> {#name-default}
+## Declaration format {#declaration}
 
 ```text
-#!arguments=host:api.example.com,path:/v1
-#!arguments=url:https://api.example.com
-[Rule]
-DOMAIN-SUFFIX,{{{host}}},Proxy
+#!arguments=name
+#!arguments=name:default value
+#!arguments=first:one,second:"two, two"
 ```
 
-A text parameter whose default is the part after the first colon (later colons belong to the default, spaces around it are not part of it); when the configuration `arguments` does not give it, the reference is the default, and when given, it is the given value without changing the text type.
+When an entry gives only a name, its default value is the empty string; when a colon follows the name, the text to the right of the colon is the default. A default containing a comma is wrapped in double quotes; the outer quotes are removed when the value is substituted into the body. Whitespace at both ends of the name and default is trimmed.
 
-## <span class="concord-new-title">`#!arguments=on:true`, `#!arguments=on:false`</span> {#name-true-false}
+Parameters whose default is exactly `true` or `false` are declared as switches; the rest are treated as text parameters. Parameter values given in the module configuration take precedence over defaults and are always substituted as text.
 
-```text
-#!arguments=on:true
-[MITM]
-hostname = %APPEND% {{{on}}}
-```
-
-When the default is exactly `true` or `false` it is a switch parameter and the default is that value, and a value given in the configuration `arguments` is likewise filled into the reference as text; any other default makes it a text parameter (see [`#!arguments=host:api.example.com`](#name-default)).
-
-## <span class="concord-new-title">`#!arguments=note:"a, b"`</span> {#name-quoted-default}
-
-```text
-#!arguments=note:"a, b",host:api.example.com
-#!arguments=label:'a b'
-#!arguments=on:"true"
-```
-
-In a double-quoted default a comma does not separate declaration items, in a single-quoted default it still does, and in both cases the final content excludes the outer quotes; a quoted default of exactly `true` or `false` makes it a switch parameter.
-
-## <span class="concord-new-title">`{{{host}}}`</span> {#argument-reference}
+## Reference parameters {#argument-reference}
 
 ```text
 #!arguments=host:api.example.com
 [General]
-always-real-ip = %APPEND% {{{host}}}
-[MITM]
-hostname = %APPEND% {{{host}}}
+always-real-ip = {{{host}}}
+[Rule]
+DOMAIN-SUFFIX,{{{host}}},Proxy
 ```
 
-In lines of every section, `{{{name}}}` is replaced with the parameter's final content (the value given in the configuration `arguments`, or the declared default when not given) before the line is read under its section's syntax; names match literally and case-sensitively, an undeclared placeholder stays literal, a repeated declaration of the same name takes the first declaration's default, and every reference to one parameter has the same final content.
+The name inside a placeholder must match its declaration exactly and is case-sensitive. A placeholder with no matching declaration is left as written; when the same name appears in multiple places, all occurrences are replaced with the same final value. If a name is declared multiple times, the default from the first declaration applies.

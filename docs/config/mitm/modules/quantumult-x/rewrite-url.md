@@ -2,45 +2,59 @@
 description: "Concord MITM Quantumult X 重写：url 与 url-and-header 类型。"
 ---
 
-# <span class="concord-new-title">`url` / `url-and-header`</span> <span class="concord-new-badge">✦ Concord 新增</span>
+# URL 条件
 
-## <span class="concord-new-title">`url`</span> {#url}
+所有 Quantumult X 重写都以 URL 正则作为首要条件，并可选择再附加请求头条件。`url` 表示只按 URL 判定，`url-and-header` 则同时要求请求头文本匹配。
+
+## `url` {#url}
+
+`url` 是最基本的条件标记：只用 URL 正则判断是否命中，具体的重写类型接在它后面。
 
 ```text
 ^https://ads\.example\.com/ url reject-dict
 ```
 
-### <span class="concord-new-title">位置</span> {#url-position}
+### 位置 {#url-position}
 
-### <span class="concord-new-title">省略时</span> {#url-omitted}
+`url` 关键字位于 URL 正则之后、重写类型名之前。
 
-### <span class="concord-new-title">命中判定</span> {#url-matching}
+### 省略时 {#url-omitted}
 
-本行只按 URL 正则判定命中。
+这个关键字必须写：一行里既没有 `url` 也不是 `url-and-header` 形式时，不会被当作 Quantumult X 重写行。
 
-### <span class="concord-new-title">类型的作用</span> {#url-type}
+### 命中判定 {#url-matching}
 
-`url` 之后的类型决定本行落入哪个列表与在哪个阶段执行，见各类型节。
+是否命中只取决于 URL 正则能否在完整 URL 中匹配，不检查请求头。
 
-## <span class="concord-new-title">`url-and-header`</span> {#url-and-header}
+### 类型的作用 {#url-type}
+
+`url` 后面的类型决定这一行进入哪个重写列表、在哪个阶段执行，详见各重写类型页面。
+
+## `url-and-header` {#url-and-header}
+
+`url-and-header` 在 URL 正则之外再加一个请求头正则：只有两者都命中时本行才执行。
 
 ```text
 ^https://api\.example\.com/ (?i)^User-Agent: MyApp url-and-header reject-200
 ```
 
-### <span class="concord-new-title">位置</span> {#url-and-header-position}
+### 位置 {#url-and-header-position}
 
-### <span class="concord-new-title">请求头正则</span> {#url-and-header-regex}
+`url-and-header` 写在 URL 正则与请求头正则之后、类型名之前，两侧以空白隔开。
 
-请求头正则可含空格，取 URL 正则之后、`url-and-header` 之前的全部文字。
+### 请求头正则 {#url-and-header-regex}
 
-### <span class="concord-new-title">省略时</span> {#url-and-header-omitted}
+请求头正则取 URL 正则之后、`url-and-header` 之前的全部文字，因此它可以包含空格。
 
-### <span class="concord-new-title">命中判定</span> {#url-and-header-matching}
+### 省略时 {#url-and-header-omitted}
 
-URL 与请求头文本两者都命中时，本行才执行。
+URL 正则和请求头正则都必须写出：缺少请求头正则时这一行无法按 `url-and-header` 读取；为空也算缺少。
 
-### <span class="concord-new-title">请求头文本</span> {#url-and-header-text}
+### 命中判定 {#url-and-header-matching}
+
+URL 与请求头文本两个条件都匹配成功，本行才会执行。
+
+### 请求头文本 {#url-and-header-text}
 
 ```text
 GET /path HTTP/1.1
@@ -49,16 +63,16 @@ User-Agent: MyApp
 
 ```
 
-请求头文本第一行是请求行，其后每行一个 `名: 值`，行尾 CRLF，末尾一个空行。
+匹配用的请求头文本从请求行开始，之后每行是一个 `名: 值` 头部；每行以 CRLF 结束，最后再补一个空行。
 
-### <span class="concord-new-title">请求行</span> {#url-and-header-request-line}
+### 请求行 {#url-and-header-request-line}
 
-请求行只含方法、路径与版本，主机在紧随其后的 `Host:` 行。
+请求行只有请求方法、路径和 HTTP 版本，目标主机放在紧随其后的 `Host:` 行中。
 
-### <span class="concord-new-title">适用类型</span> {#url-and-header-types}
+### 适用类型 {#url-and-header-types}
 
-本条件对全部类型都可带，包括响应类与脚本类，判定依据始终是请求头。
+任何重写类型都可以附带这个条件，响应类和脚本类同样可以；比较的对象始终是请求头。
 
-### <span class="concord-new-title">阶段内判定</span> {#url-and-header-stage}
+### 阶段内判定 {#url-and-header-stage}
 
-同一阶段内，各行的头部条件按该阶段开始时的头部判定。
+在同一个阶段里，各行附带的请求头条件都以阶段开始时的头文字为准，前面行做的头部改写不会影响后面行对条件的判断。

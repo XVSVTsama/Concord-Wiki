@@ -1,4 +1,6 @@
-# <span class="concord-new-title">`[rewrite_local]`</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#rewrite-local}
+# `[rewrite_local]` {#rewrite-local}
+
+`[rewrite_local]` служит для строк перезаписи, но имя секции не меняет форму строки: строки правил фильтрации или задач, записанные здесь, всё равно разбираются по своему типу.
 
 ```text
 [rewrite_local]
@@ -6,30 +8,36 @@
 host-suffix, ads.example.com, reject
 ```
 
-### <span class="concord-new-title">Чтение по форме</span> {#rewrite-local-forms}
+### Определение по форме {#rewrite-local-forms}
 
-### <span class="concord-new-title">Если опущено</span> {#rewrite-local-omitted}
+Строки внутри секции по-прежнему распознаются по форме: строки перезаписи по типу попадают в списки перезаписей, строки правил фильтрации — в таблицу правил, строки задач — в список скриптов.
 
-Строки перезаписей могут также стоять голыми строками или в любом из двух других разделов `_local`; действие то же.
+### Если опущено {#rewrite-local-omitted}
 
-### <span class="concord-new-title">Имя не ограничивает формы</span> {#rewrite-local-name}
+Эту секцию можно опустить: строки перезаписи, записанные как строки без секции или помещённые в две другие секции `_local`, действуют так же.
 
-### <span class="concord-new-title">Строки правил фильтрации</span> {#rewrite-local-filter}
+### Имя секции не ограничивает форму строки {#rewrite-local-name}
+
+`[rewrite_local]` только отмечает позицию и не ограничивает виды строк; строки правил фильтрации здесь по-прежнему относятся к таблице правил, а строки задач — к списку скриптов.
+
+### Строки правил фильтрации {#rewrite-local-filter}
 
 ```text
 [rewrite_local]
 host-suffix, ads.example.com, reject
 ```
 
-Строка правила фильтрации попадает в таблицу правил; её место — перед правилами профиля.
+Строки правил фильтрации попадают в таблицу правил перед собственными правилами профиля.
 
-### <span class="concord-new-title">Строки перезаписей</span> {#rewrite-local-rewrite}
+### Строки перезаписей {#rewrite-local-rewrite}
 
 ```text
 [rewrite_local]
 ^https://ads\.example\.com/ url reject-dict
 ```
 
-Строка перезаписи попадает в `mitm.url-rewrite`.
+Строки перезаписи распределяются по типу: перезапись URL попадает в `mitm.url-rewrite`, перезапись заголовков — в `mitm.header-rewrite`, перезапись тела — в `mitm.body-rewrite`, Map Local и `echo-response` — в `mitm.map-local`, строки скриптов — в `mitm.script`.
 
-### <span class="concord-new-title">Строки ключей MITM</span> {#rewrite-local-mitm-key}
+### Строки ключей MITM {#rewrite-local-mitm-key}
+
+Строки ключей MITM в этом разделе не читаются и при встрече игнорируются как нечитаемые; такие строки читаются только как строки без секции или в разделе `[mitm]`.

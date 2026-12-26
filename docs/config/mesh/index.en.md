@@ -2,17 +2,16 @@
 description: "Concord Mesh: declaring the mesh networks this machine joins; Tailscale is currently supported."
 ---
 
-# <span class="concord-new-title">Mesh</span> <span class="concord-new-badge">✦ Concord Architecture</span> {#mesh}
+# Mesh {#mesh}
 
-`mesh` declares the mesh networks this machine joins. After joining, that network
-takes over its names, addresses, and routes, taking priority over the running mode
-and routing rule evaluation.
+`mesh` declares the mesh networks this machine joins. After a network is joined, its names, addresses, and routes are taken over by that network,
+and take effect ahead of the running mode and routing rules.
 
-There is currently one mesh type:
+The following mesh types are currently supported:
 
 ## mesh.tailscale
 
-Join a Tailscale tailnet or a self-hosted control service as a node
+Join a Tailscale tailnet or a self-hosted control service as a node.
 
 [Tailscale](tailscale.md)
 
@@ -23,6 +22,9 @@ mesh:
     hostname: laptop
     auth-key: tskey-auth-xxxx
     accept-routes: true
+    inbound:
+      tcp: [8080]
+      udp: [41641]
 ```
 
-See the page for each type for its fields and behaviour.
+For the fields and runtime behavior of each type, see its page.

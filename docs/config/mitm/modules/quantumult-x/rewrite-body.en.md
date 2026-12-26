@@ -2,108 +2,130 @@
 description: "Concord MITM Quantumult X rewrite: the request-body, response-body, jsonjq-request-body, and jsonjq-response-body types."
 ---
 
-# <span class="concord-new-title">`request-body` / `response-body` / `jsonjq-request-body` / `jsonjq-response-body`</span> <span class="concord-new-badge">✦ New in Concord</span>
+# Body rewrite
 
-## <span class="concord-new-title">`request-body`</span> {#request-body}
+Body rewrite has two groups: `request-body` and `response-body` for regex replacement, and `jsonjq-request-body` and `jsonjq-response-body` for rewriting JSON with jq. They enter `mitm.body-rewrite` on the request or response side respectively.
+
+## `request-body` {#request-body}
 
 ```text
 ^https://api\.example\.com/login url request-body "password":"[^"]*" request-body "password":""
 ```
 
-### <span class="concord-new-title">Spaces</span> {#request-body-spaces}
+### Spaces {#request-body-spaces}
 
-### <span class="concord-new-title">When omitted</span> {#request-body-omitted}
+The regex and replacement string may both contain spaces. A later `request-body ` in the line is the separator: before it is the regex, after it is the replacement string.
 
-### <span class="concord-new-title">Request direction of `mitm.body-rewrite`</span> {#request-body-target}
+### When omitted {#request-body-omitted}
 
-It lands in the request direction of `mitm.body-rewrite`; it runs at the request-body rewrite stage; the regex and replacement may contain spaces, and the replacement may be empty.
+The regex is required; the replacement string may be left empty, in which case matched text is deleted.
 
-### <span class="concord-new-title">Stage position</span> {#request-body-stage}
+### Request direction of `mitm.body-rewrite` {#request-body-target}
 
-It sits after URL rewrite and Map Local; it sits before request scripts.
+It enters the request side of `mitm.body-rewrite`, running at the request-body rewrite stage; the regex and replacement may contain spaces, and the replacement may be empty.
 
-### <span class="concord-new-title">Replacement scope</span> {#request-body-scope}
+### Stage position {#request-body-stage}
 
-The regex replaces over the request body; every match is replaced, and the replacement may reference capture groups.
+Request-body rewrite sits after URL rewrite and Map Local, and before request scripts.
 
-### <span class="concord-new-title">`^`, `$`, and `.`</span> {#request-body-anchors}
+### Replacement scope {#request-body-scope}
 
-`^` and `$` match at line starts and ends; `.` does not cross lines.
+The regex applies to the entire request body; every match is replaced, and the replacement string may reference capture groups such as `$1`.
 
-### <span class="concord-new-title">Compressed body</span> {#request-body-compressed}
+### `^`, `$`, and `.` {#request-body-anchors}
 
-A compressed body takes part decoded; the rewritten body is UTF-8 text without `Content-Encoding`.
+The regex runs in multiline mode: `^` and `$` match the start and end of each line respectively, and `.` does not match across lines.
 
-### <span class="concord-new-title">Run order</span> {#request-body-order}
+### Compressed body {#request-body-compressed}
 
-## <span class="concord-new-title">`response-body`</span> {#response-body}
+A gzip- or deflate-compressed body is first decoded to text before rewriting; once a rewrite occurs, the body is sent as UTF-8 and `Content-Encoding` is removed. A body that is not valid UTF-8 is not rewritten.
+
+### Run order {#request-body-order}
+
+All request-direction body rewrites run in list order; a body changed by an earlier line becomes the input to later lines, and the final result is sent.
+
+## `response-body` {#response-body}
 
 ```text
 ^https://api\.example\.com/ url response-body "ad":true response-body "ad":false
 ```
 
-### <span class="concord-new-title">Spaces</span> {#response-body-spaces}
+### Spaces {#response-body-spaces}
 
-### <span class="concord-new-title">When omitted</span> {#response-body-omitted}
+The regex and replacement string may both contain spaces, split by a later `response-body ` into two parts, by the same rule as `request-body`.
 
-### <span class="concord-new-title">Response direction of `mitm.body-rewrite`</span> {#response-body-target}
+### When omitted {#response-body-omitted}
 
-It lands in the response direction of `mitm.body-rewrite`; it runs at the response-body rewrite stage.
+The regex is required and the replacement may be empty; an empty replacement deletes matched text.
 
-### <span class="concord-new-title">Stage position</span> {#response-body-stage}
+### Response direction of `mitm.body-rewrite` {#response-body-target}
 
-It sits after response-header rewrite; it sits before response scripts.
+It enters the response side of `mitm.body-rewrite`, running at the response-body rewrite stage.
 
-### <span class="concord-new-title">Replacement scope</span> {#response-body-scope}
+### Stage position {#response-body-stage}
 
-The regex replaces over the response body; otherwise as `request-body`.
+Response-body rewrite comes after response-header rewrite and before response scripts.
 
-## <span class="concord-new-title">`jsonjq-request-body`</span> {#jsonjq-request-body}
+### Replacement scope {#response-body-scope}
+
+The regex applies to the entire response body; all other behavior (multiline, capture groups, compression handling, and sequential execution) is the same as for `request-body`.
+
+## `jsonjq-request-body` {#jsonjq-request-body}
 
 ```text
 ^https://api\.example\.com/track url jsonjq-request-body del(.device_id)
 ```
 
-### <span class="concord-new-title">jq expression</span> {#jsonjq-request-body-expr}
+### jq expression {#jsonjq-request-body-expr}
 
-The value is one jq expression, all the text after the type, which may contain spaces; when the whole expression is wrapped in a pair of single or double quotes, the quotes come off.
+The jq expression is all the text after the type name, spaces allowed; if the whole expression is wrapped in a matching pair of single or double quotes, the outermost quotes are stripped before use.
 
-### <span class="concord-new-title">When omitted</span> {#jsonjq-request-body-omitted}
+### When omitted {#jsonjq-request-body-omitted}
 
-The expression is required; there is no default expression.
+The expression is required, with no default; if it is left empty the line is unreadable.
 
-### <span class="concord-new-title">Request-direction jq form of `mitm.body-rewrite`</span> {#jsonjq-request-body-target}
+### Request-direction jq form of `mitm.body-rewrite` {#jsonjq-request-body-target}
 
-It lands in the request-direction jq form of `mitm.body-rewrite`; it runs at the request-body rewrite stage.
+It enters the request side of `mitm.body-rewrite` in jq form, running at the request-body rewrite stage.
 
-### <span class="concord-new-title">Body</span> {#jsonjq-request-body-body}
+### Body {#jsonjq-request-body-body}
 
-The request body is a single JSON value; the first value the expression produces becomes the new body.
+The request body must be a single JSON value; the first value output by the jq expression becomes the new body. If the body is not valid JSON it stays unchanged.
 
-### <span class="concord-new-title">With no output</span> {#jsonjq-request-body-no-output}
+### With no output {#jsonjq-request-body-no-output}
 
-With no output, the body stays as it was.
+When the expression produces no output at all, the body stays as it was.
 
-### <span class="concord-new-title">Run order</span> {#jsonjq-request-body-order}
+### Run order {#jsonjq-request-body-order}
 
-## <span class="concord-new-title">`jsonjq-response-body`</span> {#jsonjq-response-body}
+It runs in list order with the other request-direction body rewrites: the jq line uses the body produced by earlier lines, and its output is passed to later lines.
+
+## `jsonjq-response-body` {#jsonjq-response-body}
 
 ```text
 ^https://api\.example\.com/ url jsonjq-response-body del(.ads)
 ```
 
-### <span class="concord-new-title">jq expression</span> {#jsonjq-response-body-expr}
+### jq expression {#jsonjq-response-body-expr}
 
-### <span class="concord-new-title">When omitted</span> {#jsonjq-response-body-omitted}
+The expression is written as for `jsonjq-request-body`: all text after the type, spaces allowed, and a matching pair of outer quotes around the whole expression is stripped.
 
-### <span class="concord-new-title">Response-direction jq form of `mitm.body-rewrite`</span> {#jsonjq-response-body-target}
+### When omitted {#jsonjq-response-body-omitted}
 
-It lands in the response-direction jq form of `mitm.body-rewrite`; it runs at the response-body rewrite stage.
+The expression is required; if it is left empty the line is unreadable.
 
-### <span class="concord-new-title">Body</span> {#jsonjq-response-body-body}
+### Response-direction jq form of `mitm.body-rewrite` {#jsonjq-response-body-target}
 
-The response body is a single JSON value; the first value the expression produces becomes the new body; the expression, omission, and no-output cases work as in `jsonjq-request-body`.
+It enters the response side of `mitm.body-rewrite` in jq form, running at the response-body rewrite stage.
 
-### <span class="concord-new-title">With no output</span> {#jsonjq-response-body-no-output}
+### Body {#jsonjq-response-body-body}
 
-### <span class="concord-new-title">Run order</span> {#jsonjq-response-body-order}
+The response body must be a single JSON value, and the first value output by the expression becomes the new body; if it is not JSON the body stays unchanged; the expression is read as in the request direction.
+
+### With no output {#jsonjq-response-body-no-output}
+
+When the expression produces no output, the response body stays as it was.
+
+### Run order {#jsonjq-response-body-order}
+
+It runs in list order with the other response-direction body rewrites, with later lines processing the body rewritten by earlier ones.

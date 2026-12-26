@@ -1,7 +1,6 @@
 # Mixed
 
-Mixed inbound: HTTP forwarding, the HTTPS CONNECT tunnel and SOCKS5 are all supported on the same port.
-Any program that supports an HTTP or SOCKS proxy can connect to this port.
+The `mixed` inbound lets the same port provide both HTTP proxying (including the HTTPS CONNECT tunnel) and SOCKS5; therefore programs that support only HTTP or only SOCKS can connect directly.
 
 ```{.yaml linenums="1"}
 listeners:
@@ -9,7 +8,7 @@ listeners:
     type: mixed
     port: 7892
     listen: 0.0.0.0
-    # routing-mark: 0 # set routing-mark on the listening socket (Linux / Android only)
+    # routing-mark: 0 # sets routing-mark on the listening socket (Linux / Android only)
     udp: true
     users:
       - username: username1
@@ -22,10 +21,10 @@ listeners:
 
 ### udp
 
-Whether to listen for UDP (SOCKS5 UDP ASSOCIATE); default `true`.
+Whether to listen for UDP (handled as SOCKS5 UDP ASSOCIATE); default `true`.
 
 ### users
 
-User authentication list; each entry has `username` and `password`.
-When omitted, the global [user authentication](../port.md#authentication) applies. When set, this list takes precedence; `users: []` means no authentication.
-The matched username can be used in `IN-USER` rules.
+User authentication list; each entry requires `username` and `password`.
+Without this field, the global [user authentication](../port.md#authentication) is used; once written as a list, this one takes precedence, where `users: []` means no authentication.
+A matched username can be used in `IN-USER` rules.
