@@ -2,7 +2,7 @@
 
 [中文](CONTRIBUTING.md) | [Русский](CONTRIBUTING.ru.md)
 
-This is unofficial Concord documentation, aligned with the core commit pinned in [`CONCORD_BASELINE.md`](CONCORD_BASELINE.md). Field definitions and behaviour follow the official Concord source code.
+This is unofficial Concord documentation, aligned with the core commit pinned in [`CONCORD_BASELINE.md`](../CONCORD_BASELINE.md). Field definitions and behaviour follow the official Concord source code.
 
 ## Before opening an issue
 

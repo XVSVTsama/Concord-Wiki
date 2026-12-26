@@ -2,7 +2,7 @@
 
 [English](CONTRIBUTING.en.md) | [Русский](CONTRIBUTING.ru.md)
 
-本站是非官方 Concord 文档，内容对齐 [`CONCORD_BASELINE.md`](CONCORD_BASELINE.md) 钉住的内核提交。字段与行为以 Concord 官方源码为准。
+本站是非官方 Concord 文档，内容对齐 [`CONCORD_BASELINE.md`](../CONCORD_BASELINE.md) 钉住的内核提交。字段与行为以 Concord 官方源码为准。
 
 ## 提 Issue 前
 
