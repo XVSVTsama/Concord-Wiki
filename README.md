@@ -8,7 +8,7 @@
 
 简体中文 · [English](README.en.md) · [Русский](README.ru.md)
 
-**Concord 非官方文档**。这个仓库放着 Concord Wiki 的三语配置参考与演示站，内容覆盖入站、出站代理、代理组、DNS、路由规则、MITM 与 Mesh。页面按 [Concord 内核源码][source] 核对后写成；字段怎么用、默认值是什么、哪些情况有限制，都以对应版本的源码为准。
+**Concord 非官方文档**。这个仓库放着 Concord Wiki 的三语配置参考与文档站，内容覆盖入站、出站代理、代理组、DNS、路由规则、MITM、Mesh 与 API。页面按 [Concord 内核源码][source] 核对后写成；字段怎么用、默认值是什么、哪些情况有限制，都以对应版本的源码为准。
 
 这是第三方项目，与 concord-net/concord 官方项目没有隶属关系，也不代表官方立场。仓库里有可构建的文档源文件、站点主题和一份完整示例，方便对照阅读，也可以在本地重新生成站点。
 
@@ -32,6 +32,7 @@
 * 出站代理与策略组：节点协议、通用出站字段，以及 `select`、`url-test`、`smart` 等选路方式。
 * DNS 与路由规则：上游服务器、`fake-ip`、`hosts`，以及规则语法、匹配顺序和子规则。
 * MITM 与 Mesh：HTTPS 流量拦截、重写、脚本和模块，以及 tailnet 组网、名称和路由接管。
+* API 与手册：外部控制接口，以及完整示例和操作手册。
 
 完整示例里有一份带订阅、`smart` 策略组和注释开关的配置，可以对照着看。
 
@@ -73,6 +74,8 @@ NORTH 是本仓库独立设计的编辑设计系统（Editorial Design System）
 * `north.yml`：站点地址、三语导航、主题和构建设置。
 * `requirements.txt`：Python 依赖及版本。
 * `CONCORD_BASELINE.md`：文档所依据的 Concord 提交和基线更新规则。
+* `.github/`：Issue 表单、PR 模板，以及贡献、安全与支持说明。
+* `assets/`：README 用图。
 * `LICENSE`：项目许可。
 
 ## 本地构建
@@ -87,6 +90,10 @@ python3 -m venv .venv
 
 页面会输出到 `site/`，目录可在 `north.yml` 的 `site_dir` 中改。`--strict` 会把构建中的警告当成错误，提交前可以用它检查文档和链接。
 
+## 反馈与参与
+
+文档错误、内容缺失和站点问题请按 [Issue 模板](https://github.com/XVSVTsama/Concord-Wiki/issues/new/choose) 提交；使用问题到 [Discussions](https://github.com/XVSVTsama/Concord-Wiki/discussions) 提问。提 Issue 或 PR 前先读 [贡献指南](.github/CONTRIBUTING.md)。
+
 ## 基线与许可
 
 文档基线固定在 [CONCORD_BASELINE.md][baseline] 记录的 Concord 提交上，只有维护者决定时才更新。项目许可见 [LICENSE][license]；随仓库分发的字体使用 `theme-north/assets/fonts/licenses/` 下的 OFL 许可。
@@ -95,7 +102,7 @@ python3 -m venv .venv
 
 ## 免责声明
 
-这是第三方非官方文档 Demo，与 [concord-net/concord][source] 官方项目没有隶属、合作或背书关系。使用、修改或转发仓库内容前，请自行评估风险，并遵守所在地区的法律法规。
+这是第三方非官方文档，与 [concord-net/concord][source] 官方项目没有隶属、合作或背书关系。使用、修改或转发仓库内容前，请自行评估风险，并遵守所在地区的法律法规。
 
 [source]: https://github.com/concord-net/concord
 [site]: https://concord-wiki.sinking.top/

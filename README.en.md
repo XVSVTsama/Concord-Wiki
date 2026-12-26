@@ -8,7 +8,7 @@
 
 English · [简体中文](README.md) · [Русский](README.ru.md)
 
-**Concord Unofficial Documentation.** This repository contains the trilingual configuration reference and demo site for Concord Wiki, covering inbounds, outbound proxies, proxy groups, DNS, routing rules, MITM, and Mesh. Pages are written after checking the [Concord core source][source]: how each field is used, its default, and any limits all follow the source for the version being documented.
+**Concord Unofficial Documentation.** This repository contains the trilingual configuration reference and documentation site for Concord Wiki, covering inbounds, outbound proxies, proxy groups, DNS, routing rules, MITM, Mesh, and the API. Pages are written after checking the [Concord core source][source]: how each field is used, its default, and any limits all follow the source for the version being documented.
 
 This is a third-party project with no affiliation to concord-net/concord and no claim to speak for it. The repository includes the documentation sources, site theme, and a full example, so you can read alongside the live site or rebuild it locally.
 
@@ -32,6 +32,7 @@ The configuration reference follows the structure of the Concord core configurat
 * Outbound proxies and proxy groups: node protocols, common outbound fields, and routing methods such as `select`, `url-test`, and `smart`.
 * DNS and routing rules: upstream servers, `fake-ip`, `hosts`, rule syntax, matching order, and sub-rules.
 * MITM and Mesh: HTTPS interception, rewrites, scripts, modules, tailnet membership, and name and route takeover.
+* API and handbook: the external control interface, plus the full example and handbook.
 
 The complete example includes subscriptions, `smart` proxy groups, and commented switches you can read alongside the reference.
 
@@ -73,6 +74,8 @@ Colors are named by role and checked for contrast in both themes. Headings use s
 * `north.yml`: site URL, trilingual navigation, theme, and build settings.
 * `requirements.txt`: Python dependencies with pinned versions.
 * `CONCORD_BASELINE.md`: the Concord commit used by the documentation and baseline update rules.
+* `.github/`: issue forms, PR templates, and contributing, security and support notes.
+* `assets/`: images used in the READMEs.
 * `LICENSE`: project license.
 
 ## Local build
@@ -87,6 +90,10 @@ python3 -m venv .venv
 
 The output goes to `site/`; change `site_dir` in `north.yml` to use another directory. `--strict` treats build warnings as errors, which is handy for checking docs and links before a commit.
 
+## Feedback and contributing
+
+Report documentation errors, missing content and site problems with the [issue templates](https://github.com/XVSVTsama/Concord-Wiki/issues/new/choose); ask usage questions in [Discussions](https://github.com/XVSVTsama/Concord-Wiki/discussions). Read the [contributing guide](.github/CONTRIBUTING.en.md) before opening an issue or PR.
+
 ## Baseline and license
 
 The documentation baseline is fixed at the Concord commit recorded in [CONCORD_BASELINE.md][baseline] and is updated only when the maintainer decides to. The project license is [LICENSE][license]; fonts shipped with the repo use the OFL licenses under `theme-north/assets/fonts/licenses/`.
@@ -95,7 +102,7 @@ GeoIP / GeoSite URLs in the examples are defaults or usage examples, not require
 
 ## Disclaimer
 
-This repository is a third-party unofficial documentation demo. It is not affiliated with, partnered with, or endorsed by the [concord-net/concord][source] project. If you use, modify, or redistribute its contents, assess the risks yourself and follow the laws that apply to you.
+This repository is third-party unofficial documentation. It is not affiliated with, partnered with, or endorsed by the [concord-net/concord][source] project. If you use, modify, or redistribute its contents, assess the risks yourself and follow the laws that apply to you.
 
 [source]: https://github.com/concord-net/concord
 [site]: https://concord-wiki.sinking.top/en/
