@@ -2,13 +2,13 @@
 
 The Concord source baseline for this site's documentation is pinned to the following commit:
 
-- Concord commit: [`597a1daa411e65fbe7f4f1d2610ea8c276a20956`](https://github.com/concord-net/concord/commit/597a1daa411e65fbe7f4f1d2610ea8c276a20956)
-- Commit time: 2026-12-20 05:29:01 +08:00
-- Relative to stable release: the 83rd commit after `v0.1.0+3` (no matching release tag)
-- Source: FlClash GitHub Actions `build` [#503](https://github.com/concord-net/FlClash/actions/runs/50545793575) (`release v0.9.7-pre.2`, run `50545793575`, succeeded, triggered 2026-12-20 06:07 +08:00)
-- Source FlClash commit: `6f229a237c25623a1506c007821f255639ebe1c6`
-- Pinned on: 2026-12-20
-- Documentation verification: all three language editions have been checked page by page against baseline commit `597a1daa411e65fbe7f4f1d2610ea8c276a20956` (2026-12-20)
+- Concord commit: [`75f4014f32e149732979cf167485820199263400`](https://github.com/concord-net/concord/commit/75f4014f32e149732979cf167485820199263400)
+- Commit time: 2026-12-21 01:24:17 +08:00
+- Relative to stable release: the 93rd commit after `v0.1.0+3` (no matching release tag; used by FlClash `v0.9.7`)
+- Source: FlClash GitHub Actions `build` [#504](https://github.com/concord-net/FlClash/actions/runs/50665864389) (`release v0.9.7`, run `50665864389`, succeeded, triggered 2026-12-21 02:52 +08:00; same commit and submodule as latest successful main run [#505](https://github.com/concord-net/FlClash/actions/runs/50665864400))
+- Source FlClash commit: `d488ab617865816df06690b39a98f5a14c9b7f46`
+- Pinned on: 2026-12-28
+- Documentation verification: in progress against baseline commit `75f4014f32e149732979cf167485820199263400` (previous baseline `597a1daa411e65fbe7f4f1d2610ea8c276a20956` verified 2026-12-20; will mark complete once all three language editions are re-checked page by page)
 
 ## Update rules
 
