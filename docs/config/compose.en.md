@@ -14,7 +14,7 @@ A YAML file whose only top-level key is `compose` is a recipe. A recipe never ov
 
 ## source
 
-The source profile and what it may set. The restriction applies both to the source as written and to the output of the script.
+The source profile and what it may set. The permissions are applied once, after the script's output when there is one, or directly to the source when there is no script.
 
 ```{.yaml linenums="1"}
 compose:
@@ -26,15 +26,15 @@ compose:
 
 ### source.path
 
-Required; the path of the source profile. An empty source fails the recipe.
+Required; the path of the source profile. A zero-byte source file fails the recipe.
 
 ### source.inbounds
 
-Default `true`. When `false`, what would accept connections is turned off in the source: `port`, `socks-port`, `mixed-port`, `redir-port`, `tproxy-port`, `listeners`, `tunnels`, `ss-config`, `vmess-config`, `tuic-server`, the Tailscale inbound and `dns.listen`. What the patch sets later is not subject to this restriction.
+Default `true`. When `false`, the entries that accept connections are turned off in the script's output (or in the source without a script): `listeners` and `tunnels` become empty lists, `ss-config` and `vmess-config` become empty strings, `tuic-server` becomes `{"enable": false}` (only when the key is present), and `mesh.tailscale.inbound` is removed. `port`, `socks-port`, `mixed-port`, `redir-port`, `tproxy-port`, `dns.listen` and `external-controller` keep their values. The patch applies afterwards, and what it writes is not subject to this restriction.
 
 ### source.system
 
-Default `true`. When `false`, `iptables` and `ntp.write-to-system` are turned off and `tls.custom-certificates` is dropped. What the patch sets later also stays.
+Default `true`. When `false`, `iptables` becomes `{"enable": false}`, `ntp.write-to-system` becomes `false`, and `tls.custom-certificates` and `tls.custom-certifactes` are removed; if the `tls` section is an empty mapping afterwards, that section is removed as well. The patch applies afterwards, and what it writes also stays.
 
 ## script
 
@@ -45,7 +45,7 @@ compose:
   script: rename.js
 ```
 
-The script provides `main(config)`, whose argument is the source as JSON (`rules` is a list, and sections the source omitted are empty); the return value is the new profile, and returning nothing keeps the source. The script has `console` only and no file or network access; its result is held to the source's rules again.
+The script runs before the source permissions are applied. `main(config)` takes the source as JSON before those permissions: `rules` is a list of strings; `proxies`, `proxy-groups` and `rules` left out or set to `null` become empty lists, and `proxy-providers`, `rule-providers`, `dns`, `tun`, `sniffer`, `ntp`, `hosts` and `profile` left out or set to `null` become empty mappings; other sections are not filled in. The return value is the new profile, and returning nothing keeps the source. The script has `console` only and no file or network access. The `inbounds` and `system` permissions of `source` are then applied once to its output.
 
 ## providers
 
@@ -74,8 +74,11 @@ compose:
 |---|---|
 | `replace` | sets the value, making the mappings on the way |
 | `merge` | takes a mapping and merges it as RFC 7386 does: `null` removes a key, a mapping merges, anything else replaces, an outbound reference included |
+| `fill` | takes the path's value from the core's defaults and writes it only when the place is missing; an existing value, an explicit `null` included, is kept. It takes no `value`. A path with no default is an error, checked before whether the place already holds a value; the empty pointer `""` still accepts only `replace` and `merge` |
 | `delete` | removes the value; a missing one is left alone |
 | `prepend`, `append` | adds the items of `value` before or after those of a list |
+
+`compose.inbounds` counts the inbounds `source.inbounds: false` suppressed after the script; a patch entry that replaces or deletes such a setting, or its parent, removes it from that count, while appending to a list does not change it. What `host-effects: false` turns off is reported separately in `hostEffects`.
 
 Each entry may carry an `if` condition, read against the document as the entries before it left it:
 
@@ -112,6 +115,6 @@ Default `true`. When `false`, the profile turns off the TUN, the external contro
 
 When `-c` names a recipe file, the core runs the profile it makes; `--compose <file>` sets the recipe fields of the file over the recipe `-c` names, and when `-c` names an ordinary profile, that profile is the source. `-t -c <recipe>` only checks the profile the recipe makes; with `--document` it also prints that profile and its `digest`.
 
-A host sets a whole recipe with `config.apply` and changes part of it with `config.compose`: a field it gives replaces the value in force, and `patch` is replaced as a whole list. A recipe set that way takes precedence over the file and `--compose` and stays in force when SIGHUP reads them again; settings a recipe turned off and references it dropped do not carry over to the next apply. `profile.preview` shows what a recipe makes without applying it.
+A host sets a whole recipe with `config.apply` and changes part of it with `config.compose`: a field it gives replaces the value in force, and `patch` is replaced as a whole list. A recipe set that way takes precedence over the file and `--compose` and stays in force when SIGHUP reads them again; settings a recipe turned off and references it dropped do not carry over to the next apply. `profile.preview` shows what a recipe makes without applying it and returns the same `digest` as `config.apply`; with `document: true` it also returns the profile as YAML in composed order, with `rules` last.
 
 When a recipe makes nothing or a profile it makes does not load, the error names the step and place at fault; on a reload the running configuration stays, and at start the core runs the built-in default, which the controller can replace.

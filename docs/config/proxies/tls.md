@@ -96,7 +96,7 @@ TLS 握手中的服务器名称指示（SNI）。使用 `sni` 的协议有 `troj
 
 ## reality-opts {#reality-opts}
 
-REALITY 相关设置。只要配置了这一项且其中 `public-key` 不为空，REALITY 就会启用；它适用于 `vmess`、`vless`、`trojan`。当节点使用 `ws` 或 `httpupgrade` 传输并启用 TLS（且未配置 `shadow-tls-opts` 或 `jls-opts`）时，`reality-opts` 会像 mihomo 一样被忽略并记录 info，节点按普通 TLS 连接；未启用 TLS 或同时配置了 `shadow-tls-opts`/`jls-opts` 时，节点构建会失败。
+REALITY 相关设置。只要配置了这一项且其中 `public-key` 不为空，REALITY 就会启用；它适用于 `vmess`、`vless`、`trojan`。当节点使用 `ws` 或 `httpupgrade` 传输并启用 TLS（且未配置 `shadow-tls-opts` 或 `jls-opts`）时，`reality-opts` 会被忽略并记录 info，节点按普通 TLS 连接；未启用 TLS 或同时配置了 `shadow-tls-opts`/`jls-opts` 时，节点构建会失败。
 
 ### reality-opts.public-key
 

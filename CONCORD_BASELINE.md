@@ -8,7 +8,7 @@ The Concord source baseline for this site's documentation is pinned to the follo
 - Source: FlClash GitHub Actions `build` [#504](https://github.com/concord-net/FlClash/actions/runs/50665864389) (`release v0.9.7`, run `50665864389`, succeeded, triggered 2026-12-21 02:52 +08:00; same commit and submodule as latest successful main run [#505](https://github.com/concord-net/FlClash/actions/runs/50665864400))
 - Source FlClash commit: `d488ab617865816df06690b39a98f5a14c9b7f46`
 - Pinned on: 2026-12-28
-- Documentation verification: in progress against baseline commit `75f4014f32e149732979cf167485820199263400` (previous baseline `597a1daa411e65fbe7f4f1d2610ea8c276a20956` verified 2026-12-20; will mark complete once all three language editions are re-checked page by page)
+- Documentation verification: all three language editions have been checked page by page against baseline commit `75f4014f32e149732979cf167485820199263400` (2026-12-28)
 
 ## Update rules
 

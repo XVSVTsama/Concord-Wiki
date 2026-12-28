@@ -265,7 +265,6 @@ prototype_pages:
   pages:
   - index.md
   - config/general.md
-  - config/mitm/modules/surge/script.md
 nav_marks:
   pages:
   - config/compose.md

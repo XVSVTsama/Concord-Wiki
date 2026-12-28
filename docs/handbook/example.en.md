@@ -100,7 +100,6 @@ dns:
   fake-ip-ttl: 1        # fake-ip answer TTL (seconds), default 1
   use-hosts: true       # Answer from the hosts configuration, default true
   use-system-hosts: true # Query the system hosts, default true
-  append-system: false  # Append system:// to the end of nameserver, default false
   respect-rules: false  # DNS connections obey routing rules, default false; enabling requires proxy-server-nameserver
   default-nameserver:   # Default DNS for resolving DNS server domains; at least one
     - 223.5.5.5

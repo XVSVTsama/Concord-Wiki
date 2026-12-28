@@ -100,7 +100,6 @@ dns:
   fake-ip-ttl: 1        # fake-ip 应答 TTL（秒），默认 1
   use-hosts: true       # 回应 hosts 配置，默认 true
   use-system-hosts: true # 查询系统 hosts，默认 true
-  append-system: false  # nameserver 末尾追加 system://，默认 false
   respect-rules: false  # DNS 连接遵守路由规则，默认 false；启用须配 proxy-server-nameserver
   default-nameserver:   # 解析 DNS 服务器域名的默认 DNS，至少一个
     - 223.5.5.5

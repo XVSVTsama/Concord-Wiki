@@ -23,6 +23,8 @@ tun:
   # disable-icmp-forwarding: false
   # include-interface: [eth0]
   # exclude-interface: [eth1]
+  # include-mac-address: ["aa:bb:cc:dd:ee:ff"] # desktop Linux + auto-route + auto-redirect only
+  # exclude-mac-address: ["11:22:33:44:55:66"] # takes precedence over include-mac-address
   # include-uid: [0]
   # exclude-uid: [1000]
   # exclude-src-port: [53]
@@ -45,7 +47,7 @@ Whether to enable TUN; default `false`.
 
 ## device
 
-Name of the TUN network interface; the system names it when unspecified. macOS accepts only names of `utun` followed by a number, for example `utun0`. On Windows the adapter's GUID is derived from its name as in mihomo and sing-box, so Windows keeps one network profile for it across restarts; profiles older Concord builds left behind with a random GUID each time (`Network 2`, `Network 3`, and so on) are not removed.
+Name of the TUN network interface; the system names it when unspecified. macOS accepts only names of `utun` followed by a number, for example `utun0`. On Windows the adapter's GUID is derived from its name, so Windows keeps one network profile for it across restarts.
 
 ## mtu
 
@@ -90,7 +92,7 @@ When `auto-route` is enabled, use this CIDR list to specify custom subnets to ro
 
 When `auto-route` is enabled, CIDR ranges in this list do not enter the TUN route.
 
-The legacy `inet4-route-address`, `inet6-route-address`, `inet4-route-exclude-address` and `inet6-route-exclude-address` still work; their contents are merged into the corresponding `route-address` / `route-exclude-address` rather than overriding the new fields.
+`inet4-route-address`, `inet6-route-address`, `inet4-route-exclude-address` and `inet6-route-exclude-address` are also accepted; their contents are merged into the corresponding `route-address` / `route-exclude-address` rather than overriding `route-address`.
 
 ## auto-redirect
 
@@ -147,6 +149,20 @@ Route only traffic entering from the given interfaces. Unrestricted by default; 
 ## exclude-interface
 
 Keeps traffic from the given interfaces out of the TUN route. No interface is excluded by default; if `include-interface` is non-empty, this field is ignored. Effective only on Linux, and requires `auto-route`.
+
+## include-mac-address
+
+Filters `auto-redirect` redirection rules by source MAC address: only packets from the listed Ethernet source addresses enter redirection. Default empty list, no filtering.
+
+Effective only on desktop Linux with `tun.enable: true`, `auto-route: true` and `auto-redirect: true`; the list is parsed under these conditions, so a value that is not a list of MAC addresses, or an entry that cannot be parsed, fails the load. It applies in the PREROUTING chain, including DNS redirection, and leaves locally generated traffic and policy routes unchanged. `exclude-mac-address` takes precedence over this field.
+
+Entries may be colon- or hyphen-separated hexadecimal pairs (`aa:bb:cc:dd:ee:ff`), dot-separated groups of four hexadecimal digits (`aabb.ccdd.eeff`), or an unbroken hexadecimal string, decoded as 6, 8 or 20 bytes; only 6-byte addresses take part in filtering. Valid 8- and 20-byte addresses are skipped with a warning; if no 6-byte address remains in this field, capture is wider than configured and a further warning is logged. Outside these conditions a non-empty string list is ignored with a warning, and if iptables falls back to a plain TUN, a warning reports that the filter is inactive and capture is wider than configured.
+
+## exclude-mac-address
+
+Excludes `auto-redirect` redirection for the listed Ethernet source addresses: packets from these addresses do not enter redirection. Default empty list, no exclusions; takes precedence over `include-mac-address`.
+
+The same platforms, address forms, PREROUTING scope and warning behavior as `include-mac-address` apply.
 
 ## include-uid
 

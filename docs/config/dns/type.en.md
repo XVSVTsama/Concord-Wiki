@@ -64,6 +64,8 @@ Resolve using the operating system's current DNS settings.
 
 On Linux, when systemd-resolved's stub forwards queries to this core's TUN, `system://` instead uses the upstream servers that systemd-resolved lists in `/run/systemd/resolve/resolv.conf`, excluding the TUN's own addresses; this path does not follow systemd-resolved's per-link routing domains or DNS over TLS settings, and the upstream list is updated at the next network change or within at most 5 minutes. When the system DNS consists only of the TUN's own servers, it falls back to `default-nameserver`.
 
+On macOS, `system://` likewise excludes DNS addresses published to the TUN; when the system DNS consists only of the TUN's own servers, it falls back to `default-nameserver`.
+
 ```{.yaml linenums="1"}
 - system://
 - system

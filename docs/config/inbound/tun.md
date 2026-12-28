@@ -23,6 +23,8 @@ tun:
   # disable-icmp-forwarding: false
   # include-interface: [eth0]
   # exclude-interface: [eth1]
+  # include-mac-address: ["aa:bb:cc:dd:ee:ff"] # 仅桌面 Linux + auto-route + auto-redirect
+  # exclude-mac-address: ["11:22:33:44:55:66"] # 优先于 include-mac-address
   # include-uid: [0]
   # exclude-uid: [1000]
   # exclude-src-port: [53]
@@ -45,7 +47,7 @@ tun:
 
 ## device
 
-TUN 网卡的名称；不指定时由系统命名。macOS 只接受 `utun` 后接数字的名称，例如 `utun0`。在 Windows 上，适配器的 GUID 由名称按 mihomo 与 sing-box 的规则推导，因此重启后继续沿用同一网络配置文件；旧版 Concord 以每次随机 GUID 创建的配置文件（如 `Network 2`、`Network 3`）不会被删除。
+TUN 网卡的名称；不指定时由系统命名。macOS 只接受 `utun` 后接数字的名称，例如 `utun0`。在 Windows 上，适配器的 GUID 由名称推导，重启后继续沿用同一网络配置文件。
 
 ## mtu
 
@@ -90,7 +92,7 @@ TUN 使用的最大传输单元；不设置或写 `0` 时取 `9000`。
 
 `auto-route` 开启时，列表中的 CIDR 网段不会进入 TUN 路由。
 
-旧的 `inet4-route-address`、`inet6-route-address`、`inet4-route-exclude-address` 与 `inet6-route-exclude-address` 仍然可用，它们的内容会合并进对应的 `route-address` / `route-exclude-address`，而不是覆盖新字段。
+`inet4-route-address`、`inet6-route-address`、`inet4-route-exclude-address` 与 `inet6-route-exclude-address` 也可使用，它们的内容会合并进对应的 `route-address` / `route-exclude-address`，而不是覆盖 `route-address` 字段。
 
 ## auto-redirect
 
@@ -147,6 +149,20 @@ UDP NAT 条目的过期时间，单位为秒，默认 `300`。该项只设置 TU
 ## exclude-interface
 
 让给定接口的流量不进入 TUN 路由。默认不排除任何接口；如果 `include-interface` 非空，本字段会被忽略。仅在 Linux 生效，并要求 `auto-route`。
+
+## include-mac-address
+
+按来源 MAC 地址筛选 `auto-redirect` 的重定向规则：只有来自列表中以太网源地址的包才进入重定向规则。默认空列表，不做筛选。
+
+仅在桌面 Linux 上、且 `tun.enable: true`、`auto-route: true`、`auto-redirect: true` 时生效并解析列表；此时非列表值或无法解析的 MAC 地址会导致加载失败。过滤作用于 PREROUTING 链，包括 DNS 重定向，不改变本地发出流量与策略路由。`exclude-mac-address` 优先于本字段。
+
+每项可写为冒号或连字符分隔的十六进制对（`aa:bb:cc:dd:ee:ff`）、点分隔的四位十六进制组（`aabb.ccdd.eeff`），或不带分隔符的纯十六进制串，按 6、8 或 20 字节解析，其中只有 6 字节地址参与过滤。合法的 8 字节和 20 字节地址被跳过并记录警告；本字段因此不含任何 6 字节地址时，捕获范围比配置更宽并另行告警。不满足生效条件时，非空字符串列表按警告忽略；iptables 回退为普通 TUN 时，同样告警过滤未生效、捕获范围更宽。
+
+## exclude-mac-address
+
+按来源 MAC 地址排除 `auto-redirect` 的重定向规则：来自列表中以太网源地址的包不进入重定向规则。默认空列表，不排除任何地址，优先级高于 `include-mac-address`。
+
+生效平台、地址格式、PREROUTING 作用范围与告警行为同 `include-mac-address`；未生效时同样以警告提示过滤未启用。
 
 ## include-uid
 

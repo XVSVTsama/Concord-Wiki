@@ -64,6 +64,8 @@
 
 在 Linux 上，当 systemd-resolved 的 stub 把查询转发到本核 TUN 时，`system://` 会改用 systemd-resolved 在 `/run/systemd/resolve/resolv.conf` 中列出的上游，并排除 TUN 自己的地址；这条路径不遵循 systemd-resolved 的 per-link 路由域和 DNS over TLS 设置，上游列表会在下次网络变化时或最多 5 分钟内更新。当系统 DNS 只剩 TUN 自己的服务器时，回退使用 `default-nameserver`。
 
+在 macOS 上，`system://` 同样排除已发布给 TUN 的 DNS 地址；系统 DNS 只剩 TUN 自己的服务器时，同样回退使用 `default-nameserver`。
+
 ```{.yaml linenums="1"}
 - system://
 - system

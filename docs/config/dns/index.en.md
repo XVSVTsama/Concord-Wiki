@@ -12,7 +12,6 @@ dns:
   prefer-h3: false
   use-hosts: true
   use-system-hosts: true
-  append-system: false
   respect-rules: false
   listen: 0.0.0.0:1053
   listen-routing-mark: 0
@@ -68,7 +67,7 @@ See [DNS types](./type.md) for how server lists are written, and [resolution flo
 
 ## enable
 
-Whether to enable the built-in DNS. Disabled by default, in which case system DNS resolution is used; once enabled, `nameserver` (including `system://` appended by `append-system`) must not be empty.
+Whether to enable the built-in DNS. Disabled by default, in which case system DNS resolution is used. Once enabled, `nameserver` must not be empty; writing an empty list explicitly fails the load.
 
 When enabled, the `listen` address (when non-empty), TUN queries whose destination matches `tun.dns-hijack`, and queries sent by `dns`-type outbounds enter the same processing chain. When disabled, nothing is listened on; the latter two still answer, but only system DNS and `hosts` are used, without fake-ip, redir-host, `nameserver-policy`, or `fallback`.
 
@@ -166,10 +165,6 @@ This option controls only the `hosts` stage in the DNS query chain; internal dom
 
 Whether to query the system hosts file; enabled by default; takes effect only when `dns` is enabled.
 
-## append-system
-
-Appends `system://` at the end of `nameserver`; disabled by default; if the list already contains `system` or `system://`, it is not added again.
-
 ## respect-rules
 
 Whether connections to the DNS servers used by `nameserver`, `nameserver-policy`, and `fallback` follow the [routing rules](../rules/index.md); disabled by default. When enabled, `proxy-server-nameserver` must be configured.
@@ -182,7 +177,7 @@ Each entry can be a pure IP or `system`, may carry a port, and may use an encryp
 
 If omitted, these four addresses are used: `114.114.114.114`, `223.5.5.5`, `8.8.8.8`, and `1.0.0.1`.
 
-On Linux, if systemd-resolved's stub forwards queries to this core's TUN, `system://` instead uses its listed non-TUN upstreams; only when the system DNS consists entirely of this core TUN's own addresses does it fall back to resolving with this key. For details, see the [system type](./type.md#system).
+On Linux, if systemd-resolved's stub forwards queries to this core's TUN, `system://` instead uses its listed non-TUN upstreams; only when the system DNS consists entirely of this core TUN's own addresses does it fall back to resolving with this key. On macOS, `system://` likewise excludes the DNS addresses published to the TUN and falls back to this key when only the TUN's own addresses remain. For details, see the [system type](./type.md#system).
 
 ## nameserver-policy
 

@@ -53,7 +53,7 @@ Required. The name used by the proxy group in rules, in other proxy groups' memb
 
 ## type
 
-Required. Determines the routing method and can be `select`, `url-test`, `fallback`, `load-balance`, or `smart`. The old `relay` group has been removed; chained outbounds use `dialer-proxy`.
+Required. Determines the routing method and can be `select`, `url-test`, `fallback`, `load-balance`, or `smart`. The `relay` type is rejected; chained outbounds use `dialer-proxy`.
 
 ## proxies
 

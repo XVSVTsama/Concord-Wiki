@@ -53,7 +53,7 @@ proxy-groups:
 
 ## type
 
-必填，决定选路方式，可取 `select`、`url-test`、`fallback`、`load-balance` 或 `smart`。旧式的 `relay` 组已移除；串联出站使用 `dialer-proxy`。
+必填，决定选路方式，可取 `select`、`url-test`、`fallback`、`load-balance` 或 `smart`。不接受 `relay` 类型；串联出站使用 `dialer-proxy`。
 
 ## proxies
 

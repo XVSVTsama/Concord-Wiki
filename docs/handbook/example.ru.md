@@ -100,7 +100,6 @@ dns:
   fake-ip-ttl: 1        # TTL ответа fake-ip (секунды), по умолчанию 1
   use-hosts: true       # отвечать по конфигурации hosts, по умолчанию true
   use-system-hosts: true # запрашивать системный hosts, по умолчанию true
-  append-system: false  # добавлять system:// в конец nameserver, по умолчанию false
   respect-rules: false  # подключения DNS соблюдают правила маршрутизации, по умолчанию false; при включении нужен proxy-server-nameserver
   default-nameserver:   # DNS по умолчанию для разрешения доменов DNS-серверов, минимум один
     - 223.5.5.5

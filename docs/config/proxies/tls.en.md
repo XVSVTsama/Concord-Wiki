@@ -96,7 +96,7 @@ This setting applies to `vmess`, `vless`, `trojan`, `anytls`, and `gost-relay`, 
 
 ## reality-opts {#reality-opts}
 
-REALITY-related settings. As long as this item is configured and its `public-key` is non-empty, REALITY is enabled; it applies to `vmess`, `vless`, and `trojan`. When a node uses the `ws` or `httpupgrade` transport with TLS enabled and neither `shadow-tls-opts` nor `jls-opts` set, `reality-opts` is ignored as in mihomo and noted at `info`, and the node connects with plain TLS; without TLS, or with `shadow-tls-opts` or `jls-opts` set as well, the node fails to build.
+REALITY-related settings. As long as this item is configured and its `public-key` is non-empty, REALITY is enabled; it applies to `vmess`, `vless`, and `trojan`. When a node uses the `ws` or `httpupgrade` transport with TLS enabled and neither `shadow-tls-opts` nor `jls-opts` set, `reality-opts` is ignored and noted at `info`, and the node connects with plain TLS; without TLS, or with `shadow-tls-opts` or `jls-opts` set as well, the node fails to build.
 
 ### reality-opts.public-key
 

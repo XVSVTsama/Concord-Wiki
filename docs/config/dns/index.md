@@ -12,7 +12,6 @@ dns:
   prefer-h3: false
   use-hosts: true
   use-system-hosts: true
-  append-system: false
   respect-rules: false
   listen: 0.0.0.0:1053
   listen-routing-mark: 0
@@ -68,7 +67,7 @@ dns:
 
 ## enable
 
-是否启用内置 DNS。默认关闭，此时使用系统 DNS 解析；启用后 `nameserver`（含 `append-system` 追加的 `system://`）不能为空。
+是否启用内置 DNS。默认关闭，此时使用系统 DNS 解析。启用后 `nameserver` 不能为空；显式写成空列表会导致加载失败。
 
 启用后，`listen` 地址（非空时）、TUN 中目标命中 `tun.dns-hijack` 的查询与 `dns` 类型出站发出的查询进入同一条处理链。关闭时不监听，后两者仍会应答，但只使用系统 DNS 与 `hosts`，不启用 fake-ip、redir-host、`nameserver-policy` 与 `fallback`。
 
@@ -164,10 +163,6 @@ dns:
 
 是否查询系统的 hosts 文件，默认开启；只在启用 `dns` 时生效。
 
-## append-system
-
-在 `nameserver` 末尾追加 `system://`，默认关闭；如果列表中已有 `system` 或 `system://`，则不会重复添加。
-
 ## respect-rules
 
 `nameserver`、`nameserver-policy` 与 `fallback` 使用的 DNS 服务器连接是否遵循[路由规则](../rules/index.md)，默认关闭。启用时必须配置 `proxy-server-nameserver`。
@@ -180,7 +175,7 @@ dns:
 
 若未填写，则使用 `114.114.114.114`、`223.5.5.5`、`8.8.8.8` 与 `1.0.0.1` 这四个地址。
 
-在 Linux 上，如果 systemd-resolved 的 stub 将查询转发到本核 TUN，`system://` 会改用其列出的非 TUN 上游；只有系统 DNS 全部是本核 TUN 自己的地址时，才回退使用本项解析。具体说明见 [system 类型](./type.md#system)。
+在 Linux 上，如果 systemd-resolved 的 stub 将查询转发到本核 TUN，`system://` 会改用其列出的非 TUN 上游；只有系统 DNS 全部是本核 TUN 自己的地址时，才回退使用本项解析。在 macOS 上，`system://` 同样排除已发布给 TUN 的 DNS 地址，仅剩 TUN 自己的地址时回退使用本项解析。具体说明见 [system 类型](./type.md#system)。
 
 ## nameserver-policy
 

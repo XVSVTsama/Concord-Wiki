@@ -96,7 +96,7 @@ proxies:
 
 ## reality-opts {#reality-opts}
 
-Настройки REALITY. REALITY включается, как только задан этот блок и `public-key` в нём не пуст; поддерживается в `vmess`, `vless`, `trojan`. Когда узел использует транспорт `ws` или `httpupgrade` с включённым TLS и без `shadow-tls-opts` и `jls-opts`, `reality-opts` игнорируется, как в mihomo, с записью уровня `info`, и узел подключается по обычному TLS; без TLS или при одновременном задании `shadow-tls-opts` или `jls-opts` узел не строится.
+Настройки REALITY. REALITY включается, как только задан этот блок и `public-key` в нём не пуст; поддерживается в `vmess`, `vless`, `trojan`. Когда узел использует транспорт `ws` или `httpupgrade` с включённым TLS и без `shadow-tls-opts` и `jls-opts`, `reality-opts` игнорируется с записью уровня `info`, и узел подключается по обычному TLS; без TLS или при одновременном задании `shadow-tls-opts` или `jls-opts` узел не строится.
 
 ### reality-opts.public-key
 
