@@ -18,7 +18,7 @@ Rewrites the original rematch-name in the incoming metadata, which can then be m
 
 ## target-sub-rule
 
-Once specified, subsequent matching switches directly to that [sub-rule](../sub-rule.md). If the name does not exist or is left empty, processing falls back to the main `rules`.
+Once specified, subsequent matching switches directly to that [sub-rule](../rules/sub-rule.md). If the name does not exist or is left empty, processing falls back to the main `rules`.
 
 ## Examples
 

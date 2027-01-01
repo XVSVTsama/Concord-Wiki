@@ -249,7 +249,7 @@ List of routing rules. [Routing rules](rules/index.md)
 
 ### `sub-rules`
 
-Reusable named sub-rule sets. [Sub-rules](sub-rule.md)
+Reusable named sub-rule sets. [Sub-rules](rules/sub-rule.md)
 
 ### `rule-providers`
 

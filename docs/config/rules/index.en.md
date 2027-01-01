@@ -246,7 +246,7 @@ Here *payload1* and *payload2* are complete rule conditions, including the rule 
 
 ### SUB-RULE
 
-Transfers to the corresponding [sub-rule](../sub-rule.md) to continue matching; only one condition can be written inside the parentheses.
+Transfers to the corresponding [sub-rule](sub-rule.md) to continue matching; only one condition can be written inside the parentheses.
 
 ### MATCH
 
@@ -257,7 +257,7 @@ Matches all requests unconditionally.
 
 Rules are strictly tried from top to bottom in list order; the first match takes priority.
 
-If the matched target cannot handle the current request (for example, a UDP request selects an outbound that does not support UDP), matching skips this rule and continues trying later rules.
+In the main list, matching continues past a matched rule only when its target is `PASS`, or when a UDP request matches an outbound that does not support UDP (`PASS-RULE` behaves the same way inside a sub-rule); any other match ends matching.
 
 When no rule matches, `DIRECT` is used by default.
 

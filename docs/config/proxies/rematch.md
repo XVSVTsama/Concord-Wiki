@@ -18,7 +18,7 @@ proxies:
 
 ## target-sub-rule
 
-一旦指定，后续匹配会直接改用该 [sub-rule](../sub-rule.md)。如果这个名称不存在或留空，则退回主 `rules` 处理。
+一旦指定，后续匹配会直接改用该 [sub-rule](../rules/sub-rule.md)。如果这个名称不存在或留空，则退回主 `rules` 处理。
 
 ## 示例
 

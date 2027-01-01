@@ -249,7 +249,7 @@ TUIC 服务端监听配置。[入站](inbound/index.md)
 
 ### `sub-rules`
 
-可复用的具名子规则集合。[子规则](sub-rule.md)
+可复用的具名子规则集合。[子规则](rules/sub-rule.md)
 
 ### `rule-providers`
 

@@ -360,11 +360,12 @@ nav:
     - 自动回退: config/proxy-groups/fallback.md
     - 负载均衡: config/proxy-groups/load-balance.md
     - Smart: config/proxy-groups/smart.md
-  - 路由规则: config/rules/index.md
+  - 路由规则:
+    - 路由规则: config/rules/index.md
+    - 子规则: config/rules/sub-rule.md
   - 规则集合:
     - 规则集合: config/rule-providers/index.md
     - 规则集合内容: config/rule-providers/content.md
-  - 子规则: config/sub-rule.md
   - 流量隧道: config/tunnels.md
   - MITM:
     - MITM 配置: config/mitm/index.md

@@ -37,7 +37,7 @@ Sets routing-mark on the listening socket. Supported only on Linux and Android; 
 
 ## rule
 
-The specified [sub-rule](../../sub-rule.md) is used as the matching rules of this inbound; when empty, [`rules`](../../rules/index.md) is used.
+The specified [sub-rule](../../rules/sub-rule.md) is used as the matching rules of this inbound; when empty, [`rules`](../../rules/index.md) is used.
 
 ## proxy
 

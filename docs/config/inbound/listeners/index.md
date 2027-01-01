@@ -37,7 +37,7 @@ listeners:
 
 ## rule
 
-用指定的[子规则](../../sub-rule.md)作为该入站的匹配规则；留空时使用 [`rules`](../../rules/index.md)。
+用指定的[子规则](../../rules/sub-rule.md)作为该入站的匹配规则；留空时使用 [`rules`](../../rules/index.md)。
 
 ## proxy
 
