@@ -82,7 +82,7 @@
         pre.id ||= "reader-code-" + preIds.get(pre);
         pre.classList.add("code", "reader-code-numbered");
         pre.tabIndex = 0; decorate(code, raw);
-        return { pre, code, raw, label: pre.dataset.codeLabel || "YAML" };
+        return { pre, code, raw, label: pre.dataset.codeLabel || "YAML", lines: raw.split(newline).length - (raw.endsWith(newline) ? 1 : 0) };
       });
       if (!panels.length) return;
       const title = heading(box);
@@ -186,8 +186,14 @@
         const rect = pre.getBoundingClientRect();
         return x > rect.left + pre.clientWidth || y > rect.top + pre.clientHeight;
       }
+      function foldableNow() {
+        if (!state.collapsible || panels[state.active].lines <= 4) return false;
+        const rect = box.getBoundingClientRect();
+        const visible = Math.max(0, Math.min(rect.bottom, innerHeight) - Math.max(rect.top, 0));
+        return visible / innerHeight > 2 / 3;
+      }
       function blankPoint(event) {
-        return state.collapsible && state.expanded && onBlank(event.target) && !onScrollbar(event.target, event.clientX, event.clientY);
+        return foldableNow() && state.expanded && onBlank(event.target) && !onScrollbar(event.target, event.clientX, event.clientY);
       }
       function suppressNextClick() {
         state.suppressClick = true;
@@ -228,7 +234,7 @@
           addEventListener("pointercancel", cancel, { passive: true });
         }
       });
-      box.addEventListener("contextmenu", event => { if (state.collapsible && onBlank(event.target)) event.preventDefault(); });
+      box.addEventListener("contextmenu", event => { if (foldableNow() && onBlank(event.target)) event.preventDefault(); });
       activate(0, false);
     });
     revealHash();
