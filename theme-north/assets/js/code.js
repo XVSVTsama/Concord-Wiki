@@ -50,6 +50,18 @@
     const title = section?.querySelector("h2,h3,h4")?.textContent.trim();
     return title || document.querySelector(".article-head h1,h1")?.textContent.trim() || "Concord";
   }
+  function tailOnly(box) {
+    const prose = box.closest(".prose");
+    if (!prose) return false;
+    const walker = document.createTreeWalker(prose, NodeFilter.SHOW_ELEMENT);
+    let past = false, node;
+    while ((node = walker.nextNode())) {
+      if (node === box) { past = true; continue; }
+      if (!past || box.contains(node) || node.closest(".codebox")) continue;
+      if (node.matches("p,h1,h2,h3,h4,h5,h6,ul,ol,table,blockquote,figure,img,hr,pre") && (node.textContent.trim() || node.matches("img,hr"))) return false;
+    }
+    return true;
+  }
   function setup({ t, motion }) {
     const preIds = new Map([...document.querySelectorAll(".prose pre")].map((pre, index) => [pre, index]));
     for (const pre of preIds.keys()) {
@@ -97,7 +109,7 @@
       foldButton.tabIndex = -1;
       foldButton.inert = true;
       const labelFor = panel => panels.length > 1 ? panel.label : language;
-      const state = { box, drawer, panels, active: 0, expanded: true, sequence: 0, tabs: [], foldButton, foldLabel, labelFor, suppressClick: false, revealPending: false };
+      const state = { box, drawer, panels, active: 0, expanded: true, sequence: 0, tabs: [], foldButton, foldLabel, labelFor, suppressClick: false, revealPending: false, collapsible: !tailOnly(box) };
       states.set(box, state);
       function foldLimit() {
         const header = document.querySelector(".masthead");
@@ -175,7 +187,7 @@
         return x > rect.left + pre.clientWidth || y > rect.top + pre.clientHeight;
       }
       function blankPoint(event) {
-        return state.expanded && onBlank(event.target) && !onScrollbar(event.target, event.clientX, event.clientY);
+        return state.collapsible && state.expanded && onBlank(event.target) && !onScrollbar(event.target, event.clientX, event.clientY);
       }
       function suppressNextClick() {
         state.suppressClick = true;
@@ -216,7 +228,7 @@
           addEventListener("pointercancel", cancel, { passive: true });
         }
       });
-      box.addEventListener("contextmenu", event => { if (onBlank(event.target)) event.preventDefault(); });
+      box.addEventListener("contextmenu", event => { if (state.collapsible && onBlank(event.target)) event.preventDefault(); });
       activate(0, false);
     });
     revealHash();
