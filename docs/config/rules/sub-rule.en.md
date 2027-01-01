@@ -20,9 +20,7 @@ sub-rules:
 
 rules:
   - SUB-RULE,(DOMAIN-SUFFIX,example.com),rule1
-  - SUB-RULE,(AND,((DOMAIN-SUFFIX,example.com),(NETWORK,TCP))),rule2
-  - SUB-RULE,(OR,((DOMAIN-SUFFIX,example.org),(NETWORK,UDP))),sub-rule2
-  - SUB-RULE,(NOT,((DOMAIN-SUFFIX,example.net))),sub-rule2
+  - SUB-RULE,((DOMAIN-SUFFIX,example.com),(NETWORK,TCP)),rule2 # multiple conditions
   - DOMAIN-SUFFIX,openai.com,use-rule1
   - MATCH,DIRECT
 
