@@ -7,7 +7,9 @@
 ```{.yaml linenums="1"}
 sub-rules:
   rule1:
-    - DOMAIN-SUFFIX,baidu.com,DIRECT # нет совпадения: возврат к родительскому списку
+    - DOMAIN-SUFFIX,baidu.com,DIRECT
+    - DOMAIN-SUFFIX,ads.example.com,PASS-RULE # пропустить эту ветку, остаться в подправиле
+    - DOMAIN-SUFFIX,skip.example.com,PASS # выйти из подправила к основному списку; без совпадения — так же
   sub-rule2:
     - IP-CIDR,1.1.1.1/32,REJECT
     - IP-CIDR,8.8.8.8/32,ss1
@@ -19,7 +21,15 @@ sub-rules:
 rules:
   - SUB-RULE,(DOMAIN-SUFFIX,example.com),rule1
   - SUB-RULE,(AND,((DOMAIN-SUFFIX,example.com),(NETWORK,TCP))),rule2
+  - SUB-RULE,(OR,((DOMAIN-SUFFIX,example.org),(NETWORK,UDP))),sub-rule2
+  - SUB-RULE,(NOT,((DOMAIN-SUFFIX,example.net))),sub-rule2
+  - DOMAIN-SUFFIX,openai.com,use-rule1
   - MATCH,DIRECT
+
+proxies:
+  - name: use-rule1
+    type: rematch
+    target-sub-rule: rule1 # переход к подправилу через rematch
 
 listeners:
   - name: in-name
